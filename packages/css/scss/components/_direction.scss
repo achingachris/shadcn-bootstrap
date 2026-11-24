@@ -1,0 +1,12 @@
+// Direction: shadcn's DirectionProvider. Bootstrap 6 and every shadcn-bootstrap partial use
+// logical properties, so mirroring needs nothing but the HTML dir attribute:
+//
+//   <div class="direction" dir="rtl">…</div>
+//
+// This rule only keeps the provider's wrapper out of layout, like shadcn's provider, which
+// renders no element. `dir` still applies to everything inside.
+@layer custom {
+  .direction {
+    display: contents;
+  }
+}

@@ -183,7 +183,7 @@
       "title": "Avatar",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.avatar`, `.avatar-stack`",
       "approach": "round, fallback initials, group"
@@ -193,7 +193,7 @@
       "title": "Aspect Ratio",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.ratio-*`",
       "approach": "docs + `aspect-ratio` helper"
@@ -203,7 +203,7 @@
       "title": "Breadcrumb",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.breadcrumb`",
       "approach": "separators, ellipsis, muted links"
@@ -213,7 +213,7 @@
       "title": "Pagination",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.pagination`",
       "approach": "ghost/outline buttons, active state"
@@ -223,7 +223,7 @@
       "title": "Progress",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.progress`",
       "approach": "thin track, primary bar"
@@ -233,9 +233,9 @@
       "title": "Skeleton",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`.placeholder`",
+      "bootstrap": "custom `.skeleton` (Bootstrap's `placeholder-pulse` keyframes)",
       "approach": "muted pulse"
     },
     {
@@ -243,17 +243,17 @@
       "title": "Spinner",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`.spinner-border` / `.spinner-rotate`",
-      "approach": "sizes, muted color"
+      "bootstrap": "`.spinner-rotate` on a lucide loader icon",
+      "approach": "sizes, inherits color, `role=\"status\"`"
     },
     {
       "name": "separator",
       "title": "Separator",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`hr`, `.vr`",
       "approach": "horizontal/vertical, border token"
@@ -263,7 +263,7 @@
       "title": "Kbd",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`kbd` element (custom)",
       "approach": "key cap style, group"
@@ -273,7 +273,7 @@
       "title": "Table",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.table`",
       "approach": "header/row/hover/caption/footer"
@@ -283,9 +283,9 @@
       "title": "Item",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`.list-group`",
+      "bootstrap": "custom `.item`",
       "approach": "media/content/actions layout, variants"
     },
     {
@@ -293,7 +293,7 @@
       "title": "Empty",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "custom `.empty`",
       "approach": "icon/title/description/actions"
@@ -303,7 +303,7 @@
       "title": "Scroll Area",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "custom `.scroll-area`",
       "approach": "`scrollbar-width` / `scrollbar-color`"
@@ -313,30 +313,30 @@
       "title": "Code Block",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`pre` / `code` (custom)",
-      "approach": "muted bg, line numbers, copy-button slot"
+      "bootstrap": "`pre` / `code` (custom `.code-block`)",
+      "approach": "header, line numbers, highlighted/diff lines, wrap toggle, copy-button slot"
     },
     {
       "name": "typography",
       "title": "Typography",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.prose` + type utilities",
-      "approach": "h1–h4, lead, muted, blockquote, lists, inline code"
+      "approach": "h1 to h4, lead, muted, blockquote, lists, inline code"
     },
     {
       "name": "direction",
       "title": "Direction",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`dir=\"rtl\"`",
-      "approach": "logical properties everywhere; RTL pass over all built components"
+      "bootstrap": "`dir` on a `display: contents` wrapper",
+      "approach": "DirectionProvider; logical properties everywhere"
     },
     {
       "name": "dialog",
