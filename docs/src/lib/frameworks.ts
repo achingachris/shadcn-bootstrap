@@ -541,6 +541,13 @@ export function usageOnly(html: string, fw: Framework): string {
   return serialize(parse(html.trim()), fw, new Set(), null);
 }
 
+/** Registry components (by module name, e.g. "input") that the markup uses. */
+export function componentsIn(html: string): string[] {
+  const used = new Set<string>();
+  serialize(parse(html.trim()), "react", used, null);
+  return [...new Set([...used].map((c) => COMPONENTS[c].module))];
+}
+
 /** Plain JSX (no component mapping), for snippets that aren't component examples. */
 export function htmlToJsx(html: string): string {
   const plain = (nodes: Node[]): string =>

@@ -10,7 +10,7 @@ import StatusBadge from "../../../components/StatusBadge.astro";
 import { catalog, getExamples, getManifest, tierLabel, type CatalogEntry } from "../../../lib/catalog";
 import { componentCss, ROOT } from "../../../lib/build-info";
 import { addOutput, addedFiles } from "../../../lib/cli-output";
-import { usageOnly } from "../../../lib/frameworks";
+import { componentsIn, usageOnly } from "../../../lib/frameworks";
 
 export function getStaticPaths() {
   return catalog.components.map((entry) => ({ params: { slug: entry.name }, props: { entry } }));
@@ -22,6 +22,27 @@ const manifest = getManifest(entry.name);
 const examples = getExamples(entry.name);
 const built = entry.status === "built" && manifest;
 const css = built ? componentCss(entry.name) : "";
+
+// Every registry dependency, transitively, dependencies first (toggle-group → button, toggle).
+const depsOf = (name: string, seen: string[] = []): string[] => {
+  for (const dep of getManifest(name)?.registryDependencies ?? []) {
+    if (seen.includes(dep)) continue;
+    depsOf(dep, seen);
+    seen.push(dep);
+  }
+  return seen;
+};
+const deps = built ? depsOf(entry.name) : [];
+// Other components the CSS preview's example uses (Field's example holds an Input, a Checkbox…),
+// with their own dependencies, so the preview renders them as they look in a real project.
+const extras = built
+  ? componentsIn(examples[0]?.code ?? "")
+      .filter((c) => c !== entry.name && !deps.includes(c))
+      .flatMap((c) => [...depsOf(c), c])
+      .filter((c, i, all) => c !== entry.name && !deps.includes(c) && all.indexOf(c) === i)
+  : [];
+const depsCss = [...deps, ...extras].map((d) => componentCss(d)).join("\n");
+const fileList = (names: string[]) => names.map((n) => `<code>${n}.css</code>`).join(", ");
 const md = (s: string) => s.replace(/`([^`]+)`/g, "<code>$1</code>");
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
@@ -127,11 +148,24 @@ const headings = built
       </FrameworkTabs>
 
       <h2 id="css">CSS</h2>
-      <p>
-        Every framework uses this file. The preview below loads Bootstrap 6, <code>tokens.css</code>, <code>bridge.css</code>
-        and only this CSS, so what you see is exactly what this file produces.
-      </p>
-      <Example code={examples[0]?.code ?? ""} css={css} base="bridge" title={`${entry.title} with only ${entry.name}.css`} />
+      {deps.length > 0 || extras.length > 0 ? (
+        <p set:html={[
+          "Every framework uses this file.",
+          deps.length > 0 && `It builds on the CSS of the ${deps.length > 1 ? "components" : "component"} it depends on (${fileList(deps)}), which <code>add</code> installs with it.`,
+          `The preview below loads Bootstrap 6, <code>tokens.css</code>, <code>bridge.css</code>, ${fileList([...deps, ...extras])} and this file, and nothing else.`,
+          extras.length > 0 && `${fileList(extras)} ${extras.length > 1 ? "are" : "is"} there only for the other components the example uses.`,
+        ].filter(Boolean).join(" ")} />
+      ) : (
+        <p set:html={"Every framework uses this file. The preview below loads Bootstrap 6, <code>tokens.css</code>, <code>bridge.css</code> and only this CSS, so what you see is exactly what this file produces."} />
+      )}
+      <Example
+        code={examples[0]?.code ?? ""}
+        css={css}
+        depsCss={depsCss}
+        base="bridge"
+        js
+        title={deps.length || extras.length ? `${entry.title} with ${entry.name}.css and its dependencies` : `${entry.title} with only ${entry.name}.css`}
+      />
 
       <h2 id="css-variables">CSS variables</h2>
       <p>Tokens this component reads. Change them in <code>tokens.css</code> or with the <a href="/themes/">theme generator</a>.</p>
