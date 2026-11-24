@@ -93,7 +93,7 @@
       "title": "Textarea",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.form-control`",
       "approach": "`field-sizing: content` auto-grow"
@@ -103,7 +103,7 @@
       "title": "Native Select",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`select.form-control`",
       "approach": "caret, height parity with Input"
@@ -113,7 +113,7 @@
       "title": "Radio Group",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.radio`",
       "approach": "stacked group layout"
@@ -123,7 +123,7 @@
       "title": "Slider",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.form-range`",
       "approach": "track/thumb on shadcn tokens"
@@ -133,7 +133,7 @@
       "title": "Field",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.form-field`, `.form-label`, validation",
       "approach": "field/label/description/error layout, horizontal variant"
@@ -143,7 +143,7 @@
       "title": "Input Group",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.input-group`",
       "approach": "addons, buttons, icons inside"
@@ -153,9 +153,9 @@
       "title": "Toggle",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`.btn-check` + `.btn`",
+      "bootstrap": "`.btn` + `aria-pressed` (`data-bs-toggle=\"button\"`)",
       "approach": "pressed state, outline variant"
     },
     {
@@ -163,7 +163,7 @@
       "title": "Toggle Group",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.btn-group` + `.btn-check`",
       "approach": "single/multiple, joined borders"
@@ -173,7 +173,7 @@
       "title": "Button Group",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.btn-group`",
       "approach": "joined radii, separator, vertical"

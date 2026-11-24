@@ -49,8 +49,8 @@ function parse(html: string): Node[] {
 
 interface ComponentInfo {
   module: string;
-  /** Angular: attribute directive on the native element, or a custom element. */
-  angular: { directive: string } | { element: string };
+  /** Angular: attribute directive on the native element, a custom element, or the plain element. */
+  angular: { directive: string } | { element: string } | { plain: true };
   angularImport: string;
 }
 
@@ -71,6 +71,31 @@ const COMPONENTS: Record<string, ComponentInfo> = {
   Label: { module: "label", angular: { directive: "sbLabel" }, angularImport: "SbLabel" },
   Checkbox: { module: "checkbox", angular: { directive: "sbCheckbox" }, angularImport: "SbCheckbox" },
   Switch: { module: "switch", angular: { element: "sb-switch" }, angularImport: "SbSwitch" },
+  Textarea: { module: "textarea", angular: { directive: "sbTextarea" }, angularImport: "SbTextarea" },
+  NativeSelect: { module: "native-select", angular: { directive: "sbNativeSelect" }, angularImport: "SbNativeSelect" },
+  NativeSelectOption: { module: "native-select", angular: { plain: true }, angularImport: "" },
+  NativeSelectOptGroup: { module: "native-select", angular: { plain: true }, angularImport: "" },
+  RadioGroup: { module: "radio-group", angular: { directive: "sbRadioGroup" }, angularImport: "SbRadioGroup" },
+  RadioGroupItem: { module: "radio-group", angular: { directive: "sbRadioGroupItem" }, angularImport: "SbRadioGroupItem" },
+  Slider: { module: "slider", angular: { element: "sb-slider" }, angularImport: "SbSlider" },
+  FieldSet: { module: "field", angular: { directive: "sbFieldSet" }, angularImport: "SbFieldSet" },
+  FieldLegend: { module: "field", angular: { directive: "sbFieldLegend" }, angularImport: "SbFieldLegend" },
+  FieldGroup: { module: "field", angular: { element: "sb-field-group" }, angularImport: "SbFieldGroup" },
+  Field: { module: "field", angular: { element: "sb-field" }, angularImport: "SbField" },
+  FieldContent: { module: "field", angular: { element: "sb-field-content" }, angularImport: "SbFieldContent" },
+  FieldLabel: { module: "field", angular: { directive: "sbFieldLabel" }, angularImport: "SbFieldLabel" },
+  FieldTitle: { module: "field", angular: { element: "sb-field-title" }, angularImport: "SbFieldTitle" },
+  FieldDescription: { module: "field", angular: { element: "sb-field-description" }, angularImport: "SbFieldDescription" },
+  FieldSeparator: { module: "field", angular: { element: "sb-field-separator" }, angularImport: "SbFieldSeparator" },
+  FieldError: { module: "field", angular: { element: "sb-field-error" }, angularImport: "SbFieldError" },
+  InputGroup: { module: "input-group", angular: { element: "sb-input-group" }, angularImport: "SbInputGroup" },
+  InputGroupAddon: { module: "input-group", angular: { element: "sb-input-group-addon" }, angularImport: "SbInputGroupAddon" },
+  Toggle: { module: "toggle", angular: { directive: "sbToggle" }, angularImport: "SbToggle" },
+  ToggleGroup: { module: "toggle-group", angular: { element: "sb-toggle-group" }, angularImport: "SbToggleGroup" },
+  ToggleGroupItem: { module: "toggle-group", angular: { directive: "sbToggleGroupItem" }, angularImport: "SbToggleGroupItem" },
+  ButtonGroup: { module: "button-group", angular: { element: "sb-button-group" }, angularImport: "SbButtonGroup" },
+  ButtonGroupSeparator: { module: "button-group", angular: { element: "sb-button-group-separator" }, angularImport: "SbButtonGroupSeparator" },
+  ButtonGroupText: { module: "button-group", angular: { element: "sb-button-group-text" }, angularImport: "SbButtonGroupText" },
 };
 
 interface Mapped {
@@ -84,13 +109,36 @@ interface Mapped {
   asChild: boolean;
   /** Boolean "checked" state passed as a prop (Checkbox, Switch). */
   checked: boolean;
+  /** Non-string props: React `name={expr}`, Vue `:name="expr"`, Angular `[name]="expr"`. */
+  exprProps?: [string, string][];
+  /** Boolean props set to true: React/Vue bare attribute, Angular `[name]="true"`. */
+  bools?: string[];
+  /** Angular overrides, where the Angular API differs from React/Vue. */
+  ng?: { props?: [string, string][]; exprProps?: [string, string][]; bools?: string[]; attrs?: Attr[]; children?: Node[] };
 }
+
+type El = Extract<Node, { type: "el" }>;
+const isEl = (n: Node): n is El => n.type === "el";
+const childEls = (el: El) => el.children.filter(isEl);
+function findAll(nodes: Node[], pred: (el: El) => boolean, out: El[] = []): El[] {
+  for (const n of nodes) {
+    if (!isEl(n)) continue;
+    if (pred(n)) out.push(n);
+    findAll(n.children, pred, out);
+  }
+  return out;
+}
+const attr = (el: El, name: string) => el.attrs.find(([n]) => n === name)?.[1];
+const hasAttr = (el: El, name: string) => el.attrs.some(([n]) => n === name);
+/** Number literal if the string is one, else a quoted string (for expression props). */
+const literal = (v: string) => (/^-?\d+(\.\d+)?$/.test(v) ? v : JSON.stringify(v));
 
 const classesOf = (el: Extract<Node, { type: "el" }>) => (el.attrs.find(([n]) => n === "class")?.[1] ?? "").split(/\s+/).filter(Boolean);
 const without = (attrs: Attr[], ...names: string[]) => attrs.filter(([n]) => n !== "class" && !names.includes(n));
 
-function map(el: Extract<Node, { type: "el" }>): Mapped | null {
+function map(el: El, parent: El | null = null): Mapped | null {
   const cls = classesOf(el);
+  const parentHas = (c: string) => (parent ? classesOf(parent).includes(c) : false);
   const has = (c: string) => cls.includes(c);
   const rest = (consumed: string[]) => cls.filter((c) => !consumed.includes(c));
   const base = (comp: string, consumed: string[], extra: Partial<Mapped> = {}): Mapped => ({
@@ -104,6 +152,160 @@ function map(el: Extract<Node, { type: "el" }>): Mapped | null {
     checked: false,
     ...extra,
   });
+
+  // Toggle: a pressed-state button (before Button, which also matches .btn).
+  if (el.tag === "button" && has("toggle")) {
+    const props: [string, string][] = [];
+    if (has("toggle-outline")) props.push(["variant", "outline"]);
+    if (has("btn-sm")) props.push(["size", "sm"]);
+    if (has("btn-lg")) props.push(["size", "lg"]);
+    return base("Toggle", ["btn", "toggle", "toggle-outline", "btn-sm", "btn-lg"], {
+      props,
+      attrs: without(el.attrs, "type", "data-bs-toggle", "aria-pressed"),
+      bools: attr(el, "aria-pressed") === "true" ? ["defaultPressed"] : [],
+    });
+  }
+  // Toggle Group items: <label class="btn toggle btn-check"><input …>…</label>
+  if (el.tag === "label" && has("btn-check") && has("toggle")) {
+    const input = childEls(el).find((c) => c.tag === "input");
+    const siblings = parent ? childEls(parent).filter((c) => classesOf(c).includes("btn-check")) : [el];
+    const shared = (c: string) => siblings.every((s) => classesOf(s).includes(c));
+    const props: [string, string][] = [];
+    const ngProps: [string, string][] = [];
+    for (const [c, k, v] of [["toggle-outline", "variant", "outline"], ["btn-sm", "size", "sm"], ["btn-lg", "size", "lg"]] as const) {
+      if (has(c)) ngProps.push([k, v]);
+      if (has(c) && !shared(c)) props.push([k, v]);
+    }
+    if (input) props.unshift(["value", attr(input, "value") ?? ""]);
+    const inputAttrs = input ? input.attrs.filter(([n]) => ["aria-label", "id"].includes(n)) : [];
+    return base("ToggleGroupItem", ["btn", "toggle", "toggle-outline", "btn-check", "btn-sm", "btn-lg"], {
+      props,
+      attrs: [...without(el.attrs), ...inputAttrs],
+      bools: input && hasAttr(input, "disabled") ? ["disabled"] : [],
+      children: el.children.filter((c) => c !== input),
+      ng: { props: ngProps, bools: [], attrs: without(el.attrs), children: el.children },
+    });
+  }
+  if (has("toggle-group")) {
+    const items = childEls(el).filter((c) => classesOf(c).includes("btn-check"));
+    const inputs = items.map((i) => childEls(i).find((c) => c.tag === "input")).filter((i): i is El => Boolean(i));
+    const multiple = inputs.some((i) => attr(i, "type") === "checkbox");
+    const checked = inputs.filter((i) => hasAttr(i, "checked")).map((i) => attr(i, "value") ?? "");
+    const shared = (c: string) => items.length > 0 && items.every((i) => classesOf(i).includes(c));
+    const props: [string, string][] = [["type", multiple ? "multiple" : "single"]];
+    const exprProps: [string, string][] = [];
+    if (shared("toggle-outline")) props.push(["variant", "outline"]);
+    if (shared("btn-sm")) props.push(["size", "sm"]);
+    if (shared("btn-lg")) props.push(["size", "lg"]);
+    if (multiple && checked.length) exprProps.push(["defaultValue", `[${checked.map((v) => JSON.stringify(v).replace(/"/g, "'")).join(", ")}]`]);
+    if (!multiple && checked.length) props.push(["defaultValue", checked[0]]);
+    // Spacing: .btn-group joins the items (spacing 0); --sb-toggle-group-spacing sets any other step.
+    const spacingVar = /--sb-toggle-group-spacing:\s*([\d.]+);?\s*/;
+    const style = attr(el, "style") ?? "";
+    const spacing = has("btn-group") ? "0" : style.match(spacingVar)?.[1];
+    const spacingProps: [string, string][] = spacing !== undefined ? [["spacing", spacing]] : [];
+    const restStyle = style.replace(spacingVar, "").trim();
+    const attrs = without(el.attrs, "role", "style").concat(restStyle ? [["style", restStyle]] : []);
+    return base("ToggleGroup", ["btn-group", "toggle-group"], {
+      props,
+      exprProps: [...spacingProps, ...exprProps],
+      attrs,
+      ng: { props: [], exprProps: spacingProps },
+    });
+  }
+  if (has("btn-group") || has("btn-group-vertical")) {
+    return base("ButtonGroup", ["btn-group", "btn-group-vertical"], {
+      props: has("btn-group-vertical") ? [["orientation", "vertical"]] : [],
+      attrs: without(el.attrs, "role"),
+    });
+  }
+  if (has("btn-group-separator")) {
+    return base("ButtonGroupSeparator", ["btn-group-separator"], { attrs: without(el.attrs, "role", "aria-orientation") });
+  }
+  if (has("btn-group-text")) return base("ButtonGroupText", ["btn-group-text"]);
+
+  // Input Group
+  if (has("input-group")) return base("InputGroup", ["input-group"], { attrs: without(el.attrs, "role") });
+  if (has("input-group-text")) {
+    const align = has("input-group-text-block-start") ? "block-start" : has("input-group-text-block-end") ? "block-end" : null;
+    return base("InputGroupAddon", ["input-group-text", "input-group-text-block-start", "input-group-text-block-end"], {
+      props: align ? [["align", align]] : [],
+    });
+  }
+
+  // Field
+  if (el.tag === "fieldset" && has("field-set")) return base("FieldSet", ["field-set"]);
+  if (el.tag === "legend" && has("field-legend")) {
+    return base("FieldLegend", ["field-legend", "field-legend-label"], {
+      props: has("field-legend-label") ? [["variant", "label"]] : [],
+    });
+  }
+  if (has("field-group")) return base("FieldGroup", ["field-group"]);
+  if (has("form-field")) {
+    return base("Field", ["form-field", "form-field-horizontal"], {
+      props: has("form-field-horizontal") ? [["orientation", "horizontal"]] : [],
+      attrs: without(el.attrs, "role"),
+    });
+  }
+  if (has("form-field-content")) return base("FieldContent", ["form-field-content"]);
+  const inField = parentHas("form-field") || parentHas("form-field-content") || parentHas("field-set");
+  if (el.tag === "label" && has("form-label") && inField) return base("FieldLabel", ["form-label"]);
+  if (has("field-title")) return base("FieldTitle", ["field-title"]);
+  if (has("form-text") && inField) return base("FieldDescription", ["form-text"]);
+  if (has("field-separator")) {
+    const span = childEls(el).find((c) => c.tag === "span");
+    return base("FieldSeparator", ["field-separator"], { children: span ? span.children : [] });
+  }
+  if (has("field-error")) return base("FieldError", ["field-error"], { attrs: without(el.attrs, "role") });
+
+  // Textarea, Native Select
+  if (el.tag === "textarea" && has("form-control")) return base("Textarea", ["form-control"]);
+  if (el.tag === "select" && has("form-control")) {
+    const size: [string, string][] = has("form-control-sm") ? [["size", "sm"]] : [];
+    return base("NativeSelect", ["form-control", "form-control-sm"], {
+      props: size,
+      ng: { props: has("form-control-sm") ? [["controlSize", "sm"]] : [] },
+    });
+  }
+  if (el.tag === "option" && parent && (parent.tag === "select" || parent.tag === "optgroup")) return base("NativeSelectOption", []);
+  if (el.tag === "optgroup") return base("NativeSelectOptGroup", []);
+
+  // Radio Group
+  if (has("radio-group")) {
+    const checked = findAll(el.children, (c) => c.tag === "input" && classesOf(c).includes("radio") && hasAttr(c, "checked"))[0];
+    return base("RadioGroup", ["radio-group"], {
+      props: checked ? [["defaultValue", attr(checked, "value") ?? ""]] : [],
+      attrs: without(el.attrs, "role"),
+      ng: { props: [] },
+    });
+  }
+  if (el.tag === "input" && has("radio")) {
+    return base("RadioGroupItem", ["radio"], {
+      attrs: without(el.attrs, "type", "name", "checked"),
+      ng: { attrs: [["type", "radio"], ...without(el.attrs, "type")] },
+    });
+  }
+
+  // Slider: <div class="form-range"><input type="range" class="form-range-input" …></div>
+  if (has("form-range")) {
+    const input = childEls(el).find((c) => c.tag === "input");
+    if (input) {
+      const exprProps: [string, string][] = [];
+      const value = attr(input, "value");
+      if (value !== undefined) exprProps.push(["defaultValue", literal(value)]);
+      for (const [n, dflt] of [["min", "0"], ["max", "100"], ["step", "1"]] as const) {
+        const v = attr(input, n);
+        if (v !== undefined && v !== dflt) exprProps.push([n, literal(v)]);
+      }
+      const rest = input.attrs.filter(([n]) => !["type", "class", "min", "max", "step", "value"].includes(n));
+      return base("Slider", ["form-range"], {
+        exprProps,
+        attrs: [...without(el.attrs), ...rest.filter(([n]) => n !== "disabled")],
+        bools: hasAttr(input, "disabled") ? ["disabled"] : [],
+        children: [],
+      });
+    }
+  }
 
   if ((el.tag === "button" || el.tag === "a") && has("btn")) {
     const variant = has("btn-outline") ? "outline" : has("btn-text") ? "ghost" : has("btn-link") ? "link"
@@ -192,59 +394,69 @@ function attrString(attrs: Attr[], fw: Framework | "html", formField = false): s
 
 const classAttr = (classes: string[]): Attr[] => (classes.length ? [["class", classes.join(" ")]] : []);
 
-function serialize(nodes: Node[], fw: Framework, used: Set<string>): string {
+function serialize(nodes: Node[], fw: Framework, used: Set<string>, parent: El | null = null): string {
   return nodes
     .map((node) => {
       if (node.type === "text") return node.value;
       if (node.type === "comment") return fw === "react" ? `{/*${node.value}*/}` : `<!--${node.value}-->`;
-      const m = map(node);
-      if (!m) {
+      const m = map(node, parent);
+      if (!m || (fw === "angular" && "plain" in COMPONENTS[m.comp].angular)) {
+        if (m && fw !== "angular") used.add(m.comp);
         const formField = ["input", "select", "textarea"].includes(node.tag);
         const attrs = attrString(node.attrs, fw, formField);
         const isVoid = VOID.has(node.tag.toLowerCase());
         if (isVoid) return fw === "react" ? `<${node.tag}${attrs} />` : `<${node.tag}${attrs}>`;
-        return `<${node.tag}${attrs}>${serialize(node.children, fw, used)}</${node.tag}>`;
+        return `<${node.tag}${attrs}>${serialize(node.children, fw, used, node)}</${node.tag}>`;
       }
       used.add(m.comp);
-      return fw === "angular" ? angularElement(m, used) : componentElement(m, fw, used);
+      return fw === "angular" ? angularElement(m, used, node) : componentElement(m, fw, used, node);
     })
     .join("");
 }
 
-function componentElement(m: Mapped, fw: "react" | "vue", used: Set<string>): string {
-  const props = m.props.map(([k, v]) => ` ${k}="${v}"`).join("");
+const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+
+function componentElement(m: Mapped, fw: "react" | "vue", used: Set<string>, node: El): string {
+  const name = (k: string) => (fw === "vue" ? kebab(k) : k);
+  const props = m.props.map(([k, v]) => ` ${name(k)}="${v}"`).join("");
+  const exprs = (m.exprProps ?? []).map(([k, v]) => (fw === "react" ? ` ${k}={${v}}` : ` :${kebab(k)}="${v}"`)).join("");
+  const bools = (m.bools ?? []).map((b) => ` ${name(b)}`).join("");
   const checked = m.checked ? (fw === "react" ? " defaultChecked" : " default-checked") : "";
-  const children = serialize(m.children, fw, used);
+  const children = serialize(m.children, fw, used, node);
   if (m.asChild && fw === "react") {
     // <Button asChild><a href="…">…</a></Button>
     const inner = `<${m.tag}${attrString([...classAttr(m.classes), ...m.attrs], fw)}>${children}</${m.tag}>`;
     return `<${m.comp}${props} asChild>${inner}</${m.comp}>`;
   }
   const as = m.asChild ? ` as="${m.tag}"` : "";
-  const attrs = attrString([...classAttr(m.classes), ...m.attrs], fw, m.comp === "Input");
-  const open = `<${m.comp}${props}${as}${attrs}${checked}`;
+  const formField = ["Input", "Textarea", "NativeSelect"].includes(m.comp);
+  const attrs = attrString([...classAttr(m.classes), ...m.attrs], fw, formField);
+  const open = `<${m.comp}${props}${exprs}${as}${attrs}${bools}${checked}`;
   return m.children.length || children.trim() ? `${open}>${children}</${m.comp}>` : `${open} />`;
 }
 
-function angularElement(m: Mapped, used: Set<string>): string {
+function angularElement(m: Mapped, used: Set<string>, node: El): string {
   const info = COMPONENTS[m.comp];
-  const props = m.props.map(([k, v]) => ` ${k}="${v}"`).join("");
-  const children = serialize(m.children, "angular", used);
+  const props = (m.ng?.props ?? m.props).map(([k, v]) => ` ${k}="${v}"`).join("");
+  const exprs = (m.ng?.exprProps ?? m.exprProps ?? []).map(([k, v]) => ` [${k === "defaultValue" ? "value" : k}]="${v.replace(/"/g, "'")}"`).join("");
+  const bools = (m.ng?.bools ?? m.bools ?? []).map((b) => ` [${b === "defaultPressed" ? "pressed" : b}]="true"`).join("");
+  const attrs0 = m.ng?.attrs ?? m.attrs;
+  const children = serialize(m.ng?.children ?? m.children, "angular", used, node);
   if ("directive" in info.angular) {
     const typeAttr: Attr[] = m.comp === "Checkbox" ? [["type", "checkbox"]] : [];
-    const attrs = attrString([...typeAttr, ...classAttr(m.classes), ...m.attrs], "angular");
+    const attrs = attrString([...typeAttr, ...classAttr(m.classes), ...attrs0], "angular");
     const checked = m.checked ? " checked" : "";
-    const open = `<${m.tag} ${info.angular.directive}${props}${attrs}${checked}>`;
+    const open = `<${m.tag} ${info.angular.directive}${props}${exprs}${attrs}${bools}${checked}>`;
     return VOID.has(m.tag) ? open : `${open}${children}</${m.tag}>`;
   }
-  const tag = info.angular.element;
-  if (m.comp === "Switch") {
-    // Inner-input attributes become sb-switch inputs.
-    const renamed: Attr[] = m.attrs.map(([n, v]) => [n === "id" ? "inputId" : n === "aria-label" ? "ariaLabel" : n, v]);
+  const tag = "element" in info.angular ? info.angular.element : m.tag;
+  if (m.comp === "Switch" || m.comp === "Slider") {
+    // Inner-input attributes become component inputs.
+    const renamed: Attr[] = attrs0.map(([n, v]) => [n === "id" ? "inputId" : n === "aria-label" ? "ariaLabel" : n, v]);
     const checked = m.checked ? ` [checked]="true"` : "";
-    return `<${tag}${props}${attrString([...classAttr(m.classes), ...renamed], "angular")}${checked} />`;
+    return `<${tag}${props}${exprs}${attrString([...classAttr(m.classes), ...renamed], "angular")}${bools}${checked} />`;
   }
-  return `<${tag}${props}${attrString([...classAttr(m.classes), ...m.attrs], "angular")}>${children}</${tag}>`;
+  return `<${tag}${props}${exprs}${attrString([...classAttr(m.classes), ...attrs0], "angular")}${bools}>${children}</${tag}>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -275,6 +487,7 @@ function importLines(used: Set<string>, fw: Framework): string[] {
     if (!used.has(comp)) continue;
     const info = COMPONENTS[comp];
     const names = byModule.get(info.module) ?? [];
+    if (fw === "angular" && !info.angularImport) continue;
     names.push(fw === "angular" ? info.angularImport : comp);
     byModule.set(info.module, names);
   }
@@ -300,7 +513,7 @@ export function toFrameworks(html: string): FrameworkSnippets {
   const reactImports = importLines(reactUsed, "react");
   const vueImports = importLines(vueUsed, "vue");
   const ngImports = importLines(ngUsed, "angular");
-  const ngNames = Object.keys(COMPONENTS).filter((c) => ngUsed.has(c)).map((c) => COMPONENTS[c].angularImport);
+  const ngNames = Object.keys(COMPONENTS).filter((c) => ngUsed.has(c) && COMPONENTS[c].angularImport).map((c) => COMPONENTS[c].angularImport);
 
   return {
     react: reactImports.length ? `${reactImports.join("\n")}\n\n${react}` : react,
@@ -325,7 +538,7 @@ export function toFrameworks(html: string): FrameworkSnippets {
 
 /** Just the markup, no imports (for short inline usage like tables). */
 export function usageOnly(html: string, fw: Framework): string {
-  return serialize(parse(html.trim()), fw, new Set());
+  return serialize(parse(html.trim()), fw, new Set(), null);
 }
 
 /** Plain JSX (no component mapping), for snippets that aren't component examples. */

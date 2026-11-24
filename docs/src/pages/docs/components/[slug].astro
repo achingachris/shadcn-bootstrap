@@ -40,6 +40,7 @@ const variantHtml = (classes: string, name: string) =>
   entry.name === "button" ? `<button class="${classes}">${cap(name)}</button>`
   : entry.name === "badge" ? `<span class="${classes}">${cap(name)}</span>`
   : entry.name === "alert" ? `<div class="${classes}"><div class="alert-title">${cap(name)}</div></div>`
+  : entry.name === "toggle" ? `<button type="button" class="${classes}" data-bs-toggle="button" aria-pressed="false">${cap(name)}</button>`
   : "";
 
 const headings = built

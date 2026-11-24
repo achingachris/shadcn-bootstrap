@@ -133,7 +133,7 @@ Build in batches (table below). For each component:
 
 Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1–5 complete v1.0; Tiers 3–4 ship in minor releases.
 
-### Tier 1: CSS on existing Bootstrap parts (33, 8 built)
+### Tier 1: CSS on existing Bootstrap parts (33, 17 built)
 
 | | Batch | Component | Bootstrap 6 base | Approach | Release |
 | --- | --- | --- | --- | --- | --- |
@@ -145,15 +145,15 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1–5 comp
 | ✅ | 0 | Label | `.form-label` | weight/size, disabled peer state | 0.0.1 |
 | ✅ | 0 | Checkbox | `.check` | `--bs-check-*` overrides, indeterminate | 0.0.1 |
 | ✅ | 0 | Switch | `.switch` | track/thumb sizes, sm/lg | 0.0.1 |
-| ⬜ | 1 | Textarea | `.form-control` | `field-sizing: content` auto-grow | 1.0.0 |
-| ⬜ | 1 | Native Select | `select.form-control` | caret, height parity with Input | 1.0.0 |
-| ⬜ | 1 | Radio Group | `.radio` | stacked group layout | 1.0.0 |
-| ⬜ | 1 | Slider | `.form-range` | track/thumb on shadcn tokens | 1.0.0 |
-| ⬜ | 1 | Field | `.form-field`, `.form-label`, validation | field/label/description/error layout, horizontal variant | 1.0.0 |
-| ⬜ | 1 | Input Group | `.input-group` | addons, buttons, icons inside | 1.0.0 |
-| ⬜ | 1 | Toggle | `.btn-check` + `.btn` | pressed state, outline variant | 1.0.0 |
-| ⬜ | 1 | Toggle Group | `.btn-group` + `.btn-check` | single/multiple, joined borders | 1.0.0 |
-| ⬜ | 1 | Button Group | `.btn-group` | joined radii, separator, vertical | 1.0.0 |
+| ✅ | 1 | Textarea | `.form-control` | `field-sizing: content` auto-grow | 1.0.0 |
+| ✅ | 1 | Native Select | `select.form-control` | caret, height parity with Input | 1.0.0 |
+| ✅ | 1 | Radio Group | `.radio` | stacked group layout | 1.0.0 |
+| ✅ | 1 | Slider | `.form-range` | track/thumb on shadcn tokens | 1.0.0 |
+| ✅ | 1 | Field | `.form-field`, `.form-label`, validation | field/label/description/error layout, horizontal variant | 1.0.0 |
+| ✅ | 1 | Input Group | `.input-group` | addons, buttons, icons inside | 1.0.0 |
+| ✅ | 1 | Toggle | `.btn` + `aria-pressed` (`data-bs-toggle="button"`) | pressed state, outline variant | 1.0.0 |
+| ✅ | 1 | Toggle Group | `.btn-group` + `.btn-check` | single/multiple, joined borders | 1.0.0 |
+| ✅ | 1 | Button Group | `.btn-group` | joined radii, separator, vertical | 1.0.0 |
 | ⬜ | 2 | Avatar | `.avatar`, `.avatar-stack` | round, fallback initials, group | 1.0.0 |
 | ⬜ | 2 | Aspect Ratio | `.ratio-*` | docs + `aspect-ratio` helper | 1.0.0 |
 | ⬜ | 2 | Breadcrumb | `.breadcrumb` | separators, ellipsis, muted links | 1.0.0 |
