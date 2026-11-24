@@ -1,13 +1,14 @@
 // Code for the framework guides. Kept in TypeScript rather than inline in MDX, because
 // MDX strips leading spaces from multi-line strings inside indented JSX attributes.
 // Each guide renders the HTML these produce, so every snippet shows its output.
-import { bootstrap } from "./build-info";
+import { bootstrap, VERSION } from "./build-info";
 import { addOutput } from "./cli-output";
 import { toFrameworks } from "./frameworks";
 
 const indent = (s: string, n: number) => s.split("\n").map((l) => (l.trim() ? " ".repeat(n) + l : l)).join("\n");
 
-export const installCommand = `npm install bootstrap@${bootstrap.version} shadcn-bootstrap`;
+// --save-exact: both are pre-1.0, so the docs tell readers to pin exact versions.
+export const installCommand = `npm install --save-exact bootstrap@${bootstrap.version} shadcn-bootstrap@${VERSION}`;
 export const installOutput = "added 6 packages, and audited 7 packages in 2s\n\n2 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities";
 export const addCommand = "npx shadcn-bootstrap add button card input label";
 

@@ -545,8 +545,8 @@
       "batch": null,
       "status": "planned",
       "release": "1.1.0",
-      "bootstrap": "none (Bootstrap 6 ships `_datepicker.scss`; evaluate first)",
-      "approach": "CSS + markup first; recommend a behaviour library"
+      "bootstrap": "Bootstrap 6 Datepicker (`_datepicker.scss`, `datepicker.ts`, built on vanilla-calendar-pro)",
+      "approach": "restyle Bootstrap's Datepicker calendar if it can match shadcn's; otherwise CSS + markup with a recommended behaviour library"
     },
     {
       "name": "chart",
@@ -585,8 +585,8 @@
       "batch": null,
       "status": "planned",
       "release": "1.1.0",
-      "bootstrap": "Calendar + Popover",
-      "approach": "depends on Calendar and Popover"
+      "bootstrap": "Bootstrap 6 Datepicker (`data-bs-toggle=\"datepicker\"`), or Calendar + Popover",
+      "approach": "input + calendar popup; depends on Calendar and Popover"
     },
     {
       "name": "resizable",
@@ -606,7 +606,7 @@
       "status": "planned",
       "release": "1.x",
       "bootstrap": "to be decided",
-      "approach": "Read its purpose in the shadcn source first"
+      "approach": "To be decided once the shadcn component is reviewed"
     },
     {
       "name": "bubble",
@@ -616,7 +616,7 @@
       "status": "planned",
       "release": "1.x",
       "bootstrap": "to be decided",
-      "approach": "Read its purpose in the shadcn source first"
+      "approach": "To be decided once the shadcn component is reviewed"
     },
     {
       "name": "marker",
@@ -626,7 +626,7 @@
       "status": "planned",
       "release": "1.x",
       "bootstrap": "to be decided",
-      "approach": "Read its purpose in the shadcn source first"
+      "approach": "To be decided once the shadcn component is reviewed"
     },
     {
       "name": "message",
@@ -636,7 +636,7 @@
       "status": "planned",
       "release": "1.x",
       "bootstrap": "to be decided",
-      "approach": "Read its purpose in the shadcn source first"
+      "approach": "To be decided once the shadcn component is reviewed"
     },
     {
       "name": "message-scroller",
@@ -646,7 +646,7 @@
       "status": "planned",
       "release": "1.x",
       "bootstrap": "to be decided",
-      "approach": "Read its purpose in the shadcn source first"
+      "approach": "To be decided once the shadcn component is reviewed"
     },
     {
       "name": "questionnaire",
@@ -656,7 +656,7 @@
       "status": "planned",
       "release": "1.x",
       "bootstrap": "to be decided",
-      "approach": "Read its purpose in the shadcn source first"
+      "approach": "To be decided once the shadcn component is reviewed"
     },
     {
       "name": "trace",
@@ -666,7 +666,7 @@
       "status": "planned",
       "release": "1.x",
       "bootstrap": "to be decided",
-      "approach": "Read its purpose in the shadcn source first"
+      "approach": "To be decided once the shadcn component is reviewed"
     }
   ]
 }

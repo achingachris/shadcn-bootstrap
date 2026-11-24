@@ -8,8 +8,9 @@ import Example from "../../../components/Example.astro";
 import Terminal from "../../../components/Terminal.astro";
 import CodeBlock from "../../../components/CodeBlock.astro";
 import { installCommand, installOutput, addCommand, demoHtml, jsDemoHtml, modeToggleHtml, angular } from "../../../lib/framework-snippets";
+import { CLI_VERSION } from "../../../lib/build-info";
 
-The CLI copies standalone components and directives into `src/app/ui/`. Following Angular conventions (and spartan/ui, the Angular shadcn port), native elements get a directive, `<button sbButton variant="outline">` and `<input sbInput>`, so forms and accessibility work as usual. Composite parts are elements: `<sb-card>`, `<sb-card-header>`, `<sb-switch>`. Everything renders Bootstrap 6 classes, styled by shadcn-bootstrap's CSS.
+The CLI (planned for {CLI_VERSION}) will copy standalone components and directives into `src/app/ui/`. Following Angular conventions (and spartan/ui, the Angular shadcn port), native elements get a directive, `<button sbButton variant="outline">` and `<input sbInput>`, so forms and accessibility work as usual. Composite parts are elements: `<sb-card>`, `<sb-card-header>`, `<sb-switch>`. Everything renders Bootstrap 6 classes, styled by shadcn-bootstrap's CSS.
 
 ## Install
 
@@ -23,7 +24,7 @@ The CLI copies standalone components and directives into `src/app/ui/`. Followin
 
 ## Add the CSS
 
-List Bootstrap first, then shadcn-bootstrap's files, in the build target's `styles`. This is config, so it has no output of its own; the next sections show the result.
+List Bootstrap first, then shadcn-bootstrap's files, in the build target's `styles`.
 
 <CodeBlock lang="json" label="angular.json (excerpt)" code={angular.styles} />
 

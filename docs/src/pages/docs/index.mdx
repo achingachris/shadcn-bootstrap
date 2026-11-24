@@ -5,12 +5,13 @@ description: The shadcn/ui look and "own your code" workflow for Bootstrap 6. Un
 ---
 import Example from "../../components/Example.astro";
 import { catalog } from "../../lib/catalog";
+import { CLI_VERSION } from "../../lib/build-info";
 
 export const builtCount = catalog.components.filter((c) => c.status === "built").length;
 
-shadcn-bootstrap gives Bootstrap 6 projects the [shadcn/ui](https://ui.shadcn.com) look. Bootstrap stays stock and loads from its CDN. shadcn-bootstrap adds CSS on top, and a CLI copies that CSS into your project so you can edit it.
+shadcn-bootstrap gives Bootstrap 6 projects the [shadcn/ui](https://ui.shadcn.com) look. Bootstrap stays stock, loaded from its CDN or npm. shadcn-bootstrap adds CSS on top, and a CLI (planned for {CLI_VERSION}) will copy that CSS into your project so you can edit it.
 
-It's built for **React, Next.js, Angular and Vue**. Like shadcn/ui, you get components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that a CLI copies into your project, so you own and edit them. Underneath, each component renders Bootstrap 6 classes, so plain HTML projects can use the same CSS with Bootstrap markup.
+It's built for **React, Next.js, Angular and Vue**. Like shadcn/ui, you get components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that you copy into your project (by hand today, with the CLI from {CLI_VERSION}), so you own and edit them. Underneath, each component renders Bootstrap 6 classes, so plain HTML projects can use the same CSS with Bootstrap markup.
 
 > **Unofficial community port.** shadcn-bootstrap is not affiliated with or endorsed by shadcn. shadcn/ui is MIT licensed; its notice ships in this project's LICENSE.
 
@@ -29,7 +30,7 @@ export const sample = `<div class="d-flex flex-wrap gap-2 align-items-center">
 <Example code={sample} base="none" title="Stock Bootstrap 6" minHeight="8rem" />
 <Example code={sample} title="With shadcn-bootstrap" minHeight="8rem" frameworks />
 
-Code examples on this site have four tabs. **React / Next.js**, **Vue** and **Angular** show shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that you copy into your project with the CLI. **HTML** shows the plain Bootstrap markup for projects without a framework. Your choice applies to every example.
+Component examples on this site have four tabs. **React / Next.js**, **Vue** and **Angular** show shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that you copy into your project (by hand today, with the CLI from {CLI_VERSION}). **HTML** shows the plain Bootstrap markup for projects without a framework. Your choice applies to every example.
 
 ## How it works
 
@@ -52,7 +53,7 @@ One exception: Bootstrap 6 alpha.1 emits its `:root` tokens outside any layer, a
 
 ## Why components on top of Bootstrap
 
-shadcn/ui's components wrap Radix, which supplies the behaviour. Here, Bootstrap 6 supplies the behaviour for every framework through its JavaScript and `data-bs-*` attributes. So the components stay small: they map props like `variant="outline"` to Bootstrap classes, and the CSS does the rest. One CSS package serves React, Next.js, Angular, Vue and plain HTML alike.
+shadcn/ui's components wrap Radix, which supplies the behaviour. Here, Bootstrap 6 supplies the behaviour for every framework through its JavaScript and `data-bs-*` attributes. So the components stay small: they mostly map props like `variant="outline"` to Bootstrap classes and add only the state a framework needs (controlled values, ids). Bootstrap's JavaScript and the CSS do the rest. One CSS package serves React, Next.js, Angular, Vue and plain HTML alike.
 
 ## Next steps
 

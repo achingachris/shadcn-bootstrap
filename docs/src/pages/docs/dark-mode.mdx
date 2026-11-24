@@ -32,9 +32,11 @@ export const toggle = `<button type="button" class="btn btn-outline" id="mode-to
 <script>
   const root = document.documentElement;
   document.getElementById("mode-toggle").addEventListener("click", () => {
-    const dark = root.getAttribute("data-bs-theme") !== "dark";
-    root.setAttribute("data-bs-theme", dark ? "dark" : "light");
-    try { localStorage.setItem("color-mode", dark ? "dark" : "light"); } catch {}
+    const current = root.getAttribute("data-bs-theme") ??
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-bs-theme", next);
+    try { localStorage.setItem("color-mode", next); } catch {}
   });
 </script>`;
 

@@ -1,10 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import Example from "../components/Example.astro";
-import { catalog } from "../lib/catalog";
+import { catalog, isReleased } from "../lib/catalog";
 import { bootstrap, shadcnBootstrapCdn, VERSION } from "../lib/build-info";
 
 const built = catalog.components.filter((c) => c.status === "built").length;
+const released = catalog.components.filter((c) => isReleased(c, VERSION)).length;
 const quickstart = `<!doctype html>
 <html lang="en">
 <head>
@@ -35,7 +36,7 @@ const quickstart = `<!doctype html>
 <Base title="shadcn-bootstrap">
   <main id="main" class="docs-container landing">
     <section class="landing-hero">
-      <span class="badge badge-outline">Bootstrap {bootstrap.version} · {built} of {catalog.components.length} components built</span>
+      <span class="badge badge-outline">Bootstrap {bootstrap.version} · {built} of {catalog.components.length} components built, {released} released</span>
       <h1>The shadcn/ui look for Bootstrap 6.</h1>
       <p class="docs-lead">
         shadcn-style components for React, Next.js, Angular and Vue, built on Bootstrap 6.

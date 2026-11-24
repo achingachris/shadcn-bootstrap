@@ -7,8 +7,9 @@ description: Use shadcn-bootstrap components in a React app built with Vite.
 import Example from "../../../components/Example.astro";
 import Terminal from "../../../components/Terminal.astro";
 import { installCommand, installOutput, addCommand, demoHtml, jsDemoHtml, modeToggleHtml, react } from "../../../lib/framework-snippets";
+import { CLI_VERSION } from "../../../lib/build-info";
 
-The CLI copies components into `src/components/ui/` and you use them like shadcn/ui: `<Button variant="outline">`, `<Card>`, `<CardHeader>`. They render Bootstrap 6 classes, styled by shadcn-bootstrap's CSS. This guide uses Vite; for server rendering, see [Next.js](/docs/frameworks/next/).
+The CLI (planned for {CLI_VERSION}) will copy components into `src/components/ui/`, and you use them like shadcn/ui: `<Button variant="outline">`, `<Card>`, `<CardHeader>`. They render Bootstrap 6 classes, styled by shadcn-bootstrap's CSS. This guide uses Vite; for server rendering, see [Next.js](/docs/frameworks/next/).
 
 ## Install
 

@@ -52,12 +52,12 @@ export const cdnPage = `<!doctype html>
 
 <Example code={cdnPage} document title="index.html" minHeight="8rem" />
 
-The bundle contains tokens, bridge and every built component. Keep the version in the URL so an update never changes your page unannounced; jsDelivr's [package page](https://www.jsdelivr.com/package/npm/shadcn-bootstrap) gives an SRI hash for each file.
+The bundle contains tokens, bridge and every component released in that version. Keep the version in the URL so an update never changes your page unannounced; jsDelivr's [package page](https://www.jsdelivr.com/package/npm/shadcn-bootstrap) gives an SRI hash for each file.
 
 ## npm
 
 <Terminal
-  command={`npm install bootstrap@${bootstrap.version} shadcn-bootstrap`}
+  command={`npm install --save-exact bootstrap@${bootstrap.version} shadcn-bootstrap@${VERSION}`}
   output={installOutput}
 />
 
@@ -78,7 +78,7 @@ export const importCss = `@import "bootstrap/dist/css/bootstrap.css";
 
 ## CLI
 
-The CLI copies files into your project instead of linking a bundle, so you can edit them: CSS for every project, plus React, Vue or Angular components in framework projects. It's the shadcn workflow, and it arrives in {CLI_VERSION}. Until then, the same files ship in the npm package under `node_modules/shadcn-bootstrap/dist/registry/<name>/` (CSS, plus `react/`, `vue/` and `angular/` folders) for you to copy by hand. In a plain HTML project the CLI will look like this:
+The CLI will copy files into your project instead of linking a bundle, so you can edit them: CSS for every project, plus React, Vue or Angular components in framework projects. It's the shadcn workflow, planned for {CLI_VERSION}. Until then, every component released in the version you installed is in the npm package under `node_modules/shadcn-bootstrap/dist/registry/<name>/` (CSS, plus `react/`, `vue/` and `angular/` folders) for you to copy by hand. The React and Vue components import `cn` from `@/lib/utils`, so also copy `node_modules/shadcn-bootstrap/dist/registry/lib/utils.ts` to `lib/utils.ts` in your project. In a plain HTML project the CLI will look like this:
 
 <Terminal
   command="npx shadcn-bootstrap init"

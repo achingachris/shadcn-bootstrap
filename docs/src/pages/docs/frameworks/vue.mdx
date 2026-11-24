@@ -8,8 +8,9 @@ import Example from "../../../components/Example.astro";
 import Terminal from "../../../components/Terminal.astro";
 import CodeBlock from "../../../components/CodeBlock.astro";
 import { installCommand, installOutput, addCommand, demoHtml, jsDemoHtml, modeToggleHtml, vue } from "../../../lib/framework-snippets";
+import { CLI_VERSION } from "../../../lib/build-info";
 
-The CLI copies single-file components into `src/components/ui/<name>/` and you use them like shadcn-vue: `<Button variant="outline">`, `<Card>`, `v-model` on `<Input>`, `<Checkbox>` and `<Switch>`. They render Bootstrap 6 classes, styled by shadcn-bootstrap's CSS.
+The CLI (planned for {CLI_VERSION}) will copy single-file components into `src/components/ui/<name>/`, and you use them like shadcn-vue: `<Button variant="outline">`, `<Card>`, `v-model` on `<Input>`, `<Checkbox>` and `<Switch>`. They render Bootstrap 6 classes, styled by shadcn-bootstrap's CSS.
 
 ## Install
 
@@ -41,7 +42,7 @@ Every component page shows its examples in the **Vue** tab.
 
 ## Nuxt
 
-`init` detects Nuxt and puts the CSS in `assets/css/`. Register it in `nuxt.config.ts`, Bootstrap first. This is config, so it has no output of its own:
+`init` detects Nuxt and puts the CSS in `assets/css/`. Register it in `nuxt.config.ts`, Bootstrap first:
 
 <CodeBlock lang="ts" label="nuxt.config.ts" code={vue.nuxtConfig} />
 
