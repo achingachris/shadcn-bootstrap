@@ -423,7 +423,7 @@
       "title": "Dropdown Menu",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.menu`",
       "approach": "items, shortcuts, checks, sub-menus, separators"
@@ -433,7 +433,7 @@
       "title": "Context Menu",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.menu` on `contextmenu`",
       "approach": "trigger docs + tiny helper snippet"
@@ -443,9 +443,9 @@
       "title": "Menubar",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`.navbar` + `.menu`",
+      "bootstrap": "`.menu` (Bootstrap Menu)",
       "approach": "bar with triggers"
     },
     {
@@ -453,7 +453,7 @@
       "title": "Navigation Menu",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.nav` + `.menu`",
       "approach": "mega-menu panels"
@@ -463,19 +463,19 @@
       "title": "Select",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`.menu` / `.combobox`",
-      "approach": "trigger styled like Input"
+      "bootstrap": "`.combobox` (Bootstrap Combobox, no search)",
+      "approach": "trigger styled like Input, check marks, form value"
     },
     {
       "name": "combobox",
       "title": "Combobox",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`.combobox`",
+      "bootstrap": "`.combobox` (Bootstrap Combobox)",
       "approach": "search input, empty state"
     },
     {
@@ -483,20 +483,20 @@
       "title": "Tabs",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`.nav-tabs` + `.tab-content`",
-      "approach": "muted pill list (shadcn style)"
+      "bootstrap": "`.nav` + `.tab-pane` (Bootstrap Tab)",
+      "approach": "muted pill list (shadcn style), line variant, vertical"
     },
     {
       "name": "sidebar",
       "title": "Sidebar",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`.drawer` + `.nav`",
-      "approach": "collapsible, mobile drawer, sidebar tokens"
+      "bootstrap": "`.md:drawer` + Toggler",
+      "approach": "collapsible (offcanvas/icon), mobile drawer, sidebar tokens"
     },
     {
       "name": "accordion",
