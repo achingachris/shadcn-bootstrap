@@ -503,7 +503,7 @@
       "title": "Accordion",
       "tier": 2,
       "batch": 5,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.accordion`, `details`/`summary`",
       "approach": "borderless items, chevron"
@@ -513,7 +513,7 @@
       "title": "Collapsible",
       "tier": 2,
       "batch": 5,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.collapse`",
       "approach": "trigger + content"
@@ -523,7 +523,7 @@
       "title": "Carousel",
       "tier": 2,
       "batch": 5,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.carousel`",
       "approach": "outline prev/next buttons"
@@ -533,9 +533,9 @@
       "title": "Input OTP",
       "tier": 2,
       "batch": 5,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`.otp`, `.otp-slot`",
+      "bootstrap": "`.otp`, `.otp-input` (Bootstrap OtpInput)",
       "approach": "joined slots, separator"
     },
     {
