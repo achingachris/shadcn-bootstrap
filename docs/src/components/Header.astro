@@ -15,7 +15,7 @@ const active = (href: string) => (href === "/docs/" ? path === "/docs/" || (path
     </button>
     <a href="/" class="docs-logo">
       <img src="/favicon.svg" alt="" width="24" height="24">
-      <span>shadcn-bootstrap</span>
+      <span class="docs-logo-text">shadcn-bootstrap</span>
     </a>
     <nav class="docs-header-nav d-none md:d-flex" aria-label="Main">
       {links.map((l) => <a href={l.href} aria-current={active(l.href) ? "page" : undefined}>{l.label}</a>)}
