@@ -343,7 +343,7 @@
       "title": "Dialog",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.dialog`",
       "approach": "overlay, centered content, header/footer, close"
@@ -353,7 +353,7 @@
       "title": "Alert Dialog",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.dialog` (static)",
       "approach": "no dismiss on backdrop, action/cancel footer"
@@ -363,7 +363,7 @@
       "title": "Drawer",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.drawer-bottom`",
       "approach": "handle bar, rounded top"
@@ -373,7 +373,7 @@
       "title": "Sheet",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
       "bootstrap": "`.drawer-start/end/top/bottom`",
       "approach": "side sheets, widths"
@@ -383,40 +383,40 @@
       "title": "Popover",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`.popover`",
-      "approach": "popover tokens, shadow, arrow off"
+      "bootstrap": "native `popover` + CSS anchor positioning, `.popover` look",
+      "approach": "rich content from markup, popover tokens, no arrow"
     },
     {
       "name": "hover-card",
       "title": "Hover Card",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`.popover` + hover trigger",
-      "approach": "delay settings documented"
+      "bootstrap": "`.popover` look, CSS `:hover`/`:focus-within`",
+      "approach": "open/close delays as transition delays"
     },
     {
       "name": "tooltip",
       "title": "Tooltip",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`.tooltip`",
-      "approach": "primary bg, small text"
+      "bootstrap": "`.tooltip` (Bootstrap Tooltip)",
+      "approach": "foreground bg, small text, arrow"
     },
     {
       "name": "toast",
       "title": "Toast",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
+      "status": "built",
       "release": "1.0.0",
-      "bootstrap": "`.toast`",
-      "approach": "Sonner-like stack, variants (JS queue is an open decision)"
+      "bootstrap": "`.toast`, `.toast-container`",
+      "approach": "Sonner-like stack and rich colors (JS queue is an open decision)"
     },
     {
       "name": "dropdown-menu",
