@@ -125,7 +125,9 @@
   --bs-danger-base: var(--destructive);
   --bs-danger-fg: var(--destructive);
   --bs-danger-fg-emphasis: color-mix(in oklch, var(--destructive) 80%, var(--foreground));
-  --bs-danger-bg: var(--destructive);
+  // Solid destructive fills (buttons, badges) are dimmed in dark mode, as shadcn's
+  // dark:bg-destructive/60, so white text keeps its contrast.
+  --bs-danger-bg: light-dark(var(--destructive), color-mix(in oklch, var(--destructive) 60%, transparent));
   --bs-danger-bg-subtle: color-mix(in oklch, var(--destructive) 10%, var(--background));
   --bs-danger-bg-muted: color-mix(in oklch, var(--destructive) 20%, var(--background));
   --bs-danger-border: color-mix(in oklch, var(--destructive) 40%, var(--background));
