@@ -1,4 +1,5 @@
 // Build-time helpers (run in Node while Astro renders pages).
+import { installContextMenuHelper } from "./context-menu-helper";
 import * as sass from "sass";
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -82,7 +83,10 @@ export interface FrameOptions {
 
 /** Builds an iframe srcdoc: Bootstrap 6 from the CDN + local shadcn-bootstrap CSS + the snippet. */
 export function frameDoc({ html, css = "", base = "bundle", depsCss = "", document = false, theme, js = false }: FrameOptions): string {
-  const bsJs = js ? `<script type="module" src="${bootstrap.js.src}" integrity="${bootstrap.js.integrity}" crossorigin="anonymous"></script>` : "";
+  const bsJs = js
+    ? `<script type="module" src="${bootstrap.js.src}" integrity="${bootstrap.js.integrity}" crossorigin="anonymous"></script>` +
+      `<script>(${installContextMenuHelper.toString()})(document)</script>`
+    : "";
   const baseCss = base === "bundle" ? bundleCss() : base === "bridge" ? `${tokensCss()}\n${bridgeCss()}` : "";
   const local = [baseCss, depsCss].filter(Boolean).join("\n");
   const frameCss = `<style>html,body{background:transparent}body{margin:0;padding:2.5rem 1.5rem;display:flex;align-items:center;justify-content:center;min-height:100vh;box-sizing:border-box}body>*{max-width:100%}</style>`;

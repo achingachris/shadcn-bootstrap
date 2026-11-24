@@ -45,6 +45,7 @@ const depsCss = [...deps, ...extras].map((d) => componentCss(d)).join("\n");
 const fileList = (names: string[]) => names.map((n) => `<code>${n}.css</code>`).join(", ");
 const md = (s: string) => s.replace(/`([^`]+)`/g, "<code>$1</code>");
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const INBOX_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>';
 
 // Component source files, read from the registry, grouped by framework.
 const sources = (fw: "react" | "vue" | "angular") =>
@@ -62,7 +63,19 @@ const variantHtml = (classes: string, name: string) =>
   : entry.name === "badge" ? `<span class="${classes}">${cap(name)}</span>`
   : entry.name === "alert" ? `<div class="${classes}"><div class="alert-title">${cap(name)}</div></div>`
   : entry.name === "toggle" ? `<button type="button" class="${classes}" data-bs-toggle="button" aria-pressed="false">${cap(name)}</button>`
+  : entry.name === "item" ? `<div class="${classes}"><div class="item-content"><div class="item-title">${cap(name)}</div></div></div>`
+  : entry.name === "toast" ? `<div class="${classes}" role="status"><div class="toast-title">${cap(name)}</div></div>`
+  : entry.name === "dropdown-menu" ? `<button type="button" class="${classes}" role="menuitem">${cap(name)}</button>`
+  : entry.name === "code-block" ? `<div class="${classes}"><pre class="code-block-content"><code class="code-block-code"><span class="code-block-line">${cap(name)}</span></code></pre></div>`
+  : entry.name === "empty" ? `<div class="${classes}">${INBOX_ICON}</div>`
   : "";
+// Output cell: some variants need their container to be visible (a menu item needs an open menu).
+const variantOutput = (html: string) =>
+  entry.name === "alert" ? html.replace('class="', 'class="py-2 ')
+  : entry.name === "dropdown-menu" ? `<div class="menu show" role="menu" style="position: static">${html}</div>`
+  : html;
+/** The component's opening tag in usage (the table shows the prop, not the content). */
+const openingTag = (code: string) => code.match(/^<[^>]+>/)?.[0] ?? code;
 
 const headings = built
   ? [
@@ -114,10 +127,10 @@ const headings = built
                   const html = variantHtml(v.classes, v.name);
                   return (
                     <tr>
-                      <td><code>{usageOnly(html, "react").replace(/>[^<]*<\/[^>]+>$/, ">").replace(/<div className="alert-title">.*$/, "")}</code></td>
-                      <td><code>{usageOnly(html, "angular").replace(/>[^<]*<\/[^>]+>$/, ">").replace(/<sb-alert-title>.*$/, "")}</code></td>
+                      <td><code>{openingTag(usageOnly(html, "react"))}</code></td>
+                      <td><code>{openingTag(usageOnly(html, "angular"))}</code></td>
                       <td><code>{v.classes}</code></td>
-                      <td set:html={entry.name === "alert" ? html.replace('class="', 'class="py-2 ') : html} />
+                      <td set:html={variantOutput(html)} />
                     </tr>
                   );
                 })}
