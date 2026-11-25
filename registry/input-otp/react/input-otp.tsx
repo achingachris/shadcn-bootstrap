@@ -87,17 +87,17 @@ function InputOTP({
   React.useEffect(() => {
     const el = root.current;
     if (!el) return;
-    let cancelled = false;
+    let canceled = false;
     const onInput = (event: Event) => handlers.current.onChange?.((event as BootstrapOtpEvent).value);
     const onDone = (event: Event) => handlers.current.onComplete?.((event as BootstrapOtpEvent).value);
     el.addEventListener("input.bs.otpInput", onInput);
     el.addEventListener("complete.bs.otpInput", onDone);
     import("bootstrap").then(({ OtpInput }) => {
-      if (cancelled) return;
+      if (canceled) return;
       instance.current = OtpInput.getOrCreateInstance(el);
     });
     return () => {
-      cancelled = true;
+      canceled = true;
       el.removeEventListener("input.bs.otpInput", onInput);
       el.removeEventListener("complete.bs.otpInput", onDone);
       instance.current?.dispose();

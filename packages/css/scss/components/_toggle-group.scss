@@ -24,7 +24,7 @@
       flex: 0 0 auto;
     }
 
-    // Keep the focused item's ring above its neighbours.
+    // Keep the focused item's ring above its neighbors.
     > .toggle:has(input:focus-visible) {
       z-index: 3;
     }

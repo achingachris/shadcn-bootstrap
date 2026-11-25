@@ -1,6 +1,6 @@
 import { Component, Directive, booleanAttribute, inject, input, model } from "@angular/core";
 
-// Bootstrap 6's menu.js does the behaviour (open/close, positioning, arrow keys, Escape,
+// Bootstrap 6's menu.js does the behavior (open/close, positioning, arrow keys, Escape,
 // sub-menus) from data-bs-toggle="menu". Items must be direct children of the content
 // (or sub-content): Bootstrap's keyboard navigation only looks there, so there is no
 // group element; wrap a radio group in <ng-container>.

@@ -23,7 +23,7 @@ Like shadcn/ui, you get components with the same structure and props, copied int
 </Card>
 ```
 
-React and Next.js get `.tsx` components, Vue gets single-file components, Angular gets standalone components and directives (`<button sbButton variant="outline">`). They render Bootstrap 6 classes, Bootstrap's JavaScript supplies behaviour through `data-bs-*` attributes, and shadcn-bootstrap's CSS supplies the look. Plain HTML projects skip the components and write the Bootstrap markup directly.
+React and Next.js get `.tsx` components, Vue gets single-file components, Angular gets standalone components and directives (`<button sbButton variant="outline">`). They render Bootstrap 6 classes, Bootstrap's JavaScript supplies behavior through `data-bs-*` attributes, and shadcn-bootstrap's CSS supplies the look. Plain HTML projects skip the components and write the Bootstrap markup directly.
 
 The CSS comes in three layers on top of stock Bootstrap:
 

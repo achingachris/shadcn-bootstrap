@@ -68,7 +68,7 @@ function Collapsible({ className, open, defaultOpen = false, onOpenChange, disab
 }
 
 type CollapsibleTriggerProps = React.ComponentProps<"button"> & {
-  /** Put the trigger behaviour on the single child element (e.g. a <Button>) instead of a <button>. */
+  /** Put the trigger behavior on the single child element (e.g. a <Button>) instead of a <button>. */
   asChild?: boolean;
 };
 

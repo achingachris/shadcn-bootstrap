@@ -3,7 +3,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-// Bootstrap 6's menu.js does the behaviour (open/close, positioning, arrow keys,
+// Bootstrap 6's menu.js does the behavior (open/close, positioning, arrow keys,
 // Escape, sub-menus) from the data-bs-toggle="menu" attribute. Load Bootstrap's JS
 // on the client. Placement and offset are Bootstrap options on the trigger:
 // <DropdownMenuTrigger data-bs-placement="bottom-end" data-bs-offset="0,4">.

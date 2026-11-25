@@ -7,7 +7,7 @@ Guidance for coding agents working in this repository. Humans should start with 
 shadcn-bootstrap is an **unofficial community port** of shadcn/ui for **Bootstrap 6** (`6.0.0-alpha.1`). It ships:
 
 1. **CSS**: shadcn tokens, a bridge onto Bootstrap's `--bs-*` variables, and one CSS file per component.
-2. **Components**: shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) for React/Next.js, Vue and Angular. They render Bootstrap classes; the CSS does the styling and Bootstrap's own JavaScript (`data-bs-*`) does the behaviour.
+2. **Components**: shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) for React/Next.js, Vue and Angular. They render Bootstrap classes; the CSS does the styling and Bootstrap's own JavaScript (`data-bs-*`) does the behavior.
 3. **A registry** (on npm/jsDelivr) that a future CLI copies into users' projects, shadcn-style. Users own the copied files.
 
 Plain HTML projects skip the components and write Bootstrap markup directly. The primary audience is React, Next.js, Angular and Vue.
@@ -76,7 +76,7 @@ dist/                              Build output (gitignored, published to npm)
 
 ### Components
 
-- Keep them thin: map props to Bootstrap classes; no behaviour. Every framework must render the same classes so one CSS file serves all of them.
+- Keep them thin: map props to Bootstrap classes; no behavior. Every framework must render the same classes so one CSS file serves all of them.
 - APIs match shadcn: React has `variant`, `size`, `asChild`, `buttonVariants()`, `data-slot`, React 19 ref-as-prop (no `forwardRef`). Vue uses `<script setup>` SFCs, `as` instead of `asChild`, `v-model` and `default-checked` on form controls. Angular uses standalone, signal inputs, an `sb` prefix, directives on native elements (`<button sbButton>`, `<input sbInput>`) and elements for composites (`<sb-card>`, `<sb-switch>`).
 - React and Vue import `cn` from `@/lib/utils`.
 
@@ -85,7 +85,7 @@ dist/                              Build output (gitignored, published to npm)
 - **Every snippet shows its output.** Use `<Example>` (rendered output above the code) for HTML/CSS/JSX/Vue and `<Terminal>` (output below) for commands. A bare ` ```html `, `css`, `scss`, `jsx`, `tsx`, `vue` or shell fence in an `.mdx` page fails the build (Vite plugin in `docs/astro.config.mjs`). `<CodeBlock>` on its own is only for config files that render nothing (`components.json`, `angular.json`).
 - Component examples get React / Vue / Angular / HTML tabs from `<Example frameworks>`. Those versions are generated from the HTML by `docs/src/lib/frameworks.ts`; teach its `map()` any new markup instead of hand-writing framework code.
 - **MDX strips leading spaces from multi-line strings inside indented JSX attributes.** Put multi-line snippets in an `export const` at column 0 or a TypeScript module (see `docs/src/lib/framework-snippets.ts`), never inline in an attribute.
-- CLI output in the docs is the designed behaviour (the CLI isn't built yet); keep `planned` on those `<Terminal>`s.
+- CLI output in the docs is the designed behavior (the CLI isn't built yet); keep `planned` on those `<Terminal>`s.
 - Don't mention or link `agents/` or the implementation plan from the README or the docs site.
 - **Never hard-code the package version in the docs.** Use `VERSION` from `docs/src/lib/build-info.ts` (read from `package.json`, which release-please bumps) for npm and CDN URLs, and `CLI_VERSION` for anything about the planned CLI. The docs then follow each release with no edits.
 

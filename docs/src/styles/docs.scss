@@ -570,8 +570,8 @@
     color: light-dark(var(--shiki-light), var(--shiki-dark));
   }
 
-  // github-light-default's comment grey (#6E7781) is 4.3:1 on the code background;
-  // GitHub's muted text grey keeps comments readable (WCAG AA, 4.5:1).
+  // github-light-default's comment gray (#6E7781) is 4.3:1 on the code background;
+  // GitHub's muted text gray keeps comments readable (WCAG AA, 4.5:1).
   .astro-code span[style*="--shiki-light:#6E7781"] {
     color: light-dark(#57606a, var(--shiki-dark));
   }
@@ -723,7 +723,7 @@
       font-weight: 500;
     }
 
-    // The Bootstrap base line (not the status badge, which keeps its own colours).
+    // The Bootstrap base line (not the status badge, which keeps its own colors).
     > span:not(.badge) {
       font-size: 0.8125rem;
       color: var(--muted-foreground);

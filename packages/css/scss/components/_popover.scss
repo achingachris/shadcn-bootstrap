@@ -13,7 +13,7 @@
 //
 // The browser opens and closes it (top layer, light dismiss, Escape). CSS anchor positioning
 // places it: the trigger directly before an open popover becomes its anchor. Without anchor
-// positioning the popover shows centred in the viewport.
+// positioning the popover shows centered in the viewport.
 //
 // Popovers Bootstrap's JS builds (data-bs-toggle="popover", text from data-bs-title /
 // data-bs-content) get the same look: the header is the title, the body the description.

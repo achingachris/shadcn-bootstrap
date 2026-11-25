@@ -47,14 +47,14 @@ function Carousel({ className, id, opts, autoplay, setApi, ref, ...props }: Caro
   // Bootstrap's JS is ESM and reads `document`, so it loads on the client, after mount.
   React.useEffect(() => {
     let instance: BootstrapCarousel | undefined;
-    let cancelled = false;
+    let canceled = false;
     import("bootstrap").then(({ Carousel }) => {
-      if (cancelled || !root.current) return;
+      if (canceled || !root.current) return;
       instance = Carousel.getOrCreateInstance(root.current);
       setApiRef.current?.(instance);
     });
     return () => {
-      cancelled = true;
+      canceled = true;
       instance?.dispose();
     };
   }, []);

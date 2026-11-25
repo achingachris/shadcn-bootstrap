@@ -546,7 +546,7 @@
       "status": "planned",
       "release": "1.1.0",
       "bootstrap": "Bootstrap 6 Datepicker (`_datepicker.scss`, `datepicker.ts`, built on vanilla-calendar-pro)",
-      "approach": "restyle Bootstrap's Datepicker calendar if it can match shadcn's; otherwise CSS + markup with a recommended behaviour library"
+      "approach": "restyle Bootstrap's Datepicker calendar if it can match shadcn's; otherwise CSS + markup with a recommended behavior library"
     },
     {
       "name": "chart",
@@ -576,7 +576,7 @@
       "status": "planned",
       "release": "1.1.0",
       "bootstrap": "`.table` + sorting/filtering JS",
-      "approach": "CSS on Table; recommend a table behaviour library"
+      "approach": "CSS on Table; recommend a table behavior library"
     },
     {
       "name": "date-picker",

@@ -38,7 +38,7 @@
     }
   }
 
-  // Inside a tooltip (dark surface): a translucent key on the tooltip's colours.
+  // Inside a tooltip (dark surface): a translucent key on the tooltip's colors.
   .tooltip .kbd {
     --bs-kbd-color: var(--background);
     --bs-kbd-bg: color-mix(in oklch, var(--background) 20%, transparent);

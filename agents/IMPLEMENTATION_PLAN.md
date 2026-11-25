@@ -12,7 +12,7 @@ This is the working plan for building shadcn-bootstrap. It turns the Build & Rel
 
 Give Bootstrap 6 projects the shadcn/ui look and the shadcn "own your code" workflow. shadcn-bootstrap adds design tokens, a bridge onto Bootstrap's `--bs-*` variables, per-component CSS, and shadcn-style components, all copied into your project by a CLI.
 
-**Primary audience: React, Next.js, Angular and Vue apps.** They get components with shadcn's structure and props (`<Button variant="outline" size="sm">`, `<Card>`, `<CardHeader>`, `<CardTitle>`…) that render Bootstrap 6 classes. Bootstrap's own JavaScript (`data-bs-*` attributes, delegated on `document`) supplies behaviour in every framework. **Plain HTML projects** keep the Bootstrap markup and use the same CSS.
+**Primary audience: React, Next.js, Angular and Vue apps.** They get components with shadcn's structure and props (`<Button variant="outline" size="sm">`, `<Card>`, `<CardHeader>`, `<CardTitle>`…) that render Bootstrap 6 classes. Bootstrap's own JavaScript (`data-bs-*` attributes, delegated on `document`) supplies behavior in every framework. **Plain HTML projects** keep the Bootstrap markup and use the same CSS.
 
 **v1.0 ships** tokens + bridge, Tiers 1 and 2 (53 of shadcn's 66 components) as CSS plus React, Vue and Angular components, the registry on npm/jsDelivr, the `init` / `add` / `diff` / `list` CLI with framework detection, a precompiled CSS bundle, setup guides for Next.js, React (Vite), Vue (Vite, Nuxt) and Angular, and this docs site with a theme generator.
 
@@ -200,10 +200,10 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1–5 comp
 
 | | Batch | Component | Bootstrap 6 base | Approach | Release |
 | --- | --- | --- | --- | --- | --- |
-| ⬜ | – | Calendar | Bootstrap 6 Datepicker (`_datepicker.scss`, `datepicker.ts`, built on vanilla-calendar-pro) | restyle Bootstrap's Datepicker calendar if it can match shadcn's; otherwise CSS + markup with a recommended behaviour library | 1.1.0 |
+| ⬜ | – | Calendar | Bootstrap 6 Datepicker (`_datepicker.scss`, `datepicker.ts`, built on vanilla-calendar-pro) | restyle Bootstrap's Datepicker calendar if it can match shadcn's; otherwise CSS + markup with a recommended behavior library | 1.1.0 |
 | ⬜ | – | Chart | theme tokens for a chart library | `--chart-1…5` tokens mapped onto a chart library's theme | 1.1.0 |
 | ⬜ | – | Command | custom | CSS + markup first; small ESM helper later | 1.1.0 |
-| ⬜ | – | Data Table | `.table` + sorting/filtering JS | CSS on Table; recommend a table behaviour library | 1.1.0 |
+| ⬜ | – | Data Table | `.table` + sorting/filtering JS | CSS on Table; recommend a table behavior library | 1.1.0 |
 | ⬜ | – | Date Picker | Bootstrap 6 Datepicker (`data-bs-toggle="datepicker"`), or Calendar + Popover | input + calendar popup; depends on Calendar and Popover | 1.1.0 |
 | ⬜ | – | Resizable | custom | CSS + markup first; small ESM helper later | 1.1.0 |
 
@@ -231,10 +231,10 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1–5 comp
 | --- | --- |
 | Bootstrap 6 is alpha; tokens, classes and layering can change (alpha.1 already emits `:root` tokens outside its declared `root` layer) | Exact pin, CI on each prerelease, all mappings in `_bridge.scss`, a name-diff script |
 | Browser floor Chrome/Edge 130+, Firefox 132+, Safari 18+ | Same floor, stated in docs; no fallbacks needed for `oklch()`, `color-mix()`, `light-dark()` |
-| Tier 3 needs JS Bootstrap doesn't ship | CSS + markup first, recommend a behaviour library, small ESM helpers later |
+| Tier 3 needs JS Bootstrap doesn't ship | CSS + markup first, recommend a behavior library, small ESM helpers later |
 | Using the "shadcn" name | "Unofficial community port" everywhere, no logo, credit in LICENSE/README, rename if asked |
 | Bootstrap 6 JS touching `document` during server rendering (Next.js, Nuxt, Angular SSR) | Guides load it client-only; CLI prints the client-only pattern for SSR frameworks |
-| Three component implementations per component to maintain | Keep components thin (props → classes, no behaviour), generate docs usage from one HTML source, type-check all three in CI |
+| Three component implementations per component to maintain | Keep components thin (props → classes, no behavior), generate docs usage from one HTML source, type-check all three in CI |
 | Overlap with Shadstrap / Bootwind | Lead with Bootstrap 6 support, first-class React/Next.js/Angular/Vue guides, and the registry + CLI ownership model |
 
 ## v1 launch checklist
