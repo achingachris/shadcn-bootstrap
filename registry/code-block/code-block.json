@@ -26,7 +26,8 @@
       ".btn-text",
       ".btn-icon",
       ".btn-xs"
-    ]
+    ],
+    "js": true
   },
   "files": [
     {

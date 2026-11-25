@@ -19,7 +19,8 @@
       ".btn-outline",
       ".btn-icon",
       ".btn-sm"
-    ]
+    ],
+    "js": true
   },
   "files": [
     {

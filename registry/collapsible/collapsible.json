@@ -10,7 +10,8 @@
       ".show",
       ".collapsible",
       ".collapsible-icon"
-    ]
+    ],
+    "js": true
   },
   "files": [
     {

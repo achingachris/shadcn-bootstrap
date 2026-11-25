@@ -16,7 +16,8 @@
       ".otp-sm",
       ".otp-lg",
       ".is-invalid"
-    ]
+    ],
+    "js": true
   },
   "files": [
     {
