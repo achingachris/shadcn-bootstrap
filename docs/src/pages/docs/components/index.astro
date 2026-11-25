@@ -19,7 +19,7 @@ const headings = tiers.map((t) => ({ depth: 2, slug: `tier-${t}`, text: tierLabe
     const items = catalog.components.filter((c) => c.tier === tier);
     return (
       <>
-        <h2 id={`tier-${tier}`}>{tierLabel(tier)} <span class="text-nowrap fs-6 fw-normal fg-3">({items.filter((c) => c.status === "built").length}/{items.length} built)</span></h2>
+        <h2 id={`tier-${tier}`}>{tierLabel(tier)} <span class="text-nowrap fs-md fw-normal fg-3">({items.filter((c) => c.status === "built").length}/{items.length} built)</span></h2>
         <div class="docs-grid">
           {items.map((c) => (
             <a class="docs-grid-item" href={`/docs/components/${c.name}/`}>

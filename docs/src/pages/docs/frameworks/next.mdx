@@ -29,6 +29,8 @@ Import Bootstrap first, then shadcn-bootstrap's files, in the root layout. Order
 
 <Example title="Output: a page in this layout" label="app/layout.tsx" lang="tsx" code={next.layout} preview={demoHtml} minHeight="20rem" />
 
+These are the files the CLI writes. Until the CLI ships in {CLI_VERSION}, those three files don't exist in your project yet: import the bundle instead, with `import "shadcn-bootstrap";` in their place. It holds the tokens, the bridge and the CSS of every component released in the version you installed.
+
 The inline script applies a saved color mode before the first paint, and `suppressHydrationWarning` stops React from warning that the script changed `<html>`. See [Dark mode](#dark-mode).
 
 ## Load Bootstrap's JavaScript
