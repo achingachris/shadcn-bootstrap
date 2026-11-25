@@ -4,7 +4,7 @@
 
 **Docs:** [shadcn-bootstrap.vercel.app](https://shadcn-bootstrap.vercel.app)
 
-The [shadcn/ui](https://ui.shadcn.com) look and "own your code" workflow for **Bootstrap 6**, in **React, Next.js, Angular and Vue**.
+The [shadcn/ui](https://ui.shadcn.com) look and "own your code" workflow for **Bootstrap 6**, in **React, Next.js, Vue and Angular**.
 
 > **Unofficial community port.** Not affiliated with or endorsed by shadcn. shadcn/ui is MIT licensed and its notice is kept in [LICENSE](LICENSE).
 
@@ -45,8 +45,8 @@ Import Bootstrap's CSS first, then shadcn-bootstrap, once at the app root. Boots
 
 | Framework | CSS | Bootstrap JavaScript |
 | --- | --- | --- |
-| Next.js (App Router) | `app/layout.tsx`: `import "bootstrap/dist/css/bootstrap.min.css"; import "shadcn-bootstrap";` | Client component: `useEffect(() => { import("bootstrap"); }, [])` |
-| React (Vite) | `src/main.tsx`: same two imports | `import "bootstrap";` in `src/main.tsx` |
+| React (Vite) | `src/main.tsx`: `import "bootstrap/dist/css/bootstrap.min.css"; import "shadcn-bootstrap";` | `import "bootstrap";` in `src/main.tsx` |
+| Next.js (App Router) | `app/layout.tsx`: same two imports | Client component: `useEffect(() => { import("bootstrap"); }, [])` |
 | Vue (Vite) | `src/main.ts`: same two imports | `import "bootstrap";` in `src/main.ts` |
 | Nuxt | `nuxt.config.ts`: `css: ["bootstrap/dist/css/bootstrap.min.css", "shadcn-bootstrap"]` | `plugins/bootstrap.client.ts`: `await import("bootstrap")` |
 | Angular | `angular.json` `styles`: Bootstrap's CSS, then `node_modules/shadcn-bootstrap/dist/css/shadcn-bootstrap.min.css` | `afterNextRender(() => import("bootstrap"))` in the root component |

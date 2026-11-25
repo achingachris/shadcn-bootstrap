@@ -10,7 +10,7 @@ shadcn-bootstrap is an **unofficial community port** of shadcn/ui for **Bootstra
 2. **Components**: shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) for React/Next.js, Vue and Angular. They render Bootstrap classes; the CSS does the styling and Bootstrap's own JavaScript (`data-bs-*`) does the behavior.
 3. **A registry** (on npm/jsDelivr) that a future CLI copies into users' projects, shadcn-style. Users own the copied files.
 
-Plain HTML projects skip the components and write Bootstrap markup directly. The primary audience is React, Next.js, Angular and Vue.
+Plain HTML projects skip the components and write Bootstrap markup directly. The primary audience is React, Next.js, Vue and Angular.
 
 The working plan (decisions, phases, status of all 66 components) is [agents/IMPLEMENTATION_PLAN.md](agents/IMPLEMENTATION_PLAN.md). Read it before larger changes.
 
@@ -97,6 +97,12 @@ dist/                              Build output (gitignored, published to npm)
 ### Naming
 
 Say "unofficial community port" wherever the project describes itself. Don't use the shadcn logo or imply endorsement. Keep shadcn's MIT notice in `LICENSE`.
+
+### Writing (docs, README, skills, comments, examples)
+
+- **US spelling**: behavior, color, gray, center, customize, canceled, license.
+- **Framework order**: always React, Next.js, Vue, Angular, then plain HTML (lists, links, tabs, the docs menu). Code tabs read React / Next.js, Vue, Angular, HTML.
+- No em or en dashes in prose.
 
 ## Adding a component
 
