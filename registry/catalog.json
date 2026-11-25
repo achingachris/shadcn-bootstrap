@@ -94,7 +94,7 @@
       "tier": 1,
       "batch": 1,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.form-control`",
       "approach": "`field-sizing: content` auto-grow"
     },
@@ -104,7 +104,7 @@
       "tier": 1,
       "batch": 1,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`select.form-control`",
       "approach": "caret, height parity with Input"
     },
@@ -114,7 +114,7 @@
       "tier": 1,
       "batch": 1,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.radio`",
       "approach": "stacked group layout"
     },
@@ -124,7 +124,7 @@
       "tier": 1,
       "batch": 1,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.form-range`",
       "approach": "track/thumb on shadcn tokens"
     },
@@ -134,7 +134,7 @@
       "tier": 1,
       "batch": 1,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.form-field`, `.form-label`, validation",
       "approach": "field/label/description/error layout, horizontal variant"
     },
@@ -144,7 +144,7 @@
       "tier": 1,
       "batch": 1,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.input-group`",
       "approach": "addons, buttons, icons inside"
     },
@@ -154,7 +154,7 @@
       "tier": 1,
       "batch": 1,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.btn` + `aria-pressed` (`data-bs-toggle=\"button\"`)",
       "approach": "pressed state, outline variant"
     },
@@ -164,7 +164,7 @@
       "tier": 1,
       "batch": 1,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.btn-group` + `.btn-check`",
       "approach": "single/multiple, joined borders"
     },
@@ -174,7 +174,7 @@
       "tier": 1,
       "batch": 1,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.btn-group`",
       "approach": "joined radii, separator, vertical"
     },
@@ -184,7 +184,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.avatar`, `.avatar-stack`",
       "approach": "round, fallback initials, group"
     },
@@ -194,7 +194,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.ratio-*`",
       "approach": "docs + `aspect-ratio` helper"
     },
@@ -204,7 +204,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.breadcrumb`",
       "approach": "separators, ellipsis, muted links"
     },
@@ -214,7 +214,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.pagination`",
       "approach": "ghost/outline buttons, active state"
     },
@@ -224,7 +224,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.progress`",
       "approach": "thin track, primary bar"
     },
@@ -234,7 +234,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "custom `.skeleton` (Bootstrap's `placeholder-pulse` keyframes)",
       "approach": "muted pulse"
     },
@@ -244,7 +244,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.spinner-rotate` on a lucide loader icon",
       "approach": "sizes, inherits color, `role=\"status\"`"
     },
@@ -254,7 +254,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`hr`, `.vr`",
       "approach": "horizontal/vertical, border token"
     },
@@ -264,7 +264,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`kbd` element (custom)",
       "approach": "key cap style, group"
     },
@@ -274,7 +274,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.table`",
       "approach": "header/row/hover/caption/footer"
     },
@@ -284,7 +284,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "custom `.item`",
       "approach": "media/content/actions layout, variants"
     },
@@ -294,7 +294,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "custom `.empty`",
       "approach": "icon/title/description/actions"
     },
@@ -304,7 +304,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "custom `.scroll-area`",
       "approach": "`scrollbar-width` / `scrollbar-color`"
     },
@@ -314,7 +314,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`pre` / `code` (custom `.code-block`)",
       "approach": "header, line numbers, highlighted/diff lines, wrap toggle, copy-button slot"
     },
@@ -324,7 +324,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.prose` + type utilities",
       "approach": "h1 to h4, lead, muted, blockquote, lists, inline code"
     },
@@ -334,7 +334,7 @@
       "tier": 1,
       "batch": 2,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`dir` on a `display: contents` wrapper",
       "approach": "DirectionProvider; logical properties everywhere"
     },
@@ -344,7 +344,7 @@
       "tier": 2,
       "batch": 3,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.dialog`",
       "approach": "overlay, centered content, header/footer, close"
     },
@@ -354,7 +354,7 @@
       "tier": 2,
       "batch": 3,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.dialog` (static)",
       "approach": "no dismiss on backdrop, action/cancel footer"
     },
@@ -364,7 +364,7 @@
       "tier": 2,
       "batch": 3,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.drawer-bottom`",
       "approach": "handle bar, rounded top"
     },
@@ -374,7 +374,7 @@
       "tier": 2,
       "batch": 3,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.drawer-start/end/top/bottom`",
       "approach": "side sheets, widths"
     },
@@ -384,7 +384,7 @@
       "tier": 2,
       "batch": 3,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "native `popover` + CSS anchor positioning, `.popover` look",
       "approach": "rich content from markup, popover tokens, no arrow"
     },
@@ -394,7 +394,7 @@
       "tier": 2,
       "batch": 3,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.popover` look, CSS `:hover`/`:focus-within`",
       "approach": "open/close delays as transition delays"
     },
@@ -404,7 +404,7 @@
       "tier": 2,
       "batch": 3,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.tooltip` (Bootstrap Tooltip)",
       "approach": "foreground bg, small text, arrow"
     },
@@ -414,7 +414,7 @@
       "tier": 2,
       "batch": 3,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.toast`, `.toast-container`",
       "approach": "Sonner-like stack and rich colors (JS queue is an open decision)"
     },
@@ -424,7 +424,7 @@
       "tier": 2,
       "batch": 4,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.menu`",
       "approach": "items, shortcuts, checks, sub-menus, separators"
     },
@@ -434,7 +434,7 @@
       "tier": 2,
       "batch": 4,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.menu` on `contextmenu`",
       "approach": "trigger docs + tiny helper snippet"
     },
@@ -444,7 +444,7 @@
       "tier": 2,
       "batch": 4,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.menu` (Bootstrap Menu)",
       "approach": "bar with triggers"
     },
@@ -454,7 +454,7 @@
       "tier": 2,
       "batch": 4,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.nav` + `.menu`",
       "approach": "mega-menu panels"
     },
@@ -464,7 +464,7 @@
       "tier": 2,
       "batch": 4,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.combobox` (Bootstrap Combobox, no search)",
       "approach": "trigger styled like Input, check marks, form value"
     },
@@ -474,7 +474,7 @@
       "tier": 2,
       "batch": 4,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.combobox` (Bootstrap Combobox)",
       "approach": "search input, empty state"
     },
@@ -484,7 +484,7 @@
       "tier": 2,
       "batch": 4,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.nav` + `.tab-pane` (Bootstrap Tab)",
       "approach": "muted pill list (shadcn style), line variant, vertical"
     },
@@ -494,7 +494,7 @@
       "tier": 2,
       "batch": 4,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.md:drawer` + Toggler",
       "approach": "collapsible (offcanvas/icon), mobile drawer, sidebar tokens"
     },
@@ -504,7 +504,7 @@
       "tier": 2,
       "batch": 5,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.accordion`, `details`/`summary`",
       "approach": "borderless items, chevron"
     },
@@ -514,7 +514,7 @@
       "tier": 2,
       "batch": 5,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.collapse`",
       "approach": "trigger + content"
     },
@@ -524,7 +524,7 @@
       "tier": 2,
       "batch": 5,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.carousel`",
       "approach": "outline prev/next buttons"
     },
@@ -534,7 +534,7 @@
       "tier": 2,
       "batch": 5,
       "status": "built",
-      "release": "1.0.0",
+      "release": "0.1.0",
       "bootstrap": "`.otp`, `.otp-input` (Bootstrap OtpInput)",
       "approach": "joined slots, separator"
     },

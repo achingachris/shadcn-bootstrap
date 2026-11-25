@@ -14,7 +14,7 @@ Give Bootstrap 6 projects the shadcn/ui look and the shadcn "own your code" work
 
 **Primary audience: React, Next.js, Vue and Angular apps.** They get components with shadcn's structure and props (`<Button variant="outline" size="sm">`, `<Card>`, `<CardHeader>`, `<CardTitle>`…) that render Bootstrap 6 classes. Bootstrap's own JavaScript (`data-bs-*` attributes, delegated on `document`) supplies behavior in every framework. **Plain HTML projects** keep the Bootstrap markup and use the same CSS.
 
-**v1.0 ships** tokens + bridge, Tiers 1 and 2 (53 of shadcn's 66 components) as CSS plus React, Vue and Angular components, the registry on npm/jsDelivr, the `init` / `add` / `diff` / `list` CLI with framework detection, a precompiled CSS bundle, setup guides for React (Vite), Next.js, Vue (Vite, Nuxt) and Angular, and this docs site with a theme generator.
+**v1.0 ships** tokens + bridge, Tiers 1 and 2 (55 of shadcn's 66 components) as CSS plus React, Vue and Angular components, the registry on npm/jsDelivr, the `init` / `add` / `diff` / `list` CLI with framework detection, a precompiled CSS bundle, setup guides for React (Vite), Next.js, Vue (Vite, Nuxt) and Angular, and this docs site with a theme generator.
 
 **Out of scope for v1:** components published as npm packages (they're copied, as in shadcn), Svelte/Solid components, forking or recompiling Bootstrap, Bootstrap 5 and earlier, charts, server-framework templates (Django, Jinja and others).
 
@@ -30,7 +30,7 @@ Checked against `bootstrap@6.0.0-alpha.1` (npm `next` tag) on 22 Nov 2026.
 | Token source | Tokens live in `packages/css/themes/themes.mjs` (data + `renderTheme()`), not SCSS. The build and the docs theme generator import the same module, so the generator outputs exactly what ships. |
 | Package | One npm package at the repo root (`package.json`), building into root `dist/`. The release plan's `packages/css/package.json` and `packages/css/registry/` paths are dropped. |
 | Component CSS | Single source: `packages/css/scss/components/_<name>.scss`. `registry/<name>/` holds only the manifest and example HTML; the registry build compiles `dist/registry/<name>/<name>.css`. |
-| v1 bar | The release plan says 53 components in scope but "12 components" in the launch checklist. **53 (Tiers 1 + 2) is the v1.0 bar.** |
+| v1 bar | The release plan says 53 components in scope but "12 components" in the launch checklist. **Tiers 1 + 2 are the v1.0 bar** (53, then 55 once Calendar and Date Picker moved to Tier 2: Bootstrap 6 ships a Datepicker). |
 | Bootstrap 6 renames | `.form-check` → `.check` / `.radio`; `.form-switch` → `.switch`; `.form-select` → `select.form-control`; `.modal` → `.dialog`; `.offcanvas` → `.drawer`; `.dropdown` → `.menu`; `.ratio` → `.ratio-16x9` etc. New: `.chip`, `.stepper`, `.otp`, `.prose`, `.avatar`, `.combobox`; a `_datepicker.scss` exists (evaluate for Calendar). |
 | Variants | shadcn variants map to Bootstrap 6 classes, not new class names: default = `.btn-solid.theme-primary`, destructive = `.theme-danger`, outline = `.btn-outline`, ghost = `.btn-text`. Un-themed `.btn-outline` / `.btn-text` are restyled to shadcn's neutral outline/ghost. |
 | Primary audience | React, Next.js, Vue, Angular (decided 22 Nov 2026), with shadcn's component structure. Plain HTML keeps Bootstrap markup. |
@@ -131,7 +131,7 @@ Build in batches (table below). For each component:
 
 ## Components
 
-Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1–5 complete v1.0; Tiers 3–4 ship in minor releases.
+Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 complete v1.0; Tiers 3–4 ship in minor releases.
 
 ### Tier 1: CSS on existing Bootstrap parts (33, 33 built)
 
@@ -145,66 +145,66 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1–5 comp
 | ✅ | 0 | Label | `.form-label` | weight/size, disabled peer state | 0.0.1 |
 | ✅ | 0 | Checkbox | `.check` | `--bs-check-*` overrides, indeterminate | 0.0.1 |
 | ✅ | 0 | Switch | `.switch` | track/thumb sizes, sm/lg | 0.0.1 |
-| ✅ | 1 | Textarea | `.form-control` | `field-sizing: content` auto-grow | 1.0.0 |
-| ✅ | 1 | Native Select | `select.form-control` | caret, height parity with Input | 1.0.0 |
-| ✅ | 1 | Radio Group | `.radio` | stacked group layout | 1.0.0 |
-| ✅ | 1 | Slider | `.form-range` | track/thumb on shadcn tokens | 1.0.0 |
-| ✅ | 1 | Field | `.form-field`, `.form-label`, validation | field/label/description/error layout, horizontal variant | 1.0.0 |
-| ✅ | 1 | Input Group | `.input-group` | addons, buttons, icons inside | 1.0.0 |
-| ✅ | 1 | Toggle | `.btn` + `aria-pressed` (`data-bs-toggle="button"`) | pressed state, outline variant | 1.0.0 |
-| ✅ | 1 | Toggle Group | `.btn-group` + `.btn-check` | single/multiple, joined borders | 1.0.0 |
-| ✅ | 1 | Button Group | `.btn-group` | joined radii, separator, vertical | 1.0.0 |
-| ✅ | 2 | Avatar | `.avatar`, `.avatar-stack` | round, fallback initials, group | 1.0.0 |
-| ✅ | 2 | Aspect Ratio | `.ratio-*` | docs + `aspect-ratio` helper | 1.0.0 |
-| ✅ | 2 | Breadcrumb | `.breadcrumb` | separators, ellipsis, muted links | 1.0.0 |
-| ✅ | 2 | Pagination | `.pagination` | ghost/outline buttons, active state | 1.0.0 |
-| ✅ | 2 | Progress | `.progress` | thin track, primary bar | 1.0.0 |
-| ✅ | 2 | Skeleton | custom `.skeleton` (Bootstrap's `placeholder-pulse` keyframes) | muted pulse | 1.0.0 |
-| ✅ | 2 | Spinner | `.spinner-rotate` on a lucide loader icon | sizes, inherits color, `role="status"` | 1.0.0 |
-| ✅ | 2 | Separator | `hr`, `.vr` | horizontal/vertical, border token | 1.0.0 |
-| ✅ | 2 | Kbd | `kbd` element (custom) | key cap style, group | 1.0.0 |
-| ✅ | 2 | Table | `.table` | header/row/hover/caption/footer | 1.0.0 |
-| ✅ | 2 | Item | custom `.item` | media/content/actions layout, variants | 1.0.0 |
-| ✅ | 2 | Empty | custom `.empty` | icon/title/description/actions | 1.0.0 |
-| ✅ | 2 | Scroll Area | custom `.scroll-area` | `scrollbar-width` / `scrollbar-color` | 1.0.0 |
-| ✅ | 2 | Code Block | `pre` / `code` (custom `.code-block`) | header, line numbers, highlighted/diff lines, wrap toggle, copy-button slot | 1.0.0 |
-| ✅ | 2 | Typography | `.prose` + type utilities | h1 to h4, lead, muted, blockquote, lists, inline code | 1.0.0 |
-| ✅ | 2 | Direction | `dir` on a `display: contents` wrapper | DirectionProvider; logical properties everywhere | 1.0.0 |
+| ✅ | 1 | Textarea | `.form-control` | `field-sizing: content` auto-grow | 0.1.0 |
+| ✅ | 1 | Native Select | `select.form-control` | caret, height parity with Input | 0.1.0 |
+| ✅ | 1 | Radio Group | `.radio` | stacked group layout | 0.1.0 |
+| ✅ | 1 | Slider | `.form-range` | track/thumb on shadcn tokens | 0.1.0 |
+| ✅ | 1 | Field | `.form-field`, `.form-label`, validation | field/label/description/error layout, horizontal variant | 0.1.0 |
+| ✅ | 1 | Input Group | `.input-group` | addons, buttons, icons inside | 0.1.0 |
+| ✅ | 1 | Toggle | `.btn` + `aria-pressed` (`data-bs-toggle="button"`) | pressed state, outline variant | 0.1.0 |
+| ✅ | 1 | Toggle Group | `.btn-group` + `.btn-check` | single/multiple, joined borders | 0.1.0 |
+| ✅ | 1 | Button Group | `.btn-group` | joined radii, separator, vertical | 0.1.0 |
+| ✅ | 2 | Avatar | `.avatar`, `.avatar-stack` | round, fallback initials, group | 0.1.0 |
+| ✅ | 2 | Aspect Ratio | `.ratio-*` | docs + `aspect-ratio` helper | 0.1.0 |
+| ✅ | 2 | Breadcrumb | `.breadcrumb` | separators, ellipsis, muted links | 0.1.0 |
+| ✅ | 2 | Pagination | `.pagination` | ghost/outline buttons, active state | 0.1.0 |
+| ✅ | 2 | Progress | `.progress` | thin track, primary bar | 0.1.0 |
+| ✅ | 2 | Skeleton | custom `.skeleton` (Bootstrap's `placeholder-pulse` keyframes) | muted pulse | 0.1.0 |
+| ✅ | 2 | Spinner | `.spinner-rotate` on a lucide loader icon | sizes, inherits color, `role="status"` | 0.1.0 |
+| ✅ | 2 | Separator | `hr`, `.vr` | horizontal/vertical, border token | 0.1.0 |
+| ✅ | 2 | Kbd | `kbd` element (custom) | key cap style, group | 0.1.0 |
+| ✅ | 2 | Table | `.table` | header/row/hover/caption/footer | 0.1.0 |
+| ✅ | 2 | Item | custom `.item` | media/content/actions layout, variants | 0.1.0 |
+| ✅ | 2 | Empty | custom `.empty` | icon/title/description/actions | 0.1.0 |
+| ✅ | 2 | Scroll Area | custom `.scroll-area` | `scrollbar-width` / `scrollbar-color` | 0.1.0 |
+| ✅ | 2 | Code Block | `pre` / `code` (custom `.code-block`) | header, line numbers, highlighted/diff lines, wrap toggle, copy-button slot | 0.1.0 |
+| ✅ | 2 | Typography | `.prose` + type utilities | h1 to h4, lead, muted, blockquote, lists, inline code | 0.1.0 |
+| ✅ | 2 | Direction | `dir` on a `display: contents` wrapper | DirectionProvider; logical properties everywhere | 0.1.0 |
 
-### Tier 2: Restyle Bootstrap 6 JS components (20, 20 built)
-
-| | Batch | Component | Bootstrap 6 base | Approach | Release |
-| --- | --- | --- | --- | --- | --- |
-| ✅ | 3 | Dialog | `.dialog` | overlay, centered content, header/footer, close | 1.0.0 |
-| ✅ | 3 | Alert Dialog | `.dialog` (static) | no dismiss on backdrop, action/cancel footer | 1.0.0 |
-| ✅ | 3 | Drawer | `.drawer-bottom` | handle bar, rounded top | 1.0.0 |
-| ✅ | 3 | Sheet | `.drawer-start/end/top/bottom` | side sheets, widths | 1.0.0 |
-| ✅ | 3 | Popover | native `popover` + CSS anchor positioning, `.popover` look | rich content from markup, popover tokens, no arrow | 1.0.0 |
-| ✅ | 3 | Hover Card | `.popover` look, CSS `:hover`/`:focus-within` | open/close delays as transition delays | 1.0.0 |
-| ✅ | 3 | Tooltip | `.tooltip` (Bootstrap Tooltip) | foreground bg, small text, arrow | 1.0.0 |
-| ✅ | 3 | Toast | `.toast`, `.toast-container` | Sonner-like stack and rich colors (JS queue is an open decision) | 1.0.0 |
-| ✅ | 4 | Dropdown Menu | `.menu` | items, shortcuts, checks, sub-menus, separators | 1.0.0 |
-| ✅ | 4 | Context Menu | `.menu` on `contextmenu` | trigger docs + tiny helper snippet | 1.0.0 |
-| ✅ | 4 | Menubar | `.menu` (Bootstrap Menu) | bar with triggers | 1.0.0 |
-| ✅ | 4 | Navigation Menu | `.nav` + `.menu` | mega-menu panels | 1.0.0 |
-| ✅ | 4 | Select | `.combobox` (Bootstrap Combobox, no search) | trigger styled like Input, check marks, form value | 1.0.0 |
-| ✅ | 4 | Combobox | `.combobox` (Bootstrap Combobox) | search input, empty state | 1.0.0 |
-| ✅ | 4 | Tabs | `.nav` + `.tab-pane` (Bootstrap Tab) | muted pill list (shadcn style), line variant, vertical | 1.0.0 |
-| ✅ | 4 | Sidebar | `.md:drawer` + Toggler | collapsible (offcanvas/icon), mobile drawer, sidebar tokens | 1.0.0 |
-| ✅ | 5 | Accordion | `.accordion`, `details`/`summary` | borderless items, chevron | 1.0.0 |
-| ✅ | 5 | Collapsible | `.collapse` | trigger + content | 1.0.0 |
-| ✅ | 5 | Carousel | `.carousel` | outline prev/next buttons | 1.0.0 |
-| ✅ | 5 | Input OTP | `.otp`, `.otp-input` (Bootstrap OtpInput) | joined slots, separator | 1.0.0 |
-
-### Tier 3: Needs JS that Bootstrap doesn't ship (6, 0 built)
+### Tier 2: Restyle Bootstrap 6 JS components (22, 20 built)
 
 | | Batch | Component | Bootstrap 6 base | Approach | Release |
 | --- | --- | --- | --- | --- | --- |
-| ⬜ | – | Calendar | Bootstrap 6 Datepicker (`_datepicker.scss`, `datepicker.ts`, built on vanilla-calendar-pro) | restyle Bootstrap's Datepicker calendar if it can match shadcn's; otherwise CSS + markup with a recommended behavior library | 1.1.0 |
+| ✅ | 3 | Dialog | `.dialog` | overlay, centered content, header/footer, close | 0.1.0 |
+| ✅ | 3 | Alert Dialog | `.dialog` (static) | no dismiss on backdrop, action/cancel footer | 0.1.0 |
+| ✅ | 3 | Drawer | `.drawer-bottom` | handle bar, rounded top | 0.1.0 |
+| ✅ | 3 | Sheet | `.drawer-start/end/top/bottom` | side sheets, widths | 0.1.0 |
+| ✅ | 3 | Popover | native `popover` + CSS anchor positioning, `.popover` look | rich content from markup, popover tokens, no arrow | 0.1.0 |
+| ✅ | 3 | Hover Card | `.popover` look, CSS `:hover`/`:focus-within` | open/close delays as transition delays | 0.1.0 |
+| ✅ | 3 | Tooltip | `.tooltip` (Bootstrap Tooltip) | foreground bg, small text, arrow | 0.1.0 |
+| ✅ | 3 | Toast | `.toast`, `.toast-container` | Sonner-like stack and rich colors (JS queue is an open decision) | 0.1.0 |
+| ✅ | 4 | Dropdown Menu | `.menu` | items, shortcuts, checks, sub-menus, separators | 0.1.0 |
+| ✅ | 4 | Context Menu | `.menu` on `contextmenu` | trigger docs + tiny helper snippet | 0.1.0 |
+| ✅ | 4 | Menubar | `.menu` (Bootstrap Menu) | bar with triggers | 0.1.0 |
+| ✅ | 4 | Navigation Menu | `.nav` + `.menu` | mega-menu panels | 0.1.0 |
+| ✅ | 4 | Select | `.combobox` (Bootstrap Combobox, no search) | trigger styled like Input, check marks, form value | 0.1.0 |
+| ✅ | 4 | Combobox | `.combobox` (Bootstrap Combobox) | search input, empty state | 0.1.0 |
+| ✅ | 4 | Tabs | `.nav` + `.tab-pane` (Bootstrap Tab) | muted pill list (shadcn style), line variant, vertical | 0.1.0 |
+| ✅ | 4 | Sidebar | `.md:drawer` + Toggler | collapsible (offcanvas/icon), mobile drawer, sidebar tokens | 0.1.0 |
+| ✅ | 5 | Accordion | `.accordion`, `details`/`summary` | borderless items, chevron | 0.1.0 |
+| ✅ | 5 | Collapsible | `.collapse` | trigger + content | 0.1.0 |
+| ✅ | 5 | Carousel | `.carousel` | outline prev/next buttons | 0.1.0 |
+| ✅ | 5 | Input OTP | `.otp`, `.otp-input` (Bootstrap OtpInput) | joined slots, separator | 0.1.0 |
+| ⬜ | 6 | Calendar | Bootstrap 6 Datepicker (`_datepicker.scss`, `datepicker.ts`, built on vanilla-calendar-pro) | restyle Bootstrap's Datepicker inline calendar: day grid, selected and range states, outline navigation buttons | 1.0.0 |
+| ⬜ | 6 | Date Picker | Bootstrap 6 Datepicker (`data-bs-toggle="datepicker"`) | Datepicker on an Input-styled trigger, popover look, single and range | 1.0.0 |
+
+### Tier 3: Needs JS that Bootstrap doesn't ship (4, 0 built)
+
+| | Batch | Component | Bootstrap 6 base | Approach | Release |
+| --- | --- | --- | --- | --- | --- |
 | ⬜ | – | Chart | theme tokens for a chart library | `--chart-1…5` tokens mapped onto a chart library's theme | 1.1.0 |
 | ⬜ | – | Command | custom | CSS + markup first; small ESM helper later | 1.1.0 |
 | ⬜ | – | Data Table | `.table` + sorting/filtering JS | CSS on Table; recommend a table behavior library | 1.1.0 |
-| ⬜ | – | Date Picker | Bootstrap 6 Datepicker (`data-bs-toggle="datepicker"`), or Calendar + Popover | input + calendar popup; depends on Calendar and Popover | 1.1.0 |
 | ⬜ | – | Resizable | custom | CSS + markup first; small ESM helper later | 1.1.0 |
 
 ### Tier 4: Newest shadcn additions (7, 0 built)
@@ -241,7 +241,7 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1–5 comp
 - [ ] Name reserved (npm placeholder, GitHub org/repo)
 - [x] README, npm description and docs say "unofficial community port"
 - [x] LICENSE includes shadcn's MIT notice
-- [ ] 53 components render correctly in light and dark mode
+- [ ] 55 components render correctly in light and dark mode
 - [ ] Keyboard navigation and visible focus on every interactive component
 - [ ] WCAG AA contrast for every theme
 - [ ] `npx shadcn-bootstrap init && add button` in fresh Next.js, Vite React, Vite Vue, Angular and plain HTML projects

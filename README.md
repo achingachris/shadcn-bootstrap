@@ -33,7 +33,7 @@ The CSS comes in three layers on top of stock Bootstrap:
 
 Tokens and components sit in Bootstrap 6's `custom` cascade layer, so Bootstrap utilities still win. The bridge's `:root` block is unlayered, because Bootstrap 6 alpha.1 emits its own `:root` tokens unlayered; load shadcn-bootstrap after Bootstrap. The same CSS also works in plain HTML and server templates.
 
-**Status:** early release, `0.0.3` on npm and jsDelivr. <!-- x-release-please-version --> Bootstrap 6 is still in alpha, so pin exact versions. Tokens, bridge and 8 components (Button, Badge, Card, Alert, Input, Label, Checkbox, Switch) are built, each as CSS plus React, Vue and Angular components. The rest of shadcn's 66 components are planned; the docs' Components page shows the status of each.
+**Status:** early release, `0.0.3` on npm and jsDelivr. <!-- x-release-please-version --> Bootstrap 6 is still in alpha, so pin exact versions. Tokens, bridge and 8 components (Button, Badge, Card, Alert, Input, Label, Checkbox, Switch) are released, each as CSS plus React, Vue and Angular components. Most of the rest are built in the repository for the next release, and the remainder are planned; the docs' Components page shows the status of each.
 
 ## Use it in your framework
 

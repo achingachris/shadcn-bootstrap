@@ -138,7 +138,8 @@ Say "unofficial community port" wherever the project describes itself. Don't use
 Release-please only bumps numbers. When a release changes what's true (the package or CLI is published, a component ships, a "planned" feature lands), update the prose too, in the same PR or straight after the merge-back into `dev`:
 
 - `README.md`: the **Status** paragraph, install sections, "planned for" notes.
-- Docs: the note at the top of `docs/src/pages/docs/installation.mdx`, `CLI_VERSION` and the `planned` flags on `<Terminal>`s once the CLI exists, and `release` in `registry/catalog.json` for components that shipped.
+- Docs: the note at the top of `docs/src/pages/docs/installation.mdx`, and `CLI_VERSION` and the `planned` flags on `<Terminal>`s once the CLI exists.
+- `release` in `registry/catalog.json`: when a component is built, set it to the version it will ship in (the next minor before 1.0, e.g. `0.1.0` after `0.0.3`). The docs show "Built · unreleased" until `package.json` reaches that version, then "Built". If a release goes out under a different number, correct `release` for the components it shipped. Planned components keep their target milestone (`1.0.0`, `1.1.0`, `1.x`).
 - Then check with `npm view shadcn-bootstrap versions` and a jsDelivr URL that the version you're describing is really published.
 
 Never edit `version` in `package.json`, `.release-please-manifest.json` or `CHANGELOG.md` by hand, never run `npm version` or `npm publish` yourself, and keep the workflow file named `publish.yml` (npm's trusted publisher is registered for that name).
