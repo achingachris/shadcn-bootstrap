@@ -106,7 +106,7 @@ Say "unofficial community port" wherever the project describes itself. Don't use
 
 ## Adding a component
 
-1. Read the Bootstrap 6 source for its base (`node_modules/bootstrap/scss/…`) and its `--bs-<component>-*` tokens.
+1. **Check what Bootstrap 6 already ships before creating anything new.** Search `node_modules/bootstrap/scss/**`, `node_modules/bootstrap/js/src/**` and `node_modules/bootstrap/dist/css/bootstrap.css` for the component or a base for it (Bootstrap 6 has a datepicker, combobox, OTP input, stepper, chips and more), and build on it. Write a custom class only when Bootstrap has nothing; record the base in `registry/catalog.json` (`bootstrap`) and pick the tier from it. Then read that source and its `--bs-<component>-*` tokens.
 2. Write `packages/css/scss/components/_<name>.scss` in `@layer custom`: override tokens first, properties second. Import it in `entries/shadcn-bootstrap.scss`.
 3. Write `registry/<name>/react/<name>.tsx`, `vue/*.vue` + `vue/index.ts`, and `angular/<name>.ts`.
 4. Add `registry/<name>/<name>.json` listing every file, and `<name>.example.html`. Set `status: "built"` in `registry/catalog.json`.

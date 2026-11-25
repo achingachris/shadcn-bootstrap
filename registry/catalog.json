@@ -541,12 +541,12 @@
     {
       "name": "calendar",
       "title": "Calendar",
-      "tier": 3,
-      "batch": null,
+      "tier": 2,
+      "batch": 6,
       "status": "planned",
-      "release": "1.1.0",
+      "release": "1.0.0",
       "bootstrap": "Bootstrap 6 Datepicker (`_datepicker.scss`, `datepicker.ts`, built on vanilla-calendar-pro)",
-      "approach": "restyle Bootstrap's Datepicker calendar if it can match shadcn's; otherwise CSS + markup with a recommended behavior library"
+      "approach": "restyle Bootstrap's Datepicker inline calendar: day grid, selected and range states, outline navigation buttons"
     },
     {
       "name": "chart",
@@ -581,12 +581,12 @@
     {
       "name": "date-picker",
       "title": "Date Picker",
-      "tier": 3,
-      "batch": null,
+      "tier": 2,
+      "batch": 6,
       "status": "planned",
-      "release": "1.1.0",
-      "bootstrap": "Bootstrap 6 Datepicker (`data-bs-toggle=\"datepicker\"`), or Calendar + Popover",
-      "approach": "input + calendar popup; depends on Calendar and Popover"
+      "release": "1.0.0",
+      "bootstrap": "Bootstrap 6 Datepicker (`data-bs-toggle=\"datepicker\"`)",
+      "approach": "Datepicker on an Input-styled trigger, popover look, single and range"
     },
     {
       "name": "resizable",

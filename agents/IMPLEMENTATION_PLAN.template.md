@@ -14,7 +14,7 @@ Give Bootstrap 6 projects the shadcn/ui look and the shadcn "own your code" work
 
 **Primary audience: React, Next.js, Vue and Angular apps.** They get components with shadcn's structure and props (`<Button variant="outline" size="sm">`, `<Card>`, `<CardHeader>`, `<CardTitle>`…) that render Bootstrap 6 classes. Bootstrap's own JavaScript (`data-bs-*` attributes, delegated on `document`) supplies behavior in every framework. **Plain HTML projects** keep the Bootstrap markup and use the same CSS.
 
-**v1.0 ships** tokens + bridge, Tiers 1 and 2 (53 of shadcn's 66 components) as CSS plus React, Vue and Angular components, the registry on npm/jsDelivr, the `init` / `add` / `diff` / `list` CLI with framework detection, a precompiled CSS bundle, setup guides for React (Vite), Next.js, Vue (Vite, Nuxt) and Angular, and this docs site with a theme generator.
+**v1.0 ships** tokens + bridge, Tiers 1 and 2 (55 of shadcn's 66 components) as CSS plus React, Vue and Angular components, the registry on npm/jsDelivr, the `init` / `add` / `diff` / `list` CLI with framework detection, a precompiled CSS bundle, setup guides for React (Vite), Next.js, Vue (Vite, Nuxt) and Angular, and this docs site with a theme generator.
 
 **Out of scope for v1:** components published as npm packages (they're copied, as in shadcn), Svelte/Solid components, forking or recompiling Bootstrap, Bootstrap 5 and earlier, charts, server-framework templates (Django, Jinja and others).
 
@@ -30,7 +30,7 @@ Checked against `bootstrap@6.0.0-alpha.1` (npm `next` tag) on 22 Nov 2026.
 | Token source | Tokens live in `packages/css/themes/themes.mjs` (data + `renderTheme()`), not SCSS. The build and the docs theme generator import the same module, so the generator outputs exactly what ships. |
 | Package | One npm package at the repo root (`package.json`), building into root `dist/`. The release plan's `packages/css/package.json` and `packages/css/registry/` paths are dropped. |
 | Component CSS | Single source: `packages/css/scss/components/_<name>.scss`. `registry/<name>/` holds only the manifest and example HTML; the registry build compiles `dist/registry/<name>/<name>.css`. |
-| v1 bar | The release plan says 53 components in scope but "12 components" in the launch checklist. **53 (Tiers 1 + 2) is the v1.0 bar.** |
+| v1 bar | The release plan says 53 components in scope but "12 components" in the launch checklist. **Tiers 1 + 2 are the v1.0 bar** (53, then 55 once Calendar and Date Picker moved to Tier 2: Bootstrap 6 ships a Datepicker). |
 | Bootstrap 6 renames | `.form-check` → `.check` / `.radio`; `.form-switch` → `.switch`; `.form-select` → `select.form-control`; `.modal` → `.dialog`; `.offcanvas` → `.drawer`; `.dropdown` → `.menu`; `.ratio` → `.ratio-16x9` etc. New: `.chip`, `.stepper`, `.otp`, `.prose`, `.avatar`, `.combobox`; a `_datepicker.scss` exists (evaluate for Calendar). |
 | Variants | shadcn variants map to Bootstrap 6 classes, not new class names: default = `.btn-solid.theme-primary`, destructive = `.theme-danger`, outline = `.btn-outline`, ghost = `.btn-text`. Un-themed `.btn-outline` / `.btn-text` are restyled to shadcn's neutral outline/ghost. |
 | Primary audience | React, Next.js, Vue, Angular (decided 22 Nov 2026), with shadcn's component structure. Plain HTML keeps Bootstrap markup. |
@@ -131,7 +131,7 @@ Build in batches (table below). For each component:
 
 ## Components
 
-Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1–5 complete v1.0; Tiers 3–4 ship in minor releases.
+Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 complete v1.0; Tiers 3–4 ship in minor releases.
 
 %%COMPONENT_TABLES%%
 
@@ -157,7 +157,7 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1–5 comp
 - [ ] Name reserved (npm placeholder, GitHub org/repo)
 - [x] README, npm description and docs say "unofficial community port"
 - [x] LICENSE includes shadcn's MIT notice
-- [ ] 53 components render correctly in light and dark mode
+- [ ] 55 components render correctly in light and dark mode
 - [ ] Keyboard navigation and visible focus on every interactive component
 - [ ] WCAG AA contrast for every theme
 - [ ] `npx shadcn-bootstrap init && add button` in fresh Next.js, Vite React, Vite Vue, Angular and plain HTML projects
