@@ -49,6 +49,7 @@ registry/<name>/{react,vue,angular}/ Component source per framework
 registry/_lib/utils.ts             cn() helper used by React and Vue components
 scripts/                           build-css, build-registry, build-plan (+ lib.mjs)
 docs/                              Astro docs site (npm workspace)
+skills/<name>/SKILL.md             Agent skills (playbooks for coding agents), documented at /docs/ai/
 agents/                            Internal plan for maintainers and agents
 dist/                              Build output (gitignored, published to npm)
 ```
@@ -103,6 +104,10 @@ Say "unofficial community port" wherever the project describes itself. Don't use
 - **US spelling**: behavior, color, gray, center, customize, canceled, license.
 - **Framework order**: always React, Next.js, Vue, Angular, then plain HTML (lists, links, tabs, the docs menu). Code tabs read React / Next.js, Vue, Angular, HTML.
 - No em or en dashes in prose.
+
+### Skills
+
+`skills/` holds agent skills in Bootstrap's format (`npx skills add achingachris/shadcn-bootstrap`): frontmatter `name`, `description` (what it does and "Use when…", under 1024 characters) and `guide` (the matching docs page), then a workflow checklist and steps. They follow the docs, so when a change makes a skill wrong (setup steps, file paths, component APIs, the CLI shipping), update the skill in the same PR. The list on `/docs/ai/` comes from the skills' frontmatter.
 
 ## Adding a component
 
