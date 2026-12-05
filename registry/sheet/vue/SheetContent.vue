@@ -6,6 +6,7 @@ const props = withDefaults(defineProps<{ side?: SheetSide; showCloseButton?: boo
   side: "right",
   showCloseButton: true,
 });
+// Labelled by its SheetTitle (required) and described by its SheetDescription (optional).
 const sheet = inject(sheetKey, null);
 </script>
 

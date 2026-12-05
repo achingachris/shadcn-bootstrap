@@ -1,7 +1,13 @@
-import { Component, Directive, computed, inject, input } from "@angular/core";
+import { Component, Directive, ElementRef, computed, inject, input } from "@angular/core";
 import { buttonVariants, type ButtonSize, type ButtonVariant } from "./button";
 
 let nextId = 0;
+
+/** type="button" on a <button> host unless one is given, so it doesn't submit a surrounding form. */
+function defaultButtonType(type: () => string | undefined) {
+  const host: HTMLElement = inject(ElementRef).nativeElement;
+  return computed(() => type() ?? (host.tagName === "BUTTON" ? "button" : null));
+}
 
 /**
  * <sb-alert-dialog>
@@ -19,10 +25,11 @@ let nextId = 0;
  * </sb-alert-dialog>
  * Bootstrap's Dialog plugin opens and closes it. A click outside doesn't close it; Escape,
  * Cancel and Action do. Open from code with bootstrap.Dialog.getOrCreateInstance("#" + id).show().
+ * An id set on <sb-alert-dialog> lands on the <dialog> only, not on the host.
  */
 @Component({
   selector: "sb-alert-dialog",
-  host: { "data-slot": "alert-dialog", style: "display: contents" },
+  host: { "data-slot": "alert-dialog", style: "display: contents", "[attr.id]": "null" },
   template: "<ng-content />",
 })
 export class SbAlertDialog {
@@ -37,9 +44,12 @@ export class SbAlertDialog {
     "aria-haspopup": "dialog",
     "[attr.data-bs-target]": "dialog ? '#' + dialog.id() : null",
     "[attr.aria-controls]": "dialog?.id()",
+    "[attr.type]": "buttonType()",
   },
 })
 export class SbAlertDialogTrigger {
+  readonly type = input<string>();
+  protected readonly buttonType = defaultButtonType(this.type);
   protected readonly dialog = inject(SbAlertDialog, { optional: true });
 }
 

@@ -5,7 +5,8 @@ import { collapsibleKey } from ".";
 // Bootstrap's Collapse plugin opens and closes the content (data-bs-toggle="collapse" on the trigger).
 // This component only mirrors its show/hide events into v-model:open.
 const props = defineProps<{ defaultOpen?: boolean; disabled?: boolean }>();
-const open = defineModel<boolean>("open");
+// `default: undefined` keeps an absent v-model undefined (Vue casts absent Boolean props to false).
+const open = defineModel<boolean | undefined>("open", { default: undefined });
 if (open.value === undefined) open.value = props.defaultOpen ?? false;
 const contentId = useId();
 const root = ref<HTMLElement>();

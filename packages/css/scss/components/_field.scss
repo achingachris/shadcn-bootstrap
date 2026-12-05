@@ -19,7 +19,7 @@
     border: 0;
 
     > .form-text {
-      margin-top: -1rem;
+      margin-block-start: -1rem;
     }
 
     // Lists of checks, radios and switches sit closer together.
@@ -32,7 +32,7 @@
     float: none;
     width: auto;
     padding: 0;
-    margin-bottom: 0.75rem;
+    margin-block-end: 0.75rem;
     font-size: 1rem;
     font-weight: 500;
     line-height: 1.5rem;
@@ -125,12 +125,13 @@
   .form-field,
   .field-set {
     .form-text {
+      --bs-form-text-font-size: 0.875rem;
+      --bs-form-text-font-weight: 400;
+      --bs-form-text-color: var(--muted-foreground);
+
       display: block;
       margin: 0;
-      font-size: 0.875rem;
-      font-weight: 400;
       line-height: 1.375;
-      color: var(--muted-foreground);
 
       a {
         color: inherit;

@@ -16,7 +16,13 @@ import { Component, computed, input, numberAttribute } from "@angular/core";
 })
 export class SbProgress {
   /** 0 to max. null = indeterminate (no aria-valuenow, empty bar). */
-  readonly value = input<number | null>(null);
+  readonly value = input<number | null, unknown>(null, {
+    transform: (value: unknown) => {
+      if (value == null) return null;
+      const number = numberAttribute(value);
+      return Number.isNaN(number) ? null : number;
+    },
+  });
   readonly max = input(100, { transform: numberAttribute });
   protected readonly percent = computed(() => {
     const value = this.value();

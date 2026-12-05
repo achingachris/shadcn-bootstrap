@@ -10,8 +10,9 @@
 // Bootstrap's JS opens it with showModal() (focus moves in, page inert), closes it on Escape,
 // a backdrop click, [data-bs-dismiss="drawer"] or a swipe towards its edge, and returns focus.
 //
-// Bootstrap 6 alpha.1 emits the --bs-drawer-* tokens outside any cascade layer, so they beat
-// anything in @layer custom. This partial therefore sets properties, not tokens.
+// This partial sets properties, not tokens: Bootstrap 6 alpha.1 emitted the --bs-drawer-* tokens
+// outside any cascade layer, where they beat @layer custom. Alpha 2 moved them into
+// @layer components, so token overrides would work now; the properties still do.
 @layer custom {
   // Entry doesn't transition visibility: it must be visible the moment showModal() runs,
   // or the browser can't move focus into the drawer (Bootstrap 6 alpha.1 leaves focus on
@@ -19,6 +20,19 @@
   // drawers (.md:drawer …, e.g. the Sidebar on phones).
   :is(.drawer, [class*=":drawer"])[open]:not(.hiding) {
     transition-property: transform;
+  }
+
+  // Bootstrap mirrors the closed start/end transforms only under :root:dir(rtl), so in a
+  // dir="rtl" subtree (DirectionProvider) they'd slide in across the screen. :dir() follows the
+  // nearest dir. Above their breakpoint the responsive drawers keep Bootstrap's !important none.
+  :is(.drawer, [class*=":drawer"]):not(.drawer-instant, [open]):dir(rtl) {
+    &.drawer-start {
+      transform: translateX(calc(100% + var(--bs-drawer-inset)));
+    }
+
+    &.drawer-end {
+      transform: translateX(calc(-100% - var(--bs-drawer-inset)));
+    }
   }
 
   .drawer {

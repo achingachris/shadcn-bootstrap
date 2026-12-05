@@ -20,6 +20,8 @@ function Toaster({ className, position = "bottom-right", expand = false, ...prop
     <section
       data-slot="toaster"
       aria-label="Notifications"
+      aria-live="polite"
+      aria-relevant="additions text"
       data-position={position === "static" ? undefined : position}
       className={cn("toast-container", !expand && "toast-container-stacked", className)}
       {...props}
@@ -44,14 +46,11 @@ type ToastProps = React.ComponentProps<"div"> & {
   open?: boolean;
 };
 
+/** Announced through the Toaster's live region, so it has no live attributes of its own. */
 function Toast({ className, variant = "default", open = true, ...props }: ToastProps) {
-  const urgent = variant === "error";
   return (
     <div
       data-slot="toast"
-      role={urgent ? "alert" : "status"}
-      aria-live={urgent ? "assertive" : "polite"}
-      aria-atomic="true"
       className={cn("toast", open && "show", variants[variant], className)}
       {...props}
     />

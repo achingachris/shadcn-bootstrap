@@ -53,6 +53,7 @@ function SheetClose({ asChild = false, children, ...props }: SlotProps) {
   return slot(asChild, children, { ...props, "data-slot": "sheet-close", "data-bs-dismiss": "drawer" });
 }
 
+/** Labelled by its SheetTitle (required) and described by its SheetDescription (optional). */
 function SheetContent({
   className,
   children,

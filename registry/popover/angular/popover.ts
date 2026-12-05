@@ -1,6 +1,12 @@
-import { Component, Directive, computed, inject, input } from "@angular/core";
+import { Component, Directive, ElementRef, computed, inject, input } from "@angular/core";
 
 let nextId = 0;
+
+/** type="button" on a <button> host unless one is given, so it doesn't submit a surrounding form. */
+function defaultButtonType(type: () => string | undefined) {
+  const host: HTMLElement = inject(ElementRef).nativeElement;
+  return computed(() => type() ?? (host.tagName === "BUTTON" ? "button" : null));
+}
 
 /**
  * <sb-popover>
@@ -9,17 +15,20 @@ let nextId = 0;
  * </sb-popover>
  * A native popover: the browser opens it from the trigger's popovertarget, closes it on Escape or an
  * outside click, and CSS anchor positioning places it. The content must come straight after the trigger.
+ * An id set on <sb-popover> lands on the content only, not on the host.
  */
-@Component({ selector: "sb-popover", host: { "data-slot": "popover" }, template: "<ng-content />" })
+@Component({ selector: "sb-popover", host: { "data-slot": "popover", "[attr.id]": "null" }, template: "<ng-content />" })
 export class SbPopover {
   readonly id = input(`sb-popover-${nextId++}`);
 }
 
 @Directive({
   selector: "[sbPopoverTrigger]",
-  host: { "data-slot": "popover-trigger", "[attr.popovertarget]": "popover.id()" },
+  host: { "data-slot": "popover-trigger", "[attr.popovertarget]": "popover.id()", "[attr.type]": "buttonType()" },
 })
 export class SbPopoverTrigger {
+  readonly type = input<string>();
+  protected readonly buttonType = defaultButtonType(this.type);
   protected readonly popover = inject(SbPopover);
 }
 
@@ -28,10 +37,13 @@ export class SbPopoverTrigger {
   host: {
     class: "popover",
     popover: "auto",
+    role: "dialog",
     "data-slot": "popover-content",
     "[id]": "popover.id()",
     "[attr.data-side]": "side() === 'bottom' ? null : side()",
     "[attr.data-align]": "align() === 'center' ? null : align()",
+    // A static align="…" would stay on the host as HTML's legacy align attribute (Blink and WebKit turn it into text-align).
+    "[attr.align]": "null",
     "[style.--sb-popover-offset]": "offset()",
   },
   template: "<ng-content />",

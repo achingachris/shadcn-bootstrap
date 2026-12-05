@@ -42,6 +42,7 @@
     "--muted",
     "--primary",
     "--background",
-    "--ring"
+    "--ring",
+    "--destructive"
   ]
 }

@@ -7,9 +7,15 @@
 //       tbody > tr > td          (TableBody, TableRow, TableCell)
 //       tfoot > tr > td          (TableFooter)
 //   Rows highlight on hover; tr[data-state="selected"] marks a selected row.
+//
+// Why not Bootstrap's .table-responsive: that class is a container-query context that
+// only scrolls below a breakpoint (and drives .table-stacked). shadcn's Table always
+// renders a relative wrapper that scrolls at every width, so .table-container mirrors
+// that. Wrap the Table in .table-responsive if you want .table-stacked.
 @layer custom {
   .table-container {
     position: relative;
+    display: block; // Angular's <sb-table> host is a custom element, inline by default
     width: 100%;
     overflow-x: auto;
   }

@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 
 // Bootstrap's JS builds the tooltip from the trigger's data-bs-* attributes when it is first
@@ -49,9 +51,49 @@ type TooltipTriggerProps = React.ComponentProps<"button"> & {
   asChild?: boolean;
 };
 
-function TooltipTrigger({ asChild = false, children, ...props }: TooltipTriggerProps) {
-  const attrs = { "data-slot": "tooltip-trigger", "data-bs-toggle": "tooltip", ...props };
-  if (asChild && React.isValidElement(children)) return React.cloneElement(children, attrs as React.Attributes);
+function setRef<T>(ref: React.Ref<T> | undefined, value: T | null) {
+  if (typeof ref === "function") ref(value);
+  else if (ref) ref.current = value;
+}
+
+function TooltipTrigger({ asChild = false, children, ref, ...props }: TooltipTriggerProps) {
+  const node = React.useRef<HTMLElement | null>(null);
+  const title = (props as { "data-bs-title"?: string })["data-bs-title"];
+
+  // Bootstrap creates the tooltip on the first hover or focus and reads its text then. Push later
+  // text into it, and dispose of it with the trigger. Its JS is ESM and reads `document`, so it
+  // loads on the client, in effects.
+  React.useEffect(() => {
+    const el = node.current;
+    let canceled = false;
+    if (el) {
+      import("bootstrap").then(({ Tooltip }) => {
+        if (!canceled) Tooltip.getInstance(el)?.setContent({ ".tooltip-inner": title ?? "" });
+      });
+    }
+    return () => {
+      canceled = true;
+    };
+  }, [title]);
+  React.useEffect(() => {
+    const el = node.current;
+    return () => {
+      if (el) import("bootstrap").then(({ Tooltip }) => Tooltip.getInstance(el)?.dispose());
+    };
+  }, []);
+
+  const child = asChild && React.isValidElement<{ ref?: React.Ref<HTMLElement> }>(children) ? children : null;
+  const attrs = {
+    "data-slot": "tooltip-trigger",
+    "data-bs-toggle": "tooltip",
+    ...props,
+    ref: (el: HTMLElement | null) => {
+      node.current = el;
+      setRef(ref, el as HTMLButtonElement | null);
+      setRef(child?.props.ref, el);
+    },
+  };
+  if (child) return React.cloneElement(child, attrs as React.Attributes);
   return (
     <button type="button" {...attrs}>
       {children}

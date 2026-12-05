@@ -11,6 +11,7 @@
 @layer custom {
   .scroll-area {
     position: relative;
+    display: block; // Angular's <sb-scroll-area> host is a custom element, inline by default
     overflow: hidden auto;
     scrollbar-color: var(--border) transparent;
     scrollbar-width: thin;

@@ -76,16 +76,33 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
   // Sidebar (the <dialog>). Below md, Bootstrap's drawer positions and animates it.
   // ---------------------------------------------------------------------------
   .sidebar {
-    --bs-drawer-width: var(--sb-sidebar-width-mobile);
-    --bs-drawer-inset: 0;
-    --bs-drawer-color: var(--sidebar-foreground);
-    --bs-drawer-bg: var(--sidebar);
-    --bs-drawer-border-color: var(--sidebar-border);
-    --bs-drawer-border-radius: 0;
-
     display: flex;
     flex-direction: column;
     color: var(--sidebar-foreground);
+  }
+
+  // Sets the drawer's properties, not its --bs-drawer-* tokens, like _drawer.scss (alpha.1
+  // emitted those tokens outside any cascade layer; alpha 2 moved them into components).
+  @media (width < $desktop) {
+    .sidebar[class*=":drawer"] {
+      inset-block: 0;
+      width: var(--sb-sidebar-width-mobile);
+      max-width: 100%;
+      max-height: 100%;
+      background-color: var(--sidebar);
+      border: 0 solid var(--sidebar-border);
+      border-radius: 0;
+
+      &.drawer-start {
+        inset-inline-start: 0;
+        border-inline-end-width: 1px;
+      }
+
+      &.drawer-end {
+        inset-inline-end: 0;
+        border-inline-start-width: 1px;
+      }
+    }
   }
 
   .sidebar-inner {
@@ -116,10 +133,13 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
       width: var(--sb-sidebar-width);
       max-height: calc(100svh - 2 * var(--sb-sidebar-gap));
       margin: var(--sb-sidebar-gap);
-      transition:
-        width $duration linear,
-        margin $duration linear,
-        visibility $duration linear;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          width $duration linear,
+          margin $duration linear,
+          visibility $duration linear;
+      }
     }
 
     .sidebar[data-variant="sidebar"] > .sidebar-inner {
@@ -240,7 +260,10 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
       margin-inline-start: 0;
       border-radius: var(--bs-radius-7);
       box-shadow: var(--bs-box-shadow-sm);
-      transition: margin $duration linear;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: margin $duration linear;
+      }
     }
 
     #{with-sidebar('.sidebar[data-variant="inset"][data-side="right"]')} > .sidebar-inset {
@@ -343,11 +366,14 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
     background: none;
     border: 0;
     border-radius: var(--bs-radius-4);
-    transition:
-      margin $duration linear,
-      opacity $duration linear;
 
     @include sidebar-ring;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        margin $duration linear,
+        opacity $duration linear;
+    }
 
     svg {
       flex-shrink: 0;
@@ -369,7 +395,6 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
     background-color: transparent;
     border: 0;
     border-radius: var(--bs-radius-4);
-    transition: transform $duration;
 
     @include sidebar-ring;
 
@@ -485,10 +510,13 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
     width: 100%;
     height: 2rem;
     padding: 0.5rem;
-    transition:
-      width $duration linear,
-      height $duration linear,
-      padding $duration linear;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        width $duration linear,
+        height $duration linear,
+        padding $duration linear;
+    }
 
     &.active,
     &[aria-current="page"] {

@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, type Component } from "vue";
 import { sidebarMenuButtonVariants } from ".";
 
 const props = withDefaults(
   defineProps<{
-    as?: string;
+    as?: string | Component;
     isActive?: boolean;
     variant?: "default" | "outline";
     size?: "default" | "sm" | "lg";
@@ -29,10 +29,12 @@ const tooltipAttrs = computed(() =>
 <template>
   <component
     :is="props.as"
+    :type="props.as === 'button' ? 'button' : undefined"
     data-slot="sidebar-menu-button"
     :data-size="props.size"
     :data-active="props.isActive"
-    :class="[sidebarMenuButtonVariants({ variant: props.variant, size: props.size }), { active: props.isActive }]"
+    :aria-current="props.isActive ? 'page' : undefined"
+    :class="sidebarMenuButtonVariants({ variant: props.variant, size: props.size, class: props.isActive ? 'active' : undefined })"
     v-bind="tooltipAttrs"
   >
     <slot />

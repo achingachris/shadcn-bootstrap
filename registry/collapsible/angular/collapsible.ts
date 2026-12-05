@@ -1,6 +1,12 @@
-import { DestroyRef, Directive, ElementRef, booleanAttribute, inject, input, model } from "@angular/core";
+import { DestroyRef, Directive, ElementRef, booleanAttribute, computed, inject, input, model } from "@angular/core";
 
 let nextId = 0;
+
+/** type="button" on a <button> host unless one is given, so it doesn't submit a surrounding form. */
+function defaultButtonType(type: () => string | undefined) {
+  const host: HTMLElement = inject(ElementRef).nativeElement;
+  return computed(() => type() ?? (host.tagName === "BUTTON" ? "button" : null));
+}
 
 /**
  * <div sbCollapsible [(open)]="open">
@@ -44,9 +50,12 @@ export class SbCollapsible {
     "[attr.aria-expanded]": "collapsible.open()",
     "[attr.data-state]": "collapsible.open() ? 'open' : 'closed'",
     "[attr.disabled]": "collapsible.disabled() || null",
+    "[attr.type]": "buttonType()",
   },
 })
 export class SbCollapsibleTrigger {
+  readonly type = input<string>();
+  protected readonly buttonType = defaultButtonType(this.type);
   protected readonly collapsible = inject(SbCollapsible);
 }
 

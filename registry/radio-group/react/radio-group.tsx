@@ -22,6 +22,14 @@ type RadioGroupProps = Omit<React.ComponentProps<"div">, "defaultValue" | "onCha
   onValueChange?: (value: string) => void;
 };
 
+/**
+ * <RadioGroup defaultValue="pro" aria-label="Plan">
+ *   <div className="radio-group-item">
+ *     <RadioGroupItem value="pro" id="pro" /> <Label htmlFor="pro">Pro</Label>
+ *   </div>
+ * </RadioGroup>
+ * Wrap each item and its label in a .radio-group-item row (shadcn's `flex items-center gap-3` div).
+ */
 function RadioGroup({ className, name, value, defaultValue, disabled, onValueChange, ...props }: RadioGroupProps) {
   const id = React.useId();
   return (

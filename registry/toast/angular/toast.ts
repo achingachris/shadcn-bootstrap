@@ -21,6 +21,8 @@ export type ToasterPosition = "top-left" | "top-center" | "top-right" | "bottom-
     class: "toast-container",
     role: "region",
     "aria-label": "Notifications",
+    "aria-live": "polite",
+    "aria-relevant": "additions text",
     "data-slot": "toaster",
     "[attr.data-position]": "position() === 'static' ? null : position()",
     "[class.toast-container-stacked]": "!expand()",
@@ -46,13 +48,8 @@ export type ToastVariant = keyof typeof variants;
 
 @Component({
   selector: "sb-toast",
-  host: {
-    "data-slot": "toast",
-    "aria-atomic": "true",
-    "[class]": "classes()",
-    "[attr.role]": "variant() === 'error' ? 'alert' : 'status'",
-    "[attr.aria-live]": "variant() === 'error' ? 'assertive' : 'polite'",
-  },
+  // Announced through the toaster's live region, so it has no live attributes of its own.
+  host: { "data-slot": "toast", "[class]": "classes()" },
   template: "<ng-content />",
 })
 export class SbToast {

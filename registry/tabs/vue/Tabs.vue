@@ -2,7 +2,8 @@
 import { onBeforeUnmount, onMounted, provide, ref, toRef, useId } from "vue";
 import { idPart, tabsKey } from ".";
 
-// Bootstrap's tab plugin switches panes and handles the arrow keys; v-model follows it.
+// Bootstrap's tab plugin switches panes on click; each TabsTrigger creates its Tab instance on
+// mount, which binds the arrow, Home and End keys. v-model follows it.
 const props = withDefaults(defineProps<{ defaultValue?: string; orientation?: "horizontal" | "vertical" }>(), {
   orientation: "horizontal",
 });

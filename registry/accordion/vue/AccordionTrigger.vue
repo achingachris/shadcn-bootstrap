@@ -3,6 +3,11 @@ import { inject } from "vue";
 import { accordionItemKey } from ".";
 
 const item = inject(accordionItemKey, null);
+
+// A disabled item stays shut: cancel the click (keyboard activation also arrives as one).
+function onClick(event: MouseEvent) {
+  if (item?.disabled.value) event.preventDefault();
+}
 </script>
 
 <template>
@@ -11,6 +16,7 @@ const item = inject(accordionItemKey, null);
     class="accordion-header"
     :aria-disabled="item?.disabled.value || undefined"
     :tabindex="item?.disabled.value ? -1 : undefined"
+    @click="onClick"
   >
     <slot />
     <svg

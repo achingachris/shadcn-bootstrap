@@ -75,7 +75,8 @@
     <header class="d-flex align-items-center gap-2 flex-shrink-0 border-bottom px-4" style="height: 4rem">
       <span class="sidebar-trigger">
         <button type="button" class="btn btn-text btn-icon btn-sm sidebar-trigger-mobile" data-bs-toggle="drawer" data-bs-target="#sidebar-demo" aria-controls="sidebar-demo" aria-label="Toggle Sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
-        <button type="button" class="btn btn-text btn-icon btn-sm sidebar-trigger-desktop" data-bs-toggle="toggler" data-bs-target="#sidebar-demo" aria-controls="sidebar-demo" aria-label="Toggle Sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
+        <!-- Bootstrap's toggler only flips data-state on the sidebar: keep aria-expanded in sync in your app. -->
+        <button type="button" class="btn btn-text btn-icon btn-sm sidebar-trigger-desktop" data-bs-toggle="toggler" data-bs-target="#sidebar-demo" aria-controls="sidebar-demo" aria-expanded="true" aria-label="Toggle Sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
       </span>
       <div class="vr" style="height: 1rem; align-self: center"></div>
       <span class="fs-sm fw-medium">Dashboard</span>
@@ -146,7 +147,8 @@
     <header class="d-flex align-items-center gap-2 flex-shrink-0 border-bottom px-4" style="height: 4rem">
       <span class="sidebar-trigger">
         <button type="button" class="btn btn-text btn-icon btn-sm sidebar-trigger-mobile" data-bs-toggle="drawer" data-bs-target="#sidebar-floating" aria-controls="sidebar-floating" aria-label="Toggle Sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
-        <button type="button" class="btn btn-text btn-icon btn-sm sidebar-trigger-desktop" data-bs-toggle="toggler" data-bs-target="#sidebar-floating" aria-controls="sidebar-floating" aria-label="Toggle Sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
+        <!-- Bootstrap's toggler only flips data-state on the sidebar: keep aria-expanded in sync in your app. -->
+        <button type="button" class="btn btn-text btn-icon btn-sm sidebar-trigger-desktop" data-bs-toggle="toggler" data-bs-target="#sidebar-floating" aria-controls="sidebar-floating" aria-expanded="true" aria-label="Toggle Sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
       </span>
       <div class="vr" style="height: 1rem; align-self: center"></div>
       <span class="fs-sm fw-medium">Data Fetching</span>
@@ -213,7 +215,8 @@
     <header class="d-flex align-items-center gap-2 flex-shrink-0 border-bottom px-4" style="height: 4rem">
       <span class="sidebar-trigger">
         <button type="button" class="btn btn-text btn-icon btn-sm sidebar-trigger-mobile" data-bs-toggle="drawer" data-bs-target="#sidebar-inset" aria-controls="sidebar-inset" aria-label="Toggle Sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
-        <button type="button" class="btn btn-text btn-icon btn-sm sidebar-trigger-desktop" data-bs-toggle="toggler" data-bs-target="#sidebar-inset" aria-controls="sidebar-inset" aria-label="Toggle Sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
+        <!-- Bootstrap's toggler only flips data-state on the sidebar: keep aria-expanded in sync in your app. -->
+        <button type="button" class="btn btn-text btn-icon btn-sm sidebar-trigger-desktop" data-bs-toggle="toggler" data-bs-target="#sidebar-inset" aria-controls="sidebar-inset" aria-expanded="true" aria-label="Toggle Sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
       </span>
       <div class="vr" style="height: 1rem; align-self: center"></div>
       <span class="fs-sm fw-medium">Playground</span>

@@ -1,4 +1,5 @@
 import { inject, type InjectionKey, type Ref } from "vue";
+import { cn } from "@/lib/utils";
 
 export type SidebarContext = {
   /** id of the Sidebar's <dialog>, the drawer the mobile trigger opens. */
@@ -20,13 +21,15 @@ export function useSidebar() {
 export function sidebarMenuButtonVariants({
   variant = "default",
   size = "default",
-}: { variant?: "default" | "outline"; size?: "default" | "sm" | "lg" } = {}) {
-  return [
+  class: className,
+}: { variant?: "default" | "outline"; size?: "default" | "sm" | "lg"; class?: string } = {}) {
+  return cn(
     "sidebar-menu-button",
     variant === "outline" && "sidebar-menu-button-outline",
     size === "sm" && "sidebar-menu-button-sm",
     size === "lg" && "sidebar-menu-button-lg",
-  ];
+    className,
+  );
 }
 
 export { default as Sidebar } from "./Sidebar.vue";

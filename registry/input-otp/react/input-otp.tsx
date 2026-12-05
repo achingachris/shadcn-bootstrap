@@ -39,20 +39,29 @@ type InputOTPProps = Omit<
 
 type BootstrapOtpEvent = Event & { value: string };
 
+/** The children as a flat list, with Fragments unwrapped. */
+function flatten(children: React.ReactNode): React.ReactNode[] {
+  return React.Children.toArray(children).flatMap((child) =>
+    React.isValidElement<{ children?: React.ReactNode }>(child) && child.type === React.Fragment
+      ? flatten(child.props.children)
+      : [child],
+  );
+}
+
 /** Reads the slot layout from the children: one group size per <InputOTPGroup>. */
 function layoutOf(children: React.ReactNode) {
   const groups: number[] = [];
   let invalid = false;
-  React.Children.forEach(children, (child) => {
-    if (!React.isValidElement<{ children?: React.ReactNode }>(child) || child.type !== InputOTPGroup) return;
+  for (const child of flatten(children)) {
+    if (!React.isValidElement<{ children?: React.ReactNode }>(child) || child.type !== InputOTPGroup) continue;
     let slots = 0;
-    React.Children.forEach(child.props.children, (slot) => {
-      if (!React.isValidElement<{ "aria-invalid"?: unknown }>(slot) || slot.type !== InputOTPSlot) return;
+    for (const slot of flatten(child.props.children)) {
+      if (!React.isValidElement<{ "aria-invalid"?: unknown }>(slot) || slot.type !== InputOTPSlot) continue;
       slots++;
       if (slot.props["aria-invalid"] && slot.props["aria-invalid"] !== "false") invalid = true;
-    });
+    }
     groups.push(slots);
-  });
+  }
   return { groups, invalid };
 }
 
@@ -81,6 +90,8 @@ function InputOTP({
   const instance = React.useRef<OtpInput | null>(null);
   const handlers = React.useRef({ onChange, onComplete });
   handlers.current = { onChange, onComplete };
+  const latest = React.useRef(value);
+  latest.current = value;
   const { groups, invalid } = layoutOf(children);
 
   // Bootstrap's JS is ESM and reads `document`, so it loads on the client, after mount.
@@ -95,6 +106,9 @@ function InputOTP({
     import("bootstrap").then(({ OtpInput }) => {
       if (canceled) return;
       instance.current = OtpInput.getOrCreateInstance(el);
+      // A controlled value that changed while Bootstrap was loading.
+      const current = latest.current;
+      if (current !== undefined && instance.current.getValue() !== current) instance.current.setValue(current);
     });
     return () => {
       canceled = true;

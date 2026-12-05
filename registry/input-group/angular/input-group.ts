@@ -11,6 +11,8 @@ export class SbInputGroup {}
     class: "input-group-text",
     "data-slot": "input-group-addon",
     "[attr.data-align]": "align()",
+    // A static align="…" would stay on the host as HTML's legacy align attribute (Blink and WebKit turn it into text-align).
+    "[attr.align]": "null",
     "[class.input-group-text-block-start]": "align() === 'block-start'",
     "[class.input-group-text-block-end]": "align() === 'block-end'",
   },

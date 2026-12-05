@@ -36,7 +36,7 @@ function ToggleGroup({ className, style, name, type, value, defaultValue, onValu
       <div
         data-slot="toggle-group"
         data-spacing={spacing}
-        role="group"
+        role={type === "single" ? "radiogroup" : "group"}
         className={cn(spacing === 0 && "btn-group", "toggle-group", className)}
         style={{ ...gap, ...style }}
         {...props}

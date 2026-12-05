@@ -25,7 +25,7 @@ onBeforeUnmount(() => {
   instance?.dispose();
 });
 
-provide(carouselKey, { id, loop });
+provide(carouselKey, { id, loop, autoplay: !!props.autoplay });
 </script>
 
 <template>
@@ -38,6 +38,7 @@ provide(carouselKey, { id, loop });
     :data-bs-interval="typeof props.autoplay === 'number' ? props.autoplay : undefined"
     role="region"
     aria-roledescription="carousel"
+    aria-label="Carousel"
     :class="['carousel', { 'carousel-center': props.opts?.align === 'center' }]"
   >
     <slot />

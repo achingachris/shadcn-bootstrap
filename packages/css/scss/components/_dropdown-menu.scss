@@ -56,6 +56,12 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
     line-height: 1.25rem;
   }
 
+  // Angular's sub-menu hosts (<sb-dropdown-menu-sub>, <sb-context-menu-sub>, <sb-menubar-sub>)
+  // are custom elements, inline by default; Bootstrap only sets position on .submenu.
+  .submenu {
+    display: block;
+  }
+
   // shadcn's SubContent sits one shadow step higher.
   .submenu > .menu {
     --bs-menu-box-shadow: #{$shadow-lg};

@@ -25,6 +25,7 @@ function useSidebar() {
 }
 
 // asChild: render the single child element with this part's props instead of the default tag.
+// A default <button> gets type="button" unless one is given, so it doesn't submit a surrounding form.
 function Slot({
   as: Tag,
   asChild,
@@ -39,7 +40,7 @@ function Slot({
     } as React.Attributes & { className: string });
   }
   return (
-    <Tag className={className} {...props}>
+    <Tag className={className} type={Tag === "button" ? "button" : undefined} {...props}>
       {children}
     </Tag>
   );
@@ -126,8 +127,9 @@ function Sidebar({ side = "left", variant = "sidebar", collapsible = "offcanvas"
 }
 
 /** Opens the drawer below md (Bootstrap) and collapses the column from md up (React state). */
-function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<"button">) {
+function SidebarTrigger({ className, onClick, id: triggerId, ...props }: React.ComponentProps<"button">) {
   const { id, open, toggleSidebar } = useSidebar();
+  // Both buttons get the same props (only one shows at a time), except `id`, which stays unique on the desktop one.
   return (
     <span data-slot="sidebar-trigger" className="sidebar-trigger">
       <button
@@ -144,6 +146,7 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<"
       </button>
       <button
         type="button"
+        id={triggerId}
         aria-controls={id}
         aria-expanded={open}
         aria-label="Toggle Sidebar"
@@ -263,6 +266,7 @@ function SidebarMenuButton({ asChild = false, isActive = false, variant, size = 
       data-slot="sidebar-menu-button"
       data-size={size}
       data-active={isActive}
+      aria-current={isActive ? "page" : undefined}
       className={sidebarMenuButtonVariants({ variant, size, className: cn(isActive && "active", className) })}
       {...tooltipProps}
       {...props}
@@ -329,6 +333,7 @@ function SidebarMenuSubButton({
       data-slot="sidebar-menu-sub-button"
       data-size={size}
       data-active={isActive}
+      aria-current={isActive ? "page" : undefined}
       className={cn("sidebar-menu-sub-button", size === "sm" && "sidebar-menu-sub-button-sm", isActive && "active", className)}
       {...props}
     />

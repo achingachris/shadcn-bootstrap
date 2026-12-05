@@ -96,7 +96,8 @@
     }
   }
 
-  .navigation-menu-content {
+  // Two classes so these beat dropdown-menu's .menu tokens whatever the file order.
+  .menu.navigation-menu-content {
     --bs-menu-padding-x: 0.5rem;
     --bs-menu-padding-y: 0.5rem;
     --bs-menu-gap: 0.5rem;

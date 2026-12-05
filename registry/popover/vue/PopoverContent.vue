@@ -18,6 +18,7 @@ const offset = computed(() => (props.sideOffset === undefined ? undefined : { "-
   <div
     :id="id"
     v-bind="native"
+    role="dialog"
     data-slot="popover-content"
     class="popover"
     :data-side="props.side === 'bottom' ? undefined : props.side"

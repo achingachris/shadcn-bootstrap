@@ -64,6 +64,8 @@ export class SbAccordionItem {
     "data-slot": "accordion-trigger",
     "[attr.aria-disabled]": "item?.disabled() || null",
     "[attr.tabindex]": "item?.disabled() ? -1 : null",
+    // A disabled item stays shut: cancel the click (keyboard activation also arrives as one).
+    "(click)": "item?.disabled() && $event.preventDefault()",
   },
   template: `<ng-content /><svg
       class="accordion-icon"

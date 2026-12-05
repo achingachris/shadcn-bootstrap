@@ -1,4 +1,4 @@
-import { Component, Directive } from "@angular/core";
+import { Component, Directive, ElementRef, computed, inject, input } from "@angular/core";
 
 /** <nav sbBreadcrumb> */
 @Directive({ selector: "nav[sbBreadcrumb]", host: { "aria-label": "breadcrumb", "data-slot": "breadcrumb" } })
@@ -12,9 +12,19 @@ export class SbBreadcrumbList {}
 @Directive({ selector: "li[sbBreadcrumbItem]", host: { class: "breadcrumb-item", "data-slot": "breadcrumb-item" } })
 export class SbBreadcrumbItem {}
 
-/** <a sbBreadcrumbLink href="…">, <a sbBreadcrumbLink routerLink="…"> or <button sbBreadcrumbLink> (e.g. a menu trigger) */
-@Directive({ selector: "a[sbBreadcrumbLink], button[sbBreadcrumbLink]", host: { class: "breadcrumb-link", "data-slot": "breadcrumb-link" } })
-export class SbBreadcrumbLink {}
+/**
+ * <a sbBreadcrumbLink href="…">, <a sbBreadcrumbLink routerLink="…"> or <button sbBreadcrumbLink> (e.g. a menu trigger).
+ * A <button> host gets type="button" unless one is given, so it doesn't submit a surrounding form.
+ */
+@Directive({
+  selector: "a[sbBreadcrumbLink], button[sbBreadcrumbLink]",
+  host: { class: "breadcrumb-link", "data-slot": "breadcrumb-link", "[attr.type]": "buttonType()" },
+})
+export class SbBreadcrumbLink {
+  readonly type = input<"button" | "submit" | "reset">();
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  protected readonly buttonType = computed(() => this.type() ?? (this.host.tagName === "BUTTON" ? "button" : null));
+}
 
 /** <span sbBreadcrumbPage> */
 @Directive({

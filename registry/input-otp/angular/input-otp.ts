@@ -68,6 +68,8 @@ export class SbInputOTPSeparator {}
     "[attr.data-bs-groups]": "groups()",
     "[attr.data-bs-type]": "pattern() ? types[pattern()!] : null",
     "[attr.data-bs-mask]": "mask() ? 'true' : null",
+    // aria-label belongs to the inner <input>, not the host.
+    "[attr.aria-label]": "null",
   },
   template: `<input
     type="text"
@@ -97,7 +99,7 @@ export class SbInputOTP {
   /** id for the inner <input>, so <label for> can point at it. */
   readonly inputId = input<string>();
   readonly name = input<string>();
-  readonly ariaLabel = input<string>();
+  readonly ariaLabel = input<string>(undefined, { alias: "aria-label" });
   readonly complete = output<string>();
 
   protected readonly types = types;

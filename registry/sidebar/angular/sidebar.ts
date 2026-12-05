@@ -1,13 +1,19 @@
-import { Component, Directive, booleanAttribute, computed, inject, input, model } from "@angular/core";
+import { Component, Directive, ElementRef, booleanAttribute, computed, inject, input, model } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
 
 let nextId = 0;
+
+/** type="button" on a <button> host unless one is given, so it doesn't submit a surrounding form. */
+function defaultButtonType(type: () => string | undefined) {
+  const host: HTMLElement = inject(ElementRef).nativeElement;
+  return computed(() => type() ?? (host.tagName === "BUTTON" ? "button" : null));
+}
 
 /**
  * From md (768px) up the sidebar is a column that collapses ([(open)]); below md it is Bootstrap's
  * drawer (`.md:drawer` on a <dialog>), opened by <sb-sidebar-trigger>'s data-bs-toggle="drawer" button.
  *
- * <sb-sidebar-provider [(open)]="open">
+ * <sb-sidebar-provider [(open)]="open">          (or defaultOpen="false", uncontrolled)
  *   <sb-sidebar collapsible="icon">
  *     <sb-sidebar-header>…</sb-sidebar-header>
  *     <sb-sidebar-content>
@@ -31,13 +37,16 @@ let nextId = 0;
   template: "<ng-content />",
 })
 export class SbSidebarProvider {
-  readonly open = model(true);
+  /** The initial state when `open` isn't bound. */
+  readonly defaultOpen = input(true, { transform: booleanAttribute });
+  readonly open = model<boolean | undefined>(undefined);
+  readonly isOpen = computed(() => this.open() ?? this.defaultOpen());
   /** id of the Sidebar's <dialog>, the drawer the mobile trigger opens. */
   readonly id = `sb-sidebar-${nextId++}`;
-  readonly state = computed(() => (this.open() ? "expanded" : "collapsed"));
+  readonly state = computed(() => (this.isOpen() ? "expanded" : "collapsed"));
 
   toggleSidebar() {
-    this.open.update((open) => !open);
+    this.open.set(!this.isOpen());
   }
 }
 
@@ -96,7 +105,7 @@ export class SbSidebar {
       type="button"
       class="btn btn-text btn-icon btn-sm sidebar-trigger-desktop"
       [attr.aria-controls]="provider?.id"
-      [attr.aria-expanded]="provider?.open() ?? true"
+      [attr.aria-expanded]="provider?.isOpen() ?? true"
       aria-label="Toggle Sidebar"
       (click)="provider?.toggleSidebar()"
     >
@@ -148,8 +157,14 @@ export class SbSidebarGroup {}
 @Directive({ selector: "[sbSidebarGroupLabel]", host: { class: "sidebar-group-label", "data-slot": "sidebar-group-label" } })
 export class SbSidebarGroupLabel {}
 
-@Directive({ selector: "[sbSidebarGroupAction]", host: { class: "sidebar-group-action", "data-slot": "sidebar-group-action" } })
-export class SbSidebarGroupAction {}
+@Directive({
+  selector: "[sbSidebarGroupAction]",
+  host: { class: "sidebar-group-action", "data-slot": "sidebar-group-action", "[attr.type]": "buttonType()" },
+})
+export class SbSidebarGroupAction {
+  readonly type = input<string>();
+  protected readonly buttonType = defaultButtonType(this.type);
+}
 
 @Component({
   selector: "sb-sidebar-group-content",
@@ -172,6 +187,8 @@ export class SbSidebarMenuItem {}
     "data-slot": "sidebar-menu-button",
     "[attr.data-size]": "size()",
     "[attr.data-active]": "isActive()",
+    "[attr.aria-current]": "isActive() ? 'page' : null",
+    "[attr.type]": "buttonType()",
     "[class.active]": "isActive()",
     "[class.sidebar-menu-button-outline]": "variant() === 'outline'",
     "[class.sidebar-menu-button-sm]": "size() === 'sm'",
@@ -187,6 +204,8 @@ export class SbSidebarMenuButton {
   readonly variant = input<"default" | "outline">("default");
   readonly size = input<"default" | "sm" | "lg">("default");
   readonly tooltip = input<string>();
+  readonly type = input<string>();
+  protected readonly buttonType = defaultButtonType(this.type);
 }
 
 @Directive({
@@ -195,10 +214,13 @@ export class SbSidebarMenuButton {
     class: "sidebar-menu-action",
     "data-slot": "sidebar-menu-action",
     "[class.sidebar-menu-action-hover]": "showOnHover()",
+    "[attr.type]": "buttonType()",
   },
 })
 export class SbSidebarMenuAction {
   readonly showOnHover = input(false, { transform: booleanAttribute });
+  readonly type = input<string>();
+  protected readonly buttonType = defaultButtonType(this.type);
 }
 
 @Component({
@@ -218,7 +240,8 @@ export class SbSidebarMenuBadge {}
 })
 export class SbSidebarMenuSkeleton {
   readonly showIcon = input(false, { transform: booleanAttribute });
-  // A width between 50% and 90%, stable between the server and the client.
+  // A width between 50% and 90%. It comes from a module-level counter, so with SSR the server and
+  // the client can pick different widths; hydration then applies the client's.
   protected readonly width = `${50 + ((nextId++ * 37) % 41)}%`;
 }
 
@@ -235,6 +258,7 @@ export class SbSidebarMenuSubItem {}
     "data-slot": "sidebar-menu-sub-button",
     "[attr.data-size]": "size()",
     "[attr.data-active]": "isActive()",
+    "[attr.aria-current]": "isActive() ? 'page' : null",
     "[class.active]": "isActive()",
     "[class.sidebar-menu-sub-button-sm]": "size() === 'sm'",
   },

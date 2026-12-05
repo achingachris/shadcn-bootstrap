@@ -55,7 +55,7 @@ function PaginationNext({ className, ...props }: React.ComponentProps<typeof Pag
 
 function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span">) {
   return (
-    <span aria-hidden="true" data-slot="pagination-ellipsis" className={cn("pagination-ellipsis", className)} {...props}>
+    <span data-slot="pagination-ellipsis" className={cn("pagination-ellipsis", className)} {...props}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="1" />
         <circle cx="19" cy="12" r="1" />

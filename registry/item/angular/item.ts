@@ -1,4 +1,4 @@
-import { Component, Directive, computed, input } from "@angular/core";
+import { Component, Directive, ElementRef, computed, inject, input } from "@angular/core";
 
 const variants = {
   default: "",
@@ -28,14 +28,21 @@ export function itemVariants({ variant = "default", size = "default" }: { varian
 @Component({ selector: "sb-item-group", host: { class: "item-group", role: "list", "data-slot": "item-group" }, template: "<ng-content />" })
 export class SbItemGroup {}
 
-/** <hr sbItemSeparator> */
-@Directive({ selector: "hr[sbItemSeparator]", host: { class: "item-separator", "data-slot": "item-separator" } })
+/** <hr sbItemSeparator>; decorative, hidden from assistive tech so it is valid inside a role="list" group. */
+@Directive({
+  selector: "hr[sbItemSeparator]",
+  host: { class: "item-separator", "data-slot": "item-separator", "aria-hidden": "true" },
+})
 export class SbItemSeparator {}
 
-/** <sb-item variant="outline" size="sm">, or <a sbItem href="…"> for a link item */
+/**
+ * <sb-item variant="outline" size="sm">, or <a sbItem href="…"> for a link item.
+ * Inside <sb-item-group> (role="list") <sb-item> gets role="listitem"; a link item keeps its link role.
+ */
 @Component({
   selector: "sb-item, a[sbItem]",
   host: {
+    "[attr.role]": "role",
     "data-slot": "item",
     "[attr.data-variant]": "variant()",
     "[attr.data-size]": "size()",
@@ -47,6 +54,10 @@ export class SbItem {
   readonly variant = input<ItemVariant>("default");
   readonly size = input<ItemSize>("default");
   protected readonly classes = computed(() => itemVariants({ variant: this.variant(), size: this.size() }));
+  protected readonly role =
+    inject(SbItemGroup, { optional: true }) && inject(ElementRef<HTMLElement>).nativeElement.localName !== "a"
+      ? "listitem"
+      : null;
 }
 
 /** <sb-item-media variant="icon"> */

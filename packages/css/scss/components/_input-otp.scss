@@ -101,6 +101,11 @@ $minus-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' v
       width: 1px;
       height: 1rem;
       background-color: var(--foreground);
+
+      // Bootstrap blinks the caret; hold it steady for reduced motion.
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
     }
   }
 

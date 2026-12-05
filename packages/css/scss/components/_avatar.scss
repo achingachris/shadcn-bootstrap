@@ -105,10 +105,15 @@
 
     > .avatar,
     > .avatar-group-count {
-      margin: 0;
+      margin-block: 0;
+      margin-inline-end: 0;
       border: 0;
       box-shadow: 0 0 0 2px var(--background);
       transform: none;
+    }
+
+    > * {
+      margin-inline-start: 0;
     }
 
     > * + * {

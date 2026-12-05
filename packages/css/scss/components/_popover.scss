@@ -2,7 +2,7 @@
 //
 // Markup (native popover, so the content is ordinary markup: forms, buttons, icons):
 //   <button class="btn btn-outline" popovertarget="p1">Open</button>     PopoverTrigger
-//   <div class="popover" id="p1" popover>                                 PopoverContent
+//   <div class="popover" role="dialog" id="p1" popover>                   PopoverContent
 //     <div class="popover-header">                                        PopoverHeader
 //       <div class="popover-title">…</div>                                PopoverTitle
 //       <p class="popover-description">…</p>                              PopoverDescription
@@ -150,10 +150,21 @@
         &[data-align="end"] { position-area: block-start span-inline-start; }
       }
 
-      // Right and left follow the reading direction, like Bootstrap's placements.
+      // Right and left follow the reading direction, like Bootstrap's placements. The scale
+      // grows from the trigger's side.
       &:is([data-side="right"], [data-side="left"]) {
         position-try-fallbacks: flip-inline;
         margin: 0 var(--sb-popover-offset);
+      }
+
+      &[data-side="right"],
+      &[data-side="left"]:dir(rtl) {
+        transform-origin: left center;
+      }
+
+      &[data-side="left"],
+      &[data-side="right"]:dir(rtl) {
+        transform-origin: right center;
       }
 
       &[data-side="right"] {

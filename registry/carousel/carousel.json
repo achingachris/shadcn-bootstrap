@@ -12,6 +12,8 @@
       ".carousel-center",
       ".carousel-previous",
       ".carousel-next",
+      ".carousel-control-play-pause",
+      ".carousel-play-pause",
       ".carousel-items-2",
       ".carousel-items-3",
       ".carousel-items-4",
@@ -53,6 +55,10 @@
     },
     {
       "path": "vue/CarouselPrevious.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CarouselPlayPause.vue",
       "type": "vue"
     },
     {

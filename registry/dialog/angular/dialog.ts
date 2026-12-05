@@ -1,6 +1,12 @@
-import { Component, Directive, booleanAttribute, inject, input } from "@angular/core";
+import { Component, Directive, ElementRef, booleanAttribute, computed, inject, input } from "@angular/core";
 
 let nextId = 0;
+
+/** type="button" on a <button> host unless one is given, so it doesn't submit a surrounding form. */
+function defaultButtonType(type: () => string | undefined) {
+  const host: HTMLElement = inject(ElementRef).nativeElement;
+  return computed(() => type() ?? (host.tagName === "BUTTON" ? "button" : null));
+}
 
 /**
  * <sb-dialog>
@@ -14,11 +20,12 @@ let nextId = 0;
  *   </dialog>
  * </sb-dialog>
  * Bootstrap's Dialog plugin opens and closes it; these only link the parts by id.
- * Open from code with bootstrap.Dialog.getOrCreateInstance("#" + id).show().
+ * Open from code with bootstrap.Dialog.getOrCreateInstance("#" + id).show(). An id set on <sb-dialog>
+ * lands on the <dialog> only, not on the host.
  */
 @Component({
   selector: "sb-dialog",
-  host: { "data-slot": "dialog", style: "display: contents" },
+  host: { "data-slot": "dialog", style: "display: contents", "[attr.id]": "null" },
   template: "<ng-content />",
 })
 export class SbDialog {
@@ -33,17 +40,23 @@ export class SbDialog {
     "aria-haspopup": "dialog",
     "[attr.data-bs-target]": "dialog ? '#' + dialog.id() : null",
     "[attr.aria-controls]": "dialog?.id()",
+    "[attr.type]": "buttonType()",
   },
 })
 export class SbDialogTrigger {
+  readonly type = input<string>();
+  protected readonly buttonType = defaultButtonType(this.type);
   protected readonly dialog = inject(SbDialog, { optional: true });
 }
 
 @Directive({
   selector: "[sbDialogClose]",
-  host: { "data-slot": "dialog-close", "data-bs-dismiss": "dialog" },
+  host: { "data-slot": "dialog-close", "data-bs-dismiss": "dialog", "[attr.type]": "buttonType()" },
 })
-export class SbDialogClose {}
+export class SbDialogClose {
+  readonly type = input<string>();
+  protected readonly buttonType = defaultButtonType(this.type);
+}
 
 @Component({
   selector: "dialog[sbDialogContent]",

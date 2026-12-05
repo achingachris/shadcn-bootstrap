@@ -1,8 +1,14 @@
-import { Component, Directive, booleanAttribute, inject, input } from "@angular/core";
+import { Component, Directive, ElementRef, booleanAttribute, computed, inject, input } from "@angular/core";
 
 export type SheetSide = "top" | "right" | "bottom" | "left";
 
 let nextId = 0;
+
+/** type="button" on a <button> host unless one is given, so it doesn't submit a surrounding form. */
+function defaultButtonType(type: () => string | undefined) {
+  const host: HTMLElement = inject(ElementRef).nativeElement;
+  return computed(() => type() ?? (host.tagName === "BUTTON" ? "button" : null));
+}
 
 /**
  * <sb-sheet>
@@ -16,11 +22,12 @@ let nextId = 0;
  *   </dialog>
  * </sb-sheet>
  * Bootstrap's Drawer plugin opens and closes it. Open from code with
- * bootstrap.Drawer.getOrCreateInstance("#" + id).show().
+ * bootstrap.Drawer.getOrCreateInstance("#" + id).show(). An id set on <sb-sheet> lands on the <dialog>
+ * only, not on the host. sbSheetTitle is required (aria-labelledby); sbSheetDescription is optional.
  */
 @Component({
   selector: "sb-sheet",
-  host: { "data-slot": "sheet", style: "display: contents" },
+  host: { "data-slot": "sheet", style: "display: contents", "[attr.id]": "null" },
   template: "<ng-content />",
 })
 export class SbSheet {
@@ -35,17 +42,23 @@ export class SbSheet {
     "aria-haspopup": "dialog",
     "[attr.data-bs-target]": "sheet ? '#' + sheet.id() : null",
     "[attr.aria-controls]": "sheet?.id()",
+    "[attr.type]": "buttonType()",
   },
 })
 export class SbSheetTrigger {
+  readonly type = input<string>();
+  protected readonly buttonType = defaultButtonType(this.type);
   protected readonly sheet = inject(SbSheet, { optional: true });
 }
 
 @Directive({
   selector: "[sbSheetClose]",
-  host: { "data-slot": "sheet-close", "data-bs-dismiss": "drawer" },
+  host: { "data-slot": "sheet-close", "data-bs-dismiss": "drawer", "[attr.type]": "buttonType()" },
 })
-export class SbSheetClose {}
+export class SbSheetClose {
+  readonly type = input<string>();
+  protected readonly buttonType = defaultButtonType(this.type);
+}
 
 @Component({
   selector: "dialog[sbSheetContent]",

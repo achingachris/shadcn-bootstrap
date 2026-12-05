@@ -1,10 +1,12 @@
 "use client";
 
 import * as React from "react";
+import type { Tab as BootstrapTab } from "bootstrap";
 import { cn } from "@/lib/utils";
 
-// Bootstrap's tab plugin switches panes (data-bs-toggle="tab" + data-bs-target) and
-// handles the arrow keys; these components wire the ids and keep the value.
+// Bootstrap's tab plugin switches panes on click (data-bs-toggle="tab" + data-bs-target). Its arrow,
+// Home and End keys are bound per Tab instance, so each trigger creates its instance on mount;
+// these components wire the ids and keep the value.
 
 type TabsContextValue = { baseId: string; value: string | undefined; orientation: "horizontal" | "vertical" };
 
@@ -75,12 +77,34 @@ function TabsList({ className, variant = "default", ...props }: React.ComponentP
   );
 }
 
-function TabsTrigger({ className, value, ...props }: React.ComponentProps<"button"> & { value: string }) {
+function TabsTrigger({ className, value, ref, ...props }: React.ComponentProps<"button"> & { value: string }) {
   const ctx = React.useContext(TabsContext);
   const base = `${ctx?.baseId ?? "tabs"}-${idPart(value)}`;
   const active = ctx?.value === value;
+  const trigger = React.useRef<HTMLButtonElement | null>(null);
+
+  // Bootstrap only creates Tab instances on click (or for active tabs at page load), and the
+  // keyboard handler lives on the instance. Its JS is ESM and reads `document`: load it after mount.
+  React.useEffect(() => {
+    let instance: BootstrapTab | undefined;
+    let canceled = false;
+    import("bootstrap").then(({ Tab }) => {
+      if (canceled || !trigger.current) return;
+      instance = Tab.getOrCreateInstance(trigger.current);
+    });
+    return () => {
+      canceled = true;
+      instance?.dispose();
+    };
+  }, []);
+
   return (
     <button
+      ref={(node) => {
+        trigger.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) ref.current = node;
+      }}
       type="button"
       data-slot="tabs-trigger"
       data-value={value}

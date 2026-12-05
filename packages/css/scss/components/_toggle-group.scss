@@ -1,7 +1,7 @@
 // Toggle Group: shadcn's toggle group on Bootstrap 6's .btn-check (+ .btn-group when joined).
 // Each item is a Toggle wrapping a radio (single) or checkbox (multiple).
 //
-//   <div class="toggle-group" role="group" aria-label="Text alignment">
+//   <div class="toggle-group" role="radiogroup" aria-label="Text alignment">
 //     <label class="btn toggle btn-check"><input type="radio" name="align" value="left" checked>Left</label>
 //     …
 //   </div>
@@ -10,6 +10,9 @@
 // Spacing (shadcn's `spacing`, in 0.25rem steps): items sit 2 steps apart by default.
 //   other spacing: style="--sb-toggle-group-spacing: 4"
 //   joined items (spacing 0): add .btn-group, which joins borders and corners
+// role="radiogroup" for radios (single), role="group" for checkboxes (multiple).
+@use "../mixins" as *;
+
 @layer custom {
   .toggle-group {
     --sb-toggle-group-spacing: 2;
@@ -34,14 +37,16 @@
   .toggle-group.btn-group {
     --sb-toggle-group-spacing: 0;
 
-    > .toggle {
+    // The second selector outranks .toggle-outline.btn-check:has(input:checked).
+    > .toggle,
+    > .toggle.btn-check:has(input:checked) {
       box-shadow: none;
     }
 
     // Outline groups share one shadow, like a single control.
     &:has(> .toggle-outline) {
       border-radius: var(--bs-radius-5);
-      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 5%);
+      box-shadow: $shadow-xs;
     }
 
     > .toggle-outline:not(:first-child) {

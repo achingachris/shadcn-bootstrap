@@ -1,4 +1,4 @@
-import { Component, Directive, input } from "@angular/core";
+import { Component, Directive, computed, input } from "@angular/core";
 
 /** <fieldset sbFieldSet> */
 @Directive({ selector: "fieldset[sbFieldSet]", host: { class: "field-set", "data-slot": "field-set" } })
@@ -57,9 +57,32 @@ export class SbFieldDescription {}
 })
 export class SbFieldSeparator {}
 
-/** Render it only when there is an error: @if (form.controls.email.errors) { <sb-field-error>…</sb-field-error> } */
-@Component({ selector: "sb-field-error", host: { class: "field-error", role: "alert", "data-slot": "field-error" }, template: "<ng-content />" })
-export class SbFieldError {}
+/**
+ * <sb-field-error>Enter a valid email.</sb-field-error>, or <sb-field-error [errors]="errors" /> to list messages.
+ * Render it only when there is an error: @if (form.controls.email.errors) { <sb-field-error>…</sb-field-error> }
+ */
+@Component({
+  selector: "sb-field-error",
+  host: { class: "field-error", role: "alert", "data-slot": "field-error" },
+  template: `<ng-content>
+    @if (messages().length === 1) {
+      {{ messages()[0] }}
+    } @else if (messages().length > 1) {
+      <ul>
+        @for (m of messages(); track m) {
+          <li>{{ m }}</li>
+        }
+      </ul>
+    }
+  </ng-content>`,
+})
+export class SbFieldError {
+  /** Messages to list, e.g. from a form library. Ignored when content is given. */
+  readonly errors = input<Array<{ message?: string } | undefined>>();
+  protected readonly messages = computed(
+    () => [...new Set((this.errors() ?? []).map((e) => e?.message).filter(Boolean))] as string[],
+  );
+}
 
 export const SbFieldImports = [
   SbFieldSet, SbFieldLegend, SbFieldGroup, SbField, SbFieldContent, SbFieldLabel,

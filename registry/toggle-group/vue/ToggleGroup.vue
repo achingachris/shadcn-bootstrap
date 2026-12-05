@@ -36,7 +36,7 @@ provide(toggleGroupKey, {
   <div
     data-slot="toggle-group"
     :data-spacing="props.spacing"
-    role="group"
+    :role="props.type === 'single' ? 'radiogroup' : 'group'"
     :class="[{ 'btn-group': props.spacing === 0 }, 'toggle-group']"
     :style="props.spacing !== 0 && props.spacing !== 2 ? { '--sb-toggle-group-spacing': props.spacing } : undefined"
   >

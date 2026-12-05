@@ -1,15 +1,21 @@
-import { Component, Directive } from "@angular/core";
+import { Component, Directive, input } from "@angular/core";
 
 /**
  * <sb-table> renders the horizontal scroll container and the <table class="table"> inside it;
  * its content (caption, thead, tbody, tfoot) is projected into the table.
+ *
+ * Angular always applies a static `class` to the host, so `class` on <sb-table> styles the
+ * scroll container. Pass classes for the <table> (where React and Vue put `className`/`class`)
+ * through `tableClass`: <sb-table tableClass="table-fixed">.
  */
 @Component({
   selector: "sb-table",
   host: { class: "table-container", "data-slot": "table-container" },
-  template: `<table class="table" data-slot="table"><ng-content /></table>`,
+  template: `<table class="table" [class]="tableClass()" data-slot="table"><ng-content /></table>`,
 })
-export class SbTable {}
+export class SbTable {
+  readonly tableClass = input<string>("");
+}
 
 /** <thead sbTableHeader> */
 @Directive({ selector: "thead[sbTableHeader]", host: { "data-slot": "table-header" } })

@@ -1,4 +1,4 @@
-import { Component, Directive, booleanAttribute, inject, input, model } from "@angular/core";
+import { Component, Directive, ElementRef, booleanAttribute, inject, input, model } from "@angular/core";
 
 // Bootstrap 6's menu.js does the behavior (open/close, positioning, arrow keys, Escape,
 // sub-menus) from data-bs-toggle="menu". Items must be direct children of the content
@@ -35,7 +35,11 @@ export class SbDropdownMenuLabel {
   readonly inset = input(false, { transform: booleanAttribute });
 }
 
-/** <button type="button" sbDropdownMenuItem variant="destructive" inset>, or on an <a> for a link item. */
+/**
+ * <button type="button" sbDropdownMenuItem variant="destructive" inset>, or on an <a> for a link item.
+ * `disabled` works on both: a link can't be :disabled, so it gets .disabled + aria-disabled, which
+ * style it and make Bootstrap's keyboard navigation skip it.
+ */
 @Directive({
   selector: "button[sbDropdownMenuItem], a[sbDropdownMenuItem]",
   host: {
@@ -44,13 +48,18 @@ export class SbDropdownMenuLabel {
     "data-slot": "dropdown-menu-item",
     "[class.menu-item-inset]": "inset()",
     "[class.theme-danger]": "variant() === 'destructive'",
+    "[class.disabled]": "isLink && disabled()",
     "[attr.data-inset]": "inset() || null",
     "[attr.data-variant]": "variant()",
+    "[attr.disabled]": "!isLink && disabled() ? '' : null",
+    "[attr.aria-disabled]": "isLink && disabled() ? 'true' : null",
   },
 })
 export class SbDropdownMenuItem {
   readonly inset = input(false, { transform: booleanAttribute });
   readonly variant = input<"default" | "destructive">("default");
+  readonly disabled = input(false, { transform: booleanAttribute });
+  protected readonly isLink = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName === "A";
 }
 
 /** <button type="button" sbDropdownMenuCheckboxItem [(checked)]="showStatusBar">Status Bar</button> */
@@ -60,12 +69,14 @@ export class SbDropdownMenuItem {
     class: "menu-item",
     role: "menuitemcheckbox",
     "data-slot": "dropdown-menu-checkbox-item",
+    "[attr.type]": "type()",
     "[attr.aria-checked]": "checked()",
     "(click)": "checked.set(!checked())",
   },
   template: `<span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span><ng-content />`,
 })
 export class SbDropdownMenuCheckboxItem {
+  readonly type = input("button");
   readonly checked = model(false);
 }
 
@@ -85,6 +96,7 @@ export class SbDropdownMenuRadioGroup {
     class: "menu-item",
     role: "menuitemradio",
     "data-slot": "dropdown-menu-radio-item",
+    "[attr.type]": "type()",
     "[attr.value]": "value()",
     "[attr.aria-checked]": "group?.value() === value()",
     "(click)": "select()",
@@ -92,6 +104,7 @@ export class SbDropdownMenuRadioGroup {
   template: `<span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /></svg></span><ng-content />`,
 })
 export class SbDropdownMenuRadioItem {
+  readonly type = input("button");
   readonly value = input.required<string>();
   protected readonly group = inject(SbDropdownMenuRadioGroup, { optional: true });
 

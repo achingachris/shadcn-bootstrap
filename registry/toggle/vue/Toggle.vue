@@ -6,7 +6,8 @@ const props = withDefaults(defineProps<{ variant?: ToggleVariant; size?: ToggleS
   variant: "default",
   size: "default",
 });
-const pressed = defineModel<boolean>("pressed");
+// `default: undefined` keeps an absent v-model undefined (Vue casts absent Boolean props to false).
+const pressed = defineModel<boolean | undefined>("pressed", { default: undefined });
 if (pressed.value === undefined) pressed.value = props.defaultPressed ?? false;
 </script>
 

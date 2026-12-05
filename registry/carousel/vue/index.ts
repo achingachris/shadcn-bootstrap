@@ -11,10 +11,11 @@ export type CarouselOptions = {
   align?: "start" | "center";
 };
 
-export const carouselKey: InjectionKey<{ id: string; loop: boolean }> = Symbol("carousel");
+export const carouselKey: InjectionKey<{ id: string; loop: boolean; autoplay: boolean }> = Symbol("carousel");
 
 export { default as Carousel } from "./Carousel.vue";
 export { default as CarouselContent } from "./CarouselContent.vue";
 export { default as CarouselItem } from "./CarouselItem.vue";
 export { default as CarouselPrevious } from "./CarouselPrevious.vue";
 export { default as CarouselNext } from "./CarouselNext.vue";
+export { default as CarouselPlayPause } from "./CarouselPlayPause.vue";

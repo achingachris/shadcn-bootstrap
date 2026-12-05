@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{ as?: string }>(), { as: "div" });
+import type { Component } from "vue";
+
+const props = withDefaults(defineProps<{ as?: string | Component }>(), { as: "div" });
 </script>
 
 <template>

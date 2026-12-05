@@ -21,6 +21,7 @@ let nextId = 0;
  *   </sb-carousel-content>
  *   <button sbCarouselPrevious></button>
  *   <button sbCarouselNext></button>
+ *   <button sbCarouselPlayPause></button>
  * </sb-carousel>
  * Bootstrap's scroll-snap carousel; its Carousel plugin (loaded client-side after render) drives the
  * buttons, arrow keys, autoplay and the disabled ends. Gap between slides: style="--bs-carousel-items-gap: 0.25rem".
@@ -33,6 +34,7 @@ let nextId = 0;
     role: "region",
     "aria-roledescription": "carousel",
     "[id]": "id",
+    "[attr.aria-label]": "ariaLabel()",
     "[attr.data-bs-ends]": "loop() ? 'loop' : 'stop'",
     "[attr.data-bs-autoplay]": "autoplay() ? 'true' : null",
     "[attr.data-bs-interval]": "typeof autoplay() === 'number' ? autoplay() : null",
@@ -45,6 +47,7 @@ export class SbCarousel {
   /** true (every 5s) or the delay in ms. Pauses on hover, stops on interaction. */
   readonly autoplay = input<boolean | number>(false);
   readonly api = output<CarouselApi>();
+  readonly ariaLabel = input("Carousel", { alias: "aria-label" });
   readonly loop = computed(() => this.opts()?.loop ?? false);
   readonly id: string;
 
@@ -114,4 +117,32 @@ export class SbCarouselNext {
   protected readonly classes = computed(() => `${buttonVariants({ variant: this.variant(), size: this.size() })} carousel-next`);
 }
 
-export const SbCarouselImports = [SbCarousel, SbCarouselContent, SbCarouselItem, SbCarouselPrevious, SbCarouselNext] as const;
+/**
+ * Bootstrap's play/pause toggle for `autoplay` (WCAG 2.2.2). Place it inside <sb-carousel>: the plugin
+ * toggles `.paused` on it and swaps aria-label between data-bs-play-label and data-bs-pause-label.
+ */
+@Component({
+  selector: "button[sbCarouselPlayPause]",
+  host: {
+    type: "button",
+    "data-slot": "carousel-play-pause",
+    "data-bs-play-label": "Play slides",
+    "data-bs-pause-label": "Pause slides",
+    "[class]": "classes()",
+    "[attr.data-bs-target]": "'#' + carousel.id",
+    "[attr.aria-label]": "carousel.autoplay() ? 'Pause slides' : 'Play slides'",
+  },
+  template: `<svg class="carousel-pause-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1" /><rect x="6" y="4" width="4" height="16" rx="1" /></svg><svg class="carousel-play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" /></svg>`,
+})
+export class SbCarouselPlayPause {
+  readonly variant = input<ButtonVariant>("outline");
+  readonly size = input<ButtonSize>("icon-sm");
+  protected readonly carousel = inject(SbCarousel);
+  // The initial state only: once loaded, the plugin owns `.paused` and the label.
+  protected readonly classes = computed(
+    () =>
+      `${buttonVariants({ variant: this.variant(), size: this.size() })} carousel-control-play-pause carousel-play-pause${this.carousel.autoplay() ? "" : " paused"}`,
+  );
+}
+
+export const SbCarouselImports = [SbCarousel, SbCarouselContent, SbCarouselItem, SbCarouselPrevious, SbCarouselNext, SbCarouselPlayPause] as const;

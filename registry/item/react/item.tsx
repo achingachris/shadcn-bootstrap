@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -30,22 +32,34 @@ export function itemVariants({
   return cn("item", variants[variant], sizes[size], className);
 }
 
+/** Tells Items they sit in an ItemGroup (role="list"), so they render role="listitem". */
+const ItemGroupContext = React.createContext(false);
+
 function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
-  return <div role="list" data-slot="item-group" className={cn("item-group", className)} {...props} />;
+  return (
+    <ItemGroupContext.Provider value={true}>
+      <div role="list" data-slot="item-group" className={cn("item-group", className)} {...props} />
+    </ItemGroupContext.Provider>
+  );
 }
 
+/** Decorative: hidden from assistive tech, so it is valid between the listitems of an ItemGroup. */
 function ItemSeparator({ className, ...props }: React.ComponentProps<"hr">) {
-  return <hr data-slot="item-separator" className={cn("item-separator", className)} {...props} />;
+  return <hr data-slot="item-separator" aria-hidden="true" className={cn("item-separator", className)} {...props} />;
 }
 
 type ItemProps = React.ComponentProps<"div"> & {
   variant?: ItemVariant;
   size?: ItemSize;
-  /** Render the single child element (e.g. an <a>) with the item's classes instead of a <div>. */
+  /**
+   * Render the single child element (e.g. an <a>) with the item's classes instead of a <div>.
+   * The child keeps its own role, so a link item in an ItemGroup gets no role="listitem".
+   */
   asChild?: boolean;
 };
 
 function Item({ className, variant = "default", size = "default", asChild = false, children, ...props }: ItemProps) {
+  const inGroup = React.useContext(ItemGroupContext);
   const classes = itemVariants({ variant, size, className });
   if (asChild && React.isValidElement<{ className?: string }>(children)) {
     return React.cloneElement(children, {
@@ -57,7 +71,14 @@ function Item({ className, variant = "default", size = "default", asChild = fals
     } as React.Attributes & { className: string });
   }
   return (
-    <div data-slot="item" data-variant={variant} data-size={size} className={classes} {...props}>
+    <div
+      role={inGroup ? "listitem" : undefined}
+      data-slot="item"
+      data-variant={variant}
+      data-size={size}
+      className={classes}
+      {...props}
+    >
       {children}
     </div>
   );

@@ -11,8 +11,11 @@
       ".breadcrumb-link",
       ".breadcrumb-divider",
       ".breadcrumb-ellipsis",
-      ".visually-hidden"
-    ]
+      ".visually-hidden",
+      ".menu",
+      ".menu-item"
+    ],
+    "js": true
   },
   "files": [
     {
@@ -64,7 +67,9 @@
       "type": "angular"
     }
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "dropdown-menu"
+  ],
   "cssVars": [
     "--foreground",
     "--muted-foreground",

@@ -43,12 +43,13 @@ const chevronRight = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
   host: {
     "aria-label": "Go to previous page",
     "data-slot": "pagination-link",
-    "[class]": "classes",
+    "[class]": "classes()",
   },
   template: `${chevronLeft}<span class="d-none sm:d-block">Previous</span>`,
 })
 export class SbPaginationPrevious {
-  protected readonly classes = `${buttonVariants({ variant: "ghost", size: "default" })} pagination-previous`;
+  readonly size = input<ButtonSize>("default");
+  protected readonly classes = computed(() => `${buttonVariants({ variant: "ghost", size: this.size() })} pagination-previous`);
 }
 
 /** <a sbPaginationNext href="…"></a> */
@@ -57,18 +58,19 @@ export class SbPaginationPrevious {
   host: {
     "aria-label": "Go to next page",
     "data-slot": "pagination-link",
-    "[class]": "classes",
+    "[class]": "classes()",
   },
   template: `<span class="d-none sm:d-block">Next</span>${chevronRight}`,
 })
 export class SbPaginationNext {
-  protected readonly classes = `${buttonVariants({ variant: "ghost", size: "default" })} pagination-next`;
+  readonly size = input<ButtonSize>("default");
+  protected readonly classes = computed(() => `${buttonVariants({ variant: "ghost", size: this.size() })} pagination-next`);
 }
 
-/** <span sbPaginationEllipsis></span> */
+/** <span sbPaginationEllipsis></span>; screen readers hear "More pages", the icon is hidden. */
 @Component({
   selector: "span[sbPaginationEllipsis]",
-  host: { class: "pagination-ellipsis", "aria-hidden": "true", "data-slot": "pagination-ellipsis" },
+  host: { class: "pagination-ellipsis", "data-slot": "pagination-ellipsis" },
   template: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" />
     </svg>

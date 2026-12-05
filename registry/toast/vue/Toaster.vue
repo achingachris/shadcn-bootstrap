@@ -18,6 +18,8 @@ const props = withDefaults(
   <section
     data-slot="toaster"
     aria-label="Notifications"
+    aria-live="polite"
+    aria-relevant="additions text"
     :data-position="props.position === 'static' ? undefined : props.position"
     :class="['toast-container', { 'toast-container-stacked': !props.expand }]"
   >

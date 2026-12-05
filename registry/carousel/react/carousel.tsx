@@ -15,7 +15,7 @@ type CarouselOptions = {
   align?: "start" | "center";
 };
 
-type CarouselContextValue = { id: string; loop: boolean };
+type CarouselContextValue = { id: string; loop: boolean; autoplay: boolean };
 
 const CarouselContext = React.createContext<CarouselContextValue | null>(null);
 
@@ -60,7 +60,7 @@ function Carousel({ className, id, opts, autoplay, setApi, ref, ...props }: Caro
   }, []);
 
   return (
-    <CarouselContext value={{ id: carouselId, loop }}>
+    <CarouselContext value={{ id: carouselId, loop, autoplay: !!autoplay }}>
       <div
         ref={(node) => {
           root.current = node;
@@ -74,6 +74,7 @@ function Carousel({ className, id, opts, autoplay, setApi, ref, ...props }: Caro
         data-bs-interval={typeof autoplay === "number" ? autoplay : undefined}
         role="region"
         aria-roledescription="carousel"
+        aria-label="Carousel"
         className={cn("carousel", opts?.align === "center" && "carousel-center", className)}
         {...props}
       />
@@ -120,6 +121,7 @@ function CarouselPrevious({ className, variant = "outline", size = "icon-sm", ..
       data-slot="carousel-previous"
       variant={variant}
       size={size}
+      type="button"
       className={cn("carousel-previous", className)}
       data-bs-target={`#${id}`}
       data-bs-slide="prev"
@@ -143,6 +145,7 @@ function CarouselNext({ className, variant = "outline", size = "icon-sm", ...pro
       data-slot="carousel-next"
       variant={variant}
       size={size}
+      type="button"
       className={cn("carousel-next", className)}
       data-bs-target={`#${id}`}
       data-bs-slide="next"
@@ -157,4 +160,34 @@ function CarouselNext({ className, variant = "outline", size = "icon-sm", ...pro
   );
 }
 
-export { type CarouselApi, Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, useCarousel };
+/**
+ * Bootstrap's play/pause toggle for `autoplay` (WCAG 2.2.2). Place it inside <Carousel>: the plugin
+ * toggles `.paused` on it and swaps aria-label between data-bs-play-label and data-bs-pause-label.
+ */
+function CarouselPlayPause({ className, variant = "outline", size = "icon-sm", ...props }: CarouselButtonProps) {
+  const { id, autoplay } = useCarousel();
+  return (
+    <Button
+      data-slot="carousel-play-pause"
+      variant={variant}
+      size={size}
+      type="button"
+      className={cn("carousel-control-play-pause carousel-play-pause", !autoplay && "paused", className)}
+      data-bs-target={`#${id}`}
+      data-bs-play-label="Play slides"
+      data-bs-pause-label="Pause slides"
+      aria-label={autoplay ? "Pause slides" : "Play slides"}
+      {...props}
+    >
+      <svg {...iconProps} className="carousel-pause-icon">
+        <rect x="14" y="4" width="4" height="16" rx="1" />
+        <rect x="6" y="4" width="4" height="16" rx="1" />
+      </svg>
+      <svg {...iconProps} className="carousel-play-icon">
+        <polygon points="6 3 20 12 6 21 6 3" />
+      </svg>
+    </Button>
+  );
+}
+
+export { type CarouselApi, Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, CarouselPlayPause, useCarousel };

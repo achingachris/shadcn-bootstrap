@@ -50,6 +50,7 @@ function PopoverContent({ className, side, align, sideOffset, style, ...props }:
     <div
       id={id}
       popover="auto"
+      role="dialog"
       data-slot="popover-content"
       data-side={side === "bottom" ? undefined : side}
       data-align={align === "center" ? undefined : align}

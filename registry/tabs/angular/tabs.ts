@@ -1,4 +1,5 @@
-import { Component, Directive, ElementRef, booleanAttribute, computed, inject, input, model } from "@angular/core";
+import { Component, DestroyRef, Directive, ElementRef, afterNextRender, booleanAttribute, computed, inject, input, model } from "@angular/core";
+import type { Tab as BootstrapTab } from "bootstrap";
 
 let nextId = 0;
 
@@ -14,7 +15,8 @@ const idPart = (value: string) => value.replace(/[^\w-]/g, "_");
  *   <sb-tabs-content value="account">…</sb-tabs-content>
  *   <sb-tabs-content value="password">…</sb-tabs-content>
  * </sb-tabs>
- * Bootstrap's tab plugin switches panes and handles the arrow keys; `value` follows it.
+ * Bootstrap's tab plugin switches panes on click; each sbTabsTrigger creates its Tab instance after
+ * render, which binds the arrow, Home and End keys. `value` follows it.
  */
 @Component({
   selector: "sb-tabs",
@@ -86,6 +88,23 @@ export class SbTabsTrigger {
   private readonly tabs = inject(SbTabs, { optional: true });
   protected readonly ids = computed(() => this.tabs?.ids(this.value()) ?? { trigger: null, content: null });
   protected readonly active = computed(() => this.tabs?.value() === this.value());
+
+  constructor() {
+    // Bootstrap only creates Tab instances on click (or for active tabs at page load), and the
+    // keyboard handler lives on the instance. Its JS is ESM and reads `document`: load it after render.
+    const el: HTMLElement = inject(ElementRef).nativeElement;
+    let instance: BootstrapTab | undefined;
+    let destroyed = false;
+    afterNextRender(async () => {
+      const { Tab } = await import("bootstrap");
+      if (destroyed) return;
+      instance = Tab.getOrCreateInstance(el);
+    });
+    inject(DestroyRef).onDestroy(() => {
+      destroyed = true;
+      instance?.dispose();
+    });
+  }
 }
 
 @Component({

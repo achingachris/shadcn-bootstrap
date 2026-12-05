@@ -1,3 +1,4 @@
+import type { InjectionKey } from "vue";
 import { cn } from "@/lib/utils";
 
 export { default as Item } from "./Item.vue";
@@ -10,6 +11,9 @@ export { default as ItemHeader } from "./ItemHeader.vue";
 export { default as ItemMedia } from "./ItemMedia.vue";
 export { default as ItemSeparator } from "./ItemSeparator.vue";
 export { default as ItemTitle } from "./ItemTitle.vue";
+
+/** Provided by ItemGroup (role="list") so Items render role="listitem". */
+export const itemGroupKey: InjectionKey<boolean> = Symbol("item-group");
 
 const variants = {
   default: "",

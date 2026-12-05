@@ -1,8 +1,14 @@
-import { Component, Directive, computed, inject, input } from "@angular/core";
+import { Component, Directive, ElementRef, computed, inject, input } from "@angular/core";
 
 export type DrawerDirection = "top" | "bottom" | "left" | "right";
 
 let nextId = 0;
+
+/** type="button" on a <button> host unless one is given, so it doesn't submit a surrounding form. */
+function defaultButtonType(type: () => string | undefined) {
+  const host: HTMLElement = inject(ElementRef).nativeElement;
+  return computed(() => type() ?? (host.tagName === "BUTTON" ? "button" : null));
+}
 
 /**
  * <sb-drawer direction="bottom">
@@ -16,11 +22,12 @@ let nextId = 0;
  *   </dialog>
  * </sb-drawer>
  * Bootstrap's Drawer plugin opens and closes it (Escape, backdrop click, swipe to dismiss).
- * Open from code with bootstrap.Drawer.getOrCreateInstance("#" + id).show().
+ * Open from code with bootstrap.Drawer.getOrCreateInstance("#" + id).show(). An id set on <sb-drawer>
+ * lands on the <dialog> only, not on the host.
  */
 @Component({
   selector: "sb-drawer",
-  host: { "data-slot": "drawer", style: "display: contents" },
+  host: { "data-slot": "drawer", style: "display: contents", "[attr.id]": "null" },
   template: "<ng-content />",
 })
 export class SbDrawer {
@@ -36,17 +43,23 @@ export class SbDrawer {
     "aria-haspopup": "dialog",
     "[attr.data-bs-target]": "drawer ? '#' + drawer.id() : null",
     "[attr.aria-controls]": "drawer?.id()",
+    "[attr.type]": "buttonType()",
   },
 })
 export class SbDrawerTrigger {
+  readonly type = input<string>();
+  protected readonly buttonType = defaultButtonType(this.type);
   protected readonly drawer = inject(SbDrawer, { optional: true });
 }
 
 @Directive({
   selector: "[sbDrawerClose]",
-  host: { "data-slot": "drawer-close", "data-bs-dismiss": "drawer" },
+  host: { "data-slot": "drawer-close", "data-bs-dismiss": "drawer", "[attr.type]": "buttonType()" },
 })
-export class SbDrawerClose {}
+export class SbDrawerClose {
+  readonly type = input<string>();
+  protected readonly buttonType = defaultButtonType(this.type);
+}
 
 @Component({
   selector: "dialog[sbDrawerContent]",

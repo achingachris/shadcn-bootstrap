@@ -16,6 +16,7 @@ const initial: Record<string, unknown> = { disabled: !carousel?.loop };
 <template>
   <Button
     data-slot="carousel-previous"
+    type="button"
     :variant="props.variant"
     :size="props.size"
     class="carousel-previous"

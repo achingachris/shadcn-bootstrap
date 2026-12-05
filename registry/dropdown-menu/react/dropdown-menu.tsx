@@ -81,15 +81,20 @@ type DropdownMenuItemProps = React.ComponentProps<"button"> & {
   asChild?: boolean;
 };
 
-function DropdownMenuItem({ className, inset, variant = "default", asChild = false, children, ...props }: DropdownMenuItemProps) {
+function DropdownMenuItem({ className, inset, variant = "default", asChild = false, disabled, children, ...props }: DropdownMenuItemProps) {
   const classes = cn("menu-item", inset && "menu-item-inset", variant === "destructive" && "theme-danger", className);
   const attrs = { "data-slot": "dropdown-menu-item", "data-inset": inset || undefined, "data-variant": variant, role: "menuitem", ...props };
   if (asChild) {
-    const child = asChildElement(children, attrs, classes);
+    // A link can't be :disabled: .disabled + aria-disabled style it and make
+    // Bootstrap's keyboard navigation skip it. Other elements get `disabled`.
+    const isLink = React.isValidElement(children) && children.type === "a";
+    const child = isLink
+      ? asChildElement(children, { ...attrs, "aria-disabled": disabled || undefined }, cn(classes, disabled && "disabled"))
+      : asChildElement(children, { ...attrs, disabled }, classes);
     if (child) return child;
   }
   return (
-    <button type="button" className={classes} {...attrs}>
+    <button type="button" className={classes} disabled={disabled} {...attrs}>
       {children}
     </button>
   );

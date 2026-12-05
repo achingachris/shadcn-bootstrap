@@ -10,7 +10,7 @@
 // No JavaScript: the browser opens and closes the items, and `name` makes them exclusive.
 // Borderless items with a bottom rule (none on the last), a text trigger that underlines on
 // hover, and a chevron that turns when the item opens. Disabled item: aria-disabled="true"
-// and tabindex="-1" on the summary.
+// and tabindex="-1" on the summary (the components also cancel its click).
 @use "../mixins" as *;
 
 @layer custom {

@@ -1,8 +1,12 @@
-import { Component, Directive, booleanAttribute, inject, input, model } from "@angular/core";
+import { Component, Directive, ElementRef, booleanAttribute, inject, input, model } from "@angular/core";
 
 // Each sb-menubar-menu is a Bootstrap menu (data-bs-toggle="menu"): click a trigger to
 // open it; arrow keys, Escape and sub-menus come from Bootstrap's menu.js. The parts
 // below render the same classes as dropdown-menu's, whose CSS styles them.
+//
+// The bar is a row of menu buttons, not an ARIA menubar: Tab moves between the
+// triggers, and arrow keys work inside an open menu. No role="menubar", which
+// would promise arrow-key focus between triggers.
 //
 // <sb-menubar>
 //   <sb-menubar-menu>
@@ -45,7 +49,11 @@ export class SbMenubarLabel {
   readonly inset = input(false, { transform: booleanAttribute });
 }
 
-/** <button type="button" sbMenubarItem variant="destructive" inset>, or on an <a> for a link item. */
+/**
+ * <button type="button" sbMenubarItem variant="destructive" inset>, or on an <a> for a link item.
+ * `disabled` works on both: a link can't be :disabled, so it gets .disabled + aria-disabled, which
+ * style it and make Bootstrap's keyboard navigation skip it.
+ */
 @Directive({
   selector: "button[sbMenubarItem], a[sbMenubarItem]",
   host: {
@@ -54,13 +62,18 @@ export class SbMenubarLabel {
     "data-slot": "menubar-item",
     "[class.menu-item-inset]": "inset()",
     "[class.theme-danger]": "variant() === 'destructive'",
+    "[class.disabled]": "isLink && disabled()",
     "[attr.data-inset]": "inset() || null",
     "[attr.data-variant]": "variant()",
+    "[attr.disabled]": "!isLink && disabled() ? '' : null",
+    "[attr.aria-disabled]": "isLink && disabled() ? 'true' : null",
   },
 })
 export class SbMenubarItem {
   readonly inset = input(false, { transform: booleanAttribute });
   readonly variant = input<"default" | "destructive">("default");
+  readonly disabled = input(false, { transform: booleanAttribute });
+  protected readonly isLink = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName === "A";
 }
 
 /** <button type="button" sbMenubarCheckboxItem [(checked)]="showStatusBar">Status Bar</button> */
@@ -70,12 +83,14 @@ export class SbMenubarItem {
     class: "menu-item",
     role: "menuitemcheckbox",
     "data-slot": "menubar-checkbox-item",
+    "[attr.type]": "type()",
     "[attr.aria-checked]": "checked()",
     "(click)": "checked.set(!checked())",
   },
   template: `<span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span><ng-content />`,
 })
 export class SbMenubarCheckboxItem {
+  readonly type = input("button");
   readonly checked = model(false);
 }
 
@@ -95,6 +110,7 @@ export class SbMenubarRadioGroup {
     class: "menu-item",
     role: "menuitemradio",
     "data-slot": "menubar-radio-item",
+    "[attr.type]": "type()",
     "[attr.value]": "value()",
     "[attr.aria-checked]": "group?.value() === value()",
     "(click)": "select()",
@@ -102,6 +118,7 @@ export class SbMenubarRadioGroup {
   template: `<span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /></svg></span><ng-content />`,
 })
 export class SbMenubarRadioItem {
+  readonly type = input("button");
   readonly value = input.required<string>();
   protected readonly group = inject(SbMenubarRadioGroup, { optional: true });
 

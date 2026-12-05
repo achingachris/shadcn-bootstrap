@@ -19,6 +19,10 @@ import {
 // Each MenubarMenu is a Bootstrap menu (data-bs-toggle="menu"): click a trigger to
 // open it; arrow keys, Escape and sub-menus come from Bootstrap's menu.js. The
 // menus and items are dropdown-menu's.
+//
+// The bar is a row of menu buttons, not an ARIA menubar: Tab moves between the
+// triggers, and arrow keys work inside an open menu. No role="menubar", which
+// would promise arrow-key focus between triggers.
 
 function Menubar({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="menubar" className={cn("menubar", className)} {...props} />;

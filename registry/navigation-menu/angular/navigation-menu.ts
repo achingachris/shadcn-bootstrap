@@ -15,9 +15,12 @@ import { Component, Directive, booleanAttribute, input } from "@angular/core";
 //   </ul>
 // </nav>
 
-/** The trigger's look, for a top-level link: <a sbNavigationMenuLink [class]="navigationMenuTriggerStyle()">. */
-export function navigationMenuTriggerStyle() {
-  return "navigation-menu-trigger";
+/**
+ * The trigger's look, for a top-level link: <a sbNavigationMenuLink [class]="navigationMenuTriggerStyle()">.
+ * Extra classes go in `class`: navigationMenuTriggerStyle({ class: "fw-bold" }).
+ */
+export function navigationMenuTriggerStyle({ class: className }: { class?: string } = {}) {
+  return className ? `navigation-menu-trigger ${className}` : "navigation-menu-trigger";
 }
 
 @Directive({ selector: "nav[sbNavigationMenu]", host: { class: "navigation-menu", "data-slot": "navigation-menu" } })

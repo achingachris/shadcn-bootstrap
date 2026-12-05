@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 /**
  * Native scrolling with a thin, themed scrollbar. The element itself scrolls (vertically by default)
  * and is focusable so keyboard users can scroll it; pass tabIndex={-1} to drop the tab stop.
+ * A tab stop needs a name: pass role="region" and an aria-label (e.g. aria-label="Tags").
  */
 function ScrollArea({ className, tabIndex = 0, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="scroll-area" tabIndex={tabIndex} className={cn("scroll-area", className)} {...props} />;

@@ -1,4 +1,4 @@
-import { Component, computed, input } from "@angular/core";
+import { Component, booleanAttribute, computed, contentChildren, input, numberAttribute } from "@angular/core";
 
 export type CodeBlockVariant = "default" | "destructive";
 export type CodeBlockSize = "default" | "sm";
@@ -94,13 +94,16 @@ export class SbCodeBlockLine {
 })
 export class SbCodeBlockContent {
   readonly code = input<string>();
-  readonly wrap = input(false);
-  readonly lineNumbers = input(false);
-  readonly startLine = input(1);
+  readonly wrap = input(false, { transform: booleanAttribute });
+  readonly lineNumbers = input(false, { transform: booleanAttribute });
+  readonly startLine = input(1, { transform: (value: unknown) => numberAttribute(value, 1) });
   protected readonly lines = computed(() => (this.code() ?? "").replace(/\n$/, "").split("\n"));
+  /** The <span sbCodeBlockLine> children, when [code] isn't passed. */
+  private readonly projected = contentChildren(SbCodeBlockLine, { descendants: true });
   // Widen the gutter past 3 digits (the CSS default) so numbers like 1006 fit.
   protected readonly gutter = computed(() => {
-    const digits = String(this.startLine() - 1 + (this.code() === undefined ? 0 : this.lines().length)).length;
+    const count = this.code() === undefined ? this.projected().length : this.lines().length;
+    const digits = String(this.startLine() - 1 + count).length;
     return this.lineNumbers() && digits > 3 ? `${digits}ch` : null;
   });
 }

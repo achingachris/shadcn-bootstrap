@@ -34,6 +34,8 @@ export class SbHoverCardTrigger {}
     "data-slot": "hover-card-content",
     "[attr.data-side]": "side() === 'bottom' ? null : side()",
     "[attr.data-align]": "align() === 'center' ? null : align()",
+    // A static align="…" would stay on the host as HTML's legacy align attribute (Blink and WebKit turn it into text-align).
+    "[attr.align]": "null",
     "[style.--sb-hover-card-offset]": "offset()",
   },
   template: "<ng-content />",

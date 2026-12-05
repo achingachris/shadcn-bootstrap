@@ -5,6 +5,9 @@
 //       <input type="radio" class="radio" name="plan" value="a" id="a"><label for="a">A</label>
 //     </div>
 //   </div>
+//
+// .radio-group-item is the row you write around each item (shadcn's `flex items-center gap-3` div);
+// data-slot="radio-group-item" marks the radio itself, as in shadcn.
 @use "../mixins" as *;
 
 @layer custom {
@@ -30,9 +33,10 @@
 
     box-shadow: $shadow-xs;
 
-    // The dot is drawn in currentcolor: shadcn fills it with --primary.
+    // The dot is drawn in currentcolor: shadcn fills it with --primary. A .theme-* radio keeps
+    // Bootstrap's filled circle (--bs-theme-bg), so its dot takes the theme's contrast color.
     &:checked {
-      color: var(--primary);
+      color: var(--bs-theme-contrast, var(--primary));
     }
 
     &:focus-visible {
@@ -49,6 +53,10 @@
     &[aria-invalid="true"],
     &.is-invalid {
       border-color: var(--destructive);
+
+      &:focus-visible {
+        outline-color: color-mix(in oklch, var(--destructive) 20%, transparent);
+      }
     }
   }
 }

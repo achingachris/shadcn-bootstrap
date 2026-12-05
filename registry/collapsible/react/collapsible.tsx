@@ -83,8 +83,12 @@ function CollapsibleTrigger({ asChild = false, children, ...props }: Collapsible
     "aria-expanded": open,
     disabled: disabled || undefined,
   };
-  if (asChild && React.isValidElement(children)) {
-    return React.cloneElement(children, { ...props, ...trigger } as React.Attributes);
+  if (asChild && React.isValidElement<{ className?: string }>(children)) {
+    return React.cloneElement(children, {
+      ...trigger,
+      ...props,
+      className: cn(props.className, children.props.className),
+    } as React.Attributes);
   }
   return (
     <button type="button" {...trigger} {...props}>

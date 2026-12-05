@@ -13,6 +13,7 @@ const carousel = inject(carouselKey, null);
 <template>
   <Button
     data-slot="carousel-next"
+    type="button"
     :variant="props.variant"
     :size="props.size"
     class="carousel-next"

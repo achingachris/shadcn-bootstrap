@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { computed } from "vue";
 import { toastVariants, type ToastVariant } from ".";
 
 const props = withDefaults(
@@ -11,17 +10,11 @@ const props = withDefaults(
   }>(),
   { variant: "default", open: true },
 );
-const urgent = computed(() => props.variant === "error");
 </script>
 
+<!-- Announced through the Toaster's live region, so it has no live attributes of its own. -->
 <template>
-  <div
-    data-slot="toast"
-    :role="urgent ? 'alert' : 'status'"
-    :aria-live="urgent ? 'assertive' : 'polite'"
-    aria-atomic="true"
-    :class="['toast', toastVariants[props.variant], { show: props.open }]"
-  >
+  <div data-slot="toast" :class="['toast', toastVariants[props.variant], { show: props.open }]">
     <slot />
   </div>
 </template>

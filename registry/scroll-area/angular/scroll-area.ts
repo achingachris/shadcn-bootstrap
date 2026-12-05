@@ -1,6 +1,10 @@
 import { Component, input } from "@angular/core";
 
-/** Native scrolling with a thin, themed scrollbar. <sb-scroll-area class="border" style="height: 18rem"> */
+/**
+ * Native scrolling with a thin, themed scrollbar. Focusable so keyboard users can scroll it;
+ * pass tabindex="-1" to drop the tab stop. A tab stop needs a name: pass role="region" and an aria-label.
+ * <sb-scroll-area class="border" style="height: 18rem" role="region" aria-label="Tags">
+ */
 @Component({
   selector: "sb-scroll-area",
   host: { class: "scroll-area", "data-slot": "scroll-area", tabindex: "0" },
