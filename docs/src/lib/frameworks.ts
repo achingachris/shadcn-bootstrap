@@ -129,6 +129,8 @@ interface Rule {
   bools?: Record<string, string>;
   /** attribute -> prop name, e.g. "data-side": "side". */
   attrProps?: Record<string, string>;
+  /** attribute -> boolean prop (present and not "false"), e.g. "data-invalid": "invalid". */
+  attrBools?: Record<string, string>;
   /** Attributes the component renders itself. */
   drop?: string[];
   /** Dropped attributes that Angular's directive doesn't render, so its usage keeps them (type="button"). */
@@ -165,6 +167,8 @@ const RULES: Rule[] = [
   { comp: "TableFooter", module: "table", tag: "tfoot", inside: "table", angular: dir_("sbTableFooter") },
   { comp: "TableRow", module: "table", tag: "tr", inside: "table", angular: dir_("sbTableRow") },
   { comp: "TableHead", module: "table", tag: "th", inside: "table", angular: dir_("sbTableHead") },
+  // DataTableEmpty before TableCell: both match <td> inside a table.
+  { comp: "DataTableEmpty", module: "data-table", cls: "data-table-empty", tag: "td", angular: dir_("sbDataTableEmpty") },
   { comp: "TableCell", module: "table", tag: "td", inside: "table", angular: dir_("sbTableCell") },
   { comp: "TableCaption", module: "table", tag: "caption", inside: "table", angular: dir_("sbTableCaption") },
   // Dialog, Alert Dialog, Sheet, Drawer parts (Alert Dialog / Sheet first: they reuse dialog / drawer classes)
@@ -201,10 +205,10 @@ const RULES: Rule[] = [
   { comp: "Spinner", module: "spinner", cls: "spinner", tag: "svg", angular: dir_("sbSpinner"), consume: ["spinner-rotate"], noChildren: true,
     drop: ["xmlns", "viewBox", "fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "role", "aria-label", "aria-hidden"] },
   // Item
-  { comp: "Item", module: "item", cls: "item", angular: el_("sb-item"), asChildTags: ["a"], ngDirective: "sbItem",
+  { comp: "Item", module: "item", cls: "item", angular: el_("sb-item"), asChildTags: ["a"], ngDirective: "sbItem", drop: ["role"],
     props: { "item-outline": ["variant", "outline"], "item-muted": ["variant", "muted"], "item-sm": ["size", "sm"] } },
   { comp: "ItemGroup", module: "item", cls: "item-group", angular: el_("sb-item-group"), drop: ["role"] },
-  { comp: "ItemSeparator", module: "item", cls: "item-separator", tag: "hr", angular: dir_("sbItemSeparator") },
+  { comp: "ItemSeparator", module: "item", cls: "item-separator", tag: "hr", angular: dir_("sbItemSeparator"), drop: ["aria-hidden"] },
   { comp: "ItemMedia", module: "item", cls: "item-media", angular: el_("sb-item-media"), props: { "item-media-icon": ["variant", "icon"], "item-media-image": ["variant", "image"] } },
   { comp: "ItemContent", module: "item", cls: "item-content", angular: el_("sb-item-content") },
   { comp: "ItemTitle", module: "item", cls: "item-title", angular: el_("sb-item-title") },
@@ -219,6 +223,11 @@ const RULES: Rule[] = [
   { comp: "EmptyTitle", module: "empty", cls: "empty-title", angular: el_("sb-empty-title") },
   { comp: "EmptyDescription", module: "empty", cls: "empty-description", angular: el_("sb-empty-description") },
   { comp: "EmptyContent", module: "empty", cls: "empty-content", angular: el_("sb-empty-content") },
+  // Message Scroller before Scroll Area: roots often also carry .scroll-area.
+  { comp: "MessageScroller", module: "message-scroller", cls: "message-scroller", angular: el_("sb-message-scroller"),
+    consume: ["scroll-area"], drop: ["role", "aria-label", "tabindex"] },
+  { comp: "MessageScrollerContent", module: "message-scroller", cls: "message-scroller-content", angular: el_("sb-message-scroller-content"),
+    drop: ["role", "aria-relevant"] },
   // Scroll Area (focusable by default)
   { comp: "ScrollArea", module: "scroll-area", cls: "scroll-area", angular: el_("sb-scroll-area"), drop: ["tabindex"] },
   { comp: "ScrollBar", module: "scroll-area", cls: "scroll-area-scrollbar", angular: el_("sb-scroll-bar"), attrProps: { "data-orientation": "orientation" }, noChildren: true },
@@ -250,6 +259,8 @@ const RULES: Rule[] = [
     consume: ["btn", "btn-outline", "btn-icon", "btn-sm"], drop: ["type", "data-bs-target", "data-bs-slide", "disabled"] },
   { comp: "CarouselNext", module: "carousel", cls: "carousel-next", tag: "button", angular: dir_("sbCarouselNext"), noChildren: true,
     consume: ["btn", "btn-outline", "btn-icon", "btn-sm"], drop: ["type", "data-bs-target", "data-bs-slide", "disabled"] },
+  { comp: "CarouselPlayPause", module: "carousel", cls: "carousel-play-pause", tag: "button", angular: dir_("sbCarouselPlayPause"), noChildren: true,
+    consume: ["btn", "btn-outline", "btn-icon", "btn-sm", "carousel-control-play-pause", "paused"], drop: ["type", "data-bs-target", "data-bs-play-label", "data-bs-pause-label", "aria-label"] },
   // Navigation Menu (the trigger and links are matched in map())
   { comp: "NavigationMenu", module: "navigation-menu", cls: "navigation-menu", tag: "nav", angular: dir_("sbNavigationMenu") },
   { comp: "NavigationMenuList", module: "navigation-menu", cls: "navigation-menu-list", tag: "ul", angular: dir_("sbNavigationMenuList"), consume: ["nav"] },
@@ -292,6 +303,89 @@ const RULES: Rule[] = [
     props: { "sidebar-menu-sub-button-sm": ["size", "sm"] }, bools: { active: "isActive" } },
   { comp: "SidebarInput", module: "sidebar", cls: "sidebar-input", tag: "input", angular: dir_("sbSidebarInput"), consume: ["form-control"] },
   { comp: "SidebarSeparator", module: "sidebar", cls: "sidebar-separator", tag: "hr", angular: dir_("sbSidebarSeparator") },
+  // Chart
+  { comp: "ChartContainer", module: "chart", cls: "chart", angular: el_("sb-chart-container") },
+  { comp: "ChartTooltip", module: "chart", cls: "chart-tooltip", angular: el_("sb-chart-tooltip") },
+  { comp: "ChartTooltipContent", module: "chart", cls: "chart-tooltip-content", angular: el_("sb-chart-tooltip-content") },
+  { comp: "ChartLegend", module: "chart", cls: "chart-legend", angular: el_("sb-chart-legend") },
+  { comp: "ChartLegendContent", module: "chart", cls: "chart-legend-content", angular: el_("sb-chart-legend-content") },
+  // Command (input wrapper and dialog root are matched in mapComposite)
+  { comp: "Command", module: "command", cls: "command", angular: el_("sb-command") },
+  { comp: "CommandList", module: "command", cls: "command-list", angular: el_("sb-command-list"), drop: ["role"] },
+  { comp: "CommandEmpty", module: "command", cls: "command-empty", angular: el_("sb-command-empty") },
+  // CommandGroup is matched in mapComposite (heading text becomes a prop).
+  { comp: "CommandItem", module: "command", cls: "command-item", tag: "button", angular: dir_("sbCommandItem"), drop: ["role", "type"], ngKeep: ["type"] },
+  { comp: "CommandShortcut", module: "command", cls: "command-shortcut", tag: "span", angular: dir_("sbCommandShortcut") },
+  { comp: "CommandSeparator", module: "command", cls: "command-separator", tag: "hr", angular: dir_("sbCommandSeparator") },
+  // Data Table
+  { comp: "DataTable", module: "data-table", cls: "data-table", angular: el_("sb-data-table") },
+  { comp: "DataTableToolbar", module: "data-table", cls: "data-table-toolbar", angular: el_("sb-data-table-toolbar") },
+  { comp: "DataTableContent", module: "data-table", cls: "data-table-content", angular: el_("sb-data-table-content") },
+  { comp: "DataTableColumnHeader", module: "data-table", cls: "data-table-column-header", tag: "button", angular: dir_("sbDataTableColumnHeader"), drop: ["type"], ngKeep: ["type"] },
+  { comp: "DataTablePagination", module: "data-table", cls: "data-table-pagination", angular: el_("sb-data-table-pagination") },
+  // Resizable
+  { comp: "ResizablePanelGroup", module: "resizable", cls: "resizable-panel-group", angular: el_("sb-resizable-panel-group"), attrProps: { "data-direction": "direction" } },
+  { comp: "ResizablePanel", module: "resizable", cls: "resizable-panel", angular: el_("sb-resizable-panel") },
+  // Message
+  { comp: "Message", module: "message", cls: "message", angular: el_("sb-message"), props: { "message-end": ["align", "end"] } },
+  { comp: "MessageGroup", module: "message", cls: "message-group", angular: el_("sb-message-group") },
+  { comp: "MessageAvatar", module: "message", cls: "message-avatar", angular: el_("sb-message-avatar") },
+  { comp: "MessageContent", module: "message", cls: "message-content", angular: el_("sb-message-content") },
+  { comp: "MessageHeader", module: "message", cls: "message-header", angular: el_("sb-message-header") },
+  { comp: "MessageFooter", module: "message", cls: "message-footer", angular: el_("sb-message-footer") },
+  // Bubble
+  { comp: "Bubble", module: "bubble", cls: "bubble", angular: el_("sb-bubble"),
+    props: { "bubble-secondary": ["variant", "secondary"], "bubble-muted": ["variant", "muted"], "bubble-tinted": ["variant", "tinted"], "bubble-outline": ["variant", "outline"], "bubble-ghost": ["variant", "ghost"], "bubble-destructive": ["variant", "destructive"], "bubble-end": ["align", "end"] } },
+  { comp: "BubbleGroup", module: "bubble", cls: "bubble-group", angular: el_("sb-bubble-group") },
+  { comp: "BubbleContent", module: "bubble", cls: "bubble-content", angular: el_("sb-bubble-content"), asChildTags: ["button", "a"], ngDirective: "sbBubbleContent" },
+  { comp: "BubbleReactions", module: "bubble", cls: "bubble-reactions", angular: el_("sb-bubble-reactions"), attrProps: { "data-side": "side", "data-align": "align" } },
+  // Attachment
+  { comp: "Attachment", module: "attachment", cls: "attachment", angular: el_("sb-attachment"),
+    props: { "attachment-idle": ["state", "idle"], "attachment-uploading": ["state", "uploading"], "attachment-processing": ["state", "processing"], "attachment-error": ["state", "error"], "attachment-sm": ["size", "sm"], "attachment-xs": ["size", "xs"], "attachment-vertical": ["orientation", "vertical"] }, drop: ["aria-busy"] },
+  { comp: "AttachmentGroup", module: "attachment", cls: "attachment-group", angular: el_("sb-attachment-group"), drop: ["role", "tabindex"] },
+  { comp: "AttachmentMedia", module: "attachment", cls: "attachment-media", angular: el_("sb-attachment-media"), props: { "attachment-media-image": ["variant", "image"] } },
+  { comp: "AttachmentContent", module: "attachment", cls: "attachment-content", angular: el_("sb-attachment-content") },
+  { comp: "AttachmentTitle", module: "attachment", cls: "attachment-title", angular: el_("sb-attachment-title") },
+  { comp: "AttachmentDescription", module: "attachment", cls: "attachment-description", tag: "p", angular: dir_("sbAttachmentDescription") },
+  { comp: "AttachmentActions", module: "attachment", cls: "attachment-actions", angular: el_("sb-attachment-actions") },
+  { comp: "AttachmentAction", module: "attachment", cls: "attachment-action", tag: "button", angular: dir_("sbAttachmentAction"),
+    consume: ["btn", "btn-text", "btn-icon", "btn-sm"], drop: ["type"], ngKeep: ["type"] },
+  { comp: "AttachmentTrigger", module: "attachment", cls: "attachment-trigger", angular: dir_("sbAttachmentTrigger"), asChildTags: ["a"], ngDirective: "sbAttachmentTrigger", noChildren: true },
+  // Marker
+  { comp: "Marker", module: "marker", cls: "marker", angular: el_("sb-marker"), asChildTags: ["a", "button"], ngDirective: "sbMarker",
+    props: { "marker-border": ["variant", "border"], "marker-separator": ["variant", "separator"] } },
+  { comp: "MarkerIcon", module: "marker", cls: "marker-icon", angular: el_("sb-marker-icon"), drop: ["aria-hidden"] },
+  { comp: "MarkerContent", module: "marker", cls: "marker-content", angular: el_("sb-marker-content") },
+  // Questionnaire
+  { comp: "Questionnaire", module: "questionnaire", cls: "questionnaire", tag: "form", angular: dir_("sbQuestionnaire") },
+  { comp: "QuestionnaireProgress", module: "questionnaire", cls: "questionnaire-progress", angular: el_("sb-questionnaire-progress") },
+  { comp: "QuestionnaireItem", module: "questionnaire", cls: "questionnaire-item", tag: "fieldset", angular: dir_("sbQuestionnaireItem"),
+    attrBools: { "data-invalid": "invalid", "data-multiple": "multiple" } },
+  { comp: "QuestionnaireTitle", module: "questionnaire", cls: "questionnaire-title", tag: "legend", angular: dir_("sbQuestionnaireTitle") },
+  { comp: "QuestionnaireDescription", module: "questionnaire", cls: "questionnaire-description", tag: "p", angular: dir_("sbQuestionnaireDescription") },
+  { comp: "QuestionnaireChoices", module: "questionnaire", cls: "questionnaire-choices", angular: el_("sb-questionnaire-choices") },
+  { comp: "QuestionnaireChoice", module: "questionnaire", cls: "questionnaire-choice", tag: "label", angular: dir_("sbQuestionnaireChoice") },
+  { comp: "QuestionnaireChoiceLabel", module: "questionnaire", cls: "questionnaire-choice-label", tag: "span", angular: el_("sb-questionnaire-choice-label") },
+  { comp: "QuestionnaireChoiceDescription", module: "questionnaire", cls: "questionnaire-choice-description", tag: "span", angular: el_("sb-questionnaire-choice-description") },
+  { comp: "QuestionnaireChoiceShortcut", module: "questionnaire", cls: "questionnaire-choice-shortcut", tag: "span", angular: el_("sb-questionnaire-choice-shortcut") },
+  { comp: "QuestionnaireInput", module: "questionnaire", cls: "questionnaire-input", tag: "input", angular: dir_("sbQuestionnaireInput"), consume: ["form-control"] },
+  { comp: "QuestionnaireError", module: "questionnaire", cls: "questionnaire-error", angular: el_("sb-questionnaire-error"), drop: ["role"] },
+  { comp: "QuestionnaireActions", module: "questionnaire", cls: "questionnaire-actions", angular: el_("sb-questionnaire-actions") },
+  { comp: "QuestionnairePrevious", module: "questionnaire", cls: "questionnaire-previous", tag: "button", angular: dir_("sbQuestionnairePrevious"),
+    consume: ["btn", "btn-solid", "btn-outline", "btn-text", "theme-primary"], asChildTags: ["a"], ngDirective: "sbQuestionnairePrevious" },
+  { comp: "QuestionnaireSkip", module: "questionnaire", cls: "questionnaire-skip", tag: "button", angular: dir_("sbQuestionnaireSkip"),
+    consume: ["btn", "btn-solid", "btn-outline", "btn-text", "theme-primary"], asChildTags: ["a"], ngDirective: "sbQuestionnaireSkip" },
+  { comp: "QuestionnaireNext", module: "questionnaire", cls: "questionnaire-next", tag: "button", angular: dir_("sbQuestionnaireNext"),
+    consume: ["btn", "btn-solid", "btn-outline", "btn-text", "theme-primary"], asChildTags: ["a"], ngDirective: "sbQuestionnaireNext" },
+  { comp: "QuestionnaireSubmit", module: "questionnaire", cls: "questionnaire-submit", tag: "button", angular: dir_("sbQuestionnaireSubmit"),
+    consume: ["btn", "btn-solid", "btn-outline", "btn-text", "theme-primary"], asChildTags: ["a"], ngDirective: "sbQuestionnaireSubmit" },
+  // Trace (collapsible roots are matched in mapComposite)
+  { comp: "Trace", module: "trace", cls: "trace", angular: el_("sb-trace") },
+  { comp: "TraceIcon", module: "trace", cls: "trace-icon", tag: "span", angular: el_("sb-trace-icon"), drop: ["aria-hidden"] },
+  { comp: "TraceTitle", module: "trace", cls: "trace-title", tag: "span", angular: el_("sb-trace-title") },
+  { comp: "TraceDescription", module: "trace", cls: "trace-description", tag: "span", angular: el_("sb-trace-description") },
+  { comp: "TraceCollapsibleContent", module: "trace", cls: "trace-collapsible-content", angular: dir_("sbTraceCollapsibleContent"),
+    consume: ["collapse", "show"], drop: ["id"] },
 ];
 
 for (const r of RULES) {
@@ -314,10 +408,20 @@ reg("AccordionTrigger", "accordion", dir_("sbAccordionTrigger"));
 reg("Collapsible", "collapsible", dir_("sbCollapsible"));
 reg("CollapsibleTrigger", "collapsible", dir_("sbCollapsibleTrigger"));
 reg("Carousel", "carousel", el_("sb-carousel"));
+reg("ResizableHandle", "resizable", el_("sb-resizable-handle"));
 reg("InputOTP", "input-otp", el_("sb-input-otp"));
 reg("InputOTPGroup", "input-otp", el_("sb-input-otp-group"));
 reg("InputOTPSlot", "input-otp", el_("sb-input-otp-slot"));
 reg("InputOTPSeparator", "input-otp", el_("sb-input-otp-separator"));
+reg("Calendar", "calendar", el_("sb-calendar"));
+reg("DatePicker", "date-picker", dir_("sbDatePicker"));
+reg("DatePickerTrigger", "date-picker", dir_("sbDatePickerTrigger"));
+reg("CommandDialog", "command", dir_("sbCommandDialog"));
+reg("CommandInput", "command", el_("sb-command-input"));
+reg("CommandGroup", "command", el_("sb-command-group"));
+reg("TraceLine", "trace", el_("sb-trace-line"));
+reg("TraceCollapsible", "trace", dir_("sbTraceCollapsible"));
+reg("TraceCollapsibleTrigger", "trace", dir_("sbTraceCollapsibleTrigger"));
 const OTP_PATTERNS: Record<string, string> = {
   numeric: helper("REGEXP_ONLY_DIGITS", "input-otp"),
   alpha: helper("REGEXP_ONLY_CHARS", "input-otp"),
@@ -379,8 +483,18 @@ reg("ComboboxContent", "combobox", dir_("sbComboboxContent"));
 reg("ComboboxInput", "combobox", el_("sb-combobox-input"));
 reg("ComboboxEmpty", "combobox", dir_("sbComboboxEmpty"));
 reg("ComboboxList", "combobox", dir_("sbComboboxList"));
+reg("ComboboxControl", "combobox", el_("sb-combobox-control"));
+reg("ComboboxControlInput", "combobox", dir_("sbComboboxControlInput"));
+reg("ComboboxControlList", "combobox", dir_("sbComboboxControlList"));
+reg("ComboboxControlItem", "combobox", dir_("sbComboboxControlItem"));
 for (const part of ["Value", "Group", "Label", "Item", "Separator"]) {
   reg(`Combobox${part}`, "combobox", dir_(`sbSelect${part}`), { angularImport: `SbSelect${part}`, ngModule: "select" });
+}
+/** The option list of a ComboboxControl: a .menu next to a .combobox-control. */
+function isControlList(el: El | null): boolean {
+  if (!el || !classesOf(el).includes("menu")) return false;
+  const parent = PARENT.get(el);
+  return !!parent && parent.children.some((c) => c.type === "el" && classesOf(c).includes("combobox-control"));
 }
 /** Select or Combobox, for the shared option parts (a Combobox has a .combobox-trigger). */
 function selectFamily(el: El): "Select" | "Combobox" {
@@ -415,7 +529,8 @@ function applyRule(el: El, parent: El | null, cls: string[]): Mapped | null {
     }
     const consumed = new Set([r.cls ?? "", ...(r.all ?? []), ...(r.consume ?? []), ...Object.keys(r.props ?? {}), ...Object.keys(r.bools ?? {})]);
     const asChild = Boolean(r.asChildTags?.includes(el.tag));
-    const dropped = new Set([...(r.drop ?? []), ...Object.keys(r.attrProps ?? {})]);
+    const dropped = new Set([...(r.drop ?? []), ...Object.keys(r.attrProps ?? {}), ...Object.keys(r.attrBools ?? {})]);
+    const attrBools = Object.entries(r.attrBools ?? {}).filter(([a]) => hasAttr(el, a) && attr(el, a) !== "false").map(([, b]) => b);
     return {
       comp: r.comp,
       tag: el.tag,
@@ -425,7 +540,7 @@ function applyRule(el: El, parent: El | null, cls: string[]): Mapped | null {
       children: r.noChildren ? [] : el.children,
       asChild,
       checked: false,
-      bools: Object.entries(r.bools ?? {}).filter(([c]) => cls.includes(c)).map(([, b]) => b),
+      bools: [...Object.entries(r.bools ?? {}).filter(([c]) => cls.includes(c)).map(([, b]) => b), ...attrBools],
       ngDirective: asChild ? r.ngDirective : undefined,
       ng: r.ngKeep ? { attrs: el.attrs.filter(([n]) => n !== "class" && (!dropped.has(n) || r.ngKeep!.includes(n))) } : undefined,
     };
@@ -456,7 +571,7 @@ interface Mapped {
   /** Angular directive to use instead of the component's element (asChild on another tag). */
   ngDirective?: string;
   /** Angular overrides, where the Angular API differs from React/Vue. */
-  ng?: { props?: [string, string][]; exprProps?: [string, string][]; bools?: string[]; attrs?: Attr[]; children?: Node[]; classes?: string[]; checked?: boolean };
+  ng?: { tag?: string; props?: [string, string][]; exprProps?: [string, string][]; bools?: string[]; attrs?: Attr[]; children?: Node[]; classes?: string[]; checked?: boolean };
   /** Vue overrides (e.g. `:class` where React takes `className={…}`). */
   vue?: { exprProps?: [string, string][] };
   /** Generated children (already serialized), instead of `children`. */
@@ -659,7 +774,7 @@ function map(el: El, parent: El | null = null): Mapped | null {
       props,
       exprProps: [...spacingProps, ...exprProps],
       attrs,
-      ng: { props: [], exprProps: spacingProps },
+      ng: { props: [["type", multiple ? "multiple" : "single"]], exprProps: spacingProps },
     });
   }
   if (has("btn-group") || has("btn-group-vertical")) {
@@ -728,7 +843,8 @@ function map(el: El, parent: El | null = null): Mapped | null {
       ng: { props: [] },
     });
   }
-  if (el.tag === "input" && has("radio")) {
+  // Outside a .radio-group (Questionnaire's choices) a radio stays a native input: name and checked are its own.
+  if (el.tag === "input" && has("radio") && hasAncestor(el, "radio-group")) {
     return base("RadioGroupItem", ["radio"], {
       attrs: without(el.attrs, "type", "name", "checked"),
       ng: { attrs: [["type", "radio"], ...without(el.attrs, "type")] },
@@ -788,7 +904,8 @@ function map(el: El, parent: El | null = null): Mapped | null {
     return m;
   }
   if (el.tag === "input" && has("form-control")) return base("Input", ["form-control"]);
-  if (el.tag === "label" && (has("form-label") || cls.length === 0)) return base("Label", ["form-label"]);
+  // Only .form-label is the Label component: a bare <label> stays plain, so the HTML tab shows what Label renders.
+  if (el.tag === "label" && has("form-label")) return base("Label", ["form-label"]);
   if (el.tag === "input" && has("check")) {
     const checked = el.attrs.some(([n]) => n === "checked");
     return base("Checkbox", ["check"], { attrs: without(el.attrs, "type", "checked"), checked });
@@ -842,6 +959,26 @@ const num = (v: string) => v.replace(/(px|ms)$/, "");
 
 function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Mapped | null {
   const tag = el.tag;
+
+  // ----- Resizable handle: the grip child means withHandle; orientation comes from the group.
+  if (has("resizable-handle")) {
+    const grip = childEls(el).some((c) => classesOf(c).includes("resizable-handle-grip"));
+    return base("ResizableHandle", ["resizable-handle"], {
+      bools: grip ? ["withHandle"] : [],
+      attrs: without(el.attrs, "role", "tabindex", "aria-orientation"),
+      children: [],
+    });
+  }
+
+  // ----- Trace line: with a status, the component renders the visually hidden status text.
+  if (tag === "span" && has("trace-line")) {
+    const status = has("trace-line-running") ? "running" : has("trace-line-error") ? "error" : has("trace-line-pending") ? "pending" : null;
+    return base("TraceLine", ["trace-line", "trace-line-running", "trace-line-error", "trace-line-pending"], {
+      props: status ? [["status", status]] : [],
+      attrs: without(el.attrs, "data-status"),
+      children: status ? dropChildren(el.children, (c) => classesOf(c).includes("visually-hidden")) : el.children,
+    });
+  }
 
   // ----- Code Block ----------------------------------------------------------
   if (tag === "pre" && has("code-block-content")) {
@@ -897,9 +1034,104 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
   }
 
   // ----- Collapsible -------------------------------------------------------------
-  if (tag === "div" && has("collapsible")) {
+  if (tag === "div" && has("collapsible") && !has("trace-collapsible")) {
     const open = childEls(el).some((c) => classesOf(c).includes("collapse") && classesOf(c).includes("show"));
     return base("Collapsible", ["collapsible"], { bools: open ? ["defaultOpen"] : [], ng: { bools: open ? ["open"] : [] } });
+  }
+
+  // ----- Calendar / Date Picker (Bootstrap Datepicker) ----------------------------
+  const datepickerAttrs = [
+    "data-bs-toggle", "data-bs-inline", "data-bs-selection-mode", "data-bs-selected-dates",
+    "data-bs-display-months-count", "data-bs-date-min", "data-bs-date-max", "data-bs-first-weekday", "data-bs-locale",
+  ] as const;
+  const datepickerProps = (node: El) => {
+    const modeAttr = attr(node, "data-bs-selection-mode");
+    const mode = modeAttr === "multiple-ranged" ? "range" : modeAttr === "multiple" ? "multiple" : null;
+    const months = attr(node, "data-bs-display-months-count");
+    const selected = attr(node, "data-bs-selected-dates");
+    const props: [string, string][] = [];
+    const exprProps: [string, string][] = [];
+    if (mode) props.push(["mode", mode]);
+    if (months) exprProps.push(["numberOfMonths", months]);
+    if (selected) {
+      try {
+        const dates = JSON.parse(selected) as unknown;
+        if (Array.isArray(dates) && dates.every((d) => typeof d === "string")) {
+          exprProps.push(["defaultSelected", JSON.stringify(dates)]);
+        }
+      } catch { /* keep raw attr out of usage */ }
+    }
+    for (const [a, p] of [["data-bs-date-min", "dateMin"], ["data-bs-date-max", "dateMax"], ["data-bs-first-weekday", "firstWeekday"], ["data-bs-locale", "locale"]] as const) {
+      const v = attr(node, a);
+      if (v != null) (a === "data-bs-first-weekday" ? exprProps : props).push([p, v]);
+    }
+    return { props, exprProps, attrs: without(node.attrs, ...datepickerAttrs) };
+  };
+  if (has("calendar") && attr(el, "data-bs-toggle") === "datepicker") {
+    const { props, exprProps, attrs } = datepickerProps(el);
+    return base("Calendar", ["calendar"], { props, exprProps, attrs, children: [] });
+  }
+  if (tag === "input" && has("date-picker")) {
+    const { props, exprProps, attrs } = datepickerProps(el);
+    return base("DatePicker", ["form-control", "date-picker"], {
+      props, exprProps,
+      attrs: attrs.filter(([n]) => n !== "type"),
+      children: [],
+    });
+  }
+  if (tag === "button" && has("date-picker-trigger")) {
+    const { props, exprProps, attrs } = datepickerProps(el);
+    return base("DatePickerTrigger", ["btn", "btn-outline", "date-picker-trigger"], {
+      props, exprProps,
+      attrs: attrs.filter(([n]) => n !== "type" && n !== "aria-haspopup"),
+      children: [],
+    });
+  }
+
+  // ----- Command -----------------------------------------------------------------
+  if (tag === "dialog" && has("command-dialog")) {
+    const kids = childEls(el);
+    const command = kids.find((c) => classesOf(c).includes("command"));
+    const children = command ? command.children : el.children.filter((n) => !(isEl(n) && (classesOf(n).includes("dialog-header") || classesOf(n).includes("btn-close"))));
+    return base("CommandDialog", ["dialog", "command-dialog"], {
+      attrs: without(el.attrs, "id", "aria-labelledby", "aria-describedby"),
+      children,
+    });
+  }
+  if (has("command-input-wrapper")) {
+    const input = childEls(el).find((c) => c.tag === "input" && classesOf(c).includes("command-input"));
+    const attrs = input ? without(input.attrs, "type", "autocomplete") : without(el.attrs);
+    return base("CommandInput", ["command-input-wrapper", "command-input"], {
+      attrs,
+      children: [],
+      // <sb-command-input> forwards aria-label to its inner <input> through the ariaLabel input.
+      ng: { attrs: attrs.map(([n, v]): Attr => [n === "aria-label" ? "ariaLabel" : n, v]) },
+    });
+  }
+  if (has("command-group")) {
+    const heading = childEls(el).find((c) => classesOf(c).includes("command-group-heading"));
+    const headingText = heading ? heading.children.map((n) => (n.type === "text" ? n.value : "")).join("").trim() : "";
+    return base("CommandGroup", ["command-group"], {
+      props: headingText ? [["heading", headingText]] : [],
+      attrs: without(el.attrs, "role", "aria-labelledby"),
+      children: el.children.filter((n) => !(isEl(n) && classesOf(n).includes("command-group-heading"))),
+    });
+  }
+
+  // ----- Trace collapsible (details/summary or Collapsible classes) --------------
+  if ((tag === "details" || tag === "div") && has("trace-collapsible")) {
+    const open = hasAttr(el, "open") || childEls(el).some((c) => classesOf(c).includes("collapse") && classesOf(c).includes("show"));
+    return base("TraceCollapsible", ["trace-collapsible", "collapsible"], {
+      bools: open ? ["defaultOpen"] : [],
+      ng: { tag: "div", bools: open ? ["open"] : [], attrs: without(el.attrs, "open") },
+      attrs: without(el.attrs, "open"),
+    });
+  }
+  if (tag === "summary" && has("trace-collapsible-trigger")) {
+    return base("TraceCollapsibleTrigger", ["trace-collapsible-trigger"], {
+      ng: { tag: "button" },
+      children: dropChildren(el.children, (c) => classesOf(c).includes("collapsible-icon") || classesOf(c).includes("trace-icon") && classesOf(c).includes("collapsible-icon")),
+    });
   }
 
   // ----- Carousel ----------------------------------------------------------------
@@ -910,7 +1142,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     return base("Carousel", ["carousel", "carousel-center"], {
       exprProps: [...(opts.length ? [["opts", `{ ${opts.join(", ")} }`] as [string, string]] : []), ...(autoplay && interval ? [["autoplay", interval] as [string, string]] : [])],
       bools: autoplay && !interval ? ["autoplay"] : [],
-      attrs: without(el.attrs, "id", "role", "aria-roledescription", "data-bs-ends", "data-bs-autoplay", "data-bs-interval"),
+      attrs: without(el.attrs, "id", "role", "aria-roledescription", "data-bs-ends", "data-bs-autoplay", "data-bs-interval", ...(attr(el, "aria-label") === "Carousel" ? ["aria-label"] : [])),
     });
   }
 
@@ -940,9 +1172,9 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
       const parts = groups.map((g) => `${ind}  <${group}>\n${Array.from({ length: g }, () => `${ind}    ${slot(i++)}`).join("\n")}\n${ind}  </${group}>`);
       return `\n${parts.join(`\n${ind}  ${sep}\n`)}\n${ind}`;
     };
-    // Angular's inputs for the inner <input>: inputId, ariaLabel, invalid.
+    // Angular's inputs for the inner <input>: inputId, aria-label (an aliased input), invalid.
     const ngAttrs = inputAttrs.flatMap(([n, v]): Attr[] =>
-      n === "id" ? [["inputId", v]] : n === "aria-label" ? [["ariaLabel", v]] : n === "aria-invalid" ? (v === "true" ? [["invalid", null]] : []) : [[n, v]]);
+      n === "id" ? [["inputId", v]] : n === "aria-invalid" ? (v === "true" ? [["invalid", null]] : []) : [[n, v]]);
     return base("InputOTP", ["otp", "otp-sm", "otp-lg"], {
       props: [...(size ? [["size", size] as [string, string]] : []), ...(value != null ? [["defaultValue", value] as [string, string]] : [])],
       exprProps: [["maxLength", String(length)], ...(pattern ? [["pattern", pattern] as [string, string]] : [])],
@@ -999,6 +1231,33 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
   }
   if (has("combobox-no-results")) return base("ComboboxEmpty", ["combobox-no-results", "d-none"]);
   if (has("combobox-list")) return base("ComboboxList", ["combobox-list"], { attrs: without(el.attrs, "role") });
+  if (has("combobox-control")) {
+    const props: [string, string][] = [];
+    const name = attr(el, "data-bs-name");
+    if (name) props.push(["name", name]);
+    return base("ComboboxControl", ["combobox-control"], {
+      props,
+      bools: [
+        ...(attr(el, "data-bs-multiple") === "true" ? ["multiple"] : []),
+        ...(attr(el, "data-bs-allow-custom") === "true" ? ["allowCustom"] : []),
+      ],
+      attrs: without(el.attrs, "data-bs-toggle", "data-bs-name", "data-bs-multiple", "data-bs-allow-custom"),
+    });
+  }
+  if (el.tag === "input" && has("combobox-input") && (has("form-ghost") || parentHas("combobox-control"))) {
+    return base("ComboboxControlInput", ["form-ghost", "combobox-input"], {
+      attrs: without(el.attrs, "type", "autocomplete"),
+      children: [],
+    });
+  }
+  if (tag === "div" && isControlList(el)) return base("ComboboxControlList", ["menu"], { attrs: without(el.attrs, "role") });
+  if (tag === "button" && has("menu-item") && isControlList(parent)) {
+    return base("ComboboxControlItem", ["menu-item", "selected"], {
+      props: [["value", attr(el, "data-bs-value") ?? ""]],
+      bools: has("selected") ? ["selected"] : [],
+      attrs: without(el.attrs, "type", "role", "aria-selected", "data-bs-value"),
+    });
+  }
   if (has("select-group")) return base(`${selectFamily(el)}Group`, ["select-group"], { attrs: without(el.attrs, "role", "aria-labelledby") });
   if (has("menu-header") && hasAncestor(el, "select-content")) return base(`${selectFamily(el)}Label`, ["menu-header"], { attrs: without(el.attrs, "id") });
   if (tag === "hr" && has("menu-divider") && hasAncestor(el, "select-content")) return base(`${selectFamily(el)}Separator`, ["menu-divider"]);
@@ -1094,25 +1353,25 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     }
     return base("HoverCard", ["hover-card"], { exprProps, attrs: [...without(el.attrs, "style"), ...styleAttr(style)] });
   }
-  const contentOf = (comp: string, consumed: string[], offsetVar: string) => {
+  const contentOf = (comp: string, consumed: string[], offsetVar: string, builtIn: string[] = []) => {
     const t = takeStyle(attr(el, "style") ?? "", offsetVar);
     const side = attr(el, "data-side");
     const align = attr(el, "data-align");
     return base(comp, consumed, {
       props: [...(side ? [["side", side] as [string, string]] : []), ...(align ? [["align", align] as [string, string]] : [])],
       exprProps: t.value ? [["sideOffset", num(t.value)]] : [],
-      attrs: [...without(el.attrs, "id", "popover", "data-side", "data-align", "style"), ...styleAttr(t.rest)],
+      attrs: [...without(el.attrs, "id", "popover", "data-side", "data-align", "style", ...builtIn), ...styleAttr(t.rest)],
     });
   };
   if (tag === "div" && has("hover-card-content")) return contentOf("HoverCardContent", ["popover", "hover-card-content"], "--sb-hover-card-offset");
-  if (tag === "div" && has("popover") && hasAttr(el, "popover")) return contentOf("PopoverContent", ["popover"], "--sb-popover-offset");
+  if (tag === "div" && has("popover") && hasAttr(el, "popover")) return contentOf("PopoverContent", ["popover"], "--sb-popover-offset", ["role"]);
 
   // ----- Toast -----------------------------------------------------------------------------
   if (has("toast-container")) {
     return base("Toaster", ["toast-container", "toast-container-stacked"], {
       props: [["position", attr(el, "data-position") ?? "static"]],
       bools: has("toast-container-stacked") ? [] : ["expand"],
-      attrs: without(el.attrs, "aria-label", "data-position"),
+      attrs: without(el.attrs, "aria-label", "data-position", "aria-live", "aria-relevant"),
     });
   }
   if (has("toast")) {
@@ -1200,12 +1459,13 @@ function styleObject(css: string): string {
 }
 
 function attrString(attrs: Attr[], fw: Framework | "html", formField = false): string {
+  const choice = attrs.some(([n, v]) => n === "type" && (v === "radio" || v === "checkbox"));
   return attrs
     .map(([name, value]) => {
       if (fw !== "react") return value === null ? ` ${name}` : ` ${name}="${value}"`;
       if (name === "style" && value !== null) return ` style=${styleObject(value)}`;
       let n = JSX_ATTRS[name] ?? name;
-      if (formField && name === "value") n = "defaultValue";
+      if (formField && name === "value" && !choice) n = "defaultValue";
       if (formField && name === "checked") n = "defaultChecked";
       if (value !== null && JSX_NUMERIC.has(n) && /^-?\d+$/.test(value)) return ` ${n}={${value}}`;
       return value === null ? ` ${n}` : ` ${n}="${value}"`;
@@ -1577,7 +1837,8 @@ function componentElement(m: Mapped, fw: "react" | "vue", used: Set<string>, nod
   const props = m.props.map(([k, v]) => ` ${name(k)}="${v}"`).join("");
   const exprList = [...((fw === "vue" ? m.vue?.exprProps : undefined) ?? m.exprProps ?? [])];
   if (m.codeText !== undefined && fw === "vue") exprList.push(["code", declareCode(m.codeText)]);
-  const exprs = exprList.map(([k, v]) => (fw === "react" ? ` ${k}={${v}}` : ` :${kebab(k)}="${v}"`)).join("");
+  // Vue expressions sit inside a double-quoted attribute, so string literals use single quotes.
+  const exprs = exprList.map(([k, v]) => (fw === "react" ? ` ${k}={${v}}` : ` :${kebab(k)}="${v.replace(/"/g, "'")}"`)).join("");
   const bools = (m.bools ?? []).map((b) => ` ${name(b)}`).join("");
   const checked = m.checked ? (fw === "react" ? " defaultChecked" : " default-checked") : "";
   const text = m.children.length === 1 && m.children[0].type === "text" ? m.children[0].value : null;
@@ -1592,8 +1853,12 @@ function componentElement(m: Mapped, fw: "react" | "vue", used: Set<string>, nod
     return `<${m.comp}${props}${exprs}${bools} asChild>${inner}</${m.comp}>`;
   }
   const as = m.asChild ? ` as="${m.tag}"` : "";
-  const formField = ["Input", "Textarea", "NativeSelect"].includes(m.comp);
-  const attrs = attrString([...classAttr(m.classes), ...m.attrs], fw, formField);
+  // An initial value is defaultValue in React (a bare `value` makes the field read-only without onChange).
+  const formField = ["Input", "Textarea", "NativeSelect", "CommandInput", "DatePicker"].includes(m.comp);
+  // Vue's Input, Textarea and DatePicker bind the value themselves, so an initial value is default-value.
+  const vueDefault = fw === "vue" && ["Input", "Textarea", "DatePicker"].includes(m.comp);
+  const ownAttrs: Attr[] = vueDefault ? m.attrs.map(([n, v]) => [n === "value" ? "default-value" : n, v]) : m.attrs;
+  const attrs = attrString([...classAttr(m.classes), ...ownAttrs], fw, formField);
   const open = `<${m.comp}${props}${exprs}${as}${attrs}${bools}${checked}`;
   return m.children.length || children.trim() ? `${open}>${children}</${m.comp}>` : `${open} />`;
 }
@@ -1613,13 +1878,15 @@ function angularElement(m: Mapped, used: Set<string>, node: El): string {
     const typeAttr: Attr[] = m.comp === "Checkbox" ? [["type", "checkbox"]] : [];
     const attrs = attrString([...typeAttr, ...classAttr(classes), ...attrs0], "angular");
     const checked = (m.ng?.checked ?? m.checked) ? " checked" : "";
-    const open = `<${m.tag} ${directive}${props}${exprs}${attrs}${bools}${checked}>`;
-    return VOID.has(m.tag) ? open : `${open}${children}</${m.tag}>`;
+    // Some Angular parts sit on another element than the HTML (Trace's Collapsible: div / button, not details / summary).
+    const ngTag = m.ng?.tag ?? m.tag;
+    const open = `<${ngTag} ${directive}${props}${exprs}${attrs}${bools}${checked}>`;
+    return VOID.has(ngTag) ? open : `${open}${children}</${ngTag}>`;
   }
   const tag = "element" in info.angular ? info.angular.element : m.tag;
   if (m.comp === "Switch" || m.comp === "Slider") {
     // Inner-input attributes become component inputs.
-    const renamed: Attr[] = attrs0.map(([n, v]) => [n === "id" ? "inputId" : n === "aria-label" ? "ariaLabel" : n, v]);
+    const renamed: Attr[] = attrs0.map(([n, v]) => [n === "id" ? "inputId" : n, v]);
     const checked = m.checked ? ` [checked]="true"` : "";
     return `<${tag}${props}${exprs}${attrString([...classAttr(m.classes), ...renamed], "angular")}${bools}${checked} />`;
   }
