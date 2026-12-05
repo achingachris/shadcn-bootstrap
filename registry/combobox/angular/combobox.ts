@@ -1,4 +1,5 @@
-import { Component, Directive, booleanAttribute, inject, input } from "@angular/core";
+import { Component, DestroyRef, Directive, ElementRef, afterNextRender, booleanAttribute, inject, input } from "@angular/core";
+import type { Combobox } from "bootstrap";
 import {
   SbSelect,
   SbSelectGroup,
@@ -52,7 +53,14 @@ export class SbComboboxTrigger {
 })
 export class SbComboboxContent {}
 
-/** The search field: <sb-combobox-input placeholder="Search framework..." />. */
+/**
+ * The search field: <sb-combobox-input placeholder="Search framework..." />. The element is the
+ * wrapper (search icon + native input), so the input's attributes come in as inputs: id, name,
+ * placeholder, disabled, required, ariaLabel, ariaDescribedby, ariaInvalid. Without an ariaLabel,
+ * the placeholder labels it.
+ *
+ * <sb-combobox-input id="framework-search" placeholder="Search framework..." ariaLabel="Search framework" />
+ */
 @Component({
   selector: "sb-combobox-input",
   host: { class: "combobox-search", "data-slot": "combobox-input-wrapper" },
@@ -62,13 +70,25 @@ export class SbComboboxContent {}
       autocomplete="off"
       data-slot="combobox-input"
       class="combobox-search-input"
+      [attr.id]="id() || null"
+      [attr.name]="name() || null"
       [attr.placeholder]="placeholder()"
       [attr.aria-label]="ariaLabel() ?? placeholder()"
+      [attr.aria-describedby]="ariaDescribedby() || null"
+      [attr.aria-invalid]="ariaInvalid() || null"
+      [disabled]="disabled()"
+      [required]="required()"
     />`,
 })
 export class SbComboboxInput {
+  readonly id = input<string>();
+  readonly name = input<string>();
   readonly placeholder = input<string>();
   readonly ariaLabel = input<string>();
+  readonly ariaDescribedby = input<string>();
+  readonly ariaInvalid = input(false, { transform: booleanAttribute });
+  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly required = input(false, { transform: booleanAttribute });
 }
 
 /** Shown by Bootstrap when the search matches nothing. */
@@ -86,6 +106,83 @@ export class SbComboboxList {
   protected readonly select = inject(SbSelect, { optional: true });
 }
 
+/**
+ * Alpha 2 editable / multiple field (replaces Chip input). Follow it with the option list;
+ * Bootstrap renders the selected options as chips.
+ *
+ * <sb-combobox-control name="topics" multiple allowCustom>
+ *   <input sbComboboxControlInput placeholder="Add a topic" />
+ * </sb-combobox-control>
+ * <div sbComboboxControlList aria-label="Suggested topics">
+ *   <button sbComboboxControlItem value="design" selected>Design</button>
+ * </div>
+ */
+@Component({
+  selector: "sb-combobox-control",
+  host: {
+    class: "combobox-control",
+    "data-slot": "combobox-control",
+    "data-bs-toggle": "combobox",
+    "[attr.data-bs-name]": "name() || null",
+    "[attr.data-bs-multiple]": "multiple() ? 'true' : null",
+    "[attr.data-bs-allow-custom]": "allowCustom() ? 'true' : null",
+  },
+  template: "<ng-content />",
+})
+export class SbComboboxControl {
+  readonly name = input<string>();
+  readonly multiple = input(false, { transform: booleanAttribute });
+  readonly allowCustom = input(false, { transform: booleanAttribute });
+
+  constructor() {
+    const el: HTMLElement = inject(ElementRef).nativeElement;
+    let instance: Combobox | undefined;
+    let destroyed = false;
+    // Bootstrap only sets up the comboboxes that exist when the page loads, or on a click. Start
+    // it here so the chips, the form field and the keyboard work in a control rendered later.
+    afterNextRender(async () => {
+      const { Combobox } = await import("bootstrap");
+      if (!destroyed) instance = Combobox.getOrCreateInstance(el);
+    });
+    inject(DestroyRef).onDestroy(() => {
+      destroyed = true;
+      instance?.dispose();
+    });
+  }
+}
+
+/** Ghost editor inside sb-combobox-control. */
+@Directive({
+  selector: "input[sbComboboxControlInput]",
+  host: { class: "form-ghost combobox-input", "data-slot": "combobox-control-input", type: "text", autocomplete: "off" },
+})
+export class SbComboboxControlInput {}
+
+/** The options of an sb-combobox-control. Place it right after the control: Bootstrap pairs the two. */
+@Directive({
+  selector: "[sbComboboxControlList]",
+  host: { class: "menu", "data-slot": "combobox-control-list", role: "listbox" },
+})
+export class SbComboboxControlList {}
+
+/** One option. `selected` marks a value chosen from the start. */
+@Directive({
+  selector: "button[sbComboboxControlItem]",
+  host: {
+    type: "button",
+    class: "menu-item",
+    "data-slot": "combobox-control-item",
+    role: "option",
+    "[attr.data-bs-value]": "value()",
+    "[class.selected]": "selected()",
+    "[attr.aria-selected]": "selected()",
+  },
+})
+export class SbComboboxControlItem {
+  readonly value = input.required<string>();
+  readonly selected = input(false, { transform: booleanAttribute });
+}
+
 export const SbComboboxImports = [
   SbSelect,
   SbComboboxTrigger,
@@ -94,6 +191,10 @@ export const SbComboboxImports = [
   SbComboboxInput,
   SbComboboxEmpty,
   SbComboboxList,
+  SbComboboxControl,
+  SbComboboxControlInput,
+  SbComboboxControlList,
+  SbComboboxControlItem,
   SbSelectGroup,
   SbSelectLabel,
   SbSelectItem,

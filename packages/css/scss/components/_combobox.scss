@@ -59,7 +59,12 @@
       height: 2.25rem;
       padding: 0 0.75rem;
       background-color: transparent;
-      border-block-end: 1px solid var(--border);
+      border-block-end: var(--bs-border-width) solid var(--border);
+
+      // The input drops its outline (as in shadcn); the wrapper's bottom border shows focus.
+      &:has(> .combobox-search-input:focus-visible) {
+        border-block-end-color: var(--ring);
+      }
 
       svg {
         flex-shrink: 0;
@@ -103,5 +108,34 @@
     padding: 0.25rem;
     overflow: hidden auto;
     scroll-padding-block: 0.25rem;
+  }
+
+  // Alpha 2 editable / multiple control (replaces Chip input). Bootstrap draws chips;
+  // we point its tokens at shadcn surfaces.
+  .combobox-control {
+    --bs-control-fg: var(--foreground);
+    --bs-control-bg: var(--background);
+    --bs-control-border-color: var(--input);
+    --bs-control-border-radius: var(--bs-radius-4);
+    --bs-focus-ring-color: var(--ring);
+
+    &:focus-within {
+      border-color: var(--ring);
+    }
+
+    > .chip {
+      --bs-chip-bg: var(--secondary);
+      --bs-chip-color: var(--secondary-foreground);
+      --bs-chip-border-color: transparent;
+    }
+  }
+
+  .form-ghost.combobox-input,
+  .combobox-control > .form-ghost {
+    color: var(--foreground);
+
+    &::placeholder {
+      color: var(--muted-foreground);
+    }
   }
 }

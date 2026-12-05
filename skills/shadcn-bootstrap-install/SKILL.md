@@ -6,7 +6,7 @@ guide: /docs/installation/
 
 # Install shadcn-bootstrap (plain HTML)
 
-shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6 (`6.0.0-alpha.1`). It is not affiliated with or endorsed by shadcn or the Bootstrap team. It ships CSS in three layers on top of stock Bootstrap: **tokens** (shadcn's `--background`, `--primary`, `--ring`, `--radius`…), a **bridge** that maps them onto Bootstrap's `--bs-*` variables, and **component CSS**. Plain HTML projects use the CSS and write Bootstrap 6 markup directly; the React, Vue and Angular components are for framework projects.
+shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6 (`6.0.0-alpha.2`). It is not affiliated with or endorsed by shadcn or the Bootstrap team. It ships CSS in three layers on top of stock Bootstrap: **tokens** (shadcn's `--background`, `--primary`, `--ring`, `--radius`…), a **bridge** that maps them onto Bootstrap's `--bs-*` variables, and **component CSS**. Plain HTML projects use the CSS and write Bootstrap 6 markup directly; the React, Vue and Angular components are for framework projects.
 
 Using a framework? Use `shadcn-bootstrap-react`, `shadcn-bootstrap-next`, `shadcn-bootstrap-vue` or `shadcn-bootstrap-angular` instead.
 
@@ -28,15 +28,15 @@ Using a framework? Use `shadcn-bootstrap-react`, `shadcn-bootstrap-next`, `shadc
 
 Requirements for both:
 
-- Bootstrap **6** (`6.0.0-alpha.1`). Bootstrap 5 isn't supported; its class names differ.
-- Browsers: Bootstrap 6's floor. Chrome and Edge 130+, Firefox 132+, Safari 18+.
+- Bootstrap **6** (`6.0.0-alpha.2`). Bootstrap 5 isn't supported; its class names differ.
+- Browsers: Bootstrap 6 Alpha 2's floor. Chrome and Edge 138+, Firefox 147+, Safari 26+.
 - Both projects are pre-1.0, so pin exact versions. Find the current shadcn-bootstrap release with `npm view shadcn-bootstrap version` and use that number wherever this skill says `<version>`.
 
 ---
 
 ## Step 2 (CDN): Link the stylesheets and script
 
-Bootstrap's CSS goes first, shadcn-bootstrap's second. The order matters: the bridge's `:root` block is unlayered (Bootstrap 6 alpha.1 emits its own `:root` tokens outside any layer), so it only wins when it loads after Bootstrap. Bootstrap 6's JavaScript is ESM-only, so its script needs `type="module"`.
+Bootstrap's CSS goes first, shadcn-bootstrap's second. The order matters: the bridge's `:root` block is unlayered (Bootstrap 6 alpha.2 emits its own `:root` tokens outside any layer), so it only wins when it loads after Bootstrap. Bootstrap 6's JavaScript is ESM-only, so its script needs `type="module"`.
 
 ```html
 <!doctype html>
@@ -44,8 +44,8 @@ Bootstrap's CSS goes first, shadcn-bootstrap's second. The order matters: the br
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css"
-        integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@<version>/dist/css/shadcn-bootstrap.min.css">
 </head>
 <body>
@@ -53,23 +53,23 @@ Bootstrap's CSS goes first, shadcn-bootstrap's second. The order matters: the br
     <button class="btn btn-solid theme-primary">Get started</button>
     <button class="btn btn-outline">Learn more</button>
   </div>
-  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
-          integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
 </body>
 </html>
 ```
 
-- The two SRI hashes above are for Bootstrap `6.0.0-alpha.1` only. For shadcn-bootstrap, copy the hash for the exact file and version from jsDelivr's package page (jsdelivr.com/package/npm/shadcn-bootstrap). Never guess an SRI hash, and keep `crossorigin="anonymous"` when you add one.
+- The two SRI hashes above are for Bootstrap `6.0.0-alpha.2` only. For shadcn-bootstrap, copy the hash for the exact file and version from jsDelivr's package page (jsdelivr.com/package/npm/shadcn-bootstrap). Never guess an SRI hash, and keep `crossorigin="anonymous"` when you add one.
 - Keep the version in every URL so an update never changes the page unannounced.
 - `bootstrap.bundle.min.js` includes Floating UI (menus, popovers, tooltips) and Vanilla Calendar Pro (datepicker).
-- `shadcn-bootstrap.min.css` contains tokens, bridge and the CSS of every component released in that version.
+- `shadcn-bootstrap.min.css` contains tokens, bridge and the CSS of every component released in that version. All 66 components are built in the repository; only those whose catalog `release` is at or below `<version>` are in the published package (eight in `0.0.x`; the rest target `0.1.0`).
 
 ---
 
 ## Step 3 (npm): Install and import
 
 ```sh
-npm install --save-exact bootstrap@6.0.0-alpha.1 shadcn-bootstrap
+npm install --save-exact bootstrap@6.0.0-alpha.2 shadcn-bootstrap
 ```
 
 Import both stylesheets in order from your CSS entry (or your bundler's CSS entry):

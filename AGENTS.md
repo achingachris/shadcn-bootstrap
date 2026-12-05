@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository. Humans should start with 
 
 ## What this project is
 
-shadcn-bootstrap is an **unofficial community port** of shadcn/ui for **Bootstrap 6** (`6.0.0-alpha.1`). It ships:
+shadcn-bootstrap is an **unofficial community port** of shadcn/ui for **Bootstrap 6** (`6.0.0-alpha.2`). It ships:
 
 1. **CSS**: shadcn tokens, a bridge onto Bootstrap's `--bs-*` variables, and one CSS file per component.
 2. **Components**: shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) for React/Next.js, Vue and Angular. They render Bootstrap classes; the CSS does the styling and Bootstrap's own JavaScript (`data-bs-*`) does the behavior.
@@ -66,7 +66,7 @@ dist/                              Build output (gitignored, published to npm)
 ### Cascade layers
 
 - All shadcn-bootstrap rules go in **`@layer custom`** (Bootstrap's empty slot above `components`/`forms`, below `helpers`/`utilities`).
-- **Exception: the bridge's `:root` block is unlayered.** Bootstrap 6 alpha.1 emits its `:root` tokens outside any layer, and unlayered CSS beats every layer. Keep it unlayered and loaded after Bootstrap. If a later alpha moves those tokens into `@layer root`, move the bridge into `custom`.
+- **Exception: the bridge's `:root` block is unlayered.** Bootstrap 6 alpha.2 emits its `:root` tokens outside any layer, and unlayered CSS beats every layer. Keep it unlayered and loaded after Bootstrap. If a later alpha moves those tokens into `@layer root`, move the bridge into `custom`.
 - Every output file starts with the full layer-order statement (`@use "layers"`).
 
 ### Tokens
@@ -78,7 +78,7 @@ dist/                              Build output (gitignored, published to npm)
 ### Components
 
 - Keep them thin: map props to Bootstrap classes; no behavior. Every framework must render the same classes so one CSS file serves all of them.
-- APIs match shadcn: React has `variant`, `size`, `asChild`, `buttonVariants()`, `data-slot`, React 19 ref-as-prop (no `forwardRef`). Vue uses `<script setup>` SFCs, `as` instead of `asChild`, `v-model` and `default-checked` on form controls. Angular uses standalone, signal inputs, an `sb` prefix, directives on native elements (`<button sbButton>`, `<input sbInput>`) and elements for composites (`<sb-card>`, `<sb-switch>`).
+- APIs match shadcn: React has `variant`, `size`, `asChild`, `buttonVariants()`, `data-slot`, React 19 ref-as-prop (no `forwardRef`). Vue uses `<script setup>` SFCs, `as` instead of `asChild`, `v-model` on form controls, with `default-checked` (Checkbox, Switch) and `default-value` (Input, Textarea) for uncontrolled ones. A boolean model that has a `default-*` fallback is declared `defineModel<boolean | undefined>({ default: undefined })`: Vue casts an absent Boolean prop to `false`, so without it the fallback never runs. Angular uses standalone, signal inputs, an `sb` prefix, directives on native elements (`<button sbButton>`, `<input sbInput>`) and elements for composites (`<sb-card>`, `<sb-switch>`).
 - React and Vue import `cn` from `@/lib/utils`.
 
 ### Docs
@@ -111,7 +111,7 @@ Say "unofficial community port" wherever the project describes itself. Don't use
 
 ## Adding a component
 
-1. **Check what Bootstrap 6 already ships before creating anything new.** Search `node_modules/bootstrap/scss/**`, `node_modules/bootstrap/js/src/**` and `node_modules/bootstrap/dist/css/bootstrap.css` for the component or a base for it (Bootstrap 6 has a datepicker, combobox, OTP input, stepper, chips and more), and build on it. Write a custom class only when Bootstrap has nothing; record the base in `registry/catalog.json` (`bootstrap`) and pick the tier from it. Then read that source and its `--bs-<component>-*` tokens.
+1. **Check what Bootstrap 6 already ships before creating anything new.** Search `node_modules/bootstrap/scss/**`, `node_modules/bootstrap/js/src/**` and `node_modules/bootstrap/dist/css/bootstrap.css` for the component or a base for it (Bootstrap 6 has a datepicker, combobox (including Alpha 2 combobox-control), OTP input, stepper, chips and more), and build on it. Write a custom class only when Bootstrap has nothing; record the base in `registry/catalog.json` (`bootstrap`) and pick the tier from it. Then read that source and its `--bs-<component>-*` tokens.
 2. Write `packages/css/scss/components/_<name>.scss` in `@layer custom`: override tokens first, properties second. Import it in `entries/shadcn-bootstrap.scss`.
 3. Write `registry/<name>/react/<name>.tsx`, `vue/*.vue` + `vue/index.ts`, and `angular/<name>.ts`.
 4. Add `registry/<name>/<name>.json` listing every file, and `<name>.example.html`. Set `status: "built"` in `registry/catalog.json`.
@@ -138,7 +138,7 @@ Say "unofficial community port" wherever the project describes itself. Don't use
 2. When the maintainer merges the release PR, the same workflow tags the release, creates the GitHub release and runs `npm publish` through npm trusted publishing (OIDC, no token). npm's staged publishing may hold the version for the maintainer's approval.
 3. Afterwards, `main` is merged back into `dev` so `dev` has the new version and changelog.
 
-**Keeping docs in step with releases.** Version strings in `README.md` are bumped by release-please (`extra-files` in `release-please-config.json`): a line ending in `<!-- x-release-please-version -->`, or a block between `<!-- x-release-please-start-version -->` and `<!-- x-release-please-end -->`. Every semver in a marked line or block is replaced, so never mark a line that also holds another version (such as `bootstrap@6.0.0-alpha.1`). When you add a versioned URL to the README, mark it.
+**Keeping docs in step with releases.** Version strings in `README.md` are bumped by release-please (`extra-files` in `release-please-config.json`): a line ending in `<!-- x-release-please-version -->`, or a block between `<!-- x-release-please-start-version -->` and `<!-- x-release-please-end -->`. Every semver in a marked line or block is replaced, so never mark a line that also holds another version (such as `bootstrap@6.0.0-alpha.2`). When you add a versioned URL to the README, mark it.
 
 Release-please only bumps numbers. When a release changes what's true (the package or CLI is published, a component ships, a "planned" feature lands), update the prose too, in the same PR or straight after the merge-back into `dev`:
 

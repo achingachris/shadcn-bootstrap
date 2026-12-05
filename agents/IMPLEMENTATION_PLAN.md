@@ -20,18 +20,18 @@ Give Bootstrap 6 projects the shadcn/ui look and the shadcn "own your code" work
 
 ## Decisions and corrections
 
-Checked against `bootstrap@6.0.0-alpha.1` (npm `next` tag) on 22 Nov 2026.
+Checked against `bootstrap@6.0.0-alpha.2` (npm `next` tag) on 5 Dec 2026.
 
 | Topic | Decision |
 | --- | --- |
 | Cascade layer | Bootstrap 6 declares `@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;`. The `custom` layer is empty and meant for user CSS. **All shadcn-bootstrap rules go in `@layer custom`** (the release plan said `components`): they beat Bootstrap's components and forms regardless of specificity and still lose to helpers/utilities. Every output file starts with the full layer-order statement so load order can't reorder layers. |
-| Bridge is unlayered | `bootstrap@6.0.0-alpha.1` declares a `root` layer but emits its `:root` tokens **outside any layer**, and unlayered CSS beats every layer. The bridge's `:root` block is therefore unlayered and must load after Bootstrap. Everything else stays in `@layer custom`. Re-check on each alpha; if Bootstrap moves its tokens into `@layer root`, move the bridge into `custom`. |
+| Bridge is unlayered | `bootstrap@6.0.0-alpha.2` declares a `root` layer but emits its `:root` tokens **outside any layer**, and unlayered CSS beats every layer. The bridge's `:root` block is therefore unlayered and must load after Bootstrap. Everything else stays in `@layer custom`. Re-check on each alpha; if Bootstrap moves its tokens into `@layer root`, move the bridge into `custom`. |
 | Color modes | Tokens use `light-dark()`. Bootstrap 6 sets `color-scheme: light dark` on `:root` and switches with `[data-bs-theme="light"/"dark"]`, so tokens follow the OS by default and any subtree can be forced. |
 | Token source | Tokens live in `packages/css/themes/themes.mjs` (data + `renderTheme()`), not SCSS. The build and the docs theme generator import the same module, so the generator outputs exactly what ships. |
 | Package | One npm package at the repo root (`package.json`), building into root `dist/`. The release plan's `packages/css/package.json` and `packages/css/registry/` paths are dropped. |
 | Component CSS | Single source: `packages/css/scss/components/_<name>.scss`. `registry/<name>/` holds only the manifest and example HTML; the registry build compiles `dist/registry/<name>/<name>.css`. |
 | v1 bar | The release plan says 53 components in scope but "12 components" in the launch checklist. **Tiers 1 + 2 are the v1.0 bar** (53, then 55 once Calendar and Date Picker moved to Tier 2: Bootstrap 6 ships a Datepicker). |
-| Bootstrap 6 renames | `.form-check` → `.check` / `.radio`; `.form-switch` → `.switch`; `.form-select` → `select.form-control`; `.modal` → `.dialog`; `.offcanvas` → `.drawer`; `.dropdown` → `.menu`; `.ratio` → `.ratio-16x9` etc. New: `.chip`, `.stepper`, `.otp`, `.prose`, `.avatar`, `.combobox`; a `_datepicker.scss` exists (evaluate for Calendar). |
+| Bootstrap 6 renames | `.form-check` → `.check` / `.radio`; `.form-switch` → `.switch`; `.form-select` → `select.form-control`; `.modal` → `.dialog`; `.offcanvas` → `.drawer`; `.dropdown` → `.menu`; `.ratio` → `.ratio-16x9` etc. New: `.chip` (presentation), `.stepper`, `.otp`, `.prose`, `.avatar`, `.combobox` / `.combobox-control` (Alpha 2 replaces Chip input), `.dialog-2xl`; Datepicker under `scss/forms`. |
 | Variants | shadcn variants map to Bootstrap 6 classes, not new class names: default = `.btn-solid.theme-primary`, destructive = `.theme-danger`, outline = `.btn-outline`, ghost = `.btn-text`. Un-themed `.btn-outline` / `.btn-text` are restyled to shadcn's neutral outline/ghost. |
 | Primary audience | React, Next.js, Vue, Angular (decided 22 Nov 2026), with shadcn's component structure. Plain HTML keeps Bootstrap markup. |
 | Components | Copied into the user's project, never installed from npm. **React/Next.js:** function components in `components/ui/<name>.tsx` (React 19, ref as a prop, no `forwardRef`), shadcn's props (`variant`, `size`, `asChild`), `buttonVariants()`-style helpers, `data-slot` attributes, `cn` from `@/lib/utils`; no client-only code, so they work in server components. **Vue:** `<script setup>` SFCs in `components/ui/<name>/`, `as` instead of `asChild`, `v-model` (and `default-checked`) on form controls. **Angular:** standalone, signal inputs, `sb` prefix; directives on native elements (`<button sbButton variant="outline">`, `<input sbInput>`) so forms and a11y work as usual, elements for composites (`<sb-card>`, `<sb-switch>`), as spartan/ui does. All three render the same Bootstrap classes, so one CSS file per component serves every framework. Sources live in `registry/<name>/{react,vue,angular}/` and are type-checked against React 19, Vue 3 and Angular 20. |
@@ -71,7 +71,7 @@ packages/cli/                     (phase 5) zero-dep CLI
 - [ ] **You:** publish placeholder `0.0.1` to reserve the name; claim the GitHub org/repo. Fallback name: `@achinga/shadcn-bootstrap`
 - [x] Root package, npm workspaces (`docs`), `.editorconfig`, `.gitignore`, Stylelint config, browserslist = Bootstrap 6 floor
 - [x] Dev tooling: Dart Sass, PostCSS (autoprefixer, cssnano), Stylelint, Ajv
-- [x] `bootstrap@6.0.0-alpha.1` pinned as devDependency; `peerDependencies: ^6.0.0-alpha.1` (optional)
+- [x] `bootstrap@6.0.0-alpha.2` pinned as devDependency; `peerDependencies: ^6.0.0-alpha.2` (optional)
 - [ ] CI workflow (`.github/workflows/ci.yml`): `npm ci` → `npm run build` → `npm run lint` → docs build
 - [ ] ESLint for `scripts/` and `packages/cli/`
 
@@ -171,7 +171,7 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 com
 | ✅ | 2 | Typography | `.prose` + type utilities | h1 to h4, lead, muted, blockquote, lists, inline code | 0.1.0 |
 | ✅ | 2 | Direction | `dir` on a `display: contents` wrapper | DirectionProvider; logical properties everywhere | 0.1.0 |
 
-### Tier 2: Restyle Bootstrap 6 JS components (22, 20 built)
+### Tier 2: Restyle Bootstrap 6 JS components (22, 22 built)
 
 | | Batch | Component | Bootstrap 6 base | Approach | Release |
 | --- | --- | --- | --- | --- | --- |
@@ -188,36 +188,36 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 com
 | ✅ | 4 | Menubar | `.menu` (Bootstrap Menu) | bar with triggers | 0.1.0 |
 | ✅ | 4 | Navigation Menu | `.nav` + `.menu` | mega-menu panels | 0.1.0 |
 | ✅ | 4 | Select | `.combobox` (Bootstrap Combobox, no search) | trigger styled like Input, check marks, form value | 0.1.0 |
-| ✅ | 4 | Combobox | `.combobox` (Bootstrap Combobox) | search input, empty state | 0.1.0 |
+| ✅ | 4 | Combobox | `.combobox` / `.combobox-control` (Bootstrap Combobox; Alpha 2 replaces Chip input) | button trigger + search, or `.combobox-control` for multiple/custom; empty state | 0.1.0 |
 | ✅ | 4 | Tabs | `.nav` + `.tab-pane` (Bootstrap Tab) | muted pill list (shadcn style), line variant, vertical | 0.1.0 |
 | ✅ | 4 | Sidebar | `.md:drawer` + Toggler | collapsible (offcanvas/icon), mobile drawer, sidebar tokens | 0.1.0 |
 | ✅ | 5 | Accordion | `.accordion`, `details`/`summary` | borderless items, chevron | 0.1.0 |
 | ✅ | 5 | Collapsible | `.collapse` | trigger + content | 0.1.0 |
 | ✅ | 5 | Carousel | `.carousel` | outline prev/next buttons | 0.1.0 |
 | ✅ | 5 | Input OTP | `.otp`, `.otp-input` (Bootstrap OtpInput) | joined slots, separator | 0.1.0 |
-| ⬜ | 6 | Calendar | Bootstrap 6 Datepicker (`_datepicker.scss`, `datepicker.ts`, built on vanilla-calendar-pro) | restyle Bootstrap's Datepicker inline calendar: day grid, selected and range states, outline navigation buttons | 1.0.0 |
-| ⬜ | 6 | Date Picker | Bootstrap 6 Datepicker (`data-bs-toggle="datepicker"`) | Datepicker on an Input-styled trigger, popover look, single and range | 1.0.0 |
+| ✅ | 6 | Calendar | `[data-vc="calendar"]` / Datepicker (`data-bs-toggle="datepicker"` + `data-bs-inline="true"`) | restyle Bootstrap Datepicker inline calendar via `--bs-datepicker-*` to shadcn tokens; outline nav; `.calendar` restores bordered panel | 0.1.0 |
+| ✅ | 6 | Date Picker | Datepicker popup (`data-bs-toggle="datepicker"`) on `.form-control.date-picker` / `.date-picker-trigger` | Input- or outline-button trigger; popup uses calendar CSS; single and `multiple-ranged` | 0.1.0 |
 
-### Tier 3: Needs JS that Bootstrap doesn't ship (4, 0 built)
-
-| | Batch | Component | Bootstrap 6 base | Approach | Release |
-| --- | --- | --- | --- | --- | --- |
-| ⬜ | – | Chart | theme tokens for a chart library | `--chart-1…5` tokens mapped onto a chart library's theme | 1.1.0 |
-| ⬜ | – | Command | custom | CSS + markup first; small ESM helper later | 1.1.0 |
-| ⬜ | – | Data Table | `.table` + sorting/filtering JS | CSS on Table; recommend a table behavior library | 1.1.0 |
-| ⬜ | – | Resizable | custom | CSS + markup first; small ESM helper later | 1.1.0 |
-
-### Tier 4: Newest shadcn additions (7, 0 built)
+### Tier 3: Needs JS that Bootstrap doesn't ship (4, 4 built)
 
 | | Batch | Component | Bootstrap 6 base | Approach | Release |
 | --- | --- | --- | --- | --- | --- |
-| ⬜ | – | Attachment | to be decided | To be decided once the shadcn component is reviewed | 1.x |
-| ⬜ | – | Bubble | to be decided | To be decided once the shadcn component is reviewed | 1.x |
-| ⬜ | – | Marker | to be decided | To be decided once the shadcn component is reviewed | 1.x |
-| ⬜ | – | Message | to be decided | To be decided once the shadcn component is reviewed | 1.x |
-| ⬜ | – | Message Scroller | to be decided | To be decided once the shadcn component is reviewed | 1.x |
-| ⬜ | – | Questionnaire | to be decided | To be decided once the shadcn component is reviewed | 1.x |
-| ⬜ | – | Trace | to be decided | To be decided once the shadcn component is reviewed | 1.x |
+| ✅ | – | Chart | custom `.chart` (no Bootstrap chart base; `--chart-1…5` from themes) | `.chart` aliases series tokens; presentational tooltip/legend chrome; app wires the chart library | 0.1.0 |
+| ✅ | – | Command | custom `.command` (Combobox is a form select, not a palette) | custom `.command` + Dialog for CommandDialog; no cmdk; app filters | 0.1.0 |
+| ✅ | – | Data Table | custom `.data-table` on `.table` | CSS chrome on Table; sorting/filtering stays with the app or a table library | 0.1.0 |
+| ✅ | – | Resizable | custom | CSS + markup first; small ESM helper later | 0.1.0 |
+
+### Tier 4: Newest shadcn additions (7, 7 built)
+
+| | Batch | Component | Bootstrap 6 base | Approach | Release |
+| --- | --- | --- | --- | --- | --- |
+| ✅ | – | Attachment | custom | Custom `.attachment` media/meta/actions with upload states, sizes, orientation, group, trigger | 0.1.0 |
+| ✅ | – | Bubble | custom | Custom `.bubble` surface with variants, align, content, optional reactions, group | 0.1.0 |
+| ✅ | – | Marker | custom | Custom `.marker` status/separator/border with icon + content | 0.1.0 |
+| ✅ | – | Message | custom | Custom `.message` row layout (avatar, align, header/content/footer, group); compose Avatar + Bubble | 0.1.0 |
+| ✅ | – | Message Scroller | custom | Custom `.message-scroller` scroll frame composing `.scroll-area`; presentational only | 0.1.0 |
+| ✅ | – | Questionnaire | custom `.questionnaire` (compose `.radio` / `.check` / `.form-control` / `.progress` / `.btn` / `.card`; Bootstrap `.stepper` is unrelated) | Custom layout mirroring shadcn Questionnaire parts; no step state; host owns previous/next/skip | 0.1.0 |
+| ✅ | – | Trace | custom `.trace` (Collapsible / `details`) | icon/title/description/status; shimmer via skeleton pulse; expand via Collapsible | 0.1.0 |
 
 ## Open decisions
 - [ ] Package name: keep `shadcn-bootstrap` or rebrand
@@ -229,8 +229,8 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 com
 ## Risks
 | Risk | Mitigation |
 | --- | --- |
-| Bootstrap 6 is alpha; tokens, classes and layering can change (alpha.1 already emits `:root` tokens outside its declared `root` layer) | Exact pin, CI on each prerelease, all mappings in `_bridge.scss`, a name-diff script |
-| Browser floor Chrome/Edge 130+, Firefox 132+, Safari 18+ | Same floor, stated in docs; no fallbacks needed for `oklch()`, `color-mix()`, `light-dark()` |
+| Bootstrap 6 is alpha; tokens, classes and layering can change (alpha.2 still emits `:root` tokens outside its declared `root` layer) | Exact pin, CI on each prerelease, all mappings in `_bridge.scss`, a name-diff script |
+| Browser floor Chrome/Edge 138+, Firefox 147+, Safari 26+ (Alpha 2) | Same floor, stated in docs; no fallbacks needed for `oklch()`, `color-mix()`, `light-dark()` |
 | Tier 3 needs JS Bootstrap doesn't ship | CSS + markup first, recommend a behavior library, small ESM helpers later |
 | Using the "shadcn" name | "Unofficial community port" everywhere, no logo, credit in LICENSE/README, rename if asked |
 | Bootstrap 6 JS touching `document` during server rendering (Next.js, Nuxt, Angular SSR) | Guides load it client-only; CLI prints the client-only pattern for SSR frameworks |

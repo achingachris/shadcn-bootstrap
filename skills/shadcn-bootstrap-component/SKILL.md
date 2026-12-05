@@ -1,14 +1,14 @@
 ---
 name: shadcn-bootstrap-component
-description: Contribute a new component to the shadcn-bootstrap repository, an unofficial community port of shadcn/ui for Bootstrap 6. Covers confirming what Bootstrap 6 already ships before writing anything, the @layer custom SCSS partial (Bootstrap --bs-* tokens first, properties second), React, Vue and Angular sources that render identical classes, the registry manifest and example.html, the catalog status, teaching the docs converter (COMPONENTS and RULES in docs/src/lib/frameworks.ts) the new markup, and the build, lint, docs, type and browser checks. Use when building a planned component from registry/catalog.json, porting a shadcn/ui component into this repo, adding a registry entry, writing a partial in packages/css/scss/components, or reviewing a component pull request here. Not for using components in an app (shadcn-bootstrap-components).
+description: Change or review a component in the shadcn-bootstrap repository, an unofficial community port of shadcn/ui for Bootstrap 6. All 66 catalog components are already built. Covers confirming what Bootstrap 6 already ships (including Alpha 2 pieces such as combobox-control and dialog-2xl) before writing anything new, the @layer custom SCSS partial (Bootstrap --bs-* tokens first, properties second), React, Vue and Angular sources that render identical classes, the registry manifest and example.html, catalog release targets, teaching the docs converter (COMPONENTS and RULES in docs/src/lib/frameworks.ts) the markup, and the build, lint, docs, type and browser checks. Use when fixing or extending a registry component, aligning with a Bootstrap 6 alpha, updating frameworks.ts, or reviewing a component pull request here. Not for using components in an app (shadcn-bootstrap-components).
 guide: /docs/
 ---
 
 # Contribute a component to shadcn-bootstrap
 
-shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6 (`6.0.0-alpha.1`). A component here is: one SCSS partial that restyles Bootstrap 6 markup, thin React, Vue and Angular sources that map shadcn's props to those Bootstrap classes, a registry manifest, and reference markup the docs turn into four framework tabs. Behavior always comes from Bootstrap's JavaScript (`data-bs-*`), never from the components.
+shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6 (`6.0.0-alpha.2`). All 66 catalog components are built. A component here is: one SCSS partial that restyles Bootstrap 6 markup, thin React, Vue and Angular sources that map shadcn's props to those Bootstrap classes, a registry manifest, and reference markup the docs turn into four framework tabs. Behavior always comes from Bootstrap's JavaScript (`data-bs-*`), never from the components. Most work now is fixing, extending or restyling an existing entry, or catching up when Bootstrap's alpha changes names.
 
-Read `AGENTS.md` at the repo root first. This skill follows its "Adding a component" section step by step; when they differ, `AGENTS.md` wins. Use `button`, `card`, `switch` (tier 1) and `dialog`, `tabs` (tier 2) as models.
+Read `AGENTS.md` at the repo root first. This skill follows its "Adding a component" section step by step; when they differ, `AGENTS.md` wins. Use `button`, `card`, `switch` (tier 1) and `dialog`, `tabs`, `combobox` (tier 2) as models.
 
 ## Workflow
 
@@ -30,12 +30,12 @@ Before creating anything new, confirm whether Bootstrap 6 has the component or a
 ```sh
 ls node_modules/bootstrap/scss node_modules/bootstrap/scss/{forms,buttons,content,helpers}
 ls node_modules/bootstrap/js/src
-grep -rln "otp\|stepper\|chip" node_modules/bootstrap/scss node_modules/bootstrap/js/src
+grep -rln "otp\|stepper\|chip\|combobox-control\|dialog-2xl" node_modules/bootstrap/scss node_modules/bootstrap/js/src
 grep -oE -- '--bs-dialog-[a-z0-9-]+' node_modules/bootstrap/dist/css/bootstrap.css | sort -u
-grep -E '^\s*\.dialog-[a-z-]+ ?[,{]' node_modules/bootstrap/dist/css/bootstrap.css
+grep -E '^\s*\.(dialog|combobox)-[a-z-]+ ?[,{]' node_modules/bootstrap/dist/css/bootstrap.css
 ```
 
-- Read the base's partial (`node_modules/bootstrap/scss/_<name>.scss` or a subfolder) for its classes and token map, and its plugin in `js/src/<name>.ts` for the `data-bs-*` API and events.
+- Read the base's partial (`node_modules/bootstrap/scss/_<name>.scss` or a subfolder) for its classes and token map, and its plugin in `js/src/<name>.ts` for the `data-bs-*` API and events. Re-check after every Bootstrap alpha pin (Alpha 2 added `.combobox-control` and `.dialog-2xl`, and dropped the combobox chip input).
 - Use the **prefixed** names from `dist/css/bootstrap.css` (`--bs-dialog-padding`). The Sass sources write them unprefixed; shadcn-bootstrap loads Bootstrap's dist CSS, where PostCSS adds `--bs-`.
 - Many Bootstrap 5 names are gone: `.form-check` is `.check`/`.radio`, `.form-switch` is `.switch`, `.form-select` is `select.form-control`, `.modal` is `.dialog`, `.offcanvas` is `.drawer`, `.dropdown` is `.menu`, `.text-body-secondary` is `.fg-3`. Variants are classes plus a theme (`.btn.btn-solid.theme-primary`); responsive utilities use a prefix (`md:d-flex`).
 - Record what you found in the catalog entry's `bootstrap` field (for example "`.dialog`" or "custom `.kbd`"); its `approach` field says how the shadcn look is reached.
@@ -126,7 +126,7 @@ Keep them thin: map props to Bootstrap classes, add `data-slot`, wire ids and `d
 - `widget.css` has no file in the folder: the build compiles it from `_widget.scss`.
 - Set `bootstrap.js: true` whenever the markup relies on a Bootstrap plugin (`data-bs-toggle`, `data-bs-slide`, `data-bs-type`…).
 - `registry/<name>/<name>.example.html` holds plain Bootstrap markup in sections headed `<!-- example: Title -->`. The first section is also the CSS preview on the docs page. Cover default, every variant and size, disabled and invalid states, and an RTL-sensitive layout where relevant.
-- In `registry/catalog.json`, set the entry's `status` to `"built"` and keep `release` as the target version. The build fails when a manifest exists for a component that isn't `built`, or the reverse.
+- In `registry/catalog.json`, keep `status` as `"built"` and set `release` to the version that will first publish the change (the next minor before 1.0, for example `0.1.0` while the package is still `0.0.3`). The build fails when a manifest exists for a component that isn't `built`, or the reverse.
 - If the manifest has `variants`, teach `variantHtml` in `docs/src/pages/docs/components/[slug].astro` how to render one, or the variants table shows empty outputs.
 
 ---

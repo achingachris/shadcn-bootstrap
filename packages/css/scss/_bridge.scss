@@ -1,9 +1,9 @@
 // Bridge: maps shadcn tokens (from tokens.css or a theme file) onto Bootstrap 6's
 // root tokens, so plain Bootstrap markup picks up the shadcn look before any
 // component CSS is added. Every name below was checked against
-// bootstrap@6.0.0-alpha.1 (scss/_root.scss, scss/_theme.scss). Re-check on each alpha.
+// bootstrap@6.0.0-alpha.2 (scss/_root.scss, scss/_theme.scss). Re-check on each alpha.
 //
-// NOT layered, on purpose: bootstrap@6.0.0-alpha.1 declares a `root` layer but emits
+// NOT layered, on purpose: bootstrap@6.0.0-alpha.2 declares a `root` layer but emits
 // its :root tokens outside any layer, and unlayered declarations beat every layer.
 // To override them this block must also be unlayered and load after Bootstrap.
 // If a later alpha moves its tokens into `@layer root`, move this into `@layer custom`.

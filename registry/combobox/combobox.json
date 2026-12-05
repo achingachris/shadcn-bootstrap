@@ -16,6 +16,10 @@
       ".combobox-trigger",
       ".combobox-content",
       ".combobox-list",
+      ".combobox-control",
+      ".combobox-input",
+      ".form-ghost",
+      ".chip",
       ".btn",
       ".btn-outline",
       ".menu",
@@ -59,6 +63,22 @@
       "type": "vue"
     },
     {
+      "path": "vue/ComboboxControl.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ComboboxControlInput.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ComboboxControlItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ComboboxControlList.vue",
+      "type": "vue"
+    },
+    {
       "path": "vue/ComboboxTrigger.vue",
       "type": "vue"
     },
@@ -81,6 +101,12 @@
     "--accent",
     "--accent-foreground",
     "--muted-foreground",
-    "--border"
+    "--foreground",
+    "--background",
+    "--secondary",
+    "--secondary-foreground",
+    "--input",
+    "--border",
+    "--ring"
   ]
 }
