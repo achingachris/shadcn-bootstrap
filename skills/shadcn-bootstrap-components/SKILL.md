@@ -1,6 +1,6 @@
 ---
 name: shadcn-bootstrap-components
-description: Add shadcn-bootstrap components (an unofficial community port of shadcn/ui for Bootstrap 6) to an app and use them in React, Next.js, Vue or Angular. Covers finding which components exist in the installed version, copying a component's files and its registryDependencies from node_modules/shadcn-bootstrap/dist/registry until the planned CLI does it, how props map to Bootstrap 6 classes, behavior through Bootstrap's data-bs-* JavaScript loaded on the client, and per-framework usage (React asChild, Vue as and v-model, Angular sb-prefixed directives and elements). Use when adding a component such as Button, Dialog, Select, Tabs or Dropdown Menu, copying components by hand, a component renders unstyled or does nothing when clicked, opening a dialog from code, or asking what props or variants a component has.
+description: Add shadcn-bootstrap components (an unofficial community port of shadcn/ui for Bootstrap 6) to an app and use them in React, Next.js, Vue or Angular. Covers checking a component's catalog release against the installed package (all 66 are built; only those at or below your version ship on npm), copying files and registryDependencies from node_modules/shadcn-bootstrap/dist/registry until the planned CLI does it, how props map to Bootstrap 6 classes, behavior through Bootstrap's data-bs-* JavaScript loaded on the client, ComboboxControl for multiple values (Bootstrap 6 Alpha 2), and per-framework usage (React asChild, Vue as and v-model, Angular sb-prefixed directives and elements). Use when adding a component such as Button, Dialog, Select, Combobox, Tabs or Dropdown Menu, copying components by hand, a component renders unstyled or does nothing when clicked, opening a dialog from code, or asking what props or variants a component has.
 guide: /docs/components/
 ---
 
@@ -31,7 +31,7 @@ ls node_modules/shadcn-bootstrap/dist/registry
 ```
 
 - `registry.json` lists the components in the version you installed, with their frameworks and `registryDependencies`.
-- `catalog.json` lists all 66 shadcn components with `status` (`built` or `planned`) and the `release` each one ships in. A `planned` component, or one whose `release` is newer than your installed version, isn't there to copy.
+- `catalog.json` lists all 66 shadcn components. Every entry is `status: "built"`; `release` is the first npm version that ships it. A component whose `release` is newer than your installed version is not in `dist/registry` yet (docs show Built · unreleased until then).
 - Each component folder holds `<name>.json` (the manifest), `<name>.css`, `<name>.example.html`, and `react/`, `vue/`, `angular/` sources.
 - `lib/utils.ts` is the `cn()` helper the React and Vue components import from `@/lib/utils`.
 
@@ -81,7 +81,7 @@ The files are yours now: edit them freely. Upstream changes won't reach them unl
 ## Step 4: Make sure its CSS and Bootstrap's JavaScript load
 
 - **CSS**: `import "shadcn-bootstrap"` (or `dist/css/shadcn-bootstrap.min.css` in Angular) already contains every component's CSS in your version. If you copied the CSS files instead, import each `<name>.css` after `tokens.css` and `bridge.css`, dependencies' CSS included.
-- **JavaScript**: Dialog, Alert Dialog, Drawer, Sheet, Dropdown Menu, Context Menu, Menubar, Navigation Menu, Select, Combobox, Tabs, Tooltip, Toast, Toggle, Slider, Sidebar, Collapsible, Carousel and Input OTP rely on Bootstrap's plugins. The manifest's `bootstrap.js: true` flags most of them; to be sure, look for `data-bs-` in `<name>.example.html`. Bootstrap's JS is ESM and reads `document`, so load it client-side only: `import "bootstrap"` in a Vite entry, `useEffect(() => { import("bootstrap") }, [])` in a Next.js client component, `afterNextRender(() => import("bootstrap"))` in Angular, a `.client.ts` plugin in Nuxt.
+- **JavaScript**: Dialog, Alert Dialog, Drawer, Sheet, Dropdown Menu, Context Menu, Menubar, Navigation Menu, Select, Combobox, Tabs, Tooltip, Toast, Toggle, Slider, Sidebar, Collapsible, Carousel, Input OTP, Calendar, Date Picker, Command (its dialog), Breadcrumb (its dropdown), Code Block (its wrap toggle) and Trace (its collapsible rows) rely on Bootstrap's plugins. The manifest's `bootstrap.js: true` is the authoritative list; `data-bs-` in `<name>.example.html` is not, because some components start the plugin themselves. Bootstrap's JS is ESM and reads `document`, so load it client-side only: `import "bootstrap"` in a Vite entry, `useEffect(() => { import("bootstrap") }, [])` in a Next.js client component, `afterNextRender(() => import("bootstrap"))` in Angular, a `.client.ts` plugin in Nuxt.
 
 ---
 
@@ -104,6 +104,7 @@ Behavior comes from Bootstrap, not from component state. The components wire ids
 
 - Dialog: `<DialogTrigger>` renders `data-bs-toggle="dialog"` and `data-bs-target="#<id>"`; `<DialogContent>` renders a native `<dialog class="dialog">`; `<DialogClose>` renders `data-bs-dismiss="dialog"`. There is no `open` / `onOpenChange` prop. To open from code, give `<Dialog id="edit-profile">` an id and call `(await import("bootstrap")).Dialog.getOrCreateInstance("#edit-profile").show()`.
 - Tabs and Select keep shadcn's `value`, `defaultValue` and `onValueChange`; Bootstrap's tab and combobox plugins handle switching and the keyboard.
+- Combobox (Bootstrap 6 Alpha 2): single-select can stay a button trigger; multiple selection, editable search and custom values use `<ComboboxControl>` / `.combobox-control` with `<ComboboxControlInput>` / `.form-ghost.combobox-input` (not the old chip input). Multiple values submit as separate fields with the same name.
 - Tooltip content is plain text that Bootstrap draws from the trigger's attributes; `<TooltipProvider>` exists only for shadcn compatibility.
 - Toast: `<Toaster>` and `<Toast>` render the markup; show one with `Toast.getOrCreateInstance(element).show()`.
 
@@ -121,7 +122,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 <a className={buttonVariants({ variant: "ghost" })} href="/docs">Docs</a>
 ```
 
-**Vue**: `as` instead of `asChild`, `v-model` on form controls, `default-checked` for uncontrolled checkboxes and switches. Import from the folder: `import { Button } from "@/components/ui/button"`.
+**Vue**: `as` instead of `asChild`, `v-model` on form controls, `default-checked` for uncontrolled checkboxes and switches, `default-value` for uncontrolled inputs and textareas. Import from the folder: `import { Button } from "@/components/ui/button"`.
 
 ```vue
 <Button as="a" href="/login">Login</Button>

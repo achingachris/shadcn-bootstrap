@@ -29,7 +29,7 @@ Skip the first command in an existing app. Tailwind is not needed.
 ```sh
 npx create-next-app@latest my-app --typescript --app --no-tailwind
 cd my-app
-npm install --save-exact bootstrap@6.0.0-alpha.1 shadcn-bootstrap
+npm install --save-exact bootstrap@6.0.0-alpha.2 shadcn-bootstrap
 ```
 
 `create-next-app` sets up the `@/*` alias the components rely on (`@/lib/utils`, `@/components/ui/<name>`). Check `paths` in `tsconfig.json`: it maps `@/*` to `./*`, or to `./src/*` with a `src/` directory.
@@ -74,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ## Step 3: Load Bootstrap's JavaScript on the client
 
-Import it from a client component after hydration. It listens on `document`, so `data-bs-*` attributes then work in every server and client component.
+Import it from a client component after hydration. It handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes then work in every server and client component. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
 
 `app/bootstrap-client.tsx`:
 

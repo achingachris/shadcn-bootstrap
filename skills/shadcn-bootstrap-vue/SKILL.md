@@ -30,7 +30,7 @@ Skip the first command in an existing app (choose TypeScript when asked).
 ```sh
 npm create vue@latest my-app
 cd my-app
-npm install --save-exact bootstrap@6.0.0-alpha.1 shadcn-bootstrap
+npm install --save-exact bootstrap@6.0.0-alpha.2 shadcn-bootstrap
 ```
 
 For Nuxt, run the install line in the Nuxt project and jump to Step 4, then Step 7.
@@ -75,7 +75,7 @@ import App from "./App.vue";
 createApp(App).mount("#app");
 ```
 
-Bootstrap's JavaScript listens on `document`, so `data-bs-*` attributes work in everything Vue renders later. Remove the template's `./assets/main.css` import if its colors fight the tokens.
+Bootstrap's JavaScript handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes work in everything Vue renders later. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders. Remove the template's `./assets/main.css` import if its colors fight the tokens.
 
 `import "shadcn-bootstrap"` is the bundle (tokens, bridge, and the CSS of every component in the version you installed). To own the CSS instead, copy `node_modules/shadcn-bootstrap/dist/css/tokens.css` and `bridge.css` to `src/styles/`, component CSS from `dist/registry/<name>/<name>.css` to `src/styles/components/` (with an `index.css` that `@import`s them), and import `./styles/tokens.css`, `./styles/bridge.css`, `./styles/components/index.css` in that order. That is what the planned `npx shadcn-bootstrap init` will set up.
 
@@ -131,7 +131,7 @@ const name = ref("");
 </template>
 ```
 
-- `v-model` for controlled form controls; `default-checked` for an uncontrolled `<Checkbox>` or `<Switch>`.
+- `v-model` for controlled form controls; `default-checked` for an uncontrolled `<Checkbox>` or `<Switch>`, `default-value` for an uncontrolled `<Input>` or `<Textarea>` (a plain `value` attribute is cleared by the component's `v-model`).
 - `as` replaces shadcn's `asChild`: `<Button as="a" href="/docs">Docs</Button>`, or `<DialogTrigger :as="Button" variant="outline">`.
 - `class` takes Bootstrap 6 utilities (`gap-3`, `md:d-flex`), not Tailwind. Every docs component page has a **Vue** tab.
 

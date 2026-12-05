@@ -29,7 +29,7 @@ Skip the first command in an existing app.
 ```sh
 npm create vite@latest my-app -- --template react-ts
 cd my-app
-npm install --save-exact bootstrap@6.0.0-alpha.1 shadcn-bootstrap
+npm install --save-exact bootstrap@6.0.0-alpha.2 shadcn-bootstrap
 ```
 
 Both packages are pre-1.0, so keep exact versions. Bootstrap's peer dependencies (`@floating-ui/dom`, `vanilla-calendar-pro`) are installed with it by npm 7+.
@@ -70,7 +70,7 @@ Add the same mapping to `compilerOptions` in `tsconfig.json` and `tsconfig.app.j
 
 ## Step 3: Import CSS and JavaScript
 
-In `src/main.tsx`, import Bootstrap's CSS first, then shadcn-bootstrap, then Bootstrap's JavaScript. Without server rendering, Bootstrap can load at the top level. It listens on `document`, so `data-bs-*` attributes work in everything React renders later.
+In `src/main.tsx`, import Bootstrap's CSS first, then shadcn-bootstrap, then Bootstrap's JavaScript. Without server rendering, Bootstrap can load at the top level. It handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes work in everything React renders later. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
 
 ```tsx
 import { StrictMode } from "react";

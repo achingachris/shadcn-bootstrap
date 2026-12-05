@@ -1,12 +1,12 @@
 ---
 name: shadcn-bootstrap-from-shadcn
-description: Convert shadcn/ui code (Radix UI plus Tailwind CSS) or examples copied from ui.shadcn.com into shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6. Covers finding the equivalent component and whether it is built yet, API differences from the Radix versions (no open or onOpenChange, data-bs-* behavior, placement on the trigger), and translating Tailwind utilities to Bootstrap 6 utilities (spacing steps, the md:d-flex style responsive prefix, fg-3 for muted text). Use when porting a shadcn/ui page, block or component to Bootstrap, replacing Tailwind classes with Bootstrap 6 classes, migrating from shadcn/ui or shadcn-vue to shadcn-bootstrap, or asking what the Bootstrap version of a shadcn component or Tailwind class is.
+description: Convert shadcn/ui code (Radix UI plus Tailwind CSS) or examples copied from ui.shadcn.com into shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6. Covers mapping each component (all 66 are built; check catalog release vs installed version), API differences from the Radix versions (no open or onOpenChange, data-bs-* behavior, ComboboxControl for multiple values, placement on the trigger), and translating Tailwind utilities to Bootstrap 6 utilities (spacing steps, the md:d-flex style responsive prefix, fg-3 for muted text). Use when porting a shadcn/ui page, block or component to Bootstrap, replacing Tailwind classes with Bootstrap 6 classes, migrating from shadcn/ui or shadcn-vue to shadcn-bootstrap, or asking what the Bootstrap version of a shadcn component or Tailwind class is.
 guide: /docs/components/
 ---
 
 # Convert shadcn/ui code to shadcn-bootstrap
 
-shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6. Components keep shadcn's names, parts and most props, so imports and JSX usually survive. What changes: Radix behavior becomes Bootstrap's JavaScript (`data-bs-*`), and Tailwind classes become Bootstrap 6 utilities. Bootstrap 6 (`6.0.0-alpha.1`) renamed many Bootstrap 5 classes, so check every class name against the installed CSS.
+shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6. Components keep shadcn's names, parts and most props, so imports and JSX usually survive. What changes: Radix behavior becomes Bootstrap's JavaScript (`data-bs-*`), and Tailwind classes become Bootstrap 6 utilities. Bootstrap 6 (`6.0.0-alpha.2`) renamed many Bootstrap 5 classes, so check every class name against the installed CSS.
 
 Set up the project first with the framework skill (`shadcn-bootstrap-react`, `-next`, `-vue`, `-angular`), then copy components with `shadcn-bootstrap-components`.
 
@@ -32,7 +32,7 @@ List every `@/components/ui/<name>` import, every Radix or third-party import (`
 
 The shadcn-bootstrap component has the same name as shadcn's. Check its status in `registry/catalog.json` (in the repo) or `node_modules/shadcn-bootstrap/dist/registry/catalog.json`: only `"status": "built"` components exist, and only those whose `release` is at or below your installed version are in your `node_modules`.
 
-Planned, not built: **calendar**, **chart**, **command**, **data-table**, **date-picker**, **resizable**, and the newest additions (attachment, bubble, marker, message, message-scroller, questionnaire, trace). For those, keep the shadcn version, use Bootstrap 6 markup directly (for example its datepicker for a date picker), or build the component yourself.
+All 66 components are built in the repository, but not all ship in every npm version: each catalog entry's `release` is the first version that includes it. The first eight (button, badge, card, alert, input, label, checkbox, switch) are in `0.0.1`; the other 58 are marked for `0.1.0`. Check `release` against your installed version (`npm ls shadcn-bootstrap`) instead of assuming. If your installed version predates a component's `release`, keep the shadcn version, use Bootstrap 6 markup directly, or upgrade.
 
 Third-party pieces:
 
@@ -43,6 +43,11 @@ Third-party pieces:
 | `embla-carousel-react` | `carousel`, on Bootstrap's carousel |
 | `input-otp` | `input-otp`, on Bootstrap's OTP input plugin |
 | `react-hook-form` Form | `field` (`Field`, `FieldLabel`, `FieldDescription`, `FieldError`) with your own form library |
+| `react-day-picker` (Calendar, Date Picker) | `calendar` and `date-picker`, on Bootstrap's datepicker plugin. Remove `react-day-picker` |
+| `cmdk` (Command) | `command` is markup only, with no filtering or arrow-key navigation. Keep cmdk, or filter the list in your own state |
+| `recharts` (Chart) | Keep it. `chart` only styles the container, tooltip and legend; point series fills at `var(--chart-1)` to `var(--chart-5)` |
+| `react-resizable-panels` | Keep it if panels must be draggable. `resizable` is layout chrome only; handles do not drag yet |
+| `@tanstack/react-table` (Data Table) | Keep it. `data-table` is the chrome around `table`; sorting, filtering and selection stay with your table library |
 
 ---
 
@@ -55,8 +60,15 @@ Different, because Bootstrap's JavaScript owns the behavior:
 - **Overlays** (Dialog, Alert Dialog, Sheet, Drawer): no `open` / `onOpenChange`. Triggers render `data-bs-toggle` and `data-bs-target="#<id>"`. To open from code, set `id` on the root (`<Dialog id="edit">`) and call `Dialog.getOrCreateInstance("#edit").show()` from `import("bootstrap")`.
 - **Dropdown Menu**: placement and offset are Bootstrap options on the trigger (`<DropdownMenuTrigger data-bs-placement="bottom-end" data-bs-offset="0,4">`), not `align` / `sideOffset` on the content. Items must be direct children of `DropdownMenuContent`.
 - **Tooltip**: content is plain text; `TooltipProvider` is accepted but does nothing.
-- **Checkbox, Switch, Radio, Slider**: native `<input>` elements, so `checked`, `defaultChecked`, `name` and `required` behave like any input.
-- **Vue** (from shadcn-vue): `as` instead of `as-child`; `v-model` and `default-checked` on form controls.
+- **Checkbox, Switch, Radio**: native `<input>` elements, so `checked`, `defaultChecked`, `name` and `required` behave like any input.
+- **Slider**: one thumb on a native range input. `value`, `defaultValue` and `onValueChange` take a number, not shadcn's array: `defaultValue={[50]}` becomes `defaultValue={50}`.
+- **Calendar, Date Picker**: `selected` / `defaultSelected` are arrays of ISO strings (`["2026-05-12"]`), not `Date` objects, and `mode="range"` takes two of them. There is no `onSelect`: listen for `change.bs.datepicker` on the element. Date Picker is one component, not a Popover around a Calendar.
+- **Combobox**: single-select can keep a button trigger. Multiple selection, editable search and custom values use `ComboboxControl` + `ComboboxControlInput` (Bootstrap 6 Alpha 2 `.combobox-control`), not a chip input.
+- **Chart**: no `config` prop and no Recharts wrapper. `ChartContainer`, `ChartTooltip` and `ChartLegend` are presentational.
+- **Command**: static list, no `cmdk`. Filtering, the empty state and keyboard navigation between items are yours.
+- **Resizable**: `direction` instead of `orientation`, panel sizes come from `--bs-resizable-panel-size`, and handles do not drag yet.
+- **Data Table**: `DataTable`, `DataTableToolbar`, `DataTableColumnHeader` and `DataTablePagination` map props to classes. They hold no sorting, filtering or selection state.
+- **Vue** (from shadcn-vue): `as` instead of `as-child`; `v-model` on form controls, with `default-checked` (Checkbox, Switch) or `default-value` (Input, Textarea) for uncontrolled ones.
 - **Angular** (from spartan/ui or similar): `sb` prefix, directives on native elements (`<button sbButton>`, `<input sbInput>`), elements for composites (`<sb-card>`, `<sb-switch>`).
 
 Every component needs Bootstrap's JavaScript loaded on the client for its `data-bs-*` behavior.
@@ -128,7 +140,7 @@ Bootstrap 6 is alpha and renamed much of Bootstrap 5 (`.form-check` is `.check`/
 ```sh
 grep -E '^\s*\.fg-3 ?[,{]' node_modules/bootstrap/dist/css/bootstrap.css
 grep -c 'md\\:d-flex' node_modules/bootstrap/dist/css/bootstrap.css
-grep -rn "gap" node_modules/bootstrap/scss/utilities/ | head
+grep -n "gap" node_modules/bootstrap/scss/_utilities.scss | head
 ```
 
 A class with no match does nothing. Remove it or replace it.
@@ -140,4 +152,4 @@ A class with no match does nothing. Remove it or replace it.
 1. No `@radix-ui/*`, `class-variance-authority` or Tailwind classes remain (`grep -rnE 'class(Name)?="[^"]*(space-y|text-muted-foreground|bg-primary|justify-between)' src` as a quick check).
 2. The page looks like the shadcn original side by side, in light and dark mode. Spacing that is one step too tight usually means a Tailwind number was copied unchanged.
 3. Overlays, menus, tabs and selects open, close and respond to the keyboard; if not, Bootstrap's JavaScript isn't loaded on the client.
-4. The build or type-check passes (no imports of planned components).
+4. The build or type-check passes (no imports of components whose catalog `release` is newer than the installed package).

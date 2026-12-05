@@ -18,7 +18,7 @@ export interface Manifest {
   description: string;
   tier: number;
   bootstrap: { classes: string[]; js?: boolean };
-  files: { path: string; type: "css" | "example" }[];
+  files: { path: string; type: "css" | "example" | "react" | "vue" | "angular" }[];
   registryDependencies: string[];
   cssVars: string[];
   variants?: { name: string; classes: string }[];

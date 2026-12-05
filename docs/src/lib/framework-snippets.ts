@@ -152,7 +152,8 @@ export const react = {
     `import "./styles/bridge.css";`,
     `import "./styles/components/index.css";`,
   ]).replace("lib/utils.ts", "src/lib/utils.ts"),
-  add: addOutput(["button", "card", "input", "label"], "react").replace(/✔ Created components\//g, "✔ Created src/components/").replace(/✔ Created styles\//g, "✔ Created src/styles/"),
+  // A Vite project keeps everything under src/ (the shared output is Next.js's layout).
+  add: addOutput(["button", "card", "input", "label"], "react").replaceAll("components/ui/", "src/components/ui/").replaceAll("styles/components/", "src/styles/components/"),
   main: `import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -198,7 +199,7 @@ export const vue = {
     `import "./styles/bridge.css";`,
     `import "./styles/components/index.css";`,
   ]).replace("lib/utils.ts", "src/lib/utils.ts"),
-  add: addOutput(["button", "card", "input", "label"], "vue").replace(/✔ Created components\//g, "✔ Created src/components/"),
+  add: addOutput(["button", "card", "input", "label"], "vue"),
   main: `import { createApp } from "vue";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./styles/tokens.css";

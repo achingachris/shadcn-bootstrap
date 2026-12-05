@@ -25,7 +25,7 @@ Using a framework? Follow its guide instead: [React](/docs/frameworks/react/), [
 ## Requirements
 
 - Bootstrap **6** (currently `{bootstrap.version}`). Bootstrap 5 isn't supported.
-- Browsers: the same floor as Bootstrap 6. Chrome and Edge 130+, Firefox 132+, Safari 18+.
+- Browsers: the same floor as Bootstrap 6 Alpha 2. Chrome and Edge 138+, Firefox 147+, Safari 26+.
 
 ## CDN
 
@@ -78,7 +78,7 @@ export const importCss = `@import "bootstrap/dist/css/bootstrap.css";
 
 ## CLI
 
-The CLI will copy files into your project instead of linking a bundle, so you can edit them: CSS for every project, plus React, Vue or Angular components in framework projects. It's the shadcn workflow, planned for {CLI_VERSION}. Until then, every component released in the version you installed is in the npm package under `node_modules/shadcn-bootstrap/dist/registry/<name>/` (CSS, plus `react/`, `vue/` and `angular/` folders) for you to copy by hand. The React and Vue components import `cn` from `@/lib/utils`, so also copy `node_modules/shadcn-bootstrap/dist/registry/lib/utils.ts` to `lib/utils.ts` in your project. In a plain HTML project the CLI will look like this:
+The CLI will copy files into your project instead of linking a bundle, so you can edit them: CSS for every project, plus React, Vue or Angular components in framework projects. It's the shadcn workflow, planned for {CLI_VERSION}. Until then, every component released in the version you installed is in the npm package under `node_modules/shadcn-bootstrap/dist/registry/<name>/` (CSS, plus `react/`, `vue/` and `angular/` folders) for you to copy by hand. The React and Vue components import `cn` from `@/lib/utils`, so also copy `node_modules/shadcn-bootstrap/dist/registry/lib/utils.ts` to where `@/lib/utils` resolves: `src/lib/utils.ts` in a Vite project (React, Vue), `lib/utils.ts` in Next.js. In a plain HTML project the CLI will look like this:
 
 <Terminal
   command="npx shadcn-bootstrap init"

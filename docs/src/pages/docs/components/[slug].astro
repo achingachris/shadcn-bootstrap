@@ -64,10 +64,15 @@ const variantHtml = (classes: string, name: string) =>
   : entry.name === "alert" ? `<div class="${classes}"><div class="alert-title">${cap(name)}</div></div>`
   : entry.name === "toggle" ? `<button type="button" class="${classes}" data-bs-toggle="button" aria-pressed="false">${cap(name)}</button>`
   : entry.name === "item" ? `<div class="${classes}"><div class="item-content"><div class="item-title">${cap(name)}</div></div></div>`
-  : entry.name === "toast" ? `<div class="${classes}" role="status"><div class="toast-title">${cap(name)}</div></div>`
+  : entry.name === "toast" ? `<div class="${classes}"><div class="toast-title">${cap(name)}</div></div>`
   : entry.name === "dropdown-menu" ? `<button type="button" class="${classes}" role="menuitem">${cap(name)}</button>`
   : entry.name === "code-block" ? `<div class="${classes}"><pre class="code-block-content"><code class="code-block-code"><span class="code-block-line">${cap(name)}</span></code></pre></div>`
   : entry.name === "empty" ? `<div class="${classes}">${INBOX_ICON}</div>`
+  : entry.name === "message" ? `<div class="${classes}"><div class="message-content"><div class="bubble"><div class="bubble-content">${cap(name)}</div></div></div></div>`
+  : entry.name === "bubble" ? `<div class="${classes}"><div class="bubble-content">${cap(name)}</div></div>`
+  : entry.name === "attachment" ? `<div class="${classes}"><div class="attachment-media"></div><div class="attachment-content"><div class="attachment-title">${cap(name)}</div></div></div>`
+  : entry.name === "marker" ? `<div class="${classes}"><div class="marker-content">${cap(name)}</div></div>`
+  : entry.name === "trace" ? `<div class="trace"><span class="${classes}"><span class="trace-title">${cap(name)}</span></span></div>`
   : "";
 // Output cell: some variants need their container to be visible (a menu item needs an open menu).
 const variantOutput = (html: string) =>
@@ -146,7 +151,7 @@ const headings = built
       ))}
 
       <h2 id="source">Source</h2>
-      <p set:html={"What <code>add</code> will write, for copying by hand. React and Vue components import <code>cn</code> from <code>@/lib/utils</code>, which <code>init</code> will create; until then, copy it from <code>node_modules/shadcn-bootstrap/dist/registry/lib/utils.ts</code> to <code>lib/utils.ts</code>. Every version renders the Bootstrap classes shown in the HTML tab."} />
+      <p set:html={"What <code>add</code> will write, for copying by hand. React and Vue components import <code>cn</code> from <code>@/lib/utils</code>, which <code>init</code> will create; until then, copy it from <code>node_modules/shadcn-bootstrap/dist/registry/lib/utils.ts</code> to <code>lib/utils.ts</code> (<code>src/lib/utils.ts</code> in a Vite project). Every version renders the classes shown in the HTML tab, sometimes on a different element (<code>CardTitle</code> is a <code>div</code>), so one CSS file styles them all."} />
       <FrameworkTabs label="Source">
         <div slot="react">{sources("react").map((s) => <CodeBlock code={s.code} lang={s.lang} label={s.target} />)}</div>
         <div slot="vue">{sources("vue").map((s) => <CodeBlock code={s.code} lang={s.lang} label={s.target} />)}</div>

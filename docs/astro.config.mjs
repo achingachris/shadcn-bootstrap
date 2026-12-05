@@ -30,7 +30,7 @@ function snippetsNeedOutput() {
 }
 
 export default defineConfig({
-  site: "https://shadcn-bootstrap.dev",
+  site: "https://shadcn-bootstrap.vercel.app",
   integrations: [mdx()],
   markdown: {
     shikiConfig: {

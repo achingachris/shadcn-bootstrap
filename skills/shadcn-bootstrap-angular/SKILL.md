@@ -29,7 +29,7 @@ Skip the first command in an existing app.
 ```sh
 npx @angular/cli@latest new my-app --style=css
 cd my-app
-npm install --save-exact bootstrap@6.0.0-alpha.1 shadcn-bootstrap
+npm install --save-exact bootstrap@6.0.0-alpha.2 shadcn-bootstrap
 ```
 
 Angular components don't use `cn` or the `@/` alias, so there is no `lib/utils.ts` and no path mapping to add.
@@ -58,7 +58,7 @@ Restart `ng serve` after editing `angular.json`.
 
 ## Step 3: Load Bootstrap's JavaScript
 
-Bootstrap 6's JavaScript is ESM and reads `document`. Import it in `afterNextRender`, which only runs in the browser, so it also works with server-side rendering. It listens on `document`, so `data-bs-*` attributes then work in every template.
+Bootstrap 6's JavaScript is ESM and reads `document`. Import it in `afterNextRender`, which only runs in the browser, so it also works with server-side rendering. It handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes then work in every template. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
 
 `src/app/app.ts`:
 
