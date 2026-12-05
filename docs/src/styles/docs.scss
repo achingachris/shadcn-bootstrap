@@ -145,14 +145,6 @@
     }
   }
 
-  .docs-banner {
-    padding: 0.375rem 1rem;
-    font-size: 0.75rem;
-    text-align: center;
-    color: var(--muted-foreground);
-    border-top: 1px solid var(--border);
-  }
-
   // Shell: sidebar | content | toc
   .docs-shell {
     display: grid;

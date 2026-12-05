@@ -4,9 +4,20 @@ const path = Astro.url.pathname;
 const links = [
   { href: "/docs/", label: "Docs" },
   { href: "/docs/components/", label: "Components" },
+  { href: "/docs/changelog/", label: "Changelog" },
   { href: "/themes/", label: "Themes" },
 ];
-const active = (href: string) => (href === "/docs/" ? path === "/docs/" || (path.startsWith("/docs/") && !path.startsWith("/docs/components")) : path.startsWith(href));
+const active = (href: string) => {
+  if (href === "/docs/") {
+    return (
+      path === "/docs/" ||
+      (path.startsWith("/docs/") &&
+        !path.startsWith("/docs/components") &&
+        !path.startsWith("/docs/changelog"))
+    );
+  }
+  return path.startsWith(href);
+};
 ---
 <header class="docs-header">
   <div class="docs-container docs-header-inner">
@@ -44,5 +55,4 @@ const active = (href: string) => (href === "/docs/" ? path === "/docs/" || (path
       </div>
     </div>
   </div>
-  <div class="docs-banner">Unofficial community port. Not affiliated with shadcn.</div>
 </header>
