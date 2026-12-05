@@ -35,7 +35,10 @@
   "style": "dist/css/shadcn-bootstrap.min.css",
   "jsdelivr": "dist/css/shadcn-bootstrap.min.css",
   "exports": {
-    ".": "./dist/css/shadcn-bootstrap.min.css",
+    ".": {
+      "types": "./dist/css/shadcn-bootstrap.d.ts",
+      "default": "./dist/css/shadcn-bootstrap.min.css"
+    },
     "./tokens.css": "./dist/css/tokens.css",
     "./bridge.css": "./dist/css/bridge.css",
     "./themes/*": "./dist/css/themes/*",
