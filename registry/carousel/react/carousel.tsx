@@ -37,8 +37,10 @@ type CarouselProps = React.ComponentProps<"div"> & {
  * Gap between slides: style={{ "--bs-carousel-items-gap": "0.25rem" }}.
  */
 function Carousel({ className, id, opts, autoplay, setApi, ref, ...props }: CarouselProps) {
-  const autoId = React.useId();
-  const carouselId = id ?? autoId;
+  // useId() can hold characters that are not valid in a selector (":r0:" in React 19.0), and the
+  // id is used as one in data-bs-target, so keep only word characters.
+  const autoId = React.useId().replace(/[^\w-]/g, "");
+  const carouselId = id ?? `carousel-${autoId}`;
   const loop = opts?.loop ?? false;
   const root = React.useRef<HTMLDivElement>(null);
   const setApiRef = React.useRef(setApi);

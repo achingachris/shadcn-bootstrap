@@ -13,8 +13,10 @@ function useDialogId() {
 
 /** Renders no element. Pass `id` to open it from elsewhere: `bootstrap.Dialog.getOrCreateInstance("#id").show()`. */
 function Dialog({ id, children }: { id?: string; children?: React.ReactNode }) {
-  const generated = React.useId();
-  const value = React.useMemo(() => ({ id: id ?? `dialog${generated}` }), [id, generated]);
+  // useId() can hold characters that are not valid in a selector (":r0:" in React 19.0), and the
+  // id is used as one in data-bs-target, so keep only word characters.
+  const generated = React.useId().replace(/[^\w-]/g, "");
+  const value = React.useMemo(() => ({ id: id ?? `dialog-${generated}` }), [id, generated]);
   return <DialogContext value={value}>{children}</DialogContext>;
 }
 

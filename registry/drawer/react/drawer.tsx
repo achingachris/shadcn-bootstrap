@@ -22,8 +22,10 @@ function Drawer({
   direction?: DrawerDirection;
   children?: React.ReactNode;
 }) {
-  const generated = React.useId();
-  const value = React.useMemo(() => ({ id: id ?? `drawer${generated}`, direction }), [id, generated, direction]);
+  // useId() can hold characters that are not valid in a selector (":r0:" in React 19.0), and the
+  // id is used as one in data-bs-target, so keep only word characters.
+  const generated = React.useId().replace(/[^\w-]/g, "");
+  const value = React.useMemo(() => ({ id: id ?? `drawer-${generated}`, direction }), [id, generated, direction]);
   return <DrawerContext value={value}>{children}</DrawerContext>;
 }
 

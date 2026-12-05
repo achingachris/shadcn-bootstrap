@@ -18,8 +18,10 @@ function useSheetId() {
 
 /** Renders no element. Pass `id` to open it from elsewhere: `bootstrap.Drawer.getOrCreateInstance("#id").show()`. */
 function Sheet({ id, children }: { id?: string; children?: React.ReactNode }) {
-  const generated = React.useId();
-  const value = React.useMemo(() => ({ id: id ?? `sheet${generated}` }), [id, generated]);
+  // useId() can hold characters that are not valid in a selector (":r0:" in React 19.0), and the
+  // id is used as one in data-bs-target, so keep only word characters.
+  const generated = React.useId().replace(/[^\w-]/g, "");
+  const value = React.useMemo(() => ({ id: id ?? `sheet-${generated}` }), [id, generated]);
   return <SheetContext value={value}>{children}</SheetContext>;
 }
 

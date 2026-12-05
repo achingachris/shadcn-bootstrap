@@ -27,7 +27,9 @@ type CollapsibleProps = React.ComponentProps<"div"> & {
 function Collapsible({ className, open, defaultOpen = false, onOpenChange, disabled, ref, ...props }: CollapsibleProps) {
   const [uncontrolled, setUncontrolled] = React.useState(defaultOpen);
   const isOpen = open ?? uncontrolled;
-  const contentId = React.useId();
+  // useId() can hold characters that are not valid in a selector (":r0:" in React 19.0), and the
+  // id is used as one in data-bs-target, so keep only word characters.
+  const contentId = `collapsible-${React.useId().replace(/[^\w-]/g, "")}`;
   const root = React.useRef<HTMLDivElement>(null);
   const onOpenChangeRef = React.useRef(onOpenChange);
   onOpenChangeRef.current = onOpenChange;
