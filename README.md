@@ -112,3 +112,11 @@ npm run docs:dev
 ## License
 
 MIT. Includes shadcn/ui's MIT notice; see [LICENSE](LICENSE).
+
+## Contributors
+
+Thanks to everyone who has contributed to shadcn-bootstrap.
+
+<a href="https://github.com/achingachris/shadcn-bootstrap/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=achingachris/shadcn-bootstrap" alt="Contributors to shadcn-bootstrap">
+</a>
