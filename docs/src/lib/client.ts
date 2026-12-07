@@ -1,5 +1,5 @@
 // Docs page behavior: color mode, copy buttons, per-example color mode,
-// iframe auto-height, quick page jump, mobile sidebar.
+// iframe auto-height, quick page jump, mobile sidebar, chart code dialogs.
 
 import { installContextMenuHelper } from "./context-menu-helper";
 import { pageMarkdown } from "./page-markdown";
@@ -141,14 +141,36 @@ function setSyntax(syntax: string, save = true, only?: HTMLElement) {
     } catch {}
   }
 }
-try {
-  const saved = localStorage.getItem(SYNTAX_KEY);
-  if (saved && saved !== "react" && ["vue", "angular", "html"].includes(saved)) setSyntax(saved, false);
-} catch {}
+function applySavedSyntax() {
+  try {
+    const saved = localStorage.getItem(SYNTAX_KEY);
+    if (saved && saved !== "react" && ["vue", "angular", "html"].includes(saved)) setSyntax(saved, false);
+  } catch {}
+}
+applySavedSyntax();
 
 document.addEventListener("click", (event) => {
   const tab = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-syntax-tab]");
   if (tab) setSyntax(tab.dataset.syntaxTab!, true, tab.closest<HTMLElement>("[data-syntax-group]")!);
+});
+
+// Chart galleries: a chart's code (a page fragment, see pages/charts/[type]/[chart].astro)
+// is fetched the first time its "View code" dialog opens.
+document.addEventListener("click", (event) => {
+  const trigger = (event.target as HTMLElement).closest<HTMLElement>("[data-code-src]");
+  const slot = trigger && document.querySelector<HTMLElement>(`${trigger.dataset.bsTarget} [data-code-slot]`);
+  if (!trigger || !slot || slot.dataset.loaded) return;
+  slot.dataset.loaded = "true";
+  fetch(trigger.dataset.codeSrc!)
+    .then((response) => (response.ok ? response.text() : Promise.reject(new Error(String(response.status)))))
+    .then((html) => {
+      slot.innerHTML = html;
+      applySavedSyntax();
+    })
+    .catch(() => {
+      delete slot.dataset.loaded;
+      slot.textContent = "The code didn't load. Close this dialog and open it again.";
+    });
 });
 
 // Iframe previews report their height.

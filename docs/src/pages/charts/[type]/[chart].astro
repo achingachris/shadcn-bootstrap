@@ -1,0 +1,27 @@
+---
+// The code of one chart in a gallery, as a page fragment: /charts/area/stacked/.
+// The gallery page fetches it when that chart's "View code" dialog first opens
+// (lib/client.ts): inlined, ten charts in four syntaxes are megabytes of highlighted markup.
+import CodeBlock from "../../../components/CodeBlock.astro";
+import FrameworkTabs from "../../../components/FrameworkTabs.astro";
+import { chartTypes, getChartExamples } from "../../../lib/catalog";
+import { toFrameworks } from "../../../lib/frameworks";
+
+export const partial = true;
+
+export function getStaticPaths() {
+  return chartTypes.flatMap((type) =>
+    getChartExamples(type).map((chart) => ({ params: { type, chart: chart.slug }, props: { code: chart.code } })),
+  );
+}
+
+interface Props { code: string }
+const { code } = Astro.props;
+const fw = toFrameworks(code);
+---
+<FrameworkTabs label="Code">
+  <CodeBlock slot="react" code={fw.react} lang="tsx" label="TSX" />
+  <CodeBlock slot="vue" code={fw.vue} lang="vue" label="Vue" />
+  <CodeBlock slot="angular" code={fw.angular} lang="html" label="Angular template" />
+  <CodeBlock slot="html" code={code} lang="html" label="HTML (no framework)" />
+</FrameworkTabs>

@@ -2,7 +2,7 @@
   "$schema": "../schema.json#/$defs/manifest",
   "name": "chart",
   "title": "Chart",
-  "description": "Theme tokens and presentational chrome for charts.",
+  "description": "Theme tokens and chrome for charts, with bar and area charts drawn in CSS.",
   "tier": 3,
   "bootstrap": {
     "classes": [
@@ -13,6 +13,18 @@
       ".chart-bar-group",
       ".chart-bar",
       ".chart-bar-label",
+      ".chart-area",
+      ".chart-area-smooth",
+      ".chart-area-step",
+      ".chart-area-gradient",
+      ".chart-grid",
+      ".chart-axis-y",
+      ".chart-series",
+      ".chart-segment",
+      ".chart-points",
+      ".chart-point",
+      ".chart-tick",
+      ".chart-range",
       ".chart-legend",
       ".chart-legend-content",
       ".chart-legend-item",
@@ -37,6 +49,10 @@
     },
     {
       "path": "chart.example.html",
+      "type": "example"
+    },
+    {
+      "path": "area.example.html",
       "type": "example"
     },
     {
@@ -83,6 +99,7 @@
     "--foreground",
     "--muted-foreground",
     "--border",
+    "--ring",
     "--radius"
   ]
 }

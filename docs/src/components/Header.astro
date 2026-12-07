@@ -1,10 +1,11 @@
 ---
 import Logo from "./Logo.astro";
-import { allPages } from "../lib/nav";
+import { allPages, chartNav } from "../lib/nav";
 const path = Astro.url.pathname;
 const links = [
   { href: "/docs/", label: "Docs" },
   { href: "/docs/components/", label: "Components" },
+  ...(chartNav.length ? [{ href: chartNav[0].href, label: "Charts" }] : []),
   { href: "/docs/changelog/", label: "Changelog" },
   { href: "/themes/", label: "Themes" },
 ];
@@ -17,6 +18,8 @@ const active = (href: string) => {
         !path.startsWith("/docs/changelog"))
     );
   }
+  // "Charts" links to the first gallery and stays active on all of them.
+  if (href.startsWith("/charts/")) return path.startsWith("/charts/");
   return path.startsWith(href);
 };
 ---
