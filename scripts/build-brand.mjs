@@ -1,5 +1,5 @@
 // Writes the logo files into docs/public from docs/src/lib/logo.mjs:
-//   logo.svg, logo-dark.svg, favicon.svg, favicon.ico (16/32/48), apple-touch-icon.png (180),
+//   logo.svg, logo-dark.svg, logo-tile.svg, favicon.svg, favicon.ico (16/32/48), apple-touch-icon.png (180),
 //   og.png (1200x630).
 // The output is committed. Run `npm run build:brand` after changing the mark or the Open Graph card.
 // The card's text is set in a system font (Geist is not a local file), so render it on macOS.
@@ -31,8 +31,12 @@ await writeFile(
 const tile = (cut, size, { radius, scale }) =>
   svg(
     `<rect width="64" height="64" rx="${radius}" fill="#fff"/><g transform="translate(32 32) scale(${scale}) translate(-32 -32)">${logoPaths(cut, INK)}</g>`,
-    ` width="${size}" height="${size}"`,
+    size ? ` width="${size}" height="${size}"` : "",
   );
+
+// logo-tile.svg: readable on any background. The README falls back to it where a renderer
+// ignores <picture>, so the mark never lands black on a dark page.
+await writeFile(join(out, "logo-tile.svg"), tile(logo, null, { radius: 14, scale: 0.8 }));
 
 // favicon.ico: PNG images in an ICO container.
 const sizes = [16, 32, 48];
@@ -70,4 +74,4 @@ const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" 
 </svg>`;
 await writeFile(join(out, "og.png"), await sharp(Buffer.from(card)).png({ compressionLevel: 9 }).toBuffer());
 
-console.log(`brand: wrote logo.svg, logo-dark.svg, favicon.svg, favicon.ico, apple-touch-icon.png and og.png to docs/public`);
+console.log(`brand: wrote logo.svg, logo-dark.svg, logo-tile.svg, favicon.svg, favicon.ico, apple-touch-icon.png and og.png to docs/public`);

@@ -29,7 +29,7 @@ npm install
 | `npm run typecheck` | Type-checks every registry component: React 19 (`tsc`), Vue 3 (`vue-tsc`), Angular 20 (`ngc`, `strictTemplates`). Pass `react`, `vue` or `angular` to check only those |
 | `npm run docs:dev` | Docs site at http://localhost:4321 (also `.claude/launch.json` → `docs`) |
 | `npm run docs:build` | `npm run build`, then the static docs build into `docs/dist` |
-| `npm run build:brand` | Rewrites the logo files in `docs/public` (`logo.svg`, `logo-dark.svg`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og.png`) from `docs/src/lib/logo.mjs`. The output is committed; run it only after changing the mark or the Open Graph card |
+| `npm run build:brand` | Rewrites the logo files in `docs/public` (`logo.svg`, `logo-dark.svg`, `logo-tile.svg`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og.png`) from `docs/src/lib/logo.mjs`. The output is committed; run it only after changing the mark or the Open Graph card |
 
 CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint`, `npm run typecheck` and `npm run docs:build` on Node 24.
 
