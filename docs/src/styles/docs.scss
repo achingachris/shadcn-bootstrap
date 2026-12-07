@@ -704,24 +704,6 @@
     white-space: pre-wrap;
   }
 
-  // Footer
-  .docs-footer {
-    padding-block: 1.5rem;
-    margin-top: auto;
-    font-size: 0.8125rem;
-    color: var(--muted-foreground);
-    border-top: 1px solid var(--border);
-
-    p {
-      max-width: 52rem;
-      margin: 0;
-    }
-
-    a {
-      color: var(--foreground);
-    }
-  }
-
   // Swatches (theming page, generator)
   .docs-swatch {
     display: inline-block;
