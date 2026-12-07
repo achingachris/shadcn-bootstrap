@@ -161,6 +161,13 @@
     }
   }
 
+  // Wide pages (chart galleries): no "On this page" column.
+  .docs-shell-wide {
+    @media (width >= 1280px) {
+      grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr);
+    }
+  }
+
   .docs-sidebar {
     display: none;
     position: sticky;
@@ -790,13 +797,13 @@
     }
   }
 
-  // Chart galleries (/charts/<type>/)
-  // The chart types, as pills that scroll sideways on narrow screens.
+  // Chart galleries (/docs/charts/<type>/)
+  // The chart types, as pills under the page actions; they scroll sideways on narrow screens.
   .charts-nav {
     display: flex;
     gap: 0.25rem;
     padding-bottom: 0.25rem;
-    margin-bottom: 2rem;
+    margin-top: 1.5rem;
     overflow-x: auto;
     scrollbar-width: none;
 
@@ -827,17 +834,11 @@
     }
   }
 
+  // As many columns as fit beside the sidebar: one on phones, two or three on desktops.
   .charts-grid {
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
     gap: 2rem 1.5rem;
-
-    @media (width >= 768px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @media (width >= 1200px) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
 
   .charts-item {
@@ -867,7 +868,7 @@
   }
 
   .charts-grid + .docs-content {
-    margin-top: 4rem;
+    margin-top: 1rem;
   }
 
   // "View code" dialog: the code scrolls, the dialog doesn't.

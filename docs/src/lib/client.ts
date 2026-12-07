@@ -117,8 +117,20 @@ document.addEventListener("click", async (event) => {
   if (sidebarToggle) {
     const open = document.body.classList.toggle("sidebar-open");
     sidebarToggle.setAttribute("aria-expanded", String(open));
+    if (open) revealCurrentPage();
   }
 });
+
+// Sidebar: scroll the current page's link into view (the Charts section sits below the long
+// component list), on load and when the mobile sidebar opens. Only the sidebar scrolls.
+function revealCurrentPage() {
+  const sidebar = document.querySelector<HTMLElement>(".docs-sidebar");
+  const current = sidebar?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (!sidebar || !current) return;
+  const offset = current.getBoundingClientRect().top - sidebar.getBoundingClientRect().top;
+  if (offset > sidebar.clientHeight - current.offsetHeight) sidebar.scrollTop += offset - sidebar.clientHeight / 3;
+}
+revealCurrentPage();
 
 // Code syntax: one choice for every example on the site, remembered across pages.
 // Tabs only some groups have (the component pages' "AI prompt") switch their own group.
@@ -154,7 +166,7 @@ document.addEventListener("click", (event) => {
   if (tab) setSyntax(tab.dataset.syntaxTab!, true, tab.closest<HTMLElement>("[data-syntax-group]")!);
 });
 
-// Chart galleries: a chart's code (a page fragment, see pages/charts/[type]/[chart].astro)
+// Chart galleries: a chart's code (a page fragment, see pages/docs/charts/[type]/[chart].astro)
 // is fetched the first time its "View code" dialog opens.
 document.addEventListener("click", (event) => {
   const trigger = (event.target as HTMLElement).closest<HTMLElement>("[data-code-src]");

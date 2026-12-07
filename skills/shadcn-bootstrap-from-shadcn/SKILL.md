@@ -45,7 +45,7 @@ Third-party pieces:
 | `react-hook-form` Form | `field` (`Field`, `FieldLabel`, `FieldDescription`, `FieldError`) with your own form library |
 | `react-day-picker` (Calendar, Date Picker) | `calendar` and `date-picker`, on Bootstrap's datepicker plugin. Remove `react-day-picker` |
 | `cmdk` (Command) | `command` is markup only, with no filtering or arrow-key navigation. Keep cmdk, or filter the list in your own state |
-| `recharts` (Chart) | Keep it. `chart` styles the container, tooltip and legend; point series fills at `var(--chart-1)` to `var(--chart-5)`. Area, bar, line, pie, radar and radial charts can instead be drawn in CSS with `chart`'s own classes (`/charts/<type>/` in the docs), which drops the dependency |
+| `recharts` (Chart) | Keep it. `chart` styles the container, tooltip and legend; point series fills at `var(--chart-1)` to `var(--chart-5)`. Area, bar, line, pie, radar and radial charts can instead be drawn in CSS with `chart`'s own classes (`/docs/charts/<type>/` in the docs), which drops the dependency |
 | `react-resizable-panels` | Keep it if panels must be draggable. `resizable` is layout chrome only; handles do not drag yet |
 | `@tanstack/react-table` (Data Table) | Keep it. `data-table` is the chrome around `table`; sorting, filtering and selection stay with your table library |
 

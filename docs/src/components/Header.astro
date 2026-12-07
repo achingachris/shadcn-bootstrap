@@ -15,11 +15,12 @@ const active = (href: string) => {
       path === "/docs/" ||
       (path.startsWith("/docs/") &&
         !path.startsWith("/docs/components") &&
+        !path.startsWith("/docs/charts") &&
         !path.startsWith("/docs/changelog"))
     );
   }
   // "Charts" links to the first gallery and stays active on all of them.
-  if (href.startsWith("/charts/")) return path.startsWith("/charts/");
+  if (href.startsWith("/docs/charts/")) return path.startsWith("/docs/charts/");
   return path.startsWith(href);
 };
 ---

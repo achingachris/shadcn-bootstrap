@@ -62,7 +62,7 @@ export function getExamples(name: string): ExampleSection[] {
   return splitExamples(examples.get(name), PAGE_SECTION_IDS);
 }
 
-/** Chart types with a gallery page (/charts/<type>/), e.g. "area". */
+/** Chart types with a gallery page (/docs/charts/<type>/), e.g. "area". */
 export const chartTypes = [...chartExamples.keys()].sort();
 
 /** A gallery's name: "Area Charts", and "Tooltips" for the tooltip gallery. */
