@@ -1,21 +1,32 @@
 ---
 // Chart gallery, one page per chart type: /charts/area/. The charts come from
 // registry/chart/<type>.example.html, one per `<!-- example: Title -->` section; the first
-// spans the page. Each chart's code is a fragment of its own (charts/[type]/[chart].astro).
+// spans the page when it is the Interactive one. Each chart's code is a fragment of its own
+// (charts/[type]/[chart].astro); "How it works" below the gallery is ChartGuide.
 import Base from "../../layouts/Base.astro";
-import Example from "../../components/Example.astro";
-import { chartTypes, getChartExamples, getExamples } from "../../lib/catalog";
+import ChartGuide from "../../components/ChartGuide.astro";
+import { chartTitle, chartTypes, getChartExamples } from "../../lib/catalog";
 
 export function getStaticPaths() {
   return chartTypes.map((type) => ({ params: { type } }));
 }
 
 const { type } = Astro.params;
-const title = `${type[0].toUpperCase()}${type.slice(1)} Charts`;
+const title = chartTitle(type);
 const charts = getChartExamples(type);
-// The smallest chart of this type, from the Chart component's own examples.
-const minimal = getExamples("chart").find((e) => e.slug === `${type}-chart`);
-const description = `${charts.length} ${type} charts drawn in CSS from the values in the markup. No chart library, no JavaScript.`;
+const description =
+  type === "tooltip"
+    ? `${charts.length} chart tooltips drawn in CSS: indicators, labels, formatters, icons and totals. No chart library, no JavaScript.`
+    : `${charts.length} ${type} charts drawn in CSS from the values in the markup. No chart library, no JavaScript.`;
+const leads: Record<string, string> = {
+  area: "Area charts drawn in CSS: linear, smooth and stepped, stacked, expanded, with gradients, legends and axes.",
+  bar: "Bar charts drawn in CSS: vertical and horizontal, grouped and stacked, with labels, negative values and an active bar.",
+  line: "Line charts drawn in CSS: linear, smooth and stepped, with dots, custom dots, colors and labels.",
+  pie: "Pie and donut charts drawn in CSS: separators, labels, legends, stacked rings, text in the middle and an active sector.",
+  radar: "Radar charts drawn in CSS: polygon and circle grids, filled or bare, dots, outlines, legends and a radius axis.",
+  radial: "Radial charts drawn in CSS: rings with tracks, labels, a grid, text in the middle, and stacked rings.",
+  tooltip: "Chart tooltips: dot, line and dashed indicators or none, custom labels and formatters, icons and totals.",
+};
 ---
 <Base title={title} description={description}>
   <main id="main" class="docs-container docs-main">
@@ -23,15 +34,20 @@ const description = `${charts.length} ${type} charts drawn in CSS from the value
       <p class="docs-eyebrow">Charts</p>
       <h1>{title}</h1>
       <p class="docs-lead">
-        Charts drawn in CSS. The values sit in custom properties in the markup, the stylesheet clips each
-        segment to shape, and tooltips open on hover and keyboard focus. No chart library and no JavaScript:
-        copy a chart and put in your own numbers.
+        {leads[type]} The values sit in custom properties in the markup, and tooltips open on hover and keyboard
+        focus. No chart library and no JavaScript: copy a chart and put in your own numbers.
       </p>
     </div>
 
+    <nav class="charts-nav" aria-label="Chart types">
+      {chartTypes.map((t) => (
+        <a href={`/charts/${t}/`} aria-current={t === type ? "page" : undefined}>{t === "tooltip" ? "Tooltips" : `${t[0].toUpperCase()}${t.slice(1)}`}</a>
+      ))}
+    </nav>
+
     <div class="charts-grid">
       {charts.map((c, i) => (
-        <figure class:list={["charts-item", i === 0 && "charts-item-wide"]} id={c.slug}>
+        <figure class:list={["charts-item", i === 0 && c.title === "Interactive" && "charts-item-wide"]} id={c.slug}>
           <figcaption class="charts-item-bar">
             <span>{c.title}</span>
             <button type="button" class="btn btn-outline btn-sm" data-bs-toggle="dialog" data-bs-target={`#${c.slug}-code`} data-code-src={`/charts/${type}/${c.slug}/`} aria-haspopup="dialog" aria-controls={`${c.slug}-code`}>View code</button>
@@ -49,73 +65,6 @@ const description = `${charts.length} ${type} charts drawn in CSS from the value
       ))}
     </div>
 
-    {type === "area" && (
-      <div class="docs-content">
-        <h2 id="how-it-works">How it works</h2>
-        <p>
-          The charts use the <a href="/docs/components/chart/">Chart</a> component's CSS and nothing else.
-          A <code>.chart-series</code> is a row of <code>.chart-segment</code> elements, one between each pair
-          of neighboring points, so six points make five segments. A segment reads the values at its two ends
-          from <code>--chart-from</code> and <code>--chart-to</code> and clips itself to that slice of the area;
-          the line along the top is part of it. <code>--chart-max</code> on <code>.chart-area</code> is the value
-          at the top of the chart.
-        </p>
-        {minimal && <Example code={minimal.code} title="Area chart" frameworks />}
-        <p>
-          In React, Vue or Angular, render the segments from your data: one element per pair of neighboring
-          rows, with the values in its <code>style</code>. In plain HTML, a server template or a build script
-          does the same.
-        </p>
-
-        <h3 id="values">Values</h3>
-        <p>Every value is a plain number on the chart's own scale. Set them in <code>style</code> attributes.</p>
-        <div class="docs-table-wrap">
-          <table class="docs-table">
-            <thead><tr><th>Custom property</th><th>On</th><th>What it is</th></tr></thead>
-            <tbody>
-              <tr><td><code>--chart-max</code>, <code>--chart-min</code></td><td class="text-nowrap"><code>.chart-area</code></td><td>Values at the top and bottom of the chart. Default 100 and 0. Leave some room above your highest value.</td></tr>
-              <tr><td><code>--chart-color</code></td><td class="text-nowrap"><code>.chart-series</code></td><td>The series color, <code>var(--chart-1)</code> to <code>var(--chart-5)</code>.</td></tr>
-              <tr><td><code>--chart-from</code>, <code>--chart-to</code></td><td class="text-nowrap"><code>.chart-segment</code></td><td>Values at the segment's two points.</td></tr>
-              <tr><td><code>--chart-prev</code>, <code>--chart-next</code></td><td class="text-nowrap"><code>.chart-segment</code></td><td>Values of the point before and the point after, for smooth curves. Leave them out at the two ends of the series.</td></tr>
-              <tr><td><code>--chart-base-from</code>, <code>--chart-base-to</code>, <code>--chart-base-prev</code>, <code>--chart-base-next</code></td><td class="text-nowrap"><code>.chart-segment</code></td><td>Where the area starts instead of the bottom of the chart: the same four values of the series underneath, for a stacked series.</td></tr>
-              <tr><td><code>--bs-chart-grid-lines</code></td><td class="text-nowrap"><code>.chart-area</code></td><td>Number of gaps between the horizontal grid lines. Default 4, which draws five lines.</td></tr>
-              <tr><td><code>--bs-chart-area-opacity</code>, <code>--bs-chart-area-stroke-width</code></td><td class="text-nowrap"><code>.chart-area</code></td><td>Opacity of the fill (0.4) and width of the line (1.5px).</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 id="curves">Curves and fills</h3>
-        <p>
-          Segments join with straight lines by default. Add <code>.chart-area-smooth</code> to <code>.chart-area</code>
-          for curves or <code>.chart-area-step</code> for steps, and <code>.chart-area-gradient</code> to fade the fill
-          toward the bottom. For a stacked chart, give each series the running total as its values and the series
-          underneath as its base. The Stacked Expanded chart does the same with shares of 100.
-        </p>
-
-        <h3 id="points">Points, labels and tooltips</h3>
-        <p>
-          <code>.chart-points</code> holds one <code>.chart-point</code> per data point, laid over the area. A point
-          can carry a <code>.chart-tick</code> (its label under the chart) and a <code>.chart-tooltip</code>, which
-          shows while the point is hovered or focused. Tooltips are hidden with opacity, so screen readers read every
-          point's values in order; add <code>tabindex="0"</code> to the points to let keyboard users reach them.
-          <code>.chart-axis-y</code> lists the labels of the vertical axis from the bottom up.
-        </p>
-
-        <h3 id="range">Time range</h3>
-        <p>
-          The Interactive chart's time range needs no script either. Put <code>.chart-range</code> on a
-          <code>&lt;select&gt;</code> in the same card, and mark the segment and the point where its second option
-          starts with <code>data-chart-range="2"</code> (then <code>"3"</code> and <code>"4"</code>). Choosing an
-          option hides everything before its mark. The first option shows it all.
-        </p>
-
-        <h3 id="browser-support">Browser support</h3>
-        <p>
-          Straight and stepped charts work in every current browser. Curves use <code>clip-path: shape()</code>;
-          a browser without it draws straight lines instead. Tooltips sit beside the hovered point and flip at the
-          chart's edge with CSS anchor positioning; without it they are centered on the point.
-        </p>
-      </div>
-    )}
+    <ChartGuide type={type} />
   </main>
 </Base>

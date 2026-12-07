@@ -65,6 +65,12 @@ export function getExamples(name: string): ExampleSection[] {
 /** Chart types with a gallery page (/charts/<type>/), e.g. "area". */
 export const chartTypes = [...chartExamples.keys()].sort();
 
+/** A gallery's name: "Area Charts", and "Tooltips" for the tooltip gallery. */
+export function chartTitle(type: string): string {
+  const name = `${type[0].toUpperCase()}${type.slice(1)}`;
+  return type === "tooltip" ? `${name}s` : `${name} Charts`;
+}
+
 /** The charts of one type: registry/chart/<type>.example.html, one chart per section. */
 export function getChartExamples(type: string): ExampleSection[] {
   return splitExamples(chartExamples.get(type));
