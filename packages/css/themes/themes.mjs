@@ -242,14 +242,43 @@ export function customBase(hex) {
   };
 }
 
+/** WCAG relative luminance of an oklch color, clipped to sRGB. */
+function luminance(l, c, h) {
+  const a = c * Math.cos((h * Math.PI) / 180);
+  const b = c * Math.sin((h * Math.PI) / 180);
+  const lc = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const mc = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const sc = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const clip = (v) => Math.min(Math.max(v, 0), 1);
+  return (
+    0.2126 * clip(4.0767416621 * lc - 3.3077115913 * mc + 0.2309699292 * sc) +
+    0.7152 * clip(-1.2684380046 * lc + 2.6097574011 * mc - 0.3413193965 * sc) +
+    0.0722 * clip(-0.0041960863 * lc - 0.7034186147 * mc + 1.707614701 * sc)
+  );
+}
+
+/** WCAG contrast ratio between two oklch colors ([l, c, h] each). */
+export function contrast(one, two) {
+  const [hi, lo] = [luminance(...one), luminance(...two)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 /**
  * An accent from one hex value: the color itself in light mode, lifted for dark mode (dark
- * values stay as dark surfaces need them), each with a foreground that keeps its contrast.
+ * values stay as dark surfaces need them). Each gets the foreground with the higher contrast
+ * ratio against it: a near-white or a near-black, both tinted with the accent's hue. A
+ * lightness cutoff would not do: periwinkle and mid greens are light enough to wash out white
+ * text well below it.
  */
 export function customAccent(hex) {
   const [l, c, h] = hexToOklch(hex);
   const darkL = l >= 0.8 ? l : Math.min(Math.max(l + 0.07, 0.55), 0.8);
-  const on = (lightness) => (lightness > 0.71 ? oklch(0.25, Math.min(c, 0.08), h) : oklch(0.975, Math.min(c, 0.016), h));
+  const light = [0.975, Math.min(c, 0.016), h];
+  const dark = [0.16, Math.min(c, 0.05), h];
+  const on = (lightness) => {
+    const accent = [lightness, c, h];
+    return oklch(...(contrast(accent, dark) > contrast(accent, light) ? dark : light));
+  };
   return { label: "Custom", light: [oklch(l, c, h), on(l)], dark: [oklch(darkL, c, h), on(darkL)] };
 }
 
