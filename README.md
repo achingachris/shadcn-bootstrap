@@ -1,4 +1,12 @@
-# shadcn-bootstrap
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/public/logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/public/logo.svg">
+    <img src="docs/public/logo-tile.svg" alt="shadcn-bootstrap logo" width="96" height="96">
+  </picture>
+</p>
+
+<h1 align="center">shadcn-bootstrap</h1>
 
 [![npm](https://img.shields.io/npm/v/shadcn-bootstrap)](https://www.npmjs.com/package/shadcn-bootstrap)
 
@@ -104,3 +112,11 @@ npm run docs:dev
 ## License
 
 MIT. Includes shadcn/ui's MIT notice; see [LICENSE](LICENSE).
+
+## Contributors
+
+Thanks to everyone who has contributed to shadcn-bootstrap.
+
+<a href="https://github.com/achingachris/shadcn-bootstrap/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=achingachris/shadcn-bootstrap" alt="Contributors to shadcn-bootstrap">
+</a>

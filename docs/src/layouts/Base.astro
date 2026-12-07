@@ -2,12 +2,15 @@
 import "../../../packages/css/scss/entries/shadcn-bootstrap.scss";
 import "../styles/docs.scss";
 import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
 import { bootstrap, tokensCss } from "../lib/build-info";
+import { logoVersion } from "../lib/logo.mjs";
 
 interface Props { title: string; description?: string }
 const { title, description = "The shadcn/ui look and own-your-code workflow for Bootstrap 6. Unofficial community port." } = Astro.props;
 const fullTitle = title === "shadcn-bootstrap" ? title : `${title} · shadcn-bootstrap`;
+// Social cards need absolute URLs; `site` comes from astro.config.mjs.
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(`/og.png?v=${logoVersion}`, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -16,7 +19,20 @@ const fullTitle = title === "shadcn-bootstrap" ? title : `${title} · shadcn-boo
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{fullTitle}</title>
     <meta name="description" content={description}>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href={`/favicon.ico?v=${logoVersion}`} sizes="48x48">
+    <link rel="icon" href={`/favicon.svg?v=${logoVersion}`} type="image/svg+xml">
+    <link rel="apple-touch-icon" href={`/apple-touch-icon.png?v=${logoVersion}`}>
+    <meta property="og:site_name" content="shadcn-bootstrap">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content={fullTitle}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={pageUrl}>
+    <meta property="og:image" content={ogImage}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="shadcn-bootstrap: the shadcn/ui look and own-your-code workflow for Bootstrap 6. Unofficial community port.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content={ogImage}>
     <script is:inline>
       // Apply the saved color mode before first paint (no flash).
       try {
@@ -35,7 +51,6 @@ const fullTitle = title === "shadcn-bootstrap" ? title : `${title} · shadcn-boo
     <a class="visually-hidden-focusable docs-skip" href="#main">Skip to content</a>
     <Header />
     <slot />
-    <Footer />
     <script>
       import "../lib/client";
     </script>
