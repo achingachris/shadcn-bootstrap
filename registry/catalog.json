@@ -556,7 +556,7 @@
       "status": "built",
       "release": "0.0.4",
       "bootstrap": "custom `.chart` (no Bootstrap chart base; `--chart-1\u20265` from themes)",
-      "approach": "`.chart` aliases series tokens; presentational tooltip/legend chrome; app wires the chart library"
+      "approach": "`.chart` aliases series tokens; tooltip/legend chrome; bar and area charts drawn in CSS from custom properties in the markup; other chart types: app wires a chart library"
     },
     {
       "name": "command",

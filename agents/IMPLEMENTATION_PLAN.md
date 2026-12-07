@@ -202,7 +202,7 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 com
 
 | | Batch | Component | Bootstrap 6 base | Approach | Release |
 | --- | --- | --- | --- | --- | --- |
-| ✅ | – | Chart | custom `.chart` (no Bootstrap chart base; `--chart-1…5` from themes) | `.chart` aliases series tokens; presentational tooltip/legend chrome; app wires the chart library | 0.0.4 |
+| ✅ | – | Chart | custom `.chart` (no Bootstrap chart base; `--chart-1…5` from themes) | `.chart` aliases series tokens; tooltip/legend chrome; bar and area charts drawn in CSS from custom properties in the markup; other chart types: app wires a chart library | 0.0.4 |
 | ✅ | – | Command | custom `.command` (Combobox is a form select, not a palette) | custom `.command` + Dialog for CommandDialog; no cmdk; app filters | 0.0.4 |
 | ✅ | – | Data Table | custom `.data-table` on `.table` | CSS chrome on Table; sorting/filtering stays with the app or a table library | 0.0.4 |
 | ✅ | – | Resizable | custom | CSS + markup first; small ESM helper later | 0.0.4 |

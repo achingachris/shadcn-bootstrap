@@ -1,15 +1,23 @@
 // Chart: theme chrome for charts. Bootstrap 6 has no chart component; --chart-1…5
 // already live on :root from themes.mjs. .chart re-exposes them for series colors and
-// styles presentational tooltip and legend chrome. Wire Recharts (or any library) in
-// the app; this ships tokens + chrome only.
+// styles tooltip and legend chrome. Bar and area charts are drawn in CSS from custom
+// properties in the markup (no chart library, no JavaScript); for anything else wire
+// Recharts or another library in the app and point its series at var(--chart-1…5).
 //
 //   .chart
 //     .chart-plot
 //       .chart-bars > .chart-bar-col > .chart-bar-group > .chart-bar + .chart-bar-label
+//       .chart-area                           (.chart-area-smooth, .chart-area-step, .chart-area-gradient; --chart-max)
+//         .chart-grid
+//         .chart-axis-y > span
+//         .chart-series > .chart-segment      (--chart-color; --chart-from, --chart-to, one segment between two points)
+//         .chart-points > .chart-point        (one per point: hover and focus target)
+//           .chart-tick + .chart-tooltip
 //     .chart-legend > .chart-legend-content > .chart-legend-item > .chart-legend-swatch
 //   .chart-tooltip > .chart-tooltip-content
 //     .chart-tooltip-label
 //     .chart-tooltip-item > .chart-tooltip-indicator + .chart-tooltip-name + .chart-tooltip-value
+//   .chart-range                              (a <select>: option n hides what comes before [data-chart-range="n"])
 @layer custom {
   .chart {
     // 1. Tokens first. Series colors (--chart-1…5) already live on :root from
@@ -20,6 +28,7 @@
     --bs-chart-4: var(--chart-4);
     --bs-chart-5: var(--chart-5);
     --bs-chart-aspect-ratio: 16 / 9;
+    --bs-chart-min-height: 12rem;
     --bs-chart-font-size: 0.75rem;
     --bs-chart-color: var(--muted-foreground);
 
@@ -41,7 +50,7 @@
     flex-direction: column;
     justify-content: flex-end;
     width: 100%;
-    min-height: 12rem;
+    min-height: var(--bs-chart-min-height);
     aspect-ratio: var(--bs-chart-aspect-ratio);
   }
 
@@ -99,6 +108,376 @@
     color: var(--muted-foreground);
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  // Area chart, drawn in CSS. A series is a row of segments, one between each pair of
+  // neighboring points; a segment clips itself to its slice of the area from the values
+  // in its style attribute, on the scale --chart-min (0) to --chart-max (100):
+  //
+  //   --chart-from, --chart-to             values at the segment's two points
+  //   --chart-prev, --chart-next           the points before and after (.chart-area-smooth)
+  //   --chart-base-from, --chart-base-to   where the area starts, for a series stacked on
+  //   --chart-base-prev, --chart-base-next another (that series' own four values)
+  .chart-area {
+    --bs-chart-area-opacity: 0.4;
+    --bs-chart-area-stroke-width: 1.5px;
+    --bs-chart-area-padding-x: 0.75rem;
+    --bs-chart-grid-lines: 4;
+    --bs-chart-grid-color: color-mix(in oklch, var(--border) 50%, transparent);
+    --bs-chart-cursor-color: var(--border);
+
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-inline: var(--bs-chart-area-padding-x);
+
+    // Room for the x-axis labels, which hang below the area, and for the y-axis.
+    &:has(.chart-tick) {
+      margin-block-end: 1.5rem;
+    }
+
+    &:has(.chart-axis-y) {
+      margin-inline-start: 2.5rem;
+    }
+  }
+
+  // Horizontal lines: --bs-chart-grid-lines intervals, so one more line than that.
+  .chart-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, var(--bs-chart-grid-color) 1px, transparent 1px) 0 0 / 100% calc((100% - 1px) / var(--bs-chart-grid-lines));
+  }
+
+  // Labels from the bottom up, spread over the area's height.
+  .chart-axis-y {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 100%;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-inline-end: 0.5rem;
+    font-variant-numeric: tabular-nums;
+
+    > * {
+      display: flex;
+      align-items: center;
+      height: 0;
+      white-space: nowrap;
+    }
+  }
+
+  .chart-series {
+    --chart-color: var(--chart-1);
+
+    position: absolute;
+    inset: 0;
+    display: flex;
+    pointer-events: none;
+    // Segment fills add up (plus-lighter) inside this group: where two neighbors share an
+    // antialiased edge, the two halves make one full pixel instead of a lighter seam.
+    isolation: isolate;
+  }
+
+  .chart-segment {
+    --_min: var(--chart-min, 0);
+    --_span: calc(var(--chart-max, 100) - var(--_min));
+    --_from: var(--chart-from, 0);
+    --_to: var(--chart-to, 0);
+    --_prev: var(--chart-prev, var(--_from));
+    --_next: var(--chart-next, var(--_to));
+    --_base-from: var(--chart-base-from, var(--_min));
+    --_base-to: var(--chart-base-to, var(--_min));
+    --_base-prev: var(--chart-base-prev, var(--_base-from));
+    --_base-next: var(--chart-base-next, var(--_base-to));
+    // Values as distances from the top of the area.
+    --_y0: calc(100% - (var(--_from) - var(--_min)) / var(--_span) * 100%);
+    --_y1: calc(100% - (var(--_to) - var(--_min)) / var(--_span) * 100%);
+    --_b0: calc(100% - (var(--_base-from) - var(--_min)) / var(--_span) * 100%);
+    --_b1: calc(100% - (var(--_base-to) - var(--_min)) / var(--_span) * 100%);
+    // The line is a band above and below the curve. Half its height is half the stroke
+    // width over the cosine of the slope (at most four times it), so steep and flat
+    // stretches look equally thick. The segment is a size container: cqw and cqh are its
+    // own width and height, which turn a rise in value into an angle.
+    --_w: calc(var(--bs-chart-area-stroke-width) / 2);
+    --_h: calc(var(--_w) * min(4, 1 / cos(atan2(calc((var(--_to) - var(--_from)) / var(--_span) * 100cqh), 100cqw))));
+    // Against seams between neighbors: a fill's clip path runs this far past both sides of
+    // its box (so the box's own edges, which the browser snaps to pixels, end the fill),
+    // and lines overlap by as much.
+    --_e: 0.5px;
+    --_l: calc(-1 * var(--_e));
+    --_r: calc(100% + var(--_e));
+
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    container-type: size;
+
+    // The clip paths below run left to right, so right-to-left text swaps each segment's ends.
+    &:dir(rtl) {
+      --_from: var(--chart-to, 0);
+      --_to: var(--chart-from, 0);
+      --_prev: var(--chart-next, var(--_from));
+      --_next: var(--chart-prev, var(--_to));
+      --_base-from: var(--chart-base-to, var(--_min));
+      --_base-to: var(--chart-base-from, var(--_min));
+      --_base-prev: var(--chart-base-next, var(--_base-from));
+      --_base-next: var(--chart-base-prev, var(--_base-to));
+    }
+
+    &::before,
+    &::after {
+      position: absolute;
+      inset-block: 0;
+      content: "";
+      background-color: var(--chart-color);
+    }
+
+    // Fill
+    &::before {
+      z-index: 0;
+      inset-inline: 0;
+      clip-path: polygon(var(--_l) var(--_y0), 0 var(--_y0), 100% var(--_y1), var(--_r) var(--_y1), var(--_r) var(--_b1), 100% var(--_b1), 0 var(--_b0), var(--_l) var(--_b0));
+      opacity: var(--bs-chart-area-opacity);
+      mix-blend-mode: plus-lighter;
+    }
+
+    // Line
+    &::after {
+      z-index: 1;
+      inset-inline: var(--_l);
+      clip-path:
+        polygon(
+          0 calc(var(--_y0) - var(--_h)),
+          var(--_e) calc(var(--_y0) - var(--_h)),
+          calc(100% - var(--_e)) calc(var(--_y1) - var(--_h)),
+          100% calc(var(--_y1) - var(--_h)),
+          100% calc(var(--_y1) + var(--_h)),
+          calc(100% - var(--_e)) calc(var(--_y1) + var(--_h)),
+          var(--_e) calc(var(--_y0) + var(--_h)),
+          0 calc(var(--_y0) + var(--_h))
+        );
+    }
+  }
+
+  // Step: the value changes halfway between two points.
+  .chart-area-step .chart-segment {
+    --_h: var(--_w);
+    --_top: calc(min(var(--_y0), var(--_y1)) - var(--_h));
+    --_bottom: calc(max(var(--_y0), var(--_y1)) + var(--_h));
+
+    &::before {
+      clip-path: polygon(var(--_l) var(--_y0), 50% var(--_y0), 50% var(--_y1), var(--_r) var(--_y1), var(--_r) var(--_b1), 50% var(--_b1), 50% var(--_b0), var(--_l) var(--_b0));
+    }
+
+    // Three rectangles (left run, riser, right run), each traced from and back to one
+    // shared point so the paths between them enclose nothing.
+    &::after {
+      clip-path:
+        polygon(
+          nonzero,
+          50% var(--_y0),
+          0 calc(var(--_y0) - var(--_h)),
+          calc(50% + var(--_h)) calc(var(--_y0) - var(--_h)),
+          calc(50% + var(--_h)) calc(var(--_y0) + var(--_h)),
+          0 calc(var(--_y0) + var(--_h)),
+          0 calc(var(--_y0) - var(--_h)),
+          50% var(--_y0),
+          calc(50% - var(--_h)) var(--_top),
+          calc(50% + var(--_h)) var(--_top),
+          calc(50% + var(--_h)) var(--_bottom),
+          calc(50% - var(--_h)) var(--_bottom),
+          calc(50% - var(--_h)) var(--_top),
+          50% var(--_y0),
+          calc(50% - var(--_h)) calc(var(--_y1) - var(--_h)),
+          100% calc(var(--_y1) - var(--_h)),
+          100% calc(var(--_y1) + var(--_h)),
+          calc(50% - var(--_h)) calc(var(--_y1) + var(--_h)),
+          calc(50% - var(--_h)) calc(var(--_y1) - var(--_h))
+        );
+    }
+  }
+
+  // Smooth: a Catmull-Rom spline through prev, from, to and next, as one cubic Bézier
+  // per segment. Curves need clip-path: shape(); browsers without it keep the straight lines.
+  @supports (clip-path: shape(from 0 0, curve to 1px 1px with 0 1px / 1px 0, close)) {
+    .chart-area-smooth .chart-segment {
+      // Rise per segment at the two points and halfway (the same for the base).
+      --_s0: calc((var(--_to) - var(--_prev)) / 2);
+      --_s1: calc((var(--_next) - var(--_from)) / 2);
+      --_sm: calc(1.5 * (var(--_to) - var(--_from)) - 0.25 * (var(--_s0) + var(--_s1)));
+      --_t0: calc((var(--_base-to) - var(--_base-prev)) / 2);
+      --_t1: calc((var(--_base-next) - var(--_base-from)) / 2);
+      // Control points: a third of the way along each tangent.
+      --_c0: calc(100% - (var(--_from) + var(--_s0) / 3 - var(--_min)) / var(--_span) * 100%);
+      --_c1: calc(100% - (var(--_to) - var(--_s1) / 3 - var(--_min)) / var(--_span) * 100%);
+      --_d0: calc(100% - (var(--_base-from) + var(--_t0) / 3 - var(--_min)) / var(--_span) * 100%);
+      --_d1: calc(100% - (var(--_base-to) - var(--_t1) / 3 - var(--_min)) / var(--_span) * 100%);
+      // The line's half height at the two points and halfway, and the offset of the
+      // control points that gives the band that height halfway.
+      --_h0: calc(var(--_w) * min(4, 1 / cos(atan2(calc(var(--_s0) / var(--_span) * 100cqh), 100cqw))));
+      --_h1: calc(var(--_w) * min(4, 1 / cos(atan2(calc(var(--_s1) / var(--_span) * 100cqh), 100cqw))));
+      --_hm: calc(var(--_w) * min(4, 1 / cos(atan2(calc(var(--_sm) / var(--_span) * 100cqh), 100cqw))));
+      --_hc: calc((8 * var(--_hm) - var(--_h0) - var(--_h1)) / 6);
+
+      &::before {
+        clip-path:
+          shape(
+            from var(--_l) var(--_y0),
+            hline to 0%,
+            curve to 100% var(--_y1) with 33.333% var(--_c0) / 66.667% var(--_c1),
+            hline to var(--_r),
+            vline to var(--_b1),
+            hline to 100%,
+            curve to 0% var(--_b0) with 66.667% var(--_d1) / 33.333% var(--_d0),
+            hline to var(--_l),
+            close
+          );
+      }
+
+      &::after {
+        clip-path:
+          shape(
+            from 0% calc(var(--_y0) - var(--_h0)),
+            hline to var(--_e),
+            curve to calc(100% - var(--_e)) calc(var(--_y1) - var(--_h1)) with 33.333% calc(var(--_c0) - var(--_hc)) / 66.667% calc(var(--_c1) - var(--_hc)),
+            hline to 100%,
+            vline to calc(var(--_y1) + var(--_h1)),
+            hline to calc(100% - var(--_e)),
+            curve to var(--_e) calc(var(--_y0) + var(--_h0)) with 66.667% calc(var(--_c1) + var(--_hc)) / 33.333% calc(var(--_c0) + var(--_hc)),
+            hline to 0%,
+            close
+          );
+      }
+    }
+  }
+
+  // Gradient: the fill fades out toward the baseline.
+  .chart-area-gradient .chart-segment::before {
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--chart-color) 80%, transparent) 5%, color-mix(in srgb, var(--chart-color) 10%, transparent) 95%);
+  }
+
+  // One .chart-point per data point, laid over the area. Each is the hover and focus
+  // target for its point: the zone reaches halfway to its neighbors, so the first and
+  // last are half as wide and have their point on the area's edge.
+  .chart-points {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  // Not positioned: the tick, cursor and tooltip sit where a flex item would (on the
+  // point, by justify-content) and take the rest of their position from .chart-points.
+  .chart-point {
+    display: flex;
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+    outline: 0;
+
+    &:first-child {
+      flex-grow: 0.5;
+      justify-content: flex-start;
+    }
+
+    &:last-child {
+      flex-grow: 0.5;
+      justify-content: flex-end;
+    }
+
+    &:only-child {
+      flex-grow: 1;
+      justify-content: center;
+    }
+
+    // Cursor: a vertical line through the point. ::before, because an anchor has to come
+    // before the tooltip it positions.
+    &::before {
+      position: absolute;
+      inset-block: 0;
+      width: 1px;
+      content: "";
+      background-color: var(--bs-chart-cursor-color);
+      opacity: 0;
+    }
+
+    &:is(:hover, :focus-visible)::before {
+      opacity: 1;
+    }
+
+    &:focus-visible::before {
+      width: var(--bs-focus-ring-width);
+      background-color: var(--bs-focus-ring-color);
+    }
+
+    // Hidden with opacity, so assistive technology still reads every point's values.
+    > .chart-tooltip {
+      position: absolute;
+      z-index: 2;
+      align-self: center;
+      opacity: 0;
+      transition: opacity 0.1s;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    &:is(:hover, :focus-visible) > .chart-tooltip {
+      opacity: 1;
+    }
+  }
+
+  // With anchor positioning the tooltip sits beside its point's cursor and flips to the
+  // other side at the area's edge. Without it, it is centered on the point.
+  @supports (anchor-scope: --chart-point) and (position-area: center) {
+    .chart-point {
+      anchor-scope: --chart-point;
+
+      &::before {
+        anchor-name: --chart-point;
+      }
+
+      > .chart-tooltip {
+        margin-inline: 0.75rem;
+        position-anchor: --chart-point;
+        position-area: center inline-end;
+        position-try-fallbacks: flip-inline;
+      }
+    }
+  }
+
+  // X-axis label: zero width, so its text centers on the point.
+  .chart-tick {
+    position: absolute;
+    inset-block-start: 100%;
+    display: flex;
+    justify-content: center;
+    width: 0;
+    padding-block-start: 0.5rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  // Range: a <select class="chart-range"> in the same .card (or .chart) as the area.
+  // Choosing its nth option hides the segments and points before the ones marked
+  // data-chart-range="n" (the first option shows everything), with no JavaScript.
+  @for $i from 2 through 4 {
+    :is(.card, .chart):has(.chart-range > :nth-child(#{$i}):checked) {
+      :is(.chart-segment, .chart-point):has(~ [data-chart-range="#{$i}"]) {
+        display: none;
+      }
+
+      .chart-point[data-chart-range="#{$i}"] {
+        flex-grow: 0.5;
+        justify-content: flex-start;
+      }
+    }
   }
 
   .chart-legend {
