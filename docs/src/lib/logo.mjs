@@ -2,6 +2,8 @@
 // Single source for the header logo (Logo.astro) and the files `npm run build:brand` writes
 // into docs/public (logo.svg, favicon.svg, favicon.ico, apple-touch-icon.png, og.png).
 
+import { createHash } from "node:crypto";
+
 export const viewBox = "0 0 64 64";
 
 /** The mark as drawn. Use from about 48px up (Open Graph image, touch icon, logo.svg). */
@@ -17,6 +19,12 @@ export const logoSmall = {
   bottom: "M55.81 32.92L35.61 43.26A6.12 4.53 0 0 1 28.39 43.26L8.19 32.92L3.62 35.26A4.48 2.89 0 0 0 3.62 39.8L29.14 52.87A4.48 2.89 0 0 0 34.86 52.87L60.38 39.8A4.48 2.89 0 0 0 60.38 35.26Z",
   stroke: 2.46,
 };
+
+/**
+ * Changes whenever the mark does. The layout appends it to the icon and card URLs, so a browser
+ * or a social scraper holding the previous image under the same file name fetches the new one.
+ */
+export const logoVersion = createHash("sha256").update(JSON.stringify([logo, logoSmall])).digest("hex").slice(0, 8);
 
 /** The two paths of a cut, painted with `color`. */
 export function logoPaths(cut = logo, color = "currentColor") {
