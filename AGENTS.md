@@ -31,6 +31,8 @@ npm install
 | `npm run docs:build` | `npm run build`, then the static docs build into `docs/dist` |
 | `npm run build:brand` | Rewrites the logo files in `docs/public` (`logo.svg`, `logo-dark.svg`, `logo-tile.svg`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og.png`) from `docs/src/lib/logo.mjs`. The output is committed; run it only after changing the mark or the Open Graph card |
 
+The theme generator's font picker lists every Google Fonts family when `GOOGLE_FONTS_API_KEY` is set: copy `docs/.env.example` to `docs/.env` (gitignored) locally, and set the same variable in the Vercel project. The key is read at build time only (`docs/src/lib/google-fonts.ts`) and written into nothing: pages get the list as `/themes/fonts.json`. Without a key (CI, forks) the build uses the short list in `docs/src/lib/google-fonts-fallback.json`. Never give the variable a `PUBLIC_` prefix or read it in a client script.
+
 CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint`, `npm run typecheck` and `npm run docs:build` on Node 24.
 
 The docs site deploys on Vercel from `main` (previews for other branches). The Vercel project's Root Directory is `docs`, so its config is `docs/vercel.json`: install with `cd .. && npm ci` (run from `docs/`, `npm ci` would install only the docs workspace and skip the root devDependencies), build with `cd .. && npm run docs:build`, output `dist`. Commands there run inside `docs/`, where the root `docs:*` scripts don't exist.
@@ -38,7 +40,7 @@ The docs site deploys on Vercel from `main` (previews for other branches). The V
 ## Repository map
 
 ```
-packages/css/themes/themes.mjs     Tokens: base colors, accents, radius, renderTheme(). Single source of truth.
+packages/css/themes/themes.mjs     Tokens: base colors, accents, radius, fonts, custom colors, renderTheme(). Single source of truth.
 packages/css/scss/_bridge.scss     shadcn tokens -> Bootstrap --bs-* variables
 packages/css/scss/_layers.scss     Bootstrap 6's cascade-layer order
 packages/css/scss/components/      One partial per component (_button.scss …)
@@ -77,6 +79,7 @@ dist/                              Build output (gitignored, published to npm)
 
 - Edit tokens only in `packages/css/themes/themes.mjs`. The build and the docs theme generator both import it.
 - Colors are `light-dark(light, dark)`. `light-dark()` only accepts colors, so never wrap lengths or percentages in it.
+- `--font-sans` and `--font-mono` are tokens too (`fonts` in `themes.mjs`). Don't declare them in the bridge: its `:root` block is unlayered and would beat every theme file. The bridge only maps them onto `--bs-body-font-family` and `--bs-font-mono`.
 - `[data-sb-theme]` re-applies the bridge inside a subtree, so scoped themes work. Keep that selector on the bridge.
 
 ### Components

@@ -62,6 +62,53 @@ export function componentPrompt(c: ComponentPromptInput): string {
   ].join("\n");
 }
 
+export interface ThemePromptInput {
+  /** The theme in words: "base color Zinc, accent Blue, radius 0.625rem, font Inter". */
+  summary: string;
+  /** The generator's CSS output (tokens.css). */
+  css: string;
+  /** The <head> tags that load the theme's fonts. */
+  fontLinks: string;
+  /** Absolute URL of the theme generator. */
+  generatorUrl: string;
+  /** Absolute URL of the installation guide. */
+  installUrl: string;
+  /** Absolute URL of the theming guide. */
+  themingUrl: string;
+  /** GitHub "owner/repo" for the agent skills. */
+  repo: string;
+}
+
+/** The theme generator's "Copy this AI prompt": everything an agent needs to apply the theme. */
+export function themePrompt(t: ThemePromptInput): string {
+  const fence = "```";
+  return [
+    `Apply this theme to my project. It uses shadcn-bootstrap (an unofficial community port of shadcn/ui for Bootstrap 6), and the theme comes from its theme generator: ${t.generatorUrl}`,
+    "",
+    `Theme: ${t.summary}.`,
+    "",
+    `1. Find where my project loads shadcn-bootstrap's CSS and whether it has its own tokens.css. If shadcn-bootstrap and Bootstrap 6 are not set up yet, follow ${t.installUrl} first.`,
+    "2. If the project has its own tokens.css, replace the tokens in it with the CSS below and keep any tokens I added myself (extra colors such as --warning). Otherwise save the CSS as a new file (theme.css, say) and load it after the shadcn-bootstrap bundle. Keep the @layer statement and the `@layer custom` wrapper exactly as they are.",
+    "3. Load the fonts. --font-sans and --font-mono only name the families; they don't load them. Add the tags below to the document <head> (index.html, the root layout or my framework's equivalent). If the project already loads those families, change nothing. In Next.js you can use next/font/google instead of the tags: load the same families and weights with a `variable`, and put that variable first in --font-sans and --font-mono. Remove font links the theme no longer needs.",
+    "4. Remove older overrides of the same tokens (--primary, --radius, --font-sans and so on) that would win over the new values, and don't hard-code any of these values anywhere else: every component reads the tokens.",
+    '5. Open a page with buttons, a card and form controls and check it in light and dark mode (data-bs-theme="dark" on <html>): the colors, the radius and the font should all match the theme.',
+    "",
+    "CSS:",
+    "",
+    `${fence}css`,
+    t.css.trimEnd(),
+    fence,
+    "",
+    "Fonts, for the <head>:",
+    "",
+    `${fence}html`,
+    t.fontLinks,
+    fence,
+    "",
+    `Theming guide: ${t.themingUrl}. If you support agent skills, \`npx skills add ${t.repo}\` installs the shadcn-bootstrap-theming skill, which covers tokens, scoped themes and dark mode.`,
+  ].join("\n");
+}
+
 /**
  * The shadcn-bootstrap section for a project's AGENTS.md, shown on the AI page. The
  * shadcn-bootstrap-agents skill has the same block: change both together.

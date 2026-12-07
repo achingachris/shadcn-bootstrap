@@ -116,7 +116,7 @@ For each token you changed from shadcn/ui's defaults, merge its `:root` and `.da
 
 - `light-dark()` only takes colors. Lengths such as `--radius` stay plain values.
 - A token that is the same in both modes (like `--primary-foreground` above) needs no `light-dark()`.
-- If you used one of shadcn/ui's base colors, load the matching file instead: zinc, slate, stone, neutral and gray ship as [themes](/docs/theming/#base-colors). The [theme generator](/themes/) builds accent and radius blocks.
+- If you used one of shadcn/ui's base colors, load the matching file instead: zinc, slate, stone, neutral and gray ship as [themes](/docs/theming/#base-colors). The [theme generator](/themes/) builds blocks with an accent, a radius, a font and custom colors.
 
 Then switch dark mode from the class to the attribute. A toggle sets `data-bs-theme="dark"` on `<html>` instead of adding `dark`. With `next-themes`, pass `attribute="data-bs-theme"` to its `ThemeProvider`. [Dark mode](/docs/dark-mode/) has a toggle for each framework.
 
