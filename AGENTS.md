@@ -29,6 +29,7 @@ npm install
 | `npm run typecheck` | Type-checks every registry component: React 19 (`tsc`), Vue 3 (`vue-tsc`), Angular 20 (`ngc`, `strictTemplates`). Pass `react`, `vue` or `angular` to check only those |
 | `npm run docs:dev` | Docs site at http://localhost:4321 (also `.claude/launch.json` → `docs`) |
 | `npm run docs:build` | `npm run build`, then the static docs build into `docs/dist` |
+| `npm run build:brand` | Rewrites the logo files in `docs/public` (`logo.svg`, `logo-dark.svg`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og.png`) from `docs/src/lib/logo.mjs`. The output is committed; run it only after changing the mark or the Open Graph card |
 
 CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint`, `npm run typecheck` and `npm run docs:build` on Node 24.
 
@@ -51,6 +52,7 @@ registry/_lib/utils.ts             cn() helper used by React and Vue components
 scripts/                           build-css, build-registry, build-plan, typecheck-registry (+ lib.mjs)
 typecheck/                         Compilers and tsconfig for `npm run typecheck` (npm workspace, never published)
 docs/                              Astro docs site (npm workspace)
+docs/src/lib/logo.mjs              The logo's paths. Single source for the header logo and the generated files in docs/public
 skills/<name>/SKILL.md             Agent skills (playbooks for coding agents), documented at /docs/ai/
 agents/                            Internal plan for maintainers and agents
 dist/                              Build output (gitignored, published to npm)
