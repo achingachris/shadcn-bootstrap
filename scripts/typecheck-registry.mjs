@@ -129,6 +129,11 @@ if (frameworks.includes("react")) {
       const to = f.target ?? join("components", f.path.split("/").at(-1));
       stage(join(BLOCKS, name, f.path), join(RUN, dir, to));
     }
+    // Next.js declares CSS modules in next-env.d.ts; declare them the same way here.
+    writeFileSync(
+      join(RUN, dir, "css-modules.d.ts"),
+      'declare module "*.module.css" {\n  const classes: { readonly [key: string]: string };\n  export default classes;\n}\n',
+    );
     const config = `tsconfig.block-${name}.json`;
     writeFileSync(
       join(RUN, config),

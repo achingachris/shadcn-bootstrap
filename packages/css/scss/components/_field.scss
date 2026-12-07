@@ -187,4 +187,9 @@
       }
     }
   }
+
+  // Inside a card the label's backdrop is the card's color (shadcn's blocks add bg-card for this).
+  .card .field-separator > span {
+    background-color: var(--card);
+  }
 }

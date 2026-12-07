@@ -110,7 +110,7 @@ Page layouts built from the components, modeled on shadcn/ui's blocks (dashboard
 - [x] `build-registry.mjs` validates `registry/blocks/*/*.json` and writes `dist/registry/blocks/` + `blocks` in `registry.json`; `npm run typecheck` stages each block with its own `@/components/*`
 - [x] Docs: `/docs/blocks/` (Featured) and `/docs/blocks/<category>/`, each block previewed live (React islands) at `/view/<name>/` with its files
 - [x] Pilot: login-01
-- [ ] Login and signup: login-02…05, signup-01…05
+- [x] Login and signup: login-02…05, signup-01…05 (CSS modules only for what utilities can't do: the dark-mode cover image and the two-column card width)
 - [ ] dashboard-01 (CSS area chart instead of Recharts, TanStack table, toast instead of sonner)
 - [ ] sidebar-01…16
 - [ ] Each phase: one block copied into a fresh `create-next-app` project builds and runs
@@ -255,15 +255,15 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 | sidebar-15 | sidebar | A left and right sidebar | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
 | sidebar-16 | sidebar | A sidebar with a sticky site header | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
 | login-01 | login | A simple login form | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| login-02 | login | A two column login page with a cover image | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| login-03 ★ | login | A login page with a muted background color | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| login-04 ★ | login | A login page with form and image | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| login-05 | login | A simple email-only login page | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| signup-01 | signup | A simple signup form | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| signup-02 | signup | A two column signup page with a cover image | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| signup-03 | signup | A signup page with a muted background color | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| signup-04 | signup | A signup page with form and image | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| signup-05 | signup | A simple signup form with social providers | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| login-02 | login | A two column login page with a cover image | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| login-03 ★ | login | A login page with a muted background color | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| login-04 ★ | login | A login page with form and image | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| login-05 | login | A simple email-only login page | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| signup-01 | signup | A simple signup form | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| signup-02 | signup | A two column signup page with a cover image | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| signup-03 | signup | A signup page with a muted background color | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| signup-04 | signup | A signup page with form and image | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| signup-05 | signup | A simple signup form with social providers | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
 
 ## Open decisions
 - [ ] Package name: keep `shadcn-bootstrap` or rebrand

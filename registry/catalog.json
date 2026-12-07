@@ -895,7 +895,7 @@
       "category": "login",
       "release": "0.1.0",
       "frameworks": {
-        "react": "planned",
+        "react": "built",
         "vue": "planned",
         "angular": "planned",
         "html": "planned"
@@ -908,7 +908,7 @@
       "featured": true,
       "release": "0.1.0",
       "frameworks": {
-        "react": "planned",
+        "react": "built",
         "vue": "planned",
         "angular": "planned",
         "html": "planned"
@@ -921,7 +921,7 @@
       "featured": true,
       "release": "0.1.0",
       "frameworks": {
-        "react": "planned",
+        "react": "built",
         "vue": "planned",
         "angular": "planned",
         "html": "planned"
@@ -933,7 +933,7 @@
       "category": "login",
       "release": "0.1.0",
       "frameworks": {
-        "react": "planned",
+        "react": "built",
         "vue": "planned",
         "angular": "planned",
         "html": "planned"
@@ -945,7 +945,7 @@
       "category": "signup",
       "release": "0.1.0",
       "frameworks": {
-        "react": "planned",
+        "react": "built",
         "vue": "planned",
         "angular": "planned",
         "html": "planned"
@@ -957,7 +957,7 @@
       "category": "signup",
       "release": "0.1.0",
       "frameworks": {
-        "react": "planned",
+        "react": "built",
         "vue": "planned",
         "angular": "planned",
         "html": "planned"
@@ -969,7 +969,7 @@
       "category": "signup",
       "release": "0.1.0",
       "frameworks": {
-        "react": "planned",
+        "react": "built",
         "vue": "planned",
         "angular": "planned",
         "html": "planned"
@@ -981,7 +981,7 @@
       "category": "signup",
       "release": "0.1.0",
       "frameworks": {
-        "react": "planned",
+        "react": "built",
         "vue": "planned",
         "angular": "planned",
         "html": "planned"
@@ -993,7 +993,7 @@
       "category": "signup",
       "release": "0.1.0",
       "frameworks": {
-        "react": "planned",
+        "react": "built",
         "vue": "planned",
         "angular": "planned",
         "html": "planned"

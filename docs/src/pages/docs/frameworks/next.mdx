@@ -47,6 +47,10 @@ Most components are plain function components. The ones that keep state or conte
 
 Every component page shows its examples in the **React / Next.js** tab.
 
+## Blocks
+
+[Blocks](/docs/blocks/) are whole pages built from these components: login and signup pages now, sidebar layouts and a dashboard next. Each one is written for the App Router: a `page.tsx` for its route (`app/login/page.tsx`), its parts in `components/`, and the components it uses in `components/ui/`. They link with plain `<a>` so the previews run outside Next.js; swap in `next/link` when you copy one.
+
 ## Dark mode
 
 Tokens follow the OS by default. A toggle only sets `data-bs-theme` on `<html>`; the head script in the layout above restores it on the next visit.

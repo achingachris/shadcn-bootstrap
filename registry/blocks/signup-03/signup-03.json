@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "signup-03",
+  "type": "registry:block",
+  "title": "Signup 03",
+  "description": "A signup page with a muted background color.",
+  "categories": ["authentication", "signup"],
+  "registryDependencies": ["button", "card", "field", "input"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "800px", "shadcn": "signup-03" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/signup/page.tsx" },
+    { "path": "react/components/signup-form.tsx", "type": "component", "framework": "react" }
+  ]
+}
