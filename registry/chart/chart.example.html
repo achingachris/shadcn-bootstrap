@@ -1,48 +1,75 @@
+<!-- example: Area chart -->
+<div class="chart">
+  <div class="chart-plot" role="img" aria-label="Desktop visitors, January to June 2024">
+    <div class="chart-area chart-smooth" style="--chart-max: 320">
+      <div class="chart-grid"></div>
+      <div class="chart-series" style="--chart-color: var(--chart-1)">
+        <span class="chart-segment" style="--chart-from: 186; --chart-to: 305; --chart-next: 237"></span>
+        <span class="chart-segment" style="--chart-prev: 186; --chart-from: 305; --chart-to: 237; --chart-next: 73"></span>
+        <span class="chart-segment" style="--chart-prev: 305; --chart-from: 237; --chart-to: 73; --chart-next: 209"></span>
+        <span class="chart-segment" style="--chart-prev: 237; --chart-from: 73; --chart-to: 209; --chart-next: 214"></span>
+        <span class="chart-segment" style="--chart-prev: 73; --chart-from: 209; --chart-to: 214"></span>
+      </div>
+      <div class="chart-points" role="list">
+        <div class="chart-point" role="listitem">
+          <span class="chart-tick" aria-hidden="true">Jan</span>
+        </div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-tick" aria-hidden="true">Feb</span>
+        </div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-tick" aria-hidden="true">Mar</span>
+        </div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-tick" aria-hidden="true">Apr</span>
+        </div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-tick" aria-hidden="true">May</span>
+        </div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-tick" aria-hidden="true">Jun</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- example: Bar chart -->
 <div class="chart">
-  <div class="chart-plot" role="img" aria-label="Desktop and mobile visitors by month">
-    <div class="chart-bars">
-      <div class="chart-bar-col">
-        <div class="chart-bar-group">
-          <div class="chart-bar" style="--chart-bar-height: 62%; background-color: var(--chart-1)"></div>
-          <div class="chart-bar" style="--chart-bar-height: 27%; background-color: var(--chart-2)"></div>
+  <div class="chart-plot" role="img" aria-label="Desktop and mobile visitors, January to June 2024">
+    <div class="chart-bars" style="--chart-max: 320; --bs-chart-bar-radius: 4px">
+      <div class="chart-grid"></div>
+      <div class="chart-points" role="list">
+        <div class="chart-point" role="listitem">
+          <span class="chart-bar" style="--chart-value: 186"></span>
+          <span class="chart-bar" style="--chart-value: 80; --chart-color: var(--chart-2)"></span>
+          <span class="chart-tick" aria-hidden="true">Jan</span>
         </div>
-        <span class="chart-bar-label">Jan</span>
-      </div>
-      <div class="chart-bar-col">
-        <div class="chart-bar-group">
-          <div class="chart-bar" style="--chart-bar-height: 100%; background-color: var(--chart-1)"></div>
-          <div class="chart-bar" style="--chart-bar-height: 66%; background-color: var(--chart-2)"></div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-bar" style="--chart-value: 305"></span>
+          <span class="chart-bar" style="--chart-value: 200; --chart-color: var(--chart-2)"></span>
+          <span class="chart-tick" aria-hidden="true">Feb</span>
         </div>
-        <span class="chart-bar-label">Feb</span>
-      </div>
-      <div class="chart-bar-col">
-        <div class="chart-bar-group">
-          <div class="chart-bar" style="--chart-bar-height: 78%; background-color: var(--chart-1)"></div>
-          <div class="chart-bar" style="--chart-bar-height: 40%; background-color: var(--chart-2)"></div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-bar" style="--chart-value: 237"></span>
+          <span class="chart-bar" style="--chart-value: 120; --chart-color: var(--chart-2)"></span>
+          <span class="chart-tick" aria-hidden="true">Mar</span>
         </div>
-        <span class="chart-bar-label">Mar</span>
-      </div>
-      <div class="chart-bar-col">
-        <div class="chart-bar-group">
-          <div class="chart-bar" style="--chart-bar-height: 24%; background-color: var(--chart-1)"></div>
-          <div class="chart-bar" style="--chart-bar-height: 63%; background-color: var(--chart-2)"></div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-bar" style="--chart-value: 73"></span>
+          <span class="chart-bar" style="--chart-value: 190; --chart-color: var(--chart-2)"></span>
+          <span class="chart-tick" aria-hidden="true">Apr</span>
         </div>
-        <span class="chart-bar-label">Apr</span>
-      </div>
-      <div class="chart-bar-col">
-        <div class="chart-bar-group">
-          <div class="chart-bar" style="--chart-bar-height: 69%; background-color: var(--chart-1)"></div>
-          <div class="chart-bar" style="--chart-bar-height: 43%; background-color: var(--chart-2)"></div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-bar" style="--chart-value: 209"></span>
+          <span class="chart-bar" style="--chart-value: 130; --chart-color: var(--chart-2)"></span>
+          <span class="chart-tick" aria-hidden="true">May</span>
         </div>
-        <span class="chart-bar-label">May</span>
-      </div>
-      <div class="chart-bar-col">
-        <div class="chart-bar-group">
-          <div class="chart-bar" style="--chart-bar-height: 71%; background-color: var(--chart-1)"></div>
-          <div class="chart-bar" style="--chart-bar-height: 46%; background-color: var(--chart-2)"></div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-bar" style="--chart-value: 214"></span>
+          <span class="chart-bar" style="--chart-value: 140; --chart-color: var(--chart-2)"></span>
+          <span class="chart-tick" aria-hidden="true">Jun</span>
         </div>
-        <span class="chart-bar-label">Jun</span>
       </div>
     </div>
   </div>
@@ -60,10 +87,10 @@
   </div>
 </div>
 
-<!-- example: Area chart -->
+<!-- example: Line chart -->
 <div class="chart">
-  <div class="chart-plot" role="img" aria-label="Desktop visitors by month, January to June">
-    <div class="chart-area chart-area-smooth" style="--chart-max: 340">
+  <div class="chart-plot" role="img" aria-label="Desktop and mobile visitors, January to June 2024">
+    <div class="chart-line chart-smooth" style="--chart-max: 320">
       <div class="chart-grid"></div>
       <div class="chart-series" style="--chart-color: var(--chart-1)">
         <span class="chart-segment" style="--chart-from: 186; --chart-to: 305; --chart-next: 237"></span>
@@ -72,13 +99,154 @@
         <span class="chart-segment" style="--chart-prev: 237; --chart-from: 73; --chart-to: 209; --chart-next: 214"></span>
         <span class="chart-segment" style="--chart-prev: 73; --chart-from: 209; --chart-to: 214"></span>
       </div>
-      <div class="chart-points">
-        <div class="chart-point"><span class="chart-tick">Jan</span></div>
-        <div class="chart-point"><span class="chart-tick">Feb</span></div>
-        <div class="chart-point"><span class="chart-tick">Mar</span></div>
-        <div class="chart-point"><span class="chart-tick">Apr</span></div>
-        <div class="chart-point"><span class="chart-tick">May</span></div>
-        <div class="chart-point"><span class="chart-tick">Jun</span></div>
+      <div class="chart-series" style="--chart-color: var(--chart-2)">
+        <span class="chart-segment" style="--chart-from: 80; --chart-to: 200; --chart-next: 120"></span>
+        <span class="chart-segment" style="--chart-prev: 80; --chart-from: 200; --chart-to: 120; --chart-next: 190"></span>
+        <span class="chart-segment" style="--chart-prev: 200; --chart-from: 120; --chart-to: 190; --chart-next: 130"></span>
+        <span class="chart-segment" style="--chart-prev: 120; --chart-from: 190; --chart-to: 130; --chart-next: 140"></span>
+        <span class="chart-segment" style="--chart-prev: 190; --chart-from: 130; --chart-to: 140"></span>
+      </div>
+      <div class="chart-points" role="list">
+        <div class="chart-point" role="listitem">
+          <span class="chart-tick" aria-hidden="true">Jan</span>
+        </div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-tick" aria-hidden="true">Feb</span>
+        </div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-tick" aria-hidden="true">Mar</span>
+        </div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-tick" aria-hidden="true">Apr</span>
+        </div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-tick" aria-hidden="true">May</span>
+        </div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-tick" aria-hidden="true">Jun</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- example: Pie chart -->
+<div class="chart">
+  <div class="chart-plot" role="img" aria-label="Visitors by browser: Chrome 275, Safari 200, Firefox 187, Edge 173, other 90">
+    <div class="chart-pie" style="--chart-max: 925">
+      <div class="chart-points" role="list">
+        <div class="chart-point" role="listitem" style="--chart-to: 275; --chart-inner: 0.48; --chart-color: var(--chart-1)">
+          <span class="chart-sector" aria-label="Chrome: 275"></span>
+        </div>
+        <div class="chart-point" role="listitem" style="--chart-from: 275; --chart-to: 475; --chart-inner: 0.48; --chart-color: var(--chart-2)">
+          <span class="chart-sector" aria-label="Safari: 200"></span>
+        </div>
+        <div class="chart-point" role="listitem" style="--chart-from: 475; --chart-to: 662; --chart-inner: 0.48; --chart-color: var(--chart-3)">
+          <span class="chart-sector" aria-label="Firefox: 187"></span>
+        </div>
+        <div class="chart-point" role="listitem" style="--chart-from: 662; --chart-to: 835; --chart-inner: 0.48; --chart-color: var(--chart-4)">
+          <span class="chart-sector" aria-label="Edge: 173"></span>
+        </div>
+        <div class="chart-point" role="listitem" style="--chart-from: 835; --chart-to: 925; --chart-inner: 0.48; --chart-color: var(--chart-5)">
+          <span class="chart-sector" aria-label="Other: 90"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chart-legend">
+    <div class="chart-legend-content">
+      <div class="chart-legend-item">
+        <span class="chart-legend-swatch" style="background-color: var(--chart-1)"></span>
+        Chrome
+      </div>
+      <div class="chart-legend-item">
+        <span class="chart-legend-swatch" style="background-color: var(--chart-2)"></span>
+        Safari
+      </div>
+      <div class="chart-legend-item">
+        <span class="chart-legend-swatch" style="background-color: var(--chart-3)"></span>
+        Firefox
+      </div>
+      <div class="chart-legend-item">
+        <span class="chart-legend-swatch" style="background-color: var(--chart-4)"></span>
+        Edge
+      </div>
+      <div class="chart-legend-item">
+        <span class="chart-legend-swatch" style="background-color: var(--chart-5)"></span>
+        Other
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- example: Radar chart -->
+<div class="chart">
+  <div class="chart-plot" role="img" aria-label="Desktop visitors, January to June 2024">
+    <div class="chart-radar chart-dots" style="--chart-axes: 6; --chart-max: 320">
+      <div class="chart-radar-grid">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="chart-series" style="--chart-color: var(--chart-1); --chart-v1: 186; --chart-v2: 305; --chart-v3: 237; --chart-v4: 273; --chart-v5: 209; --chart-v6: 214"></div>
+      <div class="chart-points" role="list">
+        <div class="chart-point" role="listitem">
+          <span class="chart-dot" style="--chart-value: 186; --chart-color: var(--chart-1)"></span>
+          <span class="chart-tick">January</span>
+        </div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-dot" style="--chart-value: 305; --chart-color: var(--chart-1)"></span>
+          <span class="chart-tick">February</span>
+        </div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-dot" style="--chart-value: 237; --chart-color: var(--chart-1)"></span>
+          <span class="chart-tick">March</span>
+        </div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-dot" style="--chart-value: 273; --chart-color: var(--chart-1)"></span>
+          <span class="chart-tick">April</span>
+        </div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-dot" style="--chart-value: 209; --chart-color: var(--chart-1)"></span>
+          <span class="chart-tick">May</span>
+        </div>
+        <div class="chart-point" role="listitem">
+          <span class="chart-dot" style="--chart-value: 214; --chart-color: var(--chart-1)"></span>
+          <span class="chart-tick">June</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- example: Radial chart -->
+<div class="chart">
+  <div class="chart-plot" role="img" aria-label="Visitors by browser: Chrome 275, Safari 200, Firefox 187, Edge 173, other 90">
+    <div class="chart-radial" style="--chart-max: 275">
+      <div class="chart-points" role="list">
+        <div class="chart-point" role="listitem" style="--chart-to: 275; --chart-inner: 0.253; --chart-outer: 0.355; --chart-color: var(--chart-1)">
+          <span class="chart-track"></span>
+          <span class="chart-sector" aria-label="Chrome: 275"></span>
+        </div>
+        <div class="chart-point" role="listitem" style="--chart-to: 200; --chart-inner: 0.381; --chart-outer: 0.483; --chart-color: var(--chart-2)">
+          <span class="chart-track"></span>
+          <span class="chart-sector" aria-label="Safari: 200"></span>
+        </div>
+        <div class="chart-point" role="listitem" style="--chart-to: 187; --chart-inner: 0.509; --chart-outer: 0.611; --chart-color: var(--chart-3)">
+          <span class="chart-track"></span>
+          <span class="chart-sector" aria-label="Firefox: 187"></span>
+        </div>
+        <div class="chart-point" role="listitem" style="--chart-to: 173; --chart-inner: 0.637; --chart-outer: 0.739; --chart-color: var(--chart-4)">
+          <span class="chart-track"></span>
+          <span class="chart-sector" aria-label="Edge: 173"></span>
+        </div>
+        <div class="chart-point" role="listitem" style="--chart-to: 90; --chart-inner: 0.765; --chart-outer: 0.867; --chart-color: var(--chart-5)">
+          <span class="chart-track"></span>
+          <span class="chart-sector" aria-label="Other: 90"></span>
+        </div>
       </div>
     </div>
   </div>

@@ -1,23 +1,51 @@
-// Chart: theme chrome for charts. Bootstrap 6 has no chart component; --chart-1…5
-// already live on :root from themes.mjs. .chart re-exposes them for series colors and
-// styles tooltip and legend chrome. Bar and area charts are drawn in CSS from custom
-// properties in the markup (no chart library, no JavaScript); for anything else wire
-// Recharts or another library in the app and point its series at var(--chart-1…5).
+// Chart: theme chrome for charts, and charts drawn in CSS. Bootstrap 6 has no chart
+// component; --chart-1…5 already live on :root from themes.mjs. Every chart type in
+// shadcn's gallery (area, bar, line, pie, radar, radial) is drawn from custom properties in
+// the markup, with no chart library and no JavaScript. Tooltip and legend chrome also
+// work on their own, around a chart from Recharts or another library.
 //
 //   .chart
 //     .chart-plot
-//       .chart-bars > .chart-bar-col > .chart-bar-group > .chart-bar + .chart-bar-label
-//       .chart-area                           (.chart-area-smooth, .chart-area-step, .chart-area-gradient; --chart-max)
-//         .chart-grid
-//         .chart-axis-y > span
-//         .chart-series > .chart-segment      (--chart-color; --chart-from, --chart-to, one segment between two points)
-//         .chart-points > .chart-point        (one per point: hover and focus target)
-//           .chart-tick + .chart-tooltip
+//       .chart-area | .chart-line | .chart-bars            (--chart-max, --chart-min)
+//         .chart-grid, .chart-axis-y > span
+//         .chart-series > .chart-segment                   (area and line: --chart-from, --chart-to)
+//         .chart-points > .chart-point                     (one per x value: hover and focus target)
+//           .chart-bar > .chart-label                      (bars: --chart-value)
+//           .chart-dot > .chart-label                      (area and line: --chart-value)
+//           .chart-tick, .chart-tooltip
+//       .chart-pie | .chart-radial                         (sectors: --chart-from, --chart-to, --chart-inner, --chart-outer)
+//         .chart-ring, .chart-points > .chart-point > .chart-track + .chart-sector + .chart-label + .chart-tooltip
+//         .chart-center > .chart-center-value + .chart-center-label
+//       .chart-radar                                       (--chart-axes, --chart-max)
+//         .chart-radar-grid > span (one per axis), .chart-series (--chart-v1…12), .chart-axis-radius > span
+//         .chart-points > .chart-point > .chart-dot + .chart-tick + .chart-tooltip
 //     .chart-legend > .chart-legend-content > .chart-legend-item > .chart-legend-swatch
 //   .chart-tooltip > .chart-tooltip-content
 //     .chart-tooltip-label
 //     .chart-tooltip-item > .chart-tooltip-indicator + .chart-tooltip-name + .chart-tooltip-value
-//   .chart-range                              (a <select>: option n hides what comes before [data-chart-range="n"])
+//     .chart-tooltip-total
+//   Controls, anywhere in the same .card or .chart:
+//     .chart-range    a <select>: option n hides what comes before [data-chart-range="n"]
+//     .chart-select   a <select>, and .chart-tabs > .chart-tab > input[type=radio]: option n
+//                     shows [data-chart-show="n"] (hiding the other values) and turns on
+//                     [data-chart-active="n"]
+@use "sass:list";
+@use "sass:string";
+
+// Radar charts and controls handle up to this many axes and options.
+$chart-max-axes: 12;
+
+// Joins a list of polygon points for clip-path.
+@function points($list) {
+  $out: ();
+
+  @each $p in $list {
+    $out: list.append($out, string.unquote($p), comma);
+  }
+
+  @return $out;
+}
+
 @layer custom {
   .chart {
     // 1. Tokens first. Series colors (--chart-1…5) already live on :root from
@@ -52,93 +80,66 @@
     width: 100%;
     min-height: var(--bs-chart-min-height);
     aspect-ratio: var(--bs-chart-aspect-ratio);
+
+    // Pie, radial and radar charts are square and size themselves.
+    &:has(> :is(.chart-pie, .chart-radial, .chart-radar)) {
+      justify-content: center;
+      min-height: 0;
+      aspect-ratio: auto;
+    }
   }
 
-  // CSS bar chart demo (not a library). Heights come from --chart-bar-height.
-  .chart-bars {
-    display: flex;
-    flex: 1 1 auto;
-    gap: 0.75rem;
-    align-items: stretch;
-    justify-content: space-between;
-    width: 100%;
-    min-height: 0;
-    padding-block-end: 0.25rem;
-    border-block-end: var(--bs-border-width) solid var(--border);
-  }
-
-  .chart-bar-col {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    gap: 0.5rem;
-    align-items: center;
-    min-width: 0;
-  }
-
-  .chart-bar-group {
-    display: flex;
-    flex: 1 1 auto;
-    gap: 0.25rem;
-    align-items: flex-end;
-    justify-content: center;
-    width: 100%;
-    min-height: 0;
-  }
-
-  .chart-bar {
-    --chart-bar-height: 50%;
-
-    flex: 1 1 0;
-    width: 100%;
-    max-inline-size: 2rem;
-    height: var(--chart-bar-height);
-    min-height: 0.25rem;
-    background-color: var(--chart-1);
-    border-start-start-radius: var(--bs-radius-2);
-    border-start-end-radius: var(--bs-radius-2);
-  }
-
-  .chart-bar-label {
-    flex-shrink: 0;
-    overflow: hidden;
-    max-inline-size: 100%;
+  .chart-label {
     font-size: 0.75rem;
     line-height: 1;
-    color: var(--muted-foreground);
-    text-overflow: ellipsis;
+    color: var(--foreground);
     white-space: nowrap;
+    pointer-events: none;
   }
 
-  // Area chart, drawn in CSS. A series is a row of segments, one between each pair of
-  // neighboring points; a segment clips itself to its slice of the area from the values
-  // in its style attribute, on the scale --chart-min (0) to --chart-max (100):
-  //
-  //   --chart-from, --chart-to             values at the segment's two points
-  //   --chart-prev, --chart-next           the points before and after (.chart-area-smooth)
-  //   --chart-base-from, --chart-base-to   where the area starts, for a series stacked on
-  //   --chart-base-prev, --chart-base-next another (that series' own four values)
-  .chart-area {
-    --bs-chart-area-opacity: 0.4;
-    --bs-chart-area-stroke-width: 1.5px;
-    --bs-chart-area-padding-x: 0.75rem;
+  // ---------------------------------------------------------------------------------------
+  // Cartesian charts: .chart-area, .chart-line and .chart-bars. Values sit on the scale
+  // --chart-min (0) to --chart-max (100), set on the chart.
+  // ---------------------------------------------------------------------------------------
+  :is(.chart-area, .chart-line, .chart-bars) {
+    --bs-chart-padding-x: 0.75rem;
     --bs-chart-grid-lines: 4;
     --bs-chart-grid-color: color-mix(in oklch, var(--border) 50%, transparent);
     --bs-chart-cursor-color: var(--border);
+    --bs-chart-axis-width: 2.5rem;
+    --bs-chart-label-offset: 0.75rem;
 
     position: relative;
     flex: 1 1 auto;
     min-height: 0;
-    margin-inline: var(--bs-chart-area-padding-x);
+    margin-inline: var(--bs-chart-padding-x);
 
-    // Room for the x-axis labels, which hang below the area, and for the y-axis.
+    // Room for the x-axis labels, which hang below the chart, and for the y-axis.
     &:has(.chart-tick) {
       margin-block-end: 1.5rem;
     }
 
     &:has(.chart-axis-y) {
-      margin-inline-start: 2.5rem;
+      margin-inline-start: var(--bs-chart-axis-width);
     }
+  }
+
+  :is(.chart-area, .chart-line) {
+    --bs-chart-stroke-width: 1.5px;
+    --bs-chart-fill-opacity: 0.4;
+    --bs-chart-dot-size: 6px;
+    --bs-chart-active-dot-size: 8px;
+  }
+
+  .chart-line {
+    --bs-chart-stroke-width: 2px;
+  }
+
+  .chart-bars {
+    --bs-chart-padding-x: 0;
+    --bs-chart-bar-radius: 0.5rem;
+    --bs-chart-bar-gap: 4px;
+    --bs-chart-bar-category-gap: 0.1;
   }
 
   // Horizontal lines: --bs-chart-grid-lines intervals, so one more line than that.
@@ -149,7 +150,7 @@
     background: linear-gradient(to bottom, var(--bs-chart-grid-color) 1px, transparent 1px) 0 0 / 100% calc((100% - 1px) / var(--bs-chart-grid-lines));
   }
 
-  // Labels from the bottom up, spread over the area's height.
+  // Labels from the bottom up, spread over the chart's height.
   .chart-axis-y {
     position: absolute;
     inset-block: 0;
@@ -174,8 +175,19 @@
 
     position: absolute;
     inset: 0;
-    display: flex;
     pointer-events: none;
+  }
+
+  // Area and line: a series is a row of segments, one between each pair of neighboring
+  // points; a segment clips itself to its slice of the chart from the values in its style
+  // attribute:
+  //
+  //   --chart-from, --chart-to             values at the segment's two points
+  //   --chart-prev, --chart-next           the points before and after (.chart-smooth)
+  //   --chart-base-from, --chart-base-to   where the area starts, for a series stacked on
+  //   --chart-base-prev, --chart-base-next another (that series' own four values)
+  :is(.chart-area, .chart-line) .chart-series {
+    display: flex;
     // Segment fills add up (plus-lighter) inside this group: where two neighbors share an
     // antialiased edge, the two halves make one full pixel instead of a lighter seam.
     isolation: isolate;
@@ -192,7 +204,7 @@
     --_base-to: var(--chart-base-to, var(--_min));
     --_base-prev: var(--chart-base-prev, var(--_base-from));
     --_base-next: var(--chart-base-next, var(--_base-to));
-    // Values as distances from the top of the area.
+    // Values as distances from the top of the chart.
     --_y0: calc(100% - (var(--_from) - var(--_min)) / var(--_span) * 100%);
     --_y1: calc(100% - (var(--_to) - var(--_min)) / var(--_span) * 100%);
     --_b0: calc(100% - (var(--_base-from) - var(--_min)) / var(--_span) * 100%);
@@ -201,7 +213,7 @@
     // width over the cosine of the slope (at most four times it), so steep and flat
     // stretches look equally thick. The segment is a size container: cqw and cqh are its
     // own width and height, which turn a rise in value into an angle.
-    --_w: calc(var(--bs-chart-area-stroke-width) / 2);
+    --_w: calc(var(--bs-chart-stroke-width) / 2);
     --_h: calc(var(--_w) * min(4, 1 / cos(atan2(calc((var(--_to) - var(--_from)) / var(--_span) * 100cqh), 100cqw))));
     // Against seams between neighbors: a fill's clip path runs this far past both sides of
     // its box (so the box's own edges, which the browser snaps to pixels, end the fill),
@@ -240,7 +252,7 @@
       z-index: 0;
       inset-inline: 0;
       clip-path: polygon(var(--_l) var(--_y0), 0 var(--_y0), 100% var(--_y1), var(--_r) var(--_y1), var(--_r) var(--_b1), 100% var(--_b1), 0 var(--_b0), var(--_l) var(--_b0));
-      opacity: var(--bs-chart-area-opacity);
+      opacity: var(--bs-chart-fill-opacity);
       mix-blend-mode: plus-lighter;
     }
 
@@ -262,8 +274,13 @@
     }
   }
 
+  // A line chart is an area chart without the fill.
+  .chart-line .chart-segment::before {
+    content: none;
+  }
+
   // Step: the value changes halfway between two points.
-  .chart-area-step .chart-segment {
+  .chart-step .chart-segment {
     --_h: var(--_w);
     --_top: calc(min(var(--_y0), var(--_y1)) - var(--_h));
     --_bottom: calc(max(var(--_y0), var(--_y1)) + var(--_h));
@@ -303,7 +320,7 @@
   // Smooth: a Catmull-Rom spline through prev, from, to and next, as one cubic Bézier
   // per segment. Curves need clip-path: shape(); browsers without it keep the straight lines.
   @supports (clip-path: shape(from 0 0, curve to 1px 1px with 0 1px / 1px 0, close)) {
-    .chart-area-smooth .chart-segment {
+    .chart-smooth .chart-segment {
       // Rise per segment at the two points and halfway (the same for the base).
       --_s0: calc((var(--_to) - var(--_prev)) / 2);
       --_s1: calc((var(--_next) - var(--_from)) / 2);
@@ -316,10 +333,12 @@
       --_d0: calc(100% - (var(--_base-from) + var(--_t0) / 3 - var(--_min)) / var(--_span) * 100%);
       --_d1: calc(100% - (var(--_base-to) - var(--_t1) / 3 - var(--_min)) / var(--_span) * 100%);
       // The line's half height at the two points and halfway, and the offset of the
-      // control points that gives the band that height halfway.
-      --_h0: calc(var(--_w) * min(4, 1 / cos(atan2(calc(var(--_s0) / var(--_span) * 100cqh), 100cqw))));
-      --_h1: calc(var(--_w) * min(4, 1 / cos(atan2(calc(var(--_s1) / var(--_span) * 100cqh), 100cqw))));
-      --_hm: calc(var(--_w) * min(4, 1 / cos(atan2(calc(var(--_sm) / var(--_span) * 100cqh), 100cqw))));
+      // control points that gives the band that height halfway. Neighbors share the slope
+      // where they meet, so the cap can be higher than a straight line's: dense charts
+      // have steep stretches.
+      --_h0: calc(var(--_w) * min(12, 1 / cos(atan2(calc(var(--_s0) / var(--_span) * 100cqh), 100cqw))));
+      --_h1: calc(var(--_w) * min(12, 1 / cos(atan2(calc(var(--_s1) / var(--_span) * 100cqh), 100cqw))));
+      --_hm: calc(var(--_w) * min(12, 1 / cos(atan2(calc(var(--_sm) / var(--_span) * 100cqh), 100cqw))));
       --_hc: calc((8 * var(--_hm) - var(--_h0) - var(--_h1)) / 6);
 
       &::before {
@@ -355,13 +374,14 @@
   }
 
   // Gradient: the fill fades out toward the baseline.
-  .chart-area-gradient .chart-segment::before {
+  .chart-gradient .chart-segment::before {
     background: linear-gradient(to bottom, color-mix(in srgb, var(--chart-color) 80%, transparent) 5%, color-mix(in srgb, var(--chart-color) 10%, transparent) 95%);
   }
 
-  // One .chart-point per data point, laid over the area. Each is the hover and focus
-  // target for its point: the zone reaches halfway to its neighbors, so the first and
-  // last are half as wide and have their point on the area's edge.
+  // One .chart-point per x value, laid over the chart. Each is the hover and focus target
+  // for its value: on an area or line the zone reaches halfway to its neighbors, so the
+  // first and last are half as wide and have their point on the chart's edge; on a bar
+  // chart every point is a full band.
   .chart-points {
     position: absolute;
     inset: 0;
@@ -371,9 +391,9 @@
     list-style: none;
   }
 
-  // Not positioned: the tick, cursor and tooltip sit where a flex item would (on the
+  // Not positioned: the tick, cursor, dots and tooltip sit where a flex item would (on the
   // point, by justify-content) and take the rest of their position from .chart-points.
-  .chart-point {
+  :is(.chart-area, .chart-line, .chart-bars) .chart-point {
     display: flex;
     flex: 1 1 0;
     justify-content: center;
@@ -395,48 +415,59 @@
       justify-content: center;
     }
 
-    // Cursor: a vertical line through the point. ::before, because an anchor has to come
-    // before the tooltip it positions.
+    // Cursor: a vertical line through the point (a band behind the bars on a bar chart),
+    // shown on hover by .chart-cursor and always on keyboard focus. ::before, because an
+    // anchor has to come before the tooltip it positions.
     &::before {
       position: absolute;
       inset-block: 0;
       width: 1px;
+      pointer-events: none;
       content: "";
       background-color: var(--bs-chart-cursor-color);
       opacity: 0;
     }
 
-    &:is(:hover, :focus-visible)::before {
-      opacity: 1;
-    }
-
     &:focus-visible::before {
       width: var(--bs-focus-ring-width);
       background-color: var(--bs-focus-ring-color);
-    }
-
-    // Hidden with opacity, so assistive technology still reads every point's values.
-    > .chart-tooltip {
-      position: absolute;
-      z-index: 2;
-      align-self: center;
-      opacity: 0;
-      transition: opacity 0.1s;
-
-      @media (prefers-reduced-motion: reduce) {
-        transition: none;
-      }
-    }
-
-    &:is(:hover, :focus-visible) > .chart-tooltip {
       opacity: 1;
+    }
+
+    > .chart-tooltip {
+      align-self: center;
     }
   }
 
+  .chart-cursor .chart-point:hover::before {
+    opacity: 1;
+  }
+
+  // Tooltips, on every chart type. Hidden with opacity, so assistive technology still reads
+  // every point's values. A point with .active shows its tooltip until another is hovered.
+  .chart-point > .chart-tooltip {
+    position: absolute;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.1s;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .chart-point:is(:hover, :focus-visible, :has(:focus-visible), .active) > .chart-tooltip {
+    opacity: 1;
+  }
+
+  .chart-points:has(> .chart-point:is(:hover, :focus-visible, :has(:focus-visible))) > .chart-point.active:not(:hover, :focus-visible, :has(:focus-visible)) > .chart-tooltip {
+    opacity: 0;
+  }
+
   // With anchor positioning the tooltip sits beside its point's cursor and flips to the
-  // other side at the area's edge. Without it, it is centered on the point.
+  // other side at the chart's edge. Without it, it is centered on the point.
   @supports (anchor-scope: --chart-point) and (position-area: center) {
-    .chart-point {
+    :is(.chart-area, .chart-line, .chart-bars) .chart-point {
       anchor-scope: --chart-point;
 
       &::before {
@@ -450,33 +481,952 @@
         position-try-fallbacks: flip-inline;
       }
     }
+
+    .chart-bars-horizontal .chart-point > .chart-tooltip {
+      margin: 0.25rem 0;
+      position-area: block-end center;
+      position-try-fallbacks: flip-block;
+    }
   }
 
   // X-axis label: zero width, so its text centers on the point.
-  .chart-tick {
+  :is(.chart-area, .chart-line, .chart-bars) .chart-tick {
     position: absolute;
     inset-block-start: 100%;
     display: flex;
+    align-self: center;
     justify-content: center;
     width: 0;
     padding-block-start: 0.5rem;
     line-height: 1;
     white-space: nowrap;
+    pointer-events: none;
   }
 
-  // Range: a <select class="chart-range"> in the same .card (or .chart) as the area.
-  // Choosing its nth option hides the segments and points before the ones marked
-  // data-chart-range="n" (the first option shows everything), with no JavaScript.
-  @for $i from 2 through 4 {
+  // Dots, at --chart-value on the point. Hidden until the point is hovered or focused (the
+  // active dot), or always with .chart-dots on the chart. A dot can hold an SVG icon
+  // instead, or a .chart-label above it.
+  .chart-dot {
+    --_size: var(--bs-chart-active-dot-size, 8px);
+
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    opacity: 0;
+
+    &::before {
+      flex-shrink: 0;
+      width: var(--_size);
+      height: var(--_size);
+      content: "";
+      background-color: var(--chart-color, var(--chart-1));
+      border-radius: 50%;
+    }
+
+    &:has(> svg)::before {
+      content: none;
+    }
+
+    > svg {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 1.5rem;
+      color: var(--chart-color, var(--chart-1));
+      fill: var(--background);
+    }
+
+    > .chart-label {
+      position: absolute;
+      inset-block-end: 0;
+      margin-block-end: var(--bs-chart-label-offset, 0.75rem);
+    }
+  }
+
+  :is(.chart-area, .chart-line) .chart-dot {
+    inset-block-start: calc((var(--chart-max, 100) - var(--chart-value, 0)) / (var(--chart-max, 100) - var(--chart-min, 0)) * 100%);
+  }
+
+  .chart-dots .chart-dot {
+    --_size: var(--bs-chart-dot-size, 6px);
+
+    opacity: 1;
+  }
+
+  :is(.chart-area, .chart-line) .chart-point:is(:hover, :focus-visible) > .chart-dot {
+    --_size: var(--bs-chart-active-dot-size, 8px);
+
+    opacity: 1;
+  }
+
+  // Bars: each point holds one .chart-bar per series, side by side, from the zero line (or
+  // the bottom of the chart) to --chart-value. Negative values hang below the zero line.
+  .chart-bars .chart-point {
+    align-items: flex-end;
+    // The point is a size container, so its bars, margins and cursor can use its own size.
+    container-type: size;
+    gap: var(--bs-chart-bar-gap);
+
+    &,
+    &:first-child,
+    &:last-child {
+      flex-grow: 1;
+      justify-content: center;
+    }
+
+    &::before {
+      align-self: center;
+      width: 100cqi;
+      background-color: var(--muted);
+    }
+
+    &:focus-visible::before {
+      width: 100cqi;
+      background-color: transparent;
+      border-radius: var(--bs-radius-3);
+      box-shadow: inset 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+    }
+  }
+
+  .chart-bar {
+    --_min: var(--chart-min, 0);
+    --_max: var(--chart-max, 100);
+    --_span: calc(var(--_max) - var(--_min));
+    --_v: var(--chart-value, 0);
+    --_base: var(--chart-base, clamp(var(--_min), 0, var(--_max)));
+    --_lo: min(var(--_base), var(--_base) + var(--_v));
+    // Category gap: a share of the band on both sides of the group.
+    --_g: calc(var(--bs-chart-bar-category-gap) * 100cqi);
+    --_ms: 0;
+    --_me: 0;
+
+    position: relative;
+    inset-block-end: calc((var(--_lo) - var(--_min)) / var(--_span) * 100%);
+    flex: 1 1 0;
+    min-width: 0;
+    height: calc(max(var(--_v), -1 * var(--_v)) / var(--_span) * 100%);
+    margin-inline: var(--_ms) var(--_me);
+    background-color: var(--chart-color, var(--chart-1));
+    border-radius: var(--bs-chart-bar-radius);
+
+    // A bar shown by a .chart-tabs choice stands alone in its band.
+    &:nth-child(1 of .chart-bar),
+    &[data-chart-show] {
+      --_ms: var(--_g);
+    }
+
+    &:nth-last-child(1 of .chart-bar),
+    &[data-chart-show] {
+      --_me: var(--_g);
+    }
+
+    // Active: a lighter fill and a dashed outline.
+    &.active {
+      background-color: color-mix(in oklch, var(--chart-color, var(--chart-1)) 80%, transparent);
+      outline: 2px dashed var(--chart-color, var(--chart-1));
+      outline-offset: -1px;
+    }
+
+    // Label at the bar's end: above it, or below a negative bar.
+    > .chart-label {
+      --_neg: clamp(0, -1000000 * var(--_v), 1);
+
+      position: absolute;
+      inset-block-start: calc(var(--_neg) * 100%);
+      inset-inline: 0;
+      display: flex;
+      justify-content: center;
+      margin-block-start: calc((2 * var(--_neg) - 1) * var(--bs-chart-label-offset));
+      translate: 0 calc((var(--_neg) - 1) * 100%);
+    }
+
+    > .chart-label-inside {
+      inset-block-start: 0;
+      margin-block-start: var(--bs-chart-label-offset);
+      color: var(--background);
+      translate: none;
+    }
+  }
+
+  // Stacked: the bars of a point sit on one another, from the first at the bottom.
+  .chart-bars-stacked {
+    .chart-point {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 0;
+
+      &,
+      &:first-child,
+      &:last-child {
+        justify-content: flex-start;
+      }
+    }
+
+    .chart-bar {
+      inset-block-end: 0;
+      flex: none;
+      margin-inline: var(--_g);
+      border-radius: 0;
+
+      &:nth-child(1 of .chart-bar) {
+        border-end-start-radius: var(--bs-chart-bar-radius);
+        border-end-end-radius: var(--bs-chart-bar-radius);
+      }
+
+      &:nth-last-child(1 of .chart-bar) {
+        border-start-start-radius: var(--bs-chart-bar-radius);
+        border-start-end-radius: var(--bs-chart-bar-radius);
+      }
+    }
+  }
+
+  // Horizontal: points are rows from the top, bars grow from the inline start, and the
+  // ticks label the rows. The grid draws vertical lines instead.
+  .chart-bars-horizontal {
+    &:has(.chart-tick) {
+      margin-block-end: 0;
+      margin-inline-start: var(--bs-chart-axis-width);
+    }
+
+    .chart-grid {
+      background: linear-gradient(to right, var(--bs-chart-grid-color) 1px, transparent 1px) 0 0 / calc((100% - 1px) / var(--bs-chart-grid-lines)) 100%;
+    }
+
+    .chart-points,
+    .chart-point {
+      flex-direction: column;
+    }
+
+    .chart-point {
+      align-items: flex-start;
+
+      &::before {
+        inset-inline: 0;
+        inset-block: auto;
+        width: auto;
+        height: 100cqb;
+      }
+
+      &:focus-visible::before {
+        width: auto;
+        height: 100cqb;
+      }
+    }
+
+    .chart-bar {
+      --_g: calc(var(--bs-chart-bar-category-gap) * 100cqb);
+
+      inset-block-end: auto;
+      inset-inline-start: calc((var(--_lo) - var(--_min)) / var(--_span) * 100%);
+      width: calc(max(var(--_v), -1 * var(--_v)) / var(--_span) * 100%);
+      height: auto;
+      margin-block: var(--_ms) var(--_me);
+      margin-inline: 0;
+
+      > .chart-label {
+        inset-block: 0;
+        inset-inline: 100% auto;
+        align-items: center;
+        margin: 0;
+        margin-inline-start: var(--bs-chart-label-offset);
+        translate: none;
+      }
+
+      > .chart-label-inside {
+        inset-inline-start: 0;
+      }
+    }
+
+    .chart-tick {
+      inset-block-start: auto;
+      inset-inline-end: 100%;
+      align-items: center;
+      width: auto;
+      height: 0;
+      padding-block-start: 0;
+      padding-inline-end: 0.625rem;
+    }
+  }
+
+  // ---------------------------------------------------------------------------------------
+  // Pie, radial and radar charts: a square, up to --bs-chart-polar-size wide. Radii are
+  // shares of half its width (0 to 1); angles follow Recharts: degrees counterclockwise
+  // from three o'clock.
+  // ---------------------------------------------------------------------------------------
+  :is(.chart-pie, .chart-radial, .chart-radar) {
+    --bs-chart-polar-size: 15.625rem;
+    --bs-chart-label-offset: 0.75rem;
+
+    position: relative;
+    width: min(100%, var(--bs-chart-polar-size));
+    aspect-ratio: 1;
+    margin-inline: auto;
+    container-type: size;
+
+    > .chart-points {
+      display: block;
+    }
+
+    .chart-point {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      outline: 0;
+    }
+  }
+
+  // Pie and radial charts are made of sectors: a .chart-point per value holds the sector
+  // (the hover and focus target), its label and its tooltip. On the chart:
+  //   --chart-min, --chart-max                 the scale (for a pie, the total)
+  //   --chart-start-angle, --chart-end-angle   where it starts and ends (0 and 360)
+  // On a point:
+  //   --chart-from, --chart-to                 where its sector starts and ends on the scale
+  //   --chart-inner, --chart-outer             its radii (0 and 0.8)
+  //   --chart-corner                           corner radius (0)
+  :is(.chart-pie, .chart-radial) {
+    --bs-chart-sector-gap: 0px;
+    --bs-chart-active-offset: 0.08;
+    --bs-chart-active-ring: 0;
+    // Direction: 1 counterclockwise, -1 clockwise.
+    --_dir: clamp(-1, (var(--chart-end-angle, 360) - var(--chart-start-angle, 0)) * 1000, 1);
+  }
+
+  .chart-pie {
+    --bs-chart-sector-gap: 1px;
+  }
+
+  :is(.chart-pie, .chart-radial) :is(.chart-point, .chart-track) {
+    --_min: var(--chart-min, 0);
+    --_max: var(--chart-max, 100);
+    --_a0: calc(var(--chart-start-angle, 0) * 1deg);
+    --_a1: calc(var(--chart-end-angle, 360) * 1deg);
+    --_a: calc(var(--_a0) + (var(--chart-from, var(--_min)) - var(--_min)) / (var(--_max) - var(--_min)) * (var(--_a1) - var(--_a0)));
+    --_b: calc(var(--_a0) + (var(--chart-to, var(--_max)) - var(--_min)) / (var(--_max) - var(--_min)) * (var(--_a1) - var(--_a0)));
+    --_m: calc((var(--_a) + var(--_b)) / 2);
+    --_lo: min(var(--_a), var(--_b));
+    --_hi: max(var(--_a), var(--_b));
+    --_ri: var(--chart-inner, 0);
+    --_ro: var(--chart-outer, 0.8);
+  }
+
+  // A track: the sector's whole range, behind it (Recharts' background).
+  :is(.chart-pie, .chart-radial) .chart-track {
+    --chart-from: var(--chart-min, 0);
+    --chart-to: var(--chart-max, 100);
+    --chart-color: var(--muted);
+  }
+
+  // The sector fills the chart. Its clip path is the wedge between its two angles, out to
+  // just past its outer radius (and the gap between sectors), which is also where it takes
+  // the pointer; a radial mask cuts the exact ring. Rounded corners are two caps.
+  :is(.chart-sector, .chart-track) {
+    --_act: var(--_active, 0);
+    // Outer edge, pushed out when active, and the ring drawn around an active sector.
+    --_out: calc(var(--_ro) + var(--_act) * var(--bs-chart-active-offset));
+    --_h1: calc(var(--_ro) + var(--_act) * 1.2 * var(--bs-chart-active-offset));
+    --_h2: calc(var(--_h1) + var(--_act) * var(--bs-chart-active-ring));
+    // The ring's opacity: none at all when it has no width.
+    --_ha: clamp(0, var(--_act) * var(--bs-chart-active-ring) * 100000, 1);
+    --_d: calc((var(--_b) - var(--_a)) / 8);
+    --_gd: calc(var(--bs-chart-sector-gap) / 2 * var(--_dir));
+    --_rp: calc(max(var(--_out), var(--_h2)) * 54.2%);
+    --_rq: calc(var(--_ri) * 50%);
+    // Corners: radius (at most half the ring), the angle each takes, and the gradient's ends
+    // (1deg past the wedge without corners, so the clip path makes the edges).
+    --_c: min(var(--chart-corner, 0), (var(--_ro) - var(--_ri)) / 2);
+    --_rm: calc((var(--_ri) + var(--_ro)) / 2);
+    --_t: calc(var(--_c) / max(var(--_rm), 0.001) * 1rad);
+    --_trim: calc(var(--_t) - 1deg + min(1deg, var(--_c) * 100000deg));
+    --_color: var(--chart-color, var(--chart-1));
+
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from calc(90deg - var(--_hi) + var(--_trim)), var(--_color) 0 calc(var(--_hi) - var(--_lo) - 2 * var(--_trim)), #0000 0);
+    outline: 0;
+    clip-path:
+      polygon(
+        #{points((
+          "calc(50% + var(--_rq) * cos(var(--_a)) - var(--_gd) * sin(var(--_a))) calc(50% - var(--_rq) * sin(var(--_a)) - var(--_gd) * cos(var(--_a)))",
+          "calc(50% + var(--_rp) * cos(var(--_a)) - var(--_gd) * sin(var(--_a))) calc(50% - var(--_rp) * sin(var(--_a)) - var(--_gd) * cos(var(--_a)))",
+          "calc(50% + var(--_rp) * cos(var(--_a) + var(--_d))) calc(50% - var(--_rp) * sin(var(--_a) + var(--_d)))",
+          "calc(50% + var(--_rp) * cos(var(--_a) + 2 * var(--_d))) calc(50% - var(--_rp) * sin(var(--_a) + 2 * var(--_d)))",
+          "calc(50% + var(--_rp) * cos(var(--_a) + 3 * var(--_d))) calc(50% - var(--_rp) * sin(var(--_a) + 3 * var(--_d)))",
+          "calc(50% + var(--_rp) * cos(var(--_a) + 4 * var(--_d))) calc(50% - var(--_rp) * sin(var(--_a) + 4 * var(--_d)))",
+          "calc(50% + var(--_rp) * cos(var(--_a) + 5 * var(--_d))) calc(50% - var(--_rp) * sin(var(--_a) + 5 * var(--_d)))",
+          "calc(50% + var(--_rp) * cos(var(--_a) + 6 * var(--_d))) calc(50% - var(--_rp) * sin(var(--_a) + 6 * var(--_d)))",
+          "calc(50% + var(--_rp) * cos(var(--_a) + 7 * var(--_d))) calc(50% - var(--_rp) * sin(var(--_a) + 7 * var(--_d)))",
+          "calc(50% + var(--_rp) * cos(var(--_b)) + var(--_gd) * sin(var(--_b))) calc(50% - var(--_rp) * sin(var(--_b)) + var(--_gd) * cos(var(--_b)))",
+          "calc(50% + var(--_rq) * cos(var(--_b)) + var(--_gd) * sin(var(--_b))) calc(50% - var(--_rq) * sin(var(--_b)) + var(--_gd) * cos(var(--_b)))",
+          "calc(50% + var(--_rq) * cos(var(--_a) + 7 * var(--_d))) calc(50% - var(--_rq) * sin(var(--_a) + 7 * var(--_d)))",
+          "calc(50% + var(--_rq) * cos(var(--_a) + 6 * var(--_d))) calc(50% - var(--_rq) * sin(var(--_a) + 6 * var(--_d)))",
+          "calc(50% + var(--_rq) * cos(var(--_a) + 5 * var(--_d))) calc(50% - var(--_rq) * sin(var(--_a) + 5 * var(--_d)))",
+          "calc(50% + var(--_rq) * cos(var(--_a) + 4 * var(--_d))) calc(50% - var(--_rq) * sin(var(--_a) + 4 * var(--_d)))",
+          "calc(50% + var(--_rq) * cos(var(--_a) + 3 * var(--_d))) calc(50% - var(--_rq) * sin(var(--_a) + 3 * var(--_d)))",
+          "calc(50% + var(--_rq) * cos(var(--_a) + 2 * var(--_d))) calc(50% - var(--_rq) * sin(var(--_a) + 2 * var(--_d)))",
+          "calc(50% + var(--_rq) * cos(var(--_a) + 1 * var(--_d))) calc(50% - var(--_rq) * sin(var(--_a) + 1 * var(--_d)))"
+        ))}
+      );
+    mask:
+      radial-gradient(
+        circle closest-side,
+        #0000 calc(var(--_ri) * 100% - 0.5px),
+        #000 calc(var(--_ri) * 100% + 0.5px),
+        #000 calc(var(--_out) * 100% - 0.5px),
+        #0000 calc(var(--_out) * 100% + 0.5px),
+        #0000 calc(var(--_h1) * 100% - 0.5px),
+        rgb(0 0 0 / var(--_ha)) calc(var(--_h1) * 100% + 0.5px),
+        rgb(0 0 0 / var(--_ha)) calc(var(--_h2) * 100% - 0.5px),
+        #0000 calc(var(--_h2) * 100% + 0.5px)
+      );
+    transition: opacity 0.15s;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    // Corner caps: rounded rectangles across the ring, just inside each end.
+    &::before,
+    &::after {
+      position: absolute;
+      top: calc(50% - var(--_rm) * 50% * sin(var(--_at)));
+      left: calc(50% + var(--_rm) * 50% * cos(var(--_at)));
+      width: calc(var(--_c) * 100%);
+      height: calc((var(--_ro) - var(--_ri)) * 50%);
+      content: "";
+      background-color: var(--_color);
+      border-radius: 50% / calc(var(--_c) / max(var(--_ro) - var(--_ri), 0.001) * 100%);
+      translate: -50% -50%;
+      rotate: calc(90deg - var(--_at));
+    }
+
+    &::before {
+      --_at: calc(var(--_lo) + var(--_t));
+    }
+
+    &::after {
+      --_at: calc(var(--_hi) - var(--_t));
+    }
+  }
+
+  .chart-sector {
+    pointer-events: auto;
+    cursor: default;
+
+    // Pushed out by --bs-chart-active-offset (and ringed by --bs-chart-active-ring).
+    &.active {
+      --_act: 1;
+    }
+  }
+
+  .chart-track {
+    pointer-events: none;
+  }
+
+  // Keyboard focus dims the other sectors.
+  :is(.chart-pie, .chart-radial):has(.chart-sector:focus-visible) .chart-sector:not(:focus-visible) {
+    opacity: 0.35;
+  }
+
+  // A full ring behind the chart (Recharts' filled PolarGrid circles).
+  .chart-ring {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-color: var(--chart-color, var(--muted));
+    mask: radial-gradient(circle closest-side, #0000 calc(var(--chart-inner, 0) * 100% - 0.5px), #000 calc(var(--chart-inner, 0) * 100% + 0.5px), #000 calc(var(--chart-outer, 0.8) * 100% - 0.5px), #0000 calc(var(--chart-outer, 0.8) * 100% + 0.5px));
+  }
+
+  // Grid on a radial chart: a circle through each ring and the four axes, behind the bars.
+  .chart-radial-grid {
+    &::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background:
+        linear-gradient(var(--border) 0 0) 50% 50% / 1px 100% no-repeat,
+        linear-gradient(var(--border) 0 0) 50% 50% / 100% 1px no-repeat;
+      mask: radial-gradient(circle closest-side, #0000 calc(var(--chart-inner, 0) * 100%), #000 calc(var(--chart-inner, 0) * 100%) calc(var(--chart-outer, 0.8) * 100%), #0000 calc(var(--chart-outer, 0.8) * 100%));
+    }
+
+    .chart-point::before {
+      position: absolute;
+      inset: calc(50% - var(--_rm) * 50%);
+      content: "";
+      border: var(--bs-border-width) solid var(--border);
+      border-radius: 50%;
+    }
+  }
+
+  .chart-radial-grid .chart-point {
+    --_rm: calc((var(--_ri) + var(--_ro)) / 2);
+  }
+
+  // Pie labels sit outside the sector, on its middle angle. .chart-label-inside puts
+  // them on the ring instead; .chart-label-lines on the chart draws a line out to them.
+  .chart-pie .chart-label {
+    --_r: calc(var(--_ro) + 0.16);
+
+    position: absolute;
+    top: calc(50% - var(--_r) * 50% * sin(var(--_m)));
+    left: calc(50% + var(--_r) * 50% * cos(var(--_m)));
+    translate: calc(-50% + 50% * cos(var(--_m))) -50%;
+  }
+
+  .chart-pie .chart-label-inside {
+    --_r: calc((var(--_ri) + var(--_ro)) / 2);
+
+    color: var(--background);
+    translate: -50% -50%;
+  }
+
+  .chart-label-lines .chart-point::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(0.16 * 50cqmin);
+    height: 1px;
+    margin-top: -0.5px;
+    content: "";
+    background-color: var(--chart-color, var(--chart-1));
+    transform: rotate(calc(-1 * var(--_m))) translateX(calc(var(--_ro) * 50cqmin));
+    transform-origin: 0 50%;
+  }
+
+  // Radial labels run along the ring from its start (Recharts' insideStart).
+  .chart-radial .chart-label {
+    --_at: calc(var(--_a) + 4deg * var(--_dir));
+    --_r: calc((var(--_ri) + var(--_ro)) / 2);
+
+    position: absolute;
+    top: calc(50% - var(--_r) * 50% * sin(var(--_at)));
+    left: calc(50% + var(--_r) * 50% * cos(var(--_at)));
+    font-size: 0.6875rem;
+    color: #fff;
+    mix-blend-mode: luminosity;
+    transform: rotate(atan2(calc(-1 * var(--_dir) * cos(var(--_at))), calc(-1 * var(--_dir) * sin(var(--_at))))) translateY(-50%);
+    transform-origin: 0 0;
+  }
+
+  // Tooltips center on the sector's outer edge, at its middle angle. Their insets shrink
+  // the containing block to that one spot, so near the chart's edges the default overflow
+  // alignment of an absolutely positioned box shifts them back inside the chart (as
+  // Recharts keeps its tooltips inside the chart).
+  :is(.chart-pie, .chart-radial) .chart-point > .chart-tooltip {
+    --_tx: calc(50% + var(--_ro) * 50% * cos(var(--_m)));
+    --_ty: calc(50% - var(--_ro) * 50% * sin(var(--_m)));
+
+    inset: var(--_ty) calc(100% - var(--_tx)) calc(100% - var(--_ty)) var(--_tx);
+    place-self: center;
+  }
+
+  // Text in the middle: a value, centered, with a caption below it.
+  .chart-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    text-align: center;
+    pointer-events: none;
+    translate: 0 var(--bs-chart-center-offset, 0);
+  }
+
+  .chart-center-value {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chart-center-label {
+    position: absolute;
+    inset-block-start: calc(50% + 1.5rem);
+    color: var(--muted-foreground);
+    translate: 0 -50%;
+  }
+
+  // Radar: --chart-axes axes (up to 12) clockwise from the top, on the scale 0 to
+  // --chart-max out to --chart-radius (0.8). A series lists its values as --chart-v1…12.
+  .chart-radar {
+    --bs-chart-grid-lines: 4;
+    --bs-chart-grid-size: 1;
+    --bs-chart-grid-color: var(--border);
+    --bs-chart-fill-opacity: 0.6;
+    --bs-chart-stroke-width: 2px;
+    --bs-chart-dot-size: 8px;
+    --_n: var(--chart-axes, 6);
+    --_r: var(--chart-radius, 0.8);
+    --_g: calc(var(--_r) * var(--bs-chart-grid-size));
+
+    // Each axis's direction. Past the last axis they repeat the first, so a polygon with
+    // twelve corners has as many as the chart has axes.
+    @for $k from 0 to $chart-max-axes {
+      --_x#{$k}: sin(min(#{$k}, var(--_n)) / var(--_n) * 1turn);
+      --_y#{$k}: cos(min(#{$k}, var(--_n)) / var(--_n) * 1turn);
+    }
+  }
+
+  // Grid: one span per axis draws its spoke (::before) and the rings' sides between it and
+  // the next axis (::after), a triangle out to the next corner.
+  .chart-radar-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    > * {
+      @for $j from 0 to 6 {
+        --_t#{$j}: min(#{$j} / var(--bs-chart-grid-lines), 1);
+      }
+
+      position: absolute;
+      inset: 0;
+
+      @for $i from 1 through $chart-max-axes {
+        &:nth-child(#{$i}) {
+          --_i: #{$i - 1};
+        }
+      }
+
+      &::before,
+      &::after {
+        position: absolute;
+        bottom: 50%;
+        left: 50%;
+        content: "";
+        background-color: var(--bs-chart-grid-color);
+        transform-origin: 50% 100%;
+      }
+
+      &::before {
+        width: 1px;
+        height: calc(var(--_g) * 50%);
+        margin-left: -0.5px;
+        rotate: calc(var(--_i) / var(--_n) * 1turn);
+      }
+
+      // Lines parallel to the outer side, one per ring: each a band traced from and back
+      // to the apex, so the paths between them enclose nothing.
+      $bands: ("50% 100%");
+
+      @for $j from 0 to 6 {
+        $t: "var(--_t#{$j})";
+        $bands: list.append($bands, "calc(50% * #{$t}) calc(#{$t} * 100%)");
+        $bands: list.append($bands, "calc(100% - 50% * #{$t}) calc(#{$t} * 100%)");
+        $bands: list.append($bands, "calc(100% - 50% * #{$t}) calc(#{$t} * 100% + 1px)");
+        $bands: list.append($bands, "calc(50% * #{$t}) calc(#{$t} * 100% + 1px)");
+        $bands: list.append($bands, "calc(50% * #{$t}) calc(#{$t} * 100%)");
+        $bands: list.append($bands, "50% 100%");
+      }
+
+      &::after {
+        width: calc(var(--_g) * 100% * sin(0.5turn / var(--_n)));
+        height: calc(var(--_g) * 50% * cos(0.5turn / var(--_n)));
+        margin-left: calc(var(--_g) * -50% * sin(0.5turn / var(--_n)));
+        clip-path: polygon(nonzero, #{points($bands)});
+        rotate: calc((var(--_i) + 0.5) / var(--_n) * 1turn);
+      }
+    }
+  }
+
+  $radar-outline: ();
+
+  @for $k from 0 to $chart-max-axes {
+    $radar-outline: list.append($radar-outline, "calc(50% + var(--_g) * 50% * var(--_x#{$k})) calc(50% - var(--_g) * 50% * var(--_y#{$k}))");
+  }
+
+  // Filled: the outer polygon tinted with the first series color, lines faint.
+  .chart-radar-grid-fill {
+    --bs-chart-grid-color: color-mix(in oklch, var(--border) 20%, transparent);
+
+    background-color: color-mix(in oklch, var(--chart-color, var(--chart-1)) 20%, transparent);
+    clip-path: polygon(#{points($radar-outline)});
+
+    > *::after {
+      content: none;
+    }
+  }
+
+  // Circles instead of polygons.
+  .chart-radar-grid-circle {
+    --_step: calc(var(--_g) * 100% / var(--bs-chart-grid-lines));
+
+    background: repeating-radial-gradient(circle closest-side, #0000 0 calc(var(--_step) - 1.5px), var(--bs-chart-grid-color) calc(var(--_step) - 1px) calc(var(--_step) - 0.5px), #0000 var(--_step));
+    clip-path: none;
+    mask: radial-gradient(circle closest-side, #000 calc(var(--_g) * 100%), #0000 calc(var(--_g) * 100% + 0.5px));
+
+    > *::after {
+      content: none;
+    }
+
+    &.chart-radar-grid-fill {
+      background: color-mix(in oklch, var(--chart-color, var(--chart-1)) 20%, transparent);
+    }
+  }
+
+  // Rings only, no spokes.
+  .chart-radar-grid-no-spokes > *::before {
+    content: none;
+  }
+
+  // A series: the polygon through its values, filled at --bs-chart-fill-opacity.
+  $radar-shape: ();
+  $radar-outer: ();
+  $radar-inner: ();
+
+  @for $k from 0 to $chart-max-axes {
+    $radar-shape: list.append($radar-shape, "calc(50% + var(--_v#{$k}) * var(--_x#{$k})) calc(50% - var(--_v#{$k}) * var(--_y#{$k}))");
+    $radar-outer: list.append($radar-outer, "calc(50% + (var(--_v#{$k}) + var(--_w)) * var(--_x#{$k})) calc(50% - (var(--_v#{$k}) + var(--_w)) * var(--_y#{$k}))");
+  }
+
+  $radar-inner: list.append($radar-inner, "calc(50% + (var(--_v0) - var(--_w)) * var(--_x0)) calc(50% - (var(--_v0) - var(--_w)) * var(--_y0))");
+
+  @for $k from $chart-max-axes - 1 through 1 {
+    $radar-inner: list.append($radar-inner, "calc(50% + (var(--_v#{$k}) - var(--_w)) * var(--_x#{$k})) calc(50% - (var(--_v#{$k}) - var(--_w)) * var(--_y#{$k}))");
+  }
+
+  $radar-inner: list.append($radar-inner, "calc(50% + (var(--_v0) - var(--_w)) * var(--_x0)) calc(50% - (var(--_v0) - var(--_w)) * var(--_y0))");
+
+  .chart-radar .chart-series {
+    @for $k from 0 to $chart-max-axes {
+      --_v#{$k}: calc(var(--chart-v#{$k + 1}, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
+    }
+
+    background-color: var(--chart-color);
+    opacity: var(--bs-chart-fill-opacity);
+    clip-path: polygon(#{points($radar-shape)});
+  }
+
+  // Lines only: an outline of --bs-chart-stroke-width, no fill.
+  .chart-radar-lines .chart-series {
+    --_w: calc(var(--bs-chart-stroke-width) / 2);
+
+    opacity: 1;
+    clip-path: polygon(evenodd, #{points($radar-outer)}, #{list.nth($radar-outer, 1)}, #{points($radar-inner)});
+  }
+
+  // Points: one per axis, in order. Each takes the pointer in the wedge around its axis.
+  .chart-radar .chart-point {
+    --_at: calc(var(--_i) / var(--_n) * 1turn);
+    --_ax: sin(var(--_at));
+    --_ay: cos(var(--_at));
+
+    @for $i from 1 through $chart-max-axes {
+      &:nth-child(#{$i}) {
+        --_i: #{$i - 1};
+      }
+    }
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      pointer-events: auto;
+      content: "";
+      border-radius: 50%;
+      clip-path:
+        polygon(
+          50% 50%,
+          calc(50% + 58% * sin(var(--_at) - 0.5turn / var(--_n))) calc(50% - 58% * cos(var(--_at) - 0.5turn / var(--_n))),
+          calc(50% + 58% * var(--_ax)) calc(50% - 58% * var(--_ay)),
+          calc(50% + 58% * sin(var(--_at) + 0.5turn / var(--_n))) calc(50% - 58% * cos(var(--_at) + 0.5turn / var(--_n)))
+        );
+    }
+
+    &:focus-visible::before {
+      background-color: color-mix(in oklch, var(--bs-focus-ring-color) 25%, transparent);
+    }
+
+    > .chart-tooltip {
+      top: calc(50% - var(--_r) * 27.5% * var(--_ay));
+      left: calc(50% + var(--_r) * 27.5% * var(--_ax));
+      translate: -50% -50%;
+    }
+  }
+
+  .chart-radar .chart-dot {
+    --_d: calc(var(--chart-value, 0) / var(--chart-max, 100) * var(--_r) * 50%);
+
+    top: calc(50% - var(--_d) * var(--_ay));
+    left: calc(50% + var(--_d) * var(--_ax));
+  }
+
+  // Axis labels, just outside the outer ring.
+  .chart-radar .chart-tick {
+    position: absolute;
+    top: calc(50% - var(--_r) * 50% * var(--_ay));
+    left: calc(50% + var(--_r) * 50% * var(--_ax));
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    translate: calc(-50% + 50% * var(--_ax) + var(--bs-chart-label-offset) * var(--_ax) * 0.5) calc(-50% - 50% * var(--_ay) - var(--bs-chart-label-offset) * var(--_ay) * 0.5);
+
+    > * {
+      display: block;
+    }
+  }
+
+  // Radius axis: labels at their --chart-value along --chart-angle (Recharts degrees).
+  .chart-axis-radius {
+    --_at: calc(90deg - var(--chart-angle, 90) * 1deg);
+
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    > * {
+      --_d: calc(var(--chart-value, 0) / var(--chart-max, 100) * var(--_r) * 50%);
+
+      position: absolute;
+      top: calc(50% - var(--_d) * cos(var(--_at)));
+      left: calc(50% + var(--_d) * sin(var(--_at)));
+      line-height: 1;
+      color: var(--foreground);
+      translate: -50% -50%;
+    }
+  }
+
+  // ---------------------------------------------------------------------------------------
+  // Controls: no JavaScript, only :has() on the card (or the .chart) around them.
+  // ---------------------------------------------------------------------------------------
+
+  // Range: a <select class="chart-range">. Choosing its nth option hides the segments and
+  // points before the ones marked data-chart-range="n" (the first option shows everything),
+  // and the ticks whose data-chart-ticks doesn't list n.
+  @for $i from 1 through 4 {
     :is(.card, .chart):has(.chart-range > :nth-child(#{$i}):checked) {
-      :is(.chart-segment, .chart-point):has(~ [data-chart-range="#{$i}"]) {
+      @if $i > 1 {
+        :is(.chart-segment, .chart-point):has(~ [data-chart-range="#{$i}"]) {
+          display: none;
+        }
+
+        .chart-point[data-chart-range="#{$i}"] {
+          flex-grow: 0.5;
+          justify-content: flex-start;
+        }
+      }
+
+      .chart-tick[data-chart-ticks]:not([data-chart-ticks~="#{$i}"]) {
+        display: none;
+      }
+    }
+  }
+
+  // Choice: a <select class="chart-select">, or radios in .chart-tabs. Option n shows the
+  // elements marked data-chart-show="n" (and hides the other marked ones) and activates
+  // data-chart-active="n": a pie sector pushed out, a center value shown.
+  @for $i from 1 through $chart-max-axes {
+    :is(.card, .chart):has(:is(.chart-select > :nth-child(#{$i}), .chart-tabs > :nth-child(#{$i}) > input):checked) {
+      [data-chart-show]:not([data-chart-show="#{$i}"]),
+      .chart-center > [data-chart-active]:not([data-chart-active="#{$i}"]) {
         display: none;
       }
 
-      .chart-point[data-chart-range="#{$i}"] {
-        flex-grow: 0.5;
-        justify-content: flex-start;
+      [data-chart-active="#{$i}"] {
+        --_active: 1;
       }
+    }
+  }
+
+  .chart-tabs {
+    display: flex;
+  }
+
+  .chart-tab {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 0.25rem;
+    justify-content: center;
+    padding: 1rem 1.5rem;
+    text-align: start;
+    cursor: pointer;
+    border-block-start: var(--bs-border-width) solid var(--border);
+
+    & + & {
+      border-inline-start: var(--bs-border-width) solid var(--border);
+    }
+
+    @media (width >= 576px) {
+      padding: 1.5rem 2rem;
+      border-block-start: 0;
+      border-inline-start: var(--bs-border-width) solid var(--border);
+    }
+
+    // The radio stays focusable; the tab shows its state.
+    > input {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    &:has(> input:checked) {
+      background-color: color-mix(in oklch, var(--muted) 50%, transparent);
+    }
+
+    &:has(> input:focus-visible) {
+      z-index: 1;
+      box-shadow: inset 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+    }
+  }
+
+  .chart-tab-label {
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--muted-foreground);
+  }
+
+  .chart-tab-value {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+
+    @media (width >= 576px) {
+      font-size: 1.875rem;
+    }
+  }
+
+  // A card header with .chart-tabs: title on the left, tabs on the right, a rule below.
+  .card:has(> .card-header > .chart-tabs) {
+    padding-block: 0;
+  }
+
+  .card-header:has(> .chart-tabs) {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+    padding: 0;
+    border-block-end: var(--bs-border-width) solid var(--border);
+
+    > :first-child {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: 0.375rem;
+      justify-content: center;
+      padding: 1rem 1.5rem 0.75rem;
+    }
+
+    @media (width >= 576px) {
+      flex-direction: row;
+
+      > :first-child {
+        padding-block: 0;
+      }
+    }
+
+    + .card-body {
+      padding-block: 1.5rem;
     }
   }
 
@@ -488,6 +1438,8 @@
   }
 
   .chart-legend-content {
+    --bs-chart-legend-item-basis: auto;
+
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
@@ -497,8 +1449,10 @@
 
   .chart-legend-item {
     display: inline-flex;
+    flex-basis: var(--bs-chart-legend-item-basis);
     gap: 0.375rem;
     align-items: center;
+    justify-content: center;
     font-size: 0.75rem;
     line-height: 1;
     color: var(--foreground);
@@ -516,7 +1470,7 @@
     width: 0.5rem;
     height: 0.5rem;
     background-color: var(--chart-1);
-    border-radius: var(--bs-radius-1);
+    border-radius: 2px;
   }
 
   // Presentational tooltip chrome (position it yourself or via a chart library).
@@ -540,6 +1494,7 @@
     font-size: 0.75rem;
     line-height: 1;
     color: var(--bs-chart-tooltip-color);
+    white-space: nowrap;
     background-color: var(--bs-chart-tooltip-bg);
     border: var(--bs-border-width) solid var(--bs-chart-tooltip-border);
     border-radius: var(--bs-chart-tooltip-radius);
@@ -548,8 +1503,11 @@
 
   .chart-tooltip-label {
     font-weight: 500;
+    color: var(--bs-chart-tooltip-color, var(--foreground));
   }
 
+  // A row: indicator, name, value. A dot centers on the row; a line or dashed indicator
+  // runs its full height, which holds the label too when the label sits in the name.
   .chart-tooltip-item {
     display: flex;
     flex-wrap: wrap;
@@ -557,8 +1515,13 @@
     align-items: center;
     width: 100%;
 
-    svg {
+    &:has(> :is(.chart-tooltip-indicator-line, .chart-tooltip-indicator-dashed)) {
+      align-items: stretch;
+    }
+
+    > svg {
       flex-shrink: 0;
+      align-self: center;
       width: 0.625rem;
       height: 0.625rem;
       color: var(--muted-foreground);
@@ -571,7 +1534,7 @@
     flex-shrink: 0;
     background-color: var(--chart-indicator);
     border: var(--bs-border-width) solid var(--chart-indicator);
-    border-radius: var(--bs-radius-1);
+    border-radius: 2px;
   }
 
   .chart-tooltip-indicator-dot {
@@ -581,27 +1544,55 @@
 
   .chart-tooltip-indicator-line {
     width: 0.25rem;
-    height: 0.75rem;
-    border-radius: 0;
   }
 
   .chart-tooltip-indicator-dashed {
     width: 0;
-    height: 0.75rem;
     background-color: transparent;
-    border-inline-width: 1.5px;
+    border-width: 1.5px;
     border-style: dashed;
   }
 
   .chart-tooltip-name {
+    display: flex;
     flex: 1 1 auto;
+    align-items: center;
     color: var(--muted-foreground);
+
+    // The label nested in the name, above it, when there's a single row.
+    &:has(> .chart-tooltip-label) {
+      display: grid;
+      gap: 0.375rem;
+    }
+  }
+
+  .chart-tooltip-name:has(> .chart-tooltip-label) + .chart-tooltip-value {
+    align-self: flex-end;
   }
 
   .chart-tooltip-value {
+    margin-inline-start: auto;
     font-family: var(--bs-font-mono);
     font-weight: 500;
-    font-variant-numeric: tabular-nums;
     color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chart-tooltip-unit {
+    margin-inline-start: 0.125rem;
+    font-family: var(--bs-body-font-family);
+    font-weight: 400;
+    color: var(--muted-foreground);
+  }
+
+  // A closing row under a rule, such as a total.
+  .chart-tooltip-total {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding-block-start: 0.375rem;
+    font-weight: 500;
+    color: var(--foreground);
+    border-block-start: var(--bs-border-width) solid var(--border);
   }
 }
