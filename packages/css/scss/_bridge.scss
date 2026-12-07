@@ -13,11 +13,11 @@
 :root,
 :host,
 [data-sb-theme] {
-  // Typography
-  --font-sans: "Geist", "Inter", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", sfmono-regular, menlo, monaco, consolas, monospace;
-  --bs-body-font-family: var(--font-sans);
-  --bs-font-mono: var(--font-mono);
+  // Typography. --font-sans and --font-mono are tokens (tokens.css, a theme file). They are
+  // not declared here: this block is unlayered and would beat every theme. The fallbacks only
+  // apply to a tokens file written before the font tokens existed.
+  --bs-body-font-family: var(--font-sans, system-ui, sans-serif);
+  --bs-font-mono: var(--font-mono, ui-monospace, monospace);
   --bs-code-color: var(--foreground);
   --bs-heading-color: var(--foreground);
 
@@ -144,5 +144,11 @@
     font-feature-settings: "rlig" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  // font-family is inherited as a computed value, so a scoped --font-sans needs the
+  // property set again where the bridge re-applies.
+  [data-sb-theme] {
+    font-family: var(--bs-body-font-family);
   }
 }

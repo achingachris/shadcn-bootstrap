@@ -1,6 +1,6 @@
 ---
 import { resolveTheme, DEFAULT_THEME } from "../../../packages/css/themes/themes.mjs";
-const { tokens } = resolveTheme(DEFAULT_THEME);
+const { tokens, fonts } = resolveTheme(DEFAULT_THEME);
 const groups = Object.entries(tokens).filter(([n]) => !n.startsWith("chart") && !n.startsWith("sidebar"));
 ---
 <div class="docs-table-wrap">
@@ -16,6 +16,8 @@ const groups = Object.entries(tokens).filter(([n]) => !n.startsWith("chart") && 
         </tr>
       ))}
       <tr><td><code>--radius</code></td><td colspan="3"><code>{DEFAULT_THEME.radius}rem</code>. Bootstrap's <code>--bs-radius-1…9</code> are derived from it.</td></tr>
+      <tr><td><code>--font-sans</code></td><td colspan="3"><code class="small">{fonts.sans}</code>. Becomes Bootstrap's <code>--bs-body-font-family</code>.</td></tr>
+      <tr><td><code>--font-mono</code></td><td colspan="3"><code class="small">{fonts.mono}</code>. Becomes Bootstrap's <code>--bs-font-mono</code>.</td></tr>
     </tbody>
   </table>
 </div>

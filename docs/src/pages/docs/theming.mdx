@@ -49,6 +49,8 @@ Defaults below are the **zinc** base color. "Now" shows a swatch of the value in
 
 Each surface token has a matching foreground token for text on top of it: `--background` with `--foreground`, `--primary` with `--primary-foreground`, `--card` with `--card-foreground`, and so on.
 
+The font tokens name families; they don't load them. Load the fonts they lead with (Geist and Geist Mono by default) from your page, or change the token to a font you already load.
+
 ## Change a token
 
 Override tokens after shadcn-bootstrap loads. Every component reads them, so one change restyles everything.
@@ -87,7 +89,7 @@ Five base colors ship as theme files: **zinc** (default), **slate**, **stone**, 
   minHeight="14rem"
 />
 
-For accent colors and radius, use the [theme generator](/themes/). It outputs a block like the one above.
+For accent colors, radius, a font or a base and accent built from your own colors, use the [theme generator](/themes/). It outputs a block like the one above.
 
 ## Add a color
 

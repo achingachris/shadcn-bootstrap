@@ -11,7 +11,9 @@
 export const LAYER_ORDER =
   "@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;";
 
-export const DEFAULT_THEME = { base: "zinc", accent: "default", radius: 0.625 };
+// `base` and `accent` take a name from baseColors / accentColors or a hex color ("#4f46e5").
+// `font` is null (the default stack) or { family, category } for the family that leads --font-sans.
+export const DEFAULT_THEME = { base: "zinc", accent: "default", radius: 0.625, font: null };
 
 const WHITE = "oklch(1 0 0)";
 const NEAR_WHITE = "oklch(0.985 0 0)";
@@ -161,11 +163,135 @@ export const accentColors = {
 
 export const radii = [0, 0.3, 0.5, 0.625, 0.75, 1];
 
-/** Resolve a theme to { tokenName: [light, dark] } plus radius. */
-export function resolveTheme({ base = DEFAULT_THEME.base, accent = DEFAULT_THEME.accent, radius = DEFAULT_THEME.radius } = {}) {
-  const baseTheme = baseColors[base];
+// Fonts are tokens like the colors: the bridge maps --font-sans and --font-mono onto
+// Bootstrap's --bs-body-font-family and --bs-font-mono. Neither stack loads a font file;
+// the page does that (a Google Fonts <link>, @font-face, next/font…).
+const SANS_FALLBACK =
+  '-apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"';
+const SERIF_FALLBACK = 'ui-serif, georgia, cambria, "Times New Roman", times, serif';
+const MONO_FALLBACK = 'ui-monospace, "SF Mono", sfmono-regular, menlo, monaco, consolas, monospace';
+
+export const fonts = {
+  sans: `"Geist", "Inter", ${SANS_FALLBACK}`,
+  mono: `"Geist Mono", ${MONO_FALLBACK}`,
+};
+
+/** A font family name that is safe inside a quoted CSS string and a comment. */
+export function fontName(font) {
+  const family = font && typeof font === "object" ? font.family : font;
+  return String(family ?? "").replace(/["'\\;{}<>*/\n\r]/g, "").trim();
+}
+
+/** --font-sans for a theme font: the family, then the system stack of its category. */
+export function fontStack(font) {
+  const name = fontName(font);
+  if (!name) return fonts.sans;
+  const category = font && typeof font === "object" ? font.category : "sans-serif";
+  const fallback = category === "serif" ? SERIF_FALLBACK : category === "monospace" ? MONO_FALLBACK : SANS_FALLBACK;
+  return `"${name}", ${fallback}`;
+}
+
+// Custom colors. A hex value is converted to oklch (Björn Ottosson's OKLab matrices), then
+// spread over the same steps the named palettes use.
+const HEX = /^#?(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
+
+export function isHex(value) {
+  return typeof value === "string" && HEX.test(value.trim());
+}
+
+/** "#4f46e5" -> [lightness 0-1, chroma, hue in degrees]. */
+export function hexToOklch(hex) {
+  let h = hex.trim().replace("#", "");
+  if (h.length === 3) h = [...h].map((ch) => ch + ch).join("");
+  const [r, g, b] = [0, 2, 4]
+    .map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const lightness = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+  const a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+  const bb = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+  const hue = (Math.atan2(bb, a) * 180) / Math.PI;
+  return [lightness, Math.hypot(a, bb), hue < 0 ? hue + 360 : hue];
+}
+
+const round = (v) => +v.toFixed(3);
+const oklch = (l, c, h) => (c < 0.0005 ? `oklch(${round(l)} 0 0)` : `oklch(${round(l)} ${round(c)} ${round(h)})`);
+
+/**
+ * A base color from one hex value: neutrals tinted with its hue. The value plays the part of
+ * the palette's 500 step (zinc-500, slate-500), so its chroma is capped at slate's.
+ */
+export function customBase(hex) {
+  const [, chroma, hue] = hexToOklch(hex);
+  const tint = Math.min(chroma, 0.05);
+  const step = (l, ratio) => oklch(l, tint * ratio, hue);
+  return {
+    label: "Custom",
+    tokens: buildBase({
+      fg: step(0.14, 0.9),
+      primary: step(0.21, 0.9),
+      secondary: step(0.967, 0.15),
+      mutedFg: step(0.553, 1),
+      border: step(0.925, 0.28),
+      ring: step(0.706, 0.87),
+      secondaryDark: step(0.275, 0.89),
+      fgDark: step(0.985, 0.065),
+    }),
+  };
+}
+
+/** WCAG relative luminance of an oklch color, clipped to sRGB. */
+function luminance(l, c, h) {
+  const a = c * Math.cos((h * Math.PI) / 180);
+  const b = c * Math.sin((h * Math.PI) / 180);
+  const lc = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const mc = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const sc = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const clip = (v) => Math.min(Math.max(v, 0), 1);
+  return (
+    0.2126 * clip(4.0767416621 * lc - 3.3077115913 * mc + 0.2309699292 * sc) +
+    0.7152 * clip(-1.2684380046 * lc + 2.6097574011 * mc - 0.3413193965 * sc) +
+    0.0722 * clip(-0.0041960863 * lc - 0.7034186147 * mc + 1.707614701 * sc)
+  );
+}
+
+/** WCAG contrast ratio between two oklch colors ([l, c, h] each). */
+export function contrast(one, two) {
+  const [hi, lo] = [luminance(...one), luminance(...two)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/**
+ * An accent from one hex value: the color itself in light mode, lifted for dark mode (dark
+ * values stay as dark surfaces need them). Each gets the foreground with the higher contrast
+ * ratio against it: a near-white or a near-black, both tinted with the accent's hue. A
+ * lightness cutoff would not do: periwinkle and mid greens are light enough to wash out white
+ * text well below it.
+ */
+export function customAccent(hex) {
+  const [l, c, h] = hexToOklch(hex);
+  const darkL = l >= 0.8 ? l : Math.min(Math.max(l + 0.07, 0.55), 0.8);
+  const light = [0.975, Math.min(c, 0.016), h];
+  const dark = [0.16, Math.min(c, 0.05), h];
+  const on = (lightness) => {
+    const accent = [lightness, c, h];
+    return oklch(...(contrast(accent, dark) > contrast(accent, light) ? dark : light));
+  };
+  return { label: "Custom", light: [oklch(l, c, h), on(l)], dark: [oklch(darkL, c, h), on(darkL)] };
+}
+
+/** Resolve a theme to { tokenName: [light, dark] } plus radius and font stacks. */
+export function resolveTheme({
+  base = DEFAULT_THEME.base,
+  accent = DEFAULT_THEME.accent,
+  radius = DEFAULT_THEME.radius,
+  font = DEFAULT_THEME.font,
+} = {}) {
+  const baseTheme = Object.hasOwn(baseColors, base) ? baseColors[base] : isHex(base) ? customBase(base) : null;
   if (!baseTheme) throw new Error(`Unknown base color "${base}"`);
-  const accentTheme = accentColors[accent];
+  const accentTheme = Object.hasOwn(accentColors, accent) ? accentColors[accent] : isHex(accent) ? customAccent(accent) : null;
   if (!accentTheme) throw new Error(`Unknown accent color "${accent}"`);
 
   const tokens = { ...baseTheme.tokens };
@@ -179,24 +305,31 @@ export function resolveTheme({ base = DEFAULT_THEME.base, accent = DEFAULT_THEME
     tokens["sidebar-primary-foreground"] = [lpf, dpf];
     tokens["sidebar-ring"] = [lp, dp];
   }
-  return { tokens, radius };
+  return { tokens, radius, fonts: { sans: fontStack(font), mono: fonts.mono } };
 }
 
 /**
  * Render a theme as CSS.
- * @param {object} theme  { base, accent, radius }
+ * @param {object} theme  { base, accent, radius, font }
  * @param {object} opts   selector (default ":root"), layer (wrap in @layer custom), header (comment)
  */
 export function renderTheme(theme = DEFAULT_THEME, { selector = ":root", layer = true, header = true } = {}) {
-  const { tokens, radius } = resolveTheme(theme);
+  const { tokens, radius, fonts: stacks } = resolveTheme(theme);
   const t = { ...DEFAULT_THEME, ...theme };
   const indent = layer ? "    " : "  ";
-  const lines = [`${indent}--radius: ${radius}rem;`];
+  const lines = [
+    `${indent}--radius: ${radius}rem;`,
+    `${indent}--font-sans: ${stacks.sans};`,
+    `${indent}--font-mono: ${stacks.mono};`,
+  ];
   for (const [name, [light, dark]] of Object.entries(tokens)) {
     lines.push(`${indent}--${name}: ${light === dark ? light : `light-dark(${light}, ${dark})`};`);
   }
   const block = `${layer ? "  " : ""}${selector} {\n${lines.join("\n")}\n${layer ? "  " : ""}}`;
-  const head = header ? `/* shadcn-bootstrap theme: base=${t.base} accent=${t.accent} radius=${t.radius}rem */\n` : "";
+  const font = fontName(t.font);
+  const head = header
+    ? `/* shadcn-bootstrap theme: base=${t.base} accent=${t.accent} radius=${t.radius}rem${font ? ` font=${font}` : ""} */\n`
+    : "";
   return layer ? `${head}${LAYER_ORDER}\n\n@layer custom {\n${block}\n}\n` : `${head}${block}\n`;
 }
 

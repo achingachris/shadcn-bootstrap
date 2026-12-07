@@ -38,7 +38,7 @@ The docs site deploys on Vercel from `main` (previews for other branches). The V
 ## Repository map
 
 ```
-packages/css/themes/themes.mjs     Tokens: base colors, accents, radius, renderTheme(). Single source of truth.
+packages/css/themes/themes.mjs     Tokens: base colors, accents, radius, fonts, custom colors, renderTheme(). Single source of truth.
 packages/css/scss/_bridge.scss     shadcn tokens -> Bootstrap --bs-* variables
 packages/css/scss/_layers.scss     Bootstrap 6's cascade-layer order
 packages/css/scss/components/      One partial per component (_button.scss …)
@@ -77,6 +77,7 @@ dist/                              Build output (gitignored, published to npm)
 
 - Edit tokens only in `packages/css/themes/themes.mjs`. The build and the docs theme generator both import it.
 - Colors are `light-dark(light, dark)`. `light-dark()` only accepts colors, so never wrap lengths or percentages in it.
+- `--font-sans` and `--font-mono` are tokens too (`fonts` in `themes.mjs`). Don't declare them in the bridge: its `:root` block is unlayered and would beat every theme file. The bridge only maps them onto `--bs-body-font-family` and `--bs-font-mono`.
 - `[data-sb-theme]` re-applies the bridge inside a subtree, so scoped themes work. Keep that selector on the bridge.
 
 ### Components

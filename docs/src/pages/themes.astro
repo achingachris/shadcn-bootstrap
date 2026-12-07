@@ -2,54 +2,132 @@
 import DocsLayout from "../layouts/DocsLayout.astro";
 import CopyButton from "../components/CopyButton.astro";
 import { CLI_VERSION } from "../lib/build-info";
+import { themePrompt } from "../lib/ai";
+import { REPO } from "../lib/skills";
+import { CATEGORY_LABELS, FONT_CATEGORIES, FONT_LIMIT, fontLinks } from "../lib/fonts";
+import { googleFonts } from "../lib/google-fonts";
 import { baseColors, accentColors, radii, renderTheme, DEFAULT_THEME } from "../../../packages/css/themes/themes.mjs";
 
 const initial = renderTheme(DEFAULT_THEME);
 const scoped = renderTheme(DEFAULT_THEME, { selector: '[data-sb-theme="generator"]', layer: false, header: false });
+const links = fontLinks();
 const swatch = (name: string) => {
   const a = (accentColors as any)[name];
   return a.light ? a.light[0] : (baseColors as any).zinc.tokens.primary[0];
 };
+// Starting points for the two custom colors (slate-500, indigo-600).
+const CUSTOM = { base: "#64748b", accent: "#4f46e5" };
+
+// Every Google Fonts family when GOOGLE_FONTS_API_KEY is set, a short built-in list otherwise.
+const { fonts } = await googleFonts();
+const fontCount = fonts.length.toLocaleString("en-US");
+const topFonts = fonts.slice(0, FONT_LIMIT);
+
+// "Copy this AI prompt": the script rebuilds it from the current options, with these links.
+const promptLinks = {
+  generatorUrl: new URL("/themes/", Astro.site).href,
+  installUrl: new URL("/docs/installation/", Astro.site).href,
+  themingUrl: new URL("/docs/theming/", Astro.site).href,
+  repo: REPO,
+};
+const summarize = (base: string, accent: string, radius: number, font: string) => `base color ${base}, accent ${accent}, radius ${radius}rem, font ${font}`;
+const prompt = themePrompt({
+  summary: summarize((baseColors as any)[DEFAULT_THEME.base].label, (accentColors as any)[DEFAULT_THEME.accent].label, DEFAULT_THEME.radius, "Geist"),
+  css: initial,
+  fontLinks: links,
+  ...promptLinks,
+});
+
+const palette = ["background", "foreground", "primary", "secondary", "muted", "accent", "destructive", "border"];
 const headings = [
   { depth: 2, slug: "preview", text: "Preview" },
   { depth: 2, slug: "css", text: "CSS" },
+  { depth: 2, slug: "font", text: "Font" },
+  { depth: 2, slug: "ai-prompt", text: "AI prompt" },
 ];
 ---
-<DocsLayout title="Theme generator" eyebrow="Themes" description="Pick a base color, an accent and a radius. The preview is the output of the CSS below it; paste that CSS after shadcn-bootstrap." headings={headings}>
+<DocsLayout title="Theme generator" eyebrow="Themes" description="Pick a base color, an accent, a radius and a font, or bring your own colors. The preview is the output of the CSS below it; paste that CSS after shadcn-bootstrap." headings={headings}>
   <style id="generator-style" set:html={scoped}></style>
 
   <form class="generator-controls" data-generator aria-label="Theme options">
     <fieldset>
       <legend class="form-label">Base color</legend>
-      <div class="d-flex flex-wrap gap-2">
+      <div class="generator-options">
         {Object.entries(baseColors).map(([name, b]) => (
           <label class="btn btn-outline btn-sm btn-check">
-            <input type="radio" name="base" value={name} checked={name === DEFAULT_THEME.base}>
-            <span class="docs-swatch" style={`background:${(b as any).tokens.primary[0]}; width: 0.875rem; height: 0.875rem`}></span>{(b as any).label}
+            <input type="radio" name="base" value={name} data-label={(b as any).label} checked={name === DEFAULT_THEME.base}>
+            <span class="docs-swatch generator-dot" style={`background:${(b as any).tokens.primary[0]}`}></span>{(b as any).label}
           </label>
         ))}
+        <span class="generator-custom">
+          <label class="btn btn-outline btn-sm btn-check">
+            <input type="radio" name="base" value="custom">
+            <span class="docs-swatch generator-dot" data-custom-swatch="base" style={`background:${CUSTOM.base}`}></span>Custom
+          </label>
+          <input type="color" class="form-control form-control-sm form-control-color" value={CUSTOM.base} data-custom-color="base" aria-label="Pick a custom base color">
+          <input type="text" class="form-control form-control-sm generator-hex" value={CUSTOM.base} data-custom-hex="base" aria-label="Custom base color as hex" maxlength="7" spellcheck="false" autocomplete="off">
+        </span>
       </div>
+      <p class="form-text">A custom base tints the neutrals (backgrounds, borders, muted text) with your color's hue.</p>
     </fieldset>
     <fieldset>
       <legend class="form-label">Accent</legend>
-      <div class="d-flex flex-wrap gap-2">
+      <div class="generator-options">
         {Object.entries(accentColors).map(([name, a]) => (
           <label class="btn btn-outline btn-sm btn-check">
-            <input type="radio" name="accent" value={name} checked={name === DEFAULT_THEME.accent}>
-            <span class="docs-swatch" style={`background:${swatch(name)}; width: 0.875rem; height: 0.875rem`}></span>{(a as any).label}
+            <input type="radio" name="accent" value={name} data-label={(a as any).label} checked={name === DEFAULT_THEME.accent}>
+            <span class="docs-swatch generator-dot" style={`background:${swatch(name)}`}></span>{(a as any).label}
           </label>
         ))}
+        <span class="generator-custom">
+          <label class="btn btn-outline btn-sm btn-check">
+            <input type="radio" name="accent" value="custom">
+            <span class="docs-swatch generator-dot" data-custom-swatch="accent" style={`background:${CUSTOM.accent}`}></span>Custom
+          </label>
+          <input type="color" class="form-control form-control-sm form-control-color" value={CUSTOM.accent} data-custom-color="accent" aria-label="Pick a custom accent color">
+          <input type="text" class="form-control form-control-sm generator-hex" value={CUSTOM.accent} data-custom-hex="accent" aria-label="Custom accent color as hex" maxlength="7" spellcheck="false" autocomplete="off">
+        </span>
       </div>
+      <p class="form-text">A custom accent becomes <code>--primary</code>. Dark mode gets a lighter step of it, and the text on top is picked for contrast.</p>
     </fieldset>
     <fieldset>
       <legend class="form-label">Radius</legend>
-      <div class="d-flex flex-wrap gap-2">
+      <div class="generator-options">
         {radii.map((r) => (
           <label class="btn btn-outline btn-sm btn-check">
-            <input type="radio" name="radius" value={r} checked={r === DEFAULT_THEME.radius}>{r}rem
+            <input type="radio" name="radius-preset" value={r} checked={r === DEFAULT_THEME.radius}>
+            <span class="generator-corner" style={`--r:${r}rem`}></span>{r}
           </label>
         ))}
       </div>
+      <div class="generator-radius">
+        <div class="form-range">
+          <input type="range" class="form-range-input" name="radius" min="0" max="1.5" step="0.025" value={DEFAULT_THEME.radius} aria-label="Radius in rem">
+        </div>
+        <span class="generator-radius-box" data-radius-box style={`--r:${DEFAULT_THEME.radius}rem`} aria-hidden="true"></span>
+        <output data-radius-output>{DEFAULT_THEME.radius}rem</output>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend class="form-label">Font</legend>
+      <div class="generator-font-filters">
+        <input type="search" class="form-control form-control-sm" placeholder={`Search ${fontCount} Google Fonts`} aria-label="Search Google Fonts" data-font-search spellcheck="false" autocomplete="off">
+        <select class="form-control form-control-sm" aria-label="Font category" data-font-category>
+          <option value="">All categories</option>
+          {FONT_CATEGORIES.map((c) => <option value={c}>{CATEGORY_LABELS[c]}</option>)}
+        </select>
+      </div>
+      <div class="generator-options" data-font-options>
+        <label class="btn btn-outline btn-sm btn-check">
+          <input type="radio" name="font" value="" checked>Default (Geist)
+        </label>
+        {topFonts.map((f) => (
+          <label class="btn btn-outline btn-sm btn-check" style={`font-family: "sb-preview ${f.family}", var(--bs-body-font-family)`}>
+            <input type="radio" name="font" value={f.family} data-category={f.category} data-wght={f.wght}>{f.family}
+          </label>
+        ))}
+      </div>
+      <p class="form-text" data-font-status aria-live="polite">Showing the {topFonts.length} most popular of {fontCount}. Search to find the rest.</p>
     </fieldset>
   </form>
 
@@ -63,6 +141,33 @@ const headings = [
       </div>
     </div>
     <div class="docs-example-preview generator-preview" data-sb-theme="generator">
+      <div class="generator-summary" aria-live="polite">
+        <span class="badge badge-outline">Base: <span data-summary="base">Zinc</span></span>
+        <span class="badge badge-outline">Accent: <span data-summary="accent">Default</span></span>
+        <span class="badge badge-outline">Radius: <span data-summary="radius">{DEFAULT_THEME.radius}rem</span></span>
+        <span class="badge badge-outline">Font: <span data-summary="font">Geist</span></span>
+      </div>
+
+      <div class="generator-type">
+        <p class="generator-type-title"><span data-summary="font">Geist</span>: the quick brown fox jumps over the lazy dog</p>
+        <p class="generator-type-body">Body text, headings, buttons and inputs all read <code>--font-sans</code>. Sphinx of black quartz, judge my vow: 0123456789.</p>
+        <p class="generator-type-weights">
+          <span style="font-weight: 400">Regular 400</span>
+          <span style="font-weight: 500">Medium 500</span>
+          <span style="font-weight: 600">Semibold 600</span>
+          <span style="font-weight: 700">Bold 700</span>
+        </p>
+      </div>
+
+      <div class="generator-palette">
+        {palette.map((name) => (
+          <div class="generator-tile">
+            <span class="generator-tile-color" style={`background: var(--${name})`}></span>
+            <code>--{name}</code>
+          </div>
+        ))}
+      </div>
+
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">Create an account</h3>
@@ -76,15 +181,15 @@ const headings = [
           <div class="d-flex align-items-center gap-2"><input class="check" type="checkbox" id="gen-terms" checked><label for="gen-terms">Accept terms</label></div>
           <div class="d-flex align-items-center gap-2"><div class="switch"><input type="checkbox" role="switch" id="gen-news" checked></div><label for="gen-news">Newsletter</label></div>
         </div>
-        <div class="card-footer"><button class="btn btn-solid theme-primary w-100">Create account</button></div>
+        <div class="card-footer"><button type="button" class="btn btn-solid theme-primary w-100">Create account</button></div>
       </div>
-      <div class="d-grid gap-3 align-content-start" style="min-width: 16rem; flex: 1">
+      <div class="d-grid gap-3 align-content-start">
         <div class="d-flex flex-wrap gap-2">
-          <button class="btn btn-solid theme-primary">Primary</button>
-          <button class="btn btn-solid theme-secondary">Secondary</button>
-          <button class="btn btn-outline">Outline</button>
-          <button class="btn btn-text">Ghost</button>
-          <button class="btn btn-solid theme-danger">Delete</button>
+          <button type="button" class="btn btn-solid theme-primary">Primary</button>
+          <button type="button" class="btn btn-solid theme-secondary">Secondary</button>
+          <button type="button" class="btn btn-outline">Outline</button>
+          <button type="button" class="btn btn-text">Ghost</button>
+          <button type="button" class="btn btn-solid theme-danger">Delete</button>
         </div>
         <div class="d-flex flex-wrap gap-2">
           <span class="badge">Badge</span><span class="badge theme-secondary">Secondary</span><span class="badge badge-outline">Outline</span><span class="badge theme-danger">Destructive</span>
@@ -94,6 +199,13 @@ const headings = [
           <div class="alert-title">Theme applied</div>
           <div class="alert-description">Every component reads the same tokens.</div>
         </div>
+        <div class="progress" role="progressbar" aria-label="Storage used" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" style="width: 66%"></div>
+        </div>
+        <div class="form-range">
+          <input type="range" class="form-range-input" min="0" max="100" step="1" value="40" aria-label="Volume">
+        </div>
+        <p class="mb-0 fg-3">Links follow the accent too: <a href="#css">see the CSS</a>.</p>
       </div>
     </div>
   </figure>
@@ -107,34 +219,311 @@ const headings = [
     </div>
     <pre><code data-generator-output>{initial}</code></pre>
   </div>
+
+  <h2 id="font">Font</h2>
+  <p>The CSS names the font in <code>--font-sans</code> and <code>--font-mono</code>; it doesn't load the files. Add these tags to your <code>&lt;head&gt;</code>, or load the same families your own way (self-hosted files, <code>next/font</code>).</p>
+  <div class="docs-code">
+    <div class="docs-code-bar">
+      <span class="docs-code-label">&lt;head&gt;</span>
+      <span data-generator-links-copy><CopyButton code={links} /></span>
+    </div>
+    <pre><code data-generator-links>{links}</code></pre>
+  </div>
+
+  <h2 id="ai-prompt">AI prompt</h2>
+  <p>Hand the theme to a coding agent. The prompt carries the CSS and the font tags above, and tells the agent where they go in your project.</p>
+  <button type="button" class="btn btn-solid theme-primary generator-prompt-copy" data-generator-prompt data-prompt-links={JSON.stringify(promptLinks)}>
+    <svg class="icon-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+    <svg class="icon-check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+    <span data-generator-prompt-label>Copy this AI prompt</span>
+  </button>
+  <details class="generator-prompt">
+    <summary>Read the prompt</summary>
+    <div class="docs-code">
+      <pre><code data-generator-prompt-output>{prompt}</code></pre>
+    </div>
+  </details>
 </DocsLayout>
 
 <script>
-  import { renderTheme } from "../../../packages/css/themes/themes.mjs";
+  import { renderTheme, isHex } from "../../../packages/css/themes/themes.mjs";
+  import { themePrompt } from "../lib/ai";
+  import { FONT_LIMIT, fontLinks, fontsUrl, fromTuple, previewUrl, type FontEntry, type FontTuple } from "../lib/fonts";
+
+  type Slot = "base" | "accent";
 
   const form = document.querySelector<HTMLFormElement>("[data-generator]")!;
   const style = document.getElementById("generator-style")!;
   const output = document.querySelector<HTMLElement>("[data-generator-output]")!;
   const copy = document.querySelector<HTMLButtonElement>("[data-generator-copy] [data-copy]")!;
+  const linksOutput = document.querySelector<HTMLElement>("[data-generator-links]")!;
+  const linksCopy = document.querySelector<HTMLButtonElement>("[data-generator-links-copy] [data-copy]")!;
+  const promptButton = document.querySelector<HTMLButtonElement>("[data-generator-prompt]")!;
+  const promptLabel = promptButton.querySelector<HTMLElement>("[data-generator-prompt-label]")!;
+  const promptOutput = document.querySelector<HTMLElement>("[data-generator-prompt-output]")!;
+  const promptLinks = JSON.parse(promptButton.dataset.promptLinks!);
+  const one = <T extends HTMLElement>(selector: string) => form.querySelector<T>(selector)!;
+  const slider = one<HTMLInputElement>('input[name="radius"]');
+  const presets = [...form.querySelectorAll<HTMLInputElement>('input[name="radius-preset"]')];
+  const radiusBox = one<HTMLElement>("[data-radius-box]");
+  const radiusOutput = one<HTMLOutputElement>("[data-radius-output]");
+  const search = one<HTMLInputElement>("[data-font-search]");
+  const category = one<HTMLSelectElement>("[data-font-category]");
+  const options = one<HTMLElement>("[data-font-options]");
+  const status = one<HTMLElement>("[data-font-status]");
+  const defaultFont = options.querySelector<HTMLLabelElement>("label")!;
+
+  const colorInput = (slot: Slot) => one<HTMLInputElement>(`[data-custom-color="${slot}"]`);
+  const hexInput = (slot: Slot) => one<HTMLInputElement>(`[data-custom-hex="${slot}"]`);
+  const checked = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+
+  /** "#abc" or "abc" -> "#aabbcc", which is what <input type="color"> takes. */
+  function normalizeHex(value: string) {
+    let hex = value.trim().replace("#", "").toLowerCase();
+    if (hex.length === 3) hex = [...hex].map((c) => c + c).join("");
+    return `#${hex}`;
+  }
+
+  function selectedFont(): FontEntry | null {
+    const input = checked("font");
+    if (!input?.value) return null;
+    return { family: input.value, category: input.dataset.category as FontEntry["category"], wght: input.dataset.wght ?? "" };
+  }
+
+  // The preview needs the real font, all weights. Each family is requested once.
+  function loadFont(font: FontEntry) {
+    const href = fontsUrl([font]);
+    if ([...document.styleSheets].some((sheet) => sheet.href === href)) return;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.append(link);
+  }
 
   function update() {
-    const data = new FormData(form);
-    const theme = { base: String(data.get("base")), accent: String(data.get("accent")), radius: Number(data.get("radius")) };
+    const color = (slot: Slot) => {
+      const input = checked(slot)!;
+      return input.value === "custom" ? { value: colorInput(slot).value, label: colorInput(slot).value } : { value: input.value, label: input.dataset.label! };
+    };
+    const base = color("base");
+    const accent = color("accent");
+    const radius = Number(slider.value);
+    const font = selectedFont();
+    const theme = { base: base.value, accent: accent.value, radius, font };
+
     style.textContent = renderTheme(theme, { selector: '[data-sb-theme="generator"]', layer: false, header: false });
     const css = renderTheme(theme);
     output.textContent = css;
     copy.dataset.copy = css;
+
+    const links = fontLinks(font ?? undefined);
+    linksOutput.textContent = links;
+    linksCopy.dataset.copy = links;
+    if (font) loadFont(font);
+
+    radiusBox.style.setProperty("--r", `${radius}rem`);
+    radiusOutput.textContent = `${radius}rem`;
+    const summary: Record<string, string> = { base: base.label, accent: accent.label, radius: `${radius}rem`, font: font?.family ?? "Geist" };
+    document.querySelectorAll<HTMLElement>("[data-summary]").forEach((el) => (el.textContent = summary[el.dataset.summary!]));
+
+    promptOutput.textContent = themePrompt({
+      summary: `base color ${summary.base}, accent ${summary.accent}, radius ${summary.radius}, font ${summary.font}`,
+      css,
+      fontLinks: links,
+      ...promptLinks,
+    });
   }
-  form.addEventListener("change", update);
+
+  // "Copy this AI prompt" copies what the block under it shows.
+  let copied: number | undefined;
+  promptButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(promptOutput.textContent ?? "");
+    } catch {
+      // No clipboard access: show the prompt so it can be selected by hand.
+      promptOutput.closest("details")!.open = true;
+      return;
+    }
+    promptButton.classList.add("is-copied");
+    promptLabel.textContent = "Copied";
+    clearTimeout(copied);
+    copied = window.setTimeout(() => {
+      promptButton.classList.remove("is-copied");
+      promptLabel.textContent = "Copy this AI prompt";
+    }, 1500);
+  });
+
+  // --- Custom colors: the color well and the hex field edit one value, and using either
+  // selects "Custom".
+  function setCustom(slot: Slot, hex: string, from: HTMLInputElement) {
+    const well = colorInput(slot);
+    const field = hexInput(slot);
+    if (from !== well) well.value = hex;
+    if (from !== field) field.value = hex;
+    field.removeAttribute("aria-invalid");
+    one<HTMLElement>(`[data-custom-swatch="${slot}"]`).style.background = hex;
+    one<HTMLInputElement>(`input[name="${slot}"][value="custom"]`).checked = true;
+  }
+
+  // --- Fonts: the page ships the most popular families; the rest of the list is fetched once
+  // and searched here.
+  let fonts: Promise<FontEntry[]> | undefined;
+  const allFonts = () =>
+    (fonts ??= fetch("/themes/fonts.json")
+      .then((res) => res.json())
+      .then((list: FontTuple[]) => list.map(fromTuple)));
+
+  function fontOption(font: FontEntry, isChecked: boolean) {
+    const label = document.createElement("label");
+    label.className = "btn btn-outline btn-sm btn-check";
+    label.style.fontFamily = `"sb-preview ${font.family}", var(--bs-body-font-family)`;
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "font";
+    input.value = font.family;
+    input.dataset.category = font.category;
+    input.dataset.wght = font.wght;
+    input.checked = isChecked;
+    label.append(input, font.family);
+    return label;
+  }
+
+  // Labels are set in their own font. Google's CSS is fetched for just the letters of the names
+  // and its families renamed ("sb-preview Inter"), so a cut-down face never stands in for the
+  // real one in the preview.
+  const previewed = new Set<string>();
+  async function loadPreviews(list: FontEntry[]) {
+    const fresh = list.filter((f) => !previewed.has(f.family));
+    if (!fresh.length) return;
+    fresh.forEach((f) => previewed.add(f.family));
+    try {
+      const res = await fetch(previewUrl(fresh));
+      if (!res.ok) return;
+      const sheet = document.createElement("style");
+      sheet.textContent = (await res.text()).replace(/font-family:\s*'([^']+)'/g, "font-family: 'sb-preview $1'");
+      document.head.append(sheet);
+    } catch {
+      // Offline or blocked: the labels stay in the page font.
+    }
+  }
+
+  let renders = 0;
+  async function renderFonts() {
+    const render = ++renders;
+    let list: FontEntry[];
+    try {
+      list = await allFonts();
+    } catch {
+      fonts = undefined;
+      status.textContent = "The font list didn't load. Check your connection and search again.";
+      return;
+    }
+    if (render !== renders) return;
+
+    const query = search.value.trim().toLowerCase();
+    const matches = list.filter((f) => (!category.value || f.category === category.value) && f.family.toLowerCase().includes(query));
+    // Names that start with the query come before names that only contain it.
+    if (query) matches.sort((a, b) => Number(b.family.toLowerCase().startsWith(query)) - Number(a.family.toLowerCase().startsWith(query)));
+    const shown = matches.slice(0, FONT_LIMIT);
+    // The selected font stays in the list whatever the search says.
+    const current = selectedFont();
+    const visible = current && !shown.some((f) => f.family === current.family) ? [current, ...shown] : shown;
+
+    options.replaceChildren(defaultFont, ...visible.map((f) => fontOption(f, f.family === current?.family)));
+    const total = list.length.toLocaleString("en-US");
+    if (!query && !category.value) status.textContent = `Showing the ${shown.length} most popular of ${total}. Search to find the rest.`;
+    else if (!matches.length) status.textContent = "No fonts match.";
+    else if (matches.length > shown.length) status.textContent = `Showing ${shown.length} of ${matches.length.toLocaleString("en-US")} matches. Keep typing to narrow it down.`;
+    else status.textContent = matches.length === 1 ? "1 match." : `${matches.length} matches.`;
+    loadPreviews(visible);
+  }
+
+  let timer: number | undefined;
+  form.addEventListener("input", (event) => {
+    const target = event.target as HTMLInputElement;
+
+    if (target === search || (target as HTMLElement) === category) {
+      clearTimeout(timer);
+      timer = window.setTimeout(renderFonts, target === search ? 150 : 0);
+      return;
+    }
+    if (target.dataset.customColor) setCustom(target.dataset.customColor as Slot, target.value, target);
+    if (target.dataset.customHex) {
+      if (!isHex(target.value)) {
+        target.setAttribute("aria-invalid", "true");
+        return;
+      }
+      setCustom(target.dataset.customHex as Slot, normalizeHex(target.value), target);
+    }
+    if (target.name === "radius-preset") {
+      // Hand over to the slider: its own input event updates the theme (and Bootstrap's fill).
+      slider.value = target.value;
+      slider.dispatchEvent(new Event("input", { bubbles: true }));
+      return;
+    }
+    if (target === slider) presets.forEach((preset) => (preset.checked = Number(preset.value) === Number(slider.value)));
+    update();
+  });
+  // Enter in the search or hex fields must not reload the page.
+  form.addEventListener("submit", (event) => event.preventDefault());
+
+  // A reload can restore form values: bring the hex fields, swatches and output in line.
+  (["base", "accent"] as const).forEach((slot) => {
+    const hex = colorInput(slot).value;
+    hexInput(slot).value = hex;
+    one<HTMLElement>(`[data-custom-swatch="${slot}"]`).style.background = hex;
+  });
+  presets.forEach((preset) => (preset.checked = Number(preset.value) === Number(slider.value)));
+  update();
+  loadPreviews(
+    [...options.querySelectorAll<HTMLInputElement>('input[name="font"]')]
+      .filter((input) => input.value)
+      .map((input) => ({ family: input.value, category: input.dataset.category as FontEntry["category"], wght: input.dataset.wght ?? "" })),
+  );
 </script>
 
 <style is:global>
   @layer custom {
     .generator-controls { display: grid; gap: 1.25rem; margin-bottom: 1rem; }
-    .generator-controls fieldset { padding: 0; margin: 0; border: 0; }
+    .generator-controls fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+    .generator-controls .form-text { margin: 0.5rem 0 0; }
     .generator-controls .btn-check { gap: 0.375rem; }
     .generator-controls .btn-check:has(input:checked) { border-color: var(--ring); background-color: var(--accent); color: var(--accent-foreground); }
-    .generator-preview { align-items: flex-start; }
-    .generator-preview > .card { width: 20rem; }
+    .generator-options { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .generator-dot { width: 0.875rem; height: 0.875rem; }
+
+    .generator-custom { display: inline-flex; gap: 0.375rem; align-items: center; }
+    .generator-hex { width: 6rem; font-family: var(--font-mono); }
+
+    /* One corner of a box, drawn at the option's radius. */
+    .generator-corner { display: inline-block; width: 0.875rem; height: 0.875rem; border: 2px solid currentColor; border-block-end: 0; border-inline-end: 0; border-start-start-radius: min(var(--r), 0.875rem); }
+    .generator-radius { display: flex; gap: 0.875rem; align-items: center; max-width: 28rem; margin-top: 0.75rem; }
+    .generator-radius .form-range { flex: 1; }
+    .generator-radius-box { flex: none; width: 3.5rem; height: 2.5rem; border: 2px solid var(--primary); border-radius: var(--r); background: var(--muted); }
+    .generator-radius output { min-width: 4.25rem; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted-foreground); }
+
+    .generator-font-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.625rem; }
+    .generator-font-filters input { width: 17rem; max-width: 100%; }
+    .generator-font-filters select { width: auto; }
+
+    .generator-preview { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; align-items: start; justify-content: stretch; padding: 1.5rem; }
+    .generator-summary, .generator-type, .generator-palette { grid-column: 1 / -1; }
+    .generator-summary { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .generator-type { display: grid; gap: 0.5rem; }
+    .generator-type p { margin: 0; }
+    .generator-type-title { font-size: 1.5rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+    .generator-type-body { color: var(--muted-foreground); }
+    .generator-type-weights { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.875rem; }
+    .generator-palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 0.75rem; }
+    .generator-tile { display: grid; gap: 0.375rem; font-size: 0.75rem; }
+    .generator-tile code { justify-self: start; }
+
+    .generator-prompt-copy .icon-check, .generator-prompt-copy.is-copied .icon-copy { display: none; }
+    .generator-prompt-copy.is-copied .icon-check { display: block; }
+    .generator-prompt { margin-top: 1rem; }
+    .generator-prompt summary { font-size: 0.875rem; color: var(--muted-foreground); cursor: pointer; }
+    .generator-prompt .docs-code { margin-top: 0.75rem; }
+    .generator-prompt pre { max-height: 24rem; overflow: auto; white-space: pre-wrap; }
+    .generator-tile-color { height: 2.75rem; border: 1px solid var(--border); border-radius: var(--bs-radius-6); }
   }
 </style>

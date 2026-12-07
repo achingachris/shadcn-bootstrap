@@ -1,6 +1,6 @@
 ---
 name: shadcn-bootstrap-theming
-description: Customize the look of shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6. Covers shadcn's tokens in tokens.css (light-dark() color pairs and --radius), the bridge that maps them onto Bootstrap's --bs-* variables, the five base color theme files, accent colors and radius from the theme generator, adding a theme color such as warning, scoped themes with [data-sb-theme], and dark mode with data-bs-theme plus a toggle that respects the OS preference. Use when changing the primary color, brand colors, radius, base color (zinc, slate, stone, neutral, gray), adding a color, theming part of a page, adding dark mode or a light/dark toggle, fixing a flash of the wrong mode, or when Bootstrap's own variables don't follow the shadcn tokens.
+description: Customize the look of shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6. Covers shadcn's tokens in tokens.css (light-dark() color pairs, --radius, --font-sans and --font-mono), the bridge that maps them onto Bootstrap's --bs-* variables, the five base color theme files, accent colors, radius, fonts and custom colors from the theme generator, adding a theme color such as warning, scoped themes with [data-sb-theme], and dark mode with data-bs-theme plus a toggle that respects the OS preference. Use when changing the primary color, brand colors, radius, the font, base color (zinc, slate, stone, neutral, gray), adding a color, theming part of a page, adding dark mode or a light/dark toggle, fixing a flash of the wrong mode, or when Bootstrap's own variables don't follow the shadcn tokens.
 guide: /docs/theming/
 ---
 
@@ -8,8 +8,8 @@ guide: /docs/theming/
 
 shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6. Theming works in three layers:
 
-1. **Tokens** (`tokens.css`): shadcn's variable names, `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--muted`, `--muted-foreground`, `--accent`, `--destructive`, `--border`, `--input`, `--ring`, `--radius`, `--chart-1` to `--chart-5` and the `--sidebar-*` set. Each color is `light-dark(<light>, <dark>)`.
-2. **Bridge** (`bridge.css`): maps the tokens onto Bootstrap 6's `--bs-*` variables (`--bs-bg-body`, `--bs-fg-3`, `--bs-border-color`, `--bs-radius-1` to `-9`, `--bs-focus-ring-*`, `--bs-primary-*`, `--bs-danger-*`…), so even Bootstrap components you haven't added CSS for follow.
+1. **Tokens** (`tokens.css`): shadcn's variable names, `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--muted`, `--muted-foreground`, `--accent`, `--destructive`, `--border`, `--input`, `--ring`, `--radius`, `--font-sans`, `--font-mono`, `--chart-1` to `--chart-5` and the `--sidebar-*` set. Each color is `light-dark(<light>, <dark>)`.
+2. **Bridge** (`bridge.css`): maps the tokens onto Bootstrap 6's `--bs-*` variables (`--bs-bg-body`, `--bs-fg-3`, `--bs-border-color`, `--bs-radius-1` to `-9`, `--bs-body-font-family`, `--bs-font-mono`, `--bs-focus-ring-*`, `--bs-primary-*`, `--bs-danger-*`…), so even Bootstrap components you haven't added CSS for follow.
 3. **Components**: read the tokens directly.
 
 So you change tokens, never `--bs-*` values one by one. All three are in the bundle (`shadcn-bootstrap.min.css`).
@@ -19,7 +19,7 @@ So you change tokens, never `--bs-*` values one by one. All three are in the bun
 - [ ] Step 1: Pick the approach
 - [ ] Step 2: Override tokens
 - [ ] Step 3: Switch the base color
-- [ ] Step 4: Use the theme generator for accent and radius
+- [ ] Step 4: Use the theme generator for accent, radius and font
 - [ ] Step 5: Add a theme color
 - [ ] Step 6: Scope a theme to part of a page
 - [ ] Step 7: Set up dark mode
@@ -33,7 +33,7 @@ So you change tokens, never `--bs-*` values one by one. All three are in the bun
 | --- | --- |
 | Tweak one or two tokens | Override them after shadcn-bootstrap loads (Step 2) |
 | Another neutral palette | Load a base color theme file (Step 3) |
-| Brand accent and radius | Generate a block at `/themes/` (Step 4) |
+| Brand accent, radius and font | Generate a block at `/themes/` (Step 4) |
 | A color Bootstrap uses but shadcn lacks | Map new tokens onto `--bs-<color>-*` (Step 5) |
 | Different theme in one region | `[data-sb-theme]` (Step 6) |
 
@@ -78,9 +78,13 @@ Use the version you installed (`npm view shadcn-bootstrap version`) in CDN URLs.
 
 ---
 
-## Step 4: Use the theme generator for accent and radius
+## Step 4: Use the theme generator for accent, radius and font
 
-The docs' theme generator at `/themes/` combines a base color, an accent (`default`, `blue`, `green`, `orange`, `red`, `rose`, `violet`, `yellow`) and a radius (`0`, `0.3`, `0.5`, `0.625`, `0.75` or `1` rem) and previews the result live. An accent replaces `--primary`, `--primary-foreground`, `--ring` and the matching `--sidebar-*` tokens.
+The docs' theme generator at `/themes/` combines a base color, an accent (`default`, `blue`, `green`, `orange`, `red`, `rose`, `violet`, `yellow`), a radius (presets from `0` to `1` rem, or any value up to `1.5` rem on the slider) and a font from Google Fonts, and previews the result live. An accent replaces `--primary`, `--primary-foreground`, `--ring` and the matching `--sidebar-*` tokens.
+
+Base color and accent also take a custom color (a color picker or a hex value). A custom base tints the neutrals with that color's hue; a custom accent becomes `--primary`, with a lighter step for dark mode and a foreground picked for contrast.
+
+A font sets `--font-sans` to that family followed by a system fallback stack. The token only names the font: the generator prints the `<link>` tags that load it from Google Fonts next to the CSS, and those go in the page's `<head>` (or load the same family another way, such as self-hosted files or `next/font`).
 
 Copy its output and either save it as your `tokens.css` or paste it after the shadcn-bootstrap bundle. The output starts with Bootstrap's layer-order statement and wraps `:root` in `@layer custom`, exactly like the shipped files; the generator and the build share one source, so it matches byte for byte.
 
