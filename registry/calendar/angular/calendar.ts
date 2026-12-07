@@ -27,7 +27,6 @@ const selectionMode = (mode: CalendarMode) =>
   host: {
     class: "calendar",
     "data-slot": "calendar",
-    "data-bs-toggle": "datepicker",
     "data-bs-inline": "true",
     "[attr.data-bs-selection-mode]": "mode() === 'single' ? null : selectionMode(mode())",
     "[attr.data-bs-selected-dates]": "selectedDatesJson()",
@@ -64,7 +63,10 @@ export class SbCalendar {
     let instance: BootstrapDatepicker | undefined;
     let destroyed = false;
 
+    // data-bs-toggle="datepicker" is set once mounted, not rendered: in server-rendered markup it would let
+    // Bootstrap's own auto-init draw the calendar before hydration, which then fails.
     afterNextRender(async () => {
+      el.setAttribute("data-bs-toggle", "datepicker");
       const { Datepicker } = await import("bootstrap");
       if (destroyed) return;
       instance = Datepicker.getOrCreateInstance(el);

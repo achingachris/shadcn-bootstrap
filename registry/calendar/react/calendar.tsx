@@ -57,9 +57,12 @@ function Calendar({
   const selectedRef = React.useRef(selected);
   selectedRef.current = selected;
 
+  // data-bs-toggle="datepicker" is set once mounted, not rendered: in server-rendered markup it would let
+  // Bootstrap's own auto-init draw the calendar before hydration, which then fails.
   React.useEffect(() => {
     const el = root.current;
     if (!el) return;
+    el.setAttribute("data-bs-toggle", "datepicker");
     let canceled = false;
     import("bootstrap").then(({ Datepicker }) => {
       if (canceled || !root.current) return;
@@ -88,7 +91,6 @@ function Calendar({
         else if (ref) ref.current = node;
       }}
       data-slot="calendar"
-      data-bs-toggle="datepicker"
       data-bs-inline="true"
       data-bs-selection-mode={mode === "single" ? undefined : selectionMode(mode)}
       data-bs-selected-dates={initial?.length ? JSON.stringify(initial) : undefined}

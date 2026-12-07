@@ -112,7 +112,7 @@ Page layouts built from the components, modeled on shadcn/ui's blocks (dashboard
 - [x] Pilot: login-01
 - [x] Login and signup: login-02…05, signup-01…05 (CSS modules only for what utilities can't do: the dark-mode cover image and the two-column card width)
 - [ ] dashboard-01 (CSS area chart instead of Recharts, TanStack table, toast instead of sonner)
-- [ ] sidebar-01…16
+- [x] sidebar-01…16 (sidebar CSS: menu actions inside a dropdown, open-menu highlight, `.sidebar-icon-hidden`)
 - [ ] Each phase: one block copied into a fresh `create-next-app` project builds and runs
 
 ### Phase 5: CLI (`packages/cli`, zero runtime deps, Node 18+)
@@ -238,22 +238,22 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 | Block | Category | Description | React | Vue | Angular | HTML | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | dashboard-01 ★ | dashboard | A dashboard with sidebar, charts and data table | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-01 | sidebar | A simple sidebar with navigation grouped by section | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-02 | sidebar | A sidebar with collapsible sections | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-03 ★ | sidebar | A sidebar with submenus | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-04 | sidebar | A floating sidebar with submenus | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-05 | sidebar | A sidebar with collapsible submenus | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-06 | sidebar | A sidebar with submenus as dropdowns | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-07 ★ | sidebar | A sidebar that collapses to icons | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-08 | sidebar | An inset sidebar with secondary navigation | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-09 | sidebar | Collapsible nested sidebars | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-10 | sidebar | A sidebar in a popover | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-11 | sidebar | A sidebar with a collapsible file tree | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-12 | sidebar | A sidebar with a calendar | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-13 | sidebar | A sidebar in a dialog | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-14 | sidebar | A sidebar on the right | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-15 | sidebar | A left and right sidebar | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-16 | sidebar | A sidebar with a sticky site header | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-01 | sidebar | A simple sidebar with navigation grouped by section | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-02 | sidebar | A sidebar with collapsible sections | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-03 ★ | sidebar | A sidebar with submenus | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-04 | sidebar | A floating sidebar with submenus | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-05 | sidebar | A sidebar with collapsible submenus | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-06 | sidebar | A sidebar with submenus as dropdowns | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-07 ★ | sidebar | A sidebar that collapses to icons | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-08 | sidebar | An inset sidebar with secondary navigation | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-09 | sidebar | Collapsible nested sidebars | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-10 | sidebar | A sidebar in a popover | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-11 | sidebar | A sidebar with a collapsible file tree | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-12 | sidebar | A sidebar with a calendar | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-13 | sidebar | A sidebar in a dialog | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-14 | sidebar | A sidebar on the right | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-15 | sidebar | A left and right sidebar | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-16 | sidebar | A sidebar with a sticky site header | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
 | login-01 | login | A simple login form | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
 | login-02 | login | A two column login page with a cover image | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
 | login-03 ★ | login | A login page with a muted background color | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |

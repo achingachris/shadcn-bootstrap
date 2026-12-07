@@ -1,0 +1,74 @@
+/* Two sidebars nested in one collapsible sidebar, like shadcn's
+   overflow-hidden *:data-[sidebar=sidebar]:flex-row: the outer column lays them side by side and
+   clips the second one while collapsed to icons. */
+@layer custom {
+  .root > :global(.sidebar-inner) {
+    flex-direction: row;
+    overflow: hidden;
+  }
+
+  /* The nested sidebars fill their own box: drop the column rules (sticky, z-index, width, margin,
+     border) their .sidebar-inner gets from the sidebar CSS. As flex items they'd keep the z-index,
+     which would trap the rail's user menu below the second sidebar. */
+  .root :global(.sidebar[data-collapsible="none"] > .sidebar-inner) {
+    position: static;
+    z-index: auto;
+    width: auto;
+    max-height: none;
+    margin: 0;
+    border: 0;
+  }
+
+  /* First sidebar: an icon rail, one pixel wider than the collapsed column (for its border). */
+  .root .rail {
+    flex: none;
+    width: calc(var(--sb-sidebar-width-icon) + 1px);
+  }
+
+  /* Second sidebar: the rest of the width. */
+  .root .list {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* shadcn's px-2.5 md:px-2 on the nav buttons. */
+  @media (width < 768px) {
+    .root .navButton {
+      padding-inline: 0.625rem;
+    }
+  }
+
+  /* shadcn's md:h-8 md:p-0 on the rail's large buttons (the logo and the user). */
+  @media (width >= 768px) {
+    .rail :global(.sidebar-menu-button-lg) {
+      height: 2rem;
+      padding: 0;
+    }
+  }
+
+  .mail {
+    color: inherit;
+    text-decoration: none;
+    border-block-end: 1px solid var(--border);
+  }
+
+  .mail:last-child {
+    border-block-end: 0;
+  }
+
+  .mail:hover {
+    color: var(--sidebar-accent-foreground);
+    background-color: var(--sidebar-accent);
+  }
+
+  /* shadcn's line-clamp-2 w-[260px] whitespace-break-spaces. */
+  .teaser {
+    display: -webkit-box;
+    width: 16.25rem;
+    overflow: hidden;
+    white-space: break-spaces;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}

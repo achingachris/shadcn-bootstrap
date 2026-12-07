@@ -35,6 +35,10 @@
 // "none" never collapses (and renders a plain <div class="sidebar">, no drawer).
 // data-variant: sidebar | floating | inset. data-side: left (inline-start) | right (inline-end).
 // Widths: --sb-sidebar-width (16rem), --sb-sidebar-width-icon (3rem), --sb-sidebar-width-mobile (18rem).
+//
+// A menu item may hold a dropdown menu (.dropdown-menu, display: contents) or a collapsible
+// (.collapsible) around its button and action; the item rules below see through both. .sidebar-icon-hidden hides anything (a group, a
+// card) while the sidebar is collapsed to icons, like shadcn's group-data-[collapsible=icon]:hidden.
 @use "../mixins" as *;
 
 $desktop: 768px; // Bootstrap's md, which .md:drawer switches at.
@@ -142,11 +146,12 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
       }
     }
 
-    .sidebar[data-variant="sidebar"] > .sidebar-inner {
+    // collapsible="none" has no border, as in shadcn: it is a panel inside something else.
+    .sidebar[data-variant="sidebar"]:not([data-collapsible="none"]) > .sidebar-inner {
       border-inline-end: 1px solid var(--sidebar-border);
     }
 
-    .sidebar[data-variant="sidebar"][data-side="right"] > .sidebar-inner {
+    .sidebar[data-variant="sidebar"][data-side="right"]:not([data-collapsible="none"]) > .sidebar-inner {
       border-inline-start: 1px solid var(--sidebar-border);
       border-inline-end: 0;
     }
@@ -542,7 +547,8 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
     }
   }
 
-  .sidebar-menu-item:has(> .sidebar-menu-action) > .sidebar-menu-button {
+  .sidebar-menu-item:has(> .sidebar-menu-action, > .dropdown-menu > .sidebar-menu-action) > .sidebar-menu-button,
+  .collapsible:has(> .sidebar-menu-action, > .dropdown-menu > .sidebar-menu-action) > .sidebar-menu-button {
     padding-inline-end: 2rem;
   }
 
@@ -550,17 +556,26 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
     top: 0.375rem;
     inset-inline-end: 0.25rem;
 
-    .sidebar-menu-button:hover ~ & {
+    .sidebar-menu-button:hover ~ &,
+    .sidebar-menu-button:hover ~ .dropdown-menu > & {
       color: var(--sidebar-accent-foreground);
     }
 
-    .sidebar-menu-button-sm ~ & {
+    .sidebar-menu-button-sm ~ &,
+    .sidebar-menu-button-sm ~ .dropdown-menu > & {
       top: 0.25rem;
     }
 
-    .sidebar-menu-button-lg ~ & {
+    .sidebar-menu-button-lg ~ &,
+    .sidebar-menu-button-lg ~ .dropdown-menu > & {
       top: 0.625rem;
     }
+  }
+
+  // A menu button that opens a dropdown menu stays highlighted while the menu is open.
+  .sidebar-menu-button[data-bs-toggle="menu"][aria-expanded="true"] {
+    color: var(--sidebar-accent-foreground);
+    background-color: var(--sidebar-accent);
   }
 
   // shadcn's showOnHover.
@@ -569,14 +584,19 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
       opacity: 0;
 
       .sidebar-menu-item:hover > &,
+      .sidebar-menu-item:hover > .dropdown-menu > &,
+      .sidebar-menu-item:hover > .collapsible > &,
       .sidebar-menu-item:focus-within > &,
+      .sidebar-menu-item:focus-within > .dropdown-menu > &,
+      .sidebar-menu-item:focus-within > .collapsible > &,
       &[aria-expanded="true"] {
         opacity: 1;
       }
     }
   }
 
-  .sidebar-menu-button.active ~ .sidebar-menu-action-hover {
+  .sidebar-menu-button.active ~ .sidebar-menu-action-hover,
+  .sidebar-menu-button.active ~ .dropdown-menu > .sidebar-menu-action-hover {
     color: var(--sidebar-accent-foreground);
   }
 
@@ -687,7 +707,8 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
       .sidebar-group-action,
       .sidebar-menu-action,
       .sidebar-menu-badge,
-      .sidebar-menu-sub {
+      .sidebar-menu-sub,
+      .sidebar-icon-hidden {
         display: none;
       }
 
