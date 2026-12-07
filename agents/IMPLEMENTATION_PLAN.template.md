@@ -58,6 +58,7 @@ registry/<name>/react/<name>.tsx  React / Next.js component
 registry/<name>/vue/*.vue, index.ts  Vue components + variant helpers
 registry/<name>/angular/<name>.ts    Angular components / directives
 registry/_lib/utils.ts            cn() helper (React, Vue)
+registry/blocks/<name>/           blocks (page layouts): <name>.json + react/page.tsx, react/components/*.tsx
 scripts/build-css.mjs             dist/css: bundle, tokens, bridge, themes (+ .min, maps)
 scripts/build-registry.mjs        validates registry, writes dist/registry (+ sha256 per file)
 docs/                             Astro docs site
@@ -103,6 +104,17 @@ Build in batches (table below). For each component:
 - [x] Ship component sources per framework (`react`, `vue`, `angular` file types) and `lib/utils.ts`
 - [ ] Type-check script in CI (`tsc` for React/Angular, `vue-tsc` for Vue) against pinned React, Vue and Angular versions
 
+### Phase 4b: Blocks
+Page layouts built from the components, modeled on shadcn/ui's blocks (dashboard-01, sidebar-01…16, login-01…05, signup-01…05). React / Next.js (App Router) first; Vue, Angular and plain HTML later (GitHub issues #44, #45, #46), CLI install in #47, chart blocks in #48.
+- [x] `$defs/block` in `schema.json` (`type: "registry:block"`, `categories`, npm `dependencies`, `files[].framework` and `target`); `blocks` in `catalog.json` with a status per framework
+- [x] `build-registry.mjs` validates `registry/blocks/*/*.json` and writes `dist/registry/blocks/` + `blocks` in `registry.json`; `npm run typecheck` stages each block with its own `@/components/*`
+- [x] Docs: `/docs/blocks/` (Featured) and `/docs/blocks/<category>/`, each block previewed live (React islands) at `/view/<name>/` with its files
+- [x] Pilot: login-01
+- [ ] Login and signup: login-02…05, signup-01…05
+- [ ] dashboard-01 (CSS area chart instead of Recharts, TanStack table, toast instead of sonner)
+- [ ] sidebar-01…16
+- [ ] Each phase: one block copied into a fresh `create-next-app` project builds and runs
+
 ### Phase 5: CLI (`packages/cli`, zero runtime deps, Node 18+)
 - [ ] Framework detection: `next.config.*` → Next.js; `vite.config.*` + `react` → React; `vite.config.*` + `vue` or `nuxt.config.*` → Vue/Nuxt; `angular.json` → Angular; otherwise plain HTML. Store it as `framework` in `components.json`
 - [ ] `init`: write `components.json`, copy `tokens.css` + `bridge.css` to the framework's styles folder, print the imports for its entry file (`app/layout.tsx`, `src/main.tsx`, `src/main.ts`, `nuxt.config.ts`, `angular.json`) or, for plain HTML, the Bootstrap CDN `<link>`/`<script type="module">` with SRI. Never edit user source files
@@ -134,6 +146,12 @@ Build in batches (table below). For each component:
 Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 complete v1.0; Tiers 3–4 ship in minor releases.
 
 %%COMPONENT_TABLES%%
+
+## Blocks
+
+Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
+
+%%BLOCK_TABLE%%
 
 ## Open decisions
 - [ ] Package name: keep `shadcn-bootstrap` or rebrand

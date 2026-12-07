@@ -9,6 +9,7 @@ shadcn-bootstrap is an **unofficial community port** of shadcn/ui for **Bootstra
 1. **CSS**: shadcn tokens, a bridge onto Bootstrap's `--bs-*` variables, and one CSS file per component.
 2. **Components**: shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) for React/Next.js, Vue and Angular. They render Bootstrap classes; the CSS does the styling and Bootstrap's own JavaScript (`data-bs-*`) does the behavior.
 3. **A registry** (on npm/jsDelivr) that a future CLI copies into users' projects, shadcn-style. Users own the copied files.
+4. **Blocks**: page layouts built from the components (login, signup, sidebar, dashboard), modeled on shadcn/ui's blocks. React and Next.js (App Router) first; Vue, Angular and plain HTML versions come later.
 
 Plain HTML projects skip the components and write Bootstrap markup directly. The primary audience is React, Next.js, Vue and Angular.
 
@@ -48,6 +49,7 @@ registry/schema.json               JSON Schema for manifests + catalog
 registry/<name>/<name>.json        Manifest (built components only)
 registry/<name>/<name>.example.html  Reference markup, sections split by <!-- example: Title -->
 registry/<name>/{react,vue,angular}/ Component source per framework
+registry/blocks/<name>/            Blocks: <name>.json (registry:block) + react/page.tsx, react/components/*.tsx
 registry/_lib/utils.ts             cn() helper used by React and Vue components
 scripts/                           build-css, build-registry, build-plan, typecheck-registry (+ lib.mjs)
 typecheck/                         Compilers and tsconfig for `npm run typecheck` (npm workspace, never published)
@@ -122,6 +124,16 @@ Say "unofficial community port" wherever the project describes itself. Don't use
 4. Add `registry/<name>/<name>.json` listing every file, and `<name>.example.html`. Set `status: "built"` in `registry/catalog.json`.
 5. Extend `map()` in `docs/src/lib/frameworks.ts` for the new markup.
 6. Run `npm run build`, `npm run lint`, `npm run typecheck` and `npm run docs:build`, then check the page in `npm run docs:dev`: light, dark, `dir="rtl"`, keyboard focus, disabled and invalid states.
+
+## Adding a block
+
+Blocks are listed in `blocks` in `registry/catalog.json` (a status per framework) and live in `registry/blocks/<name>/`.
+
+1. Write the block like an installed Next.js project: `react/page.tsx` (default export, `target` such as `app/login/page.tsx`), its parts in `react/components/*.tsx` (installed to `components/`), data in a `file` with a `target`. Import `@/components/ui/<component>`, `@/lib/utils` and `@/components/<part>`, as shadcn's blocks do.
+2. No `next/*` imports (plain `<a>`, `<img>`): the docs preview renders the same file outside Next.js. `"use client"` only where state lives.
+3. Layout with Bootstrap 6 utilities (check each name in `node_modules/bootstrap/dist/css/bootstrap.css`; the spacing scale differs from Tailwind's: `p-7` is 1.5rem, `p-11` is 2.5rem). Use the components for everything else. Charts are our CSS charts, not Recharts; toasts are `toast`, not sonner.
+4. Add `<name>.json` (`$defs/block` in `registry/schema.json`): every file with its `framework`, the components in `registryDependencies`, npm packages in `dependencies`, `meta.iframeHeight` for the preview. Set the framework to `"built"` in the catalog entry.
+5. Run `npm run build`, `npm run typecheck react` (each block is checked on its own, staged at its install paths) and `npm run docs:build`, then check `/docs/blocks/<category>/` and `/view/<name>/`: light, dark, `dir="rtl"`, the phone width and keyboard focus.
 
 ## Verifying changes
 

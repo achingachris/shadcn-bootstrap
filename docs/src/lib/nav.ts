@@ -1,4 +1,5 @@
 import { components } from "./catalog";
+import { blockCategories } from "./blocks";
 import { skills } from "./skills";
 
 export interface NavItem {
@@ -31,7 +32,13 @@ export const componentNav: NavItem[] = [
   ...components.map((c) => ({ title: c.title, href: `/docs/components/${c.name}/`, status: c.status })),
 ];
 
+/** Block pages: the featured blocks, then one page per category. */
+export const blockNav: NavItem[] = [
+  { title: "Featured", href: "/docs/blocks/" },
+  ...blockCategories.map((c) => ({ title: c.title, href: `/docs/blocks/${c.name}/` })),
+];
+
 /** One page per agent skill. Not in the sidebar (the AI page lists them), but in search. */
 export const skillNav: NavItem[] = skills.map((s) => ({ title: `Skill: ${s.name}`, href: s.page }));
 
-export const allPages: NavItem[] = [...gettingStarted, ...frameworkNav, ...componentNav, ...skillNav];
+export const allPages: NavItem[] = [...gettingStarted, ...frameworkNav, ...componentNav, ...blockNav, ...skillNav];

@@ -668,5 +668,336 @@
       "bootstrap": "custom `.trace` (Collapsible / `details`)",
       "approach": "icon/title/description/status; shimmer via skeleton pulse; expand via Collapsible"
     }
+  ],
+  "blocks": [
+    {
+      "name": "dashboard-01",
+      "title": "A dashboard with sidebar, charts and data table",
+      "category": "dashboard",
+      "featured": true,
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-01",
+      "title": "A simple sidebar with navigation grouped by section",
+      "category": "sidebar",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-02",
+      "title": "A sidebar with collapsible sections",
+      "category": "sidebar",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-03",
+      "title": "A sidebar with submenus",
+      "category": "sidebar",
+      "featured": true,
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-04",
+      "title": "A floating sidebar with submenus",
+      "category": "sidebar",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-05",
+      "title": "A sidebar with collapsible submenus",
+      "category": "sidebar",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-06",
+      "title": "A sidebar with submenus as dropdowns",
+      "category": "sidebar",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-07",
+      "title": "A sidebar that collapses to icons",
+      "category": "sidebar",
+      "featured": true,
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-08",
+      "title": "An inset sidebar with secondary navigation",
+      "category": "sidebar",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-09",
+      "title": "Collapsible nested sidebars",
+      "category": "sidebar",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-10",
+      "title": "A sidebar in a popover",
+      "category": "sidebar",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-11",
+      "title": "A sidebar with a collapsible file tree",
+      "category": "sidebar",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-12",
+      "title": "A sidebar with a calendar",
+      "category": "sidebar",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-13",
+      "title": "A sidebar in a dialog",
+      "category": "sidebar",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-14",
+      "title": "A sidebar on the right",
+      "category": "sidebar",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-15",
+      "title": "A left and right sidebar",
+      "category": "sidebar",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-16",
+      "title": "A sidebar with a sticky site header",
+      "category": "sidebar",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "login-01",
+      "title": "A simple login form",
+      "category": "login",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "login-02",
+      "title": "A two column login page with a cover image",
+      "category": "login",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "login-03",
+      "title": "A login page with a muted background color",
+      "category": "login",
+      "featured": true,
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "login-04",
+      "title": "A login page with form and image",
+      "category": "login",
+      "featured": true,
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "login-05",
+      "title": "A simple email-only login page",
+      "category": "login",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "signup-01",
+      "title": "A simple signup form",
+      "category": "signup",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "signup-02",
+      "title": "A two column signup page with a cover image",
+      "category": "signup",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "signup-03",
+      "title": "A signup page with a muted background color",
+      "category": "signup",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "signup-04",
+      "title": "A signup page with form and image",
+      "category": "signup",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "signup-05",
+      "title": "A simple signup form with social providers",
+      "category": "signup",
+      "release": "0.1.0",
+      "frameworks": {
+        "react": "planned",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    }
   ]
 }

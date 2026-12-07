@@ -1,6 +1,7 @@
 ---
 // Layout for docs pages. MDX pages get `frontmatter` and `headings` from Astro;
-// .astro pages pass `title`, `description` and `headings` directly.
+// .astro pages pass `title`, `description` and `headings` directly. `wide` pages (the chart
+// galleries) drop the "On this page" column and wrap their own prose in .docs-content.
 import Base from "./Base.astro";
 import Sidebar from "../components/Sidebar.astro";
 import Toc from "../components/Toc.astro";
@@ -13,6 +14,7 @@ interface Props {
   description?: string;
   eyebrow?: string;
   headings?: { depth: number; slug: string; text: string }[];
+  wide?: boolean;
 }
 const p = Astro.props;
 const title = p.frontmatter?.title ?? p.title ?? "";
@@ -23,9 +25,10 @@ const description = (p.frontmatter?.description ?? p.description)
   .replaceAll("{CLI_VERSION}", CLI_VERSION);
 const eyebrow = p.frontmatter?.eyebrow ?? p.eyebrow ?? "Docs";
 const headings = p.headings ?? [];
+const wide = p.wide ?? false;
 ---
 <Base title={title} description={description}>
-  <div class="docs-container docs-shell">
+  <div class:list={["docs-container docs-shell", wide && "docs-shell-wide"]}>
     <Sidebar />
     <main id="main" class="docs-main">
       <div class="docs-page-header">
@@ -35,10 +38,8 @@ const headings = p.headings ?? [];
         <PageActions />
         <slot name="header" />
       </div>
-      <div class="docs-content">
-        <slot />
-      </div>
+      {wide ? <slot /> : <div class="docs-content"><slot /></div>}
     </main>
-    <Toc headings={headings} />
+    {!wide && <Toc headings={headings} />}
   </div>
 </Base>

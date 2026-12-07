@@ -1,0 +1,17 @@
+---
+// /docs/blocks/: the featured blocks. Each category has its own page ([category].astro).
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import BlocksNav from "../../../components/BlocksNav.astro";
+import BlocksList from "../../../components/BlocksList.astro";
+import { blocks, featuredBlocks, plannedBlocks } from "../../../lib/blocks";
+
+// Until a featured block is built, show every built one, so the page is never empty.
+const shown = featuredBlocks.length ? featuredBlocks : blocks;
+
+const description =
+  "Page layouts built from the components: copy one into your app, then change it. Blocks ship for React and Next.js first. Each one is a page and its parts, at the paths they go in a Next.js App Router project.";
+---
+<DocsLayout title="Blocks" description={description} eyebrow="Blocks" wide>
+  <BlocksNav slot="header" current="featured" />
+  <BlocksList blocks={shown} planned={plannedBlocks.filter((b) => b.featured)} />
+</DocsLayout>

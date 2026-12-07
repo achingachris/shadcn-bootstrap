@@ -1,10 +1,11 @@
 ---
-import { gettingStarted, frameworkNav, componentNav } from "../lib/nav";
+import { gettingStarted, frameworkNav, componentNav, blockNav } from "../lib/nav";
 const path = Astro.url.pathname;
 const sections = [
   { title: "Getting started", items: gettingStarted },
   { title: "Frameworks", items: frameworkNav },
   { title: "Components", items: componentNav },
+  { title: "Blocks", items: blockNav },
 ];
 ---
 <aside class="docs-sidebar" id="docs-sidebar">

@@ -123,6 +123,130 @@
         }
       }
     },
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A block: a page layout built from registry components (registry/blocks/<name>/<name>.json).",
+      "required": [
+        "name",
+        "type",
+        "title",
+        "description",
+        "categories",
+        "registryDependencies",
+        "dependencies",
+        "files"
+      ],
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "type": {
+          "const": "registry:block"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/name"
+          }
+        },
+        "registryDependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/name"
+          },
+          "description": "Registry components the block imports; `add` installs them first."
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "npm packages the block imports (the CLI prints them, it doesn't install them)."
+        },
+        "meta": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "iframeHeight": {
+              "type": "string",
+              "pattern": "^[0-9]+px$"
+            },
+            "shadcn": {
+              "type": "string",
+              "description": "The shadcn/ui block this one is modeled on."
+            }
+          }
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "type",
+              "framework"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Relative to the block's folder, e.g. react/page.tsx."
+              },
+              "type": {
+                "enum": [
+                  "page",
+                  "component",
+                  "file"
+                ],
+                "description": "page: the route's page, needs a target. component: goes into components/. file: data or assets, needs a target."
+              },
+              "framework": {
+                "enum": [
+                  "react",
+                  "vue",
+                  "angular",
+                  "html"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "description": "Where the file goes in the user's project, e.g. app/login/page.tsx."
+              }
+            },
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "page",
+                    "file"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "target"
+              ]
+            }
+          }
+        }
+      }
+    },
     "catalog": {
       "type": "object",
       "required": [
@@ -192,6 +316,82 @@
               },
               "approach": {
                 "type": "string"
+              }
+            }
+          }
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "title",
+              "category",
+              "release",
+              "frameworks"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/name"
+              },
+              "title": {
+                "type": "string"
+              },
+              "category": {
+                "enum": [
+                  "dashboard",
+                  "sidebar",
+                  "login",
+                  "signup"
+                ]
+              },
+              "featured": {
+                "type": "boolean"
+              },
+              "release": {
+                "type": "string"
+              },
+              "frameworks": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "react",
+                  "vue",
+                  "angular",
+                  "html"
+                ],
+                "properties": {
+                  "react": {
+                    "enum": [
+                      "built",
+                      "in-progress",
+                      "planned"
+                    ]
+                  },
+                  "vue": {
+                    "enum": [
+                      "built",
+                      "in-progress",
+                      "planned"
+                    ]
+                  },
+                  "angular": {
+                    "enum": [
+                      "built",
+                      "in-progress",
+                      "planned"
+                    ]
+                  },
+                  "html": {
+                    "enum": [
+                      "built",
+                      "in-progress",
+                      "planned"
+                    ]
+                  }
+                }
               }
             }
           }
