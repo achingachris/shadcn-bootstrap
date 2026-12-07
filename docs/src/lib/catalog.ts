@@ -1,4 +1,4 @@
-// Component data for the docs: the 66-entry catalog plus manifests/examples for built ones.
+// Component data for the docs: the catalog (shadcn/ui's 66 components plus Footer) plus manifests/examples for built ones.
 import catalogJson from "../../../registry/catalog.json";
 
 export interface CatalogEntry {

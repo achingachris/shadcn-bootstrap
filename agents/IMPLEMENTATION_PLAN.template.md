@@ -50,7 +50,7 @@ packages/css/scss/
   components/_<name>.scss         one partial per component
   entries/shadcn-bootstrap.scss   bridge + all components (build prepends tokens)
   entries/bridge.scss
-registry/catalog.json             all 66 components: tier, batch, status, v6 base, approach
+registry/catalog.json             all components (shadcn's 66 + Footer): tier, batch, status, v6 base, approach
 registry/schema.json              JSON Schema for manifests + catalog
 registry/<name>/<name>.json       manifest (built components only)
 registry/<name>/<name>.example.html  reference markup, split by <!-- example: Title -->

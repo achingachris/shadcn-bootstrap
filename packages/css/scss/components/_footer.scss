@@ -1,0 +1,179 @@
+// Footer: a site footer in the style of shadcn's blocks (brand, columns of links, a bottom row
+// with the copyright and legal or social links). Bootstrap 6 ships no footer, so this is a new
+// class. The layout follows the footer's own width (a container query), not the viewport.
+//
+//   footer.footer
+//     .footer-content
+//       .footer-brand
+//         …logo…
+//         p.footer-description
+//       nav.footer-nav
+//         .footer-group
+//           .footer-group-label
+//           ul.footer-list > li > a.footer-link
+//     .footer-bottom
+//       p.footer-copyright
+//       ul.footer-list > li > a.footer-link   (a row here)
+@use "../mixins" as *;
+
+@layer custom {
+  .footer {
+    --bs-footer-padding-x: 1.5rem;
+    --bs-footer-padding-y: 3rem;
+    --bs-footer-gap: 2.5rem;
+    --bs-footer-bg: var(--background);
+    --bs-footer-color: var(--foreground);
+    --bs-footer-muted-color: var(--muted-foreground);
+    --bs-footer-border-color: var(--border);
+    --bs-footer-column-width: 8rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--bs-footer-gap);
+    // Size containment drops the footer's content width, so it fills its container instead.
+    width: 100%;
+    padding: var(--bs-footer-padding-y) var(--bs-footer-padding-x);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--bs-footer-color);
+    background-color: var(--bs-footer-bg);
+    border-block-start: 1px solid var(--bs-footer-border-color);
+    container: footer / inline-size;
+  }
+
+  // Side by side once there is room: the columns of links take the width they need and the
+  // brand takes what is left (12rem to 20rem).
+  .footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bs-footer-gap);
+
+    @container footer (width >= 44rem) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+    max-width: 20rem;
+
+    @container footer (width >= 44rem) {
+      flex: 1 1 0%;
+      min-width: 12rem;
+    }
+  }
+
+  .footer-description {
+    margin: 0;
+    line-height: 1.5;
+    color: var(--bs-footer-muted-color);
+  }
+
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--bs-footer-column-width)), 1fr));
+    gap: 2rem 1.5rem;
+
+    // Beside the brand, a wrapping row of fixed-width columns: it is as wide as its groups,
+    // and wraps when the footer is too narrow for all of them.
+    @container footer (width >= 44rem) {
+      display: flex;
+      flex: 0 1 auto;
+      flex-wrap: wrap;
+      gap: 2rem var(--bs-footer-gap);
+      min-width: 0;
+
+      > .footer-group {
+        width: var(--bs-footer-column-width);
+      }
+    }
+  }
+
+  .footer-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .footer-group-label {
+    margin: 0;
+    font-size: inherit;
+    font-weight: 500;
+    line-height: inherit;
+    color: var(--bs-footer-color);
+  }
+
+  .footer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  // shadcn's footer links: muted, and only the color changes on hover.
+  .footer-link {
+    display: inline-flex;
+    gap: 0.375rem;
+    align-items: center;
+    color: var(--bs-footer-muted-color);
+    text-decoration: none;
+    border-radius: var(--bs-radius-3);
+    transition: color 0.15s ease-in-out;
+
+    &:hover {
+      color: var(--bs-footer-color);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    svg {
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-block-start: var(--bs-footer-gap);
+    color: var(--bs-footer-muted-color);
+    border-block-start: 1px solid var(--bs-footer-border-color);
+
+    // A footer that is only the bottom row needs no divider of its own.
+    &:first-child {
+      padding-block-start: 0;
+      border-block-start: 0;
+    }
+
+    > .footer-list {
+      flex-flow: row wrap;
+      gap: 0.5rem 1rem;
+    }
+
+    @container footer (width >= 40rem) {
+      flex-flow: row wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .footer-copyright {
+    margin: 0;
+    color: var(--bs-footer-muted-color);
+  }
+}

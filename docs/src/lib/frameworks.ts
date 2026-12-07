@@ -223,6 +223,18 @@ const RULES: Rule[] = [
   { comp: "EmptyTitle", module: "empty", cls: "empty-title", angular: el_("sb-empty-title") },
   { comp: "EmptyDescription", module: "empty", cls: "empty-description", angular: el_("sb-empty-description") },
   { comp: "EmptyContent", module: "empty", cls: "empty-content", angular: el_("sb-empty-content") },
+  // Footer
+  { comp: "Footer", module: "footer", cls: "footer", tag: "footer", angular: dir_("sbFooter") },
+  { comp: "FooterContent", module: "footer", cls: "footer-content", angular: el_("sb-footer-content") },
+  { comp: "FooterBrand", module: "footer", cls: "footer-brand", angular: el_("sb-footer-brand") },
+  { comp: "FooterDescription", module: "footer", cls: "footer-description", tag: "p", angular: dir_("sbFooterDescription") },
+  { comp: "FooterNav", module: "footer", cls: "footer-nav", tag: "nav", angular: dir_("sbFooterNav"), drop: ["aria-label"] },
+  { comp: "FooterGroup", module: "footer", cls: "footer-group", angular: el_("sb-footer-group") },
+  { comp: "FooterGroupLabel", module: "footer", cls: "footer-group-label", angular: el_("sb-footer-group-label") },
+  { comp: "FooterList", module: "footer", cls: "footer-list", tag: "ul", angular: dir_("sbFooterList") },
+  { comp: "FooterLink", module: "footer", cls: "footer-link", tag: "a", angular: dir_("sbFooterLink") },
+  { comp: "FooterBottom", module: "footer", cls: "footer-bottom", angular: el_("sb-footer-bottom") },
+  { comp: "FooterCopyright", module: "footer", cls: "footer-copyright", tag: "p", angular: dir_("sbFooterCopyright") },
   // Message Scroller before Scroll Area: roots often also carry .scroll-area.
   { comp: "MessageScroller", module: "message-scroller", cls: "message-scroller", angular: el_("sb-message-scroller"),
     consume: ["scroll-area"], drop: ["role", "aria-label", "tabindex"] },
