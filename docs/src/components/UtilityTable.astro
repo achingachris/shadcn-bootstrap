@@ -26,7 +26,7 @@ const vars = new Map<string, string>();
 for (const m of css.matchAll(/(--bs-[\w-]+):\s*([^;{}]+);/g)) if (!vars.has(m[1])) vars.set(m[1], m[2].trim());
 
 // Rules at the top level of the utilities/helpers layers: two-space indent, one selector.
-const rules: { cls: string; decls: string }[] = [];
+const rules: { cls: string; raw: string; decls: string }[] = [];
 const seen = new Set<string>();
 const re = new RegExp(match);
 const ex = exclude ? new RegExp(exclude) : null;
@@ -41,10 +41,13 @@ for (const layer of css.matchAll(/@layer (utilities|helpers) \{\n([\s\S]*?)\n\}\
       .filter(Boolean)
       .map((d) => d.replace(/var\((--bs-[\w-]+)\)/g, (all, v) => (vars.has(v) && vars.get(v)!.length < 40 ? `${all} /* ${vars.get(v)} */` : all)))
       .join("\n");
-    rules.push({ cls, decls });
+    rules.push({ cls, raw: m[1], decls });
   }
 }
 const head = rules.slice(0, limit);
+// Only some families have breakpoint versions (md:d-flex, md:gap-3; no md:opacity-50): name one
+// that exists, or say nothing.
+const responsive = rules.find((r) => css.includes(`.md\\:${r.raw} {`));
 const rest = rules.slice(limit);
 ---
 <div class="docs-table-wrap">
@@ -69,4 +72,6 @@ const rest = rules.slice(limit);
     </details>
   )}
 </div>
-<p class="docs-utility-note small fg-3">Responsive versions take a breakpoint prefix: <code>md:{head[0]?.cls ?? "class"}</code>.</p>
+{responsive && (
+  <p class="docs-utility-note small fg-3">Responsive versions take a breakpoint prefix: <code>md:{responsive.cls}</code>.</p>
+)}

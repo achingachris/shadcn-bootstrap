@@ -4,10 +4,12 @@ import {
   ElementRef,
   afterNextRender,
   computed,
+  effect,
   inject,
   input,
   numberAttribute,
   output,
+  untracked,
 } from "@angular/core";
 import type { Strength } from "bootstrap";
 
@@ -24,7 +26,8 @@ export type StrengthLevel = (typeof LEVELS)[number];
  * </sb-field>
  * Bootstrap's Strength plugin finds the password input and the text in the meter's parent, scores
  * the password on every keystroke and fills the segments. The options are read once, after the first
- * render. Set `value` to show a level you compute yourself (the plugin doesn't score).
+ * render. Set `value` to show a level you compute yourself (the plugin doesn't score); it can
+ * arrive later (undefined while a server score loads): the meter switches modes.
  */
 @Component({
   selector: "sb-password-strength",
@@ -74,17 +77,27 @@ export class SbPasswordStrength {
     };
     el.addEventListener("strengthChange.bs.strength", onChange);
 
+    // Set or unset: a fixed level, or the plugin's scoring.
+    const fixed = computed(() => this.value() !== undefined);
+    let rendered = false;
+    let run = 0;
+
     // Bootstrap's JS is ESM and reads `document`, so it loads in the browser after the first render.
-    afterNextRender(async () => {
+    // Runs again when `value` is set or unset, to switch modes.
+    const start = async () => {
+      const current = ++run;
+      instance?.dispose();
+      instance = undefined;
       const { Strength } = await import("bootstrap");
-      if (destroyed) return;
+      if (destroyed || current !== run) return;
       // When Bootstrap loads, its data API sets up every [data-bs-strength] on the page: without
       // these options, and on a meter with a fixed value too, which it would then overwrite.
       Strength.getInstance(el)?.dispose();
-      const fixed = this.value();
-      if (fixed !== undefined) {
-        // Put the level back, as the plugin writes it: the attribute and the filled segments.
-        if (fixed) el.dataset["bsStrength"] = fixed;
+      const level = this.value();
+      if (level !== undefined) {
+        // Put the level back, as the plugin writes it: the attribute and the filled segments (this
+        // also clears segments the plugin filled before the level arrived).
+        if (level) el.dataset["bsStrength"] = level;
         else delete el.dataset["bsStrength"];
         const last = this.filled();
         el.querySelectorAll(":scope > .strength-segment").forEach((segment, i) => segment.classList.toggle("active", i <= last));
@@ -100,6 +113,14 @@ export class SbPasswordStrength {
       if (messages) options.messages = { ...Strength.Default.messages, ...messages };
       if (scorer) options.scorer = scorer;
       instance = new Strength(el, options);
+    };
+    afterNextRender(() => {
+      rendered = true;
+      void start();
+    });
+    effect(() => {
+      fixed();
+      if (rendered) untracked(() => void start());
     });
     inject(DestroyRef).onDestroy(() => {
       destroyed = true;
