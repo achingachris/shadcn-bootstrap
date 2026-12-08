@@ -164,6 +164,11 @@
     margin-top: 0;
   }
 
+  // Bootstrap 5's paragraph hook: the last one drops its margin so the body's inset holds.
+  .card-text:last-child {
+    margin-bottom: 0;
+  }
+
   //
   // Images
   //

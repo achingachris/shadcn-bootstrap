@@ -69,7 +69,7 @@ export class SbCol {
   readonly xl = input<SbColSpan>();
   /** Width from 1536px (Bootstrap's 2xl). */
   readonly xxl = input<SbColSpan>();
-  /** Columns to skip before this one: `[offset]="2"` or `[offset]="{ md: 3 }"`. */
+  /** Columns to skip before this one: `[offset]="2"` or `[offset]="{ md: 3 }"`. Bootstrap only has prefixed `md:offset-0` and the like, so an unprefixed 0 adds no class. */
   readonly offset = input<SbResponsive<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11>>();
 
   protected readonly cls = computed(() => {
@@ -81,7 +81,7 @@ export class SbCol {
       if (value !== undefined) widths.push(colClass(value, bp));
     }
     // With no width at all, the column takes an equal share of the row.
-    return [...(widths.length ? widths : ["col"]), ...responsive("offset", this.offset())].join(" ");
+    return [...(widths.length ? widths : ["col"]), ...responsive("offset", this.offset()).filter((c) => c !== "offset-0")].join(" ");
   });
 }
 

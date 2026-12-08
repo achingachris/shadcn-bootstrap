@@ -16,7 +16,7 @@ const props = withDefaults(
     xl?: ColSpan;
     /** Width from 1536px (Bootstrap's 2xl). */
     xxl?: ColSpan;
-    /** Columns to skip before this one: `:offset="2"` or `:offset="{ md: 3 }"`. */
+    /** Columns to skip before this one: `:offset="2"` or `:offset="{ md: 3 }"`. Bootstrap only has prefixed `md:offset-0` and the like, so an unprefixed 0 adds no class. */
     offset?: Responsive<ColOffset>;
     /** The element to render. */
     as?: string;
@@ -29,7 +29,7 @@ const props = withDefaults(
   <component
     :is="props.as"
     data-slot="col"
-    :class="[colClasses(props.span, { sm: props.sm, md: props.md, lg: props.lg, xl: props.xl, xxl: props.xxl }), responsive('offset', props.offset)]"
+    :class="[colClasses(props.span, { sm: props.sm, md: props.md, lg: props.lg, xl: props.xl, xxl: props.xxl }), responsive('offset', props.offset).filter((c) => c !== 'offset-0')]"
   >
     <slot />
   </component>
