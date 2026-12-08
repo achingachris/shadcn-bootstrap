@@ -8,3 +8,4 @@ docs/.astro/
 !.env.example
 node_modules
 typecheck/.stage/
+agents/
