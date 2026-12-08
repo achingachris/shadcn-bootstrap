@@ -1218,7 +1218,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     const combo = has("combobox-trigger");
     return base(combo ? "ComboboxTrigger" : "SelectTrigger", ["form-control", "form-control-sm", "combobox-toggle", "select-trigger", "combobox-trigger", "btn", "btn-outline", "btn-sm"], {
       props: has("form-control-sm") || has("btn-sm") ? [["size", "sm"]] : [],
-      attrs: without(el.attrs, "type", "data-bs-toggle", "role", "aria-haspopup", "aria-expanded", "data-bs-name"),
+      attrs: without(el.attrs, "type", "data-bs-toggle", "data-bs-placeholder", "role", "aria-haspopup", "aria-expanded", "data-bs-name"),
       children: dropChildren(el.children, (c) => classesOf(c).includes("combobox-caret")),
     });
   }
