@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.0.41](https://github.com/achingachris/shadcn-bootstrap/compare/v0.0.4...v0.0.41) (2026-12-07)
+
+
+### Documentation
+
+* add a shadcn/ui migration guide, three agent skills and a page per skill ([#37](https://github.com/achingachris/shadcn-bootstrap/issues/37)) ([0907ed0](https://github.com/achingachris/shadcn-bootstrap/commit/0907ed03a45a0672bee58af4f0653ce93cee968d))
+* describe 0.0.4 as shipping all 66 components ([02001f0](https://github.com/achingachris/shadcn-bootstrap/commit/02001f028c3dd6d8c9fec2f91eec633250707351))
+* describe 0.0.4 as shipping all 66 components ([460fdc8](https://github.com/achingachris/shadcn-bootstrap/commit/460fdc8a7827ffed041d6414138daaae315a74c5))
+
+
+### Miscellaneous Chores
+
+* release 0.0.41 (merge dev into main) ([a7ac182](https://github.com/achingachris/shadcn-bootstrap/commit/a7ac1829169c69a15110479087efe635fa12e4e7))
+
 ## [0.0.4](https://github.com/achingachris/shadcn-bootstrap/compare/v0.0.3...v0.0.4) (2026-12-05)
 
 
