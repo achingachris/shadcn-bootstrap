@@ -1,4 +1,4 @@
-import { Component, Directive, computed, input } from "@angular/core";
+import { Component, DestroyRef, Directive, ElementRef, afterNextRender, computed, inject, input } from "@angular/core";
 import { buttonVariants } from "./button";
 
 /**
@@ -13,6 +13,33 @@ import { buttonVariants } from "./button";
  * Sonner's look on Bootstrap's .toast. Bootstrap's JS hides a toast from data-bs-dismiss="toast"
  * and shows one with Toast.getOrCreateInstance(element).show().
  */
+/**
+ * A modal <dialog> is in the browser's top layer and makes the rest of the page inert, so a
+ * toaster left in the page shows under it and can't be clicked. While a modal is open this moves
+ * the element into it, and back to where it was when the modal closes.
+ */
+function followModal(el: HTMLElement): () => void {
+  const home = document.createComment("toaster");
+  const sync = () => {
+    const modals = document.querySelectorAll<HTMLDialogElement>("dialog:modal");
+    const host = modals[modals.length - 1];
+    if (host && !host.contains(el)) {
+      if (!home.parentNode) el.before(home);
+      host.append(el);
+    } else if (!host && home.parentNode) {
+      home.replaceWith(el);
+    }
+  };
+  // showModal() and close() set and remove the dialog's `open` attribute.
+  const observer = new MutationObserver(sync);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["open"], subtree: true });
+  sync();
+  return () => {
+    observer.disconnect();
+    if (home.parentNode) home.replaceWith(el);
+  };
+}
+
 export type ToasterPosition = "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right" | "static";
 
 @Component({
@@ -34,6 +61,16 @@ export class SbToaster {
   readonly position = input<ToasterPosition>("bottom-right");
   /** Always show every toast; otherwise they stack and fan out on hover (Sonner's default). */
   readonly expand = input(false);
+
+  constructor() {
+    const el: HTMLElement = inject(ElementRef).nativeElement;
+    let stop: (() => void) | undefined;
+    // In the browser only, and not for a static toaster, which stays in the page flow.
+    afterNextRender(() => {
+      if (this.position() !== "static") stop = followModal(el);
+    });
+    inject(DestroyRef).onDestroy(() => stop?.());
+  }
 }
 
 const variants = {

@@ -43,6 +43,8 @@ Each component reads its own variable (`--bs-menu-zindex`, `--bs-tooltip-zindex`
 
 The top layer sits above every `z-index`, and the browser stacks top-layer elements in the order they opened. A dialog opened from a sheet is above the sheet, and its backdrop covers the sheet too. Nothing you set on the page can cover them, which is why modal overlays don't need the scale.
 
+It also means a toast or tooltip left in the page would show under an open modal, and the modal makes the page behind it inert. Both are handled: Bootstrap places a tooltip inside the open dialog its trigger is in, and the Toaster components move into the open modal and back when it closes. In plain HTML, append the toaster to the dialog while it is open. It keeps its place on screen.
+
 ## Use the scale in your own CSS
 
 Use the variables rather than numbers, so your elements keep their place relative to Bootstrap's:
