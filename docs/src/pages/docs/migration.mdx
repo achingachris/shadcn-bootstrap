@@ -9,8 +9,9 @@ import { catalog, isReleased } from "../../lib/catalog";
 import { VERSION, CLI_VERSION } from "../../lib/build-info";
 import { installCommand, installOutput } from "../../lib/framework-snippets";
 
-export const total = catalog.components.length;
-export const releasedCount = catalog.components.filter((c) => isReleased(c, VERSION)).length;
+export const shadcnComponents = catalog.components.filter((c) => !c.origin || c.origin === "shadcn");
+export const total = shadcnComponents.length;
+export const releasedCount = shadcnComponents.filter((c) => isReleased(c, VERSION)).length;
 
 export const cssEntry = `@import "bootstrap/dist/css/bootstrap.css";
 @import "shadcn-bootstrap";`;
@@ -130,7 +131,7 @@ The exceptions come from Bootstrap's JavaScript owning the behavior instead of R
 
 | Component | shadcn/ui | shadcn-bootstrap |
 | --- | --- | --- |
-| Dialog, Alert Dialog, Sheet, Drawer | `open` / `onOpenChange` | No controlled state. Triggers render `data-bs-toggle` and `data-bs-target`. To open from code, give the root an `id` and call `Dialog.getOrCreateInstance("#id").show()` from `bootstrap` |
+| Dialog, Alert Dialog, Sheet, Drawer | `open` / `onOpenChange` | No controlled state. Triggers render `data-bs-toggle` and `data-bs-target`. To open from code, give the root an `id` and call `Dialog.getOrCreateInstance("#id").show()` from `bootstrap` (`Drawer.getOrCreateInstance` for Sheet and Drawer) |
 | Dropdown Menu | `align`, `sideOffset` on the content | `data-bs-placement="bottom-end"` and `data-bs-offset="0,4"` on the trigger. Items are direct children of the content |
 | Tooltip | Rich content, `TooltipProvider` required | Plain-text content; `TooltipProvider` is accepted and does nothing |
 | Checkbox, Switch, Radio Group | Radix buttons | Native inputs, so `checked`, `defaultChecked`, `name` and `required` behave like any input |
@@ -220,7 +221,7 @@ Grid columns come in 1, 2, 3, 4 and 6, with no `col-span-*`; for spans use Boots
 | `min-h-screen`, `h-dvh` | `min-vh-100`, `dvh-100` |
 | `size-4`, `h-9`, `max-w-sm` | No utility: `style="width: 1rem; height: 1rem"`, `style="max-width: 24rem"`, or [your own class](/docs/utilities/#add-your-own) |
 
-**[Type](/docs/utilities/type/).** Font sizes from `text-lg` up are fluid in Bootstrap 6 and run one step larger than Tailwind's of the same name, so a shadcn `text-2xl` is closest to `text-xl`.
+**[Type](/docs/utilities/type/).** Font sizes from `text-xl` up are fluid in Bootstrap 6 and run one step larger than Tailwind's of the same name, so a shadcn `text-2xl` is closest to `text-xl`.
 
 | Tailwind | Bootstrap 6 |
 | --- | --- |

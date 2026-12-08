@@ -163,7 +163,7 @@ Blocks are listed in `blocks` in `registry/catalog.json` (a status per framework
 
 **Releases are automated with release-please** (`.github/workflows/publish.yml`, `release-please-config.json`, `.release-please-manifest.json`):
 
-1. Each push to `main` updates a release PR that bumps `package.json`, updates `.release-please-manifest.json` and writes `CHANGELOG.md`. Before 1.0, `feat:` and breaking changes bump the minor version and `fix:` bumps the patch; `docs:`, `chore:`, `ci:` and the like don't trigger a release.
+1. Each push to `main` updates a release PR that bumps `package.json`, updates `.release-please-manifest.json` and writes `CHANGELOG.md`. Before 1.0, `feat:` and breaking changes bump the minor version and `fix:` bumps the patch. `docs:` and `chore:` are changelog sections too (`release-please-config.json`), so on their own they still open a release PR with a patch bump; only the hidden types (`ci:`, `build:`, `style:`, `refactor:`, `test:`) don't trigger a release.
 2. When the maintainer merges the release PR, the same workflow tags the release, creates the GitHub release and runs `npm publish` through npm trusted publishing (OIDC, no token). npm's staged publishing may hold the version for the maintainer's approval.
 3. Afterwards, `main` is merged back into `dev` so `dev` has the new version and changelog.
 

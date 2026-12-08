@@ -28,7 +28,7 @@ The components import from `@/`, so add the alias to `vite.config.ts` and `tscon
 
 <Example title="Output: data-bs-toggle works" label="src/main.ts" lang="ts" code={vue.main} preview={jsDemoHtml} js minHeight="14rem" />
 
-Bootstrap's JavaScript handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes work in everything Vue renders later. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
+Bootstrap's JavaScript handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes work in everything Vue renders later. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar, Nav Overflow, Scrollspy) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
 
 The CSS imports are the files the CLI writes. Until the CLI ships in {CLI_VERSION}, those three files don't exist in your project yet: import the bundle instead, with `import "shadcn-bootstrap";` in their place (in Nuxt, `"shadcn-bootstrap"` in the `css` array). It holds the tokens, the bridge and the CSS of every component released in the version you installed.
 

@@ -1,12 +1,12 @@
 ---
 name: shadcn-bootstrap-component
-description: Change or review a component in the shadcn-bootstrap repository, an unofficial community port of shadcn/ui for Bootstrap 6. All 66 catalog components are already built. Covers confirming what Bootstrap 6 already ships (including Alpha 2 pieces such as combobox-control and dialog-2xl) before writing anything new, the @layer custom SCSS partial (Bootstrap --bs-* tokens first, properties second), React, Vue and Angular sources that render identical classes, the registry manifest and example.html, catalog release targets, teaching the docs converter (COMPONENTS and RULES in docs/src/lib/frameworks.ts) the markup, and the build, lint, docs, type and browser checks. Use when fixing or extending a registry component, aligning with a Bootstrap 6 alpha, updating frameworks.ts, or reviewing a component pull request here. Not for using components in an app (shadcn-bootstrap-components).
+description: Change or review a component in the shadcn-bootstrap repository, an unofficial community port of shadcn/ui for Bootstrap 6. Every catalog component is already built (shadcn/ui's 66, the Bootstrap 6 components shadcn/ui has no counterpart for, and the Footer block part). Covers confirming what Bootstrap 6 already ships (including Alpha 2 pieces such as combobox-control and dialog-2xl) before writing anything new, the @layer custom SCSS partial (Bootstrap --bs-* tokens first, properties second), React, Vue and Angular sources that render identical classes, the registry manifest and example.html, catalog release targets, teaching the docs converter (COMPONENTS and RULES in docs/src/lib/frameworks.ts) the markup, and the build, lint, docs, type and browser checks. Use when fixing or extending a registry component, aligning with a Bootstrap 6 alpha, updating frameworks.ts, or reviewing a component pull request here. Not for using components in an app (shadcn-bootstrap-components).
 guide: /docs/
 ---
 
 # Contribute a component to shadcn-bootstrap
 
-shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6 (`6.0.0-alpha.2`). All 66 catalog components are built. A component here is: one SCSS partial that restyles Bootstrap 6 markup, thin React, Vue and Angular sources that map shadcn's props to those Bootstrap classes, a registry manifest, and reference markup the docs turn into four framework tabs. Behavior always comes from Bootstrap's JavaScript (`data-bs-*`), never from the components. Most work now is fixing, extending or restyling an existing entry, or catching up when Bootstrap's alpha changes names.
+shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6 (`6.0.0-alpha.2`). Every component in `registry/catalog.json` is built: shadcn/ui's 66, Bootstrap 6 components shadcn/ui has no counterpart for (`origin: "bootstrap"`, such as Chip, Navbar and Stepper, designed the shadcn/ui way), and Footer (`origin: "project"`, `section: "blocks"`, listed under UI Blocks). A component here is: one SCSS partial that restyles Bootstrap 6 markup, thin React, Vue and Angular sources that map shadcn's props to those Bootstrap classes, a registry manifest, and reference markup the docs turn into four framework tabs. Behavior always comes from Bootstrap's JavaScript (`data-bs-*`), never from the components. Most work now is fixing, extending or restyling an existing entry, or catching up when Bootstrap's alpha changes names.
 
 Read `AGENTS.md` at the repo root first. This skill follows its "Adding a component" section step by step; when they differ, `AGENTS.md` wins. Use `button`, `card`, `switch` (tier 1) and `dialog`, `tabs`, `combobox` (tier 2) as models.
 
@@ -126,7 +126,7 @@ Keep them thin: map props to Bootstrap classes, add `data-slot`, wire ids and `d
 - `widget.css` has no file in the folder: the build compiles it from `_widget.scss`.
 - Set `bootstrap.js: true` whenever the markup relies on a Bootstrap plugin (`data-bs-toggle`, `data-bs-slide`, `data-bs-type`…).
 - `registry/<name>/<name>.example.html` holds plain Bootstrap markup in sections headed `<!-- example: Title -->`. The first section is also the CSS preview on the docs page. Cover default, every variant and size, disabled and invalid states, and an RTL-sensitive layout where relevant.
-- In `registry/catalog.json`, keep `status` as `"built"` and set `release` to the version that will first publish the change (the next minor before 1.0, for example `0.1.0` while the package is still `0.0.3`). The build fails when a manifest exists for a component that isn't `built`, or the reverse.
+- In `registry/catalog.json`, keep `status` as `"built"` and set `release` to the version that will first publish the change (the next minor before 1.0, for example `0.1.0` while the package is still `0.0.x`). A new Bootstrap 6 component shadcn/ui doesn't have gets `origin: "bootstrap"`; a page section gets `section: "blocks"` and is linked with `componentHref()`. The build fails when a manifest exists for a component that isn't `built`, or the reverse.
 - If the manifest has `variants`, teach `variantHtml` in `docs/src/pages/docs/components/[slug].astro` how to render one, or the variants table shows empty outputs.
 
 ---
@@ -148,6 +148,7 @@ Then open the page and read all four tabs: every example should produce idiomati
 ```sh
 npm run build       # dist/css, validates and builds dist/registry, regenerates the plan
 npm run lint        # stylelint over packages/css/**/*.scss
+npm run typecheck   # React, Vue and Angular sources (Step 7)
 npm run docs:build  # build, then the static docs into docs/dist
 ```
 
@@ -157,11 +158,11 @@ npm run docs:build  # build, then the static docs into docs/dist
 
 ## Step 7: Type-check the sources
 
-Component sources aren't type-checked in CI yet. In a scratch folder outside the repo, copy the sources in the layout the CLI will use (`components/ui/*.tsx`, `components/ui/<name>/*.vue`, `ui/*.ts`, plus every dependency), map `@/lib/*` to the repo's `registry/_lib/*` and `@/components/ui/*` to the copied folder, and run:
+`npm run typecheck` (`scripts/typecheck-registry.mjs`) copies the sources into the layout the CLI installs them in, under `typecheck/.stage/` (`components/ui/` for React, `components/ui/<name>/` for Vue, one flat folder for Angular, `registry/_lib/utils.ts` as `@/lib/utils`), then runs `tsc` (React 19), `vue-tsc` (Vue 3) and `ngc` with `strictTemplates` (Angular 20), all `strict`. Errors point at the `registry/` files. CI runs it on every pull request.
 
-- React 19: `npx tsc --noEmit` with `"jsx": "react-jsx"`, `"strict": true` and `@types/react@19`.
-- Vue 3: `npx vue-tsc --noEmit`.
-- Angular 20: the simplest check is `ng build` in a scratch Angular 20 app with the files in `src/app/ui/` and a component that imports them.
+- Pass `react`, `vue` or `angular` to check only those: `npm run typecheck react`.
+- React blocks are checked one at a time, each staged at its install paths.
+- The compiler versions live in `typecheck/package.json`; bump them there when the supported framework versions change.
 
 ---
 

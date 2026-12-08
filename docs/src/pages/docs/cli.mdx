@@ -62,7 +62,7 @@ The CLI will be the `bin` of the `shadcn-bootstrap` npm package, so `npx` will r
 
 ## init
 
-Detects your framework, writes `components.json`, copies `tokens.css` and `bridge.css`, and in framework projects adds an empty `components/index.css` and (React and Vue only) `lib/utils.ts`, the `cn` helper those components use. Then it prints where to import the CSS. It never edits your existing source files.
+Detects your framework, writes `components.json`, copies `tokens.css` and `bridge.css`, and in framework projects adds an empty `styles/components/index.css` (`src/styles/` in Vite and Angular projects) and (React and Vue only) `lib/utils.ts`, the `cn` helper those components use. Then it prints where to import the CSS. It never edits your existing source files.
 
 | Detected by | Framework | Components go to | CSS goes to | Prints imports for |
 | --- | --- | --- | --- | --- |
@@ -89,7 +89,7 @@ Detects your framework, writes `components.json`, copies `tokens.css` and `bridg
 
 ## add
 
-Resolves dependencies and copies each component: its CSS, plus the component source for your framework (`components/ui/checkbox.tsx`, `src/components/ui/checkbox/Checkbox.vue` or `src/app/ui/checkbox.ts`). In framework projects it adds an `@import` for the CSS to `components/index.css`; in plain HTML projects it prints the `<link>` tags. It records a hash of every file and refuses to overwrite a file you've edited unless you pass `--overwrite`.
+Resolves dependencies and copies each component: its CSS, plus the component source for your framework (`components/ui/checkbox.tsx`, `src/components/ui/checkbox/Checkbox.vue` or `src/app/ui/checkbox.ts`). In framework projects it adds an `@import` for the CSS to `styles/components/index.css`; in plain HTML projects it prints the `<link>` tags. It records a hash of every file and refuses to overwrite a file you've edited unless you pass `--overwrite`.
 
 <Terminal command="npx shadcn-bootstrap add checkbox" output={addOutput(["checkbox"], "react")} planned title="Next.js project" />
 

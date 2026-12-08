@@ -1,6 +1,6 @@
 ---
 name: shadcn-bootstrap-components
-description: Add shadcn-bootstrap components (an unofficial community port of shadcn/ui for Bootstrap 6) to an app and use them in React, Next.js, Vue or Angular. Covers checking a component's catalog release against the installed package (all 66 are built; only those at or below your version ship on npm), copying files and registryDependencies from node_modules/shadcn-bootstrap/dist/registry until the planned CLI does it, how props map to Bootstrap 6 classes, behavior through Bootstrap's data-bs-* JavaScript loaded on the client, ComboboxControl for multiple values (Bootstrap 6 Alpha 2), and per-framework usage (React asChild, Vue as and v-model, Angular sb-prefixed directives and elements). Use when adding a component such as Button, Dialog, Select, Combobox, Tabs or Dropdown Menu, copying components by hand, a component renders unstyled or does nothing when clicked, opening a dialog from code, or asking what props or variants a component has.
+description: Add shadcn-bootstrap components (an unofficial community port of shadcn/ui for Bootstrap 6) to an app and use them in React, Next.js, Vue or Angular. Covers checking a component's catalog release against the installed package (every catalog component is built; only those at or below your version ship on npm), copying files and registryDependencies from node_modules/shadcn-bootstrap/dist/registry until the planned CLI does it, how props map to Bootstrap 6 classes, behavior through Bootstrap's data-bs-* JavaScript loaded on the client, ComboboxControl for multiple values (Bootstrap 6 Alpha 2), and per-framework usage (React asChild, Vue as and v-model, Angular sb-prefixed directives and elements). Use when adding a component such as Button, Dialog, Select, Combobox, Tabs or Dropdown Menu, copying components by hand, a component renders unstyled or does nothing when clicked, opening a dialog from code, or asking what props or variants a component has.
 guide: /docs/components/
 ---
 
@@ -31,7 +31,7 @@ ls node_modules/shadcn-bootstrap/dist/registry
 ```
 
 - `registry.json` lists the components in the version you installed, with their frameworks and `registryDependencies`.
-- `catalog.json` lists all 66 shadcn components. Every entry is `status: "built"`; `release` is the first npm version that ships it. A component whose `release` is newer than your installed version is not in `dist/registry` yet (docs show Built · unreleased until then).
+- `catalog.json` lists every component: shadcn/ui's 66, the Bootstrap 6 components shadcn/ui has no counterpart for (`origin: "bootstrap"`, such as Chip, Navbar and Stepper) and Footer (`section: "blocks"`). Every entry is `status: "built"`; `release` is the first npm version that ships it. A component whose `release` is newer than your installed version is not in `dist/registry` yet (docs show Built · unreleased until then).
 - Each component folder holds `<name>.json` (the manifest), `<name>.css`, `<name>.example.html`, and `react/`, `vue/`, `angular/` sources.
 - `lib/utils.ts` is the `cn()` helper the React and Vue components import from `@/lib/utils`.
 
@@ -139,7 +139,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 <sb-switch inputId="airplane" [(checked)]="airplane" />
 ```
 
-The docs component pages (`/docs/components/<name>/`) show every example in React / Next.js, Vue, Angular and HTML tabs, plus the full source.
+The docs component pages (`/docs/components/<name>/`; a page section such as Footer is at `/docs/blocks/<name>/`) show every example in React / Next.js, Vue, Angular and HTML tabs, plus the full source.
 
 ---
 
