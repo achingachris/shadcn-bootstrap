@@ -1,7 +1,7 @@
 ---
 // A block on its own page: /view/<name>/. The block viewer on /docs/blocks/ frames it, and
 // "Open in new tab" links to it. The block's page.tsx is rendered by React as it ships, on the
-// same CSS a project gets: Bootstrap 6, the tokens and the shadcn-bootstrap bundle.
+// same CSS and JavaScript a project gets: Bootstrap 6, the tokens and the shadcn-bootstrap bundle.
 import "../../../../packages/css/scss/entries/shadcn-bootstrap.scss";
 import BlockPreview from "../../components/BlockPreview";
 import { bootstrap, tokensCss } from "../../lib/build-info";
@@ -57,9 +57,15 @@ const { block } = Astro.props;
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
     <link rel="stylesheet" href={bootstrap.css.href} integrity={bootstrap.css.integrity} crossorigin="anonymous">
     <style is:inline set:html={tokensCss()}></style>
-    <script type="module" src={bootstrap.js.src} integrity={bootstrap.js.integrity} crossorigin="anonymous"></script>
   </head>
   <body>
     <BlockPreview name={block.name} client:load />
+    <script>
+      // Bootstrap's JavaScript from the npm package, as a Next.js project loads it
+      // (app/bootstrap-client.tsx). Components that import("bootstrap") get this same copy;
+      // a second one (from the CDN, say) would also handle every data-bs-toggle click, so
+      // menus would open and close again on one click.
+      import "bootstrap";
+    </script>
   </body>
 </html>
