@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import type { Strength } from "bootstrap";
 import { strengthLevels, type StrengthLevel } from ".";
 
 // <PasswordStrength /> next to an <Input type="password">, in the same parent (a Field).
 // Bootstrap's Strength plugin finds the password input and <PasswordStrengthText> in the meter's
 // parent, scores the password on every keystroke and fills the segments. The options are read
-// once, on mount. Pass `value` to show a level you compute yourself (the plugin doesn't score).
+// once, on mount. Pass `value` to show a level you compute yourself (the plugin doesn't score);
+// `value` can arrive later (undefined while a server score loads): the meter switches modes.
 const props = withDefaults(
   defineProps<{
     /** Four segments (default) or one bar that grows with the level. */
@@ -26,7 +27,7 @@ const props = withDefaults(
 );
 const emit = defineEmits<{ strengthChange: [strength: StrengthLevel | null, score: number] }>();
 
-const fixed = props.value !== undefined;
+const fixed = computed(() => props.value !== undefined);
 const filled = computed(() => (props.value ? strengthLevels.indexOf(props.value) : -1));
 
 const root = ref<HTMLElement>();
@@ -46,17 +47,26 @@ function showLevel(el: HTMLElement, level: StrengthLevel | null) {
   el.querySelectorAll(":scope > .strength-segment").forEach((segment, i) => segment.classList.toggle("active", i <= last));
 }
 
-// Bootstrap's JS is ESM and reads `document`, so it loads on the client, after mount.
-onMounted(async () => {
+const EVENT = "strengthChange.bs.strength";
+let run = 0;
+
+// Bootstrap's JS is ESM and reads `document`, so it loads on the client, after mount. Runs again
+// when `value` is set or unset, to switch between a fixed level and the plugin's scoring.
+async function start() {
   const el = root.value;
   if (!el) return;
-  if (!fixed) el.addEventListener("strengthChange.bs.strength", onChange);
+  const current = ++run;
+  instance?.dispose();
+  instance = null;
+  el.removeEventListener(EVENT, onChange);
+  if (!fixed.value) el.addEventListener(EVENT, onChange);
   const { Strength } = await import("bootstrap");
-  if (unmounted) return;
+  if (unmounted || current !== run) return;
   // When Bootstrap loads, its data API sets up every [data-bs-strength] on the page: without
   // these options, and on a meter with a fixed value too, which it would then overwrite.
   Strength.getInstance(el)?.dispose();
-  if (fixed) {
+  if (fixed.value) {
+    // Also clears segments the plugin filled before the level arrived.
     showLevel(el, props.value ?? null);
     return;
   }
@@ -66,10 +76,15 @@ onMounted(async () => {
   if (props.messages) options.messages = { ...Strength.Default.messages, ...props.messages };
   if (props.scorer) options.scorer = props.scorer;
   instance = new Strength(el, options);
+}
+
+onMounted(start);
+watch(fixed, () => {
+  if (!unmounted) void start();
 });
 onBeforeUnmount(() => {
   unmounted = true;
-  root.value?.removeEventListener("strengthChange.bs.strength", onChange);
+  root.value?.removeEventListener(EVENT, onChange);
   instance?.dispose();
 });
 </script>
