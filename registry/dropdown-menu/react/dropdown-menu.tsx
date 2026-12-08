@@ -12,8 +12,18 @@ import { cn } from "@/lib/utils";
 // Bootstrap's keyboard navigation only looks there, so DropdownMenuGroup and
 // DropdownMenuRadioGroup render no element.
 
+// Children passed from a Server Component can arrive as a lazy reference instead of an element
+// (Next.js does this in development). asChild unwraps it before merging props into it.
+function resolveChild(child: React.ReactNode): React.ReactNode {
+  const lazy = child as { $$typeof?: symbol; _payload?: PromiseLike<React.ReactNode> } | null;
+  return lazy?.$$typeof === Symbol.for("react.lazy") && typeof lazy._payload?.then === "function"
+    ? React.use(lazy._payload)
+    : child;
+}
+
 /** Render the single child element with these props instead of the default element. */
 function asChildElement(children: React.ReactNode, props: Record<string, unknown>, className: string) {
+  children = resolveChild(children);
   if (!React.isValidElement<{ className?: string }>(children)) return null;
   return React.cloneElement(children, {
     ...props,
@@ -87,6 +97,7 @@ function DropdownMenuItem({ className, inset, variant = "default", asChild = fal
   if (asChild) {
     // A link can't be :disabled: .disabled + aria-disabled style it and make
     // Bootstrap's keyboard navigation skip it. Other elements get `disabled`.
+    children = resolveChild(children);
     const isLink = React.isValidElement(children) && children.type === "a";
     const child = isLink
       ? asChildElement(children, { ...attrs, "aria-disabled": disabled || undefined }, cn(classes, disabled && "disabled"))

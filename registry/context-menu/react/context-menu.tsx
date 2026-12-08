@@ -22,6 +22,15 @@ import {
 // (.context-menu-anchor); on right click, ContextMenuTrigger moves it to the pointer
 // and clicks it, so Bootstrap's menu.js opens, positions and drives the menu.
 
+// Children passed from a Server Component can arrive as a lazy reference instead of an element
+// (Next.js does this in development). asChild unwraps it before merging props into it.
+function resolveChild(child: React.ReactNode): React.ReactNode {
+  const lazy = child as { $$typeof?: symbol; _payload?: PromiseLike<React.ReactNode> } | null;
+  return lazy?.$$typeof === Symbol.for("react.lazy") && typeof lazy._payload?.then === "function"
+    ? React.use(lazy._payload)
+    : child;
+}
+
 /** Move the anchor to the pointer and open (or reopen) the menu there. */
 function openContextMenu(trigger: Element, x: number, y: number) {
   const anchor = trigger.closest(".context-menu")?.querySelector<HTMLElement>(":scope > .context-menu-anchor");
@@ -66,6 +75,7 @@ function ContextMenuTrigger({ className, asChild = false, disabled, onContextMen
     if (openContextMenu(event.currentTarget, event.clientX, event.clientY)) event.preventDefault();
   };
   const attrs = { "data-slot": "context-menu-trigger", "data-disabled": disabled || undefined, ...props, onContextMenu: handler };
+  if (asChild) children = resolveChild(children);
   if (asChild && React.isValidElement<{ className?: string }>(children)) {
     return React.cloneElement(children, {
       ...attrs,

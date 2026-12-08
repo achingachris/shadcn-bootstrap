@@ -1,6 +1,15 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+// Children passed from a Server Component can arrive as a lazy reference instead of an element
+// (Next.js does this in development). asChild unwraps it before merging props into it.
+function resolveChild(child: React.ReactNode): React.ReactNode {
+  const lazy = child as { $$typeof?: symbol; _payload?: PromiseLike<React.ReactNode> } | null;
+  return lazy?.$$typeof === Symbol.for("react.lazy") && typeof lazy._payload?.then === "function"
+    ? React.use(lazy._payload)
+    : child;
+}
+
 const variants = {
   default: "",
   secondary: "theme-secondary",
@@ -22,6 +31,7 @@ type BadgeProps = React.ComponentProps<"span"> & {
 
 function Badge({ className, variant, asChild = false, children, ...props }: BadgeProps) {
   const classes = badgeVariants({ variant, className });
+  if (asChild) children = resolveChild(children);
   if (asChild && React.isValidElement<{ className?: string }>(children)) {
     return React.cloneElement(children, {
       ...(props as Record<string, unknown>),

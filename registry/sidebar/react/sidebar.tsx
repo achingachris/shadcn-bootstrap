@@ -7,6 +7,15 @@ import { cn } from "@/lib/utils";
 // is Bootstrap's drawer (`.md:drawer` on a <dialog>), opened by SidebarTrigger's
 // `data-bs-toggle="drawer"` button. Bootstrap does the drawer; React only keeps the collapsed state.
 
+// Children passed from a Server Component can arrive as a lazy reference instead of an element
+// (Next.js does this in development). asChild unwraps it before merging props into it.
+function resolveChild(child: React.ReactNode): React.ReactNode {
+  const lazy = child as { $$typeof?: symbol; _payload?: PromiseLike<React.ReactNode> } | null;
+  return lazy?.$$typeof === Symbol.for("react.lazy") && typeof lazy._payload?.then === "function"
+    ? React.use(lazy._payload)
+    : child;
+}
+
 type SidebarContextValue = {
   /** id of the Sidebar's <dialog>, the drawer the mobile trigger opens. */
   id: string;
@@ -33,6 +42,7 @@ function Slot({
   children,
   ...props
 }: { as: React.ElementType; asChild?: boolean; className?: string; children?: React.ReactNode } & Record<string, unknown>) {
+  if (asChild) children = resolveChild(children);
   if (asChild && React.isValidElement<{ className?: string }>(children)) {
     return React.cloneElement(children, {
       ...props,

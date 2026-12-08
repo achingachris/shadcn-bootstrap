@@ -1,8 +1,3 @@
-"use client";
-
-// A client component (shadcn's isn't): asChild can't merge into children passed from a Server
-// Component, which arrive as lazy references rather than elements.
-
 import * as React from "react";
 import { ChevronRight, File, Folder } from "lucide-react";
 

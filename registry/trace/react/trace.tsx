@@ -8,6 +8,15 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 // status, title and description is the app's responsibility; nothing here runs
 // an agent or streams tokens.
 
+// Children passed from a Server Component can arrive as a lazy reference instead of an element
+// (Next.js does this in development). asChild unwraps it before merging props into it.
+function resolveChild(child: React.ReactNode): React.ReactNode {
+  const lazy = child as { $$typeof?: symbol; _payload?: PromiseLike<React.ReactNode> } | null;
+  return lazy?.$$typeof === Symbol.for("react.lazy") && typeof lazy._payload?.then === "function"
+    ? React.use(lazy._payload)
+    : child;
+}
+
 const statuses = {
   running: "trace-line-running",
   error: "trace-line-error",
@@ -87,9 +96,10 @@ function TraceCollapsibleTrigger({
     </TraceIcon>
   );
   // asChild: the trigger behavior goes on the single child element, and the chevron goes inside it.
-  const isChild = asChild && React.isValidElement<{ children?: React.ReactNode }>(children);
+  const child = asChild ? resolveChild(children) : null;
+  const isChild = React.isValidElement<{ children?: React.ReactNode }>(child);
   const content = isChild ? (
-    React.cloneElement(children, undefined, <>{children.props.children}{chevron}</>)
+    React.cloneElement(child, undefined, <>{child.props.children}{chevron}</>)
   ) : (
     <>
       {children}
