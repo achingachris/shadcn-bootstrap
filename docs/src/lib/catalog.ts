@@ -1,4 +1,4 @@
-// Component data for the docs: the 66-entry catalog plus manifests/examples for built ones.
+// Component data for the docs: the catalog (shadcn/ui's 66 components plus Footer) plus manifests/examples for built ones.
 import catalogJson from "../../../registry/catalog.json";
 
 export interface CatalogEntry {
@@ -38,8 +38,18 @@ const exampleModules = import.meta.glob<string>("../../../registry/*/*.example.h
 const byFolder = <T,>(mods: Record<string, T>) =>
   new Map(Object.entries(mods).map(([path, mod]) => [path.split("/").at(-2)!, mod]));
 
+/** [folder, file name without ".example.html"] of an example module's path. */
+const exampleKey = (path: string) => [path.split("/").at(-2)!, path.split("/").at(-1)!.replace(".example.html", "")];
+
 const manifests = byFolder(manifestModules);
-const examples = byFolder(exampleModules);
+// A component's own examples are <name>/<name>.example.html. The chart folder also holds
+// one gallery per chart type (chart/area.example.html), read by getChartExamples().
+const examples = byFolder(Object.fromEntries(Object.entries(exampleModules).filter(([path]) => exampleKey(path)[0] === exampleKey(path)[1])));
+const chartExamples = new Map(
+  Object.entries(exampleModules)
+    .filter(([path]) => exampleKey(path)[0] === "chart" && exampleKey(path)[1] !== "chart")
+    .map(([path, mod]) => [exampleKey(path)[1], mod]),
+);
 
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
@@ -47,13 +57,31 @@ export function getManifest(name: string): Manifest | undefined {
   return manifests.get(name);
 }
 
-/** Splits an example.html file on `<!-- example: Title -->` markers. */
+/** A component's examples (its example.html file, split on `<!-- example: Title -->` markers). */
 export function getExamples(name: string): ExampleSection[] {
-  const raw = examples.get(name);
+  return splitExamples(examples.get(name), PAGE_SECTION_IDS);
+}
+
+/** Chart types with a gallery page (/docs/charts/<type>/), e.g. "area". */
+export const chartTypes = [...chartExamples.keys()].sort();
+
+/** A gallery's name: "Area Charts", and "Tooltips" for the tooltip gallery. */
+export function chartTitle(type: string): string {
+  const name = `${type[0].toUpperCase()}${type.slice(1)}`;
+  return type === "tooltip" ? `${name}s` : `${name} Charts`;
+}
+
+/** The charts of one type: registry/chart/<type>.example.html, one chart per section. */
+export function getChartExamples(type: string): ExampleSection[] {
+  return splitExamples(chartExamples.get(type));
+}
+
+/** Splits an example.html file on `<!-- example: Title -->` markers. */
+function splitExamples(raw: string | undefined, reserved: string[] = []): ExampleSection[] {
   if (!raw) return [];
   const parts = raw.split(/<!--\s*example:\s*(.+?)\s*-->/);
   const sections: ExampleSection[] = [];
-  const taken = new Set(PAGE_SECTION_IDS);
+  const taken = new Set(reserved);
   for (let i = 1; i < parts.length; i += 2) {
     // An example titled like a page section ("Variants") would duplicate that section's id.
     let slug = slugify(parts[i]);

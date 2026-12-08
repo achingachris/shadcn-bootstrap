@@ -1,0 +1,351 @@
+---
+// "How it works" under a chart gallery (/docs/charts/<type>/): how that type's markup carries its
+// values, its modifiers and tokens, and its controls. The small example at the top is the
+// type's section of registry/chart/chart.example.html (slug <type>-chart).
+import Example from "./Example.astro";
+import { getExamples } from "../lib/catalog";
+
+interface Props { type: string }
+const { type } = Astro.props;
+
+const own = getExamples("chart");
+const minimal = own.find((e) => e.slug === (type === "tooltip" ? "tooltip" : `${type}-chart`));
+const name = type === "tooltip" ? "Tooltip" : `${type[0].toUpperCase()}${type.slice(1)} chart`;
+const cartesian = ["area", "bar", "line"].includes(type);
+const sectors = ["pie", "radial"].includes(type);
+---
+<div class="docs-content charts-guide">
+  <h2 id="how-it-works">How it works</h2>
+
+  {type === "area" && (
+    <p>
+      A <code>.chart-series</code> is a row of <code>.chart-segment</code> elements, one between each pair of
+      neighboring points, so six points make five segments. A segment reads the values at its two ends from
+      <code>--chart-from</code> and <code>--chart-to</code> and clips itself to that slice of the area; the line along
+      the top is part of it. <code>--chart-max</code> on <code>.chart-area</code> is the value at the top of the chart.
+    </p>
+  )}
+  {type === "line" && (
+    <p>
+      A line chart is an area chart without the fill: the same <code>.chart-series</code> of
+      <code>.chart-segment</code> elements, one between each pair of neighboring points, each reading the values at
+      its two ends from <code>--chart-from</code> and <code>--chart-to</code>. On <code>.chart-line</code> a segment
+      draws only the line. <code>--chart-max</code> is the value at the top of the chart.
+    </p>
+  )}
+  {type === "bar" && (
+    <p>
+      Each <code>.chart-point</code> is one band of the chart and holds a <code>.chart-bar</code> per series. A bar's
+      height is its <code>--chart-value</code> on the scale from <code>--chart-min</code> (0) to
+      <code>--chart-max</code> on <code>.chart-bars</code>, and its color is <code>--chart-color</code>
+      (<code>var(--chart-1)</code> when you leave it out). Bars in a point stand side by side.
+    </p>
+  )}
+  {type === "pie" && (
+    <p>
+      A pie is a list of sectors. Each <code>.chart-point</code> holds a <code>.chart-sector</code> that runs from
+      <code>--chart-from</code> to <code>--chart-to</code> on the scale of <code>--chart-max</code>, the total. Give
+      each sector the running total: the first runs from 0 to its value, the next from there on. The sector is
+      clipped to its wedge in CSS, so it takes the pointer and the keyboard focus on its own shape.
+    </p>
+  )}
+  {type === "radial" && (
+    <p>
+      A radial chart is a pie whose sectors are rings. Each <code>.chart-point</code> sets its ring's radii with
+      <code>--chart-inner</code> and <code>--chart-outer</code> (shares of half the chart's width) and its length with
+      <code>--chart-to</code>, on the scale of <code>--chart-max</code>. Add a <code>.chart-track</code> before the
+      sector to draw the whole ring behind it.
+    </p>
+  )}
+  {type === "radar" && (
+    <p>
+      A radar chart has <code>--chart-axes</code> axes (up to 12), clockwise from the top. A
+      <code>.chart-series</code> lists its value on each axis as <code>--chart-v1</code>, <code>--chart-v2</code> and
+      on, on the scale of <code>--chart-max</code>, and is clipped to the polygon through them. The grid is one empty
+      <code>&lt;span&gt;</code> per axis inside <code>.chart-radar-grid</code>.
+    </p>
+  )}
+  {type === "tooltip" && (
+    <p>
+      A tooltip is a <code>.chart-tooltip</code> inside a <code>.chart-point</code>: it opens while the point is
+      hovered or focused, beside it, and flips at the chart's edge. Its content is the same
+      <code>.chart-tooltip-content</code> that shadcn's <code>ChartTooltipContent</code> renders, so it also works on
+      its own around a chart from Recharts or another library. Every chart on this page uses it; the one below has
+      no chart around it.
+    </p>
+  )}
+
+  {minimal && <Example code={minimal.code} title={name} frameworks />}
+
+  <p>
+    The charts use the <a href="/docs/components/chart/">Chart</a> component's CSS and nothing else. In React,
+    Vue or Angular, render the markup from your data: one element per {type === "radar" ? "axis" : sectors ? "sector" : "point"},
+    with its values in the <code>style</code> attribute. In plain HTML, a server template or a build script does the same.
+  </p>
+
+  {/* ------------------------------------------------------------------ area and line */}
+  {(type === "area" || type === "line") && (
+    <Fragment>
+      <h3 id="values">Values</h3>
+      <p>Every value is a plain number on the chart's own scale. Set them in <code>style</code> attributes.</p>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Custom property</th><th>On</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td><code>--chart-max</code>, <code>--chart-min</code></td><td class="text-nowrap"><code>.chart-{type}</code></td><td>Values at the top and bottom of the chart. Default 100 and 0. Leave some room above your highest value.</td></tr>
+            <tr><td><code>--chart-color</code></td><td class="text-nowrap"><code>.chart-series</code></td><td>The series color, <code>var(--chart-1)</code> to <code>var(--chart-5)</code>.</td></tr>
+            <tr><td><code>--chart-from</code>, <code>--chart-to</code></td><td class="text-nowrap"><code>.chart-segment</code></td><td>Values at the segment's two points.</td></tr>
+            <tr><td><code>--chart-prev</code>, <code>--chart-next</code></td><td class="text-nowrap"><code>.chart-segment</code></td><td>Values of the point before and the point after, for smooth curves. Leave them out at the two ends of the series.</td></tr>
+            {type === "area" && <tr><td><code>--chart-base-from</code>, <code>--chart-base-to</code>, <code>--chart-base-prev</code>, <code>--chart-base-next</code></td><td class="text-nowrap"><code>.chart-segment</code></td><td>Where the area starts instead of the bottom of the chart: the same four values of the series underneath, for a stacked series.</td></tr>}
+            <tr><td><code>--chart-value</code></td><td class="text-nowrap"><code>.chart-dot</code></td><td>The dot's value, the same as the series' value at that point.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="curves">Curves{type === "area" ? " and fills" : ""}</h3>
+      <p>
+        Segments join with straight lines by default. Add <code>.chart-smooth</code> to <code>.chart-{type}</code> for
+        curves or <code>.chart-step</code> for steps{type === "area" ? <Fragment>, and <code>.chart-gradient</code> to fade the fill toward the bottom</Fragment> : ""}.
+        {type === "area" && " For a stacked chart, give each series the running total as its values and the series underneath as its base. The Stacked Expanded chart does the same with shares of 100."}
+      </p>
+
+      <h3 id="dots">Dots and labels</h3>
+      <p>
+        A point can hold one <code>.chart-dot</code> per series, at its <code>--chart-value</code>. Dots show on the
+        hovered or focused point, like Recharts' active dot; add <code>.chart-dots</code> to the chart to show them all
+        the time. A dot takes its series' <code>--chart-color</code> unless you set its own, and an SVG inside it
+        replaces the circle. A <code>.chart-label</code> inside a dot sits above it.
+      </p>
+    </Fragment>
+  )}
+
+  {/* ------------------------------------------------------------------ bars */}
+  {type === "bar" && (
+    <Fragment>
+      <h3 id="layouts">Layouts</h3>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Class</th><th>On</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>.chart-bars-stacked</code></td><td class="text-nowrap"><code>.chart-bars</code></td><td>Stacks a point's bars, the first at the bottom. Only the ends of the stack are rounded.</td></tr>
+            <tr><td><code>.chart-bars-horizontal</code></td><td class="text-nowrap"><code>.chart-bars</code></td><td>Bars grow from the inline start; points are rows from the top and their ticks label the rows.</td></tr>
+            <tr><td><code>.chart-cursor</code></td><td class="text-nowrap"><code>.chart-bars</code></td><td>Shades the hovered band, like Recharts' cursor.</td></tr>
+            <tr><td><code>.active</code></td><td class="text-nowrap"><code>.chart-bar</code></td><td>A lighter fill and a dashed outline, to point one bar out.</td></tr>
+            <tr><td><code>.chart-label</code></td><td class="text-nowrap">in <code>.chart-bar</code></td><td>A label past the bar's end. With <code>.chart-label-inside</code> it sits inside the bar, at its start.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Negative values hang below zero: set <code>--chart-min</code> below 0 and give the bar a negative
+        <code>--chart-value</code>. Its label moves below it too.
+      </p>
+
+      <h3 id="tokens">Tokens</h3>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Token</th><th>Default</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td><code>--bs-chart-bar-radius</code></td><td>0.5rem</td><td>Corner radius of the bars.</td></tr>
+            <tr><td><code>--bs-chart-bar-gap</code></td><td>4px</td><td>Space between the bars of one point.</td></tr>
+            <tr><td><code>--bs-chart-bar-category-gap</code></td><td>0.1</td><td>Space on both sides of a point's bars, as a share of the band.</td></tr>
+            <tr><td><code>--bs-chart-axis-width</code></td><td>2.5rem</td><td>Room for the row labels of a horizontal chart.</td></tr>
+            <tr><td><code>--bs-chart-label-offset</code></td><td>0.75rem</td><td>Space between a bar and its label.</td></tr>
+            <tr><td><code>--bs-chart-grid-lines</code></td><td>4</td><td>Gaps between the grid lines.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </Fragment>
+  )}
+
+  {/* ------------------------------------------------------------------ points, shared */}
+  {cartesian && (
+    <Fragment>
+      <h3 id="points">Points, ticks and tooltips</h3>
+      <p>
+        <code>.chart-points</code> holds one <code>.chart-point</code> per data point, laid over the chart. A point
+        can carry a <code>.chart-tick</code> (its label under the chart) and a <code>.chart-tooltip</code>, which shows
+        while the point is hovered or focused. Tooltips are hidden with opacity, so screen readers read every point's
+        values in order; add <code>tabindex="0"</code> to the points to let keyboard users reach them.
+        {type !== "bar" && <Fragment> <code>.chart-cursor</code> on the chart draws a line through the hovered point, and <code>.chart-axis-y</code> lists the labels of the vertical axis from the bottom up.</Fragment>}
+      </p>
+
+      <h3 id="controls">Controls</h3>
+      <p>
+        The Interactive chart's controls need no script either: they work with <code>:has()</code> on the card
+        around them.
+      </p>
+      <ul>
+        <li>
+          <strong>Time range.</strong> Put <code>.chart-range</code> on a <code>&lt;select&gt;</code> and mark the
+          segment and the point where its second option starts with <code>data-chart-range="2"</code> (then
+          <code>"3"</code> and <code>"4"</code>). Choosing an option hides everything before its mark. Ticks with
+          <code>data-chart-ticks="1 2"</code> show only for those options.
+        </li>
+        <li>
+          <strong>Series.</strong> Put <code>.chart-tabs</code> around radio buttons, one <code>.chart-tab</code>
+          label each, or <code>.chart-select</code> on a <code>&lt;select&gt;</code>. The nth choice shows the
+          elements marked <code>data-chart-show="n"</code> and hides the other marked ones: series, bars, dots and
+          tooltip rows.
+        </li>
+      </ul>
+    </Fragment>
+  )}
+
+  {/* ------------------------------------------------------------------ pie and radial */}
+  {sectors && (
+    <Fragment>
+      <h3 id="values">Values</h3>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Custom property</th><th>On</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td><code>--chart-max</code>, <code>--chart-min</code></td><td class="text-nowrap"><code>.chart-{type}</code></td><td>The scale. {type === "pie" ? "For a pie, the total of its values." : "Default 100 and 0."}</td></tr>
+            <tr><td><code>--chart-start-angle</code>, <code>--chart-end-angle</code></td><td class="text-nowrap"><code>.chart-{type}</code></td><td>Where the scale starts and ends, in degrees counterclockwise from three o'clock, as in Recharts. Default 0 and 360.</td></tr>
+            <tr><td><code>--chart-from</code>, <code>--chart-to</code></td><td class="text-nowrap"><code>.chart-point</code></td><td>Where the sector starts and ends on the scale. <code>--chart-from</code> defaults to <code>--chart-min</code>.</td></tr>
+            <tr><td><code>--chart-inner</code>, <code>--chart-outer</code></td><td class="text-nowrap"><code>.chart-point</code></td><td>The sector's radii as shares of half the chart's width. Default 0 and 0.8; an inner radius makes a donut.</td></tr>
+            <tr><td><code>--chart-corner</code></td><td class="text-nowrap"><code>.chart-point</code></td><td>Rounded ends, on the same scale as the radii.</td></tr>
+            <tr><td><code>--chart-color</code></td><td class="text-nowrap"><code>.chart-point</code></td><td>The sector's color.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="parts">Parts</h3>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Class</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td><code>.chart-sector</code></td><td>The sector, in its point. Give it <code>tabindex="0"</code> and an <code>aria-label</code> with its value. <code>.active</code> pushes it out.</td></tr>
+            <tr><td><code>.chart-track</code></td><td>The sector's whole range in <code>var(--muted)</code>, behind it.</td></tr>
+            <tr><td><code>.chart-ring</code></td><td>A full ring behind the chart, between its own <code>--chart-inner</code> and <code>--chart-outer</code>.</td></tr>
+            <tr><td><code>.chart-label</code></td><td>{type === "pie" ? <Fragment>A label outside the sector, at its middle. <code>.chart-label-inside</code> puts it on the sector, and <code>.chart-label-lines</code> on the chart draws a line out to each label.</Fragment> : "A label along the ring, from its start."}</td></tr>
+            <tr><td><code>.chart-center</code></td><td>Text in the middle: a <code>.chart-center-value</code> and a <code>.chart-center-label</code> under it.</td></tr>
+            {type === "radial" && <tr><td><code>.chart-radial-grid</code></td><td>On the chart: a circle through each ring and the two axes, behind the bars. Set <code>--chart-inner</code> and <code>--chart-outer</code> on the chart to the rings' extent.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+
+      {type === "pie" && (
+        <Fragment>
+          <h3 id="controls">Controls</h3>
+          <p>
+            The Interactive chart picks a month with no script. Put <code>.chart-select</code> on a
+            <code>&lt;select&gt;</code> in the same card: its nth option turns on the point marked
+            <code>data-chart-active="n"</code>, which pushes that sector out and rings it, and shows the
+            <code>.chart-center-value</code> with the same mark.
+          </p>
+        </Fragment>
+      )}
+
+      <h3 id="tokens">Tokens</h3>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Token</th><th>Default</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td><code>--bs-chart-polar-size</code></td><td>15.625rem</td><td>The chart's largest width. It is square.</td></tr>
+            <tr><td><code>--bs-chart-sector-gap</code></td><td>{type === "pie" ? "1px" : "0px"}</td><td>Space between neighboring sectors.</td></tr>
+            <tr><td><code>--bs-chart-active-offset</code></td><td>0.08</td><td>How far an active sector moves out.</td></tr>
+            <tr><td><code>--bs-chart-active-ring</code></td><td>0</td><td>Width of the ring drawn around an active sector.</td></tr>
+            <tr><td><code>--bs-chart-center-offset</code></td><td>0</td><td>Moves the center text up or down.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </Fragment>
+  )}
+
+  {/* ------------------------------------------------------------------ radar */}
+  {type === "radar" && (
+    <Fragment>
+      <h3 id="values">Values</h3>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Custom property</th><th>On</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td><code>--chart-axes</code></td><td class="text-nowrap"><code>.chart-radar</code></td><td>Number of axes, 3 to 12. Default 6.</td></tr>
+            <tr><td><code>--chart-max</code></td><td class="text-nowrap"><code>.chart-radar</code></td><td>The value at the outer ring.</td></tr>
+            <tr><td><code>--chart-radius</code></td><td class="text-nowrap"><code>.chart-radar</code></td><td>The outer ring's radius as a share of half the chart's width. Default 0.8.</td></tr>
+            <tr><td><code>--chart-v1</code> to <code>--chart-v12</code></td><td class="text-nowrap"><code>.chart-series</code></td><td>The series' value on each axis.</td></tr>
+            <tr><td><code>--chart-color</code></td><td class="text-nowrap"><code>.chart-series</code></td><td>The series color.</td></tr>
+            <tr><td><code>--chart-value</code></td><td class="text-nowrap"><code>.chart-dot</code></td><td>A dot's value on its point's axis.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="grids">Grids and series</h3>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Class</th><th>On</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>.chart-radar-grid-circle</code></td><td class="text-nowrap"><code>.chart-radar-grid</code></td><td>Circles instead of polygons.</td></tr>
+            <tr><td><code>.chart-radar-grid-fill</code></td><td class="text-nowrap"><code>.chart-radar-grid</code></td><td>Tints the grid with the first series color and fades its lines.</td></tr>
+            <tr><td><code>.chart-radar-grid-no-spokes</code></td><td class="text-nowrap"><code>.chart-radar-grid</code></td><td>Rings only, no lines from the center.</td></tr>
+            <tr><td><code>.chart-radar-lines</code></td><td class="text-nowrap"><code>.chart-radar</code></td><td>Draws the series as outlines, without fill.</td></tr>
+            <tr><td><code>.chart-dots</code></td><td class="text-nowrap"><code>.chart-radar</code></td><td>Shows each point's <code>.chart-dot</code> elements.</td></tr>
+            <tr><td><code>.chart-axis-radius</code></td><td class="text-nowrap">in <code>.chart-radar</code></td><td>Labels along one axis at <code>--chart-angle</code> (degrees, as in Recharts), each at its <code>--chart-value</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="points">Points, labels and tooltips</h3>
+      <p>
+        <code>.chart-points</code> holds one <code>.chart-point</code> per axis, in order. A point takes the pointer in
+        the wedge around its axis and holds the axis' <code>.chart-tick</code> (its label, outside the outer ring), its
+        dots and its <code>.chart-tooltip</code>. A tick can hold more than one line: put each in its own element.
+      </p>
+
+      <h3 id="tokens">Tokens</h3>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Token</th><th>Default</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td><code>--bs-chart-grid-lines</code></td><td>4</td><td>Number of rings, up to 5.</td></tr>
+            <tr><td><code>--bs-chart-grid-size</code></td><td>1</td><td>The grid's size as a share of the outer ring.</td></tr>
+            <tr><td><code>--bs-chart-fill-opacity</code></td><td>0.6</td><td>Opacity of a series. Set it on one series to change only that one.</td></tr>
+            <tr><td><code>--bs-chart-stroke-width</code></td><td>2px</td><td>Width of the outlines of <code>.chart-radar-lines</code>.</td></tr>
+            <tr><td><code>--bs-chart-dot-size</code></td><td>8px</td><td>Size of the dots.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </Fragment>
+  )}
+
+  {/* ------------------------------------------------------------------ tooltip */}
+  {type === "tooltip" && (
+    <Fragment>
+      <h3 id="content">Content</h3>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Class</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td><code>.chart-tooltip-label</code></td><td>The heading, usually the point's name or date. Leave it out to hide the label.</td></tr>
+            <tr><td><code>.chart-tooltip-item</code></td><td>One row per series: an indicator, a <code>.chart-tooltip-name</code> and a <code>.chart-tooltip-value</code>.</td></tr>
+            <tr><td><code>.chart-tooltip-indicator</code></td><td>The series color from <code>--chart-indicator</code>, as a <code>-dot</code>, <code>-line</code> or <code>-dashed</code>. Leave it out for no indicator, or put an icon in its place.</td></tr>
+            <tr><td><code>.chart-tooltip-unit</code></td><td>A unit after the value, inside <code>.chart-tooltip-value</code>.</td></tr>
+            <tr><td><code>.chart-tooltip-total</code></td><td>A last row above a rule, for a total.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        With a single row and a line or dashed indicator, shadcn moves the label into the row. Do the same by putting
+        the <code>.chart-tooltip-label</code> inside <code>.chart-tooltip-name</code>, above the series name. Set a
+        width on <code>.chart-tooltip-content</code> in its <code>style</code> when the values should line up.
+      </p>
+
+      <h3 id="open">Opening a tooltip</h3>
+      <p>
+        A tooltip opens while its point is hovered or has keyboard focus, so give the points
+        <code>tabindex="0"</code>. Add <code>.active</code> to a point to keep its tooltip open, as the charts on this
+        page do with Tuesday; it closes while another point is hovered.
+      </p>
+    </Fragment>
+  )}
+
+  <h3 id="browser-support">Browser support</h3>
+  <p>
+    {(type === "area" || type === "line") && <Fragment>Straight and stepped charts work in every current browser. Curves use <code>clip-path: shape()</code>; a browser without it draws straight lines instead. </Fragment>}
+    {type === "bar" && "Bars work in every current browser. "}
+    {(sectors || type === "radar") && "The shapes use CSS trigonometric functions and container query units, in every current browser. "}
+    {cartesian || type === "tooltip"
+      ? "Tooltips sit beside the hovered point and flip at the chart's edge with CSS anchor positioning; without it they are centered on the point."
+      : "Tooltips sit just outside the hovered part of the chart."}
+  </p>
+</div>

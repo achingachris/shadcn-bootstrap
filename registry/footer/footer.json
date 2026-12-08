@@ -1,0 +1,97 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "footer",
+  "title": "Footer",
+  "description": "A site footer with a brand, columns of links and a bottom row for the copyright and legal or social links.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".footer",
+      ".footer-content",
+      ".footer-brand",
+      ".footer-description",
+      ".footer-nav",
+      ".footer-group",
+      ".footer-group-label",
+      ".footer-list",
+      ".footer-link",
+      ".footer-bottom",
+      ".footer-copyright"
+    ]
+  },
+  "files": [
+    {
+      "path": "footer.css",
+      "type": "css"
+    },
+    {
+      "path": "footer.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/footer.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Footer.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FooterBottom.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FooterBrand.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FooterContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FooterCopyright.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FooterDescription.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FooterGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FooterGroupLabel.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FooterLink.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FooterList.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FooterNav.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/footer.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--background",
+    "--foreground",
+    "--muted-foreground",
+    "--border",
+    "--ring",
+    "--radius"
+  ]
+}

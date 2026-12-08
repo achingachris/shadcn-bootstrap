@@ -45,7 +45,7 @@ Third-party pieces:
 | `react-hook-form` Form | `field` (`Field`, `FieldLabel`, `FieldDescription`, `FieldError`) with your own form library |
 | `react-day-picker` (Calendar, Date Picker) | `calendar` and `date-picker`, on Bootstrap's datepicker plugin. Remove `react-day-picker` |
 | `cmdk` (Command) | `command` is markup only, with no filtering or arrow-key navigation. Keep cmdk, or filter the list in your own state |
-| `recharts` (Chart) | Keep it. `chart` only styles the container, tooltip and legend; point series fills at `var(--chart-1)` to `var(--chart-5)` |
+| `recharts` (Chart) | Keep it. `chart` styles the container, tooltip and legend; point series fills at `var(--chart-1)` to `var(--chart-5)`. Area, bar, line, pie, radar and radial charts can instead be drawn in CSS with `chart`'s own classes (`/docs/charts/<type>/` in the docs), which drops the dependency |
 | `react-resizable-panels` | Keep it if panels must be draggable. `resizable` is layout chrome only; handles do not drag yet |
 | `@tanstack/react-table` (Data Table) | Keep it. `data-table` is the chrome around `table`; sorting, filtering and selection stay with your table library |
 
@@ -64,7 +64,7 @@ Different, because Bootstrap's JavaScript owns the behavior:
 - **Slider**: one thumb on a native range input. `value`, `defaultValue` and `onValueChange` take a number, not shadcn's array: `defaultValue={[50]}` becomes `defaultValue={50}`.
 - **Calendar, Date Picker**: `selected` / `defaultSelected` are arrays of ISO strings (`["2026-05-12"]`), not `Date` objects, and `mode="range"` takes two of them. There is no `onSelect`: listen for `change.bs.datepicker` on the element. Date Picker is one component, not a Popover around a Calendar.
 - **Combobox**: single-select can keep a button trigger. Multiple selection, editable search and custom values use `ComboboxControl` + `ComboboxControlInput` (Bootstrap 6 Alpha 2 `.combobox-control`), not a chip input.
-- **Chart**: no `config` prop and no Recharts wrapper. `ChartContainer`, `ChartTooltip` and `ChartLegend` are presentational.
+- **Chart**: no `config` prop and no Recharts wrapper. `ChartContainer`, `ChartTooltip` and `ChartLegend` are presentational. Every chart type in shadcn's gallery has a CSS version (`.chart-area`, `.chart-bars`, `.chart-line`, `.chart-pie`, `.chart-radar`, `.chart-radial`, values in `style` custom properties, controls with no script); a chart that needs live data or animation can stay on the chart library.
 - **Command**: static list, no `cmdk`. Filtering, the empty state and keyboard navigation between items are yours.
 - **Resizable**: `direction` instead of `orientation`, panel sizes come from `--bs-resizable-panel-size`, and handles do not drag yet.
 - **Data Table**: `DataTable`, `DataTableToolbar`, `DataTableColumnHeader` and `DataTablePagination` map props to classes. They hold no sorting, filtering or selection state.

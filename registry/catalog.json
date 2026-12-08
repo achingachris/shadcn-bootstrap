@@ -299,6 +299,16 @@
       "approach": "icon/title/description/actions"
     },
     {
+      "name": "footer",
+      "title": "Footer",
+      "tier": 1,
+      "batch": null,
+      "status": "built",
+      "release": "0.1.0",
+      "bootstrap": "custom `.footer` (Bootstrap 6 ships no footer; not one of shadcn/ui's components, modeled on its blocks)",
+      "approach": "brand/description, columns of links in a `nav`, bottom row with copyright and legal or social links; layout follows the footer's width (container query)"
+    },
+    {
       "name": "scroll-area",
       "title": "Scroll Area",
       "tier": 1,
@@ -556,7 +566,7 @@
       "status": "built",
       "release": "0.0.4",
       "bootstrap": "custom `.chart` (no Bootstrap chart base; `--chart-1\u20265` from themes)",
-      "approach": "`.chart` aliases series tokens; presentational tooltip/legend chrome; app wires the chart library"
+      "approach": "`.chart` aliases series tokens; tooltip/legend chrome; area, bar, line, pie, radar and radial charts drawn in CSS from custom properties in the markup, with tooltips, legends and no-script controls; or the app wires a chart library"
     },
     {
       "name": "command",

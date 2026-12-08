@@ -1,4 +1,4 @@
-import { components } from "./catalog";
+import { chartTitle, chartTypes, components } from "./catalog";
 import { blockCategories } from "./blocks";
 import { skills } from "./skills";
 
@@ -38,7 +38,10 @@ export const blockNav: NavItem[] = [
   ...blockCategories.map((c) => ({ title: c.title, href: `/docs/blocks/${c.name}/` })),
 ];
 
+/** Chart galleries: one page per chart type that has examples in registry/chart/. */
+export const chartNav: NavItem[] = chartTypes.map((t) => ({ title: chartTitle(t), href: `/docs/charts/${t}/` }));
+
 /** One page per agent skill. Not in the sidebar (the AI page lists them), but in search. */
 export const skillNav: NavItem[] = skills.map((s) => ({ title: `Skill: ${s.name}`, href: s.page }));
 
-export const allPages: NavItem[] = [...gettingStarted, ...frameworkNav, ...componentNav, ...blockNav, ...skillNav];
+export const allPages: NavItem[] = [...gettingStarted, ...frameworkNav, ...componentNav, ...blockNav, ...chartNav, ...skillNav];

@@ -1,5 +1,5 @@
 // Docs page behavior: color mode, copy buttons, per-example color mode,
-// iframe auto-height, quick page jump, mobile sidebar.
+// iframe auto-height, quick page jump, mobile sidebar, chart code dialogs.
 
 import { installContextMenuHelper } from "./context-menu-helper";
 import { pageMarkdown } from "./page-markdown";
@@ -117,8 +117,20 @@ document.addEventListener("click", async (event) => {
   if (sidebarToggle) {
     const open = document.body.classList.toggle("sidebar-open");
     sidebarToggle.setAttribute("aria-expanded", String(open));
+    if (open) revealCurrentPage();
   }
 });
+
+// Sidebar: scroll the current page's link into view (the Charts section sits below the long
+// component list), on load and when the mobile sidebar opens. Only the sidebar scrolls.
+function revealCurrentPage() {
+  const sidebar = document.querySelector<HTMLElement>(".docs-sidebar");
+  const current = sidebar?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (!sidebar || !current) return;
+  const offset = current.getBoundingClientRect().top - sidebar.getBoundingClientRect().top;
+  if (offset > sidebar.clientHeight - current.offsetHeight) sidebar.scrollTop += offset - sidebar.clientHeight / 3;
+}
+revealCurrentPage();
 
 // Code syntax: one choice for every example on the site, remembered across pages.
 // Tabs only some groups have (the component pages' "AI prompt") switch their own group.
@@ -141,14 +153,36 @@ function setSyntax(syntax: string, save = true, only?: HTMLElement) {
     } catch {}
   }
 }
-try {
-  const saved = localStorage.getItem(SYNTAX_KEY);
-  if (saved && saved !== "react" && ["vue", "angular", "html"].includes(saved)) setSyntax(saved, false);
-} catch {}
+function applySavedSyntax() {
+  try {
+    const saved = localStorage.getItem(SYNTAX_KEY);
+    if (saved && saved !== "react" && ["vue", "angular", "html"].includes(saved)) setSyntax(saved, false);
+  } catch {}
+}
+applySavedSyntax();
 
 document.addEventListener("click", (event) => {
   const tab = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-syntax-tab]");
   if (tab) setSyntax(tab.dataset.syntaxTab!, true, tab.closest<HTMLElement>("[data-syntax-group]")!);
+});
+
+// Chart galleries: a chart's code (a page fragment, see pages/docs/charts/[type]/[chart].astro)
+// is fetched the first time its "View code" dialog opens.
+document.addEventListener("click", (event) => {
+  const trigger = (event.target as HTMLElement).closest<HTMLElement>("[data-code-src]");
+  const slot = trigger && document.querySelector<HTMLElement>(`${trigger.dataset.bsTarget} [data-code-slot]`);
+  if (!trigger || !slot || slot.dataset.loaded) return;
+  slot.dataset.loaded = "true";
+  fetch(trigger.dataset.codeSrc!)
+    .then((response) => (response.ok ? response.text() : Promise.reject(new Error(String(response.status)))))
+    .then((html) => {
+      slot.innerHTML = html;
+      applySavedSyntax();
+    })
+    .catch(() => {
+      delete slot.dataset.loaded;
+      slot.textContent = "The code didn't load. Close this dialog and open it again.";
+    });
 });
 
 // Iframe previews report their height.

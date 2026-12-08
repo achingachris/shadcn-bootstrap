@@ -73,7 +73,8 @@
     "docs:dev": "npm run dev -w docs",
     "docs:build": "npm run build && npm run build -w docs",
     "build:plan": "node scripts/build-plan.mjs",
-    "build:brand": "node scripts/build-brand.mjs"
+    "build:brand": "node scripts/build-brand.mjs",
+    "build:charts": "node scripts/build-chart-examples.mjs"
   },
   "devDependencies": {
     "ajv": "8.20.0",
