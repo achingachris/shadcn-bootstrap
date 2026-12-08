@@ -14,8 +14,6 @@
 
 The [shadcn/ui](https://ui.shadcn.com) look and "own your code" workflow for **Bootstrap 6**, in **React, Next.js, Vue and Angular**.
 
-> **Unofficial community port.** Not affiliated with or endorsed by shadcn. shadcn/ui is MIT licensed and its notice is kept in [LICENSE](LICENSE).
-
 Like shadcn/ui, you get components with the same structure and props, copied into your project:
 
 ```tsx
