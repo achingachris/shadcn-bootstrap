@@ -117,10 +117,21 @@
     --bs-control-bg: var(--background);
     --bs-control-border-color: var(--input);
     --bs-control-border-radius: var(--bs-radius-4);
-    --bs-focus-ring-color: var(--ring);
 
+    // The ring is the bridge's (--ring at 50%), as on every other control; only the border is solid.
     &:focus-within {
       border-color: var(--ring);
+    }
+
+    // Invalid, from the input inside it. Bootstrap's own rule switches tokens this file sets.
+    &:has(> .form-ghost:is([aria-invalid="true"], .is-invalid)),
+    [data-bs-validate] &:has(> .form-ghost:user-invalid) {
+      border-color: var(--destructive);
+
+      &:focus-within {
+        border-color: var(--destructive);
+        outline-color: var(--bs-danger-focus-ring);
+      }
     }
 
     > .chip {

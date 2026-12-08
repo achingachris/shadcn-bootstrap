@@ -30,7 +30,7 @@
       border-color: var(--destructive);
 
       &:focus-visible {
-        outline-color: color-mix(in oklch, var(--destructive) 20%, transparent);
+        outline-color: var(--bs-danger-focus-ring);
       }
     }
   }

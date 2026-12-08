@@ -135,7 +135,8 @@
   --bs-danger-bg-subtle: color-mix(in oklab, var(--destructive) 10%, var(--background));
   --bs-danger-bg-muted: color-mix(in oklab, var(--destructive) 20%, var(--background));
   --bs-danger-border: color-mix(in oklab, var(--destructive) 40%, var(--background));
-  --bs-danger-focus-ring: color-mix(in oklch, var(--destructive) 30%, transparent);
+  // shadcn's aria-invalid ring: destructive at 20%, 40% in dark mode. Every invalid control uses this one.
+  --bs-danger-focus-ring: light-dark(color-mix(in oklch, var(--destructive) 20%, transparent), color-mix(in oklch, var(--destructive) 40%, transparent));
   --bs-danger-contrast: var(--destructive-foreground);
 
   // success, warning and info follow --success, --warning and --info (themes.mjs). Their
