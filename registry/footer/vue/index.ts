@@ -1,0 +1,11 @@
+export { default as Footer } from "./Footer.vue";
+export { default as FooterContent } from "./FooterContent.vue";
+export { default as FooterBrand } from "./FooterBrand.vue";
+export { default as FooterDescription } from "./FooterDescription.vue";
+export { default as FooterNav } from "./FooterNav.vue";
+export { default as FooterGroup } from "./FooterGroup.vue";
+export { default as FooterGroupLabel } from "./FooterGroupLabel.vue";
+export { default as FooterList } from "./FooterList.vue";
+export { default as FooterLink } from "./FooterLink.vue";
+export { default as FooterBottom } from "./FooterBottom.vue";
+export { default as FooterCopyright } from "./FooterCopyright.vue";

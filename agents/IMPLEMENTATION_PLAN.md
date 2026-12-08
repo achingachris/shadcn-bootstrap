@@ -50,7 +50,7 @@ packages/css/scss/
   components/_<name>.scss         one partial per component
   entries/shadcn-bootstrap.scss   bridge + all components (build prepends tokens)
   entries/bridge.scss
-registry/catalog.json             all 66 components: tier, batch, status, v6 base, approach
+registry/catalog.json             all components (shadcn's 66 + Footer): tier, batch, status, v6 base, approach
 registry/schema.json              JSON Schema for manifests + catalog
 registry/<name>/<name>.json       manifest (built components only)
 registry/<name>/<name>.example.html  reference markup, split by <!-- example: Title -->
@@ -133,7 +133,7 @@ Build in batches (table below). For each component:
 
 Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 complete v1.0; Tiers 3–4 ship in minor releases.
 
-### Tier 1: CSS on existing Bootstrap parts (33, 33 built)
+### Tier 1: CSS on existing Bootstrap parts (34, 34 built)
 
 | | Batch | Component | Bootstrap 6 base | Approach | Release |
 | --- | --- | --- | --- | --- | --- |
@@ -166,6 +166,7 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 com
 | ✅ | 2 | Table | `.table` | header/row/hover/caption/footer | 0.0.4 |
 | ✅ | 2 | Item | custom `.item` | media/content/actions layout, variants | 0.0.4 |
 | ✅ | 2 | Empty | custom `.empty` | icon/title/description/actions | 0.0.4 |
+| ✅ | – | Footer | custom `.footer` (Bootstrap 6 ships no footer; not one of shadcn/ui's components, modeled on its blocks) | brand/description, columns of links in a `nav`, bottom row with copyright and legal or social links; layout follows the footer's width (container query) | 0.1.0 |
 | ✅ | 2 | Scroll Area | custom `.scroll-area` | `scrollbar-width` / `scrollbar-color` | 0.0.4 |
 | ✅ | 2 | Code Block | `pre` / `code` (custom `.code-block`) | header, line numbers, highlighted/diff lines, wrap toggle, copy-button slot | 0.0.4 |
 | ✅ | 2 | Typography | `.prose` + type utilities | h1 to h4, lead, muted, blockquote, lists, inline code | 0.0.4 |
@@ -202,7 +203,7 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 com
 
 | | Batch | Component | Bootstrap 6 base | Approach | Release |
 | --- | --- | --- | --- | --- | --- |
-| ✅ | – | Chart | custom `.chart` (no Bootstrap chart base; `--chart-1…5` from themes) | `.chart` aliases series tokens; presentational tooltip/legend chrome; app wires the chart library | 0.0.4 |
+| ✅ | – | Chart | custom `.chart` (no Bootstrap chart base; `--chart-1…5` from themes) | `.chart` aliases series tokens; tooltip/legend chrome; area, bar, line, pie, radar and radial charts drawn in CSS from custom properties in the markup, with tooltips, legends and no-script controls; or the app wires a chart library | 0.0.4 |
 | ✅ | – | Command | custom `.command` (Combobox is a form select, not a palette) | custom `.command` + Dialog for CommandDialog; no cmdk; app filters | 0.0.4 |
 | ✅ | – | Data Table | custom `.data-table` on `.table` | CSS chrome on Table; sorting/filtering stays with the app or a table library | 0.0.4 |
 | ✅ | – | Resizable | custom | CSS + markup first; small ESM helper later | 0.0.4 |

@@ -1,0 +1,57 @@
+---
+// Chart gallery, one page per chart type: /docs/charts/area/, in the docs layout (wide: no
+// "On this page" column, so the grid keeps its width). The charts come from
+// registry/chart/<type>.example.html, one per `<!-- example: Title -->` section; the first
+// spans the page when it is the Interactive one. Each chart's code is a fragment of its own
+// (charts/[type]/[chart].astro); "How it works" below the gallery is ChartGuide.
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import ChartGuide from "../../../components/ChartGuide.astro";
+import { chartTitle, chartTypes, getChartExamples } from "../../../lib/catalog";
+
+export function getStaticPaths() {
+  return chartTypes.map((type) => ({ params: { type } }));
+}
+
+const { type } = Astro.params;
+const title = chartTitle(type);
+const charts = getChartExamples(type);
+const leads: Record<string, string> = {
+  area: "Area charts drawn in CSS: linear, smooth and stepped, stacked, expanded, with gradients, legends and axes.",
+  bar: "Bar charts drawn in CSS: vertical and horizontal, grouped and stacked, with labels, negative values and an active bar.",
+  line: "Line charts drawn in CSS: linear, smooth and stepped, with dots, custom dots, colors and labels.",
+  pie: "Pie and donut charts drawn in CSS: separators, labels, legends, stacked rings, text in the middle and an active sector.",
+  radar: "Radar charts drawn in CSS: polygon and circle grids, filled or bare, dots, outlines, legends and a radius axis.",
+  radial: "Radial charts drawn in CSS: rings with tracks, labels, a grid, text in the middle, and stacked rings.",
+  tooltip: "Chart tooltips: dot, line and dashed indicators or none, custom labels and formatters, icons and totals.",
+};
+const description = `${leads[type]} The values sit in custom properties in the markup, and tooltips open on hover and keyboard focus. No chart library and no JavaScript: copy a chart and put in your own numbers.`;
+---
+<DocsLayout title={title} description={description} eyebrow="Charts" wide>
+  <nav slot="header" class="charts-nav" aria-label="Chart types">
+    {chartTypes.map((t) => (
+      <a href={`/docs/charts/${t}/`} aria-current={t === type ? "page" : undefined}>{t === "tooltip" ? "Tooltips" : `${t[0].toUpperCase()}${t.slice(1)}`}</a>
+    ))}
+  </nav>
+
+  <div class="charts-grid">
+    {charts.map((c, i) => (
+      <figure class:list={["charts-item", i === 0 && c.title === "Interactive" && "charts-item-wide"]} id={c.slug}>
+        <figcaption class="charts-item-bar">
+          <span>{c.title}</span>
+          <button type="button" class="btn btn-outline btn-sm" data-bs-toggle="dialog" data-bs-target={`#${c.slug}-code`} data-code-src={`/docs/charts/${type}/${c.slug}/`} aria-haspopup="dialog" aria-controls={`${c.slug}-code`}>View code</button>
+        </figcaption>
+        <Fragment set:html={c.code} />
+        <dialog class="dialog dialog-xl charts-code" id={`${c.slug}-code`} aria-labelledby={`${c.slug}-code-title`}>
+          <div class="dialog-header">
+            <h2 class="dialog-title" id={`${c.slug}-code-title`}>{c.title}</h2>
+            <p class="dialog-description">The whole chart, card included. Its data is in the <code>style</code> attributes.</p>
+          </div>
+          <div data-code-slot><p class="fg-3 small mb-0" role="status">Loading the code…</p></div>
+          <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+        </dialog>
+      </figure>
+    ))}
+  </div>
+
+  <ChartGuide type={type} />
+</DocsLayout>

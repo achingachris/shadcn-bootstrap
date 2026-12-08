@@ -139,7 +139,7 @@ The exceptions come from Bootstrap's JavaScript owning the behavior instead of R
 | Combobox | Popover + Command | Single select keeps a button trigger; multiple values and free text use `ComboboxControl` |
 | Command | `cmdk` filtering and keyboard navigation | A styled list; filtering and arrow keys are yours |
 | Resizable | `orientation`, draggable handles | `direction`, sizes from `--bs-resizable-panel-size`; handles don't drag yet |
-| Chart | `ChartContainer config={…}` around Recharts | No `config`; container, tooltip and legend are styling. Point series at `var(--chart-1)` to `var(--chart-5)` |
+| Chart | `ChartContainer config={…}` around Recharts | No `config`; container, tooltip and legend are styling. Point series at `var(--chart-1)` to `var(--chart-5)`. Area, bar, line, pie, radar and radial charts can be [drawn in CSS](/docs/charts/area/) with no library |
 
 Here is a Dialog after the swap. Run it: the trigger and the close buttons work through `data-bs-*` with no state in your component. The tabs show the same thing for each framework.
 
@@ -156,7 +156,7 @@ Here is a Dialog after the swap. Run it: the trigger and the close buttons work 
 | `react-day-picker` | Use Calendar and Date Picker (Bootstrap's datepicker) |
 | `react-hook-form` with Form | Use Field (`Field`, `FieldLabel`, `FieldDescription`, `FieldError`) with any form library |
 | `cmdk` | Keep it if you need its filtering, or filter Command's list yourself |
-| `recharts` | Keep it; Chart styles around it |
+| `recharts` | Keep it; Chart styles around it. Charts can also be [drawn in CSS](/docs/charts/area/) |
 | `react-resizable-panels` | Keep it if panels must drag |
 | `@tanstack/react-table` | Keep it; Data Table is the chrome around Table |
 | `lucide-react` | Keep it; components don't depend on an icon library |

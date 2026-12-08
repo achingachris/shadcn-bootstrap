@@ -29,7 +29,10 @@ npm install
 | `npm run typecheck` | Type-checks every registry component: React 19 (`tsc`), Vue 3 (`vue-tsc`), Angular 20 (`ngc`, `strictTemplates`). Pass `react`, `vue` or `angular` to check only those |
 | `npm run docs:dev` | Docs site at http://localhost:4321 (also `.claude/launch.json` → `docs`) |
 | `npm run docs:build` | `npm run build`, then the static docs build into `docs/dist` |
+| `npm run build:charts` | Rewrites the chart galleries, `registry/chart/<type>.example.html` (the charts on `/docs/charts/<type>/`), and the small charts at the top of `registry/chart/chart.example.html`, from the data and options in `scripts/build-chart-examples.mjs`. The output is committed; run it after changing that script |
 | `npm run build:brand` | Rewrites the logo files in `docs/public` (`logo.svg`, `logo-dark.svg`, `logo-tile.svg`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og.png`) from `docs/src/lib/logo.mjs`. The output is committed; run it only after changing the mark or the Open Graph card |
+
+The theme generator's font picker lists every Google Fonts family when `GOOGLE_FONTS_API_KEY` is set: copy `docs/.env.example` to `docs/.env` (gitignored) locally, and set the same variable in the Vercel project. The key is read at build time only (`docs/src/lib/google-fonts.ts`) and written into nothing: pages get the list as `/themes/fonts.json`. Without a key (CI, forks) the build uses the short list in `docs/src/lib/google-fonts-fallback.json`. Never give the variable a `PUBLIC_` prefix or read it in a client script.
 
 CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint`, `npm run typecheck` and `npm run docs:build` on Node 24.
 
@@ -47,9 +50,10 @@ registry/catalog.json              All 66 shadcn components: tier, batch, status
 registry/schema.json               JSON Schema for manifests + catalog
 registry/<name>/<name>.json        Manifest (built components only)
 registry/<name>/<name>.example.html  Reference markup, sections split by <!-- example: Title -->
+registry/chart/<type>.example.html   Chart galleries for /docs/charts/<type>/ (area, bar, line, pie, radar, radial, tooltip), same sections, one chart each. Generated: see `npm run build:charts`
 registry/<name>/{react,vue,angular}/ Component source per framework
 registry/_lib/utils.ts             cn() helper used by React and Vue components
-scripts/                           build-css, build-registry, build-plan, typecheck-registry (+ lib.mjs)
+scripts/                           build-css, build-registry, build-plan, build-chart-examples, typecheck-registry (+ lib.mjs)
 typecheck/                         Compilers and tsconfig for `npm run typecheck` (npm workspace, never published)
 docs/                              Astro docs site (npm workspace)
 docs/src/lib/logo.mjs              The logo's paths. Single source for the header logo and the generated files in docs/public
@@ -98,6 +102,7 @@ dist/                              Build output (gitignored, published to npm)
 ### Generated files
 
 - `agents/IMPLEMENTATION_PLAN.md` is generated. Edit `agents/IMPLEMENTATION_PLAN.template.md`; component tables come from `registry/catalog.json`.
+- `registry/chart/<type>.example.html` and the chart sections at the top of `registry/chart/chart.example.html` (Area chart … Radial chart) are generated. Edit `scripts/build-chart-examples.mjs` and run `npm run build:charts`; the other sections of `chart.example.html` are hand-written and kept. A new chart type is a new gallery in that script, listed in `registry/chart/chart.json`: the docs give it a page at `/docs/charts/<type>/`, a place in the menu and in the type switcher, and its "How it works" section in `docs/src/components/ChartGuide.astro`.
 - Never edit `dist/` or `docs/dist/`.
 
 ### Naming
