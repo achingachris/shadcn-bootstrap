@@ -61,7 +61,7 @@ Import Bootstrap's CSS first, then shadcn-bootstrap, once at the app root. Boots
 
 Then add components with the CLI (`npx shadcn-bootstrap add button card`, planned for 0.1.0) and use them like shadcn/ui. Until the CLI ships, the component files are in the package under `node_modules/shadcn-bootstrap/dist/registry/<name>/` (`react/`, `vue/`, `angular/` and the CSS) to copy by hand. The [docs](https://shadcn-bootstrap.vercel.app/docs/) have a full guide per framework, and every example has React, Vue, Angular and HTML tabs.
 
-**Blocks** are whole pages built from the components: login, signup, sidebar layouts and a dashboard, modeled on shadcn/ui's blocks. They come to React and Next.js first: the login, signup and sidebar blocks are built, the dashboard comes next. Browse them on [/docs/blocks/](https://shadcn-bootstrap.vercel.app/docs/blocks/). Vue, Angular and plain HTML versions follow.
+**Blocks** are whole pages built from the components: login, signup, sidebar layouts and a dashboard, modeled on shadcn/ui's blocks. They come to React and Next.js first, and all of them are built. Browse them on [/docs/blocks/](https://shadcn-bootstrap.vercel.app/docs/blocks/). Vue, Angular and plain HTML versions follow.
 
 ## Install from the CDN (no build step)
 

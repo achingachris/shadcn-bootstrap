@@ -1,0 +1,6 @@
+/* shadcn's @container/main: the cards, chart and table query this column's width. */
+@layer custom {
+  .main {
+    container: main / inline-size;
+  }
+}

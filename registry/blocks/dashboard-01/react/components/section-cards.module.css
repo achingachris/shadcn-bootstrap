@@ -1,0 +1,35 @@
+/* shadcn's @xl/main:grid-cols-2 @5xl/main:grid-cols-4, the cards' primary tint, and the value's
+   @[250px]/card:text-3xl: container queries, which Bootstrap has no utilities for. */
+@layer custom {
+  .cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+
+    @container main (width >= 36rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @container main (width >= 64rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .cards > .card {
+    container-type: inline-size;
+    background-image: linear-gradient(to top, light-dark(color-mix(in oklab, var(--primary) 5%, var(--card)), var(--card)), var(--card));
+    box-shadow: var(--bs-box-shadow-xs);
+  }
+
+  .value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 2rem;
+    font-variant-numeric: tabular-nums;
+
+    @container (width >= 250px) {
+      font-size: 1.875rem;
+      line-height: 2.25rem;
+    }
+  }
+}

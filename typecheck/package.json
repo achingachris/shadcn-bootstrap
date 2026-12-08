@@ -20,5 +20,13 @@
     "typescript": "5.9.3",
     "vue": "3.5.47",
     "vue-tsc": "3.4.0"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "6.3.1",
+    "@dnd-kit/modifiers": "9.0.0",
+    "@dnd-kit/sortable": "10.0.0",
+    "@dnd-kit/utilities": "3.2.2",
+    "@tanstack/react-table": "9.3.1",
+    "zod": "4.6.7"
   }
 }

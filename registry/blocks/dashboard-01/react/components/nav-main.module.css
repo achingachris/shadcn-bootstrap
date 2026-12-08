@@ -1,0 +1,15 @@
+/* shadcn's Quick Create button: the primary color instead of the sidebar's hover color. */
+@layer custom {
+  .create > :global(.sidebar-menu-button) {
+    min-width: 2rem;
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+    transition: background-color 0.2s linear;
+
+    &:hover,
+    &:active {
+      color: var(--primary-foreground);
+      background-color: color-mix(in oklab, var(--primary) 90%, transparent);
+    }
+  }
+}

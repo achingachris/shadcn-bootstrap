@@ -111,7 +111,7 @@ Page layouts built from the components, modeled on shadcn/ui's blocks (dashboard
 - [x] Docs: `/docs/blocks/` (Featured) and `/docs/blocks/<category>/`, each block previewed live (React islands) at `/view/<name>/` with its files
 - [x] Pilot: login-01
 - [x] Login and signup: login-02…05, signup-01…05 (CSS modules only for what utilities can't do: the dark-mode cover image and the two-column card width)
-- [ ] dashboard-01 (CSS area chart instead of Recharts, TanStack table, toast instead of sonner)
+- [x] dashboard-01 (CSS area chart instead of Recharts, TanStack table, toast instead of sonner)
 - [x] sidebar-01…16 (sidebar CSS: menu actions inside a dropdown, open-menu highlight, `.sidebar-icon-hidden`)
 - [ ] Each phase: one block copied into a fresh `create-next-app` project builds and runs
 

@@ -687,7 +687,7 @@
       "featured": true,
       "release": "0.1.0",
       "frameworks": {
-        "react": "planned",
+        "react": "built",
         "vue": "planned",
         "angular": "planned",
         "html": "planned"

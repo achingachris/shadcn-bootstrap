@@ -111,7 +111,7 @@ Page layouts built from the components, modeled on shadcn/ui's blocks (dashboard
 - [x] Docs: `/docs/blocks/` (Featured) and `/docs/blocks/<category>/`, each block previewed live (React islands) at `/view/<name>/` with its files
 - [x] Pilot: login-01
 - [x] Login and signup: login-02…05, signup-01…05 (CSS modules only for what utilities can't do: the dark-mode cover image and the two-column card width)
-- [ ] dashboard-01 (CSS area chart instead of Recharts, TanStack table, toast instead of sonner)
+- [x] dashboard-01 (CSS area chart instead of Recharts, TanStack table, toast instead of sonner)
 - [x] sidebar-01…16 (sidebar CSS: menu actions inside a dropdown, open-menu highlight, `.sidebar-icon-hidden`)
 - [ ] Each phase: one block copied into a fresh `create-next-app` project builds and runs
 
@@ -238,7 +238,7 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 
 | Block | Category | Description | React | Vue | Angular | HTML | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| dashboard-01 ★ | dashboard | A dashboard with sidebar, charts and data table | ⬜ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| dashboard-01 ★ | dashboard | A dashboard with sidebar, charts and data table | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
 | sidebar-01 | sidebar | A simple sidebar with navigation grouped by section | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
 | sidebar-02 | sidebar | A sidebar with collapsible sections | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
 | sidebar-03 ★ | sidebar | A sidebar with submenus | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
