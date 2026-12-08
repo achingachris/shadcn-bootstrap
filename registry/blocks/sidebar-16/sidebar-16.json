@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "sidebar-16",
+  "type": "registry:block",
+  "title": "Sidebar 16",
+  "description": "A sidebar with a sticky site header.",
+  "categories": ["sidebar", "dashboard"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "label", "collapsible", "dropdown-menu", "avatar"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "800px", "shadcn": "sidebar-16" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
+    { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/app-sidebar.module.css", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-main.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-projects.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-secondary.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-user.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/search-form.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/site-header.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/site-header.module.css", "type": "component", "framework": "react" }
+  ]
+}

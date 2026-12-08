@@ -58,6 +58,7 @@ registry/<name>/react/<name>.tsx  React / Next.js component
 registry/<name>/vue/*.vue, index.ts  Vue components + variant helpers
 registry/<name>/angular/<name>.ts    Angular components / directives
 registry/_lib/utils.ts            cn() helper (React, Vue)
+registry/blocks/<name>/           blocks (page layouts): <name>.json + react/page.tsx, react/components/*.tsx
 scripts/build-css.mjs             dist/css: bundle, tokens, bridge, themes (+ .min, maps)
 scripts/build-registry.mjs        validates registry, writes dist/registry (+ sha256 per file)
 docs/                             Astro docs site
@@ -102,6 +103,17 @@ Build in batches (table below). For each component:
 - [x] Output `dist/registry/` with `registry.json` index and sha256 per file (for CLI edit detection)
 - [x] Ship component sources per framework (`react`, `vue`, `angular` file types) and `lib/utils.ts`
 - [ ] Type-check script in CI (`tsc` for React/Angular, `vue-tsc` for Vue) against pinned React, Vue and Angular versions
+
+### Phase 4b: Blocks
+Page layouts built from the components, modeled on shadcn/ui's blocks (dashboard-01, sidebar-01…16, login-01…05, signup-01…05). React / Next.js (App Router) first; Vue, Angular and plain HTML later (GitHub issues #44, #45, #46), CLI install in #47, chart blocks in #48.
+- [x] `$defs/block` in `schema.json` (`type: "registry:block"`, `categories`, npm `dependencies`, `files[].framework` and `target`); `blocks` in `catalog.json` with a status per framework
+- [x] `build-registry.mjs` validates `registry/blocks/*/*.json` and writes `dist/registry/blocks/` + `blocks` in `registry.json`; `npm run typecheck` stages each block with its own `@/components/*`
+- [x] Docs: `/docs/blocks/` (Featured) and `/docs/blocks/<category>/`, each block previewed live (React islands) at `/view/<name>/` with its files
+- [x] Pilot: login-01
+- [x] Login and signup: login-02…05, signup-01…05 (CSS modules only for what utilities can't do: the dark-mode cover image and the two-column card width)
+- [x] dashboard-01 (CSS area chart instead of Recharts, TanStack table, toast instead of sonner)
+- [x] sidebar-01…16 (sidebar CSS: menu actions inside a dropdown, open-menu highlight, `.sidebar-icon-hidden`)
+- [ ] Each phase: one block copied into a fresh `create-next-app` project builds and runs
 
 ### Phase 5: CLI (`packages/cli`, zero runtime deps, Node 18+)
 - [ ] Framework detection: `next.config.*` → Next.js; `vite.config.*` + `react` → React; `vite.config.*` + `vue` or `nuxt.config.*` → Vue/Nuxt; `angular.json` → Angular; otherwise plain HTML. Store it as `framework` in `components.json`
@@ -219,6 +231,40 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 com
 | ✅ | – | Message Scroller | custom | Custom `.message-scroller` scroll frame composing `.scroll-area`; presentational only | 0.0.4 |
 | ✅ | – | Questionnaire | custom `.questionnaire` (compose `.radio` / `.check` / `.form-control` / `.progress` / `.btn` / `.card`; Bootstrap `.stepper` is unrelated) | Custom layout mirroring shadcn Questionnaire parts; no step state; host owns previous/next/skip | 0.0.4 |
 | ✅ | – | Trace | custom `.trace` (Collapsible / `details`) | icon/title/description/status; shimmer via skeleton pulse; expand via Collapsible | 0.0.4 |
+
+## Blocks
+
+Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
+
+| Block | Category | Description | React | Vue | Angular | HTML | Release |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| dashboard-01 ★ | dashboard | A dashboard with sidebar, charts and data table | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-01 | sidebar | A simple sidebar with navigation grouped by section | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-02 | sidebar | A sidebar with collapsible sections | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-03 ★ | sidebar | A sidebar with submenus | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-04 | sidebar | A floating sidebar with submenus | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-05 | sidebar | A sidebar with collapsible submenus | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-06 | sidebar | A sidebar with submenus as dropdowns | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-07 ★ | sidebar | A sidebar that collapses to icons | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-08 | sidebar | An inset sidebar with secondary navigation | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-09 | sidebar | Collapsible nested sidebars | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-10 | sidebar | A sidebar in a popover | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-11 | sidebar | A sidebar with a collapsible file tree | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-12 | sidebar | A sidebar with a calendar | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-13 | sidebar | A sidebar in a dialog | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-14 | sidebar | A sidebar on the right | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-15 | sidebar | A left and right sidebar | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| sidebar-16 | sidebar | A sidebar with a sticky site header | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| login-01 | login | A simple login form | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| login-02 | login | A two column login page with a cover image | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| login-03 ★ | login | A login page with a muted background color | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| login-04 ★ | login | A login page with form and image | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| login-05 | login | A simple email-only login page | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| signup-01 | signup | A simple signup form | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| signup-02 | signup | A two column signup page with a cover image | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| signup-03 | signup | A signup page with a muted background color | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| signup-04 | signup | A signup page with form and image | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| signup-05 | signup | A simple signup form with social providers | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
 
 ## Open decisions
 - [ ] Package name: keep `shadcn-bootstrap` or rebrand

@@ -5,6 +5,7 @@ const path = Astro.url.pathname;
 const links = [
   { href: "/docs/", label: "Docs" },
   { href: "/docs/components/", label: "Components" },
+  { href: "/docs/blocks/", label: "Blocks" },
   ...(chartNav.length ? [{ href: chartNav[0].href, label: "Charts" }] : []),
   { href: "/docs/changelog/", label: "Changelog" },
   { href: "/themes/", label: "Themes" },
@@ -15,6 +16,7 @@ const active = (href: string) => {
       path === "/docs/" ||
       (path.startsWith("/docs/") &&
         !path.startsWith("/docs/components") &&
+        !path.startsWith("/docs/blocks") &&
         !path.startsWith("/docs/charts") &&
         !path.startsWith("/docs/changelog"))
     );

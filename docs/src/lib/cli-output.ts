@@ -53,3 +53,21 @@ export function addOutput(names: string[], framework: CliFramework = "react"): s
   }
   return lines.join("\n");
 }
+
+/** Designed output of `add <block>`: its components first, then the block's own files. */
+export function addBlockOutput(block: { name: string; registryDependencies: string[]; dependencies: string[]; files: { type: string; framework: string; path: string; target?: string }[] }): string {
+  const components = resolve(block.registryDependencies);
+  const lines = [`✔ Resolved ${block.name} (+ ${components.join(", ")})`];
+  for (const n of components) for (const f of addedFiles(n, "react")) lines.push(`✔ Created ${f}`);
+  for (const f of block.files.filter((f) => f.framework === "react")) {
+    lines.push(`✔ Created ${f.target ?? `components/${f.path.split("/").at(-1)}`}`);
+  }
+  lines.push("");
+  if (block.dependencies.length) {
+    lines.push("The block imports these packages. Install them with:");
+    lines.push(`  npm install ${block.dependencies.join(" ")}`);
+  } else {
+    lines.push(`CSS is imported from ${CSS_DIR.react}/index.css, which init added to your entry file.`);
+  }
+  return lines.join("\n");
+}

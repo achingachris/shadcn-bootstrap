@@ -5,6 +5,16 @@ import { cn } from "@/lib/utils";
 
 // Bootstrap's Dialog plugin (native <dialog>, data-bs-toggle / data-bs-dismiss) opens and
 // closes it. These components only link the trigger, content, title and description by id.
+
+// Children passed from a Server Component can arrive as a lazy reference instead of an element
+// (Next.js does this in development). asChild unwraps it before merging props into it.
+function resolveChild(child: React.ReactNode): React.ReactNode {
+  const lazy = child as { $$typeof?: symbol; _payload?: PromiseLike<React.ReactNode> } | null;
+  return lazy?.$$typeof === Symbol.for("react.lazy") && typeof lazy._payload?.then === "function"
+    ? React.use(lazy._payload)
+    : child;
+}
+
 const DialogContext = React.createContext<{ id: string } | null>(null);
 
 function useDialogId() {
@@ -26,6 +36,7 @@ type SlotProps = React.ComponentProps<"button"> & {
 };
 
 function slot(asChild: boolean, children: React.ReactNode, props: Record<string, unknown>) {
+  if (asChild) children = resolveChild(children);
   if (asChild && React.isValidElement(children)) return React.cloneElement(children, props as React.Attributes);
   return (
     <button type="button" {...props}>

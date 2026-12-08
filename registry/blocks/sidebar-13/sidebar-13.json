@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "sidebar-13",
+  "type": "registry:block",
+  "title": "Sidebar 13",
+  "description": "A sidebar in a dialog.",
+  "categories": ["sidebar", "dashboard"],
+  "registryDependencies": ["sidebar", "breadcrumb", "button", "dialog"],
+  "dependencies": ["lucide-react", "bootstrap"],
+  "meta": { "iframeHeight": "800px", "shadcn": "sidebar-13" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
+    { "path": "react/components/settings-dialog.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/settings-dialog.module.css", "type": "component", "framework": "react" }
+  ]
+}

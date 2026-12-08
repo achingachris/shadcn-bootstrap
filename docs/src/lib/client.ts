@@ -215,3 +215,19 @@ document.querySelectorAll<HTMLFormElement>("[data-jump]").forEach((form) => {
 });
 
 export {};
+
+// Block viewer (/docs/blocks/): Preview / Code, and the preview's width.
+document.addEventListener("change", (event) => {
+  const input = event.target as HTMLInputElement;
+  const viewer = input.closest<HTMLElement>("[data-block-viewer]");
+  if (!viewer) return;
+  if (input.matches("[data-block-view]")) {
+    viewer.querySelectorAll<HTMLElement>("[data-block-panel]").forEach((panel) => {
+      panel.hidden = panel.dataset.blockPanel !== input.value;
+    });
+    viewer.querySelector<HTMLElement>(".block-viewer-widths")!.hidden = input.value !== "preview";
+  }
+  if (input.matches("[data-block-width]")) {
+    viewer.querySelector<HTMLElement>(".block-viewer-frame")!.style.maxWidth = input.value;
+  }
+});

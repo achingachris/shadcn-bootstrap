@@ -1,0 +1,8 @@
+/* shadcn's md:grid-cols-5: Bootstrap has no five-column grid utility. */
+@layer custom {
+  @media (width >= 768px) {
+    .grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+}

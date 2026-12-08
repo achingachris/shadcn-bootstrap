@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "sidebar-12",
+  "type": "registry:block",
+  "title": "Sidebar 12",
+  "description": "A sidebar with a calendar.",
+  "categories": ["sidebar", "dashboard"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "calendar", "collapsible", "dropdown-menu", "avatar"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "800px", "shadcn": "sidebar-12" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
+    { "path": "react/page.module.css", "type": "file", "framework": "react", "target": "app/dashboard/page.module.css" },
+    { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/calendars.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/calendars.module.css", "type": "component", "framework": "react" },
+    { "path": "react/components/date-picker.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/date-picker.module.css", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-user.tsx", "type": "component", "framework": "react" }
+  ]
+}

@@ -1,0 +1,37 @@
+/* shadcn's @container/card queries: the toggle group from 767px of card width (a select below),
+   and the longer description from 540px. Bootstrap has no container query utilities. */
+@layer custom {
+  .card {
+    container-type: inline-size;
+  }
+
+  .card .long,
+  .card .toggle {
+    display: none;
+  }
+
+  /* shadcn's px-4 on each item. */
+  .card .toggle > * {
+    padding-inline: 1rem;
+  }
+
+  @container (width >= 540px) {
+    .card .long {
+      display: block;
+    }
+
+    .card .short {
+      display: none;
+    }
+  }
+
+  @container (width >= 767px) {
+    .card .toggle {
+      display: flex;
+    }
+
+    .card .select {
+      display: none;
+    }
+  }
+}

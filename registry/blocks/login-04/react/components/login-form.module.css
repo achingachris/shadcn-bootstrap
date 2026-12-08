@@ -1,0 +1,24 @@
+/* One column (24rem) on phones; from md (768px) the form and its image sit side by side (56rem). */
+@layer custom {
+  .root {
+    width: 100%;
+    max-width: 24rem;
+
+    @media (width >= 768px) {
+      max-width: 56rem;
+    }
+  }
+}
+
+/* The cover image is dimmed and grayed in dark mode, like shadcn's dark:brightness-[0.2] dark:grayscale. */
+@layer custom {
+  :global([data-bs-theme="dark"]) .cover {
+    filter: brightness(0.2) grayscale(1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-bs-theme="light"])) .cover {
+      filter: brightness(0.2) grayscale(1);
+    }
+  }
+}

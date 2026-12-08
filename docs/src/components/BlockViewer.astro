@@ -1,0 +1,55 @@
+---
+// One block on /docs/blocks/: its title and description, a Preview / Code switch, preview
+// widths (desktop, tablet, phone) and a link to the block on its own page. The preview frames
+// /view/<name>/ (the block's page.tsx rendered by React); the code view shows the install
+// command and every file at the path it lands in.
+import CodeBlock from "./CodeBlock.astro";
+import Terminal from "./Terminal.astro";
+import { addBlockOutput } from "../lib/cli-output";
+import { blockFiles, type Block } from "../lib/blocks";
+
+interface Props { block: Block }
+const { block } = Astro.props;
+const { name, manifest } = block;
+const files = blockFiles(block, "react");
+const height = manifest.meta?.iframeHeight ?? "800px";
+const widths = [
+  { value: "100%", label: "Desktop" },
+  { value: "768px", label: "Tablet" },
+  { value: "375px", label: "Phone" },
+];
+---
+<section class="block-viewer" id={name} data-block-viewer>
+  <div class="block-viewer-bar">
+    <div class="block-viewer-title">
+      <h2><a href={`#${name}`}>{manifest.description.replace(/\.$/, "")}</a></h2>
+      <code>{name}</code>
+    </div>
+    <div class="block-viewer-tools">
+      <div class="toggle-group" role="radiogroup" aria-label={`${name}: view`}>
+        <label class="btn toggle toggle-outline btn-sm btn-check"><input type="radio" name={`${name}-view`} value="preview" data-block-view checked>Preview</label>
+        <label class="btn toggle toggle-outline btn-sm btn-check"><input type="radio" name={`${name}-view`} value="code" data-block-view>Code</label>
+      </div>
+      <div class="toggle-group block-viewer-widths" role="radiogroup" aria-label={`${name}: preview width`}>
+        {widths.map((w, i) => (
+          <label class="btn toggle toggle-outline btn-sm btn-check"><input type="radio" name={`${name}-width`} value={w.value} data-block-width checked={i === 0}>{w.label}</label>
+        ))}
+      </div>
+      <a class="btn btn-outline btn-sm" href={`/view/${name}/`} target="_blank" rel="noopener">Open in new tab</a>
+    </div>
+  </div>
+
+  <div class="block-viewer-preview" data-block-panel="preview">
+    <div class="block-viewer-frame">
+      <iframe src={`/view/${name}/`} title={`${manifest.title} preview`} loading="lazy" style={`height: ${height}`}></iframe>
+    </div>
+  </div>
+
+  <div class="block-viewer-code" data-block-panel="code" hidden>
+    <Terminal title="React / Next.js project" command={`npx shadcn-bootstrap add ${name}`} output={addBlockOutput(manifest)} planned />
+    <ul class="block-viewer-files" aria-label="Files">
+      {files.map((f) => <li><code>{f.install}</code></li>)}
+    </ul>
+    {files.map((f) => <CodeBlock code={f.source} lang={f.lang} label={f.install} />)}
+  </div>
+</section>

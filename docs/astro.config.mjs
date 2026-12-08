@@ -1,9 +1,12 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
+import react from "@astrojs/react";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
+const registryDir = join(repoRoot, "registry");
 
 // Docs rule: every snippet shows its output. HTML/CSS snippets go through <Example>
 // (rendered output above the code) and shell commands through <Terminal> (output below).
@@ -29,9 +32,36 @@ function snippetsNeedOutput() {
   };
 }
 
+// Blocks (registry/blocks/<name>/react/) import like an installed project does: `@/lib/utils`,
+// `@/components/ui/<component>` and `@/components/<part>`. The block previews (/view/<name>/)
+// render those files as they ship, so resolve each alias to its registry source. `@/components/<part>`
+// is the importing block's own components/ folder: two blocks may both have a login-form.tsx.
+/** @returns {import("vite").Plugin} */
+function registryAliases() {
+  return {
+    name: "shadcn-bootstrap:registry-aliases",
+    enforce: "pre",
+    async resolveId(id, importer) {
+      if (!id.startsWith("@/")) return;
+      const path = id.slice(2);
+      let target;
+      if (path === "lib/utils") target = join(registryDir, "_lib/utils.ts");
+      else if (path.startsWith("components/ui/")) {
+        const name = path.slice("components/ui/".length);
+        target = join(registryDir, name, "react", `${name}.tsx`);
+      } else if (path.startsWith("components/")) {
+        const block = importer?.replaceAll("\\", "/").match(/\/registry\/blocks\/([^/]+)\/react\//)?.[1];
+        if (block) target = join(registryDir, "blocks", block, "react", `${path}.tsx`);
+      }
+      if (!target) return;
+      return (await this.resolve(target, importer, { skipSelf: true })) ?? target;
+    },
+  };
+}
+
 export default defineConfig({
   site: "https://shadcn-bootstrap.vercel.app",
-  integrations: [mdx()],
+  integrations: [mdx(), react()],
   markdown: {
     shikiConfig: {
       themes: { light: "github-light-default", dark: "github-dark-default" },
@@ -39,7 +69,7 @@ export default defineConfig({
     },
   },
   vite: {
-    plugins: [snippetsNeedOutput()],
+    plugins: [snippetsNeedOutput(), registryAliases()],
     server: { fs: { allow: [repoRoot] } },
     css: { preprocessorOptions: { scss: { api: "modern-compiler" } } },
   },

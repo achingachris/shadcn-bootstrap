@@ -1,0 +1,17 @@
+---
+// The blocks of one page, each in a BlockViewer, and the ones still to come.
+import BlockViewer from "./BlockViewer.astro";
+import type { Block, BlockEntry } from "../lib/blocks";
+
+interface Props { blocks: Block[]; planned?: BlockEntry[] }
+const { blocks, planned = [] } = Astro.props;
+---
+<div class="blocks-list">
+  {blocks.map((block) => <BlockViewer block={block} />)}
+</div>
+{planned.length > 0 && (
+  <p class="blocks-planned mt-9">
+    Coming next for React and Next.js: {planned.map((b, i) => <>{i > 0 && ", "}<code>{b.name}</code></>)}.
+    Vue, Angular and plain HTML versions follow.
+  </p>
+)}

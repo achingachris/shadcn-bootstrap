@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "login-05",
+  "type": "registry:block",
+  "title": "Login 05",
+  "description": "A simple email-only login page.",
+  "categories": ["authentication", "login"],
+  "registryDependencies": ["button", "field", "input"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "800px", "shadcn": "login-05" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/login/page.tsx" },
+    { "path": "react/components/login-form.tsx", "type": "component", "framework": "react" }
+  ]
+}

@@ -1,4 +1,4 @@
-import { Component, Directive, ElementRef, booleanAttribute, inject, input, model } from "@angular/core";
+import { Component, Directive, ElementRef, afterNextRender, booleanAttribute, inject, input, model } from "@angular/core";
 
 let nextId = 0;
 
@@ -57,7 +57,6 @@ export class SbSelect {
     type: "button",
     class: "form-control combobox-toggle select-trigger",
     "data-slot": "select-trigger",
-    "data-bs-toggle": "combobox",
     role: "combobox",
     "aria-haspopup": "listbox",
     "aria-expanded": "false",
@@ -73,7 +72,19 @@ export class SbSelectTrigger {
   readonly size = input<"sm" | "default">("default");
   readonly disabled = input(false, { transform: booleanAttribute });
   protected readonly select = inject(SbSelect, { optional: true });
+
+  constructor() {
+    // data-bs-toggle="combobox" is set once rendered in the browser, not in the host bindings: in
+    // server-rendered markup Bootstrap's auto-init would write the selected option into the trigger
+    // before hydration. Bootstrap still creates the combobox on the first click.
+    const el: HTMLElement = inject(ElementRef).nativeElement;
+    afterNextRender(() => el.setAttribute("data-bs-toggle", "combobox"));
+  }
 }
+
+// Bootstrap reads data-bs-* values through decodeURIComponent and JSON.parse, so "10" would arrive
+// as a number (which it rejects as a placeholder). An encoded JSON string always reads back as text.
+const asBootstrapString = (text: string) => JSON.stringify(encodeURIComponent(text));
 
 /** Bootstrap rewrites this element's text on selection, so it is bound as textContent. */
 @Directive({
@@ -88,6 +99,16 @@ export class SbSelectTrigger {
 export class SbSelectValue {
   readonly placeholder = input<string>();
   protected readonly select = inject(SbSelect, { optional: true });
+
+  constructor() {
+    // With no option selected, Bootstrap writes its own placeholder option into this element: give
+    // it this one, or it empties the trigger.
+    const el: HTMLElement = inject(ElementRef).nativeElement;
+    afterNextRender(() => {
+      const placeholder = this.placeholder();
+      if (placeholder) el.closest("[data-slot=select-trigger]")?.setAttribute("data-bs-placeholder", asBootstrapString(placeholder));
+    });
+  }
 }
 
 @Directive({

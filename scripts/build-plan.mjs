@@ -1,4 +1,4 @@
-// Regenerates agents/IMPLEMENTATION_PLAN.md's component tables from registry/catalog.json,
+// Regenerates agents/IMPLEMENTATION_PLAN.md's component and block tables from registry/catalog.json,
 // so the plan, the docs and the registry never disagree about status.
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -16,5 +16,18 @@ const tables = Object.entries(catalog.tiers).map(([tier, label]) => {
   return [head, ...body].join("\n");
 });
 
-await writeFile(join(root, "agents/IMPLEMENTATION_PLAN.md"), template.replace("%%COMPONENT_TABLES%%", tables.join("\n\n")));
+const blocks = catalog.blocks ?? [];
+const blockTable = [
+  "| Block | Category | Description | React | Vue | Angular | HTML | Release |",
+  "| --- | --- | --- | --- | --- | --- | --- | --- |",
+  ...blocks.map((b) => {
+    const f = b.frameworks;
+    return `| ${b.name}${b.featured ? " ★" : ""} | ${b.category} | ${b.title} | ${icon(f.react)} | ${icon(f.vue)} | ${icon(f.angular)} | ${icon(f.html)} | ${b.release} |`;
+  }),
+].join("\n");
+
+await writeFile(
+  join(root, "agents/IMPLEMENTATION_PLAN.md"),
+  template.replace("%%COMPONENT_TABLES%%", tables.join("\n\n")).replace("%%BLOCK_TABLE%%", blockTable),
+);
 console.log("✓ agents/IMPLEMENTATION_PLAN.md");

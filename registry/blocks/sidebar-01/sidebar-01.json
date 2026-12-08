@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "sidebar-01",
+  "type": "registry:block",
+  "title": "Sidebar 01",
+  "description": "A simple sidebar with navigation grouped by section.",
+  "categories": ["sidebar", "dashboard"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "dropdown-menu", "label"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "800px", "shadcn": "sidebar-01" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
+    { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/search-form.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/version-switcher.tsx", "type": "component", "framework": "react" }
+  ]
+}

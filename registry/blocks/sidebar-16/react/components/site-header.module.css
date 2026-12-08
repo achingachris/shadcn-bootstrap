@@ -1,0 +1,10 @@
+/* shadcn's w-full sm:w-auto on the search form (Bootstrap has no responsive width utilities). */
+@layer custom {
+  .search {
+    width: 100%;
+
+    @media (width >= 576px) {
+      width: auto;
+    }
+  }
+}

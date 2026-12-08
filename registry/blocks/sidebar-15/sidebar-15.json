@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "sidebar-15",
+  "type": "registry:block",
+  "title": "Sidebar 15",
+  "description": "A left and right sidebar.",
+  "categories": ["sidebar", "dashboard"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "collapsible", "dropdown-menu", "avatar", "calendar"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "800px", "shadcn": "sidebar-15" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
+    { "path": "react/components/calendars.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/calendars.module.css", "type": "component", "framework": "react" },
+    { "path": "react/components/date-picker.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/date-picker.module.css", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-favorites.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-main.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-secondary.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-user.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-workspaces.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/sidebar-left.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/sidebar-left.module.css", "type": "component", "framework": "react" },
+    { "path": "react/components/sidebar-right.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/team-switcher.tsx", "type": "component", "framework": "react" }
+  ]
+}

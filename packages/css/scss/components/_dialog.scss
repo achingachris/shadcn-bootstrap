@@ -36,6 +36,9 @@ $close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' v
 
     gap: 1rem;
     padding: 1.5rem;
+    // A <dialog> stays where it's rendered (Radix portals to <body>), so one opened from a
+    // table cell would inherit the cell's nowrap.
+    white-space: normal;
 
     // Leave Bootstrap's size and fullscreen modifiers alone (.dialog-2xl is Alpha 2).
     &:not(.dialog-sm, .dialog-lg, .dialog-xl, .dialog-2xl, [class*="dialog-fullscreen"]) {

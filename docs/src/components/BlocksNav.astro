@@ -1,0 +1,11 @@
+---
+// Featured, Sidebar, Login, Signup: the block pages, as pills under the page actions.
+import { blockCategories } from "../lib/blocks";
+
+interface Props { current: string }
+const { current } = Astro.props;
+const links = [{ href: "/docs/blocks/", title: "Featured", name: "featured" }, ...blockCategories.map((c) => ({ href: `/docs/blocks/${c.name}/`, title: c.title, name: c.name }))];
+---
+<nav class="blocks-nav" aria-label="Block categories">
+  {links.map((l) => <a href={l.href} aria-current={l.name === current ? "page" : undefined}>{l.title}</a>)}
+</nav>

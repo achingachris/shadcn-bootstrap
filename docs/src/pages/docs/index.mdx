@@ -5,6 +5,7 @@ description: The shadcn/ui look and "own your code" workflow for Bootstrap 6. Un
 ---
 import Example from "../../components/Example.astro";
 import { catalog, isReleased } from "../../lib/catalog";
+import { blocks } from "../../lib/blocks";
 import { CLI_VERSION, VERSION } from "../../lib/build-info";
 
 export const builtCount = catalog.components.filter((c) => c.status === "built").length;
@@ -50,7 +51,7 @@ One exception: Bootstrap 6 alpha.2 emits its `:root` tokens outside any layer, a
 
 ## Status
 
-{builtCount} of {catalog.components.length} components are built, and {releasedCount === builtCount ? "all of them are" : `${releasedCount} of them are`} in the published {VERSION}{releasedCount < builtCount ? '. The others show as "Built · unreleased" until the release that ships them' : ""}. [Components](/docs/components/) shows the status of each. Bootstrap 6 is itself in alpha, so class and token names can still change.
+{builtCount} of {catalog.components.length} components are built, and {releasedCount === builtCount ? "all of them are" : `${releasedCount} of them are`} in the published {VERSION}{releasedCount < builtCount ? '. The others show as "Built · unreleased" until the release that ships them' : ""}. [Components](/docs/components/) shows the status of each. {blocks.length} [blocks](/docs/blocks/) (whole pages built from the components, modeled on shadcn/ui's) are built for React and Next.js, with more on the way. Bootstrap 6 is itself in alpha, so class and token names can still change.
 
 ## Why components on top of Bootstrap
 
@@ -60,5 +61,6 @@ shadcn/ui's components wrap Radix, which supplies the behavior. Here, Bootstrap 
 
 - Set up your framework: [React](/docs/frameworks/react/), [Next.js](/docs/frameworks/next/), [Vue](/docs/frameworks/vue/) or [Angular](/docs/frameworks/angular/)
 - [Installation](/docs/installation/): CDN, npm or the CLI
+- [Blocks](/docs/blocks/): login, signup and other pages to start from
 - [Theming](/docs/theming/): tokens, base colors and your own colors
 - [Theme generator](/themes/): build a `tokens.css` block visually

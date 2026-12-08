@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "sidebar-09",
+  "type": "registry:block",
+  "title": "Sidebar 09",
+  "description": "Collapsible nested sidebars.",
+  "categories": ["sidebar", "dashboard"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "label", "switch", "dropdown-menu", "avatar"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "800px", "shadcn": "sidebar-09" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
+    { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/app-sidebar.module.css", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-user.tsx", "type": "component", "framework": "react" }
+  ]
+}
