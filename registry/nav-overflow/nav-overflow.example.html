@@ -1,0 +1,54 @@
+<!-- example: Default -->
+<div class="nav-overflow" data-bs-toggle="nav-overflow" style="max-width: 28rem">
+  <ul class="nav">
+    <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Overview</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Analytics</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Reports</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Notifications</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Integrations</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Settings</a></li>
+    <li class="nav-item nav-overflow-item">
+      <button type="button" class="nav-link nav-overflow-toggle" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false">More<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu nav-overflow-menu"></div>
+    </li>
+  </ul>
+</div>
+
+<!-- example: In a card -->
+<div class="card w-100" style="max-width: 32rem">
+  <div class="card-header border-bottom">
+    <div class="nav-overflow" data-bs-toggle="nav-overflow">
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">General</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Members</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Billing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Security</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Webhooks</a></li>
+        <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">Audit log</a></li>
+        <li class="nav-item nav-overflow-item">
+          <button type="button" class="nav-link nav-overflow-toggle" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false">More<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="menu nav-overflow-menu"></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title">General</h3>
+    <p class="card-description">Your team's name, URL and default settings. Narrow the window: the links that don't fit move into More.</p>
+  </div>
+</div>
+
+<!-- example: Keep links visible -->
+<div class="nav-overflow" data-bs-toggle="nav-overflow" style="max-width: 20rem">
+  <ul class="nav">
+    <li class="nav-item nav-overflow-keep"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Products</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+    <li class="nav-item nav-overflow-keep"><a class="nav-link" href="#">Contact</a></li>
+    <li class="nav-item nav-overflow-item">
+      <button type="button" class="nav-link nav-overflow-toggle" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false">More<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu nav-overflow-menu"></div>
+    </li>
+  </ul>
+</div>

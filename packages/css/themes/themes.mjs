@@ -78,6 +78,20 @@ const BASE_SEEDS = {
   },
 };
 
+// Status colors (not in shadcn/ui, which only has destructive): Tailwind's green, amber and
+// sky, the same for every base color. The bridge maps them onto Bootstrap's success, warning
+// and info themes. Like --destructive, each one is a solid fill under its -foreground token,
+// and success and info also read as text on --background (WCAG AA in both modes). Amber is
+// too light for text on white, so the bridge darkens warning's text color in light mode.
+const STATUS_TOKENS = {
+  success: ["oklch(0.527 0.154 150.069)", "oklch(0.723 0.219 149.579)"], // green-700, green-500
+  "success-foreground": ["oklch(0.982 0.018 155.826)", "oklch(0.266 0.065 152.934)"], // green-50, green-950
+  warning: ["oklch(0.769 0.188 70.08)", "oklch(0.828 0.189 84.429)"], // amber-500, amber-400
+  "warning-foreground": ["oklch(0.279 0.077 45.635)", "oklch(0.279 0.077 45.635)"], // amber-950
+  info: ["oklch(0.5 0.134 242.749)", "oklch(0.746 0.16 232.661)"], // sky-700, sky-400
+  "info-foreground": ["oklch(0.977 0.013 236.62)", "oklch(0.293 0.066 243.157)"], // sky-50, sky-950
+};
+
 function buildBase(s) {
   // [light, dark] pairs, in shadcn's token order.
   return {
@@ -97,6 +111,7 @@ function buildBase(s) {
     "accent-foreground": [s.primary, s.fgDark],
     destructive: ["oklch(0.577 0.245 27.325)", "oklch(0.704 0.191 22.216)"],
     "destructive-foreground": [WHITE, WHITE],
+    ...STATUS_TOKENS,
     border: [s.border, "oklch(1 0 0 / 10%)"],
     input: [s.border, "oklch(1 0 0 / 15%)"],
     ring: [s.ring, s.mutedFg],

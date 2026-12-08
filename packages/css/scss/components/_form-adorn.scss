@@ -1,0 +1,66 @@
+// Form adorn: Bootstrap 6's .form-adorn, an input-shaped wrapper with icons, text or an icon
+// button inside it, on shadcn tokens. It looks like Input Group; the wrapper is the control.
+//
+//   <div class="form-control form-adorn">
+//     <span class="form-adorn-icon"><svg …/></span>      icon before the input
+//     <input class="form-ghost" …>                       the real input, no border of its own
+//     <span class="form-adorn-text">USD</span>           text after the input
+//   </div>
+//
+//   .form-adorn-end            moves the icon or text to the end without reordering the markup
+//   > .btn.btn-icon.btn-text   an icon button inside the control (show password, clear)
+//
+// The wrapper is a .form-control, so _input.scss already gives it the border, height, shadow
+// and focus ring (on :focus-within). This file adds what a wrapper needs: muted adornments,
+// and the disabled and invalid states read from the input inside.
+@layer custom {
+  .form-adorn {
+    --bs-form-adorn-gap: 0.5rem;
+    --bs-form-adorn-icon-size: 1rem;
+    --bs-form-adorn-icon-color: var(--muted-foreground);
+
+    // Mark the input, not the wrapper: aria-invalid, .is-invalid or the browser's own check.
+    &:has(> .form-ghost:is([aria-invalid="true"], .is-invalid)),
+    [data-bs-validate] &:has(> .form-ghost:user-invalid) {
+      border-color: var(--destructive);
+
+      &:focus-within {
+        outline-color: var(--bs-danger-focus-ring);
+      }
+    }
+
+    &:has(> .form-ghost:disabled) {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    > .form-ghost {
+      &::placeholder {
+        color: var(--bs-control-placeholder-color);
+      }
+
+      // The wrapper fades as a whole; don't fade the text twice.
+      &:disabled {
+        color: inherit;
+      }
+    }
+
+    // Bootstrap sizes the button from the control's height; keep it a ghost button whose
+    // icon matches the other adornments.
+    > .btn-icon {
+      --bs-btn-color: var(--muted-foreground);
+
+      box-shadow: none;
+
+      > svg {
+        width: var(--bs-form-adorn-icon-size);
+        height: var(--bs-form-adorn-icon-size);
+      }
+    }
+  }
+
+  .form-adorn-text {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}

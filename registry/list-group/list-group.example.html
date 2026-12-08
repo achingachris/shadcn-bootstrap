@@ -1,0 +1,97 @@
+<!-- example: Default -->
+<ul class="list-group w-100" style="max-width: 24rem">
+  <li class="list-group-item">Profile</li>
+  <li class="list-group-item">Billing</li>
+  <li class="list-group-item">Team</li>
+  <li class="list-group-item">Notifications</li>
+</ul>
+
+<!-- example: Links and buttons -->
+<div class="list-group w-100" style="max-width: 24rem">
+  <a href="#" class="list-group-item list-group-item-action active" aria-current="true">Inbox</a>
+  <a href="#" class="list-group-item list-group-item-action">Drafts</a>
+  <a href="#" class="list-group-item list-group-item-action">Sent</a>
+  <button type="button" class="list-group-item list-group-item-action">Archive</button>
+  <button type="button" class="list-group-item list-group-item-action" disabled>Spam</button>
+</div>
+
+<!-- example: With badges -->
+<ul class="list-group w-100" style="max-width: 24rem">
+  <li class="list-group-item d-flex justify-content-between align-items-center">
+    Open issues
+    <span class="badge theme-secondary">14</span>
+  </li>
+  <li class="list-group-item d-flex justify-content-between align-items-center">
+    Pull requests
+    <span class="badge">3</span>
+  </li>
+  <li class="list-group-item d-flex justify-content-between align-items-center">
+    Failing checks
+    <span class="badge theme-danger">1</span>
+  </li>
+</ul>
+
+<!-- example: Numbered -->
+<ol class="list-group list-group-numbered w-100" style="max-width: 24rem">
+  <li class="list-group-item">Install the package</li>
+  <li class="list-group-item">Import the CSS</li>
+  <li class="list-group-item">Add your first component</li>
+</ol>
+
+<!-- example: Settings -->
+<ul class="list-group w-100" style="max-width: 28rem">
+  <li class="list-group-item d-flex gap-4 justify-content-between align-items-center">
+    <label class="d-flex flex-column gap-1" for="list-group-email">
+      <span class="fw-medium">Email notifications</span>
+      <span class="fg-3">Product news and account activity.</span>
+    </label>
+    <div class="switch"><input type="checkbox" role="switch" id="list-group-email" checked></div>
+  </li>
+  <li class="list-group-item d-flex gap-4 justify-content-between align-items-center">
+    <label class="d-flex flex-column gap-1" for="list-group-push">
+      <span class="fw-medium">Push notifications</span>
+      <span class="fg-3">Mentions and replies on your devices.</span>
+    </label>
+    <div class="switch"><input type="checkbox" role="switch" id="list-group-push"></div>
+  </li>
+  <li class="list-group-item d-flex gap-4 justify-content-between align-items-center">
+    <label class="d-flex flex-column gap-1" for="list-group-digest">
+      <span class="fw-medium">Weekly digest</span>
+      <span class="fg-3">A summary every Monday.</span>
+    </label>
+    <div class="switch"><input type="checkbox" role="switch" id="list-group-digest" checked></div>
+  </li>
+</ul>
+
+<!-- example: Flush in a card -->
+<div class="card w-100" style="max-width: 24rem">
+  <div class="card-header">
+    <div class="card-title">Team members</div>
+    <div class="card-description">People with access to this project.</div>
+  </div>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item d-flex gap-3 align-items-center">
+      <span class="avatar avatar-sm">
+        <img class="avatar-img" src="https://github.com/shadcn.png" alt="">
+        <span class="avatar-fallback">CN</span>
+      </span>
+      <span class="flex-grow-1">shadcn</span>
+      <span class="badge badge-outline">Owner</span>
+    </li>
+    <li class="list-group-item d-flex gap-3 align-items-center">
+      <span class="avatar avatar-sm">
+        <img class="avatar-img" src="https://github.com/evilrabbit.png" alt="">
+        <span class="avatar-fallback">ER</span>
+      </span>
+      <span class="flex-grow-1">evilrabbit</span>
+      <span class="badge theme-secondary">Member</span>
+    </li>
+  </ul>
+</div>
+
+<!-- example: Horizontal -->
+<ul class="list-group list-group-horizontal">
+  <li class="list-group-item">Day</li>
+  <li class="list-group-item">Week</li>
+  <li class="list-group-item">Month</li>
+</ul>

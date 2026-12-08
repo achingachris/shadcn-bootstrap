@@ -1,0 +1,171 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Helpers
+description: "Small single-purpose classes from Bootstrap 6, styled like shadcn: focus ring, hover lift, icon links, stacks and more."
+eyebrow: Utilities
+---
+import Example from "../../../components/Example.astro";
+import UtilityTable from "../../../components/UtilityTable.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+Helpers are Bootstrap 6 classes that do one job, a little more than a utility: a focus ring, a lift on hover, a link with an arrow. They live in the `helpers` layer, above shadcn-bootstrap's components and below utilities, and they read the bridge's tokens, so they look like the rest of shadcn.
+
+export const arrow = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+
+## Focus ring
+
+`.focus-ring` draws shadcn's ring (3px of `--ring` at 50%, flush against the element) on `:focus-visible`. Use it on custom interactive elements that have no focus style of their own. Inside a `.theme-*` class it takes that theme's ring.
+
+export const focus = `<div class="d-flex flex-wrap gap-4 align-items-center">
+  <a href="#" class="focus-ring rounded-4 px-3 py-2">Tab to me</a>
+  <a href="#" class="focus-ring theme-danger rounded-4 px-3 py-2">Destructive ring</a>
+</div>`;
+
+<Example title="focus-ring (press Tab)" code={focus} minHeight="7rem" frameworks />
+
+Change the ring per element with `--bs-focus-ring-width` and `--bs-focus-ring-color`. Components already have their own focus styles, so they don't need the class.
+
+## Hover lift
+
+`.hover-lift` raises an element a little and gives it shadcn's `shadow-lg` on hover and keyboard focus. Use it on a card that is a link.
+
+export const lift = `<div class="d-flex flex-wrap gap-4">
+  <a href="#" class="card hover-lift text-decoration-none" style="width: 16rem">
+    <div class="card-header">
+      <h3 class="card-title">Documentation</h3>
+      <p class="card-description">Hover or focus this card.</p>
+    </div>
+  </a>
+  <div class="card" style="width: 16rem">
+    <div class="card-header">
+      <h3 class="card-title">Static card</h3>
+      <p class="card-description">No lift.</p>
+    </div>
+  </div>
+</div>`;
+
+<Example title="hover-lift" code={lift} minHeight="9rem" />
+
+The transition follows [reduced motion](/docs/customize/motion/#reduced-motion): with it on, the card lifts at once instead of animating.
+
+## Icon link
+
+`.icon-link` puts an icon next to link text, sized to `1rem` and vertically centered, as shadcn's link button. Add `.icon-link-hover` to nudge the icon forward on hover.
+
+export const iconLink = `<div class="d-flex flex-wrap gap-6 align-items-center">
+  <a class="icon-link" href="#">Read the docs ${arrow}</a>
+  <a class="icon-link icon-link-hover" href="#">Get started ${arrow}</a>
+</div>`;
+
+<Example title="icon-link and icon-link-hover" code={iconLink} minHeight="6rem" frameworks />
+
+The icon moves towards the inline end; in [RTL](/docs/customize/rtl/), flip an arrow icon with `:dir(rtl)` so it points the same way it moves.
+
+## Position
+
+Pin an element to the top or bottom of the viewport with `.fixed-top` and `.fixed-bottom`, or make it stick once it scrolls there with `.sticky-top` and `.sticky-bottom`. Sticky classes take a breakpoint prefix: `.md:sticky-top`. Both use the [z-index scale](/docs/layout/z-index/).
+
+<UtilityTable match="^(fixed|sticky)-" />
+
+export const sticky = `<div class="border rounded-6 overflow-auto w-100" style="height: 12rem; max-width: 26rem">
+  <div class="sticky-top bg-body border-bottom px-5 py-3 fw-medium small">Sticky header</div>
+  <div class="d-grid gap-3 p-5">
+    <div class="bg-2 rounded-4 p-5 small">Scroll this box</div>
+    <div class="bg-2 rounded-4 p-5 small">The header stays put</div>
+    <div class="bg-2 rounded-4 p-5 small">Third item</div>
+    <div class="bg-2 rounded-4 p-5 small">Fourth item</div>
+  </div>
+</div>`;
+
+<Example title="sticky-top" code={sticky} minHeight="14rem" />
+
+For `position` itself and `top`/`start` offsets, see [Layout utilities](/docs/utilities/layout/#position).
+
+## Stacks
+
+`.vstack` is a vertical flex column, `.hstack` a horizontal row. Space the items with `.gap-*`; push one to the end with `.ms-auto`.
+
+export const stacks = `<div class="d-grid gap-5" style="width: 22rem">
+  <div class="hstack gap-3 align-items-center border rounded-6 p-4">
+    <span class="fw-medium small">Notifications</span>
+    <span class="badge theme-secondary">3</span>
+    <button type="button" class="btn btn-outline btn-sm ms-auto">View</button>
+  </div>
+  <div class="vstack gap-2">
+    <button type="button" class="btn btn-solid theme-primary">Continue</button>
+    <button type="button" class="btn btn-outline">Back</button>
+  </div>
+</div>`;
+
+<Example title="hstack and vstack" code={stacks} minHeight="10rem" frameworks />
+
+`.hstack` aligns items to the top by default; add `.align-items-center` for a toolbar. Stacks respond to their container, not the window: `.vstack md:hstack` is a column until its nearest `.contains-inline` (or `.stack-container`) ancestor is 768px wide. See [Breakpoints: Container queries](/docs/layout/breakpoints/#container-queries).
+
+## Stretched link
+
+`.stretched-link` makes a link's click area cover its nearest positioned ancestor, so a whole card is clickable while only the title is a link (and screen readers hear one link, not the whole card).
+
+export const stretched = `<div class="card position-relative hover-lift" style="width: 20rem">
+  <div class="card-header">
+    <h3 class="card-title"><a href="#" class="stretched-link fg-reset text-decoration-none">Deploy your project</a></h3>
+    <p class="card-description">Click anywhere on this card.</p>
+  </div>
+  <div class="card-body">
+    <p class="mb-0 small fg-3">Only the title is a link; the stretched link covers the card.</p>
+  </div>
+</div>`;
+
+<Example title="stretched-link" code={stretched} minHeight="11rem" />
+
+Add `.position-relative` to the element the link should fill. Other links or buttons inside it need `.position-relative` and a `.z-*` above the link's to stay clickable.
+
+## Text truncation
+
+`.text-truncate` cuts a single line off with an ellipsis. It needs a width, and `display: block` or `inline-block`.
+
+export const truncate = `<div class="d-grid gap-3" style="width: 16rem">
+  <p class="text-truncate mb-0">This sentence is far too long to fit on one line in this box.</p>
+  <div class="d-flex align-items-center gap-2 border rounded-6 p-3" style="min-width: 0">
+    <span class="avatar"><img class="avatar-img" src="https://github.com/shadcn.png" alt="@shadcn"></span>
+    <div style="min-width: 0">
+      <p class="text-truncate mb-0 small fw-medium">shadcn</p>
+      <p class="text-truncate mb-0 small fg-3">m@example.com and a very long address</p>
+    </div>
+  </div>
+</div>`;
+
+<Example title="text-truncate" code={truncate} minHeight="9rem" />
+
+In a flex row, give the truncating element's parent `min-width: 0`, or the text pushes the row wider instead of truncating. For several lines, use `line-clamp` in your CSS.
+
+## Vertical rule
+
+`.vr` is a 1px vertical divider in `--border` that stretches to the height of its flex row. It's what the [Separator](/docs/components/separator/) component renders with `orientation="vertical"`.
+
+export const vr = `<div class="d-flex align-items-center gap-4 small" style="height: 1.5rem">
+  <span>Blog</span>
+  <div class="vr"></div>
+  <span>Docs</span>
+  <div class="vr"></div>
+  <span>Source</span>
+</div>`;
+
+<Example title="vr" code={vr} minHeight="6rem" frameworks />
+
+## Visually hidden
+
+`.visually-hidden` hides content on screen and keeps it for screen readers: labels for icon buttons, table captions, "(opens in a new tab)". `.visually-hidden-focusable` shows the element again when it gets focus, for skip links.
+
+export const hidden = `<div class="d-flex flex-wrap gap-4 align-items-center">
+  <a class="visually-hidden-focusable btn btn-outline" href="#main">Skip to main content</a>
+  <button type="button" class="btn btn-outline btn-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+    <span class="visually-hidden">Delete</span>
+  </button>
+</div>`;
+
+<Example title="visually-hidden (Tab to reveal the skip link)" code={hidden} minHeight="6rem" />
+
+On an icon button, `aria-label="Delete"` does the same job with less markup; shadcn's examples use it.
+
+<BootstrapRef />

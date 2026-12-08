@@ -6,12 +6,12 @@ import { SidebarInput } from "@/components/ui/sidebar";
 
 export function SidebarOptInForm() {
   return (
-    <Card className="gap-3 py-5 shadow-none">
-      <CardHeader className="px-5">
+    <Card size="sm" className="shadow-none">
+      <CardHeader>
         <CardTitle className="fs-sm">Subscribe to our newsletter</CardTitle>
         <CardDescription>Opt-in to receive updates and news about the sidebar.</CardDescription>
       </CardHeader>
-      <CardContent className="px-5">
+      <CardContent className="pt-3">
         <form>
           <div className="d-grid" style={{ gap: "0.625rem" }}>
             <SidebarInput type="email" placeholder="Email" />

@@ -23,6 +23,16 @@
       --bs-focus-ring-offset: 0;
     }
 
+    // An invalid button, such as a Combobox or Date Picker trigger: shadcn's aria-invalid border and ring.
+    &[aria-invalid="true"],
+    &.is-invalid {
+      border-color: var(--destructive);
+
+      &:focus-visible {
+        outline-color: var(--bs-danger-focus-ring);
+      }
+    }
+
     // Icons inside buttons: shadcn's [&_svg]:size-4
     svg {
       flex-shrink: 0;

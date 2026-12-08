@@ -1,0 +1,51 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "floating-label",
+  "title": "Floating Label",
+  "description": "A label inside an input, textarea or native select that moves up when the field is focused or filled.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".form-floating",
+      ".form-floating-always",
+      ".form-control",
+      ".is-invalid"
+    ]
+  },
+  "files": [
+    {
+      "path": "floating-label.css",
+      "type": "css"
+    },
+    {
+      "path": "floating-label.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/floating-label.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/FloatingLabel.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/floating-label.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "input"
+  ],
+  "cssVars": [
+    "--muted-foreground",
+    "--destructive",
+    "--background",
+    "--input",
+    "--card"
+  ]
+}

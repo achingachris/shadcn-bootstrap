@@ -285,6 +285,21 @@
               "title": {
                 "type": "string"
               },
+              "origin": {
+                "enum": [
+                  "shadcn",
+                  "bootstrap",
+                  "project"
+                ],
+                "description": "Where the component comes from: shadcn/ui (the default when absent), a Bootstrap 6 component shadcn/ui has no counterpart for, or this project."
+              },
+              "section": {
+                "enum": [
+                  "components",
+                  "blocks"
+                ],
+                "description": "Where the docs list it: Components (the default when absent) or UI Blocks, for a page section such as Footer. It stays a registry component either way."
+              },
               "tier": {
                 "enum": [
                   1,

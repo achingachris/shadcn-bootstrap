@@ -1,0 +1,105 @@
+// Chip: a compact value, tag or filter on Bootstrap 6's .chip, styled like shadcn's Badge.
+//
+//   <span class="chip">Label</span>                               variant="default" (secondary fill)
+//   + .chip-outline                                               variant="outline"
+//   <button type="button" class="chip" aria-pressed="false">      selectable: pressed = primary fill
+//   .active or [aria-pressed="true"]                              selected
+//   :disabled, .disabled or [aria-disabled="true"]                disabled
+//   anatomy: optional leading <svg> (or .chip-icon), img.chip-img or span.avatar,
+//            the label, button.chip-dismiss[aria-label] with an <svg> X (ChipRemove)
+//
+// Bootstrap's own .theme-* chips keep Bootstrap's colors. Combobox's multiple control
+// renders .chip and .chip-dismiss too: Bootstrap sizes those chips to the control, so the
+// sizes below skip them, and Combobox's partial points their colors at the same tokens.
+//
+// Bootstrap swaps --bs-chip-bg for hover and .active in the components layer, which the
+// token set here would beat, so the states below set properties instead.
+@layer custom {
+  .chip {
+    --bs-chip-dismiss-opacity: 0.5;
+    --bs-chip-dismiss-hover-opacity: 1;
+
+    font-weight: 500;
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+
+    > svg {
+      flex-shrink: 0;
+      width: var(--bs-chip-icon-size);
+      height: var(--bs-chip-icon-size);
+      pointer-events: none;
+    }
+
+    // An Avatar in place of .chip-img.
+    > .avatar {
+      --bs-avatar-size: var(--bs-chip-img-size);
+
+      font-size: 0.625rem;
+
+      &:first-child {
+        margin-inline-start: -0.375rem;
+      }
+    }
+  }
+
+  .chip:not(.combobox-control > *) {
+    --bs-chip-height: 1.75rem;
+    --bs-chip-padding-x: 0.625rem;
+    --bs-chip-gap: 0.375rem;
+    --bs-chip-border-radius: var(--bs-radius-4);
+    --bs-chip-icon-size: 0.875rem;
+    --bs-chip-dismiss-size: 1rem;
+  }
+
+  .chip:not([class*="theme-"]) {
+    --bs-chip-color: var(--secondary-foreground);
+    --bs-chip-bg: var(--secondary);
+    --bs-chip-border-color: transparent;
+    --bs-chip-selected-color: var(--primary-foreground);
+    --bs-chip-selected-bg: var(--primary);
+    --bs-chip-selected-border-color: var(--primary);
+  }
+
+  .chip-outline:not([class*="theme-"]) {
+    --bs-chip-color: var(--foreground);
+    --bs-chip-bg: transparent;
+    --bs-chip-border-color: var(--border);
+  }
+
+  // Hover: interactive chips only (links, buttons, Combobox chips), as in Bootstrap.
+  .chip:where(a, button, [role="button"], .combobox-control > *):where(:not(:disabled, .disabled, [aria-disabled="true"])):hover {
+    background-color: color-mix(in oklch, var(--bs-chip-bg) 80%, transparent);
+  }
+
+  .chip-outline:where(:not([class*="theme-"])):where(a, button, [role="button"]):where(:not(:disabled, .disabled, [aria-disabled="true"])):hover {
+    color: var(--accent-foreground);
+    background-color: var(--accent);
+  }
+
+  // Selected: a pressed filter chip, or a Combobox chip selected for removal.
+  .chip:is(.active, [aria-pressed="true"]) {
+    color: var(--bs-chip-selected-color);
+    background-color: var(--bs-chip-selected-bg);
+    border-color: var(--bs-chip-selected-border-color);
+
+    &:where(a, button, [role="button"], .combobox-control > *):where(:not(:disabled, .disabled, [aria-disabled="true"])):hover {
+      background-color: color-mix(in oklch, var(--bs-chip-selected-bg) 90%, transparent);
+      opacity: 1;
+    }
+  }
+
+  .chip:is(:disabled, .disabled, [aria-disabled="true"]) {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .chip-dismiss {
+    border-radius: var(--bs-radius-3);
+    transition: opacity 0.15s;
+
+    > svg {
+      width: 0.75rem;
+      height: 0.75rem;
+      pointer-events: none;
+    }
+  }
+}

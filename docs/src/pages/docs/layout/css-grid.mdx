@@ -1,0 +1,124 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: CSS Grid
+description: Bootstrap 6's .grid and .g-col-* classes, built on CSS Grid and responsive to their own width.
+eyebrow: Layout
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+Bootstrap 6 has a second grid built on CSS Grid. `.grid` replaces `.row`, `.g-col-*` replaces `.col-*`, and the column count and gap are variables you can set inline. Its responsive classes use container queries, so a `.grid` lays itself out by its own width: the same markup works in a page, a card or a sidebar.
+
+export const cell = (text) => `<div class="bg-2 rounded-4 p-4 small text-center">${text}</div>`;
+
+export const three = `<div class="grid w-100">
+  <div class="g-col-4">${cell("g-col-4")}</div>
+  <div class="g-col-4">${cell("g-col-4")}</div>
+  <div class="g-col-4">${cell("g-col-4")}</div>
+</div>`;
+
+<Example title="Three columns" code={three} minHeight="7rem" frameworks />
+
+## How it works
+
+- `.grid` sets `display: grid` with `--bs-columns` columns (12), `--bs-rows` rows (1) and a `--bs-gap` gap (`1.5rem`), in both directions.
+- `.g-col-1` to `.g-col-12` span that many columns. Items without a class span one.
+- `.g-start-1` to `.g-start-11` start an item at a given column.
+- `.grid` is a query container (`container-type: inline-size`). `md:g-col-6` applies when the **grid** is at least 768px wide, whatever the window.
+- Rows are created as needed, so items wrap onto new rows on their own.
+
+## Responsive
+
+export const responsive = `<div class="grid w-100">
+  <div class="g-col-12 sm:g-col-6">${cell("g-col-12 sm:g-col-6")}</div>
+  <div class="g-col-12 sm:g-col-6">${cell("g-col-12 sm:g-col-6")}</div>
+</div>`;
+
+<Example title="Side by side once the grid is 576px wide" code={responsive} minHeight="9rem" frameworks />
+
+Because the breakpoint is the grid's width, the same component lays out differently by where you put it. Both grids below have the same classes:
+
+export const where = `<div class="d-flex flex-wrap gap-4 w-100 align-items-start">
+  <div class="card" style="width: 14rem">
+    <div class="card-body">
+      <div class="grid" style="--bs-gap: 0.5rem">
+        <div class="g-col-12 sm:g-col-6">${cell("A")}</div>
+        <div class="g-col-12 sm:g-col-6">${cell("B")}</div>
+      </div>
+    </div>
+  </div>
+  <div class="card flex-grow-1" style="min-width: 40rem">
+    <div class="card-body">
+      <div class="grid" style="--bs-gap: 0.5rem">
+        <div class="g-col-12 sm:g-col-6">${cell("A")}</div>
+        <div class="g-col-12 sm:g-col-6">${cell("B")}</div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+<Example title="Narrow card, wide card" code={where} minHeight="12rem" />
+
+## Starts
+
+`.g-start-*` places an item at a column. Here a 6-column item starts at column 4, so it's centered:
+
+export const starts = `<div class="grid w-100">
+  <div class="g-col-6 g-start-4">${cell("g-col-6 g-start-4")}</div>
+  <div class="g-col-3 g-start-2">${cell("g-col-3 g-start-2")}</div>
+  <div class="g-col-3">${cell("g-col-3")}</div>
+</div>`;
+
+<Example title="Starting columns" code={starts} minHeight="10rem" frameworks />
+
+## Columns and gaps
+
+Set `--bs-columns`, `--bs-rows` and `--bs-gap` on the `.grid`, inline or in your CSS. Items without a `.g-col-*` class each take one column:
+
+export const custom = `<div class="grid w-100" style="--bs-columns: 4; --bs-gap: 0.75rem">
+  <div>${cell("1")}</div>
+  <div>${cell("2")}</div>
+  <div>${cell("3")}</div>
+  <div>${cell("4")}</div>
+  <div class="g-col-2">${cell("g-col-2")}</div>
+  <div class="g-col-2">${cell("g-col-2")}</div>
+</div>`;
+
+<Example title="--bs-columns: 4" code={custom} minHeight="10rem" frameworks />
+
+`.g-col-*` counts columns of the grid it's in, so with `--bs-columns: 4`, `.g-col-2` is half.
+
+## Nesting
+
+A `.grid` inside a `.grid` starts again from 12 columns and measures its own width. Reset `--bs-columns` on the inner one if you set it on the outer one.
+
+export const nested = `<div class="grid w-100">
+  <div class="g-col-8">
+    <div class="bg-1 rounded-6 p-4">
+      <div class="grid" style="--bs-gap: 0.5rem">
+        <div class="g-col-6">${cell("g-col-6")}</div>
+        <div class="g-col-6">${cell("g-col-6")}</div>
+      </div>
+    </div>
+  </div>
+  <div class="g-col-4">${cell("g-col-4")}</div>
+</div>`;
+
+<Example title="A grid inside a grid" code={nested} minHeight="9rem" frameworks />
+
+## Grid utilities
+
+For a quick grid without the 12-column system, use the display and grid utilities: `.d-grid` with `.grid-cols-2`, `.grid-cols-3` and so on, and `.gap-*`. They respond to the window (`md:grid-cols-3`), like the rest of Bootstrap's utilities. See [Flex & Grid utilities](/docs/utilities/flex-grid/#grid).
+
+## Flexbox grid or CSS Grid?
+
+| | [Grid](/docs/layout/grid/) (`.row`) | CSS Grid (`.grid`) |
+| --- | --- | --- |
+| Responds to | The window | Its own width |
+| Column widths | `.col-*`, `.row-cols-*` | `.g-col-*`, `--bs-columns` |
+| Gaps | `.g-*`, `.gx-*`, `.gy-*` | `--bs-gap`, or `.gap-*` utilities |
+| Two dimensions | No, rows only wrap | Yes: set `grid-row` or `--bs-rows` for items that span rows |
+
+Both are on by default and work side by side. With Sass, `$enable-cssgrid: false` leaves this one out.
+
+<BootstrapRef />

@@ -16,6 +16,9 @@
 @use "../components/slider";
 @use "../components/field";
 @use "../components/input-group";
+@use "../components/form-adorn";
+@use "../components/floating-label";
+@use "../components/password-strength";
 @use "../components/toggle";
 @use "../components/toggle-group";
 @use "../components/button-group";
@@ -30,6 +33,7 @@
 @use "../components/kbd";
 @use "../components/pagination";
 @use "../components/progress";
+@use "../components/stepper";
 @use "../components/scroll-area";
 @use "../components/separator";
 @use "../components/skeleton";
@@ -48,8 +52,14 @@
 @use "../components/context-menu";
 @use "../components/menubar";
 @use "../components/navigation-menu";
+@use "../components/navbar";
+@use "../components/nav-overflow";
+@use "../components/scrollspy";
 @use "../components/select";
 @use "../components/combobox";
+@use "../components/close-button";
+@use "../components/chip";
+@use "../components/list-group";
 @use "../components/tabs";
 @use "../components/sidebar";
 @use "../components/accordion";
@@ -69,3 +79,6 @@
 @use "../components/message-scroller";
 @use "../components/questionnaire";
 @use "../components/trace";
+@use "../components/images";
+// Last, so .icon-link wins ties with Typography's link rules.
+@use "../components/helpers";

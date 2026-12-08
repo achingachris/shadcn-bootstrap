@@ -1,4 +1,7 @@
+"use client";
+
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -15,8 +18,53 @@ type ToasterProps = React.ComponentProps<"section"> & {
   expand?: boolean;
 };
 
+/**
+ * A modal <dialog> is in the browser's top layer and makes the rest of the page inert, so a
+ * toaster left in the page shows under it and can't be clicked. While a modal is open this moves
+ * the element into it, and back to where it was when the modal closes.
+ */
+function followModal(el: HTMLElement): () => void {
+  const home = document.createComment("toaster");
+  const sync = () => {
+    const modals = document.querySelectorAll<HTMLDialogElement>("dialog:modal");
+    const host = modals[modals.length - 1];
+    if (host && !host.contains(el)) {
+      if (!home.parentNode) el.before(home);
+      host.append(el);
+    } else if (!host && home.parentNode) {
+      home.replaceWith(el);
+    }
+  };
+  // showModal() and close() set and remove the dialog's `open` attribute.
+  const observer = new MutationObserver(sync);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["open"], subtree: true });
+  sync();
+  return () => {
+    observer.disconnect();
+    if (home.parentNode) home.replaceWith(el);
+  };
+}
+
 function Toaster({ className, position = "bottom-right", expand = false, ...props }: ToasterProps) {
-  return (
+  // A pinned toaster renders into an element of its own at the end of <body>, which followModal()
+  // can move without React losing track of it. A static one stays where it is written.
+  const pinned = position !== "static";
+  const [mount, setMount] = React.useState<HTMLElement | null>(null);
+  React.useEffect(() => {
+    if (!pinned) return;
+    const el = document.createElement("div");
+    el.style.display = "contents";
+    document.body.append(el);
+    setMount(el);
+    const stop = followModal(el);
+    return () => {
+      stop();
+      el.remove();
+      setMount(null);
+    };
+  }, [pinned]);
+
+  const toaster = (
     <section
       data-slot="toaster"
       aria-label="Notifications"
@@ -27,6 +75,8 @@ function Toaster({ className, position = "bottom-right", expand = false, ...prop
       {...props}
     />
   );
+  if (!pinned) return toaster;
+  return mount ? createPortal(toaster, mount) : null;
 }
 
 const variants = {

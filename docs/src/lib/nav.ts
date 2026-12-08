@@ -1,6 +1,7 @@
-import { chartTitle, chartTypes, components } from "./catalog";
+import { blockParts, chartTitle, chartTypes, componentHref, menuComponents, type CatalogEntry } from "./catalog";
 import { blockCategories } from "./blocks";
 import { skills } from "./skills";
+import { contentNav, customizeNav, formsNav, layoutNav, utilitiesNav } from "./bootstrap-coverage";
 
 export interface NavItem {
   title: string;
@@ -12,9 +13,9 @@ export const gettingStarted: NavItem[] = [
   { title: "Introduction", href: "/docs/" },
   { title: "Installation", href: "/docs/installation/" },
   { title: "Migrate from shadcn/ui", href: "/docs/migration/" },
-  { title: "Theming", href: "/docs/theming/" },
-  { title: "Dark mode", href: "/docs/dark-mode/" },
   { title: "CLI", href: "/docs/cli/" },
+  { title: "Accessibility", href: "/docs/accessibility/" },
+  { title: "Bootstrap coverage", href: "/docs/bootstrap/" },
   { title: "Changelog", href: "/docs/changelog/" },
   { title: "AI", href: "/docs/ai/" },
   { title: "Theme generator", href: "/themes/" },
@@ -25,17 +26,21 @@ export const frameworkNav: NavItem[] = [
   { title: "Next.js", href: "/docs/frameworks/next/" },
   { title: "Vue", href: "/docs/frameworks/vue/" },
   { title: "Angular", href: "/docs/frameworks/angular/" },
+  { title: "HTML", href: "/docs/frameworks/html/" },
 ];
 
-export const componentNav: NavItem[] = [
-  { title: "Overview", href: "/docs/components/" },
-  ...components.map((c) => ({ title: c.title, href: `/docs/components/${c.name}/`, status: c.status })),
-];
+export { contentNav, customizeNav, formsNav, layoutNav, utilitiesNav };
 
-/** Block pages: the featured blocks, then one page per category. */
+const navItem = (c: CatalogEntry): NavItem => ({ title: c.title, href: componentHref(c), status: c.status });
+
+/** Every component, A to Z: shadcn/ui's and Bootstrap 6's extras. Page sections (Footer) are under UI Blocks. */
+export const componentNav: NavItem[] = [{ title: "Overview", href: "/docs/components/" }, ...menuComponents.map(navItem)];
+
+/** UI Blocks: the featured blocks, one page per category, then the page sections (Footer). */
 export const blockNav: NavItem[] = [
   { title: "Featured", href: "/docs/blocks/" },
   ...blockCategories.map((c) => ({ title: c.title, href: `/docs/blocks/${c.name}/` })),
+  ...blockParts.map(navItem),
 ];
 
 /** Chart galleries: one page per chart type that has examples in registry/chart/. */
@@ -44,4 +49,17 @@ export const chartNav: NavItem[] = chartTypes.map((t) => ({ title: chartTitle(t)
 /** One page per agent skill. Not in the sidebar (the AI page lists them), but in search. */
 export const skillNav: NavItem[] = skills.map((s) => ({ title: `Skill: ${s.name}`, href: s.page }));
 
-export const allPages: NavItem[] = [...gettingStarted, ...frameworkNav, ...componentNav, ...blockNav, ...chartNav, ...skillNav];
+export const allPages: NavItem[] = [
+  ...gettingStarted,
+  ...frameworkNav,
+  ...customizeNav,
+  ...layoutNav.map((i) => ({ ...i, title: `Layout: ${i.title}` })),
+  ...contentNav,
+  // The Forms menu also links component pages; search lists those once, as components.
+  ...formsNav.filter((i) => i.href.startsWith("/docs/forms/")).map((i) => ({ ...i, title: `Forms: ${i.title}` })),
+  ...componentNav,
+  ...blockNav,
+  ...chartNav,
+  ...utilitiesNav.map((i) => ({ ...i, title: `Utilities: ${i.title}` })),
+  ...skillNav,
+];

@@ -1,0 +1,116 @@
+// Stepper: shadcn-style numbered steps on Bootstrap 6's .stepper (pure CSS, an <ol>).
+//
+//   ol.stepper (.stepper-horizontal | .md:stepper-horizontal inside .contains-inline)
+//     li.stepper-item(.active)[data-state=complete|active|inactive][aria-current=step]
+//       span.stepper-indicator       (number, or a check icon when complete)
+//       div > .stepper-title + p.stepper-description
+//
+// Bootstrap marks reached steps with .active: every .active step followed by another .active
+// one is complete, the last .active step is the current one. data-state="complete" marks the
+// last step complete too. Without .stepper-indicator, Bootstrap's counter (::before) is styled
+// the same way. The separators are Bootstrap's ::after lines, in --border (--primary when done).
+@use "../mixins" as *;
+
+@layer custom {
+  .stepper {
+    --bs-stepper-size: 2rem;
+    --bs-stepper-gap: 1rem;
+    --bs-stepper-font-size: 0.875rem;
+    --bs-stepper-text-gap: 0.75rem;
+    --bs-stepper-track-size: 0.125rem;
+    --bs-stepper-bg: var(--border);
+    --bs-stepper-active-color: var(--primary-foreground);
+    --bs-stepper-active-bg: var(--primary);
+    // The current step's indicator is outlined: it needs an opaque fill to cover the line.
+    --sb-stepper-indicator-bg: var(--background);
+
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--foreground);
+  }
+
+  .card .stepper {
+    --sb-stepper-indicator-bg: var(--card);
+  }
+
+  .stepper-item {
+    font-weight: 500;
+    color: inherit;
+  }
+
+  // The indicator: Bootstrap's counter, or a real .stepper-indicator (which replaces it).
+  .stepper-item::before,
+  .stepper-indicator {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--bs-stepper-size);
+    height: var(--bs-stepper-size);
+    padding: 0;
+    font-size: var(--bs-stepper-font-size);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--muted-foreground);
+    background-color: var(--muted);
+    border: 2px solid transparent;
+    border-radius: 50%;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 0.15s;
+    transition-property: color, background-color, border-color;
+  }
+
+  // Not nested above: `::before > svg` is an invalid selector and breaks minifiers.
+  .stepper-indicator > svg {
+    width: 1rem;
+    height: 1rem;
+    pointer-events: none;
+  }
+
+  .stepper-item:has(> .stepper-indicator)::before {
+    display: none;
+  }
+
+  // Complete: filled with --primary (or the item's .theme-*).
+  .stepper-item.active:is([data-state="complete"], :has(+ .stepper-item.active))::before,
+  .stepper-item.active:is([data-state="complete"], :has(+ .stepper-item.active)) > .stepper-indicator {
+    color: var(--bs-theme-contrast, var(--bs-stepper-active-color));
+    background-color: var(--bs-theme-bg, var(--bs-stepper-active-bg));
+    border-color: var(--bs-theme-bg, var(--bs-stepper-active-bg));
+  }
+
+  // Current: outlined in --primary.
+  .stepper-item.active:not([data-state="complete"], :has(+ .stepper-item.active))::before,
+  .stepper-item.active:not([data-state="complete"], :has(+ .stepper-item.active)) > .stepper-indicator {
+    color: var(--bs-theme-bg, var(--bs-stepper-active-bg));
+    background-color: var(--sb-stepper-indicator-bg);
+    border-color: var(--bs-theme-bg, var(--bs-stepper-active-bg));
+  }
+
+  .stepper-title {
+    display: block;
+    font-weight: 500;
+  }
+
+  .stepper-description {
+    display: block;
+    margin: 0;
+    font-weight: 400;
+    color: var(--muted-foreground);
+  }
+
+  // Steps that link to their page (Bootstrap's "with anchors").
+  // stylelint-disable-next-line selector-no-qualifying-type
+  a.stepper-item {
+    text-decoration: none;
+    border-radius: var(--bs-radius-5);
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}

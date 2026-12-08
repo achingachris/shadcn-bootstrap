@@ -1,0 +1,101 @@
+<!-- example: Default -->
+<div class="form-floating w-100" style="max-width: 24rem">
+  <label for="floating-email">Email address</label>
+  <input type="email" class="form-control" id="floating-email" placeholder="name@example.com">
+</div>
+
+<!-- example: With value -->
+<div class="form-floating w-100" style="max-width: 24rem">
+  <label for="floating-name">Full name</label>
+  <input type="text" class="form-control" id="floating-name" placeholder="Jane Doe" value="Max Leiter">
+</div>
+
+<!-- example: Textarea -->
+<div class="form-floating w-100" style="max-width: 24rem">
+  <label for="floating-message">Message</label>
+  <textarea class="form-control" id="floating-message" placeholder="Tell us a little about your project"></textarea>
+</div>
+
+<!-- example: Native select -->
+<div class="form-floating w-100" style="max-width: 24rem">
+  <label for="floating-country">Country</label>
+  <select class="form-control" id="floating-country">
+    <option value="us">United States</option>
+    <option value="ca">Canada</option>
+    <option value="gb">United Kingdom</option>
+    <option value="ke">Kenya</option>
+  </select>
+</div>
+
+<!-- example: Date -->
+<div class="form-floating w-100" style="max-width: 24rem">
+  <label for="floating-date">Start date</label>
+  <input type="date" class="form-control" id="floating-date">
+</div>
+
+<!-- example: Invalid -->
+<div class="form-field w-100" role="group" data-invalid="true" style="max-width: 24rem">
+  <div class="form-floating">
+    <label for="floating-invalid">Email address</label>
+    <input type="email" class="form-control" id="floating-invalid" placeholder="name@example.com" value="max@" aria-invalid="true" aria-describedby="floating-invalid-error">
+  </div>
+  <div class="field-error" id="floating-invalid-error" role="alert">Enter a valid email address.</div>
+</div>
+
+<!-- example: Disabled -->
+<div class="d-flex flex-column gap-3 w-100" style="max-width: 24rem">
+  <div class="form-floating">
+    <label for="floating-disabled">Email address</label>
+    <input type="email" class="form-control" id="floating-disabled" placeholder="name@example.com" disabled>
+  </div>
+  <div class="form-floating">
+    <label for="floating-disabled-filled">Username</label>
+    <input type="text" class="form-control" id="floating-disabled-filled" placeholder="username" value="maxleiter" disabled>
+  </div>
+</div>
+
+<!-- example: Always floating -->
+<div class="form-floating form-floating-always w-100" style="max-width: 24rem">
+  <label for="floating-always">Website</label>
+  <input type="url" class="form-control" id="floating-always" placeholder="https://example.com">
+</div>
+
+<!-- example: Sign-up form -->
+<form class="w-100" style="max-width: 24rem">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Create an account</h3>
+      <p class="card-description">Enter your details below to create your account.</p>
+    </div>
+    <div class="card-body">
+      <div class="field-group">
+        <div class="form-floating">
+          <label for="signup-name">Full name</label>
+          <input type="text" class="form-control" id="signup-name" placeholder="Jane Doe" autocomplete="name" required>
+        </div>
+        <div class="form-floating">
+          <label for="signup-email">Email address</label>
+          <input type="email" class="form-control" id="signup-email" placeholder="name@example.com" autocomplete="email" required>
+        </div>
+        <div class="form-field" role="group">
+          <div class="form-floating">
+            <label for="signup-password">Password</label>
+            <input type="password" class="form-control" id="signup-password" placeholder="••••••••" autocomplete="new-password" aria-describedby="signup-password-help" required>
+          </div>
+          <div class="strength" data-bs-strength>
+            <div class="strength-segment"></div>
+            <div class="strength-segment"></div>
+            <div class="strength-segment"></div>
+            <div class="strength-segment"></div>
+          </div>
+          <p class="strength-text" aria-live="polite"></p>
+          <p class="form-text" id="signup-password-help">Use 8 or more characters with a mix of letters, numbers and symbols.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer flex-column align-items-stretch">
+      <button type="submit" class="btn btn-solid theme-primary w-100">Create account</button>
+      <p class="fs-sm fg-3 mb-0 text-center">Already have an account? <a href="#">Sign in</a></p>
+    </div>
+  </div>
+</form>

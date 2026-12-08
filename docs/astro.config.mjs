@@ -62,6 +62,10 @@ function registryAliases() {
 export default defineConfig({
   site: "https://shadcn-bootstrap.vercel.app",
   integrations: [mdx(), react()],
+  // Footer moved from Components to UI Blocks; keep its old address working.
+  redirects: {
+    "/docs/components/footer/": "/docs/blocks/footer/",
+  },
   markdown: {
     shikiConfig: {
       themes: { light: "github-light-default", dark: "github-dark-default" },

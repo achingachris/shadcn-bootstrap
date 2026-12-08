@@ -1,0 +1,122 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Optimize
+description: Load only the CSS and JavaScript you use, from the bridge alone to one file per component.
+eyebrow: Customize
+---
+import Example from "../../../components/Example.astro";
+import Terminal from "../../../components/Terminal.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+import { shadcnBootstrapCdn, CLI_VERSION } from "../../../lib/build-info";
+import { addOutput } from "../../../lib/cli-output";
+import { jsDemoHtml } from "../../../lib/framework-snippets";
+
+shadcn-bootstrap comes in three sizes: the full bundle, the tokens and bridge alone, or one CSS file per component. Bootstrap has its own smaller builds, and its JavaScript can be imported one plugin at a time.
+
+## Pick the CSS
+
+| You load | What you get | Use it when |
+| --- | --- | --- |
+| `shadcn-bootstrap` (the bundle) | Tokens, bridge and every component released in that version | You want everything, from a CDN or npm |
+| `tokens.css` + `bridge.css` | shadcn's colors, radius, fonts and focus ring on every Bootstrap component, without the component restyles | You mostly use plain Bootstrap, or utilities, and want the shadcn palette. A few kilobytes |
+| `tokens.css` + `bridge.css` + one file per component | Exactly the components you use | Framework projects, and any project that cares about every kilobyte. The CLI's default |
+
+All three need Bootstrap 6's CSS loaded first.
+
+### Tokens and bridge only
+
+With only the bridge, Bootstrap's components take shadcn's colors, radius and font, but keep Bootstrap's own sizes and spacing. Compare this with the same markup on the [Button](/docs/components/button/) and [Input](/docs/components/input/) pages:
+
+export const bridgeLinks = `<link rel="stylesheet" href="${shadcnBootstrapCdn("dist/css/tokens.min.css")}">
+<link rel="stylesheet" href="${shadcnBootstrapCdn("dist/css/bridge.min.css")}">`;
+
+export const bridgeDemo = `<div class="d-grid gap-3" style="width: 20rem">
+  <div class="d-flex gap-2">
+    <button type="button" class="btn btn-solid theme-primary">Primary</button>
+    <button type="button" class="btn btn-outline">Outline</button>
+    <span class="badge theme-danger align-self-center">Danger</span>
+  </div>
+  <input class="form-control" placeholder="Focus me" aria-label="Focus me">
+</div>`;
+
+<Example
+  title="Bootstrap 6 with tokens and bridge"
+  code={`${bridgeLinks}\n\n${bridgeDemo}`}
+  preview={bridgeDemo}
+  base="bridge"
+  caption="The preview loads Bootstrap 6, tokens.css and bridge.css, and no component CSS."
+  minHeight="9rem"
+/>
+
+### One file per component
+
+Each component's CSS is a separate file in the npm package, at `node_modules/shadcn-bootstrap/dist/registry/<name>/<name>.css`. Every file starts with the layer order, so they load in any order after `tokens.css` and `bridge.css`. Some build on another component's file (Alert Dialog needs Dialog's, Sheet needs Drawer's); each component page lists its dependencies under **CSS variables**.
+
+The CLI (planned for {CLI_VERSION}) will copy exactly those files and their dependencies:
+
+<Terminal command="npx shadcn-bootstrap add button card input" output={addOutput(["button", "card", "input"], "html")} planned />
+
+Until then, copy the files you need from the npm package by hand.
+
+## Bootstrap's smaller builds
+
+Bootstrap 6 also ships parts of itself as separate files in `bootstrap/dist/css/`:
+
+| File | Contains |
+| --- | --- |
+| `bootstrap.css` | Everything |
+| `bootstrap-grid.css` | Containers, the grid and CSS Grid, plus display, flex, order, gap, margin and padding utilities |
+| `bootstrap-utilities.css` | Bootstrap's `:root` variables, helpers and all utilities |
+| `bootstrap-reboot.css` | Bootstrap's `:root` variables and Reboot |
+
+shadcn-bootstrap's component CSS restyles Bootstrap's components, so it needs them: load `bootstrap.css`, or a Sass build that includes the components you use. The bridge only needs Bootstrap's `:root` variables, so `bootstrap-reboot.css` and `bootstrap-utilities.css` with `tokens.css` and `bridge.css` give you shadcn-colored base styles and utilities without any components.
+
+To drop Bootstrap components you never use, compile it from Sass with only the parts you need. See [Sass](/docs/customize/sass/#compile-only-what-you-use).
+
+## Import only the JavaScript you use
+
+Bootstrap's bundle (`bootstrap.bundle.min.js`, or `import "bootstrap"`) registers every plugin. With a bundler, import the plugins you use instead. Each file registers its `data-bs-*` attributes when it loads:
+
+export const jsImports = `import "bootstrap/js/dist/collapse.js";
+import "bootstrap/js/dist/dialog.js";
+import "bootstrap/js/dist/menu.js";`;
+
+<Example
+  code={jsImports}
+  lang="js"
+  label="main.js"
+  title="Output: data-bs-toggle works"
+  preview={jsDemoHtml}
+  js
+  caption="The preview loads Bootstrap's full bundle. With only these three imports the same markup works."
+  minHeight="12rem"
+/>
+
+Which plugin each shadcn-bootstrap component needs:
+
+| Plugin | Components |
+| --- | --- |
+| `dialog.js` | Dialog, Alert Dialog, Command (in a dialog) |
+| `drawer.js` | Drawer, Sheet, Sidebar (on small screens) |
+| `menu.js` | Dropdown Menu, Context Menu, Menubar, Navigation Menu, Breadcrumb (collapsed items) |
+| `combobox.js` | Select, Combobox |
+| `datepicker.js` | Calendar, Date Picker |
+| `tooltip.js` | Tooltip, Sidebar (collapsed labels) |
+| `collapse.js` | Collapsible |
+| `tab.js` | Tabs |
+| `toast.js` | Toast |
+| `button.js` | Toggle, Code Block (copy state) |
+| `toggler.js` | Sidebar (collapse to icons) |
+| `otp-input.js` | Input OTP |
+| `range.js` | Slider |
+| `carousel.js` | Carousel |
+
+Popover and Hover Card use the browser's `popover` attribute and CSS, and need no JavaScript. `menu.js`, `tooltip.js` and `popover.js` need `@floating-ui/dom`, and `datepicker.js` needs `vanilla-calendar-pro`: install them next to Bootstrap. The bundle includes both.
+
+## Serve it well
+
+- Use the `.min.css` and `.min.js` files, and let your server or CDN compress them.
+- Pin exact versions in CDN URLs. jsDelivr caches a pinned URL for a long time.
+- Load Bootstrap's JavaScript with `type="module"`: modules are deferred, so they never block the first paint.
+
+<BootstrapRef />

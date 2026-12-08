@@ -5,7 +5,7 @@
   "title": "Sidebar 14",
   "description": "A sidebar on the right.",
   "categories": ["sidebar", "dashboard"],
-  "registryDependencies": ["sidebar", "breadcrumb"],
+  "registryDependencies": ["sidebar", "breadcrumb", "grid"],
   "dependencies": [],
   "meta": { "iframeHeight": "800px", "shadcn": "sidebar-14" },
   "files": [

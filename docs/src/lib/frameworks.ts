@@ -70,6 +70,14 @@ const COMPONENTS: Record<string, ComponentInfo> = {
   CardAction: { module: "card", angular: { element: "sb-card-action" }, angularImport: "SbCardAction" },
   CardContent: { module: "card", angular: { element: "sb-card-content" }, angularImport: "SbCardContent" },
   CardFooter: { module: "card", angular: { element: "sb-card-footer" }, angularImport: "SbCardFooter" },
+  Container: { module: "grid", angular: { directive: "sbContainer" }, angularImport: "SbContainer" },
+  Row: { module: "grid", angular: { directive: "sbRow" }, angularImport: "SbRow" },
+  Col: { module: "grid", angular: { directive: "sbCol" }, angularImport: "SbCol" },
+  CardSubtitle: { module: "card", angular: { element: "sb-card-subtitle" }, angularImport: "SbCardSubtitle" },
+  CardText: { module: "card", angular: { directive: "sbCardText" }, angularImport: "SbCardText" },
+  CardImage: { module: "card", angular: { directive: "sbCardImage" }, angularImport: "SbCardImage" },
+  CardImageOverlay: { module: "card", angular: { element: "sb-card-image-overlay" }, angularImport: "SbCardImageOverlay" },
+  CardGroup: { module: "card", angular: { element: "sb-card-group" }, angularImport: "SbCardGroup" },
   Alert: { module: "alert", angular: { element: "sb-alert" }, angularImport: "SbAlert" },
   AlertTitle: { module: "alert", angular: { element: "sb-alert-title" }, angularImport: "SbAlertTitle" },
   AlertDescription: { module: "alert", angular: { element: "sb-alert-description" }, angularImport: "SbAlertDescription" },
@@ -273,6 +281,17 @@ const RULES: Rule[] = [
     consume: ["btn", "btn-outline", "btn-icon", "btn-sm"], drop: ["type", "data-bs-target", "data-bs-slide", "disabled"] },
   { comp: "CarouselPlayPause", module: "carousel", cls: "carousel-play-pause", tag: "button", angular: dir_("sbCarouselPlayPause"), noChildren: true,
     consume: ["btn", "btn-outline", "btn-icon", "btn-sm", "carousel-control-play-pause", "paused"], drop: ["type", "data-bs-target", "data-bs-play-label", "data-bs-pause-label", "aria-label"] },
+  // Nav Overflow (before Navbar: a nav overflow can sit in a navbar; the root is matched in map())
+  { comp: "NavOverflowItem", module: "nav-overflow", cls: "nav-item", tag: "li", inside: "nav-overflow", angular: dir_("sbNavOverflowItem"), bools: { "nav-overflow-keep": "keep" } },
+  { comp: "NavOverflowLink", module: "nav-overflow", cls: "nav-link", tag: "a", inside: "nav-overflow", angular: dir_("sbNavOverflowLink"), bools: { active: "active" }, drop: ["aria-current"] },
+  // Navbar (the root, toggle and drawer are matched in map())
+  { comp: "NavbarBrand", module: "navbar", cls: "navbar-brand", tag: "a", angular: dir_("sbNavbarBrand") },
+  { comp: "NavbarNav", module: "navbar", cls: "navbar-nav", tag: "ul", angular: dir_("sbNavbarNav"), consume: ["nav"] },
+  { comp: "NavbarItem", module: "navbar", cls: "nav-item", tag: "li", within: "navbar-nav", angular: dir_("sbNavbarItem") },
+  { comp: "NavbarLink", module: "navbar", cls: "nav-link", tag: "a", inside: "navbar-nav", angular: dir_("sbNavbarLink"), bools: { active: "active" }, drop: ["aria-current"] },
+  { comp: "NavbarActions", module: "navbar", cls: "navbar-actions", angular: el_("sb-navbar-actions") },
+  // Scrollspy (the root and links are matched in map())
+  { comp: "ScrollspyTitle", module: "scrollspy", cls: "scrollspy-title", tag: "p", angular: dir_("sbScrollspyTitle") },
   // Navigation Menu (the trigger and links are matched in map())
   { comp: "NavigationMenu", module: "navigation-menu", cls: "navigation-menu", tag: "nav", angular: dir_("sbNavigationMenu") },
   { comp: "NavigationMenuList", module: "navigation-menu", cls: "navigation-menu-list", tag: "ul", angular: dir_("sbNavigationMenuList"), consume: ["nav"] },
@@ -391,6 +410,13 @@ const RULES: Rule[] = [
     consume: ["btn", "btn-solid", "btn-outline", "btn-text", "theme-primary"], asChildTags: ["a"], ngDirective: "sbQuestionnaireNext" },
   { comp: "QuestionnaireSubmit", module: "questionnaire", cls: "questionnaire-submit", tag: "button", angular: dir_("sbQuestionnaireSubmit"),
     consume: ["btn", "btn-solid", "btn-outline", "btn-text", "theme-primary"], asChildTags: ["a"], ngDirective: "sbQuestionnaireSubmit" },
+  // Floating Label (the <label> stays plain; the control maps to Input / Textarea / NativeSelect)
+  { comp: "FloatingLabel", module: "floating-label", cls: "form-floating", angular: el_("sb-floating-label"), bools: { "form-floating-always": "alwaysFloat" } },
+  // Password Strength (the meter is matched in mapComposite: level and options come from data-bs-*)
+  { comp: "PasswordStrengthText", module: "password-strength", cls: "strength-text", angular: el_("sb-password-strength-text"), drop: ["aria-live"], noChildren: true },
+  // Stepper (root, items and indicators are matched in mapComposite)
+  { comp: "StepperTitle", module: "stepper", cls: "stepper-title", angular: el_("sb-stepper-title") },
+  { comp: "StepperDescription", module: "stepper", cls: "stepper-description", tag: "p", angular: el_("sb-stepper-description") },
   // Trace (collapsible roots are matched in mapComposite)
   { comp: "Trace", module: "trace", cls: "trace", angular: el_("sb-trace") },
   { comp: "TraceIcon", module: "trace", cls: "trace-icon", tag: "span", angular: el_("sb-trace-icon"), drop: ["aria-hidden"] },
@@ -414,6 +440,10 @@ const helper = (name: string, module: string) => reg(name, module, { plain: true
 
 reg("CodeBlockContent", "code-block", dir_("sbCodeBlockContent"));
 reg("CodeBlockCopyButton", "code-block", dir_("sbCodeBlockCopyButton"));
+reg("PasswordStrength", "password-strength", el_("sb-password-strength"));
+reg("Stepper", "stepper", dir_("sbStepper"));
+reg("StepperItem", "stepper", dir_("sbStepperItem"));
+reg("StepperIndicator", "stepper", el_("sb-stepper-indicator"));
 reg("Accordion", "accordion", dir_("sbAccordion"));
 reg("AccordionItem", "accordion", dir_("sbAccordionItem"));
 reg("AccordionTrigger", "accordion", dir_("sbAccordionTrigger"));
@@ -517,6 +547,14 @@ function findUp(el: El, pred: (p: El) => boolean): El | null {
   for (let p = PARENT.get(el); p; p = PARENT.get(p)) if (pred(p)) return p;
   return null;
 }
+
+// Navbar, Nav Overflow, Scrollspy
+reg("Navbar", "navbar", dir_("sbNavbar"));
+reg("NavbarToggle", "navbar", dir_("sbNavbarToggle"));
+reg("NavbarContent", "navbar", dir_("sbNavbarContent"));
+reg("NavOverflow", "nav-overflow", el_("sb-nav-overflow"));
+reg("Scrollspy", "scrollspy", dir_("sbScrollspy"));
+reg("ScrollspyLink", "scrollspy", dir_("sbScrollspyLink"));
 
 // Tabs, Sidebar
 reg("Tabs", "tabs", el_("sb-tabs"));
@@ -729,6 +767,65 @@ function map(el: El, parent: El | null = null): Mapped | null {
     });
   }
 
+  // Close Button: Bootstrap's .btn-close (the icon is CSS). Dialog / Sheet / Command close X's are
+  // dropped by their content components before they get here. aria-label="Close" is the default.
+  if (el.tag === "button" && has("btn-close")) {
+    reg("CloseButton", "close-button", dir_("sbCloseButton"));
+    return base("CloseButton", ["btn-close", "btn-close-sm"], {
+      props: has("btn-close-sm") ? [["size", "sm"]] : [],
+      attrs: without(el.attrs, "type", ...(attr(el, "aria-label") === "Close" ? ["aria-label"] : [])),
+      children: [],
+    });
+  }
+  // Chip: a <span>, a link (asChild / as="a"), an action <button> (asChild / as="button"), or a
+  // selectable <button aria-pressed> (defaultPressed; Angular [pressed]).
+  if ((el.tag === "span" || el.tag === "a" || el.tag === "button") && has("chip")) {
+    reg("Chip", "chip", dir_("sbChip"));
+    const pressed = attr(el, "aria-pressed");
+    const selectable = el.tag === "button" && (pressed === "true" || pressed === "false");
+    return base("Chip", ["chip", "chip-outline"], {
+      props: has("chip-outline") ? [["variant", "outline"]] : [],
+      attrs: without(el.attrs, ...(selectable ? ["type", "aria-pressed"] : [])),
+      bools: selectable && pressed === "true" ? ["defaultPressed"] : [],
+      exprProps: selectable && pressed === "false" ? [["defaultPressed", "false"]] : [],
+      asChild: el.tag === "a" || (el.tag === "button" && !selectable),
+      ng: { exprProps: selectable && pressed === "false" ? [["pressed", "false"]] : [] },
+    });
+  }
+  // aria-label="Remove" is ChipRemove's default; the X is built in.
+  if (el.tag === "button" && has("chip-dismiss")) {
+    reg("ChipRemove", "chip", dir_("sbChipRemove"));
+    return base("ChipRemove", ["chip-dismiss"], {
+      attrs: without(el.attrs, "type", ...(attr(el, "aria-label") === "Remove" ? ["aria-label"] : [])),
+      children: [],
+    });
+  }
+  // List Group: a <ul> (an <ol> when numbered); any other element (div, nav) is asChild / as.
+  if (has("list-group")) {
+    reg("ListGroup", "list-group", dir_("sbListGroup"));
+    const numbered = has("list-group-numbered");
+    const props: [string, string][] = [];
+    if (has("list-group-flush")) props.push(["variant", "flush"]);
+    if (has("list-group-horizontal")) props.push(["orientation", "horizontal"]);
+    return base("ListGroup", ["list-group", "list-group-flush", "list-group-numbered", "list-group-horizontal"], {
+      props,
+      bools: numbered ? ["numbered"] : [],
+      asChild: el.tag !== (numbered ? "ol" : "ul"),
+    });
+  }
+  // List Group items: an <li>; <a>, <button>, <label> (actions) and <div> are asChild / as. The
+  // component adds .list-group-item-action, aria-current="true" (active) and the disabled state.
+  if (has("list-group-item")) {
+    reg("ListGroupItem", "list-group", dir_("sbListGroupItem"));
+    const isButton = el.tag === "button";
+    const disabled = has("disabled") || (isButton && hasAttr(el, "disabled")) || attr(el, "aria-disabled") === "true";
+    return base("ListGroupItem", ["list-group-item", "list-group-item-action", "active", "disabled"], {
+      attrs: without(el.attrs, "aria-disabled", ...(isButton ? ["disabled"] : []), ...(attr(el, "aria-current") === "true" ? ["aria-current"] : [])),
+      bools: [...(has("active") ? ["active"] : []), ...(disabled ? ["disabled"] : [])],
+      asChild: el.tag !== "li",
+    });
+  }
+
   // Toggle: a pressed-state button (before Button, which also matches .btn).
   if (el.tag === "button" && has("toggle")) {
     const props: [string, string][] = [];
@@ -904,9 +1001,26 @@ function map(el: El, parent: El | null = null): Mapped | null {
       asChild: el.tag === "a",
     });
   }
+  // Card: size, variant and orientation are classes on .card; an image's position is its class.
+  if (has("card")) {
+    const props: [string, string][] = [];
+    if (has("card-sm")) props.push(["size", "sm"]);
+    if (has("card-subtle")) props.push(["variant", "subtle"]);
+    else if (has("card-translucent")) props.push(["variant", "translucent"]);
+    if (has("card-row")) props.push(["orientation", "horizontal"]);
+    return base("Card", ["card", "card-sm", "card-subtle", "card-translucent", "card-row"], { props });
+  }
+  if (el.tag === "img") {
+    for (const position of ["top", "bottom", "start", "end"]) {
+      if (has(`card-img-${position}`)) return base("CardImage", [`card-img-${position}`], { props: [["position", position]] });
+    }
+    if (has("card-img")) return base("CardImage", ["card-img"]);
+  }
+  if (el.tag === "p" && has("card-text")) return base("CardText", ["card-text"]);
   const simple: [string, string][] = [
-    ["card", "Card"], ["card-header", "CardHeader"], ["card-title", "CardTitle"], ["card-description", "CardDescription"],
-    ["card-action", "CardAction"], ["card-body", "CardContent"], ["card-footer", "CardFooter"],
+    ["card-header", "CardHeader"], ["card-title", "CardTitle"], ["card-description", "CardDescription"],
+    ["card-subtitle", "CardSubtitle"], ["card-action", "CardAction"], ["card-body", "CardContent"], ["card-footer", "CardFooter"],
+    ["card-img-overlay", "CardImageOverlay"], ["card-group", "CardGroup"],
     ["alert-title", "AlertTitle"], ["alert-heading", "AlertTitle"], ["alert-description", "AlertDescription"],
   ];
   for (const [c, comp] of simple) if (has(c)) return base(comp, [c]);
@@ -933,6 +1047,74 @@ function map(el: El, parent: El | null = null): Mapped | null {
         children: [],
       });
     }
+  }
+  // Last, so an element that is a component and a column stays that component with its classes.
+  return mapGrid(el, parent, cls, base);
+}
+
+// ---------------------------------------------------------------------------
+// Grid: <Container>, <Row> and <Col>. Their props are Bootstrap's grid classes read back.
+// ---------------------------------------------------------------------------
+
+const GRID_BP = "(?:(sm|md|lg|xl|2xl):)?";
+/** Bootstrap's 2xl is the `xxl` prop: a prop's name can't start with a digit. */
+const gridKey = (bp: string) => (bp === "2xl" ? "xxl" : bp);
+
+/** Reads `name-N` and `bp:name-N` classes into one prop: `4`, `auto` or `{ base: 1, md: 2 }`. */
+function gridProp(cls: string[], name: string, prop: string, out: Pick<Mapped, "props"> & { exprProps: [string, string][]; consumed: string[] }) {
+  const re = new RegExp(`^${GRID_BP}${name}-(\\d+|auto)$`);
+  const entries: [string, string][] = [];
+  for (const c of cls) {
+    const m = c.match(re);
+    if (!m) continue;
+    entries.push([m[1] ? gridKey(m[1]) : "base", m[2]]);
+    out.consumed.push(c);
+  }
+  if (!entries.length) return;
+  const literal = (v: string) => (/^\d+$/.test(v) ? v : `'${v}'`);
+  if (entries.length > 1 || entries[0][0] !== "base") out.exprProps.push([prop, `{ ${entries.map(([k, v]) => `${k}: ${literal(v)}`).join(", ")} }`]);
+  else if (/^\d+$/.test(entries[0][1])) out.exprProps.push([prop, entries[0][1]]);
+  else out.props.push([prop, entries[0][1]]);
+}
+
+function mapGrid(el: El, parent: El | null, cls: string[], base: MapContext["base"]): Mapped | null {
+  // Any element can be a row, a column or a container: React wraps it with asChild, Vue takes `as`.
+  const asChild = el.tag !== "div";
+  const out = { props: [] as [string, string][], exprProps: [] as [string, string][], bools: [] as string[], consumed: [] as string[] };
+
+  if (cls.includes("row")) {
+    out.consumed.push("row");
+    for (const [name, prop] of [["row-cols", "cols"], ["g", "gutter"], ["gx", "gutterX"], ["gy", "gutterY"]]) gridProp(cls, name, prop, out);
+    return base("Row", out.consumed, { props: out.props, exprProps: out.exprProps, asChild });
+  }
+
+  if (parent && classesOf(parent).includes("row")) {
+    const re = new RegExp(`^${GRID_BP}col(?:-(\\d+|auto))?$`);
+    const widths = cls.flatMap((c) => {
+      const m = c.match(re);
+      return m ? [{ c, key: m[1] ? gridKey(m[1]) : "span", value: m[2] as string | undefined }] : [];
+    });
+    if (widths.length) {
+      for (const { c, key, value } of widths) {
+        out.consumed.push(c);
+        // A bare .col is what <Col> renders with no width; beside other widths it is `span`.
+        if (!value) { if (key !== "span" || widths.length > 1) out.bools.push(key); }
+        else if (value === "auto") out.props.push([key, "auto"]);
+        else out.exprProps.push([key, value]);
+      }
+      gridProp(cls, "offset", "offset", out);
+      return base("Col", out.consumed, { props: out.props, exprProps: out.exprProps, bools: out.bools, asChild });
+    }
+  }
+
+  const container = cls.find((c) => new RegExp(`^(?:container|container-fluid|${GRID_BP.slice(0, -1)}container)$`).test(c));
+  if (container) {
+    const bp = container.includes(":") ? container.split(":")[0] : null;
+    return base("Container", [container], {
+      props: bp ? [["fluid", gridKey(bp)]] : [],
+      bools: container === "container-fluid" ? ["fluid"] : [],
+      asChild,
+    });
   }
   return null;
 }
@@ -1201,6 +1383,51 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     });
   }
 
+  // ----- Password Strength (Bootstrap Strength): segments are built in; a set level is a fixed value ---
+  if ((has("strength") || has("strength-bar")) && hasAttr(el, "data-bs-strength")) {
+    const level = attr(el, "data-bs-strength");
+    const input = attr(el, "data-bs-input");
+    const minLength = attr(el, "data-bs-min-length");
+    const props: [string, string][] = [];
+    if (has("strength-bar")) props.push(["variant", "bar"]);
+    if (level) props.push(["value", level]);
+    if (input) props.push(["input", input]);
+    return base("PasswordStrength", ["strength", "strength-bar"], {
+      props,
+      exprProps: minLength ? [["minLength", minLength]] : [],
+      attrs: without(el.attrs, "data-bs-strength", "data-bs-input", "data-bs-min-length"),
+      children: [],
+    });
+  }
+
+  // ----- Stepper: value = the .active run (+1 when the last step is complete); steps by position ----
+  if (tag === "ol" && has("stepper")) {
+    const items = childEls(el).filter((c) => classesOf(c).includes("stepper-item"));
+    const reached = items.filter((c) => classesOf(c).includes("active")).length;
+    const last = items[items.length - 1];
+    const allDone = reached > 0 && reached === items.length && last && attr(last, "data-state") === "complete";
+    return base("Stepper", ["stepper", "stepper-horizontal"], {
+      props: has("stepper-horizontal") ? [["orientation", "horizontal"]] : [],
+      exprProps: reached ? [["value", String(allDone ? reached + 1 : reached)]] : [],
+    });
+  }
+  if (tag === "li" && has("stepper-item")) {
+    const index = parent ? childEls(parent).filter((c) => classesOf(c).includes("stepper-item")).indexOf(el) : 0;
+    return base("StepperItem", ["stepper-item", "active"], {
+      exprProps: [["step", String(index + 1)]],
+      attrs: without(el.attrs, "data-state", "aria-current"),
+    });
+  }
+  if (has("stepper-indicator")) {
+    // The number and the check icon are built in; anything else (a custom icon) stays.
+    const builtIn = el.children.every((n) =>
+      n.type === "text"
+        ? /^\s*\d*\s*$/.test(n.value)
+        : isEl(n) && n.tag === "svg" && findAll(n.children, (p) => p.tag === "path" && attr(p, "d") === "M20 6 9 17l-5-5").length > 0,
+    );
+    return base("StepperIndicator", ["stepper-indicator"], { attrs: without(el.attrs, "aria-hidden"), children: builtIn ? [] : el.children });
+  }
+
   // ----- Select / Combobox (Bootstrap's combobox: .menu / .menu-item options) -------------
   if (tag === "div" && has("select")) {
     const fam = selectFamily(el);
@@ -1409,6 +1636,85 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     });
   }
 
+  // ----- Navbar -----------------------------------------------------------------------------
+  // The .container-fluid inside is built into <Navbar>: its content moves up one level.
+  if (tag === "nav" && has("navbar")) {
+    const container = childEls(el).find((c) => classesOf(c).includes("container-fluid"));
+    const bp = cls.find((c) => /^(sm|md|lg|xl|2xl):navbar-expand$/.test(c));
+    const expand = has("navbar-expand") ? "always" : bp ? bp.split(":")[0] : "never";
+    return base("Navbar", ["navbar", "navbar-expand", "navbar-sticky", ...(bp ? [bp] : [])], {
+      props: expand === "md" ? [] : [["expand", expand]],
+      bools: has("navbar-sticky") ? ["sticky"] : [],
+      children: container ? container.children : el.children,
+      rawChildren: container ? (fw, used) => serialize(container.children, fw, used, container).replace(/\n {2}/g, "\n") : undefined,
+    });
+  }
+  // The menu icon, drawer target and label are built in.
+  if (tag === "button" && has("navbar-toggler")) {
+    return base("NavbarToggle", ["btn", "btn-text", "btn-icon", "navbar-toggler"], {
+      attrs: without(el.attrs, "type", "data-bs-toggle", "data-bs-target", "aria-controls", "aria-haspopup", "aria-label"),
+      children: [],
+    });
+  }
+  // The drawer header (its title becomes `heading`), body wrapper and close X are built in.
+  if (tag === "dialog" && has("navbar-content")) {
+    const body = childEls(el).find((c) => classesOf(c).includes("drawer-body"));
+    const title = findAll(el.children, (c) => classesOf(c).includes("drawer-title"))[0];
+    const heading = title ? decode(title.children.map((n) => (n.type === "text" ? n.value : "")).join("").trim()) : "Menu";
+    const props: [string, string][] = [];
+    if (has("drawer-end")) props.push(["side", "right"]);
+    if (heading !== "Menu") props.push(["heading", heading]);
+    return base("NavbarContent", ["drawer", "drawer-start", "drawer-end", "navbar-content"], {
+      props,
+      attrs: without(el.attrs, "id", "aria-labelledby"),
+      children: body ? body.children : [],
+      rawChildren: body ? (fw, used) => serialize(body.children, fw, used, body).replace(/\n {2}/g, "\n") : undefined,
+    });
+  }
+
+  // ----- Nav Overflow -------------------------------------------------------------------------
+  // The <ul class="nav"> and the More item are built in; the toggle's text becomes moreLabel.
+  if (has("nav-overflow")) {
+    const list = childEls(el).find((c) => classesOf(c).includes("nav"));
+    const isMore = (c: El) => classesOf(c).includes("nav-overflow-item");
+    const more = list ? childEls(list).find(isMore) : undefined;
+    const toggle = more ? childEls(more).find((c) => classesOf(c).includes("nav-overflow-toggle")) : undefined;
+    const label = toggle ? decode(toggle.children.map((n) => (n.type === "text" ? n.value : "")).join("").trim()) : "More";
+    const threshold = attr(el, "data-bs-threshold");
+    const below = attr(el, "data-bs-collapse-below");
+    const items = list ? dropChildren(list.children, isMore) : el.children;
+    return base("NavOverflow", ["nav-overflow"], {
+      props: [...(label && label !== "More" ? [["moreLabel", label] as [string, string]] : []), ...(below ? [["collapseBelow", below] as [string, string]] : [])],
+      exprProps: threshold ? [["threshold", threshold]] : [],
+      attrs: without(el.attrs, "data-bs-toggle", "data-bs-threshold", "data-bs-collapse-below"),
+      children: items,
+      rawChildren: list ? (fw, used) => serialize(items, fw, used, list).replace(/\n {2}/g, "\n") : undefined,
+    });
+  }
+
+  // ----- Scrollspy ----------------------------------------------------------------------------
+  // The element that scrolls (data-bs-spy="scroll", data-bs-target="#this-nav") becomes `container`.
+  // The nav keeps its id, so Bootstrap's data API and the component share one ScrollSpy.
+  if (tag === "nav" && has("scrollspy")) {
+    const id = attr(el, "id");
+    let top: El = el;
+    for (let p = PARENT.get(el); p; p = PARENT.get(p)) top = p;
+    const spied = id ? findAll([top], (c) => attr(c, "data-bs-spy") === "scroll" && attr(c, "data-bs-target") === `#${id}`)[0] : undefined;
+    const container = spied ? attr(spied, "id") : null;
+    const topMargin = spied ? attr(spied, "data-bs-top-margin") : null;
+    return base("Scrollspy", ["nav", "scrollspy"], {
+      props: [...(container ? [["container", `#${container}`] as [string, string]] : []), ...(topMargin ? [["topMargin", topMargin] as [string, string]] : [])],
+      bools: spied && attr(spied, "data-bs-smooth-scroll") === "true" ? ["smoothScroll"] : [],
+    });
+  }
+  if (tag === "a" && has("scrollspy-link")) {
+    const depth = attr(el, "data-depth");
+    return base("ScrollspyLink", ["nav-link", "scrollspy-link"], {
+      exprProps: depth ? [["depth", depth]] : [],
+      attrs: without(el.attrs, "data-depth"),
+    });
+  }
+
   // ----- Sidebar ----------------------------------------------------------------------------
   if (tag === "dialog" && has("sidebar")) {
     const inner = childEls(el).find((c) => classesOf(c).includes("sidebar-inner"));
@@ -1602,7 +1908,7 @@ function groupOverlays(nodes: Node[]): Node[] {
     const n = nodes[i];
     const toggle = isEl(n) ? attr(n, "data-bs-toggle") : null;
     const target = isEl(n) ? attr(n, "data-bs-target") : null;
-    if (isEl(n) && toggle && OVERLAY_TOGGLES.has(toggle) && target?.startsWith("#")) {
+    if (isEl(n) && toggle && OVERLAY_TOGGLES.has(toggle) && target?.startsWith("#") && !classesOf(n).includes("navbar-toggler")) {
       let j = i + 1;
       while (j < nodes.length && nodes[j].type === "text" && !(nodes[j] as { value: string }).value.trim()) j++;
       const t = nodes[j];

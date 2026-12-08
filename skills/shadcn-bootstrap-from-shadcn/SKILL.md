@@ -102,17 +102,19 @@ So `gap-2` becomes `gap-3`, `p-6` becomes `p-7`, `mt-4` becomes `mt-5`. Larger v
 | `md:flex`, `lg:hidden` | `md:d-flex`, `lg:d-none` (prefix, not `d-md-flex`) |
 | `flex-col`, `flex-wrap`, `flex-1`, `shrink-0` | `flex-column`, `flex-wrap`, `flex-fill`, `flex-shrink-0` |
 | `items-center`, `justify-between` | `align-items-center`, `justify-content-between` |
-| `space-y-4` | `d-flex flex-column gap-5` (or `vstack gap-5`) |
+| `space-y-4`, `space-x-2`, `divide-y` | `space-y-5`, `space-x-3`, `divide-y` (or `d-flex flex-column gap-5`) |
+| `grid-cols-2`, `md:grid-cols-3` | `d-grid grid-cols-2`, `md:grid-cols-3` |
 | `ml-auto`, `pl-2`, `mr-2` | `ms-auto`, `ps-3`, `me-3` (logical start/end) |
 | `w-full`, `h-full`, `w-fit`, `min-w-0` | `w-100`, `h-100`, `w-fit`, `min-w-0` |
 | `text-xs`, `text-sm`, `text-base`, `text-lg` | `text-xs`, `text-sm`, `text-md`, `text-lg` |
 | `font-medium`, `font-semibold`, `font-bold` | `fw-medium`, `fw-semibold`, `fw-bold` |
 | `leading-none`, `truncate`, `text-center`, `uppercase` | `lh-1`, `text-truncate`, `text-center`, `text-uppercase` |
 | `border`, `border-t`, `border-b` | `border`, `border-top`, `border-bottom` |
+| `rounded-md`, `rounded-lg`, `rounded-xl` | `rounded-4`, `rounded-6`, `rounded-7` (they follow `--radius`) |
 | `rounded-full`, `shadow-xs`, `shadow-sm` | `rounded-circle` or `rounded-pill`, `shadow-xs`, `shadow-sm` |
 | `sr-only`, `overflow-hidden`, `relative`, `absolute` | `visually-hidden`, `overflow-hidden`, `position-relative`, `position-absolute` |
 
-Breakpoints are close but not identical: Bootstrap's `sm` is 576px (Tailwind 640px); `md` 768px, `lg` 1024px, `xl` 1280px and `2xl` 1536px match. Bootstrap's `rounded-*` utilities are fixed sizes that don't follow `--radius`; prefer the component classes, which do. Variant-state classes (`hover:`, `focus-visible:`, `data-[state=open]:`, `dark:`) have no utility equivalent: the component CSS already handles those states, so usually drop them.
+Breakpoints are close but not identical: Bootstrap's `sm` is 576px (Tailwind 640px); `md` 768px, `lg` 1024px, `xl` 1280px and `2xl` 1536px match. The bridge points `rounded-1…9` at shadcn's radius scale, so they follow `--radius`. Font sizes from `text-lg` (`fs-lg`) up are fluid in Bootstrap 6, a little larger than Tailwind's on wide screens. Each group has a page with every class and its Tailwind equivalent at /docs/utilities/. Variant-state classes (`hover:`, `focus-visible:`, `data-[state=open]:`, `dark:`) have no utility equivalent: the component CSS already handles those states, so usually drop them.
 
 ---
 
@@ -149,7 +151,7 @@ A class with no match does nothing. Remove it or replace it.
 
 ## Step 7: Verify
 
-1. No `@radix-ui/*`, `class-variance-authority` or Tailwind classes remain (`grep -rnE 'class(Name)?="[^"]*(space-y|text-muted-foreground|bg-primary|justify-between)' src` as a quick check).
+1. No `@radix-ui/*`, `class-variance-authority` or Tailwind classes remain (`grep -rnE 'class(Name)?="[^"]*(text-muted-foreground|bg-primary|items-center|justify-between)' src` as a quick check).
 2. The page looks like the shadcn original side by side, in light and dark mode. Spacing that is one step too tight usually means a Tailwind number was copied unchanged.
 3. Overlays, menus, tabs and selects open, close and respond to the keyboard; if not, Bootstrap's JavaScript isn't loaded on the client.
 4. The build or type-check passes (no imports of components whose catalog `release` is newer than the installed package).

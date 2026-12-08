@@ -1,0 +1,41 @@
+---
+// The coverage table for one section of Bootstrap 6's docs, from lib/bootstrap-coverage.ts:
+// each Bootstrap page, our page that covers it, and how. Used on /docs/bootstrap/:
+// <BootstrapCoverage section="Layout" />. The page writes the section headings itself, so
+// they show in its table of contents.
+import { bootstrapPages, bootstrapUrl, type Coverage } from "../lib/bootstrap-coverage";
+
+interface Props {
+  /** A `section` value from bootstrapPages: "Getting started", "Layout", "Utilities"… */
+  section: string;
+}
+const { section } = Astro.props;
+
+const labels: Record<Coverage, { text: string; cls: string }> = {
+  page: { text: "Own page", cls: "badge" },
+  component: { text: "Component", cls: "badge theme-secondary" },
+  section: { text: "Section", cls: "badge badge-outline" },
+  bootstrap: { text: "Bootstrap's docs", cls: "badge badge-outline" },
+};
+
+const rows = bootstrapPages.filter((b) => b.section === section);
+const ours = (href: string) => {
+  const [path, hash] = href.split("#");
+  const name = path.replace(/^\/docs\/|\/$/g, "") || "docs";
+  return hash ? `${name}#${hash}` : name;
+};
+---
+<div class="docs-table-wrap">
+  <table class="docs-table">
+    <thead><tr><th>Bootstrap 6</th><th>shadcn-bootstrap</th><th>Coverage</th></tr></thead>
+    <tbody>
+      {rows.map((b) => (
+        <tr>
+          <td><a href={bootstrapUrl(b.path)} rel="noopener">{b.group && b.group !== b.title ? `${b.group}: ${b.title}` : b.title}</a></td>
+          <td>{b.href ? <a href={b.href}><code>{ours(b.href)}</code></a> : <span class="fg-3">Bootstrap's page applies as is</span>}</td>
+          <td><span class={labels[b.coverage].cls}>{labels[b.coverage].text}</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,84 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Reboot
+description: Bootstrap's baseline for plain HTML elements, and what the bridge changes in it to match shadcn.
+eyebrow: Content
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+Reboot is Bootstrap's reset: element selectors only, in the `reboot` layer, that give plain HTML a consistent starting point across browsers. shadcn-bootstrap keeps it and changes the values it reads. The bridge points Reboot's variables at shadcn's tokens, so unstyled `<h2>`, `<a>`, `<code>` and `<hr>` already look like a shadcn page.
+
+## What Reboot does
+
+- `box-sizing: border-box` on everything.
+- The page font, size, line height, text color and background on `<body>`, from variables.
+- No top margins: headings, paragraphs and lists only have a bottom margin, so spacing goes one way.
+- Headings at Bootstrap's type scale, in medium weight.
+- Links underlined, with an offset; links without `href` look like text.
+- Monospace for `<code>`, `<kbd>`, `<pre>` and `<samp>`.
+- Form controls inherit the font; `<fieldset>` and `<legend>` lose their default border and padding; `<button>`s get a pointer cursor.
+- `[hidden]` always hides, even on elements that set `display`.
+- `<iframe>` gets `color-scheme: light dark`, so embedded pages can follow your mode.
+- `accent-color` follows the primary color, for native controls Bootstrap doesn't restyle.
+
+## What the bridge changes
+
+| Reboot reads | Bootstrap's value | With shadcn-bootstrap |
+| --- | --- | --- |
+| `--bs-body-font-family` | The system font stack | `--font-sans` (Geist by default) |
+| `--bs-font-mono` | The system monospace stack | `--font-mono` (Geist Mono by default) |
+| `--bs-bg-body`, `--bs-fg-body` | White and near black, inverted in dark mode | `--background`, `--foreground` |
+| `--bs-heading-color` | Inherited | `--foreground` |
+| `--bs-link-color`, `--bs-link-hover-color` | Blue, darker on hover | `--primary` for both |
+| `--bs-link-underline-offset` | `0.2em` | `4px`, as shadcn's `underline-offset-4` |
+| `--bs-code-color` | A lighter gray | `--foreground` |
+| `--bs-hr-border-color`, `--bs-border-color` | Gray | `--border` |
+| `accent-color` (from `--bs-primary-base`) | Blue | `--primary` |
+| `--bs-focus-ring-*` | `3px`, `1px` offset, blue | `3px`, no offset, `--ring` at 50% |
+
+The bridge also turns on font smoothing (`antialiased`) and the font's contextual ligatures on `<body>`, as shadcn does.
+
+export const plain = `<div style="max-width: 32rem">
+  <h2>Plain HTML, no classes</h2>
+  <p>A paragraph with a <a href="#">link</a>, some <code>inline code</code>, <strong>bold</strong> and <small>small</small> text.</p>
+  <ul>
+    <li>Lists keep their bullets</li>
+    <li>and only have a bottom margin</li>
+  </ul>
+  <hr>
+  <p class="mb-0">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search.</p>
+</div>`;
+
+<Example title="Reboot with the bridge" code={plain} minHeight="18rem" />
+
+Fonts are only named, never loaded: load Geist and Geist Mono yourself (the [theming](/docs/theming/#tokens) page explains), or set `--font-sans` and `--font-mono` to fonts your page already has.
+
+## Headings and text
+
+Reboot's heading sizes are Bootstrap's fluid type scale, not shadcn's. For shadcn's typography (the `h1` at `text-4xl` with `tracking-tight`, the lead paragraph, the blockquote with a left border) use the [Typography](/docs/components/typography/) component's classes. For long-form content, wrap it in `.prose`, also on that page.
+
+## Tables
+
+Reboot only resets `<table>` borders and alignment. For shadcn's table, add `.table` (see [Table](/docs/components/table/)); for sorting, filtering and pagination, see [Data Table](/docs/components/data-table/).
+
+## Change a value
+
+Reboot reads variables, so set them like any token. On `:root` they apply to the page; on an element, only inside it:
+
+export const varsCss = `@layer custom {
+  .article {
+    --bs-link-color: var(--foreground);
+    --bs-link-hover-color: var(--primary);
+    --bs-paragraph-margin-bottom: 1.5rem;
+  }
+}`;
+
+export const varsHtml = `<div class="article" style="max-width: 28rem">
+  <p>Links in this article are the text color until you hover <a href="#">this one</a>.</p>
+  <p class="mb-0">Paragraphs are further apart.</p>
+</div>`;
+
+<Example title="Reboot variables on one element" css={varsCss} code={varsHtml} minHeight="9rem" />
+
+<BootstrapRef />

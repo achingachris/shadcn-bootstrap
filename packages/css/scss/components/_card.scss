@@ -1,83 +1,208 @@
-// Card: shadcn's card anatomy on Bootstrap 6's .card.
+// Card: Bootstrap 6's .card with every part it documents, and shadcn/ui's card on top of it.
 //
-//   .card
-//     .card-header   > .card-title, .card-description, optional .card-action
-//     .card-body     (shadcn CardContent)
-//     .card-footer
+//   .card                          no padding of its own; + .card-sm, + .card-row (sideways)
+//     img.card-img-top             flush image cap (.card-img-bottom, .card-img-start, .card-img-end)
+//     .card-header                 Bootstrap's cap: a muted strip with a rule below it
+//     .card-header > .card-title, .card-description, .card-action
+//                                  shadcn/ui's header: no fill, no rule
+//     .card-body                   the padded part (shadcn CardContent)
+//       .card-title, .card-subtitle, .card-text, img.card-img
+//     ul.list-group.list-group-flush
+//     .card-footer                 a cap under Bootstrap's parts, plain under shadcn/ui's header
+//   .card-img-overlay              content over an img.card-img
+//   .card-subtle, .card-translucent, .theme-*   variants
+//   .contains-inline > .card-group > .card      cards joined in a row
+//
+// The layout is Bootstrap's: stacked parts draw a rule between them, caps and images follow
+// the card's radius, themes color the border and caps. A header that holds a .card-title or a
+// .card-description is shadcn/ui's header instead: it and the card's footer lose the fill and
+// the rule (.border-bottom and .border-top bring a rule back), and the spacing is shadcn/ui's.
+// One variable sets every inset, as shadcn/ui's --card-spacing does: --sb-card-spacing.
 @layer custom {
   .card {
+    --sb-card-spacing: 1.5rem;
     --bs-card-bg: var(--card);
     --bs-card-color: var(--card-foreground);
+    --bs-card-subtitle-color: var(--muted-foreground);
     --bs-card-border-color: var(--border);
     --bs-card-border-radius: var(--bs-radius-7);
-    --bs-card-cap-bg: transparent;
-    --bs-card-cap-color: inherit;
-    --bs-card-spacer-x: 1.5rem;
-    --bs-card-spacer-y: 0;
-    --bs-card-cap-padding-x: 1.5rem;
-    --bs-card-cap-padding-y: 0;
-    --bs-card-body-gap: 0.75rem;
+    --bs-card-box-shadow: var(--bs-box-shadow-sm);
+    --bs-card-spacer-x: var(--sb-card-spacing);
+    --bs-card-spacer-y: var(--sb-card-spacing);
+    --bs-card-cap-padding-x: var(--sb-card-spacing);
+    --bs-card-cap-padding-y: calc(var(--sb-card-spacing) * 0.5);
+    --bs-card-cap-bg: color-mix(in oklab, var(--muted) 50%, var(--bs-card-bg));
 
-    gap: 1.5rem;
-    padding-block: 1.5rem;
     color: var(--card-foreground);
-    box-shadow: var(--bs-box-shadow-sm);
+  }
 
-    // shadcn separates sections with gap, not rules.
-    > :is(.card-img-top, .card-img-bottom, .card-body, .list-group) + :is(.card-body, .card-img-bottom, .list-group) {
-      border-block-start: 0;
+  // shadcn/ui's size="sm".
+  .card-sm {
+    --sb-card-spacing: 1rem;
+
+    .card-title {
+      font-size: 0.875rem;
     }
   }
+
+  // A plain image on the card's edge follows its corners, as shadcn/ui's does.
+  .card:not(.card-row) > img:first-child {
+    border-start-start-radius: var(--bs-card-inner-border-radius);
+    border-start-end-radius: var(--bs-card-inner-border-radius);
+  }
+
+  .card:not(.card-row) > img:last-child {
+    border-end-start-radius: var(--bs-card-inner-border-radius);
+    border-end-end-radius: var(--bs-card-inner-border-radius);
+  }
+
+  //
+  // Bootstrap's caps
+  //
 
   .card-header {
-    display: grid;
-    grid-auto-rows: min-content;
-    grid-template-rows: auto auto;
-    gap: 0.375rem;
-    align-items: start;
-    background-color: transparent;
-    border-bottom: 0;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
 
     &:has(> .card-action) {
+      display: grid;
+      grid-template-rows: auto auto;
       grid-template-columns: 1fr auto;
+      grid-auto-rows: min-content;
+      align-items: start;
     }
-
-    // Opt-in divider via Bootstrap's .border-bottom utility, like shadcn's `border-b`.
-    &.border-bottom {
-      padding-bottom: 1.5rem;
-    }
-  }
-
-  .card-title {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1;
-  }
-
-  .card-description,
-  .card-subtitle {
-    margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    color: var(--muted-foreground);
   }
 
   .card-action {
     grid-row: 1 / span 2;
     grid-column: 2;
-    place-self: start end;
+    place-self: center end;
   }
 
   .card-footer {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     align-items: center;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+
+    &:where(.text-center, .text-center > *) {
+      justify-content: center;
+    }
+
+    &:where(.text-end, .text-end > *) {
+      justify-content: flex-end;
+    }
+  }
+
+  //
+  // shadcn/ui's header and footer
+  //
+
+  .card-header:has(> .card-title, > .card-description) {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-auto-rows: min-content;
+    gap: 0.375rem;
+    align-items: start;
+    padding: var(--bs-card-spacer-y) var(--bs-card-spacer-x);
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+    background-color: transparent;
+    border-bottom: 0;
+
+    // The content's own inset is the space under the header.
+    &:has(+ .card-body):not(.border-bottom) {
+      padding-bottom: 0;
+    }
+
+    > .card-action {
+      place-self: start end;
+    }
+  }
+
+  .card:has(> .card-header > :is(.card-title, .card-description)) > .card-footer {
+    padding: var(--bs-card-spacer-y) var(--bs-card-spacer-x);
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
     background-color: transparent;
     border-top: 0;
+  }
 
-    &.border-top {
-      padding-top: 1.5rem;
+  // After content, the content's inset is the space above the footer. After the header, the header's is.
+  .card:has(> .card-header > :is(.card-title, .card-description)) > :is(.card-body, .card-header) + .card-footer:not(.border-top) {
+    padding-top: 0;
+  }
+
+  //
+  // Text
+  //
+
+  .card-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .card-description,
+  .card-subtitle {
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.25rem;
+    color: var(--bs-card-subtitle-color);
+  }
+
+  .card-description {
+    margin-top: 0;
+  }
+
+  // Bootstrap 5's paragraph hook: the last one drops its margin so the body's inset holds.
+  .card-text:last-child {
+    margin-bottom: 0;
+  }
+
+  //
+  // Images
+  //
+
+  .card-img {
+    border-radius: calc(var(--bs-card-border-radius) - 0.375rem);
+    outline-color: var(--bs-card-border-color);
+  }
+
+  // An image under a .card-img-overlay fills the card.
+  .card > .card-img {
+    border-radius: var(--bs-card-inner-border-radius);
+    outline: 0;
+  }
+
+  // Bootstrap's overlay only positions its content. A scrim keeps the text readable on any image.
+  .card-img-overlay {
+    --sb-card-img-overlay-bg: rgb(0 0 0 / 45%);
+    --sb-card-img-overlay-color: #fff;
+    --bs-card-subtitle-color: inherit;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--bs-card-body-gap);
+    color: var(--sb-card-img-overlay-color);
+    background-color: var(--sb-card-img-overlay-bg);
+
+    > * {
+      margin-block: 0;
+      color: inherit;
     }
+  }
+
+  .nav.card-header-tabs {
+    margin-inline: calc(-0.5 * var(--bs-card-cap-padding-x));
   }
 }

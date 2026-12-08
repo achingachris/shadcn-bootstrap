@@ -1,0 +1,74 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Sizing
+description: Width and height utilities, and what to use for Tailwind's fixed sizes that Bootstrap doesn't have.
+eyebrow: Utilities
+---
+import Example from "../../../components/Example.astro";
+import UtilityTable from "../../../components/UtilityTable.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+export const widthDemo = `<div class="card w-100" style="max-width: 24rem">
+  <div class="card-header">
+    <h3 class="card-title">Storage</h3>
+    <p class="card-description">You've used 75% of your plan.</p>
+  </div>
+  <div class="card-body d-grid gap-4">
+    <div class="bg-2 rounded-pill overflow-hidden" style="height: 0.5rem">
+      <div class="bg-primary h-100 w-75"></div>
+    </div>
+    <button type="button" class="btn btn-solid theme-primary w-100">Upgrade plan</button>
+    <button type="button" class="btn btn-outline w-fit">Manage storage</button>
+  </div>
+</div>`;
+
+export const heightDemo = `<div class="d-flex gap-4 w-100" style="height: 12rem; max-width: 30rem">
+  <aside class="border rounded-7 p-4 h-100 text-sm fg-3" style="width: 9rem">Sidebar, <code>h-100</code></aside>
+  <div class="d-flex flex-column gap-4 flex-fill">
+    <div class="border rounded-7 p-4 h-50 text-sm fg-3">Top half, <code>h-50</code></div>
+    <div class="border rounded-7 p-4 flex-fill text-sm fg-3">The rest, <code>flex-fill</code></div>
+  </div>
+</div>`;
+
+export const widthTw = {
+  ...Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`w-${i + 1}`, `w-${(i + 1) * 4}`])),
+  "w-25": "w-1/4", "w-50": "w-1/2", "w-75": "w-3/4", "w-100": "w-full", "w-auto": "w-auto", "w-min": "w-min", "w-max": "w-max", "w-fit": "w-fit",
+  "max-w-100": "max-w-full", "min-w-0": "min-w-0", "min-w-100": "min-w-full", "vw-100": "w-screen", "min-vw-100": "min-w-screen", "dvw-100": "w-dvw",
+};
+
+export const heightTw = {
+  "h-25": "h-1/4", "h-50": "h-1/2", "h-75": "h-3/4", "h-100": "h-full", "h-auto": "h-auto", "h-min": "h-min", "h-max": "h-max", "h-fit": "h-fit",
+  "max-h-100": "max-h-full", "min-h-0": "min-h-0", "min-h-100": "min-h-full", "vh-100": "h-screen", "min-vh-100": "min-h-screen", "dvh-100": "h-dvh", "min-dvh-100": "min-h-dvh",
+};
+
+Bootstrap 6 sizes elements in percentages, intrinsic keywords and viewport units. Fixed widths come in whole rems (`w-4` is 4rem), and there are no fixed heights. Sizing utilities have no responsive versions.
+
+## Width
+
+`w-100` fills the parent, like Tailwind's `w-full`; `w-25` to `w-75` take a share of it. `w-fit` shrinks to the content. `w-1` to `w-12` are 1rem to 12rem, so Bootstrap's `w-4` is Tailwind's `w-16`: multiply by four.
+
+<Example title="A full-width action and a usage bar" code={widthDemo} frameworks minHeight="16rem" />
+
+<UtilityTable match="^(w|max-w|min-w|vw|min-vw|dvw|min-dvw)-" tailwind={widthTw} limit={30} />
+
+`min-w-0` matters in flex rows: without it a flex item can't shrink below its content, so `text-truncate` inside it never kicks in.
+
+Tailwind's container widths (`max-w-sm`, `max-w-md`, `max-w-lg`) have no utility. shadcn/ui's examples use them to cap cards and forms; write the width in `style` or your own CSS:
+
+| Tailwind CSS | Bootstrap 6 |
+| --- | --- |
+| `w-full max-w-sm` | `w-100` with `style="max-width: 24rem"` |
+| `w-full max-w-md` | `w-100` with `style="max-width: 28rem"` |
+| `w-[250px]`, `w-72` | `style="width: 250px"`, `style="width: 18rem"` |
+
+## Height
+
+`h-100` fills a parent that has a height of its own, and `h-25` to `h-75` take a share of it. `min-vh-100` and `min-dvh-100` make a page at least one screen tall; the `dvh` versions track mobile browser bars as they show and hide.
+
+<Example title="Heights inside a fixed-height layout" code={heightDemo} frameworks minHeight="14rem" />
+
+<UtilityTable match="^(h|max-h|min-h|vh|min-vh|dvh|min-dvh)-" tailwind={heightTw} limit={20} />
+
+Fixed heights such as `h-9` and Tailwind's `size-*` (width and height together) have no utility. Components already size their controls, icons and avatars, so most of them go away when you swap in a component. For the rest, set `style="height: 2.25rem"`, or add a `size-*` class of your own as shown in [Add your own](/docs/utilities/#add-your-own).
+
+<BootstrapRef />

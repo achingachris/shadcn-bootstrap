@@ -1,0 +1,138 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Form adorn
+description: An icon, a unit or an icon button inside an input, with Bootstrap 6's form-adorn classes.
+eyebrow: Forms
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+Form adorn is Bootstrap 6's lightest way to put something inside an input: a search icon, a currency, a show-password button. The wrapper takes `.form-control`, so it gets shadcn's border, height, shadow and focus ring, and the real input inside it is a `.form-ghost` with no border of its own. It needs no JavaScript and no component: three classes on plain markup.
+
+export const search = `<div class="form-control form-adorn" style="max-width: 20rem">
+  <span class="form-adorn-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+  <input class="form-ghost" type="search" placeholder="Search" aria-label="Search">
+</div>`;
+
+<Example title="A search input" code={search} minHeight="7rem" frameworks />
+
+## Usage
+
+| Class | On | Does |
+| --- | --- | --- |
+| `.form-control.form-adorn` | The wrapper, a `<div>` or `<label>` | Draws the input and lays out what's inside. Clicking anywhere in a `<label>` wrapper focuses the input |
+| `.form-ghost` | The `<input>` | Removes the input's own border, padding and background; it fills the space left |
+| `.form-adorn-icon` | A `<span>` around an `<svg>` | A muted icon, `1rem` wide |
+| `.form-adorn-text` | A `<span>` | Muted text: a unit, a prefix, a domain |
+| `.form-adorn-end` | The wrapper | Moves the adornment after the input without changing the markup order |
+
+Adornments are decoration: give the input its own label (a `<label>`, [Field](/docs/components/field/) or `aria-label`), and mark icons `aria-hidden="true"`.
+
+## Examples
+
+### Icon at the end
+
+`.form-adorn-end` puts the input first. The markup order stays the same, so you can switch sides with one class.
+
+export const end = `<div class="form-control form-adorn form-adorn-end" style="max-width: 20rem">
+  <span class="form-adorn-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+  <input class="form-ghost" type="email" placeholder="m@example.com" aria-label="Email">
+</div>`;
+
+<Example title="form-adorn-end" code={end} minHeight="7rem" frameworks />
+
+### Text
+
+Use `.form-adorn-text` for a prefix or a unit. One on each side works too.
+
+export const text = `<div class="d-grid gap-4 w-100" style="max-width: 20rem">
+  <div class="form-control form-adorn">
+    <span class="form-adorn-text">https://</span>
+    <input class="form-ghost" placeholder="example.com" aria-label="Website">
+  </div>
+  <div class="form-control form-adorn">
+    <span class="form-adorn-text">$</span>
+    <input class="form-ghost" inputmode="decimal" placeholder="0.00" aria-label="Amount">
+    <span class="form-adorn-text">USD</span>
+  </div>
+</div>`;
+
+<Example title="A prefix, and a prefix with a unit" code={text} minHeight="10rem" frameworks />
+
+### Icon button
+
+A ghost icon button (`.btn.btn-icon.btn-text`) sits inside the control and sizes itself to it. Unlike icons and text, it takes clicks, so give it an `aria-label`.
+
+export const button = `<div class="form-control form-adorn" style="max-width: 20rem">
+  <input class="form-ghost" id="adorn-password" type="password" value="correct horse" aria-label="Password">
+  <button type="button" class="btn btn-icon btn-text" id="adorn-show" aria-label="Show password" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+<script>
+  const input = document.getElementById("adorn-password");
+  const show = document.getElementById("adorn-show");
+  show.addEventListener("click", () => {
+    const visible = input.type === "password";
+    input.type = visible ? "text" : "password";
+    show.setAttribute("aria-pressed", String(visible));
+  });
+</script>`;
+
+<Example title="Show password" code={button} frame minHeight="7rem" />
+
+### In a field
+
+The wrapper stands where an Input would in a [Field](/docs/components/field/). Point the label at the input inside.
+
+export const field = `<div class="form-field w-100" role="group" style="max-width: 20rem">
+  <label class="form-label" for="adorn-username">Username</label>
+  <div class="form-control form-adorn">
+    <span class="form-adorn-text">@</span>
+    <input class="form-ghost" id="adorn-username" placeholder="maxleiter" aria-describedby="adorn-username-help">
+  </div>
+  <p class="form-text" id="adorn-username-help">This is your public handle.</p>
+</div>`;
+
+<Example title="With a label and a description" code={field} minHeight="10rem" frameworks />
+
+### Disabled and invalid
+
+Set the state on the input, as you would on any other: `disabled` fades the whole control, and `aria-invalid="true"` (or `.is-invalid`) gives it the destructive border and focus ring. See [Validation](/docs/forms/validation/) for the message below it.
+
+export const states = `<div class="d-grid gap-4 w-100" style="max-width: 20rem">
+  <div class="form-control form-adorn">
+    <span class="form-adorn-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+    <input class="form-ghost" placeholder="Search" aria-label="Search" disabled>
+  </div>
+  <div class="form-control form-adorn">
+    <span class="form-adorn-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+    <input class="form-ghost" type="email" value="max@" aria-label="Email" aria-invalid="true">
+  </div>
+</div>`;
+
+<Example title="A disabled control and an invalid one" code={states} minHeight="10rem" frameworks />
+
+## Form adorn or Input Group?
+
+Both put things inside one input border, and both look the same. Pick by what goes inside.
+
+| | Form adorn | [Input Group](/docs/components/input-group/) |
+| --- | --- | --- |
+| What it is | Bootstrap classes on plain markup | A component for React, Vue and Angular (`<InputGroup>`, `<InputGroupAddon>`) |
+| Inside | Icons, short text, one icon button | Anything: text buttons, menus, a textarea, addons on their own row above or below |
+| Use it for | A search box, a unit, a show-password button | A prompt box with actions, a URL field with a Copy button, shadcn/ui code you are porting |
+
+Coming from shadcn/ui, `<InputGroup>` maps to Input Group. The older pattern of a `relative` wrapper with an absolutely positioned icon and `pl-9` on the input is what Form adorn replaces.
+
+## Tokens
+
+Set these on the wrapper, or on a parent to change every adorned input in it.
+
+| Token | Default | Sets |
+| --- | --- | --- |
+| `--bs-form-adorn-gap` | `0.5rem` | Space between the input and its adornments |
+| `--bs-form-adorn-icon-size` | `1rem` | Width and height of icons |
+| `--bs-form-adorn-icon-color` | `var(--muted-foreground)` | Color of icons and text |
+
+The border, height, radius and focus ring are [Input](/docs/components/input/)'s `--bs-control-*` tokens.
+
+<BootstrapRef />

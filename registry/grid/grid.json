@@ -1,0 +1,55 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "grid",
+  "title": "Grid",
+  "description": "Container, Row and Col: Bootstrap's 12-column grid as layout components.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".container",
+      ".container-fluid",
+      ".{bp}:container",
+      ".row",
+      ".row-cols-*",
+      ".g-*",
+      ".gx-*",
+      ".gy-*",
+      ".col",
+      ".col-*",
+      ".{bp}:col-*",
+      ".offset-*"
+    ]
+  },
+  "files": [
+    {
+      "path": "grid.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/grid.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Container.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/Row.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/Col.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/grid.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": []
+}

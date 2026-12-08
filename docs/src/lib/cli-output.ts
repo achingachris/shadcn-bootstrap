@@ -1,5 +1,5 @@
 // Designed output of the planned CLI (phase 5), shown in <Terminal planned>.
-import { getManifest } from "./catalog";
+import { getManifest, hasCss } from "./catalog";
 
 export type CliFramework = "react" | "vue" | "angular" | "html";
 
@@ -36,7 +36,7 @@ export function addedFiles(name: string, framework: CliFramework): string[] {
       const file = f.path.split("/").at(-1)!;
       return framework === "vue" ? `${COMPONENT_DIR.vue}/${name}/${file}` : `${COMPONENT_DIR[framework]}/${file}`;
     });
-  return [...sources, `${CSS_DIR[framework]}/${name}.css`];
+  return hasCss(name) ? [...sources, `${CSS_DIR[framework]}/${name}.css`] : sources;
 }
 
 export function addOutput(names: string[], framework: CliFramework = "react"): string {
@@ -45,9 +45,14 @@ export function addOutput(names: string[], framework: CliFramework = "react"): s
   const lines = [`✔ Resolved ${names.join(", ")}${extra.length ? ` (+ ${extra.join(", ")})` : ""}`];
   for (const n of resolved) for (const f of addedFiles(n, framework)) lines.push(`✔ Created ${f}`);
   lines.push("");
-  if (framework === "html") {
-    lines.push(`Link ${resolved.length === 1 ? "it" : "them"} after tokens.css and bridge.css:`);
-    for (const n of resolved) lines.push(`  <link rel="stylesheet" href="css/components/${n}.css">`);
+  const styled = resolved.filter(hasCss);
+  if (!styled.length) {
+    // Nothing but classes Bootstrap already ships (the grid).
+    lines.pop();
+    if (framework === "html") lines.push("Nothing to add: these are Bootstrap's own classes, already in bootstrap.css.");
+  } else if (framework === "html") {
+    lines.push(`Link ${styled.length === 1 ? "it" : "them"} after tokens.css and bridge.css:`);
+    for (const n of styled) lines.push(`  <link rel="stylesheet" href="css/components/${n}.css">`);
   } else {
     lines.push(`CSS is imported from ${CSS_DIR[framework]}/index.css, which init added to your entry file.`);
   }

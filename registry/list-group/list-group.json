@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "list-group",
+  "title": "List Group",
+  "description": "A bordered list of rows: static content, links or buttons, with active and disabled items.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".list-group",
+      ".list-group-item",
+      ".list-group-item-action",
+      ".list-group-flush",
+      ".list-group-numbered",
+      ".list-group-horizontal",
+      ".active",
+      ".disabled"
+    ]
+  },
+  "files": [
+    {
+      "path": "list-group.css",
+      "type": "css"
+    },
+    {
+      "path": "list-group.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/list-group.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/ListGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ListGroupItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/list-group.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--card",
+    "--card-foreground",
+    "--muted-foreground",
+    "--accent",
+    "--accent-foreground",
+    "--border",
+    "--ring",
+    "--radius"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "list-group"
+    },
+    {
+      "name": "flush",
+      "classes": "list-group list-group-flush"
+    }
+  ]
+}

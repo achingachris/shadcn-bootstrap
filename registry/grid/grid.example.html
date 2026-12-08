@@ -1,0 +1,99 @@
+<!-- example: Row and columns -->
+<div class="row w-100">
+  <div class="col"><div class="bg-2 rounded-4 p-4 small text-center">Col</div></div>
+  <div class="col"><div class="bg-2 rounded-4 p-4 small text-center">Col</div></div>
+  <div class="col"><div class="bg-2 rounded-4 p-4 small text-center">Col</div></div>
+</div>
+
+<!-- example: Widths -->
+<div class="d-grid gap-3 w-100">
+  <div class="row">
+    <div class="col-8"><div class="bg-2 rounded-4 p-4 small text-center">8</div></div>
+    <div class="col-4"><div class="bg-2 rounded-4 p-4 small text-center">4</div></div>
+  </div>
+  <div class="row">
+    <div class="col-3"><div class="bg-2 rounded-4 p-4 small text-center">3</div></div>
+    <div class="col-6"><div class="bg-2 rounded-4 p-4 small text-center">6</div></div>
+    <div class="col-3"><div class="bg-2 rounded-4 p-4 small text-center">3</div></div>
+  </div>
+  <div class="row">
+    <div class="col-auto"><div class="bg-2 rounded-4 p-4 small text-center">auto: fits its content</div></div>
+    <div class="col"><div class="bg-2 rounded-4 p-4 small text-center">the rest</div></div>
+  </div>
+</div>
+
+<!-- example: Responsive -->
+<div class="row gy-3 w-100">
+  <div class="col-12 md:col-8"><div class="bg-2 rounded-4 p-4 small text-center">Full width, 8 from md</div></div>
+  <div class="col-12 md:col-4"><div class="bg-2 rounded-4 p-4 small text-center">Full width, 4 from md</div></div>
+</div>
+
+<!-- example: Columns per row -->
+<div class="row row-cols-2 md:row-cols-3 g-3 w-100">
+  <div class="col"><div class="bg-2 rounded-4 p-4 small text-center">1</div></div>
+  <div class="col"><div class="bg-2 rounded-4 p-4 small text-center">2</div></div>
+  <div class="col"><div class="bg-2 rounded-4 p-4 small text-center">3</div></div>
+  <div class="col"><div class="bg-2 rounded-4 p-4 small text-center">4</div></div>
+  <div class="col"><div class="bg-2 rounded-4 p-4 small text-center">5</div></div>
+  <div class="col"><div class="bg-2 rounded-4 p-4 small text-center">6</div></div>
+</div>
+
+<!-- example: Gutters -->
+<div class="d-grid gap-5 w-100">
+  <div class="row g-0">
+    <div class="col"><div class="bg-2 border p-4 small text-center">No gutter</div></div>
+    <div class="col"><div class="bg-2 border p-4 small text-center">No gutter</div></div>
+    <div class="col"><div class="bg-2 border p-4 small text-center">No gutter</div></div>
+  </div>
+  <div class="row gx-7 gy-2">
+    <div class="col-6"><div class="bg-2 rounded-4 p-4 small text-center">Wide columns</div></div>
+    <div class="col-6"><div class="bg-2 rounded-4 p-4 small text-center">Wide columns</div></div>
+    <div class="col-6"><div class="bg-2 rounded-4 p-4 small text-center">Tight rows</div></div>
+    <div class="col-6"><div class="bg-2 rounded-4 p-4 small text-center">Tight rows</div></div>
+  </div>
+</div>
+
+<!-- example: Offset -->
+<div class="d-grid gap-3 w-100">
+  <div class="row">
+    <div class="col-4"><div class="bg-2 rounded-4 p-4 small text-center">4</div></div>
+    <div class="col-4 offset-4"><div class="bg-2 rounded-4 p-4 small text-center">4, offset 4</div></div>
+  </div>
+  <div class="row">
+    <div class="col-6 md:col-4 md:offset-2"><div class="bg-2 rounded-4 p-4 small text-center">Offset 2 from md</div></div>
+    <div class="col-6 md:col-4"><div class="bg-2 rounded-4 p-4 small text-center">4 from md</div></div>
+  </div>
+</div>
+
+<!-- example: Container -->
+<div class="d-grid gap-3 w-100">
+  <div class="container"><div class="bg-2 rounded-4 p-4 small">Container: centered, with a width per breakpoint</div></div>
+  <div class="md:container"><div class="bg-2 rounded-4 p-4 small">Full width until md, a container from it</div></div>
+  <div class="container-fluid"><div class="bg-2 rounded-4 p-4 small">Fluid: full width at every size</div></div>
+</div>
+
+<!-- example: Cards in a grid -->
+<div class="row row-cols-1 md:row-cols-2 g-4 w-100" style="max-width: 40rem">
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-header">
+        <h3 class="card-title">Starter</h3>
+        <p class="card-description">For side projects.</p>
+      </div>
+      <div class="card-body">
+        <p class="mb-0 text-sm">One project, community support and the full component set.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-header">
+        <h3 class="card-title">Team</h3>
+        <p class="card-description">For products in production.</p>
+      </div>
+      <div class="card-body">
+        <p class="mb-0 text-sm">Unlimited projects and priority support.</p>
+      </div>
+    </div>
+  </div>
+</div>

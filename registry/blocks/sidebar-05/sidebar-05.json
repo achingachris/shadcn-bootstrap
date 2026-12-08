@@ -5,7 +5,7 @@
   "title": "Sidebar 05",
   "description": "A sidebar with collapsible submenus.",
   "categories": ["sidebar", "dashboard"],
-  "registryDependencies": ["sidebar", "breadcrumb", "separator", "collapsible", "label"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "collapsible", "label", "grid"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "800px", "shadcn": "sidebar-05" },
   "files": [

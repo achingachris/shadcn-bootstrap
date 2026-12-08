@@ -1,6 +1,6 @@
 ---
 name: shadcn-bootstrap-theming
-description: Customize the look of shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6. Covers shadcn's tokens in tokens.css (light-dark() color pairs, --radius, --font-sans and --font-mono), the bridge that maps them onto Bootstrap's --bs-* variables, the five base color theme files, accent colors, radius, fonts and custom colors from the theme generator, adding a theme color such as warning, scoped themes with [data-sb-theme], and dark mode with data-bs-theme plus a toggle that respects the OS preference. Use when changing the primary color, brand colors, radius, the font, base color (zinc, slate, stone, neutral, gray), adding a color, theming part of a page, adding dark mode or a light/dark toggle, fixing a flash of the wrong mode, or when Bootstrap's own variables don't follow the shadcn tokens.
+description: Customize the look of shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6. Covers shadcn's tokens in tokens.css (light-dark() color pairs, --radius, --font-sans and --font-mono), the bridge that maps them onto Bootstrap's --bs-* variables, the five base color theme files, accent colors, radius, fonts and custom colors from the theme generator, the success, warning and info status colors, adding a theme color such as a brand color, scoped themes with [data-sb-theme], and dark mode with data-bs-theme plus a toggle that respects the OS preference. Use when changing the primary color, brand colors, radius, the font, base color (zinc, slate, stone, neutral, gray), adding a color, theming part of a page, adding dark mode or a light/dark toggle, fixing a flash of the wrong mode, or when Bootstrap's own variables don't follow the shadcn tokens.
 guide: /docs/theming/
 ---
 
@@ -92,28 +92,33 @@ Copy its output and either save it as your `tokens.css` or paste it after the sh
 
 ## Step 5: Add a theme color
 
-Bootstrap 6 components accept `.theme-*` classes. To give one a shadcn-style color, add tokens and map them onto Bootstrap's variables for that theme:
+Bootstrap 6 components accept `.theme-*` classes. The bridge already maps `primary`, `secondary`, `danger` (shadcn's `--destructive`), `success`, `warning`, `info` (the `--success`, `--warning`, `--info` tokens and their `-foreground` pairs, in every base color) and `inverse`. To change a status color, set its two tokens. To add a new one, define tokens and a CSS class that sets Bootstrap's `--bs-theme-*` variables:
 
 ```css
 :root {
-  --warning: light-dark(oklch(0.769 0.188 70.08), oklch(0.828 0.189 84.429));
-  --warning-foreground: oklch(0.279 0.077 45.635);
+  --brand: light-dark(oklch(0.541 0.281 293.009), oklch(0.606 0.25 292.717));
+  --brand-foreground: oklch(0.969 0.016 293.756);
+}
 
-  --bs-warning-bg: var(--warning);
-  --bs-warning-contrast: var(--warning-foreground);
-  --bs-warning-fg: light-dark(oklch(0.555 0.163 48.998), var(--warning));
-  --bs-warning-bg-subtle: color-mix(in oklch, var(--warning) 15%, var(--background));
-  --bs-warning-border: color-mix(in oklch, var(--warning) 50%, var(--background));
-  --bs-warning-focus-ring: color-mix(in oklch, var(--warning) 50%, transparent);
+.theme-brand {
+  --bs-theme-base: var(--brand);
+  --bs-theme-fg: var(--brand);
+  --bs-theme-fg-emphasis: color-mix(in oklab, var(--brand) 80%, var(--foreground));
+  --bs-theme-bg: var(--brand);
+  --bs-theme-bg-subtle: color-mix(in oklab, var(--brand) 10%, var(--background));
+  --bs-theme-bg-muted: color-mix(in oklab, var(--brand) 20%, var(--background));
+  --bs-theme-border: color-mix(in oklab, var(--brand) 40%, var(--background));
+  --bs-theme-focus-ring: color-mix(in oklch, var(--brand) 30%, transparent);
+  --bs-theme-contrast: var(--brand-foreground);
 }
 ```
 
 ```html
-<button class="btn btn-solid theme-warning">Warning</button>
-<span class="badge theme-warning">Pending</span>
+<button class="btn btn-solid theme-brand">Upgrade</button>
+<span class="badge theme-brand">Pro</span>
 ```
 
-The bridge already maps `primary`, `secondary` and `danger` (shadcn's `--destructive`). Check the `--bs-<color>-*` names in `node_modules/bootstrap/dist/css/bootstrap.css` before adding more.
+The class works on everything that takes a theme (buttons, badges, alerts, checks). Utilities such as `bg-brand` only exist with Bootstrap's Sass build. Check the `--bs-theme-*` names in `node_modules/bootstrap/dist/css/bootstrap.css` first.
 
 ---
 

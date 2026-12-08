@@ -5,7 +5,7 @@
   "title": "Sidebar 16",
   "description": "A sidebar with a sticky site header.",
   "categories": ["sidebar", "dashboard"],
-  "registryDependencies": ["sidebar", "breadcrumb", "separator", "label", "collapsible", "dropdown-menu", "avatar"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "label", "collapsible", "dropdown-menu", "avatar", "grid"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "800px", "shadcn": "sidebar-16" },
   "files": [

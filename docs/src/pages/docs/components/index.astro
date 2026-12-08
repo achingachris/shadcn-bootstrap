@@ -1,11 +1,12 @@
 ---
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import StatusBadge from "../../../components/StatusBadge.astro";
-import { components } from "../../../lib/catalog";
+// Page sections (Footer) are listed under UI Blocks.
+import { menuComponents } from "../../../lib/catalog";
 ---
 <DocsLayout title="Components" eyebrow="Components">
   <div class="docs-grid">
-    {components.map((c) => (
+    {menuComponents.map((c) => (
       <a class="docs-grid-item" href={`/docs/components/${c.name}/`}>
         <strong>{c.title}</strong>
         <StatusBadge status={c.status} release={c.release} />

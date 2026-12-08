@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "scrollspy",
+  "title": "Scrollspy",
+  "description": "An on this page table of contents that marks the section in view as you scroll.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".nav",
+      ".scrollspy",
+      ".scrollspy-title",
+      ".nav-link",
+      ".scrollspy-link"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "scrollspy.css",
+      "type": "css"
+    },
+    {
+      "path": "scrollspy.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/scrollspy.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Scrollspy.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ScrollspyLink.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ScrollspyTitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/scrollspy.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--foreground",
+    "--muted-foreground",
+    "--border",
+    "--ring",
+    "--radius"
+  ]
+}

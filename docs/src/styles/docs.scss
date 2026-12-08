@@ -367,6 +367,69 @@
     overflow-x: auto;
   }
 
+  // UtilityTable: class, declarations, Tailwind equivalent.
+  .docs-utility-table {
+    td:first-child {
+      white-space: nowrap;
+    }
+
+    pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .docs-utility-more {
+    margin-block: -1rem 1.5rem;
+    font-size: 0.875rem;
+
+    > summary {
+      padding: 0.5rem 0.75rem;
+      color: var(--muted-foreground);
+      cursor: pointer;
+    }
+
+    .docs-table {
+      margin-top: 0;
+    }
+  }
+
+  .docs-utility-note {
+    margin-top: -0.75rem;
+  }
+
+  // BootstrapRef: links to the Bootstrap 6 pages a page covers.
+  .docs-bootstrap-ref {
+    padding: 1rem 1.25rem;
+    margin-block: 2.5rem 1rem;
+    font-size: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 4px);
+
+    .docs-bootstrap-ref-title {
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+
+    .docs-bootstrap-ref-text {
+      margin-bottom: 0.5rem;
+      color: var(--muted-foreground);
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+  }
+
   // TOC
   .docs-toc {
     display: none;

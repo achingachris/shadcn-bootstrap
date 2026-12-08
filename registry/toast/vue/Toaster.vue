@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { ToasterPosition } from ".";
+import { onBeforeUnmount, onMounted, shallowRef } from "vue";
+import { followModal, type ToasterPosition } from ".";
 
 // Sonner's look on Bootstrap's .toast-container. Bootstrap's JS hides a toast from
 // data-bs-dismiss="toast" and shows one with Toast.getOrCreateInstance(element).show().
@@ -12,17 +13,36 @@ const props = withDefaults(
   }>(),
   { position: "bottom-right", expand: false },
 );
+
+// A pinned toaster teleports into an element of its own at the end of <body>, which followModal()
+// moves into an open modal dialog and back. A static one stays where it is written.
+const mount = shallowRef<HTMLElement | null>(null);
+let stop: (() => void) | undefined;
+onMounted(() => {
+  if (props.position === "static") return;
+  const el = document.createElement("div");
+  el.style.display = "contents";
+  document.body.append(el);
+  stop = followModal(el);
+  mount.value = el;
+});
+onBeforeUnmount(() => {
+  stop?.();
+  mount.value?.remove();
+});
 </script>
 
 <template>
-  <section
-    data-slot="toaster"
-    aria-label="Notifications"
-    aria-live="polite"
-    aria-relevant="additions text"
-    :data-position="props.position === 'static' ? undefined : props.position"
-    :class="['toast-container', { 'toast-container-stacked': !props.expand }]"
-  >
-    <slot />
-  </section>
+  <Teleport v-if="props.position === 'static' || mount" :to="mount ?? 'body'" :disabled="props.position === 'static'">
+    <section
+      data-slot="toaster"
+      aria-label="Notifications"
+      aria-live="polite"
+      aria-relevant="additions text"
+      :data-position="props.position === 'static' ? undefined : props.position"
+      :class="['toast-container', { 'toast-container-stacked': !props.expand }]"
+    >
+      <slot />
+    </section>
+  </Teleport>
 </template>
