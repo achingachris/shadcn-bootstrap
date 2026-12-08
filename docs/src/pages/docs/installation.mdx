@@ -42,17 +42,17 @@ Browsers built on the same engines (Brave, Opera, Vivaldi, Arc) work at the same
 | Feature | Used for | Available from |
 | --- | --- | --- |
 | `light-dark()` | Every color token, so one value covers both modes | Chrome 123, Firefox 120, Safari 17.5 |
-| `oklch()` and `color-mix()` | Token values, and tints such as `--destructive` at 10% | Chrome 111, Firefox 113, Safari 16.4 |
-| Relative colors (`oklch(from …)`) | Bootstrap's button hover and active colors, Chart | Chrome 119, Firefox 128, Safari 18 |
+| `oklch()` and `color-mix()` | Token values, and tints such as `--destructive` at 10% | Chrome 111, Firefox 113, Safari 16.2 |
+| Relative colors (`oklch(from …)`) | Bootstrap's button hover and active colors, Chart | Chrome 119, Firefox 128, Safari 16.4. Complete from Chrome 131, Firefox 133, Safari 18 |
 | Cascade layers (`@layer`) | Keeping component CSS above Bootstrap's and below utilities | Chrome 99, Firefox 97, Safari 15.4 |
 | `:has()` | Field, Input Group, Label and other parts that style a parent by its contents | Chrome 105, Firefox 121, Safari 15.4 |
 | Container queries | CSS Grid's `g-col-*`, stacks, Footer | Chrome 105, Firefox 110, Safari 16 |
 | `<dialog>` and the `popover` attribute | Dialog, Sheet, Drawer, Popover | Chrome 114, Firefox 125, Safari 17 |
 | `@starting-style` | Entry animations of Popover, Tooltip, Hover Card and Drawer | Chrome 117, Firefox 129, Safari 17.5 |
-| CSS anchor positioning | Placing Popover next to its trigger, Chart tooltips | Chrome 125, Safari 26. Where it's missing, Popover opens centered in the window and chart tooltips sit centered on their point |
-| `field-sizing: content` | Textarea growing with its text | Chrome 123. Elsewhere Textarea keeps its height and can be resized by hand |
+| CSS anchor positioning | Placing Popover next to its trigger, Chart tooltips | Chrome 125, Firefox 147, Safari 26: the newest feature in use, and the reason the floor sits where it does |
+| `field-sizing: content` | Textarea growing with its text | Chrome 123, Firefox 152, Safari 26.2. Below those, Textarea keeps its height and can be resized by hand |
 
-The last two are progressive: components work without them and get better with them. Bootstrap's own page, [Browsers & devices](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/), explains its floor.
+The last one is progressive: Textarea works without it in Firefox 147 to 151 and Safari 26 to 26.1, and grows with its text once the browser has it. The versions come from MDN's browser compatibility data and Bootstrap's `.browserslistrc`. Bootstrap's own page, [Browsers & devices](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/), explains its floor.
 
 ## CDN
 
