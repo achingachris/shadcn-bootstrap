@@ -38,6 +38,9 @@
   .drawer {
     max-width: none;
     max-height: none;
+    // A <dialog> stays where it's rendered (Vaul portals to <body>), so one opened from a
+    // table cell would inherit the cell's nowrap.
+    white-space: normal;
     color: var(--foreground);
     background-color: var(--background);
     border: 0 solid var(--border);
