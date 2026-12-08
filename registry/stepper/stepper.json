@@ -1,0 +1,73 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "stepper",
+  "title": "Stepper",
+  "description": "Numbered steps that show progress through a multi-step flow, horizontal or vertical.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".stepper",
+      ".stepper-horizontal",
+      ".stepper-item",
+      ".active",
+      ".stepper-overflow",
+      ".stepper-indicator",
+      ".stepper-title",
+      ".stepper-description"
+    ]
+  },
+  "files": [
+    {
+      "path": "stepper.css",
+      "type": "css"
+    },
+    {
+      "path": "stepper.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/stepper.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Stepper.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/StepperItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/StepperIndicator.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/StepperTitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/StepperDescription.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/stepper.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--border",
+    "--background",
+    "--card",
+    "--ring"
+  ]
+}

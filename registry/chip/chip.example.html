@@ -1,0 +1,65 @@
+<!-- example: Variants -->
+<div class="d-flex flex-wrap gap-2 align-items-center">
+  <span class="chip">Chip</span>
+  <span class="chip chip-outline">Outline</span>
+</div>
+
+<!-- example: With icon and avatar -->
+<div class="d-flex flex-wrap gap-2 align-items-center">
+  <span class="chip">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+    Design
+  </span>
+  <span class="chip chip-outline">
+    <span class="avatar">
+      <img class="avatar-img" src="https://github.com/shadcn.png" alt="">
+      <span class="avatar-fallback">CN</span>
+    </span>
+    shadcn
+  </span>
+</div>
+
+<!-- example: Removable -->
+<div class="d-flex flex-wrap gap-2 align-items-center">
+  <span class="chip">
+    React
+    <button type="button" class="chip-dismiss" aria-label="Remove React">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </span>
+  <span class="chip chip-outline">
+    Vue
+    <button type="button" class="chip-dismiss" aria-label="Remove Vue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </span>
+</div>
+
+<!-- example: Selectable -->
+<div class="d-flex flex-wrap gap-2 align-items-center">
+  <button type="button" class="chip" aria-pressed="true">Selected</button>
+  <button type="button" class="chip" aria-pressed="false">Not selected</button>
+  <button type="button" class="chip chip-outline" aria-pressed="true">Selected</button>
+  <button type="button" class="chip chip-outline" aria-pressed="false">Not selected</button>
+</div>
+
+<!-- example: Disabled -->
+<div class="d-flex flex-wrap gap-2 align-items-center">
+  <button type="button" class="chip" aria-pressed="false" disabled>Disabled</button>
+  <button type="button" class="chip chip-outline" aria-pressed="true" disabled>Disabled</button>
+</div>
+
+<!-- example: Filter bar -->
+<div class="d-flex flex-wrap gap-2 align-items-center">
+  <button type="button" class="chip chip-outline" aria-pressed="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+    Open
+  </button>
+  <button type="button" class="chip chip-outline" aria-pressed="false">In review</button>
+  <button type="button" class="chip chip-outline" aria-pressed="false">Merged</button>
+  <button type="button" class="chip chip-outline" aria-pressed="false">Closed</button>
+  <button type="button" class="btn btn-text btn-sm">Clear filters</button>
+</div>
+
+<!-- example: As a link -->
+<a href="#" class="chip chip-outline">#bootstrap</a>

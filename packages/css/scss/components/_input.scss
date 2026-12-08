@@ -41,8 +41,11 @@
       opacity: 0.5;
     }
 
+    // Bootstrap's own :user-invalid rule (data-bs-validate) switches tokens this file sets, so
+    // it never shows; repeat it here.
     &[aria-invalid="true"],
-    &.is-invalid {
+    &.is-invalid,
+    [data-bs-validate] &:user-invalid {
       border-color: var(--destructive);
 
       &:focus-visible,

@@ -1,0 +1,157 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Colors
+description: Bootstrap 6's theme colors and .theme-* classes, mapped onto shadcn's tokens.
+eyebrow: Customize
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+Bootstrap 6 names its colors by role. There are eight theme colors, each a set of nine variables, plus a scale of surface, text and border colors. The bridge points every role shadcn has a token for at that token: `.theme-primary` is your `--primary`, `.bg-2` is `--muted`. The other roles keep Bootstrap's palette until you give them tokens.
+
+## Theme colors
+
+| Theme color | Bootstrap 6 | With shadcn-bootstrap |
+| --- | --- | --- |
+| `primary` | Blue | `--primary`, with `--primary-foreground` for text on it |
+| `secondary` | Light gray | `--secondary` fill, `--secondary-foreground` text, `--muted-foreground` for colored text |
+| `danger` | Red | `--destructive`, dimmed to 60% in dark mode like shadcn's destructive button |
+| `accent` | Indigo | Bootstrap's indigo |
+| `success` | Green | `--success`, with `--success-foreground` for text on it |
+| `warning` | Yellow | `--warning` fill with `--warning-foreground` text; colored text is darkened in light mode |
+| `info` | Cyan | `--info`, with `--info-foreground` for text on it |
+| `inverse` | Near black, near white in dark mode | `--foreground` as the fill, `--background` as the text |
+
+shadcn's `--accent` is a hover surface (the background of a highlighted menu item), not a brand color, so it fills Bootstrap's `bg-3` step rather than its `accent` theme.
+
+export const themes = `<div class="d-grid gap-3">
+  <div class="d-flex flex-wrap gap-2">
+    <button type="button" class="btn btn-solid theme-primary">Primary</button>
+    <button type="button" class="btn btn-solid theme-secondary">Secondary</button>
+    <button type="button" class="btn btn-solid theme-danger">Danger</button>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <button type="button" class="btn btn-solid theme-accent">Accent</button>
+    <button type="button" class="btn btn-solid theme-success">Success</button>
+    <button type="button" class="btn btn-solid theme-warning">Warning</button>
+    <button type="button" class="btn btn-solid theme-info">Info</button>
+    <button type="button" class="btn btn-solid theme-inverse">Inverse</button>
+  </div>
+</div>`;
+
+<Example code={themes} title="Theme colors on Button" minHeight="9rem" />
+
+Every one but Accent follows your tokens: `--success`, `--warning` and `--info` are shadcn-bootstrap's own [status colors](/docs/theming/#status-colors), next to shadcn's `--destructive`. Accent keeps Bootstrap's indigo. To bring it in line, or to add a color of your own, give it a token and map it onto the theme variables, as in [Theming: Add a color](/docs/theming/#add-a-color).
+
+## Theme variables
+
+Each theme color is nine variables. The bridge sets all nine for every theme color except `accent`. `success`, `warning` and `info` follow the `danger` column with their own token, and `inverse` uses `--foreground` and `--background`:
+
+| Variable | Used for | `primary` | `secondary` | `danger` |
+| --- | --- | --- | --- | --- |
+| `--bs-{color}-base` | The color itself | `--primary` | `--secondary` | `--destructive` |
+| `--bs-{color}-bg` | Solid fills | `--primary` | `--secondary` | `--destructive` |
+| `--bs-{color}-contrast` | Text on a solid fill | `--primary-foreground` | `--secondary-foreground` | `--destructive-foreground` |
+| `--bs-{color}-fg` | Colored text, links | `--primary` | `--muted-foreground` | `--destructive` |
+| `--bs-{color}-fg-emphasis` | Stronger colored text | `--foreground` | `--secondary-foreground` | `--destructive` mixed with `--foreground` |
+| `--bs-{color}-bg-subtle` | Tinted surfaces | `--muted` | `--muted` | `--destructive` at 10% |
+| `--bs-{color}-bg-muted` | Hovered tinted surfaces | `--accent` | `--accent` | `--destructive` at 20% |
+| `--bs-{color}-border` | Borders | `--border` | `--border` | `--destructive` at 40% |
+| `--bs-{color}-focus-ring` | Focus outlines | `--ring` at 50% | `--ring` at 50% | `--destructive` at 30% |
+
+## Theme classes
+
+A `.theme-*` class copies one theme color's nine variables into `--bs-theme-*` on that element. Bootstrap's components read `--bs-theme-*`, so the same class colors a button, a badge, an alert or a link, and everything inside the element inherits it.
+
+| Class | What it does |
+| --- | --- |
+| `.theme-primary` … `.theme-secondary` | Sets `--bs-theme-*` from that theme color |
+| `.theme-contrast` | Solid fill: `--bs-theme-bg` behind `--bs-theme-contrast` text |
+| `.theme-subtle` | Tinted surface: `--bs-theme-bg-subtle` behind `--bs-theme-fg` text |
+| `.theme-muted` | Stronger tint: `--bs-theme-bg-muted` behind `--bs-theme-fg-emphasis` text |
+| `.theme-border` | A 1px border in `--bs-theme-border` |
+| `.theme-reset` | Clears `--bs-theme-*`, so components inside fall back to their defaults |
+
+Combine a color class with a style class to tint any element, not only components:
+
+export const styles = `<div class="d-grid gap-3" style="width: 22rem">
+  <div class="theme-primary theme-subtle theme-border rounded-5 p-4 small">
+    <p class="fw-medium mb-1">theme-primary theme-subtle</p>
+    <p class="mb-0">Muted surface, primary text.</p>
+  </div>
+  <div class="theme-danger theme-subtle theme-border rounded-5 p-4 small">
+    <p class="fw-medium mb-1">theme-danger theme-subtle</p>
+    <p class="mb-0">Destructive at 10%, destructive text.</p>
+  </div>
+  <div class="theme-primary theme-contrast rounded-5 p-4 small">
+    <p class="fw-medium mb-1">theme-primary theme-contrast</p>
+    <p class="mb-0">Primary fill, primary-foreground text.</p>
+  </div>
+</div>`;
+
+<Example code={styles} title="Theme style classes" minHeight="16rem" />
+
+shadcn's components only use three variants of color: default (`primary`), `secondary` and `destructive` (`danger`). Their React, Vue and Angular versions set those classes from the `variant` prop, so `<Button variant="destructive">` renders `.btn.btn-solid.theme-danger`.
+
+## Surfaces, text and borders
+
+Bootstrap's numbered steps get shadcn's neutral ramp:
+
+| Bootstrap | shadcn token | Utility |
+| --- | --- | --- |
+| `--bs-bg-body` | `--background` | `.bg-body` |
+| `--bs-bg-1` | `--muted` mixed 50% with `--background` | `.bg-1` |
+| `--bs-bg-2` | `--muted` | `.bg-2` |
+| `--bs-bg-3` | `--accent` | `.bg-3` |
+| `--bs-bg-4` | `--border` | `.bg-4` |
+| `--bs-fg-body`, `--bs-fg-1` | `--foreground` | `.fg-body`, `.fg-1` |
+| `--bs-fg-2` | `--foreground` mixed 70% with `--muted-foreground` | `.fg-2` |
+| `--bs-fg-3` | `--muted-foreground` | `.fg-3` |
+| `--bs-fg-4` | `--muted-foreground` mixed 70% with `--background` | `.fg-4` |
+| `--bs-border-color`, `--bs-border-body`, `--bs-border-subtle`, `--bs-border-muted` | `--border` | `.border`, `.border-subtle`, `.border-muted` |
+| `--bs-border-emphasized` | `--input` | `.border-emphasized` |
+
+export const ramp = `<div class="d-flex flex-wrap gap-2 small">
+  <div class="bg-body border rounded-4 px-4 py-3">bg-body</div>
+  <div class="bg-1 border rounded-4 px-4 py-3">bg-1</div>
+  <div class="bg-2 border rounded-4 px-4 py-3">bg-2</div>
+  <div class="bg-3 border rounded-4 px-4 py-3">bg-3</div>
+  <div class="bg-4 border rounded-4 px-4 py-3">bg-4</div>
+</div>
+<div class="d-flex flex-wrap gap-4 mt-4">
+  <span class="fg-1">fg-1</span>
+  <span class="fg-2">fg-2</span>
+  <span class="fg-3">fg-3</span>
+  <span class="fg-4">fg-4</span>
+</div>`;
+
+<Example code={`<div>\n${ramp}\n</div>`} title="Surface and text steps" minHeight="9rem" />
+
+Every class for these colors is on the [Color utilities](/docs/utilities/color/) page.
+
+## Color scales
+
+Bootstrap's palette is still there as variables: `--bs-blue-500`, `--bs-red-200`, `--bs-gray-900` and so on, from `025` to `975`, for blue, indigo, violet, purple, pink, red, orange, amber, yellow, lime, green, teal, cyan, brown, gray and pewter. Use them for one-off colors, or as the values of a new token. The last swatch below is a `--brand` token that takes a darker step in light mode and a lighter one in dark mode.
+
+export const scale = `:root {
+  --brand: light-dark(var(--bs-teal-600), var(--bs-teal-400));
+}
+
+.swatch {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--bs-radius-4);
+}`;
+
+export const scaleHtml = `<div class="d-flex gap-2">
+  <div class="swatch" style="background: var(--bs-teal-200)"></div>
+  <div class="swatch" style="background: var(--bs-teal-500)"></div>
+  <div class="swatch" style="background: var(--bs-teal-800)"></div>
+  <div class="swatch" style="background: var(--brand)"></div>
+</div>`;
+
+<Example code={scaleHtml} css={scale} title="Bootstrap's color scales" minHeight="7rem" />
+
+To change the shadcn colors themselves (primary, background, border and the rest), see [Theming](/docs/theming/) or build a theme with the [theme generator](/themes/).
+
+<BootstrapRef />

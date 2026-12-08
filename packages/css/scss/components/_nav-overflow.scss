@@ -1,0 +1,118 @@
+// Nav Overflow: a row of ghost nav links that never wraps. Links that don't fit move into a
+// "More" menu (Bootstrap 6's NavOverflow, the Priority+ pattern). It measures its own width
+// with a ResizeObserver, so it works in a card header, a navbar or a sidebar inset alike.
+//
+//   div.nav-overflow[data-bs-toggle="nav-overflow"]                  NavOverflow
+//     ul.nav                                                         built into NavOverflow
+//       li.nav-item (+ .nav-overflow-keep: never moves)              NavOverflowItem (keep)
+//         a.nav-link (.active + aria-current="page")                 NavOverflowLink (active)
+//       li.nav-item.nav-overflow-item                                built into NavOverflow
+//         button.nav-link.nav-overflow-toggle[data-bs-toggle="menu"]  "More" + chevron
+//         div.menu.nav-overflow-menu                                 filled by Bootstrap's JS
+//
+// Bootstrap clones each hidden link into the menu as a.menu-item, so the menu is our Dropdown
+// Menu (needs dropdown-menu.css). Options: data-bs-threshold (links that always stay),
+// data-bs-collapse-below (a width or breakpoint name below which every link moves).
+@use "../mixins" as *;
+
+@layer custom {
+  .nav-overflow {
+    // Angular renders this as a custom element (inline by default), and an inline box can't be
+    // the size container Bootstrap measures.
+    display: block;
+    // Inline-size containment leaves it no content width, so outside a flex row (where
+    // Bootstrap's flex: 1 1 0 sizes it) it fills its container instead of collapsing to 0.
+    width: 100%;
+
+    > .nav {
+      --bs-nav-gap: 0.25rem;
+      --bs-nav-link-gap: 0.375rem;
+      --bs-nav-link-padding-x: 0.75rem;
+      --bs-nav-link-padding-y: 0;
+      --bs-nav-link-font-weight: 500;
+      --bs-nav-link-color: var(--muted-foreground);
+      --bs-nav-link-hover-color: var(--foreground);
+      --bs-nav-link-hover-bg: light-dark(var(--accent), color-mix(in oklch, var(--accent) 50%, transparent));
+      --bs-nav-link-active-color: var(--foreground);
+      --bs-nav-link-active-bg: transparent;
+      --bs-nav-link-disabled-color: var(--muted-foreground);
+      --bs-nav-link-transition-property: color, background-color, box-shadow;
+
+      align-items: center;
+    }
+
+    .nav-link {
+      height: 2rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      border: 0;
+      border-radius: var(--bs-radius-4);
+      outline: 0;
+
+      &.active:hover {
+        background-color: var(--bs-nav-link-hover-bg);
+      }
+
+      &:focus:not(:hover, :focus-visible, [aria-expanded="true"]) {
+        background-color: transparent;
+      }
+
+      &:focus-visible {
+        @include focus-ring;
+      }
+
+      &.disabled,
+      &:disabled,
+      &[aria-disabled="true"] {
+        pointer-events: none;
+        opacity: 0.5;
+      }
+
+      svg {
+        flex-shrink: 0;
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+  }
+
+  // Right after the last visible link, not pushed to the end of the row.
+  .nav-overflow-item {
+    margin-inline-start: 0;
+  }
+
+  .nav-overflow-toggle {
+    &[aria-expanded="true"] {
+      color: var(--bs-nav-link-hover-color);
+      background-color: var(--bs-nav-link-hover-bg);
+    }
+
+    // Chevron (lucide chevron-down): shadcn's size-3, turns over while open.
+    > svg {
+      position: relative;
+      top: 1px;
+      width: 0.75rem;
+      height: 0.75rem;
+      margin-inline-start: -0.125rem;
+      transition: rotate 0.3s;
+    }
+
+    &[aria-expanded="true"] > svg {
+      rotate: 180deg;
+    }
+  }
+
+  // The moved links: the current page reads as text in the menu, not as a highlighted row.
+  .nav-overflow-menu > .menu-item.active:not(:hover, :focus-visible) {
+    font-weight: 500;
+    color: var(--popover-foreground);
+    background-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-overflow .nav-link,
+    .nav-overflow-toggle > svg {
+      transition: none;
+    }
+  }
+}

@@ -25,7 +25,34 @@ Using a framework? Follow its guide instead: [React](/docs/frameworks/react/), [
 ## Requirements
 
 - Bootstrap **6** (currently `{bootstrap.version}`). Bootstrap 5 isn't supported.
-- Browsers: the same floor as Bootstrap 6 Alpha 2. Chrome and Edge 138+, Firefox 147+, Safari 26+.
+- Browsers: the same floor as Bootstrap 6 Alpha 2. Chrome and Edge 138+, Firefox 147+, Safari 26+. See [Browser support](#browser-support).
+
+## Browser support
+
+shadcn-bootstrap supports the browsers Bootstrap 6 Alpha 2 supports, and adds no fallbacks or polyfills below them:
+
+| Browser | Minimum |
+| --- | --- |
+| Chrome, Edge | 138 |
+| Firefox | 147 |
+| Safari, on macOS, iOS and iPadOS | 26 |
+
+Browsers built on the same engines (Brave, Opera, Vivaldi, Arc) work at the same engine versions. The CSS relies on these platform features, all available from the versions above unless the table says otherwise:
+
+| Feature | Used for | Available from |
+| --- | --- | --- |
+| `light-dark()` | Every color token, so one value covers both modes | Chrome 123, Firefox 120, Safari 17.5 |
+| `oklch()` and `color-mix()` | Token values, and tints such as `--destructive` at 10% | Chrome 111, Firefox 113, Safari 16.4 |
+| Relative colors (`oklch(from …)`) | Bootstrap's button hover and active colors, Chart | Chrome 119, Firefox 128, Safari 18 |
+| Cascade layers (`@layer`) | Keeping component CSS above Bootstrap's and below utilities | Chrome 99, Firefox 97, Safari 15.4 |
+| `:has()` | Field, Input Group, Label and other parts that style a parent by its contents | Chrome 105, Firefox 121, Safari 15.4 |
+| Container queries | CSS Grid's `g-col-*`, stacks, Footer | Chrome 105, Firefox 110, Safari 16 |
+| `<dialog>` and the `popover` attribute | Dialog, Sheet, Drawer, Popover | Chrome 114, Firefox 125, Safari 17 |
+| `@starting-style` | Entry animations of Popover, Tooltip, Hover Card and Drawer | Chrome 117, Firefox 129, Safari 17.5 |
+| CSS anchor positioning | Placing Popover next to its trigger, Chart tooltips | Chrome 125, Safari 26. Where it's missing, Popover opens centered in the window and chart tooltips sit centered on their point |
+| `field-sizing: content` | Textarea growing with its text | Chrome 123. Elsewhere Textarea keeps its height and can be resized by hand |
+
+The last two are progressive: components work without them and get better with them. Bootstrap's own page, [Browsers & devices](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/), explains its floor.
 
 ## CDN
 

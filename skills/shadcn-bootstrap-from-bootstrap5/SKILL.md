@@ -84,7 +84,7 @@ Variants are a style class plus a `theme-*` class.
 | (none) | `btn btn-text` (shadcn's ghost), `btn btn-subtle` |
 | `alert alert-danger` | `alert theme-danger` (shadcn-bootstrap adds `alert-title`, `alert-description`) |
 | `badge text-bg-primary`, `badge bg-danger` | `badge theme-primary`, `badge theme-danger` |
-| `text-bg-*` on any element | `theme-*` on a Bootstrap component |
+| `text-bg-*` on any element | `theme-*` on a Bootstrap component; `bg-primary fg-contrast-primary` on anything else |
 
 ### Forms
 
@@ -125,7 +125,12 @@ Responsive variants are a prefix, not an infix, and the colon is escaped in CSS 
 | `text-muted`, `text-body-secondary` | `fg-3` |
 | `text-body-tertiary` | `fg-4` |
 | `text-primary`, `text-danger` | `fg-primary`, `fg-danger` |
-| `bg-body-secondary`, `bg-body-tertiary`, `bg-light` | `bg-2`, `bg-3` (shadcn's `--muted` and `--accent`) |
+| `text-reset` | `fg-reset` |
+| `bg-body-tertiary` | `bg-1` (half of `--muted`) |
+| `bg-body-secondary` | `bg-2` (shadcn's `--muted`) |
+| `bg-light` | `bg-1` or `bg-2` |
+| `bg-dark` | `bg-black`, or `data-bs-theme="dark"` with `bg-body` on the element |
+| `bg-opacity-25`, `rgba(var(--bs-primary-rgb), .2)` | `bg-primary bg-opacity-20`, or `color-mix(in oklch, var(--bs-primary-bg) 20%, transparent)` (steps of 10; the `-rgb` variables are gone) |
 | `bg-primary-subtle` | `bg-subtle-primary` |
 | `fs-1` to `fs-6`, `display-*`, `lead` | `fs-xs`, `fs-sm`, `fs-md`, `fs-lg`, `fs-xl`, `fs-2xl` to `fs-6xl` (or `text-xs` to `text-6xl`) |
 | `small` | `small` or `text-sm` |
@@ -137,7 +142,7 @@ Spacing (`m*`, `p*`, `gap-*`), `d-*`, flex and alignment utilities, `w-100`, `te
 
 ## Step 6: Replace Sass customization with tokens
 
-Bootstrap 6's Sass uses modules: `@import "bootstrap/scss/bootstrap"` becomes `@use "bootstrap/scss/bootstrap" with (…)`, and many Bootstrap 5 variables are gone.
+Bootstrap 6's Sass uses modules: `@import "bootstrap/scss/bootstrap"` becomes `@use "bootstrap/scss/bootstrap" with (…)`, and many Bootstrap 5 variables are gone (`_variables.scss`, `_maps.scss` and `$enable-dark-mode` no longer exist). It also writes CSS variables without the `bs-` prefix, which Bootstrap's own build adds with PostCSS: a file you compile yourself needs that step before shadcn-bootstrap can map onto it (see the Sass page of the docs, `/docs/customize/sass/`).
 
 With shadcn-bootstrap you usually don't need Sass at all. Delete the color and radius overrides and set shadcn's CSS tokens after shadcn-bootstrap loads; the bridge maps them onto Bootstrap's `--bs-*` variables:
 

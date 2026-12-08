@@ -1,0 +1,112 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Motion
+description: How Bootstrap 6 components animate, the shadcn animations on top, and how to slow, change or remove them.
+eyebrow: Customize
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+In Bootstrap 6, CSS owns every transition. Its JavaScript only adds or removes a state class (`.show`, `.hiding`) and waits for the transition to end. shadcn-bootstrap changes those transitions to shadcn's: dialogs zoom in from 95%, tooltips and popovers fade and scale, toasts stack like Sonner. Everything stops for people who ask their system for less motion.
+
+## Bootstrap's transitions
+
+Each animated component reads three variables:
+
+| Variable | Purpose |
+| --- | --- |
+| `--bs-{component}-transition-property` | The properties that animate |
+| `--bs-{component}-transition-duration` | How long it runs. `0s` removes the motion |
+| `--bs-{component}-transition-timing` | The easing curve |
+
+Dialog, Drawer, Menu and Datepicker share one easing curve, `--bs-transition-timing-overlay` on `:root`, so a single override changes every overlay.
+
+The state classes Bootstrap's JavaScript toggles:
+
+| Class | Meaning |
+| --- | --- |
+| `.show` | Shown. Used by collapse, menu, popover, toast and tooltip |
+| `.active` | The shown tab pane |
+| `.hiding` | Only while an exit transition plays (alert, dialog, drawer) |
+| `.{component}-instant` | Opts one element out of its transition: `.dialog-instant`, `.toast-instant` |
+
+Collapse and Accordion animate their height with `interpolate-size`, so no JavaScript measures the content. Browsers without it open and close at once.
+
+## shadcn-bootstrap's animations
+
+| Component | Animation |
+| --- | --- |
+| Dialog, Alert Dialog | Fade and zoom from 95%, 200ms |
+| Sheet, Drawer | Slide in from their edge |
+| Popover, Hover Card, Tooltip | Fade and scale from 95%, 150ms |
+| Dropdown Menu, Select, Combobox | Bootstrap's menu fade on the overlay curve |
+| Toast | Slides in, stacks behind newer toasts with a smaller scale, 300ms |
+| Skeleton | shadcn's `animate-pulse`, 2s |
+| Accordion, Collapsible | Height, through Bootstrap's collapse |
+
+They use the same variables where Bootstrap has them, so the same overrides work. Here the dialog opens slowly:
+
+export const slowCss = `@layer custom {
+  .dialog {
+    --bs-dialog-transition-duration: 0.6s;
+  }
+}`;
+
+export const dialog = `<button type="button" class="btn btn-outline" data-bs-toggle="dialog" data-bs-target="#motion-dialog">Open Dialog</button>
+<dialog class="dialog" id="motion-dialog" aria-labelledby="motion-dialog-title" style="width: 24rem">
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="motion-dialog-title">Slow motion</h2>
+    <p class="dialog-description">This dialog takes 600ms to zoom in.</p>
+  </div>
+  <div class="dialog-footer">
+    <button type="button" class="btn btn-solid theme-primary" data-bs-dismiss="dialog">Close</button>
+  </div>
+  <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+</dialog>`;
+
+<Example title="A slower dialog" css={slowCss} code={dialog} js minHeight="10rem" />
+
+## Reduced motion
+
+Bootstrap wraps its transitions in `@media (prefers-reduced-motion: no-preference)`, and shadcn-bootstrap does the same with its own: under `prefers-reduced-motion: reduce` the skeleton stops pulsing, popovers and tooltips appear without scaling, and dialogs open at once. Components still work; only the movement goes. Bootstrap's JavaScript reads the computed duration, so its `shown` and `hidden` events fire right away when there is no transition.
+
+To check, turn on "Reduce motion" in your operating system's accessibility settings, or emulate `prefers-reduced-motion` in your browser's developer tools.
+
+## Remove motion
+
+From the narrowest to the widest:
+
+1. Add the component's `-instant` class to one element: `<dialog class="dialog dialog-instant">`.
+2. Add `.transition-none` (or `.animation-none` for keyframe animations) to one element.
+3. Set a `-duration` variable to `0s` for a component or a part of the page.
+4. Compile Bootstrap from Sass with `$enable-transitions: false` (see [Sass](/docs/customize/sass/#options)). This removes Bootstrap's transitions, not shadcn-bootstrap's.
+
+export const noneHtml = `<div class="d-flex flex-wrap gap-2">
+  <button type="button" class="btn btn-outline">Animated hover</button>
+  <button type="button" class="btn btn-outline transition-none">transition-none</button>
+</div>`;
+
+<Example title="transition-none" code={noneHtml} frameworks />
+
+## Animation utilities
+
+Bootstrap 6 has two one-shot animations: `.animation-shake` (a refused action, a wrong password) and `.animation-pop` (something new appears). Add the class to play it; remove and add it again to replay.
+
+export const shake = `<div class="d-grid gap-3" style="width: 18rem">
+  <input class="form-control" id="motion-code" placeholder="Enter 1234" aria-label="Code">
+  <button type="button" class="btn btn-solid theme-primary" id="motion-check">Check</button>
+</div>
+<script>
+  const input = document.getElementById("motion-code");
+  document.getElementById("motion-check").addEventListener("click", () => {
+    const ok = input.value === "1234";
+    input.setAttribute("aria-invalid", String(!ok));
+    input.classList.remove("animation-shake");
+    void input.offsetWidth;
+    if (!ok) input.classList.add("animation-shake");
+  });
+</script>`;
+
+<Example title="animation-shake on a wrong code" code={shake} frame minHeight="10rem" />
+
+<BootstrapRef />

@@ -1,0 +1,182 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Grid
+description: Rows, columns and gutters for page and form layouts.
+eyebrow: Layout
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+Bootstrap's grid is a 12-column flexbox layout: a `.row` holds columns, and each column says how many of the 12 it takes. In Bootstrap 6 the space between columns is a real `gap`, so there are no negative margins to fight, and a row needs no container around it.
+
+In React, Next.js, Vue and Angular, write rows and columns with the [Grid](/docs/components/grid/) components: `<Row>` and `<Col>`. Their props are the classes on this page (`<Col span={12} md={8}>` renders `col-12 md:col-8`), and the framework tabs under each example show them. Plain HTML uses the classes directly.
+
+For two-dimensional layouts, or ones that should respond to their own width, see [CSS Grid](/docs/layout/css-grid/).
+
+export const cell = (text) => `<div class="bg-2 rounded-4 p-4 small text-center">${text}</div>`;
+
+export const basic = `<div class="row w-100">
+  <div class="col">${cell("col")}</div>
+  <div class="col">${cell("col")}</div>
+  <div class="col">${cell("col")}</div>
+</div>`;
+
+<Example title="Three equal columns" code={basic} minHeight="7rem" frameworks />
+
+## How it works
+
+- `.row` is a flex container that wraps. Its children are columns.
+- A column's width is a share of 12: `.col-4` is a third, `.col-6` half.
+- `.col` without a number shares the remaining space equally.
+- Add a breakpoint prefix to change a column from that width up: `.md:col-6`. Without one, the class applies at every width.
+- The gap between columns is `--bs-gutter-x` (horizontal) and `--bs-gutter-y` (vertical), set by the `.g-*` classes. Column widths subtract it, so 12 columns always fit.
+
+## Columns
+
+### Sizes
+
+export const sizes = `<div class="d-grid gap-3 w-100">
+  <div class="row">
+    <div class="col-8">${cell("col-8")}</div>
+    <div class="col-4">${cell("col-4")}</div>
+  </div>
+  <div class="row">
+    <div class="col-3">${cell("col-3")}</div>
+    <div class="col-6">${cell("col-6")}</div>
+    <div class="col-3">${cell("col-3")}</div>
+  </div>
+  <div class="row">
+    <div class="col-auto">${cell("col-auto: fits its content")}</div>
+    <div class="col">${cell("col")}</div>
+  </div>
+</div>`;
+
+<Example title="Numbered, equal and auto columns" code={sizes} minHeight="12rem" frameworks />
+
+### Responsive
+
+Columns are full width until their breakpoint, so a layout stacks on phones and goes side by side from there. Combine prefixes to change it more than once.
+
+export const responsive = `<div class="row w-100">
+  <div class="md:col-8">${cell("md:col-8")}</div>
+  <div class="md:col-4">${cell("md:col-4")}</div>
+</div>`;
+
+<Example title="Stacked, then 8 and 4 from md" code={responsive} minHeight="8rem" frameworks />
+
+A typical dashboard: one column on phones, two on tablets, four on large screens.
+
+export const cards = (n) => Array.from({ length: n }, (_, i) => `  <div class="sm:col-6 lg:col-3">
+    <div class="card">
+      <div class="card-header">
+        <p class="card-description">${["Revenue", "Subscriptions", "Sales", "Active now"][i]}</p>
+        <h3 class="card-title fs-2xl">${["$45,231", "+2,350", "+12,234", "+573"][i]}</h3>
+      </div>
+    </div>
+  </div>`).join("\n");
+
+export const dashboard = `<div class="row g-6 w-100">
+${cards(4)}
+</div>`;
+
+<Example title="sm:col-6 lg:col-3" code={dashboard} minHeight="14rem" frameworks />
+
+### Row columns
+
+`.row-cols-*` sets the width of every child from the row, so the columns themselves need no class. It goes from 1 to 6, plus `auto`.
+
+export const rowCols = `<div class="row row-cols-2 md:row-cols-3 g-4 w-100">
+  <div>${cell("1")}</div>
+  <div>${cell("2")}</div>
+  <div>${cell("3")}</div>
+  <div>${cell("4")}</div>
+  <div>${cell("5")}</div>
+  <div>${cell("6")}</div>
+</div>`;
+
+<Example title="row-cols-2 md:row-cols-3" code={rowCols} minHeight="12rem" frameworks />
+
+### Alignment
+
+A row is a flex container, so the [flex utilities](/docs/utilities/flex-grid/) align its columns: `.align-items-*` on the row, `.align-self-*` on a column, `.justify-content-*` for leftover space.
+
+export const align = `<div class="row justify-content-between align-items-center bg-1 rounded-6 p-4 w-100" style="min-height: 8rem">
+  <div class="col-4">${cell("col-4")}</div>
+  <div class="col-4 align-self-end">${cell("align-self-end")}</div>
+</div>`;
+
+<Example title="justify-content-between align-items-center" code={align} minHeight="10rem" frameworks />
+
+### Order and offset
+
+`.order-*` (0 to 5, `first`, `last`) reorders columns visually; the reading and tab order stay as written. `.offset-*` (1 to 11) adds space before a column, from the inline start, so it mirrors in [RTL](/docs/customize/rtl/).
+
+export const order = `<div class="d-grid gap-3 w-100">
+  <div class="row">
+    <div class="col">${cell("First in the HTML")}</div>
+    <div class="col md:order-first">${cell("md:order-first")}</div>
+  </div>
+  <div class="row">
+    <div class="col-6 offset-3">${cell("col-6 offset-3")}</div>
+  </div>
+</div>`;
+
+<Example title="Reordering and offsetting" code={order} minHeight="10rem" frameworks />
+
+### Nesting
+
+A column can hold a new `.row`. Its 12 columns divide the parent column's width.
+
+export const nested = `<div class="row w-100">
+  <div class="col-8">
+    <div class="bg-1 rounded-6 p-4">
+      <p class="small fg-3 mb-3">col-8</p>
+      <div class="row">
+        <div class="col-6">${cell("col-6")}</div>
+        <div class="col-6">${cell("col-6")}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-4">${cell("col-4")}</div>
+</div>`;
+
+<Example title="A row inside a column" code={nested} minHeight="10rem" frameworks />
+
+`.col-*` classes also work outside a row, as plain percentage widths with no gutter to subtract.
+
+## Gutters
+
+The default gutter is `1.5rem` between columns and none between rows. `.g-*` sets both, `.gx-*` the horizontal one and `.gy-*` the vertical one. They take the spacing scale, from `0` to `12`, and a breakpoint prefix:
+
+| Class | Gap | | Class | Gap |
+| --- | --- | --- | --- | --- |
+| `.g-0` | `0` | | `.g-7` | `1.5rem` (the default) |
+| `.g-1` | `0.25rem` | | `.g-8` | `1.75rem` |
+| `.g-2` | `0.375rem` | | `.g-9` | `2rem` |
+| `.g-3` | `0.5rem` | | `.g-10` | `2.25rem` |
+| `.g-4` | `0.75rem` | | `.g-11` | `2.5rem` |
+| `.g-5` | `1rem` | | `.g-12` | `3rem` |
+| `.g-6` | `1.25rem` | | | |
+
+export const gutters = `<div class="d-grid gap-6 w-100">
+  <div class="row g-0">
+    <div class="col-6">${cell("g-0")}</div>
+    <div class="col-6">${cell("g-0")}</div>
+  </div>
+  <div class="row gx-9 gy-3">
+    <div class="col-6">${cell("gx-9 gy-3")}</div>
+    <div class="col-6">${cell("gx-9 gy-3")}</div>
+    <div class="col-6">${cell("gx-9 gy-3")}</div>
+    <div class="col-6">${cell("gx-9 gy-3")}</div>
+  </div>
+</div>`;
+
+<Example title="No gutter, then wide columns with tight rows" code={gutters} minHeight="14rem" frameworks />
+
+Set `--bs-gutter-x` or `--bs-gutter-y` on a row for a value off the scale. shadcn layouts mostly use `gap-4` and `gap-6` (Tailwind's 1rem and 1.5rem), which are `.g-5` and `.g-7` here.
+
+## Forms
+
+Rows and columns lay out forms too: two fields side by side, a label next to its input. See [Forms: Layout](/docs/forms/layout/).
+
+<BootstrapRef />

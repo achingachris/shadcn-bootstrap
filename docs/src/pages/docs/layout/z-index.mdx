@@ -1,0 +1,85 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Z-index
+description: Bootstrap 6's --bs-z-* scale, and where each shadcn-bootstrap overlay sits on it or above it.
+eyebrow: Layout
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+Bootstrap 6 stacks its overlays on one scale of `--bs-z-*` variables, so menus, sticky headers, tooltips and toasts layer in a fixed order. Modal overlays skip the scale: Dialog, Sheet and Drawer open in the browser's top layer, above everything on the page.
+
+## The scale
+
+| Variable | Value | Class | Used by |
+| --- | --- | --- | --- |
+| `--bs-z-n1` | `-1` | `.z-n1` | Behind its siblings |
+| `--bs-z-0` to `--bs-z-3` | `0` to `3` | `.z-0` to `.z-3` | Small overlaps inside a component |
+| `--bs-z-menu` | `1000` | `.z-menu` | Menus, Datepicker |
+| `--bs-z-sticky` | `1010` | `.z-sticky` | `.sticky-top`, `.sticky-bottom` |
+| `--bs-z-fixed` | `1020` | `.z-fixed` | `.fixed-top`, `.fixed-bottom` |
+| `--bs-z-drawer` | `1030` | `.z-drawer` | Drawers that aren't modal |
+| `--bs-z-dialog` | `1040` | `.z-dialog` | Dialogs that aren't modal (`.dialog-nonmodal`) |
+| `--bs-z-popover` | `1050` | `.z-popover` | Bootstrap's popovers |
+| `--bs-z-tooltip` | `1060` | `.z-tooltip` | Tooltips |
+| `--bs-z-toast` | `1070` | `.z-toast` | Toast containers |
+
+Each component reads its own variable (`--bs-menu-zindex`, `--bs-tooltip-zindex`, `--bs-toast-zindex`…) which defaults to the scale, so you can move one component without moving the rest.
+
+## shadcn-bootstrap's overlays
+
+| Component | Layer |
+| --- | --- |
+| Dialog, Alert Dialog, Command (in a dialog) | Top layer: native `<dialog>` opened with `showModal()` |
+| Sheet, Drawer | Top layer: native `<dialog>` |
+| Sidebar on small screens | Top layer: it becomes a drawer below `md` |
+| Popover | Top layer: the native `popover` attribute |
+| Tooltip | `--bs-z-tooltip` (1060) |
+| Toast | `--bs-z-toast` (1070) on the container, `1` to `3` between stacked toasts |
+| Hover Card | `--bs-z-popover` (1050), positioned next to its trigger |
+| Dropdown Menu, Context Menu, Menubar, Navigation Menu | `--bs-z-menu` (1000) |
+| Select, Combobox, Date Picker | `--bs-z-menu` (1000) |
+| Sidebar on large screens | In the page flow; a few parts inside it use `1` and `2` |
+
+The top layer sits above every `z-index`, and the browser stacks top-layer elements in the order they opened. A dialog opened from a sheet is above the sheet, and its backdrop covers the sheet too. Nothing you set on the page can cover them, which is why modal overlays don't need the scale.
+
+## Use the scale in your own CSS
+
+Use the variables rather than numbers, so your elements keep their place relative to Bootstrap's:
+
+export const stickyCss = `@layer custom {
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--bs-z-sticky);
+    background: color-mix(in oklch, var(--background) 85%, transparent);
+    backdrop-filter: blur(8px);
+  }
+}`;
+
+export const stickyHtml = `<div class="border rounded-6 overflow-auto w-100" style="height: 12rem; max-width: 28rem">
+  <header class="app-header border-bottom d-flex align-items-center gap-3 px-5 py-4">
+    <span class="fw-semibold">Inbox</span>
+    <span class="badge ms-auto">3 new</span>
+  </header>
+  <div class="d-grid gap-3 p-5">
+    <div class="bg-2 rounded-4 p-5 small">Scroll this box</div>
+    <div class="bg-2 rounded-4 p-5 small">The header stays above the content</div>
+    <div class="bg-2 rounded-4 p-5 small">Third message</div>
+    <div class="bg-2 rounded-4 p-5 small">Fourth message</div>
+  </div>
+</div>`;
+
+<Example title="A sticky header on the scale" css={stickyCss} code={stickyHtml} minHeight="14rem" />
+
+For small overlaps (avatars in a stack, a badge on an icon), use `.z-0` to `.z-3` on positioned elements:
+
+export const stack = `<div class="d-flex">
+  <span class="avatar position-relative z-3 border border-2 border-bg"><img class="avatar-img" src="https://github.com/shadcn.png" alt="@shadcn"></span>
+  <span class="avatar position-relative z-2 border border-2 border-bg" style="margin-inline-start: -0.5rem"><img class="avatar-img" src="https://github.com/maxleiter.png" alt="@maxleiter"></span>
+  <span class="avatar position-relative z-1 border border-2 border-bg" style="margin-inline-start: -0.5rem"><img class="avatar-img" src="https://github.com/evilrabbit.png" alt="@evilrabbit"></span>
+</div>`;
+
+<Example title="z-3, z-2, z-1" code={stack} minHeight="7rem" />
+
+<BootstrapRef />

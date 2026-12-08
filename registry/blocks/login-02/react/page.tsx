@@ -2,11 +2,12 @@ import { GalleryVerticalEnd } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LoginForm } from "@/components/login-form";
 import styles from "./page.module.css";
+import { Col, Row } from "@/components/ui/grid";
 
 export default function LoginPage() {
   return (
-    <div className="d-grid min-vh-100 lg:grid-cols-2">
-      <div className="d-flex flex-column gap-5 p-7 md:p-11">
+    <Row gutter={0} className="min-vh-100">
+      <Col span={12} lg={6} className="d-flex flex-column gap-5 p-7 md:p-11">
         <div className="d-flex justify-content-center gap-3 md:justify-content-start">
           <a href="#" className="d-flex align-items-center gap-3 fw-medium fg-body text-decoration-none">
             <div
@@ -23,14 +24,14 @@ export default function LoginPage() {
             <LoginForm />
           </div>
         </div>
-      </div>
-      <div className="position-relative d-none lg:d-block bg-2">
+      </Col>
+      <Col lg={6} className="position-relative d-none lg:d-block bg-2">
         <img
           src="/placeholder.svg"
           alt="Image"
           className={cn("position-absolute top-0 start-0 w-100 h-100 object-fit-cover", styles.cover)}
         />
-      </div>
-    </div>
+      </Col>
+    </Row>
   );
 }

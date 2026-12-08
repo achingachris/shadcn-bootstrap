@@ -1,0 +1,235 @@
+// Navbar: a site header in the style of shadcn's blocks, on Bootstrap 6's .navbar. A row of
+// brand, ghost nav links and actions, 3.5rem tall with a bottom border. Below its expand
+// breakpoint the links move into a drawer (Bootstrap's own pattern: a <dialog class="drawer">
+// inside the navbar, opened by the toggler, laid out inline again by .{bp}:navbar-expand).
+// The breakpoint is a container query on the navbar's own width, not the viewport.
+//
+//   nav.navbar.md:navbar-expand (+ .navbar-sticky)                   Navbar expand="md" (sticky)
+//     .container-fluid                                               built into Navbar
+//       button.btn.btn-text.btn-icon.navbar-toggler                  NavbarToggle
+//         [data-bs-toggle="drawer"][data-bs-target="#id"]
+//       a.navbar-brand                                               NavbarBrand
+//       dialog.drawer.drawer-start.navbar-content#id                 NavbarContent (side="left")
+//         .drawer-header > h2.drawer-title                           title="Menu"
+//         .drawer-body                                               its children
+//           ul.nav.navbar-nav                                        NavbarNav
+//             li.nav-item > a.nav-link(.active)                      NavbarItem > NavbarLink (active)
+//         button.btn-close[data-bs-dismiss="drawer"]                 close X (last, like Sheet)
+//       .navbar-actions                                              NavbarActions (search, avatar …)
+//
+// Expand: .sm: / .md: / .lg: / .xl: / .2xl:navbar-expand, .navbar-expand (always), or none
+// (always a drawer). Needs drawer.css for the drawer surface.
+@use "../mixins" as *;
+
+// Tailwind's shadow-lg, as on shadcn's Sheet.
+$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+
+// lucide `x`, drawn through Bootstrap's .btn-close mask (as in Sheet).
+$close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M18 6 6 18'/%3e%3cpath d='m6 6 12 12'/%3e%3c/svg%3e");
+
+@layer custom {
+  .navbar {
+    --bs-navbar-padding-x: 0;
+    --bs-navbar-padding-y: 0;
+    --bs-navbar-min-height: 3.5rem;
+    --bs-navbar-bg: var(--background);
+    --bs-navbar-color: var(--muted-foreground);
+    --bs-navbar-hover-color: var(--foreground);
+    --bs-navbar-active-color: var(--foreground);
+    --bs-navbar-disabled-color: var(--muted-foreground);
+    --bs-navbar-brand-padding-y: 0;
+    --bs-navbar-brand-margin-end: 0.5rem;
+    --bs-navbar-brand-font-size: 1rem;
+    --bs-navbar-brand-font-weight: 600;
+    --bs-navbar-brand-color: var(--foreground);
+    --bs-navbar-brand-hover-color: var(--foreground);
+    --bs-navbar-nav-link-padding-x: 0.75rem;
+
+    // The navbar is an inline-size container, so it has no content width of its own:
+    // it fills its container instead (it may be a flex item).
+    width: 100%;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--foreground);
+    border-block-end: 1px solid var(--border);
+
+    // One row in both states: Bootstrap spreads the collapsed row with space-between.
+    > :is(.container, .container-fluid) {
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+      justify-content: flex-start;
+      min-width: 0;
+    }
+  }
+
+  // shadcn's sticky header: stays on top, translucent with a blur where supported. The blur
+  // sits on a ::before (as Bootstrap's .navbar-translucent does), so the navbar itself gets
+  // no backdrop-filter, which would trap fixed-position descendants.
+  .navbar-sticky {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--bs-z-sticky);
+    background-color: color-mix(in oklch, var(--bs-navbar-bg) 95%, transparent);
+
+    @supports (backdrop-filter: blur(0)) {
+      background-color: transparent;
+
+      &::before {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        content: "";
+        background-color: color-mix(in oklch, var(--bs-navbar-bg) 60%, transparent);
+        backdrop-filter: blur(8px);
+      }
+    }
+  }
+
+  .navbar-brand {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 0.5rem;
+    align-items: center;
+    line-height: 1.5rem;
+    border-radius: var(--bs-radius-3);
+    outline: 0;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    > svg {
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+
+  // Ghost icon button (Bootstrap hides it once the navbar expands).
+  .navbar-toggler {
+    flex-shrink: 0;
+  }
+
+  // shadcn's ghost size="sm" buttons as links: muted, the current page in the foreground color.
+  .navbar-nav {
+    --bs-nav-gap: 0.25rem;
+    --bs-nav-link-gap: 0.375rem;
+    --bs-nav-link-justify: flex-start;
+    --bs-nav-link-padding-x: 0.75rem;
+    --bs-nav-link-padding-y: 0;
+    --bs-nav-link-font-weight: 500;
+    --bs-nav-link-color: var(--muted-foreground);
+    --bs-nav-link-hover-color: var(--foreground);
+    --bs-nav-link-hover-bg: light-dark(var(--accent), color-mix(in oklch, var(--accent) 50%, transparent));
+    --bs-nav-link-active-color: var(--foreground);
+    --bs-nav-link-active-bg: transparent;
+    --bs-nav-link-disabled-color: var(--muted-foreground);
+    --bs-nav-link-transition-property: color, background-color, box-shadow;
+
+    .nav-link {
+      height: 2rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      border: 0;
+      border-radius: var(--bs-radius-4);
+      outline: 0;
+
+      // Hover keeps its background on the current page too (Bootstrap's .active comes later).
+      &.active:hover {
+        background-color: var(--bs-nav-link-hover-bg);
+      }
+
+      // Bootstrap highlights :focus; shadcn's ghost buttons only show focus from the keyboard.
+      &:focus:not(:hover, :focus-visible) {
+        background-color: transparent;
+      }
+
+      &:focus-visible {
+        @include focus-ring;
+      }
+
+      &.disabled,
+      &:disabled,
+      &[aria-disabled="true"] {
+        pointer-events: none;
+        opacity: 0.5;
+      }
+
+      svg {
+        flex-shrink: 0;
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+  }
+
+  .navbar-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.5rem;
+    align-items: center;
+    margin-inline-start: auto;
+  }
+
+  // ---------------------------------------------------------------------------
+  // The drawer, while open (below the expand breakpoint). Everything is scoped to [open]:
+  // once the navbar expands, Bootstrap lays the closed <dialog> out inline, and these rules
+  // must not reach it there.
+  // ---------------------------------------------------------------------------
+  .navbar-content[open] {
+    gap: 0;
+    box-shadow: $shadow-lg;
+
+    > .drawer-header {
+      padding-inline-end: 3rem;
+    }
+
+    > .drawer-body {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 0 1rem 1rem;
+      overflow-y: auto;
+    }
+
+    .navbar-nav {
+      gap: 0.125rem;
+    }
+
+    .nav-link {
+      width: 100%;
+      height: 2.25rem;
+    }
+
+    // Close X, top end (as in Sheet).
+    > .btn-close {
+      --bs-btn-close-size: 1rem;
+      --bs-btn-close-icon: #{$close-icon};
+      --bs-btn-close-opacity: 0.7;
+      --bs-btn-close-hover-opacity: 1;
+      --bs-btn-close-focus-opacity: 1;
+
+      position: absolute;
+      inset-block-start: 1rem;
+      inset-inline-end: 1rem;
+      border-radius: 0.125rem;
+
+      &:focus-visible {
+        @include focus-ring(2px);
+      }
+    }
+  }
+
+  // Inline (expanded) or closed, the drawer's close X stays hidden: Bootstrap hides only
+  // the drawer header.
+  .navbar-content:not([open]) > .btn-close {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .navbar-nav .nav-link {
+      transition: none;
+    }
+  }
+}

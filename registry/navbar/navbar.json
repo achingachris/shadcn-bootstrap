@@ -1,0 +1,106 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "navbar",
+  "title": "Navbar",
+  "description": "A site header with a brand, ghost nav links and actions. Below a breakpoint of its own width the links move into a drawer.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".navbar",
+      ".navbar-expand",
+      ".sm:navbar-expand",
+      ".md:navbar-expand",
+      ".lg:navbar-expand",
+      ".xl:navbar-expand",
+      ".2xl:navbar-expand",
+      ".navbar-sticky",
+      ".container-fluid",
+      ".navbar-brand",
+      ".navbar-toggler",
+      ".btn",
+      ".btn-text",
+      ".btn-icon",
+      ".drawer",
+      ".drawer-start",
+      ".drawer-end",
+      ".drawer-header",
+      ".drawer-title",
+      ".drawer-body",
+      ".btn-close",
+      ".navbar-content",
+      ".nav",
+      ".navbar-nav",
+      ".nav-item",
+      ".nav-link",
+      ".navbar-actions"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "navbar.css",
+      "type": "css"
+    },
+    {
+      "path": "navbar.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/navbar.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Navbar.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/NavbarActions.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/NavbarBrand.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/NavbarContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/NavbarItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/NavbarLink.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/NavbarNav.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/NavbarToggle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/navbar.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "button",
+    "drawer"
+  ],
+  "cssVars": [
+    "--background",
+    "--foreground",
+    "--muted-foreground",
+    "--accent",
+    "--border",
+    "--ring",
+    "--radius"
+  ]
+}

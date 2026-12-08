@@ -1,0 +1,64 @@
+<!-- example: On this page -->
+<div class="d-flex gap-6 w-100" style="max-width: 40rem">
+  <div class="flex-grow-1 overflow-auto border rounded-7 px-6" id="scrollspy-demo" style="height: 18rem" data-bs-spy="scroll" data-bs-target="#scrollspy-demo-toc" data-bs-smooth-scroll="true" tabindex="0">
+    <section id="scrollspy-demo-introduction" class="py-6">
+      <h3 class="fs-lg fw-semibold">Introduction</h3>
+      <p class="fg-3">This is not a component library. It is how you build your component library: open code you copy into your project and change as you like.</p>
+      <p class="fg-3 mb-0">Every component renders plain Bootstrap 6 classes, so one CSS file styles React, Vue, Angular and HTML alike.</p>
+    </section>
+    <section id="scrollspy-demo-installation" class="py-6 border-top">
+      <h3 class="fs-lg fw-semibold">Installation</h3>
+      <p class="fg-3">Add Bootstrap 6 and the shadcn-bootstrap CSS to your page, then copy the components you need.</p>
+      <p class="fg-3 mb-0">Bootstrap's JavaScript handles menus, drawers and this table of contents.</p>
+    </section>
+    <section id="scrollspy-demo-usage" class="py-6 border-top">
+      <h3 class="fs-lg fw-semibold">Usage</h3>
+      <p class="fg-3">Point each link at the id of a section. The link of the section in view turns to the foreground color.</p>
+      <p class="fg-3 mb-0">Scroll this box, or click a link to jump to its section.</p>
+    </section>
+    <section id="scrollspy-demo-faq" class="py-6 border-top" style="min-height: 14rem">
+      <h3 class="fs-lg fw-semibold">FAQ</h3>
+      <p class="fg-3 mb-0">The last section is marked once the box is scrolled to the bottom, even when it is too short to reach the top.</p>
+    </section>
+  </div>
+  <nav class="nav scrollspy flex-shrink-0" id="scrollspy-demo-toc" aria-labelledby="scrollspy-demo-title" style="width: 10rem">
+    <p class="scrollspy-title" id="scrollspy-demo-title">On this page</p>
+    <a class="nav-link scrollspy-link" href="#scrollspy-demo-introduction">Introduction</a>
+    <a class="nav-link scrollspy-link" href="#scrollspy-demo-installation">Installation</a>
+    <a class="nav-link scrollspy-link" href="#scrollspy-demo-usage">Usage</a>
+    <a class="nav-link scrollspy-link" href="#scrollspy-demo-faq">FAQ</a>
+  </nav>
+</div>
+
+<!-- example: Nested headings -->
+<div class="d-flex gap-6 w-100" style="max-width: 40rem">
+  <div class="flex-grow-1 overflow-auto border rounded-7 px-6" id="scrollspy-nested" style="height: 18rem" data-bs-spy="scroll" data-bs-target="#scrollspy-nested-toc" data-bs-smooth-scroll="true" tabindex="0">
+    <section id="scrollspy-nested-theming" class="py-6">
+      <h3 class="fs-lg fw-semibold">Theming</h3>
+      <p class="fg-3 mb-0">Colors, radius and fonts are CSS variables in tokens.css.</p>
+      <h4 id="scrollspy-nested-colors" class="fs-md fw-semibold pt-6">Colors</h4>
+      <p class="fg-3 mb-0">Each color is a light-dark() pair, so dark mode follows the color scheme.</p>
+      <h4 id="scrollspy-nested-radius" class="fs-md fw-semibold pt-6">Radius</h4>
+      <p class="fg-3 mb-0">One base radius; every other one is derived from it.</p>
+    </section>
+    <section id="scrollspy-nested-dark-mode" class="py-6 border-top">
+      <h3 class="fs-lg fw-semibold">Dark mode</h3>
+      <p class="fg-3 mb-0">Set data-bs-theme="dark" on any element to switch it and everything inside it.</p>
+      <h5 id="scrollspy-nested-system" class="fs-sm fw-semibold pt-6">Following the system</h5>
+      <p class="fg-3 mb-0">Leave the attribute off and the page follows the operating system's setting.</p>
+    </section>
+    <section id="scrollspy-nested-rtl" class="py-6 border-top" style="min-height: 14rem">
+      <h3 class="fs-lg fw-semibold">Right to left</h3>
+      <p class="fg-3 mb-0">Components use logical properties, so dir="rtl" mirrors them.</p>
+    </section>
+  </div>
+  <nav class="nav scrollspy flex-shrink-0" id="scrollspy-nested-toc" aria-labelledby="scrollspy-nested-title" style="width: 10rem">
+    <p class="scrollspy-title" id="scrollspy-nested-title">On this page</p>
+    <a class="nav-link scrollspy-link" href="#scrollspy-nested-theming">Theming</a>
+    <a class="nav-link scrollspy-link" href="#scrollspy-nested-colors" data-depth="2">Colors</a>
+    <a class="nav-link scrollspy-link" href="#scrollspy-nested-radius" data-depth="2">Radius</a>
+    <a class="nav-link scrollspy-link" href="#scrollspy-nested-dark-mode">Dark mode</a>
+    <a class="nav-link scrollspy-link" href="#scrollspy-nested-system" data-depth="3">Following the system</a>
+    <a class="nav-link scrollspy-link" href="#scrollspy-nested-rtl">Right to left</a>
+  </nav>
+</div>

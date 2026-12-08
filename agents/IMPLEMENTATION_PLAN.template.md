@@ -50,7 +50,7 @@ packages/css/scss/
   components/_<name>.scss         one partial per component
   entries/shadcn-bootstrap.scss   bridge + all components (build prepends tokens)
   entries/bridge.scss
-registry/catalog.json             all components (shadcn's 66 + Footer): tier, batch, status, v6 base, approach
+registry/catalog.json             all components (shadcn's 66, Bootstrap-only ones with origin "bootstrap", Footer with origin "project"): tier, batch, status, v6 base, approach
 registry/schema.json              JSON Schema for manifests + catalog
 registry/<name>/<name>.json       manifest (built components only)
 registry/<name>/<name>.example.html  reference markup, split by <!-- example: Title -->
@@ -140,6 +140,15 @@ Page layouts built from the components, modeled on shadcn/ui's blocks (dashboard
 - [ ] Verify each guide end-to-end in a freshly generated app once the package is published
 - [ ] Deploy (static host), search, SRI hashes in install docs once published
 - [ ] v1.0.0 + launch post (dev.to, Bootstrap and frontend communities, Python Kenya)
+
+### Phase 8: Bootstrap coverage
+Everything Bootstrap 6 documents, presented the shadcn/ui way. `docs/src/lib/bootstrap-coverage.ts` lists every page of Bootstrap's docs (its `site/data/sidebar.yml`) and where we cover it; `/docs/bootstrap/` renders it.
+- [x] Docs menu in Bootstrap's order: Customize, Layout, Content, Forms, Components (Bootstrap's extras in the same list), Utilities (one page per Bootstrap utility group), each page ending in `<BootstrapRef />`
+- [x] Bridge maps success, warning, info and inverse themes onto shadcn-style tokens; Placeholder, Icon link, Hover lift and image thumbnails restyled
+- [x] Bootstrap-only components as registry components (`origin: "bootstrap"`): Close Button, Chip, List Group, Floating Label, Password Strength, Stepper, Navbar, Nav Overflow, Scrollspy
+- [ ] Decide whether Input Group moves onto Bootstrap's `.form-adorn`
+- [ ] Banner, once Bootstrap documents it
+- [ ] On each Bootstrap alpha: diff its sidebar against `bootstrap-coverage.ts`, re-check every class used in the utility pages
 
 ## Components
 

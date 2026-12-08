@@ -1,0 +1,61 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Interactions
+description: Pointer events and text selection, with their Tailwind CSS equivalents.
+eyebrow: Utilities
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+export const pointerDemo = `<div class="d-grid gap-3 w-100" style="max-width: 22rem">
+  <div class="position-relative">
+    <input class="form-control pe-7" type="search" placeholder="Search docs" aria-label="Search docs">
+    <svg class="position-absolute top-50 end-0 translate-middle-y me-3 fg-3 pe-none" style="width: 1rem; height: 1rem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+  </div>
+  <p class="text-sm fg-3 mb-0">Clicks on the icon reach the input, because of <code>pe-none</code>.</p>
+</div>`;
+
+export const selectDemo = `<div class="card w-100" style="max-width: 24rem">
+  <div class="card-header">
+    <h3 class="card-title">Personal access token</h3>
+    <p class="card-description">Click the token once to select all of it.</p>
+  </div>
+  <div class="card-body d-grid gap-3">
+    <div class="bg-2 rounded-5 px-4 py-3 font-monospace text-sm text-truncate user-select-all">sb_demo_9f2c0a7e51d84b3c</div>
+    <div class="d-flex align-items-center gap-2 text-sm fg-3 user-select-none">
+      <kbd class="kbd">⌘</kbd><kbd class="kbd">C</kbd> to copy
+    </div>
+  </div>
+</div>`;
+
+Two small groups for how an element responds to the mouse and to text selection. Components already set both where they need to, so these are for your own markup.
+
+## Pointer events
+
+`pe-none` lets clicks pass through an element to whatever is under it, which is what you want for an icon laid over an input. `pe-auto` turns them back on for a child.
+
+<Example title="A search icon that doesn't block the input" code={pointerDemo} frameworks minHeight="8rem" />
+
+| Class | CSS | Tailwind CSS |
+| --- | --- | --- |
+| `pe-none` | `pointer-events: none` | `pointer-events-none` |
+| `pe-auto` | `pointer-events: auto` | `pointer-events-auto` |
+
+Mind the name: `pe-none` and `pe-auto` are pointer events, while `pe-0` to `pe-12` are padding at the inline end. `pe-none` doesn't disable anything: the element can still be focused and activated from the keyboard. To disable a control, use the `disabled` attribute; to take a whole region out of reach, use `inert`.
+
+## User select
+
+`user-select-all` selects the whole text on one click, useful for tokens, IDs and commands. `user-select-none` keeps decorative text such as key hints out of a selection.
+
+<Example title="A token that selects in one click" code={selectDemo} frameworks minHeight="13rem" />
+
+| Class | CSS | Tailwind CSS |
+| --- | --- | --- |
+| `user-select-all` | `user-select: all` | `select-all` |
+| `user-select-auto` | `user-select: auto` | `select-auto` |
+| `user-select-text` | `user-select: text` | `select-text` |
+| `user-select-none` | `user-select: none` | `select-none` |
+
+Tailwind's `cursor-*` classes have no utility in Bootstrap 6. Buttons and links already show the right cursor; for anything else, set `style="cursor: pointer"`.
+
+<BootstrapRef />

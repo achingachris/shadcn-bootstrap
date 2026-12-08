@@ -122,21 +122,110 @@
   --bs-secondary-focus-ring: color-mix(in oklch, var(--ring) 50%, transparent);
   --bs-secondary-contrast: var(--secondary-foreground);
 
+  // Status themes share one recipe: the token is the text color and the solid fill, tints
+  // mix it into --background, emphasis text mixes it into --foreground. Those mixes are in
+  // oklab, not oklch: --background and --foreground are (near) gray, and oklch would carry
+  // their arbitrary hue into the tint (a green mixed with dark zinc turns blue-violet).
   --bs-danger-base: var(--destructive);
   --bs-danger-fg: var(--destructive);
-  --bs-danger-fg-emphasis: color-mix(in oklch, var(--destructive) 80%, var(--foreground));
+  --bs-danger-fg-emphasis: color-mix(in oklab, var(--destructive) 80%, var(--foreground));
   // Solid destructive fills (buttons, badges) are dimmed in dark mode, as shadcn's
   // dark:bg-destructive/60, so white text keeps its contrast.
   --bs-danger-bg: light-dark(var(--destructive), color-mix(in oklch, var(--destructive) 60%, transparent));
-  --bs-danger-bg-subtle: color-mix(in oklch, var(--destructive) 10%, var(--background));
-  --bs-danger-bg-muted: color-mix(in oklch, var(--destructive) 20%, var(--background));
-  --bs-danger-border: color-mix(in oklch, var(--destructive) 40%, var(--background));
+  --bs-danger-bg-subtle: color-mix(in oklab, var(--destructive) 10%, var(--background));
+  --bs-danger-bg-muted: color-mix(in oklab, var(--destructive) 20%, var(--background));
+  --bs-danger-border: color-mix(in oklab, var(--destructive) 40%, var(--background));
   --bs-danger-focus-ring: color-mix(in oklch, var(--destructive) 30%, transparent);
   --bs-danger-contrast: var(--destructive-foreground);
+
+  // success, warning and info follow --success, --warning and --info (themes.mjs). Their
+  // -foreground tokens are dark in dark mode, so the solid fills need no dimming.
+  --bs-success-base: var(--success);
+  --bs-success-fg: var(--success);
+  --bs-success-fg-emphasis: color-mix(in oklab, var(--success) 80%, var(--foreground));
+  --bs-success-bg: var(--success);
+  --bs-success-bg-subtle: color-mix(in oklab, var(--success) 10%, var(--background));
+  --bs-success-bg-muted: color-mix(in oklab, var(--success) 20%, var(--background));
+  --bs-success-border: color-mix(in oklab, var(--success) 40%, var(--background));
+  --bs-success-focus-ring: color-mix(in oklch, var(--success) 30%, transparent);
+  --bs-success-contrast: var(--success-foreground);
+
+  --bs-warning-base: var(--warning);
+  // Amber is a fill color: as text on a light background it is darkened toward --foreground
+  // (AA on white and on the subtle tint).
+  --bs-warning-fg: light-dark(color-mix(in oklab, var(--warning) 60%, var(--foreground)), var(--warning));
+  --bs-warning-fg-emphasis: light-dark(
+    color-mix(in oklab, var(--warning) 50%, var(--foreground)),
+    color-mix(in oklab, var(--warning) 80%, var(--foreground))
+  );
+  --bs-warning-bg: var(--warning);
+  --bs-warning-bg-subtle: color-mix(in oklab, var(--warning) 10%, var(--background));
+  --bs-warning-bg-muted: color-mix(in oklab, var(--warning) 20%, var(--background));
+  --bs-warning-border: color-mix(in oklab, var(--warning) 40%, var(--background));
+  --bs-warning-focus-ring: color-mix(in oklch, var(--warning) 30%, transparent);
+  --bs-warning-contrast: var(--warning-foreground);
+
+  --bs-info-base: var(--info);
+  --bs-info-fg: var(--info);
+  --bs-info-fg-emphasis: color-mix(in oklab, var(--info) 80%, var(--foreground));
+  --bs-info-bg: var(--info);
+  --bs-info-bg-subtle: color-mix(in oklab, var(--info) 10%, var(--background));
+  --bs-info-bg-muted: color-mix(in oklab, var(--info) 20%, var(--background));
+  --bs-info-border: color-mix(in oklab, var(--info) 40%, var(--background));
+  --bs-info-focus-ring: color-mix(in oklch, var(--info) 30%, transparent);
+  --bs-info-contrast: var(--info-foreground);
+
+  // inverse: the page's own colors swapped, --foreground as the fill.
+  --bs-inverse-base: var(--foreground);
+  --bs-inverse-fg: var(--foreground);
+  --bs-inverse-fg-emphasis: var(--foreground);
+  --bs-inverse-bg: var(--foreground);
+  --bs-inverse-bg-subtle: var(--muted);
+  --bs-inverse-bg-muted: color-mix(in oklab, var(--foreground) 15%, var(--background));
+  --bs-inverse-border: color-mix(in oklab, var(--foreground) 40%, var(--background));
+  --bs-inverse-focus-ring: color-mix(in oklch, var(--ring) 50%, transparent);
+  --bs-inverse-contrast: var(--background);
+
+  // Bootstrap's `accent` theme (.theme-accent, .bg-accent, .fg-accent…) is left on its own
+  // indigo palette on purpose. shadcn's --accent is a neutral hover surface, not a brand
+  // color, so mapping one onto the other would make .theme-accent a gray.
 
   // shadcn's soft shadows
   --bs-box-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 5%);
   --bs-box-shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%);
+}
+
+// Radius utilities. bootstrap@6.0.0-alpha.2 compiles .rounded-1…9 (and .rounded-size-*,
+// -top-*, -end-*, -bottom-*, -start-*, plain .rounded) with literal rem values instead of
+// var(--bs-radius-*), so the radius scale above never reached them and `rounded-6` stayed
+// 0.625rem whatever --radius was. These rules point them back at the scale. They are
+// unlayered for the same reason as the :root block: they must beat `@layer utilities`,
+// and only unlayered CSS does. They only restate Bootstrap's own selectors and properties.
+$sb-radius-sides: (
+  top: (border-start-start-radius, border-start-end-radius),
+  end: (border-start-end-radius, border-end-end-radius),
+  bottom: (border-end-start-radius, border-end-end-radius),
+  start: (border-start-start-radius, border-end-start-radius),
+);
+
+.rounded,
+.rounded-size {
+  --bs-rounded-size: var(--bs-radius-5);
+}
+
+@for $i from 1 through 9 {
+  .rounded-#{$i},
+  .rounded-size-#{$i} {
+    --bs-rounded-size: var(--bs-radius-#{$i});
+  }
+
+  @each $side, $props in $sb-radius-sides {
+    .rounded-#{$side}-#{$i} {
+      @each $prop in $props {
+        #{$prop}: var(--bs-radius-#{$i});
+      }
+    }
+  }
 }
 
 @layer custom {

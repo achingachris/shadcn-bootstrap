@@ -1,0 +1,222 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Layout
+description: Display, position, overflow, aspect ratio, container queries and stacking order, with their Tailwind CSS equivalents.
+eyebrow: Utilities
+---
+import Example from "../../../components/Example.astro";
+import UtilityTable from "../../../components/UtilityTable.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+export const ratioDemo = `<div class="card w-100" style="max-width: 22rem">
+  <div class="card-body">
+    <img class="w-100 ratio-16x9 object-fit-cover rounded-6 bg-2" src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80" alt="Photo by Drew Beamer">
+  </div>
+  <div class="card-header">
+    <h3 class="card-title">Mountain cabin</h3>
+    <p class="card-description">A 16:9 cover, cropped to fit.</p>
+  </div>
+</div>`;
+
+export const containerDemo = `<div class="d-grid gap-4 w-100">
+  <div class="contains-inline card p-5" style="max-width: 18rem">
+    <div class="vstack sm:hstack gap-4">
+      <span class="avatar"><img class="avatar-img" src="https://github.com/shadcn.png" alt="@shadcn"><span class="avatar-fallback">CN</span></span>
+      <div class="flex-fill">
+        <p class="text-sm fw-medium mb-0">shadcn</p>
+        <p class="text-sm fg-3 mb-0">Narrow container: stacked</p>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm">Follow</button>
+    </div>
+  </div>
+  <div class="contains-inline card p-5">
+    <div class="vstack sm:hstack gap-4">
+      <span class="avatar"><img class="avatar-img" src="https://github.com/shadcn.png" alt="@shadcn"><span class="avatar-fallback">CN</span></span>
+      <div class="flex-fill">
+        <p class="text-sm fw-medium mb-0">shadcn</p>
+        <p class="text-sm fg-3 mb-0">Wide container: one row</p>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm">Follow</button>
+    </div>
+  </div>
+</div>`;
+
+export const displayDemo = `<div class="d-flex align-items-center gap-3 w-100 border rounded-7 px-4 py-3" style="max-width: 36rem">
+  <span class="fw-semibold">Acme</span>
+  <nav class="d-none md:d-flex gap-1 ms-auto">
+    <a href="#" class="btn btn-text btn-sm">Docs</a>
+    <a href="#" class="btn btn-text btn-sm">Pricing</a>
+    <a href="#" class="btn btn-text btn-sm">Blog</a>
+  </nav>
+  <button type="button" class="btn btn-outline btn-sm ms-auto md:d-none">Menu</button>
+</div>`;
+
+export const floatDemo = `<div class="text-sm" style="max-width: 26rem">
+  <span class="avatar avatar-lg float-start me-4 mb-2"><img class="avatar-img" src="https://github.com/shadcn.png" alt="@shadcn"><span class="avatar-fallback">CN</span></span>
+  <p class="mb-0">The avatar floats at the start of the line and the text wraps around it. In a right-to-left page it moves to the right with no extra class, because <code>float-start</code> uses the logical <code>inline-start</code> value.</p>
+</div>`;
+
+export const fitDemo = `<div class="d-flex flex-wrap gap-4">
+  <figure class="mb-0">
+    <div class="bg-2 rounded-6 overflow-hidden" style="width: 8rem; height: 8rem">
+      <img class="w-100 h-100 object-fit-cover" src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=400&dpr=2&q=80" alt="Cover">
+    </div>
+    <figcaption class="text-xs fg-3 mt-2">object-fit-cover</figcaption>
+  </figure>
+  <figure class="mb-0">
+    <div class="bg-2 rounded-6 overflow-hidden" style="width: 8rem; height: 8rem">
+      <img class="w-100 h-100 object-fit-contain" src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=400&dpr=2&q=80" alt="Contain">
+    </div>
+    <figcaption class="text-xs fg-3 mt-2">object-fit-contain</figcaption>
+  </figure>
+</div>`;
+
+export const overflowDemo = `<div class="border rounded-6 overflow-auto" style="height: 12rem; width: 14rem">
+  <div class="p-4">
+    <h4 class="text-sm fw-medium lh-1 mb-4">Tags</h4>
+    <div class="divide-y text-sm">
+      <div class="py-2">v1.2.0-beta.50</div>
+      <div class="py-2">v1.2.0-beta.49</div>
+      <div class="py-2">v1.2.0-beta.48</div>
+      <div class="py-2">v1.2.0-beta.47</div>
+      <div class="py-2">v1.2.0-beta.46</div>
+      <div class="py-2">v1.2.0-beta.45</div>
+      <div class="py-2">v1.2.0-beta.44</div>
+      <div class="py-2">v1.2.0-beta.43</div>
+    </div>
+  </div>
+</div>`;
+
+export const positionDemo = `<div class="d-flex gap-7 align-items-center">
+  <button type="button" class="btn btn-outline position-relative">
+    Inbox
+    <span class="badge rounded-pill position-absolute top-0 start-100 translate-middle font-tabular-nums">12</span>
+  </button>
+  <div class="position-relative">
+    <span class="avatar avatar-lg"><img class="avatar-img" src="https://github.com/evilrabbit.png" alt="@evilrabbit"><span class="avatar-fallback">ER</span></span>
+    <span class="position-absolute bottom-0 end-0 rounded-circle bg-success border border-bg border-2" style="width: 0.75rem; height: 0.75rem"></span>
+  </div>
+</div>`;
+
+export const visibilityDemo = `<div class="d-flex align-items-center gap-3">
+  <button type="button" class="btn btn-solid theme-primary">Save</button>
+  <span class="text-sm fg-3 invisible">Saved</span>
+  <button type="button" class="btn btn-outline">Cancel</button>
+</div>`;
+
+export const zDemo = `<div class="d-flex align-items-center">
+  <span class="avatar position-relative z-3"><img class="avatar-img" src="https://github.com/shadcn.png" alt="@shadcn"><span class="avatar-fallback">CN</span></span>
+  <span class="avatar position-relative z-2 ms--2"><img class="avatar-img" src="https://github.com/maxleiter.png" alt="@maxleiter"><span class="avatar-fallback">LR</span></span>
+  <span class="avatar position-relative z-1 ms--2"><img class="avatar-img" src="https://github.com/evilrabbit.png" alt="@evilrabbit"><span class="avatar-fallback">ER</span></span>
+</div>`;
+
+export const ratioTw = { "ratio-auto": "aspect-auto", "ratio-1x1": "aspect-square", "ratio-4x3": "aspect-4/3", "ratio-16x9": "aspect-video", "ratio-21x9": "aspect-21/9" };
+export const displayTw = {
+  "d-inline": "inline", "d-inline-block": "inline-block", "d-block": "block", "d-grid": "grid", "d-inline-grid": "inline-grid",
+  "d-table": "table", "d-table-row": "table-row", "d-table-cell": "table-cell", "d-flex": "flex", "d-inline-flex": "inline-flex",
+  "d-contents": "contents", "d-flow-root": "flow-root", "d-none": "hidden",
+};
+export const floatTw = { "float-start": "float-start", "float-end": "float-end", "float-none": "float-none" };
+export const fitTw = { "object-fit-contain": "object-contain", "object-fit-cover": "object-cover", "object-fit-fill": "object-fill", "object-fit-scale": "object-scale-down", "object-fit-none": "object-none" };
+export const overflowTw = Object.fromEntries(["", "x-", "y-"].flatMap((a) => ["auto", "hidden", "visible", "scroll"].map((v) => [`overflow-${a}${v}`, `overflow-${a}${v}`])));
+export const positionTw = {
+  "position-static": "static", "position-relative": "relative", "position-absolute": "absolute", "position-fixed": "fixed", "position-sticky": "sticky",
+  "top-0": "top-0", "top-50": "top-1/2", "top-100": "top-full", "bottom-0": "bottom-0", "bottom-50": "bottom-1/2", "bottom-100": "bottom-full",
+  "start-0": "start-0", "start-50": "start-1/2", "start-100": "start-full", "end-0": "end-0", "end-50": "end-1/2", "end-100": "end-full",
+  "translate-middle": "-translate-1/2", "translate-middle-x": "-translate-x-1/2", "translate-middle-y": "-translate-y-1/2",
+};
+export const zTw = { "z-n1": "-z-1", "z-0": "z-0", "z-1": "z-1", "z-2": "z-2", "z-3": "z-3" };
+
+Layout utilities decide how a box is displayed, where it sits and what happens to content that doesn't fit. They're Bootstrap 6's, with the same behavior as in stock Bootstrap; only their colors come from shadcn's tokens.
+
+## Aspect ratio
+
+Add `ratio-16x9`, `ratio-4x3`, `ratio-1x1` or `ratio-21x9` to any element, an image or an `<iframe>` included. Pair it with a width and, for images, `object-fit-cover`.
+
+<Example title="A 16:9 image in a card" code={ratioDemo} frameworks minHeight="20rem" />
+
+For another ratio, set the variable: `class="ratio-auto" style="--bs-ratio: 3 / 2"`. The [Aspect Ratio](/docs/components/aspect-ratio/) component wraps the same classes with shadcn's `ratio` prop.
+
+<UtilityTable match="^ratio-" tailwind={ratioTw} />
+
+## Container queries
+
+`contains-inline` makes an element a query container, so the responsive classes inside it react to the element's width instead of the viewport. Bootstrap 6 uses container queries for stacks (`sm:hstack`), its CSS grid (`.grid` with `md:g-col-6`), card groups, horizontal list groups, navbars and steppers. Those need a container around them; `.grid` is one already.
+
+<Example title="The same markup in a narrow and a wide container" code={containerDemo} frameworks align="start" minHeight="16rem" />
+
+| Class | CSS | Tailwind CSS |
+| --- | --- | --- |
+| `contains-inline` | `container-type: inline-size` | `@container` |
+| `contains-size` | `container-type: size` | |
+
+Tailwind's `@sm:` and `@md:` prefixes have no general equivalent: margin, padding and display utilities still follow the viewport. `contains-size` also measures height, so the element needs an explicit height. [Breakpoints](/docs/layout/breakpoints/) lists the container widths.
+
+## Display
+
+`d-*` sets `display`, and every value has responsive versions. Hide with `d-none` and show from a breakpoint up with `md:d-flex`, the way you would with Tailwind's `hidden md:flex`. Resize the window to see the links turn into a menu button.
+
+<Example title="Links from md up, a menu button below" code={displayDemo} frameworks minHeight="7rem" />
+
+<UtilityTable match="^d-" tailwind={displayTw} />
+
+For content that only screen readers should get, use `visually-hidden` (Tailwind's `sr-only`) from [Helpers](/docs/utilities/helpers/#visually-hidden).
+
+## Float
+
+`float-start` and `float-end` use logical values, so they follow the text direction. They're responsive: `md:float-end`. Reach for flexbox or grid for layout; floats are for wrapping text around an image.
+
+<Example title="Text around an avatar" code={floatDemo} frameworks minHeight="8rem" />
+
+<UtilityTable match="^float-" tailwind={floatTw} />
+
+## Object fit
+
+`object-fit-*` decides how an image or video fills a box of another shape. `cover` crops, `contain` letterboxes. They're responsive too.
+
+<Example title="Cover and contain in the same square" code={fitDemo} frameworks minHeight="12rem" />
+
+<UtilityTable match="^object-fit-" tailwind={fitTw} />
+
+## Overflow
+
+`overflow-auto` adds scrollbars only when content doesn't fit; `overflow-hidden` clips it, which also clips children to a rounded corner. `overflow-x-*` and `overflow-y-*` set one axis.
+
+<Example title="A scrolling list" code={overflowDemo} frameworks minHeight="14rem" />
+
+For scrollbars styled like shadcn's, use the [Scroll Area](/docs/components/scroll-area/) component.
+
+<UtilityTable match="^overflow-" tailwind={overflowTw} limit={12} />
+
+## Position
+
+`position-*` sets the position. `top-*`, `bottom-*`, `start-*` and `end-*` take 0, 50% or 100%, and `translate-middle` centers an element on that point. `start` and `end` are logical, so they flip in right-to-left pages.
+
+<Example title="A count badge and a status dot" code={positionDemo} frameworks minHeight="8rem" />
+
+Offsets come in three steps only. For `top-4` or `inset-x-0`, set the offset in `style` or your own CSS. `fixed-top`, `sticky-top` and their responsive versions are in [Helpers](/docs/utilities/helpers/#position).
+
+<UtilityTable match="^(position-|top-|bottom-|start-|end-|translate-middle)" tailwind={positionTw} limit={12} />
+
+## Visibility
+
+`invisible` hides an element and keeps its space, so nothing around it moves when it appears. `d-none` removes it from the layout. Both hide it from screen readers.
+
+<Example title="A hidden status that keeps its place" code={visibilityDemo} frameworks minHeight="6rem" />
+
+| Class | CSS | Tailwind CSS |
+| --- | --- | --- |
+| `visible` | `visibility: visible` | `visible` |
+| `invisible` | `visibility: hidden` | `invisible` |
+
+## Z-index
+
+`z-n1` to `z-3` order siblings that overlap. The named steps (`z-menu`, `z-sticky`, `z-fixed`, `z-drawer`, `z-dialog`, `z-popover`, `z-tooltip`, `z-toast`) are the levels Bootstrap's own overlays use, for your own elements that must sit with them. Like Tailwind's, they need a position other than `static`, or a flex or grid parent.
+
+<Example title="Overlapping avatars, first on top" code={zDemo} frameworks minHeight="6rem" />
+
+<UtilityTable match="^z-" tailwind={zTw} limit={14} />
+
+Tailwind's `z-10` to `z-50` have no match; pick the named level that fits, or see [Z-index](/docs/layout/z-index/) for the full scale.
+
+<BootstrapRef />

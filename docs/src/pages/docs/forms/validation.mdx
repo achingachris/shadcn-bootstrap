@@ -1,0 +1,153 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Validation
+description: Invalid states with aria-invalid, Field's error message, and the browser's own checks.
+eyebrow: Forms
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+shadcn marks an invalid control with `aria-invalid="true"` and shows the message below it. shadcn-bootstrap does the same: `aria-invalid="true"` (or Bootstrap's `.is-invalid` class) gives a control the destructive border and focus ring, and [Field](/docs/components/field/)'s `data-invalid` and `.field-error` color its label and message. The attribute is also what screen readers announce, so the look and the meaning can't drift apart.
+
+## Invalid fields
+
+Set three things on a field that failed:
+
+1. `aria-invalid="true"` on the control: destructive border, destructive focus ring.
+2. `data-invalid="true"` on the `.form-field`: destructive label.
+3. A `.field-error` with `role="alert"` for the message, tied to the control with `aria-describedby`.
+
+export const invalid = `<div class="field-group" style="max-width: 24rem">
+  <div class="form-field" role="group" data-invalid="true">
+    <label class="form-label" for="val-email">Email</label>
+    <input class="form-control" id="val-email" type="email" value="max@" aria-invalid="true" aria-describedby="val-email-error">
+    <div class="field-error" id="val-email-error" role="alert">Enter a valid email address.</div>
+  </div>
+  <div class="form-field" role="group">
+    <label class="form-label" for="val-name">Name</label>
+    <input class="form-control" id="val-name" value="Max Leiter">
+  </div>
+</div>`;
+
+<Example title="An invalid field next to a valid one" code={invalid} minHeight="12rem" frameworks />
+
+In React and Vue, pass `data-invalid` to `<Field>` and put the message in `<FieldError>`; in Angular, set `data-invalid` on `<sb-field>` and use `<sb-field-error>`. The framework tabs above show each version.
+
+## Server-side errors
+
+When the server rejects a value, render the field with the attributes above. Bootstrap's `.is-invalid` class gives the same look, if your backend's templates already write it, but add `aria-invalid="true"` too so screen readers know.
+
+export const server = `<div class="field-group" style="max-width: 24rem">
+  <div class="form-field" role="group" data-invalid="true">
+    <label class="form-label" for="val-username">Username</label>
+    <input class="form-control is-invalid" id="val-username" value="admin" aria-invalid="true" aria-describedby="val-username-error">
+    <div class="field-error" id="val-username-error" role="alert">This username is taken.</div>
+  </div>
+</div>`;
+
+<Example title="is-invalid from the server" code={server} minHeight="8rem" frameworks />
+
+## Browser validation
+
+The browser already checks `required`, `type="email"`, `minlength`, `pattern` and the rest. To show its result in shadcn's style:
+
+- Add `novalidate` to the `<form>`, so the browser doesn't show its own bubbles.
+- On submit, and as people fix a field, set `aria-invalid` and `data-invalid` from the control's `validity`, and put `validationMessage` (or your own text) in the `.field-error`.
+- Move focus to the first invalid control.
+
+export const client = `<form class="field-group" id="val-form" novalidate style="max-width: 24rem">
+  <div class="form-field" role="group">
+    <label class="form-label" for="val-c-email">Email</label>
+    <input class="form-control" id="val-c-email" type="email" required placeholder="m@example.com" aria-describedby="val-c-email-error">
+    <div class="field-error" id="val-c-email-error" role="alert" hidden></div>
+  </div>
+  <div class="form-field" role="group">
+    <label class="form-label" for="val-c-password">Password</label>
+    <input class="form-control" id="val-c-password" type="password" required minlength="8" aria-describedby="val-c-password-error">
+    <div class="field-error" id="val-c-password-error" role="alert" hidden></div>
+  </div>
+  <button type="submit" class="btn btn-solid theme-primary">Create account</button>
+</form>
+<script>
+  const form = document.getElementById("val-form");
+  const check = (input) => {
+    const field = input.closest(".form-field");
+    const error = field.querySelector(".field-error");
+    const invalid = !input.validity.valid;
+    input.setAttribute("aria-invalid", String(invalid));
+    field.dataset.invalid = String(invalid);
+    error.textContent = invalid ? input.validationMessage : "";
+    error.hidden = !invalid;
+    return invalid;
+  };
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const invalid = [...form.elements].filter((el) => el.matches(".form-control") && check(el));
+    invalid[0]?.focus();
+  });
+  form.addEventListener("input", (event) => {
+    if (event.target.getAttribute("aria-invalid") === "true") check(event.target);
+  });
+</script>`;
+
+<Example title="Press Create account with the fields empty" code={client} frame minHeight="16rem" />
+
+Form libraries (React Hook Form, VeeValidate, Angular's reactive forms) do the same work: bind their error state to `aria-invalid`, `data-invalid` and the error message.
+
+## Bootstrap's data-bs-validate
+
+Bootstrap 6 has a CSS-only option: `data-bs-validate` on a `<form>` shows `.invalid-feedback` messages next to controls that match `:user-invalid`, which the browser sets only after someone has edited the field or tried to submit. It works with shadcn-bootstrap: the message takes the destructive color, and the control gets the destructive border and focus ring from `:user-invalid`. The messages are fixed text in the markup, so for errors from a server or a form library use the pattern above.
+
+export const bsValidate = `<form class="field-group" data-bs-validate novalidate style="max-width: 24rem" onsubmit="event.preventDefault()">
+  <div class="form-field" role="group">
+    <label class="form-label" for="val-bs-email">Email</label>
+    <input class="form-control" id="val-bs-email" type="email" required placeholder="Type, then leave the field" aria-describedby="val-bs-email-feedback">
+    <div class="invalid-feedback" id="val-bs-email-feedback">Enter a valid email address.</div>
+  </div>
+</form>`;
+
+<Example title="data-bs-validate with :user-invalid" code={bsValidate} minHeight="9rem" />
+
+shadcn has no success state, so shadcn-bootstrap doesn't style Bootstrap's `.is-valid` or `data-bs-validate="valid"`.
+
+## Other controls
+
+`aria-invalid="true"` works the same on every control: [Textarea](/docs/components/textarea/), [Native Select](/docs/components/native-select/), [Checkbox](/docs/components/checkbox/), [Radio Group](/docs/components/radio-group/)'s radios, [Input Group](/docs/components/input-group/) (the whole group turns red), [Input OTP](/docs/components/input-otp/), [Slider](/docs/components/slider/) and [Date Picker](/docs/components/date-picker/).
+
+export const others = `<div class="field-group" style="max-width: 24rem">
+  <div class="form-field form-field-horizontal" role="group" data-invalid="true">
+    <input class="check" type="checkbox" id="val-terms" aria-invalid="true" aria-describedby="val-terms-error">
+    <div class="form-field-content">
+      <label class="form-label" for="val-terms">Accept terms and conditions</label>
+      <div class="field-error" id="val-terms-error" role="alert">You must accept the terms to continue.</div>
+    </div>
+  </div>
+  <div class="form-field" role="group" data-invalid="true">
+    <label class="form-label" for="val-plan">Plan</label>
+    <select class="form-control" id="val-plan" aria-invalid="true" aria-describedby="val-plan-error">
+      <option value="">Select a plan</option>
+      <option>Starter</option>
+      <option>Pro</option>
+    </select>
+    <div class="field-error" id="val-plan-error" role="alert">Choose a plan.</div>
+  </div>
+  <div class="form-field" role="group" data-invalid="true">
+    <label class="form-label" for="val-site">Website</label>
+    <div class="input-group">
+      <span class="input-group-text">https://</span>
+      <input class="form-control" id="val-site" value="not a url" aria-invalid="true" aria-describedby="val-site-error">
+    </div>
+    <div class="field-error" id="val-site-error" role="alert">Enter a domain, like example.com.</div>
+  </div>
+</div>`;
+
+<Example title="Checkbox, Native Select and Input Group" code={others} minHeight="20rem" frameworks />
+
+## Accessible errors
+
+- Keep `aria-invalid` and the visible state in sync; never show red without the attribute.
+- Point `aria-describedby` at the error so it's read when the control gets focus, and keep it on the description too if there is one (`aria-describedby="hint error"`).
+- `role="alert"` on the message announces it when it appears. Use it for errors shown after a submit, not for every keystroke.
+- Say what to do, not only what's wrong: "Enter a valid email address", not "Invalid".
+
+<BootstrapRef />

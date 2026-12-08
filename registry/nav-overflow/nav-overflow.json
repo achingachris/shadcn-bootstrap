@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "nav-overflow",
+  "title": "Nav Overflow",
+  "description": "A row of nav links that never wraps: the links that don't fit move into a More menu.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".nav-overflow",
+      ".nav",
+      ".nav-item",
+      ".nav-link",
+      ".nav-overflow-keep",
+      ".nav-overflow-item",
+      ".nav-overflow-toggle",
+      ".menu",
+      ".nav-overflow-menu",
+      ".menu-item"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "nav-overflow.css",
+      "type": "css"
+    },
+    {
+      "path": "nav-overflow.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/nav-overflow.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/NavOverflow.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/NavOverflowItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/NavOverflowLink.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/nav-overflow.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "dropdown-menu"
+  ],
+  "cssVars": [
+    "--foreground",
+    "--muted-foreground",
+    "--accent",
+    "--accent-foreground",
+    "--popover",
+    "--popover-foreground",
+    "--border",
+    "--ring",
+    "--radius"
+  ]
+}

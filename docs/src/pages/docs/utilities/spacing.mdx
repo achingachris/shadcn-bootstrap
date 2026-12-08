@@ -1,0 +1,114 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Spacing
+description: Margin, padding and space between children on Bootstrap 6's spacing scale, and how to convert Tailwind's numbers.
+eyebrow: Utilities
+---
+import Example from "../../../components/Example.astro";
+import UtilityTable from "../../../components/UtilityTable.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+export const marginDemo = `<div class="card w-100" style="max-width: 24rem">
+  <div class="card-header">
+    <h3 class="card-title">Notifications</h3>
+    <p class="card-description">You have 3 unread messages.</p>
+  </div>
+  <div class="card-body">
+    <div class="d-flex align-items-center">
+      <span class="text-sm fw-medium">Push notifications</span>
+      <span class="badge theme-secondary ms-auto">Off</span>
+    </div>
+    <p class="text-sm fg-3 mt-3 mb-0">Send notifications to this device.</p>
+  </div>
+</div>`;
+
+export const paddingDemo = `<div class="d-grid gap-4 w-100" style="max-width: 24rem">
+  <div class="border rounded-6 px-4 py-3 text-sm">
+    <span class="fw-medium">px-4 py-3</span>
+    <span class="fg-3">: the padding of an alert</span>
+  </div>
+  <div class="bg-1 border rounded-7 p-7 text-sm">
+    <span class="fw-medium">p-7</span>
+    <span class="fg-3">: the padding of a card</span>
+  </div>
+</div>`;
+
+export const spaceDemo = `<form class="space-y-7 w-100" style="max-width: 24rem">
+  <div class="space-y-3">
+    <label class="form-label d-block" for="space-name">Name</label>
+    <input class="form-control" id="space-name" placeholder="Pedro Duarte">
+  </div>
+  <div class="space-y-3">
+    <label class="form-label d-block" for="space-email">Email</label>
+    <input class="form-control" id="space-email" type="email" placeholder="m@example.com">
+  </div>
+  <button type="submit" class="btn btn-solid theme-primary">Save changes</button>
+</form>`;
+
+export const spaceXDemo = `<div class="d-flex space-x-3">
+  <button type="button" class="btn btn-outline btn-sm">Bold</button>
+  <button type="button" class="btn btn-outline btn-sm">Italic</button>
+  <button type="button" class="btn btn-outline btn-sm">Underline</button>
+</div>`;
+
+export const steps = { 0: "0", 1: "1", 2: "1.5", 3: "2", 4: "3", 5: "4", 6: "5", 7: "6", 8: "7", 9: "8", 10: "9", 11: "10", 12: "12" };
+export const tw = (prefixes) => Object.fromEntries(prefixes.flatMap((p) => [...Object.entries(steps).map(([b, t]) => [`${p}-${b}`, `${p}-${t}`]), [`${p}-auto`, `${p}-auto`]]));
+export const marginTw = { ...tw(["m", "mx", "my", "mt", "me", "mb", "ms"]), "me--1": "-me-1", "me--2": "-me-2", "ms--1": "-ms-1", "ms--2": "-ms-2" };
+export const paddingTw = tw(["p", "px", "py", "pt", "pe", "pb", "ps"]);
+
+Bootstrap 6 spaces things on a 12-step scale built from 1rem. The steps are not Tailwind's: the same number means a different size, so convert by size. Every spacing utility has responsive versions (`md:p-7`).
+
+| Step | Size | Tailwind CSS |
+| --- | --- | --- |
+| `0` | 0 | `0` |
+| `1` | 0.25rem | `1` |
+| `2` | 0.375rem | `1.5` |
+| `3` | 0.5rem | `2` |
+| `4` | 0.75rem | `3` |
+| `5` | 1rem | `4` |
+| `6` | 1.25rem | `5` |
+| `7` | 1.5rem | `6` |
+| `8` | 1.75rem | `7` |
+| `9` | 2rem | `8` |
+| `10` | 2.25rem | `9` |
+| `11` | 2.5rem | `10` |
+| `12` | 3rem | `12` |
+
+From 0.5rem up, the Bootstrap step is the Tailwind number plus one: `gap-2` becomes `gap-3`, `p-6` becomes `p-7`. Above 3rem there are no steps; use `style` or your own CSS. The scale is the same for margin, padding, gap and space.
+
+## Margin
+
+`m-*` sets all sides, `mx-*` and `my-*` one axis, and `mt-*`, `mb-*`, `ms-*`, `me-*` one side. `s` and `e` are start and end, so they flip in right-to-left pages, like Tailwind's `ms-*` and `me-*`. `ms-auto` pushes an item to the end of a flex row.
+
+<Example title="ms-auto and mt-3 in a card" code={marginDemo} frameworks minHeight="12rem" />
+
+Negative margins exist for the inline sides only: `ms--1`, `ms--2`, `me--1` and `me--2` (Tailwind's `-ms-1` and so on).
+
+<UtilityTable match="^(m|mx|my|mt|me|mb|ms)-" tailwind={marginTw} limit={14} />
+
+Tailwind's `ml-*` and `mr-*` are physical sides; Bootstrap only has the logical `ms-*` and `me-*`, which match them in left-to-right pages.
+
+## Padding
+
+`p-*`, `px-*`, `py-*`, `pt-*`, `pb-*`, `ps-*` and `pe-*` work the same way, on the same scale. Components bring their own padding; use these for the layout around them.
+
+<Example title="Alert and card padding" code={paddingDemo} frameworks minHeight="10rem" />
+
+<UtilityTable match="^(p|px|py|pt|pe|pb|ps)-" exclude="^pe-(none|auto)$" tailwind={paddingTw} limit={13} />
+
+## Space
+
+`space-y-*` puts margin between the direct children of an element, and `space-x-*` does it in a row. They work in any layout, not only flex and grid, which makes `space-y-*` handy for forms and text. In Bootstrap 6 they set the bottom (or end) margin on every child but the last.
+
+<Example title="A form spaced with space-y" code={spaceDemo} frameworks minHeight="16rem" />
+
+<Example title="Buttons spaced with space-x" code={spaceXDemo} frameworks minHeight="6rem" />
+
+| Class | CSS | Tailwind CSS |
+| --- | --- | --- |
+| `space-x-0` to `space-x-12` | `:where(.space-x-N > :not(:last-child)) { margin-inline-end: … }` | `space-x-*` |
+| `space-y-0` to `space-y-12` | `:where(.space-y-N > :not(:last-child)) { margin-block-end: … }` | `space-y-*` |
+
+The selector is wrapped in `:where()`, so it has no specificity: a margin utility on a child (`mb-0`) wins over it. Utilities still beat component margins, because they're in a later cascade layer. The steps convert like the rest: Tailwind's `space-y-4` is `space-y-5`, and `space-y-6` is `space-y-7`. In a flex or grid container, prefer `gap-*`.
+
+<BootstrapRef />

@@ -5,7 +5,7 @@
   "title": "Sidebar 03",
   "description": "A sidebar with submenus.",
   "categories": ["sidebar", "dashboard"],
-  "registryDependencies": ["sidebar", "breadcrumb", "separator"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "grid"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "800px", "shadcn": "sidebar-03" },
   "files": [

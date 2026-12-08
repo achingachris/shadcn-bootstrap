@@ -5,7 +5,7 @@
   "title": "Signup 02",
   "description": "A two column signup page with a cover image.",
   "categories": ["authentication", "signup"],
-  "registryDependencies": ["button", "field", "input"],
+  "registryDependencies": ["button", "field", "input", "grid"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "960px", "shadcn": "signup-02" },
   "files": [

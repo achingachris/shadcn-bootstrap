@@ -2,17 +2,31 @@
   "$schema": "../schema.json#/$defs/manifest",
   "name": "card",
   "title": "Card",
-  "description": "Displays a card with header, content, and footer.",
+  "description": "Displays a card with header, content, and footer, plus Bootstrap's image caps, list groups, overlays, themes and card groups.",
   "tier": 1,
   "bootstrap": {
     "classes": [
       ".card",
+      ".card-sm",
+      ".card-row",
+      ".card-subtle",
+      ".card-translucent",
       ".card-header",
       ".card-title",
       ".card-description",
+      ".card-subtitle",
       ".card-action",
       ".card-body",
-      ".card-footer"
+      ".card-text",
+      ".card-footer",
+      ".card-img",
+      ".card-img-top",
+      ".card-img-bottom",
+      ".card-img-start",
+      ".card-img-end",
+      ".card-img-overlay",
+      ".card-group",
+      ".card-header-tabs"
     ]
   },
   "files": [
@@ -49,7 +63,27 @@
       "type": "vue"
     },
     {
+      "path": "vue/CardGroup.vue",
+      "type": "vue"
+    },
+    {
       "path": "vue/CardHeader.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CardImage.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CardImageOverlay.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CardSubtitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CardText.vue",
       "type": "vue"
     },
     {
@@ -69,6 +103,7 @@
   "cssVars": [
     "--card",
     "--card-foreground",
+    "--muted",
     "--muted-foreground",
     "--border",
     "--radius"

@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { Col, Row } from "@/components/ui/grid";
 
 export default function Page() {
   return (
@@ -35,11 +36,17 @@ export default function Page() {
           </Breadcrumb>
         </header>
         <div className="d-flex flex-grow-1 flex-column gap-5 p-5">
-          <div className="d-grid gap-5 md:grid-cols-3">
-            <div className="bg-1 rounded-7" style={{ aspectRatio: "16 / 9" }} />
-            <div className="bg-1 rounded-7" style={{ aspectRatio: "16 / 9" }} />
-            <div className="bg-1 rounded-7" style={{ aspectRatio: "16 / 9" }} />
-          </div>
+          <Row cols={{ base: 1, md: 3 }} gutter={5}>
+            <Col>
+              <div className="bg-1 rounded-7" style={{ aspectRatio: "16 / 9" }} />
+            </Col>
+            <Col>
+              <div className="bg-1 rounded-7" style={{ aspectRatio: "16 / 9" }} />
+            </Col>
+            <Col>
+              <div className="bg-1 rounded-7" style={{ aspectRatio: "16 / 9" }} />
+            </Col>
+          </Row>
           <div className="flex-grow-1 bg-1 rounded-7" />
         </div>
       </SidebarInset>

@@ -35,8 +35,8 @@
       "batch": 0,
       "status": "built",
       "release": "0.0.1",
-      "bootstrap": "`.card`",
-      "approach": "header/title/description/content/footer spacing, card tokens"
+      "bootstrap": "`.card`, `.card-header`, `.card-body`, `.card-footer`, `.card-img-*`, `.card-img-overlay`, `.card-row`, `.card-subtle`, `.card-translucent`, `.card-group`",
+      "approach": "Bootstrap's structure and parts on card tokens; shadcn/ui's header (title, description, action), plain footer, `size` and one spacing variable on top"
     },
     {
       "name": "alert",
@@ -301,6 +301,8 @@
     {
       "name": "footer",
       "title": "Footer",
+      "origin": "project",
+      "section": "blocks",
       "tier": 1,
       "batch": null,
       "status": "built",
@@ -677,6 +679,116 @@
       "release": "0.0.4",
       "bootstrap": "custom `.trace` (Collapsible / `details`)",
       "approach": "icon/title/description/status; shimmer via skeleton pulse; expand via Collapsible"
+    },
+    {
+      "name": "close-button",
+      "title": "Close Button",
+      "origin": "bootstrap",
+      "tier": 1,
+      "batch": null,
+      "status": "built",
+      "release": "0.1.0",
+      "bootstrap": "`.btn-close`",
+      "approach": "ghost icon button with lucide's X (the icon Dialog and Sheet use) in a box that takes the accent background on hover"
+    },
+    {
+      "name": "chip",
+      "title": "Chip",
+      "origin": "bootstrap",
+      "tier": 1,
+      "batch": null,
+      "status": "built",
+      "release": "0.1.0",
+      "bootstrap": "`.chip` (scss/_chip.scss)",
+      "approach": "removable and selectable chips on badge and outline tokens; shares its look with Combobox chips"
+    },
+    {
+      "name": "list-group",
+      "title": "List Group",
+      "origin": "bootstrap",
+      "tier": 1,
+      "batch": null,
+      "status": "built",
+      "release": "0.1.0",
+      "bootstrap": "`.list-group`",
+      "approach": "bordered list on card tokens, actionable items, flush, numbered, with Badge"
+    },
+    {
+      "name": "floating-label",
+      "title": "Floating Label",
+      "origin": "bootstrap",
+      "tier": 1,
+      "batch": null,
+      "status": "built",
+      "release": "0.1.0",
+      "bootstrap": "`.form-floating` (forms/_floating-labels.scss)",
+      "approach": "label inside Input, Textarea or Native Select that moves up on focus or when filled"
+    },
+    {
+      "name": "password-strength",
+      "title": "Password Strength",
+      "origin": "bootstrap",
+      "tier": 2,
+      "batch": null,
+      "status": "built",
+      "release": "0.1.0",
+      "bootstrap": "`.strength` (forms/_strength.scss, Bootstrap Strength JS)",
+      "approach": "meter segments on muted, destructive and success tokens under a password Input"
+    },
+    {
+      "name": "stepper",
+      "title": "Stepper",
+      "origin": "bootstrap",
+      "tier": 1,
+      "batch": null,
+      "status": "built",
+      "release": "0.1.0",
+      "bootstrap": "`.stepper` (scss/_stepper.scss)",
+      "approach": "numbered steps with complete, active and upcoming states, horizontal and vertical"
+    },
+    {
+      "name": "navbar",
+      "title": "Navbar",
+      "origin": "bootstrap",
+      "tier": 2,
+      "batch": null,
+      "status": "built",
+      "release": "0.1.0",
+      "bootstrap": "`.navbar` + `.{bp}:navbar-expand`, Drawer (Bootstrap Drawer)",
+      "approach": "brand, links and actions; collapses into a Drawer on small screens"
+    },
+    {
+      "name": "grid",
+      "title": "Grid",
+      "origin": "bootstrap",
+      "tier": 1,
+      "batch": null,
+      "status": "built",
+      "release": "0.1.0",
+      "bootstrap": "`.container`, `.row`, `.col-*`, `.row-cols-*`, `.g-*`, `.offset-*`",
+      "approach": "`Container`, `Row` and `Col` map props to Bootstrap's grid classes; no CSS of its own"
+    },
+    {
+      "name": "nav-overflow",
+      "title": "Nav Overflow",
+      "origin": "bootstrap",
+      "tier": 2,
+      "batch": null,
+      "status": "built",
+      "release": "0.1.0",
+      "bootstrap": "`.nav-overflow` (Bootstrap NavOverflow JS)",
+      "approach": "links that don't fit move into a More menu"
+    },
+    {
+      "name": "scrollspy",
+      "title": "Scrollspy",
+      "origin": "bootstrap",
+      "tier": 2,
+      "batch": null,
+      "status": "built",
+      "release": "0.1.0",
+      "bootstrap": "`data-bs-spy=\"scroll\"` (Bootstrap ScrollSpy) on `.nav`",
+      "approach": "on this page table of contents that marks the section in view"
     }
   ],
   "blocks": [

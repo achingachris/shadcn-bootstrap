@@ -6,6 +6,11 @@
 // animation lives on a parent (.placeholder-glow); shadcn's Skeleton is a sized block in
 // --accent that animates itself, so it gets its own class. It reuses Bootstrap's
 // placeholder-pulse keyframes with shadcn's animate-pulse timing (opacity 1 -> 0.5).
+//
+// Bootstrap's own placeholders get the same look, so markup written for Bootstrap reads as a
+// Skeleton:
+//   <p class="placeholder-glow"><span class="placeholder col-6"></span></p>
+//   .placeholder-xs/-sm/-lg for the line height, .placeholder-wave for Bootstrap's sweep.
 @layer custom {
   .skeleton {
     --bs-placeholder-opacity-min: 0.5;
@@ -19,5 +24,30 @@
     @media (prefers-reduced-motion: reduce) {
       animation: none;
     }
+  }
+
+  // Bootstrap fills placeholders with currentcolor at 18% opacity; shadcn's Skeleton is
+  // --accent at full opacity, pulsing down to half.
+  .placeholder {
+    --bs-placeholder-opacity-max: 1;
+    --bs-placeholder-opacity-min: 0.5;
+
+    background-color: var(--accent);
+    border-radius: var(--bs-radius-4);
+  }
+
+  .placeholder-glow .placeholder,
+  .placeholder-pulse .placeholder {
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+
+  // A placeholder button (.btn.placeholder) is an empty skeleton block of the button's size,
+  // not a faded solid button.
+  .btn.placeholder {
+    color: transparent;
+    background-color: var(--accent);
+    border-color: transparent;
+    box-shadow: none;
+    opacity: var(--bs-placeholder-opacity-max); // .disabled would fade it to 0.5
   }
 }

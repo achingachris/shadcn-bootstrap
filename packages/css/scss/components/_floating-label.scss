@@ -1,0 +1,69 @@
+// Floating Label: a label inside an Input, Textarea or Native Select that moves up on
+// focus or once the field has a value, on Bootstrap 6's .form-floating.
+//
+//   .form-floating (.form-floating-always)
+//     label[for]                          (first, so screen readers read it before the value)
+//     input.form-control[placeholder] | textarea.form-control | select.form-control
+//
+// Input metrics (border, ring, radius, px-3, text-sm), 3.5rem tall to fit the label. The label
+// rests where the value goes, in --muted-foreground, and shrinks to text-xs above it.
+// Bootstrap needs a non-empty placeholder on inputs: it reads :placeholder-shown.
+@layer custom {
+  .form-floating {
+    --bs-form-floating-height: 3.5rem;
+    --bs-form-floating-line-height: 1.25;
+    --bs-form-floating-padding-x: 0.75rem;
+    --bs-form-floating-padding-y: 1rem;
+    --bs-form-floating-input-padding-t: 1.5rem;
+    --bs-form-floating-input-padding-b: 0.5rem;
+    --bs-form-floating-label-height: 1.25rem;
+    // The textarea label's backdrop must be opaque: it hides text scrolling under the label.
+    --bs-form-floating-label-bg: light-dark(var(--background), color-mix(in oklch, var(--input) 30%, var(--background)));
+    --bs-form-floating-label-disabled-bg: var(--bs-form-floating-label-bg);
+    // 0.875rem -> 0.75rem (text-sm -> text-xs), up into the top padding.
+    --bs-form-floating-label-transform: scale(0.857) translateY(-0.625rem);
+    --bs-form-floating-transition-duration: 0.15s;
+
+    // Block even on a custom element (Angular's <sb-floating-label>).
+    display: block;
+
+    > label {
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.25rem;
+      color: var(--muted-foreground);
+      transform-origin: top left;
+
+      &:dir(rtl) {
+        transform-origin: top right;
+      }
+    }
+
+    // Invalid control: the label follows the destructive border.
+    > label:has(~ :is([aria-invalid="true"], .is-invalid)) {
+      color: var(--destructive);
+    }
+
+    // shadcn's peer-disabled treatment, like Label.
+    > label:has(~ :disabled) {
+      color: var(--muted-foreground);
+      opacity: 0.5;
+    }
+
+    // Textarea: taller by default and still grows with its content (field-sizing).
+    &:has(> textarea.form-control) {
+      --bs-form-floating-height: 5.5rem;
+    }
+
+    // stylelint-disable-next-line selector-no-qualifying-type
+    > textarea.form-control {
+      height: auto;
+      min-height: var(--bs-form-floating-height);
+    }
+  }
+
+  // Inside a card the textarea label's backdrop is the card's color.
+  .card .form-floating {
+    --bs-form-floating-label-bg: light-dark(var(--card), color-mix(in oklch, var(--input) 30%, var(--card)));
+  }
+}

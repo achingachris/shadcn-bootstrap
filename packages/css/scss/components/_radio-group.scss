@@ -51,7 +51,8 @@
     }
 
     &[aria-invalid="true"],
-    &.is-invalid {
+    &.is-invalid,
+    [data-bs-validate] &:user-invalid {
       border-color: var(--destructive);
 
       &:focus-visible {

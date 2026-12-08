@@ -1,0 +1,184 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Color
+description: Text, background and theme colors that read shadcn's tokens, so they follow your theme and dark mode.
+eyebrow: Utilities
+---
+import Example from "../../../components/Example.astro";
+import UtilityTable from "../../../components/UtilityTable.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+export const textDemo = `<div class="card w-100" style="max-width: 22rem">
+  <div class="card-header">
+    <p class="card-description">Total revenue</p>
+    <h3 class="card-title text-3xl font-tabular-nums">$45,231.89</h3>
+  </div>
+  <div class="card-body d-grid gap-2 text-sm">
+    <p class="fg-body fw-medium mb-0">Trending up by 5.2% this month</p>
+    <p class="fg-3 mb-0">Visitors for the last 6 months</p>
+    <p class="fg-danger mb-0">2 invoices are overdue</p>
+  </div>
+</div>`;
+
+export const bgDemo = `<div class="card w-100" style="max-width: 24rem">
+  <div class="card-header">
+    <h3 class="card-title">API key</h3>
+    <p class="card-description">Use this key to authenticate requests.</p>
+  </div>
+  <div class="card-body d-grid gap-4">
+    <div class="bg-2 rounded-5 px-4 py-3 font-monospace text-sm text-truncate">sb_demo_9f2c0a7e51d84b3c</div>
+    <div class="bg-subtle-danger fg-danger border border-subtle-danger rounded-5 px-4 py-3 text-sm">
+      Revoking a key breaks every app that uses it.
+    </div>
+  </div>
+</div>`;
+
+export const schemeDemo = `<div class="d-flex flex-wrap gap-4">
+  <div class="card p-5 d-grid gap-3" data-bs-theme="light" style="width: 15rem">
+    <label class="form-label mb-0" for="scheme-light">Start date</label>
+    <input class="form-control" id="scheme-light" type="date">
+  </div>
+  <div class="card p-5 d-grid gap-3" data-bs-theme="dark" style="width: 15rem">
+    <label class="form-label mb-0" for="scheme-dark">Start date</label>
+    <input class="form-control" id="scheme-dark" type="date">
+  </div>
+</div>`;
+
+export const themeDemo = `<div class="d-grid gap-3 w-100" style="max-width: 28rem">
+  <div class="theme-success theme-subtle theme-border rounded-6 px-4 py-3 text-sm">Deployment finished in 42 seconds.</div>
+  <div class="theme-warning theme-subtle theme-border rounded-6 px-4 py-3 text-sm">Your trial ends in 3 days.</div>
+  <div class="theme-danger theme-subtle theme-border rounded-6 px-4 py-3 text-sm">Payment failed. Update your card to keep access.</div>
+  <div class="d-flex flex-wrap gap-2">
+    <span class="badge theme-success theme-subtle">Active</span>
+    <span class="badge theme-warning theme-muted">Pending</span>
+    <span class="badge theme-info theme-contrast">New</span>
+    <span class="badge theme-danger theme-subtle">Failed</span>
+  </div>
+</div>`;
+
+export const fgTw = {
+  "fg-body": "text-foreground",
+  "fg-1": "text-foreground",
+  "fg-3": "text-muted-foreground",
+  "fg-primary": "text-primary",
+  "fg-danger": "text-destructive",
+  "fg-bg": "text-background",
+  "fg-white": "text-white",
+  "fg-black": "text-black",
+  "fg-reset": "text-inherit",
+  "fg-contrast-primary": "text-primary-foreground",
+  "fg-contrast-secondary": "text-secondary-foreground",
+};
+
+export const bgTw = {
+  "bg-body": "bg-background",
+  "bg-1": "bg-muted/50",
+  "bg-2": "bg-muted",
+  "bg-3": "bg-accent",
+  "bg-4": "bg-border",
+  "bg-primary": "bg-primary",
+  "bg-secondary": "bg-secondary",
+  "bg-danger": "bg-destructive",
+  "bg-subtle-danger": "bg-destructive/10",
+  "bg-muted-danger": "bg-destructive/20",
+  "bg-fg": "bg-foreground",
+  "bg-white": "bg-white",
+  "bg-black": "bg-black",
+  "bg-transparent": "bg-transparent",
+};
+
+Bootstrap 6 names its color utilities after what they color: `fg-*` sets `color`, `bg-*` sets `background-color`. The bridge points the variables behind them at shadcn's tokens, so `fg-3` is `--muted-foreground` and `bg-2` is `--muted`, in light and dark mode.
+
+## Text color
+
+Use the `fg-*` classes for text. `fg-body` and `fg-3` cover most of shadcn/ui: foreground for content, muted foreground for descriptions and hints.
+
+<Example title="Foreground, muted and destructive text" code={textDemo} frameworks align="start" minHeight="13rem" />
+
+| Class | shadcn token | Tailwind CSS |
+| --- | --- | --- |
+| `fg-body`, `fg-1` | `--foreground` | `text-foreground` |
+| `fg-2` | between `--foreground` and `--muted-foreground` | |
+| `fg-3` | `--muted-foreground` | `text-muted-foreground` |
+| `fg-4` | `--muted-foreground`, faded toward `--background` | `text-muted-foreground/70` |
+| `fg-primary` | `--primary` | `text-primary` |
+| `fg-secondary` | `--muted-foreground` | `text-muted-foreground` |
+| `fg-danger` | `--destructive` | `text-destructive` |
+| `fg-success`, `fg-info` | `--success`, `--info` | |
+| `fg-warning` | `--warning`, mixed 60% with `--foreground` in light mode | |
+| `fg-inverse` | `--foreground` | `text-foreground` |
+| `fg-contrast-primary` | `--primary-foreground` | `text-primary-foreground` |
+| `fg-contrast-secondary` | `--secondary-foreground` | `text-secondary-foreground` |
+| `fg-emphasis-primary` | `--foreground` | |
+| `fg-bg` | `--background` | `text-background` |
+| `fg-reset` | `inherit` | `text-inherit` |
+
+Amber is too light to read on white, so `fg-warning` darkens `--warning` toward `--foreground` in light mode and uses it as is in dark mode. `fg-accent` is Bootstrap's own indigo, not shadcn's `--accent`. For shadcn's `text-accent-foreground`, read the token: `style="color: var(--accent-foreground)"`.
+
+Add `fg-opacity-10` to `fg-opacity-100` to fade a text color, like Tailwind's `/50` modifier: `fg-danger fg-opacity-50` is `text-destructive/50`. The opacity class fades the color a `fg-*` class set, so it needs one: `.theme-danger` alone gives it nothing to fade. The same goes for `bg-opacity-*` with `bg-*` and `border-opacity-*` with `border-*`.
+
+<UtilityTable match="^fg-" tailwind={fgTw} limit={14} />
+
+## Background
+
+`bg-body` and the numbered steps `bg-1` to `bg-4` follow shadcn's neutral ramp, from the page background up to the border color. Theme colors come as solid (`bg-danger`), subtle (`bg-subtle-danger`) and muted (`bg-muted-danger`) fills.
+
+<Example title="Muted fill and a destructive notice" code={bgDemo} frameworks align="start" minHeight="14rem" />
+
+| Class | shadcn token | Tailwind CSS |
+| --- | --- | --- |
+| `bg-body` | `--background` | `bg-background` |
+| `bg-1` | `--muted` at 50% over `--background` | `bg-muted/50` |
+| `bg-2` | `--muted` | `bg-muted` |
+| `bg-3` | `--accent` | `bg-accent` |
+| `bg-4` | `--border` | `bg-border` |
+| `bg-primary`, `bg-secondary` | `--primary`, `--secondary` | `bg-primary`, `bg-secondary` |
+| `bg-danger` | `--destructive` (60% in dark mode) | `bg-destructive` |
+| `bg-subtle-danger`, `bg-muted-danger` | `--destructive` at 10% and 20% | `bg-destructive/10`, `bg-destructive/20` |
+| `bg-subtle-primary`, `bg-subtle-secondary` | `--muted` | `bg-muted` |
+| `bg-muted-primary`, `bg-muted-secondary` | `--accent` | `bg-accent` |
+| `bg-fg`, `bg-inverse` | `--foreground` | `bg-foreground` |
+
+Watch two names. `bg-accent` is Bootstrap's indigo accent color; shadcn's `bg-accent` is `bg-3`. And `bg-muted-*` is Bootstrap's muted fill of a theme color; shadcn's `bg-muted` is `bg-2`.
+
+`bg-opacity-10` to `bg-opacity-100` fade a background (`bg-primary bg-opacity-50` is `bg-primary/50`), and `bg-gradient` lays a light gradient over any fill. There's no utility for `--card`, `--popover` or `--sidebar`: use the component, or `style="background: var(--card)"`.
+
+<UtilityTable match="^bg-" tailwind={bgTw} limit={14} />
+
+## Color scheme
+
+Dark mode in shadcn-bootstrap is the `data-bs-theme` attribute. Put it on any element to switch that subtree, here a card that stays dark on a light page:
+
+<Example title="data-bs-theme on one card" code={schemeDemo} frameworks minHeight="10rem" />
+
+The `color-scheme-*` utilities set only the CSS `color-scheme` property, which tells the browser how to paint native parts: date pickers, scrollbars and the canvas behind an `<iframe>`.
+
+| Class | CSS | Use it for |
+| --- | --- | --- |
+| `color-scheme-light` | `color-scheme: light` | A third-party `<iframe>` with no dark mode |
+| `color-scheme-dark` | `color-scheme: dark` | One native control that must stay dark |
+| `color-scheme-auto` | `color-scheme: light dark` | An element that follows the system, whatever the page theme |
+
+Every shadcn token is a `light-dark()` pair, and `light-dark()` reads `color-scheme`. So these classes also flip the tokens inside the element, while the background behind it doesn't change. Use `data-bs-theme` to switch a whole subtree and keep the utilities for native parts. [Dark mode](/docs/dark-mode/) has the full setup.
+
+## Theme
+
+`theme-{color}` picks a color; `theme-contrast`, `theme-subtle` and `theme-muted` paint a matching background and text, and `theme-border` adds the border. They work on plain elements and on components such as Badge.
+
+<Example title="Status messages and badges" code={themeDemo} frameworks align="start" minHeight="14rem" />
+
+| Class | Sets |
+| --- | --- |
+| `theme-primary`, `theme-secondary`, `theme-danger` | The color, from `--primary`, `--secondary` and `--destructive` |
+| `theme-success`, `theme-warning`, `theme-info` | The color, from `--success`, `--warning` and `--info` |
+| `theme-inverse` | The page colors swapped: `--foreground` as the fill, `--background` as the text |
+| `theme-accent` | Bootstrap's indigo (not shadcn's `--accent`) |
+| `theme-contrast` | Solid background, contrast text (`--primary` with `--primary-foreground`) |
+| `theme-subtle` | Light background, colored text |
+| `theme-muted` | Stronger background, emphasized text |
+| `theme-border` | A 1px border in the color |
+| `theme-reset` | Drops an inherited theme color |
+
+For `theme-primary` and `theme-secondary`, the subtle and muted fills are shadcn's neutral `--muted` and `--accent`, because shadcn has no tinted primary surface. To change what a theme color looks like, override its tokens; see [Colors](/docs/customize/colors/).
+
+<BootstrapRef />

@@ -1,0 +1,158 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Utilities
+description: Bootstrap 6's utility classes, drawn with shadcn's tokens. What they are, how they differ from Tailwind CSS, and where each one lives.
+eyebrow: Utilities
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+export const teamCard = `<div class="card w-100" style="max-width: 26rem">
+  <div class="card-header">
+    <h3 class="card-title">Team members</h3>
+    <p class="card-description">Invite your team members to collaborate.</p>
+  </div>
+  <div class="card-body d-grid gap-5">
+    <div class="d-flex align-items-center gap-4">
+      <span class="avatar">
+        <img class="avatar-img" src="https://github.com/shadcn.png" alt="@shadcn">
+        <span class="avatar-fallback">CN</span>
+      </span>
+      <div class="flex-fill min-w-0">
+        <p class="text-sm fw-medium lh-1 mb-1">Sofia Davis</p>
+        <p class="text-sm fg-3 text-truncate mb-0">m@example.com</p>
+      </div>
+      <span class="badge badge-outline">Owner</span>
+    </div>
+    <div class="d-flex align-items-center gap-4">
+      <span class="avatar">
+        <img class="avatar-img" src="https://github.com/evilrabbit.png" alt="@evilrabbit">
+        <span class="avatar-fallback">JL</span>
+      </span>
+      <div class="flex-fill min-w-0">
+        <p class="text-sm fw-medium lh-1 mb-1">Jackson Lee</p>
+        <p class="text-sm fg-3 text-truncate mb-0">p@example.com</p>
+      </div>
+      <span class="badge theme-secondary">Member</span>
+    </div>
+  </div>
+</div>`;
+
+export const responsive = `<div class="d-flex flex-column md:flex-row gap-3 w-100" style="max-width: 32rem">
+  <input class="form-control" type="email" placeholder="Email" aria-label="Email">
+  <button type="button" class="btn btn-solid theme-primary">Subscribe</button>
+</div>`;
+
+export const hoverLinks = `<p class="text-sm fg-3 mb-0">
+  Read the <a href="#" class="underline-opacity-30 hover:underline-opacity-100">docs</a>
+  or <a href="#" class="link-70 hover:link-100">open an issue</a>.
+</p>`;
+
+export const layers = `<div class="d-flex flex-wrap align-items-center gap-3">
+  <button type="button" class="btn btn-outline">Default</button>
+  <button type="button" class="btn btn-outline rounded-pill">Pill</button>
+  <button type="button" class="btn btn-solid theme-primary shadow-lg">Raised</button>
+  <span class="badge theme-secondary text-uppercase">Beta</span>
+</div>`;
+
+export const ownCss = `@layer utilities {
+  .size-6 { width: var(--bs-spacer-6); height: var(--bs-spacer-6); }
+  .size-10 { width: var(--bs-spacer-10); height: var(--bs-spacer-10); }
+}`;
+
+export const ownMarkup = `<div class="d-flex align-items-center gap-4">
+  <div class="size-10 d-grid place-items-center rounded-5 bg-2">
+    <svg class="size-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18"/><path d="M9 21V9"/><rect width="18" height="18" x="3" y="3" rx="2"/></svg>
+  </div>
+  <div>
+    <p class="text-sm fw-medium mb-0">Layouts</p>
+    <p class="text-sm fg-3 mb-0">Utilities you add sit with Bootstrap's.</p>
+  </div>
+</div>`;
+
+shadcn/ui styles everything with Tailwind CSS classes. shadcn-bootstrap uses the utility classes that ship in Bootstrap 6 instead: there is no extra CSS to install and no build step. Most Tailwind classes have a Bootstrap 6 equivalent with a similar name, and each page in this section lists both.
+
+<Example title="Composed with utilities" code={teamCard} frameworks align="start" minHeight="14rem" />
+
+Everything outside the Card, Avatar and Badge components above is a utility: `d-flex`, `gap-4`, `flex-fill`, `min-w-0`, `text-sm`, `fw-medium`, `fg-3`, `text-truncate`.
+
+## How utilities read shadcn's tokens
+
+Bootstrap 6 ships its utilities in `bootstrap.css`. shadcn-bootstrap adds none of its own. What it adds is the bridge, which points Bootstrap's `--bs-*` variables at shadcn's tokens. Any utility that reads one of those variables draws shadcn's color and follows your theme and dark mode with no extra classes.
+
+| Utility | Bootstrap variable | shadcn token |
+| --- | --- | --- |
+| `fg-body`, `fg-1` | `--bs-fg-body`, `--bs-fg-1` | `--foreground` |
+| `fg-3` | `--bs-fg-3` | `--muted-foreground` |
+| `bg-body` | `--bs-bg-body` | `--background` |
+| `bg-2`, `bg-3` | `--bs-bg-2`, `--bs-bg-3` | `--muted`, `--accent` |
+| `border`, `divide-x`, `divide-y` | `--bs-border-color` | `--border` |
+| `border-emphasized` | `--bs-border-emphasized` | `--input` |
+| `fg-primary`, `bg-primary`, `border-primary` | `--bs-primary-*` | `--primary` |
+| `fg-danger`, `bg-danger`, `border-danger` | `--bs-danger-*` | `--destructive` |
+| `rounded-1` to `rounded-9`, `rounded` | `--bs-radius-*` | `--radius` |
+| `font-body`, `font-monospace` | `--bs-body-font-family`, `--bs-font-mono` | `--font-sans`, `--font-mono` |
+| Links, `link-*` | `--bs-link-color` | `--primary` |
+
+The full mapping is on [Color](/docs/utilities/color/). The bridge also points the `rounded-*` utilities at shadcn's `--radius`, so they follow your radius like the components do. Utilities with fixed values, such as spacing, font sizes and `shadow-*`, are Bootstrap's own and don't change with your theme. [Theming](/docs/theming/) explains the tokens themselves.
+
+## Responsive prefixes
+
+Responsive utilities take a breakpoint prefix, like Tailwind: `md:flex-row` applies from the `md` breakpoint up. Bootstrap 5's infix (`flex-md-row`) is gone.
+
+<Example title="Stacked, then a row from md up" code={responsive} frameworks minHeight="8rem" />
+
+| Prefix | Bootstrap 6 | Tailwind CSS |
+| --- | --- | --- |
+| `sm:` | 576px | 640px |
+| `md:` | 768px | 768px |
+| `lg:` | 1024px | 1024px |
+| `xl:` | 1280px | 1280px |
+| `2xl:` | 1536px | 1536px |
+
+Only `sm` differs. Not every utility has responsive versions: display, flex, grid, alignment, order, float, object fit, margin, padding, gap, space, divide, text alignment and the sticky helpers do. Colors, borders, sizing and position don't, so `md:w-50` does nothing. [Breakpoints](/docs/layout/breakpoints/) covers the media and container queries behind them.
+
+## Hover prefix
+
+`hover:` exists for the link and underline utilities only: `hover:link-*`, `hover:underline-offset-*`, `hover:underline-opacity-*` and `hover:underline-thickness-*`.
+
+<Example title="Underlines that come in on hover" code={hoverLinks} frameworks minHeight="6rem" />
+
+Tailwind's other state prefixes (`focus-visible:`, `disabled:`, `data-[state=open]:`, `group-hover:`) and `dark:` have no utility equivalent. Components already style their own states, and colors switch with `data-bs-theme` because every token is a `light-dark()` pair. See [Dark mode](/docs/dark-mode/).
+
+## Cascade layers
+
+Bootstrap 6 puts all of its CSS in cascade layers, in this order: `colors`, `config`, `root`, `reboot`, `layout`, `content`, `forms`, `components`, `custom`, `helpers`, `utilities`. shadcn-bootstrap's component CSS goes in `custom`. Utilities come last, so a utility wins over any component style, whatever the selector, and none of them need `!important`.
+
+<Example title="Utilities override components" code={layers} frameworks minHeight="7rem" />
+
+This is the same model as Tailwind CSS v4, where utilities also sit in the last layer. CSS outside any layer beats every layer, utilities included, so put your own component styles in `@layer custom` to keep utilities able to override them.
+
+## From Tailwind CSS
+
+Each group below links to its page, which has the full class list with Tailwind equivalents.
+
+| Tailwind CSS | Bootstrap 6 | Page |
+| --- | --- | --- |
+| `text-muted-foreground`, `bg-muted`, `bg-accent` | `fg-3`, `bg-2`, `bg-3` | [Color](/docs/utilities/color/) |
+| `hidden`, `block`, `relative`, `absolute`, `aspect-video` | `d-none`, `d-block`, `position-relative`, `position-absolute`, `ratio-16x9` | [Layout](/docs/utilities/layout/) |
+| `flex`, `flex-col`, `items-center`, `justify-between`, `grid-cols-3` | `d-flex`, `flex-column`, `align-items-center`, `justify-content-between`, `grid-cols-3` | [Flex & Grid](/docs/utilities/flex-grid/) |
+| `w-full`, `h-full`, `max-w-full`, `w-16` | `w-100`, `h-100`, `max-w-100`, `w-4` | [Sizing](/docs/utilities/sizing/) |
+| `p-4`, `mt-2`, `gap-2`, `space-y-4` | `p-5`, `mt-3`, `gap-3`, `space-y-5` | [Spacing](/docs/utilities/spacing/) |
+| `text-sm`, `font-medium`, `leading-none`, `truncate` | `text-sm`, `fw-medium`, `lh-1`, `text-truncate` | [Type](/docs/utilities/type/) |
+| `border`, `border-input`, `rounded-lg`, `divide-y` | `border`, `border-emphasized`, `rounded-6`, `divide-y` | [Borders](/docs/utilities/borders/) |
+| `pointer-events-none`, `select-none` | `pe-none`, `user-select-none` | [Interactions](/docs/utilities/interactions/) |
+| `shadow-sm`, `opacity-50`, `transition-none` | `shadow-sm`, `opacity-50`, `transition-none` | [Effects](/docs/utilities/effects/) |
+| `sr-only`, `truncate` | `visually-hidden`, `text-truncate` | [Helpers](/docs/utilities/helpers/) |
+
+Spacing is the one to watch: Bootstrap 6 numbers its steps differently, so `p-4` (1rem in Tailwind) is `p-5`. Convert by size, not by number. [Migrate from shadcn/ui](/docs/migration/#4-translate-tailwind-classes) walks through a whole project.
+
+## Add your own
+
+When a utility is missing, write it in `@layer utilities` after Bootstrap loads. It then sits with Bootstrap's utilities and overrides components the same way. Read Bootstrap's tokens (`--bs-spacer-*`, `--bs-radius-*`) so it matches the scale. Here are Tailwind's `size-*` classes, which Bootstrap doesn't have, on Bootstrap's spacing steps:
+
+<Example title="A size utility" css={ownCss} code={ownMarkup} minHeight="7rem" />
+
+For whole families with responsive and `hover:` versions, use Bootstrap's Sass utilities API: add an entry to the `$utilities` map and Bootstrap generates the classes. That needs a Sass build of Bootstrap; see [Sass](/docs/customize/sass/).
+
+<BootstrapRef />

@@ -1,9 +1,14 @@
-// Component data for the docs: the catalog (shadcn/ui's 66 components plus Footer) plus manifests/examples for built ones.
+// Component data for the docs: the catalog (shadcn/ui's 66 components, Bootstrap 6 components
+// shadcn/ui has no counterpart for, and Footer) plus manifests/examples for built ones.
 import catalogJson from "../../../registry/catalog.json";
 
 export interface CatalogEntry {
   name: string;
   title: string;
+  /** Absent means shadcn/ui. */
+  origin?: "shadcn" | "bootstrap" | "project";
+  /** Where the docs list it: Components (default) or UI Blocks (`blocks`), for a page section. */
+  section?: "components" | "blocks";
   tier: 1 | 2 | 3 | 4;
   batch: number | null;
   status: "built" | "in-progress" | "planned";
@@ -97,6 +102,18 @@ const PAGE_SECTION_IDS = ["installation", "variants", "examples", "source", "css
 
 export const components = [...catalog.components].sort((a, b) => a.title.localeCompare(b.title));
 export const builtComponents = components.filter((c) => c.status === "built");
+
+/** A component the docs list under UI Blocks (a page section such as Footer), not Components. */
+/** Layout components (Grid) only map props to Bootstrap's classes and ship no CSS file. */
+export const hasCss = (name: string) => Boolean(getManifest(name)?.files.some((f) => f.type === "css"));
+
+export const isBlockPart = (c: CatalogEntry) => c.section === "blocks";
+/** The components of the Components menu and index. */
+export const menuComponents = components.filter((c) => !isBlockPart(c));
+/** The components of the UI Blocks menu. */
+export const blockParts = components.filter(isBlockPart);
+/** A component's docs page: /docs/components/<name>/, or /docs/blocks/<name>/ for a block part. */
+export const componentHref = (c: CatalogEntry) => `/docs/${isBlockPart(c) ? "blocks" : "components"}/${c.name}/`;
 
 /** a <= b for plain x.y.z versions ("1.x" and the like never count as reached). */
 function versionAtMost(a: string, b: string): boolean {

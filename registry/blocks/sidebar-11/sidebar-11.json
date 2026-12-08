@@ -5,7 +5,7 @@
   "title": "Sidebar 11",
   "description": "A sidebar with a collapsible file tree.",
   "categories": ["sidebar", "dashboard"],
-  "registryDependencies": ["sidebar", "breadcrumb", "separator", "collapsible"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "collapsible", "grid"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "800px", "shadcn": "sidebar-11" },
   "files": [

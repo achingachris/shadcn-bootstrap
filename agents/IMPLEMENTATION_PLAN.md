@@ -50,7 +50,7 @@ packages/css/scss/
   components/_<name>.scss         one partial per component
   entries/shadcn-bootstrap.scss   bridge + all components (build prepends tokens)
   entries/bridge.scss
-registry/catalog.json             all components (shadcn's 66 + Footer): tier, batch, status, v6 base, approach
+registry/catalog.json             all components (shadcn's 66, Bootstrap-only ones with origin "bootstrap", Footer with origin "project"): tier, batch, status, v6 base, approach
 registry/schema.json              JSON Schema for manifests + catalog
 registry/<name>/<name>.json       manifest (built components only)
 registry/<name>/<name>.example.html  reference markup, split by <!-- example: Title -->
@@ -141,6 +141,15 @@ Page layouts built from the components, modeled on shadcn/ui's blocks (dashboard
 - [ ] Deploy (static host), search, SRI hashes in install docs once published
 - [ ] v1.0.0 + launch post (dev.to, Bootstrap and frontend communities, Python Kenya)
 
+### Phase 8: Bootstrap coverage
+Everything Bootstrap 6 documents, presented the shadcn/ui way. `docs/src/lib/bootstrap-coverage.ts` lists every page of Bootstrap's docs (its `site/data/sidebar.yml`) and where we cover it; `/docs/bootstrap/` renders it.
+- [x] Docs menu in Bootstrap's order: Customize, Layout, Content, Forms, Components (Bootstrap's extras in the same list), Utilities (one page per Bootstrap utility group), each page ending in `<BootstrapRef />`
+- [x] Bridge maps success, warning, info and inverse themes onto shadcn-style tokens; Placeholder, Icon link, Hover lift and image thumbnails restyled
+- [x] Bootstrap-only components as registry components (`origin: "bootstrap"`): Close Button, Chip, List Group, Floating Label, Password Strength, Stepper, Navbar, Nav Overflow, Scrollspy
+- [ ] Decide whether Input Group moves onto Bootstrap's `.form-adorn`
+- [ ] Banner, once Bootstrap documents it
+- [ ] On each Bootstrap alpha: diff its sidebar against `bootstrap-coverage.ts`, re-check every class used in the utility pages
+
 ## Components
 
 Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 complete v1.0; Tiers 3–4 ship in minor releases.
@@ -151,7 +160,7 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 com
 | --- | --- | --- | --- | --- | --- |
 | ✅ | 0 | Button | `.btn` | `--bs-btn-*` overrides; variants default/secondary/destructive/outline/ghost/link; sizes sm/lg/icon | 0.0.1 |
 | ✅ | 0 | Badge | `.badge` | default/secondary/destructive/outline variants | 0.0.1 |
-| ✅ | 0 | Card | `.card` | header/title/description/content/footer spacing, card tokens | 0.0.1 |
+| ✅ | 0 | Card | `.card`, `.card-header`, `.card-body`, `.card-footer`, `.card-img-*`, `.card-img-overlay`, `.card-row`, `.card-subtle`, `.card-translucent`, `.card-group` | Bootstrap's structure and parts on card tokens; shadcn/ui's header (title, description, action), plain footer, `size` and one spacing variable on top | 0.0.1 |
 | ✅ | 0 | Alert | `.alert` | default + destructive, icon slot via grid | 0.0.1 |
 | ✅ | 0 | Input | `.form-control` | height, input border, ring on focus, file input | 0.0.1 |
 | ✅ | 0 | Label | `.form-label` | weight/size, disabled peer state | 0.0.1 |
@@ -231,6 +240,21 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 com
 | ✅ | – | Message Scroller | custom | Custom `.message-scroller` scroll frame composing `.scroll-area`; presentational only | 0.0.4 |
 | ✅ | – | Questionnaire | custom `.questionnaire` (compose `.radio` / `.check` / `.form-control` / `.progress` / `.btn` / `.card`; Bootstrap `.stepper` is unrelated) | Custom layout mirroring shadcn Questionnaire parts; no step state; host owns previous/next/skip | 0.0.4 |
 | ✅ | – | Trace | custom `.trace` (Collapsible / `details`) | icon/title/description/status; shimmer via skeleton pulse; expand via Collapsible | 0.0.4 |
+
+### From Bootstrap: Bootstrap 6 components shadcn/ui has no counterpart for (10, 10 built)
+
+| | Batch | Component | Bootstrap 6 base | Approach | Release |
+| --- | --- | --- | --- | --- | --- |
+| ✅ | – | Close Button | `.btn-close` | ghost icon button with lucide's X (the icon Dialog and Sheet use) in a box that takes the accent background on hover | 0.1.0 |
+| ✅ | – | Chip | `.chip` (scss/_chip.scss) | removable and selectable chips on badge and outline tokens; shares its look with Combobox chips | 0.1.0 |
+| ✅ | – | List Group | `.list-group` | bordered list on card tokens, actionable items, flush, numbered, with Badge | 0.1.0 |
+| ✅ | – | Floating Label | `.form-floating` (forms/_floating-labels.scss) | label inside Input, Textarea or Native Select that moves up on focus or when filled | 0.1.0 |
+| ✅ | – | Password Strength | `.strength` (forms/_strength.scss, Bootstrap Strength JS) | meter segments on muted, destructive and success tokens under a password Input | 0.1.0 |
+| ✅ | – | Stepper | `.stepper` (scss/_stepper.scss) | numbered steps with complete, active and upcoming states, horizontal and vertical | 0.1.0 |
+| ✅ | – | Navbar | `.navbar` + `.{bp}:navbar-expand`, Drawer (Bootstrap Drawer) | brand, links and actions; collapses into a Drawer on small screens | 0.1.0 |
+| ✅ | – | Grid | `.container`, `.row`, `.col-*`, `.row-cols-*`, `.g-*`, `.offset-*` | `Container`, `Row` and `Col` map props to Bootstrap's grid classes; no CSS of its own | 0.1.0 |
+| ✅ | – | Nav Overflow | `.nav-overflow` (Bootstrap NavOverflow JS) | links that don't fit move into a More menu | 0.1.0 |
+| ✅ | – | Scrollspy | `data-bs-spy="scroll"` (Bootstrap ScrollSpy) on `.nav` | on this page table of contents that marks the section in view | 0.1.0 |
 
 ## Blocks
 

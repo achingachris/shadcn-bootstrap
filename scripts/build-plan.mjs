@@ -8,13 +8,19 @@ const catalog = JSON.parse(await readFile(join(root, "registry/catalog.json"), "
 const template = await readFile(join(root, "agents/IMPLEMENTATION_PLAN.template.md"), "utf8");
 const icon = (s) => (s === "built" ? "✅" : s === "in-progress" ? "🟡" : "⬜");
 
-const tables = Object.entries(catalog.tiers).map(([tier, label]) => {
-  const rows = catalog.components.filter((c) => String(c.tier) === tier);
+const table = (title, rows) => {
   const built = rows.filter((c) => c.status === "built").length;
-  const head = `### Tier ${tier}: ${label} (${rows.length}, ${built} built)\n\n| | Batch | Component | Bootstrap 6 base | Approach | Release |\n| --- | --- | --- | --- | --- | --- |`;
+  const head = `### ${title} (${rows.length}, ${built} built)\n\n| | Batch | Component | Bootstrap 6 base | Approach | Release |\n| --- | --- | --- | --- | --- | --- |`;
   const body = rows.map((c) => `| ${icon(c.status)} | ${c.batch ?? "–"} | ${c.title} | ${c.bootstrap} | ${c.approach} | ${c.release} |`);
   return [head, ...body].join("\n");
-});
+};
+// shadcn/ui's components (and the project's own) by tier, then Bootstrap-only components.
+const own = catalog.components.filter((c) => c.origin !== "bootstrap");
+const fromBootstrap = catalog.components.filter((c) => c.origin === "bootstrap");
+const tables = [
+  ...Object.entries(catalog.tiers).map(([tier, label]) => table(`Tier ${tier}: ${label}`, own.filter((c) => String(c.tier) === tier))),
+  ...(fromBootstrap.length ? [table("From Bootstrap: Bootstrap 6 components shadcn/ui has no counterpart for", fromBootstrap)] : []),
+];
 
 const blocks = catalog.blocks ?? [];
 const blockTable = [

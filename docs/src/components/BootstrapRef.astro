@@ -1,0 +1,26 @@
+---
+// "Bootstrap reference": links to the Bootstrap 6 docs pages this page covers, read from
+// lib/bootstrap-coverage.ts by the current URL. Put it at the end of a Customize, Layout,
+// Content, Forms or Utilities page: <BootstrapRef />. Pass `paths` to list other pages.
+import { bootstrapPages, bootstrapUrl, pagesCoveredBy } from "../lib/bootstrap-coverage";
+
+interface Props {
+  /** Bootstrap docs paths ("utilities/flex"). Defaults to every page that points at this one. */
+  paths?: string[];
+}
+const { paths } = Astro.props;
+const pages = paths
+  ? paths.map((path) => bootstrapPages.find((b) => b.path === path) ?? { title: path, path })
+  : pagesCoveredBy(Astro.url.pathname);
+---
+{pages.length > 0 && (
+  <aside class="docs-bootstrap-ref" aria-label="Bootstrap reference">
+    <p class="docs-bootstrap-ref-title">Bootstrap reference</p>
+    <p class="docs-bootstrap-ref-text">Every class and option is in Bootstrap 6's own docs:</p>
+    <ul>
+      {pages.map((b) => (
+        <li><a href={bootstrapUrl(b.path)} rel="noopener">{b.title}</a></li>
+      ))}
+    </ul>
+  </aside>
+)}

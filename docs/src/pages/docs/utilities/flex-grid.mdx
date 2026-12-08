@@ -1,0 +1,219 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Flex & Grid
+description: Flexbox and grid direction, sizing, gaps and alignment, with their Tailwind CSS equivalents.
+eyebrow: Utilities
+---
+import Example from "../../../components/Example.astro";
+import UtilityTable from "../../../components/UtilityTable.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+export const flexDemo = `<div class="d-flex align-items-center gap-4 w-100 border rounded-7 p-4" style="max-width: 26rem">
+  <span class="avatar flex-shrink-0"><img class="avatar-img" src="https://github.com/shadcn.png" alt="@shadcn"><span class="avatar-fallback">CN</span></span>
+  <div class="flex-fill min-w-0">
+    <p class="text-sm fw-medium mb-0">shadcn</p>
+    <p class="text-sm fg-3 text-truncate mb-0">Commented on "Add a flex-fill example to the docs"</p>
+  </div>
+  <button type="button" class="btn btn-outline btn-sm flex-shrink-0">View</button>
+</div>`;
+
+export const directionDemo = `<div class="d-flex flex-column-reverse md:flex-row md:justify-content-end gap-3 w-100" style="max-width: 32rem">
+  <button type="button" class="btn btn-outline">Cancel</button>
+  <button type="button" class="btn btn-solid theme-primary">Continue</button>
+</div>`;
+
+export const gridDemo = `<div class="d-grid grid-cols-1 sm:grid-cols-3 gap-4 w-100">
+  <div class="card">
+    <div class="card-header">
+      <p class="card-description">Total revenue</p>
+      <h3 class="card-title text-2xl font-tabular-nums">$45,231</h3>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <p class="card-description">New customers</p>
+      <h3 class="card-title text-2xl font-tabular-nums">1,234</h3>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <p class="card-description">Active accounts</p>
+      <h3 class="card-title text-2xl font-tabular-nums">45,678</h3>
+    </div>
+  </div>
+  <div class="alert grid-cols-fill" role="status">
+    <div class="alert-title">Numbers update every hour.</div>
+  </div>
+</div>`;
+
+export const gapDemo = `<div class="d-flex flex-wrap column-gap-3 row-gap-2" style="max-width: 20rem">
+  <span class="badge theme-secondary">React</span>
+  <span class="badge theme-secondary">Next.js</span>
+  <span class="badge theme-secondary">Vue</span>
+  <span class="badge theme-secondary">Angular</span>
+  <span class="badge theme-secondary">HTML</span>
+  <span class="badge theme-secondary">Bootstrap 6</span>
+  <span class="badge theme-secondary">Sass</span>
+</div>`;
+
+export const justifyContentDemo = `<div class="card w-100" style="max-width: 24rem">
+  <div class="card-header">
+    <h3 class="card-title">Create project</h3>
+    <p class="card-description">Deploy your new project in one click.</p>
+  </div>
+  <div class="card-body">
+    <input class="form-control" placeholder="Name of your project" aria-label="Project name">
+  </div>
+  <div class="card-footer justify-content-between">
+    <button type="button" class="btn btn-outline">Cancel</button>
+    <button type="button" class="btn btn-solid theme-primary">Deploy</button>
+  </div>
+</div>`;
+
+export const justifyItemsDemo = `<div class="d-grid grid-cols-3 justify-items-center gap-3 w-100 border rounded-7 p-4" style="max-width: 24rem">
+  <span class="avatar"><span class="avatar-fallback">AB</span></span>
+  <span class="avatar"><span class="avatar-fallback">CD</span></span>
+  <span class="avatar"><span class="avatar-fallback">EF</span></span>
+</div>`;
+
+export const alignItemsDemo = `<div class="d-flex align-items-center gap-3">
+  <span class="avatar"><img class="avatar-img" src="https://github.com/shadcn.png" alt="@shadcn"><span class="avatar-fallback">CN</span></span>
+  <div>
+    <p class="text-sm fw-medium lh-1 mb-1">shadcn</p>
+    <p class="text-sm fg-3 mb-0">Centered against the avatar</p>
+  </div>
+</div>`;
+
+export const alignContentDemo = `<div class="d-flex flex-wrap align-content-start gap-2 border rounded-7 p-4" style="height: 8rem; width: 16rem">
+  <span class="badge badge-outline">Design</span>
+  <span class="badge badge-outline">Engineering</span>
+  <span class="badge badge-outline">Marketing</span>
+  <span class="badge badge-outline">Sales</span>
+  <span class="badge badge-outline">Support</span>
+</div>`;
+
+export const alignSelfDemo = `<div class="d-flex gap-3 border rounded-7 p-4" style="height: 7rem; width: 20rem">
+  <div class="flex-fill">
+    <p class="text-sm fw-medium mb-0">Storage</p>
+    <p class="text-sm fg-3 mb-0">8.2 GB of 10 GB used</p>
+  </div>
+  <button type="button" class="btn btn-outline btn-sm align-self-end">Upgrade</button>
+</div>`;
+
+export const placeItemsDemo = `<div class="d-grid place-items-center text-center border rounded-7 p-9 w-100" style="max-width: 24rem; --bs-border-style: dashed">
+  <div>
+    <p class="fw-medium mb-1">No projects yet</p>
+    <p class="text-sm fg-3 mb-4">Create your first project to get started.</p>
+    <button type="button" class="btn btn-solid theme-primary btn-sm">Create project</button>
+  </div>
+</div>`;
+
+export const flexTw = {
+  "flex-fill": "flex-auto", "flex-row": "flex-row", "flex-column": "flex-col", "flex-row-reverse": "flex-row-reverse", "flex-column-reverse": "flex-col-reverse",
+  "flex-grow-0": "grow-0", "flex-grow-1": "grow", "flex-shrink-0": "shrink-0", "flex-shrink-1": "shrink",
+  "flex-wrap": "flex-wrap", "flex-nowrap": "flex-nowrap", "flex-wrap-reverse": "flex-wrap-reverse",
+};
+export const orderTw = { "order-first": "order-first", "order-last": "order-last", ...Object.fromEntries([0, 1, 2, 3, 4, 5].map((n) => [`order-${n}`, `order-${n}`])) };
+export const gridTw = {
+  "grid-cols-1": "grid-cols-1", "grid-cols-2": "grid-cols-2", "grid-cols-3": "grid-cols-3", "grid-cols-4": "grid-cols-4", "grid-cols-6": "grid-cols-6",
+  "grid-cols-subgrid": "grid-cols-subgrid", "grid-cols-fill": "col-span-full",
+  "grid-auto-flow-row": "grid-flow-row", "grid-auto-flow-column": "grid-flow-col", "grid-auto-flow-dense": "grid-flow-dense",
+};
+export const steps = { 0: "0", 1: "1", 2: "1.5", 3: "2", 4: "3", 5: "4", 6: "5", 7: "6", 8: "7", 9: "8", 10: "9", 11: "10", 12: "12" };
+export const gapTw = Object.fromEntries([["gap", "gap"], ["row-gap", "gap-y"], ["column-gap", "gap-x"]].flatMap(([b, t]) => Object.entries(steps).map(([n, s]) => [`${b}-${n}`, `${t}-${s}`])));
+export const jcTw = { "justify-content-start": "justify-start", "justify-content-end": "justify-end", "justify-content-center": "justify-center", "justify-content-between": "justify-between", "justify-content-around": "justify-around", "justify-content-evenly": "justify-evenly" };
+export const jiTw = Object.fromEntries(["start", "end", "center", "stretch"].map((v) => [`justify-items-${v}`, `justify-items-${v}`]).concat(["start", "end", "center"].map((v) => [`justify-self-${v}`, `justify-self-${v}`])));
+export const aiTw = Object.fromEntries(["start", "end", "center", "baseline", "stretch"].map((v) => [`align-items-${v}`, `items-${v}`]));
+export const acTw = Object.fromEntries(["start", "end", "center", "between", "around", "stretch"].map((v) => [`align-content-${v}`, `content-${v}`]));
+export const asTw = Object.fromEntries(["auto", "start", "end", "center", "baseline", "stretch"].map((v) => [`align-self-${v}`, `self-${v}`]));
+export const piTw = Object.fromEntries(["start", "end", "center", "stretch"].map((v) => [`place-items-${v}`, `place-items-${v}`]));
+
+Bootstrap 6's flexbox and grid utilities do what Tailwind's do, with longer names: `align-items-center` for `items-center`, `justify-content-between` for `justify-between`, `flex-column` for `flex-col`. All of them have responsive versions (`md:flex-row`).
+
+## Flex
+
+`d-flex` starts a flex row. `flex-column` stacks it, `flex-fill` lets an item take the free space, `flex-shrink-0` keeps one from shrinking and `flex-wrap` lets items wrap. Pair `flex-fill` with `min-w-0` so long text truncates instead of pushing siblings out.
+
+<Example title="An activity row" code={flexDemo} frameworks minHeight="7rem" />
+
+Direction is responsive, so a dialog footer can stack on phones, primary action on top, and sit in a row at the end from `md` up. This is shadcn's `flex-col-reverse sm:flex-row sm:justify-end`:
+
+<Example title="Stacked, then a row" code={directionDemo} frameworks minHeight="8rem" />
+
+<UtilityTable match="^flex-" tailwind={flexTw} />
+
+`flex-fill` is `flex: 1 1 auto`, which is Tailwind's `flex-auto`. Tailwind's `flex-1` (`flex: 1 1 0%`) has no utility; `flex-fill` usually does the same job.
+
+`order-*` moves one item without changing the markup, also per breakpoint (`md:order-first`).
+
+<UtilityTable match="^order-" tailwind={orderTw} />
+
+## Grid
+
+`d-grid` with `grid-cols-*` gives equal columns, and `grid-cols-fill` makes one item span the full row. Columns are responsive: `grid-cols-1 sm:grid-cols-3`.
+
+<Example title="Stat cards" code={gridDemo} frameworks minHeight="14rem" />
+
+<UtilityTable match="^grid-" tailwind={gridTw} />
+
+There are column counts for 1, 2, 3, 4 and 6, and no `col-span-*`. For spans and offsets, use Bootstrap's [CSS grid](/docs/layout/css-grid/): `.grid` with `g-col-4`, `md:g-col-8` and so on.
+
+## Gap
+
+`gap-*` spaces the children of a flex or grid container. `row-gap-*` and `column-gap-*` set one direction, like Tailwind's `gap-y-*` and `gap-x-*`. The steps are Bootstrap's: `gap-3` is 0.5rem, Tailwind's `gap-2`.
+
+<Example title="Wrapped badges with different row and column gaps" code={gapDemo} frameworks minHeight="7rem" />
+
+<UtilityTable match="^(gap|row-gap|column-gap)-" tailwind={gapTw} limit={13} />
+
+[Spacing](/docs/utilities/spacing/) has the full table of steps and sizes.
+
+## Justify content
+
+`justify-content-*` distributes items along the main axis. `justify-content-between` is the usual card footer and toolbar layout.
+
+<Example title="Cancel and Deploy at either end" code={justifyContentDemo} frameworks minHeight="16rem" />
+
+<UtilityTable match="^justify-content-" tailwind={jcTw} />
+
+## Justify items
+
+In a grid, `justify-items-*` aligns every item inside its cell along the row, and `justify-self-*` aligns one.
+
+<Example title="Items centered in their columns" code={justifyItemsDemo} frameworks minHeight="7rem" />
+
+<UtilityTable match="^justify-(items|self)-" tailwind={jiTw} />
+
+## Align items
+
+`align-items-*` aligns items on the cross axis: vertically in a row. `align-items-center` is the one you'll use most, for an icon or avatar next to text.
+
+<Example title="Text centered against an avatar" code={alignItemsDemo} frameworks minHeight="6rem" />
+
+<UtilityTable match="^align-items-" tailwind={aiTw} />
+
+## Align content
+
+When a flex container wraps onto several lines, `align-content-*` places those lines in the free space. It does nothing on a single line.
+
+<Example title="Wrapped lines kept at the top" code={alignContentDemo} frameworks minHeight="10rem" />
+
+<UtilityTable match="^align-content-" tailwind={acTw} />
+
+## Align self
+
+`align-self-*` overrides the cross-axis alignment of one item.
+
+<Example title="A button pinned to the bottom" code={alignSelfDemo} frameworks minHeight="9rem" />
+
+<UtilityTable match="^align-self-" tailwind={asTw} />
+
+## Place items
+
+`place-items-*` sets both axes in a grid at once. `d-grid place-items-center` is the shortest way to center something; the dashed border here comes from setting `--bs-border-style`.
+
+<Example title="An empty state" code={placeItemsDemo} frameworks minHeight="14rem" />
+
+<UtilityTable match="^place-items-" tailwind={piTw} />
+
+<BootstrapRef />

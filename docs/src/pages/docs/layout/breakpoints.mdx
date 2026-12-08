@@ -1,0 +1,107 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Breakpoints
+description: "Bootstrap 6's six breakpoints, the md: prefix on responsive classes, and media and container queries in your own CSS."
+eyebrow: Layout
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+Breakpoints are the widths where a layout can change. Bootstrap 6 has six, and they are mobile first: a class without a prefix applies at every width, and `md:` applies from 768px up. The names and the prefix style are Tailwind's, so shadcn markup reads the same.
+
+## The breakpoints
+
+| Name | Prefix | From | Tailwind |
+| --- | --- | --- | --- |
+| Extra small | none | `0` | none |
+| Small | `sm:` | `576px` | `640px` |
+| Medium | `md:` | `768px` | `768px` |
+| Large | `lg:` | `1024px` | `1024px` |
+| Extra large | `xl:` | `1280px` | `1280px` |
+| 2X large | `2xl:` | `1536px` | `1536px` |
+
+Only `sm` differs from Tailwind. When you port a shadcn layout, `sm:` changes 64px earlier and everything else lines up.
+
+## Responsive classes
+
+Put the prefix before the class: `md:d-flex`, `lg:col-4`, `sm:text-start`. A prefixed class applies from that width up and overrides the unprefixed one.
+
+export const stack = `<div class="d-flex flex-column md:flex-row gap-4 w-100" style="max-width: 40rem">
+  <div class="card flex-grow-1">
+    <div class="card-header">
+      <h3 class="card-title">Stacked</h3>
+      <p class="card-description">On narrow screens.</p>
+    </div>
+  </div>
+  <div class="card flex-grow-1">
+    <div class="card-header">
+      <h3 class="card-title">Side by side</h3>
+      <p class="card-description">From md (768px) up.</p>
+    </div>
+  </div>
+</div>`;
+
+<Example title="flex-column md:flex-row" code={stack} minHeight="12rem" frameworks />
+
+Resize the window to see the cards move. This badge shows the breakpoint you're at now:
+
+export const current = `<div class="d-flex align-items-center gap-2">
+  <span class="small fg-3">Current breakpoint:</span>
+  <span class="badge sm:d-none">xs</span>
+  <span class="badge d-none sm:d-inline-flex md:d-none">sm</span>
+  <span class="badge d-none md:d-inline-flex lg:d-none">md</span>
+  <span class="badge d-none lg:d-inline-flex xl:d-none">lg</span>
+  <span class="badge d-none xl:d-inline-flex 2xl:d-none">xl</span>
+  <span class="badge d-none 2xl:d-inline-flex">2xl</span>
+</div>`;
+
+<Example title="Which breakpoint am I at?" code={current} minHeight="6rem" frameworks />
+
+In CSS, a class like `md:d-flex` is written `.md\:d-flex`: the colon is escaped. In HTML and JSX you write it as is. `2xl:` starts with a digit, so its CSS selector is `.\32 xl\:d-flex`.
+
+## Media queries in your CSS
+
+Use the same widths in your own media queries. Bootstrap 6 writes them with range syntax:
+
+export const mqCss = `@layer custom {
+  .hero-title {
+    font-size: 1.5rem;
+  }
+
+  @media (width >= 768px) {
+    .hero-title {
+      font-size: 2.25rem;
+    }
+  }
+}`;
+
+export const mqHtml = `<h1 class="hero-title fw-semibold mb-0">Build your component library</h1>`;
+
+<Example title="A min-width media query" css={mqCss} code={mqHtml} minHeight="8rem" />
+
+The breakpoints are also variables (`--bs-breakpoint-md: 768px`), for scripts and `calc()`. CSS doesn't allow variables inside a media query, so write the width there. With Sass, Bootstrap's `media-breakpoint-up(md)` mixin writes it for you; see [Sass](/docs/customize/sass/).
+
+## Container queries
+
+Some Bootstrap 6 classes respond to the width of a container instead of the window: the [CSS Grid](/docs/layout/css-grid/) column classes, [stacks](/docs/utilities/helpers/#stacks), stacked tables, and horizontal list groups. They use the same names (`md:g-col-4`, `md:hstack`) measured against the nearest query container. `.grid` is one already; elsewhere, add `.contains-inline` to the element whose width should count.
+
+export const cq = `<div class="d-grid gap-4 w-100" style="max-width: 40rem">
+  <div class="contains-inline border rounded-6 p-4" style="width: 12rem">
+    <div class="vstack sm:hstack align-items-start gap-3">
+      <span class="badge">One</span><span class="badge">Two</span><span class="badge">Three</span>
+    </div>
+  </div>
+  <div class="contains-inline border rounded-6 p-4">
+    <div class="vstack sm:hstack align-items-start gap-3">
+      <span class="badge">One</span><span class="badge">Two</span><span class="badge">Three</span>
+    </div>
+  </div>
+</div>`;
+
+<Example title="Same classes, different containers" code={cq} minHeight="14rem" />
+
+Both stacks have `vstack sm:hstack`. The narrow box stays a column; the wide one, on a wide enough screen, is past 576px, so its stack becomes a row. In your own CSS, write `@container (width >= 576px)`.
+
+shadcn-bootstrap's Footer uses a container query the same way, so it adapts to the space it's given rather than to the window.
+
+<BootstrapRef />

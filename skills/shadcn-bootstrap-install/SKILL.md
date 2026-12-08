@@ -127,7 +127,8 @@ Plain HTML uses Bootstrap 6 class names, which differ from Bootstrap 5. Check na
 | Badge | `<span class="badge">`, `badge theme-danger`, `badge badge-outline` |
 | Input | `<input class="form-control">` with `<label class="form-label">` |
 | Checkbox / Switch | `<input type="checkbox" class="check">` / `<div class="switch"><input type="checkbox" role="switch"></div>` |
-| Card | `.card` > `.card-header` (`.card-title`, `.card-description`), `.card-body`, `.card-footer` |
+| Card | `.card` > `.card-header` (`.card-title`, `.card-description`, `.card-action`), `.card-body`, `.card-footer`; Bootstrap's `.card-img-top`, `.card-text`, `.card-subtitle`, `.list-group-flush`, `.card-row`, `.card-group` work too |
+| Grid | `.container`, `.row` > `.col-*` (`<Container>`, `<Row>`, `<Col>` in the frameworks) |
 | Alert | `<div class="alert" role="alert">` with `.alert-title`, `.alert-description` |
 | Muted text | `fg-3` (not `text-muted` or `text-body-secondary`) |
 
