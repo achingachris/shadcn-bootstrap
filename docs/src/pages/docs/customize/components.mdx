@@ -54,17 +54,13 @@ export const badges = `<div class="d-flex flex-wrap gap-2 align-items-center">
 
 ## Add a variant
 
-A modifier class next to the component's class only applies where you use it. Two classes outrank one, so it also wins over the component's own rule. This compact card sets Bootstrap's spacing variables and the two properties shadcn-bootstrap's card sets directly (`gap` and `padding-block`):
+A modifier class next to the component's class only applies where you use it. Two classes outrank one, so it also wins over the component's own rule. This compact card sets `--sb-card-spacing`, the one variable behind every inset of shadcn-bootstrap's card (shadcn/ui's `--card-spacing`), and two of Bootstrap's card variables:
 
 export const compactCss = `@layer custom {
   .card.card-compact {
-    --bs-card-spacer-x: 1rem;
-    --bs-card-cap-padding-x: 1rem;
+    --sb-card-spacing: 1rem;
     --bs-card-border-radius: var(--bs-radius-6);
-
-    gap: 1rem;
-    padding-block: 1rem;
-    box-shadow: none;
+    --bs-card-box-shadow: none;
   }
 }`;
 
@@ -121,7 +117,7 @@ Tokens are different: `--primary`, `--radius` and the rest are inherited, so set
 - Bootstrap's own page for the component lists every variable it reads, and its Sass token map.
 - In your browser's developer tools, select the element: its `--bs-*` variables are listed on the component's class.
 
-Some shadcn looks aren't variables in Bootstrap (the card's `gap`, the input's `shadow-xs`), so shadcn-bootstrap sets those as properties. Override them as properties too, as the compact card does.
+Some shadcn looks aren't variables in Bootstrap (the input's `shadow-xs`), so shadcn-bootstrap sets those as properties. Override them as properties too.
 
 ## Edit the copied CSS
 
