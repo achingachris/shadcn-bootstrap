@@ -108,4 +108,3 @@ function versionAtMost(a: string, b: string): boolean {
 
 /** Built and in a published release (its catalog `release` is at most the package version). */
 export const isReleased = (c: CatalogEntry, version: string) => c.status === "built" && versionAtMost(c.release, version);
-export const tierLabel = (tier: number) => `Tier ${tier}: ${catalog.tiers[String(tier)]}`;

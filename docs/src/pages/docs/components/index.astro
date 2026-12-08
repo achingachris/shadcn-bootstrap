@@ -1,22 +1,13 @@
 ---
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import StatusBadge from "../../../components/StatusBadge.astro";
-import { components, isReleased } from "../../../lib/catalog";
-import { VERSION } from "../../../lib/build-info";
-
-const built = components.filter((c) => c.status === "built").length;
-const released = components.filter((c) => isReleased(c, VERSION)).length;
+import { components } from "../../../lib/catalog";
 ---
-<DocsLayout
-  title="Components"
-  eyebrow="Components"
-  description={`All ${components.length} components from shadcn/ui. ${built} are built (${released === built ? "all" : released} of them in the published ${VERSION})${released < built ? "; the rest show as Built · unreleased until later releases" : ""}.`}
->
+<DocsLayout title="Components" eyebrow="Components">
   <div class="docs-grid">
     {components.map((c) => (
       <a class="docs-grid-item" href={`/docs/components/${c.name}/`}>
         <strong>{c.title}</strong>
-        <span set:html={c.bootstrap.replace(/`([^`]+)`/g, "<code>$1</code>")} />
         <StatusBadge status={c.status} release={c.release} />
       </a>
     ))}
