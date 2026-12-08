@@ -116,7 +116,7 @@ dist/                              Build output (gitignored, published to npm)
 
 ### Naming
 
-Say "unofficial community port" wherever the project describes itself. Don't use the shadcn logo or imply endorsement. Keep shadcn's MIT notice in `LICENSE`.
+Don't use the shadcn logo or imply endorsement by or affiliation with shadcn. Keep shadcn's MIT notice in `LICENSE`. The README carries no separate disclaimer notice, and "unofficial community port" is not required wherever the project describes itself.
 
 ### Writing (docs, README, skills, comments, examples)
 

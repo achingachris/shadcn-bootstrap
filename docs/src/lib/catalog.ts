@@ -103,10 +103,10 @@ const PAGE_SECTION_IDS = ["installation", "variants", "examples", "source", "css
 export const components = [...catalog.components].sort((a, b) => a.title.localeCompare(b.title));
 export const builtComponents = components.filter((c) => c.status === "built");
 
-/** A component the docs list under UI Blocks (a page section such as Footer), not Components. */
 /** Layout components (Grid) only map props to Bootstrap's classes and ship no CSS file. */
 export const hasCss = (name: string) => Boolean(getManifest(name)?.files.some((f) => f.type === "css"));
 
+/** A component the docs list under UI Blocks (a page section such as Footer), not Components. */
 export const isBlockPart = (c: CatalogEntry) => c.section === "blocks";
 /** The components of the Components menu and index. */
 export const menuComponents = components.filter((c) => !isBlockPart(c));
@@ -125,4 +125,3 @@ function versionAtMost(a: string, b: string): boolean {
 
 /** Built and in a published release (its catalog `release` is at most the package version). */
 export const isReleased = (c: CatalogEntry, version: string) => c.status === "built" && versionAtMost(c.release, version);
-export const tierLabel = (tier: number) => `Tier ${tier}: ${catalog.tiers[String(tier)]}`;

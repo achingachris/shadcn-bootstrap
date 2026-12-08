@@ -7,7 +7,7 @@ import Terminal from "../../../components/Terminal.astro";
 import CodeBlock from "../../../components/CodeBlock.astro";
 import FrameworkTabs from "../../../components/FrameworkTabs.astro";
 import BlocksNav from "../../../components/BlocksNav.astro";
-import { catalog, componentHref, getExamples, getManifest, hasCss, isBlockPart, tierLabel, type CatalogEntry } from "../../../lib/catalog";
+import { catalog, componentHref, getExamples, getManifest, hasCss, isBlockPart, type CatalogEntry } from "../../../lib/catalog";
 import { CLI_VERSION, componentCss, ROOT } from "../../../lib/build-info";
 import { AI_PROVIDERS, componentPrompt } from "../../../lib/ai";
 import { REPO } from "../../../lib/skills";
@@ -53,7 +53,6 @@ const depHref = (name: string) => {
   return dep ? componentHref(dep) : `/docs/components/${name}/`;
 };
 const fileList = (names: string[]) => names.map((n) => `<code>${n}.css</code>`).join(", ");
-const md = (s: string) => s.replace(/`([^`]+)`/g, "<code>$1</code>");
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const INBOX_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>';
 
@@ -117,7 +116,7 @@ const headings = built
     ]
   : [];
 ---
-<DocsLayout title={entry.title} description={manifest?.description ?? `Planned for ${entry.release}. ${tierLabel(entry.tier)}.`} eyebrow={isBlockPart(entry) ? "UI Blocks" : "Components"} headings={headings}>
+<DocsLayout title={entry.title} description={manifest?.description ?? `Planned for ${entry.release}.`} eyebrow={isBlockPart(entry) ? "UI Blocks" : "Components"} headings={headings}>
   {isBlockPart(entry) && <BlocksNav slot="header" current={entry.name} />}
   {built ? (
     <>
@@ -225,10 +224,6 @@ const headings = built
         <div class="alert-description">{entry.title} is planned for {entry.release}, as CSS plus React, Vue and Angular components. This page shows how it will be built.</div>
       </div>
       <dl class="docs-meta">
-        <dt>Tier</dt><dd>{tierLabel(entry.tier)}</dd>
-        <dt>Batch</dt><dd>{entry.batch ?? "after 1.0"}</dd>
-        <dt>Bootstrap 6 base</dt><dd set:html={md(entry.bootstrap)} />
-        <dt>Approach</dt><dd set:html={md(entry.approach)} />
         <dt>Target release</dt><dd>{entry.release}</dd>
       </dl>
       <p>See <a href="/docs/components/">Components</a> for what's built and what's next. Reference: <a href="https://ui.shadcn.com/docs/components">shadcn/ui components</a>.</p>

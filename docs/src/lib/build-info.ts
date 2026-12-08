@@ -47,7 +47,7 @@ export const bootstrap = {
 /** Bootstrap 6's own docs. Pages link to them for the full class lists. */
 export const BOOTSTRAP_DOCS = "https://getbootstrap.com/docs/6.0";
 
-export const shadcnBootstrapCdn =(file = "dist/css/shadcn-bootstrap.min.css") =>
+export const shadcnBootstrapCdn = (file = "dist/css/shadcn-bootstrap.min.css") =>
   `https://cdn.jsdelivr.net/npm/shadcn-bootstrap@${VERSION}/${file}`;
 
 const cache = new Map<string, string>();
