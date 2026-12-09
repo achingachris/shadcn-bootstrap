@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "sidebar-06",
+  "type": "registry:block",
+  "title": "Sidebar 06",
+  "description": "A sidebar with submenus as dropdowns.",
+  "categories": ["sidebar", "dashboard"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "dropdown-menu", "card", "button", "grid"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "800px", "shadcn": "sidebar-06" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
+    { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-main.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/sidebar-opt-in-form.tsx", "type": "component", "framework": "react" }
+  ]
+}

@@ -6,15 +6,19 @@ import Example from "../../../components/Example.astro";
 import Terminal from "../../../components/Terminal.astro";
 import CodeBlock from "../../../components/CodeBlock.astro";
 import FrameworkTabs from "../../../components/FrameworkTabs.astro";
-import { catalog, getExamples, getManifest, tierLabel, type CatalogEntry } from "../../../lib/catalog";
+import BlocksNav from "../../../components/BlocksNav.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+import { catalog, componentHref, getExamples, getManifest, hasCss, isBlockPart, type CatalogEntry } from "../../../lib/catalog";
 import { CLI_VERSION, componentCss, ROOT } from "../../../lib/build-info";
 import { AI_PROVIDERS, componentPrompt } from "../../../lib/ai";
 import { REPO } from "../../../lib/skills";
 import { addOutput, addedFiles } from "../../../lib/cli-output";
 import { componentsIn, usageOnly } from "../../../lib/frameworks";
 
+// A component listed under UI Blocks (Footer) gets this page at /docs/blocks/<name>/ instead:
+// pages/docs/blocks/[category].astro renders it.
 export function getStaticPaths() {
-  return catalog.components.map((entry) => ({ params: { slug: entry.name }, props: { entry } }));
+  return catalog.components.filter((entry) => !isBlockPart(entry)).map((entry) => ({ params: { slug: entry.name }, props: { entry } }));
 }
 
 interface Props { entry: CatalogEntry }
@@ -22,7 +26,9 @@ const { entry } = Astro.props;
 const manifest = getManifest(entry.name);
 const examples = getExamples(entry.name);
 const built = entry.status === "built" && manifest;
-const css = built ? componentCss(entry.name) : "";
+// A layout component (Grid) has no CSS of its own: Bootstrap ships its classes.
+const ownCss = Boolean(built) && hasCss(entry.name);
+const css = ownCss ? componentCss(entry.name) : "";
 
 // Every registry dependency, transitively, dependencies first (toggle-group → button, toggle).
 const depsOf = (name: string, seen: string[] = []): string[] => {
@@ -33,18 +39,21 @@ const depsOf = (name: string, seen: string[] = []): string[] => {
   }
   return seen;
 };
-const deps = built ? depsOf(entry.name) : [];
+const deps = built ? depsOf(entry.name).filter(hasCss) : [];
 // Other components the CSS preview's example uses (Field's example holds an Input, a Checkbox…),
 // with their own dependencies, so the preview renders them as they look in a real project.
 const extras = built
   ? componentsIn(examples[0]?.code ?? "")
       .filter((c) => c !== entry.name && !deps.includes(c))
       .flatMap((c) => [...depsOf(c), c])
-      .filter((c, i, all) => c !== entry.name && !deps.includes(c) && all.indexOf(c) === i)
+      .filter((c, i, all) => c !== entry.name && !deps.includes(c) && all.indexOf(c) === i && hasCss(c))
   : [];
 const depsCss = [...deps, ...extras].map((d) => componentCss(d)).join("\n");
+const depHref = (name: string) => {
+  const dep = catalog.components.find((c) => c.name === name);
+  return dep ? componentHref(dep) : `/docs/components/${name}/`;
+};
 const fileList = (names: string[]) => names.map((n) => `<code>${n}.css</code>`).join(", ");
-const md = (s: string) => s.replace(/`([^`]+)`/g, "<code>$1</code>");
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const INBOX_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>';
 
@@ -73,15 +82,32 @@ const variantHtml = (classes: string, name: string) =>
   : entry.name === "bubble" ? `<div class="${classes}"><div class="bubble-content">${cap(name)}</div></div>`
   : entry.name === "attachment" ? `<div class="${classes}"><div class="attachment-media"></div><div class="attachment-content"><div class="attachment-title">${cap(name)}</div></div></div>`
   : entry.name === "marker" ? `<div class="${classes}"><div class="marker-content">${cap(name)}</div></div>`
-  : entry.name === "trace" ? `<div class="trace"><span class="${classes}"><span class="trace-title">${cap(name)}</span></span></div>`
+  : entry.name === "trace" ? `<span class="${classes}"><span class="trace-title">${cap(name)}</span></span>`
+  : entry.name === "chip" ? `<span class="${classes}">${cap(name)}</span>`
+  : entry.name === "close-button" ? `<button type="button" class="${classes}" aria-label="Close"></button>`
+  : entry.name === "list-group" ? `<ul class="${classes}"><li class="list-group-item">${cap(name)}</li></ul>`
+  : entry.name === "tabs" ? `<div class="${classes}" role="tablist"><button type="button" class="nav-link active" role="tab" aria-selected="true" data-value="${name}">${cap(name)}</button></div>`
   : "";
 // Output cell: some variants need their container to be visible (a menu item needs an open menu).
 const variantOutput = (html: string) =>
   entry.name === "alert" ? html.replace('class="', 'class="py-2 ')
   : entry.name === "dropdown-menu" ? `<div class="menu show" role="menu" style="position: static">${html}</div>`
+  : entry.name === "trace" ? `<div class="trace">${html}</div>`
   : html;
 /** The component's opening tag in usage (the table shows the prop, not the content). */
 const openingTag = (code: string) => code.match(/^<[^>]+>/)?.[0] ?? code;
+
+// Does the component (or one it builds on) need Bootstrap's JavaScript? Only when its examples or
+// its React source use data-bs-* attributes: most components are CSS and classes alone.
+const allDeps = built ? depsOf(entry.name) : [];
+const usesJs = Boolean(built) && (
+  examples.some((e) => e.code.includes("data-bs-")) ||
+  [entry.name, ...allDeps].some((n) =>
+    (getManifest(n)?.files ?? [])
+      .filter((f) => f.type === "react")
+      .some((f) => readFileSync(join(ROOT, "registry", n, f.path), "utf8").includes("data-bs-")),
+  )
+);
 
 // The "AI prompt" installation tab: what to paste into a coding agent to add this component.
 const aiPrompt = built
@@ -91,7 +117,9 @@ const aiPrompt = built
       url: new URL(Astro.url.pathname, Astro.site).href,
       installUrl: new URL("/docs/installation/", Astro.site).href,
       release: entry.release,
-      deps,
+      deps: allDeps,
+      cssFiles: [...deps, ...(ownCss ? [entry.name] : [])],
+      usesJs,
       cliVersion: CLI_VERSION,
       repo: REPO,
     })
@@ -104,18 +132,23 @@ const headings = built
       { depth: 2, slug: "examples", text: "Examples" },
       ...examples.map((e) => ({ depth: 3, slug: e.slug, text: e.title })),
       { depth: 2, slug: "source", text: "Source" },
-      { depth: 2, slug: "css", text: "CSS" },
-      { depth: 2, slug: "css-variables", text: "CSS variables" },
+      ...(ownCss ? [{ depth: 2, slug: "css", text: "CSS" }, { depth: 2, slug: "css-variables", text: "CSS variables" }] : []),
     ]
   : [];
 ---
-<DocsLayout title={entry.title} description={manifest?.description ?? `Planned for ${entry.release}. ${tierLabel(entry.tier)}.`} eyebrow="Components" headings={headings}>
+<DocsLayout title={entry.title} description={manifest?.description ?? `Planned for ${entry.release}.`} eyebrow={isBlockPart(entry) ? "UI Blocks" : "Components"} headings={headings}>
+  {isBlockPart(entry) && <BlocksNav slot="header" current={entry.name} />}
   {built ? (
     <>
       <h2 id="installation">Installation</h2>
-      <p set:html={`The CLI (planned for ${CLI_VERSION}) will copy the component into your project: a component for your framework plus its CSS. Plain HTML projects get the CSS only. The files are yours to edit.`} />
+      <p set:html={ownCss
+        ? `The CLI (planned) will copy the component into your project: a component for your framework plus its CSS. Plain HTML projects get the CSS only. The files are yours to edit.`
+        : `The CLI (planned) will copy the component into your project. It has no CSS of its own: it renders classes Bootstrap already ships, which plain HTML projects write directly. The files are yours to edit.`} />
       <FrameworkTabs label="Project type">
-        <Terminal slot="react" title="React / Next.js project" command={`npx shadcn-bootstrap add ${entry.name}`} output={addOutput([entry.name], "react")} planned />
+        <div slot="react">
+          <Terminal title="React / Next.js project" command={`npx shadcn-bootstrap add ${entry.name}`} output={addOutput([entry.name], "react")} planned />
+          <p class="docs-tab-note">These are the paths in a Next.js project. In a Vite project, <code>init</code> puts everything under <code>src/</code> (<code>src/components/ui/</code>, <code>src/styles/components/</code>).</p>
+        </div>
         <Terminal slot="vue" title="Vue project" command={`npx shadcn-bootstrap add ${entry.name}`} output={addOutput([entry.name], "vue")} planned />
         <Terminal slot="angular" title="Angular project" command={`npx shadcn-bootstrap add ${entry.name}`} output={addOutput([entry.name], "angular")} planned />
         <Terminal slot="html" title="Plain HTML project" command={`npx shadcn-bootstrap add ${entry.name}`} output={addOutput([entry.name], "html")} planned />
@@ -174,9 +207,10 @@ const headings = built
         <div slot="react">{sources("react").map((s) => <CodeBlock code={s.code} lang={s.lang} label={s.target} />)}</div>
         <div slot="vue">{sources("vue").map((s) => <CodeBlock code={s.code} lang={s.lang} label={s.target} />)}</div>
         <div slot="angular">{sources("angular").map((s) => <CodeBlock code={s.code} lang={s.lang} label={s.target} />)}</div>
-        <div slot="html"><p class="docs-tab-note">Plain HTML projects use the classes directly and only need the CSS below.</p></div>
+        <div slot="html"><p class="docs-tab-note">{ownCss ? "Plain HTML projects use the classes directly and only need the CSS below." : "Plain HTML projects use Bootstrap's classes directly, as the HTML tab of each example shows."}</p></div>
       </FrameworkTabs>
 
+      {ownCss && (<>
       <h2 id="css">CSS</h2>
       {deps.length > 0 || extras.length > 0 ? (
         <p set:html={[
@@ -200,9 +234,11 @@ const headings = built
       <h2 id="css-variables">CSS variables</h2>
       <p>Tokens this component reads. Change them in <code>tokens.css</code> or with the <a href="/themes/">theme generator</a>.</p>
       <p class="d-flex flex-wrap gap-2">{manifest.cssVars.map((v) => <code>{v}</code>)}</p>
+      </>)}
       {manifest.registryDependencies.length > 0 && (
-        <p>Depends on: {manifest.registryDependencies.map((d, i) => <>{i > 0 && ", "}<a href={`/docs/components/${d}/`}>{catalog.components.find((c) => c.name === d)?.title ?? d}</a></>)}. <code>add</code> installs dependencies automatically.</p>
+        <p>Depends on: {manifest.registryDependencies.map((d, i) => <>{i > 0 && ", "}<a href={depHref(d)}>{catalog.components.find((c) => c.name === d)?.title ?? d}</a></>)}. <code>add</code> installs dependencies automatically.</p>
       )}
+      <BootstrapRef />
     </>
   ) : (
     <>
@@ -212,10 +248,6 @@ const headings = built
         <div class="alert-description">{entry.title} is planned for {entry.release}, as CSS plus React, Vue and Angular components. This page shows how it will be built.</div>
       </div>
       <dl class="docs-meta">
-        <dt>Tier</dt><dd>{tierLabel(entry.tier)}</dd>
-        <dt>Batch</dt><dd>{entry.batch ?? "after 1.0"}</dd>
-        <dt>Bootstrap 6 base</dt><dd set:html={md(entry.bootstrap)} />
-        <dt>Approach</dt><dd set:html={md(entry.approach)} />
         <dt>Target release</dt><dd>{entry.release}</dd>
       </dl>
       <p>See <a href="/docs/components/">Components</a> for what's built and what's next. Reference: <a href="https://ui.shadcn.com/docs/components">shadcn/ui components</a>.</p>

@@ -84,7 +84,7 @@ Variants are a style class plus a `theme-*` class.
 | (none) | `btn btn-text` (shadcn's ghost), `btn btn-subtle` |
 | `alert alert-danger` | `alert theme-danger` (shadcn-bootstrap adds `alert-title`, `alert-description`) |
 | `badge text-bg-primary`, `badge bg-danger` | `badge theme-primary`, `badge theme-danger` |
-| `text-bg-*` on any element | `theme-*` on a Bootstrap component |
+| `text-bg-*` on any element | `theme-*` on a Bootstrap component; `bg-primary fg-contrast-primary` on anything else |
 
 ### Forms
 
@@ -95,7 +95,7 @@ Variants are a style class plus a `theme-*` class.
 | `<div class="form-check form-switch"><input class="form-check-input" role="switch">…` | `<div class="switch"><input type="checkbox" role="switch"></div>` |
 | `<select class="form-select">` | `<select class="form-control">` |
 | `form-control`, `form-label`, `form-text`, `input-group`, `form-floating` | Same names |
-| `form-range` | `form-range`, now with a range plugin (`Range`); shadcn-bootstrap's Slider is built on it |
+| `<input type="range" class="form-range">` | `<div class="form-range"><input type="range" class="form-range-input"></div>`: `.form-range` is now the wrapper and the input takes `.form-range-input`. Ticks, labels and a value bubble are optional parts (`.form-range-ticks`, `.form-range-bubble`), and a range plugin (`Range`) drives them; shadcn-bootstrap's Slider is built on it |
 
 ### Overlays and menus
 
@@ -109,7 +109,15 @@ Variants are a style class plus a `theme-*` class.
 
 **Watch the `.dropdown-menu` collision.** In Bootstrap 5 `.dropdown-menu` was the list of items. In shadcn-bootstrap it's the wrapper around the trigger and the `.menu` (it uses `display: contents`). Rename the old list to `.menu` before adding the new wrapper, or the items lose their styling. Items must be direct children of `.menu`: Bootstrap 6's keyboard navigation only looks there, so drop the `<li>` wrappers.
 
-The rest (`card`, `accordion`, `list-group`, `nav`, `nav-tabs`, `navbar`, `breadcrumb`, `pagination`, `progress`, `spinner-border`, `toast`, `table`, `tooltip`, `popover`, `carousel`) keep their names. Check modifiers on them in Step 7.
+Some components keep their names but changed structure:
+
+| Bootstrap 5 | Bootstrap 6 |
+| --- | --- |
+| `.accordion > .accordion-item > h2.accordion-header > button.accordion-button` plus `.accordion-collapse > .accordion-body`, driven by Collapse and `data-bs-parent` | Native disclosure: `<div class="accordion"><details class="accordion-item" name="group"><summary class="accordion-header">…</summary><div class="accordion-body">…</div></details></div>`. Items sharing a `name` open one at a time; no `accordion-button`, no `accordion-collapse`, no JavaScript |
+| `.navbar-expand-lg`, `.navbar-collapse`, `.navbar-toggler` with `data-bs-toggle="collapse"` | `.lg:navbar-expand` (container-query based); `.navbar-collapse` is gone. The collapsing part is a `<dialog class="drawer">` inside the navbar, opened by `.navbar-toggler` with `data-bs-toggle="drawer"` and `data-bs-target`. `.navbar-brand`, `.navbar-nav` and `.navbar-toggler` stay |
+| `.carousel-control-prev`, `.carousel-control-next`, `.carousel-caption`, `data-bs-ride` | Scroll-snap slides in `.carousel-inner > .carousel-item`. Prev and next are any buttons with `data-bs-slide="prev"` or `"next"` inside the carousel (`.carousel-control-prev` and `-next` are gone), autoplay is `data-bs-autoplay="true"`, and several slides at once take the `--bs-carousel-items` token (shadcn-bootstrap adds `.carousel-items-2` and responsive variants). `.carousel-indicators` stays |
+
+The rest (`card`, `list-group`, `nav`, `nav-tabs`, `breadcrumb`, `pagination`, `progress`, `spinner-border`, `toast`, `table`, `tooltip`, `popover`) keep their names. Check modifiers on them in Step 7.
 
 ---
 
@@ -125,7 +133,12 @@ Responsive variants are a prefix, not an infix, and the colon is escaped in CSS 
 | `text-muted`, `text-body-secondary` | `fg-3` |
 | `text-body-tertiary` | `fg-4` |
 | `text-primary`, `text-danger` | `fg-primary`, `fg-danger` |
-| `bg-body-secondary`, `bg-body-tertiary`, `bg-light` | `bg-2`, `bg-3` (shadcn's `--muted` and `--accent`) |
+| `text-reset` | `fg-reset` |
+| `bg-body-tertiary` | `bg-1` (half of `--muted`) |
+| `bg-body-secondary` | `bg-2` (shadcn's `--muted`) |
+| `bg-light` | `bg-1` or `bg-2` |
+| `bg-dark` | `bg-black`, or `data-bs-theme="dark"` with `bg-body` on the element |
+| `bg-opacity-25`, `rgba(var(--bs-primary-rgb), .2)` | `bg-primary bg-opacity-20`, or `color-mix(in oklch, var(--bs-primary-bg) 20%, transparent)` (steps of 10; the `-rgb` variables are gone) |
 | `bg-primary-subtle` | `bg-subtle-primary` |
 | `fs-1` to `fs-6`, `display-*`, `lead` | `fs-xs`, `fs-sm`, `fs-md`, `fs-lg`, `fs-xl`, `fs-2xl` to `fs-6xl` (or `text-xs` to `text-6xl`) |
 | `small` | `small` or `text-sm` |
@@ -137,7 +150,7 @@ Spacing (`m*`, `p*`, `gap-*`), `d-*`, flex and alignment utilities, `w-100`, `te
 
 ## Step 6: Replace Sass customization with tokens
 
-Bootstrap 6's Sass uses modules: `@import "bootstrap/scss/bootstrap"` becomes `@use "bootstrap/scss/bootstrap" with (…)`, and many Bootstrap 5 variables are gone.
+Bootstrap 6's Sass uses modules: `@import "bootstrap/scss/bootstrap"` becomes `@use "bootstrap/scss/bootstrap" with (…)`, and many Bootstrap 5 variables are gone (`_variables.scss`, `_maps.scss` and `$enable-dark-mode` no longer exist). It also writes CSS variables without the `bs-` prefix, which Bootstrap's own build adds with PostCSS: a file you compile yourself needs that step before shadcn-bootstrap can map onto it (see the Sass page of the docs, `/docs/customize/sass/`).
 
 With shadcn-bootstrap you usually don't need Sass at all. Delete the color and radius overrides and set shadcn's CSS tokens after shadcn-bootstrap loads; the bridge maps them onto Bootstrap's `--bs-*` variables:
 
@@ -167,12 +180,15 @@ Keep Sass only for what tokens can't express (for example, removing utilities yo
 
 ## Step 7: Check every class name
 
-A class that doesn't exist does nothing and raises no error. Before keeping one, confirm it's in the installed CSS:
+A class that doesn't exist does nothing and raises no error. Before keeping one, confirm it's in Bootstrap's installed CSS or in shadcn-bootstrap's own (`.card-title`, `.kbd` and the other component classes come only from the latter):
 
 ```sh
-grep -cE '\.form-select[ ,{.:]' node_modules/bootstrap/dist/css/bootstrap.css   # 0: renamed
-grep -cE '\.md\\:col-6[ ,{.:]' node_modules/bootstrap/dist/css/bootstrap.css    # 2: exists
-grep -oE '\.fg-[a-z0-9-]+' node_modules/bootstrap/dist/css/bootstrap.css | sort -u
+BS=node_modules/bootstrap/dist/css/bootstrap.css
+SB=node_modules/shadcn-bootstrap/dist/css/shadcn-bootstrap.css
+grep -cE '\.form-select[ ,{.:]' $BS                      # 0: renamed
+grep -cE '\.md\\:col-6[ ,{.:]' $BS                       # 2: exists
+cat $BS $SB | grep -cE '\.card-title[ ,{.:]'             # more than 0: exists (shadcn-bootstrap's)
+grep -oE '\.fg-[a-z0-9-]+' $BS | sort -u
 ```
 
 To list leftovers across the project:

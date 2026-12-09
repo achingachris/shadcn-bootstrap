@@ -1,0 +1,106 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Effects
+description: Shadows, opacity and motion, and how Bootstrap's shadows differ from Tailwind's.
+eyebrow: Utilities
+---
+import Example from "../../../components/Example.astro";
+import UtilityTable from "../../../components/UtilityTable.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+export const motionDemo = `<div class="d-grid gap-4 w-100" style="max-width: 22rem">
+  <div class="d-flex gap-3">
+    <button type="button" class="btn btn-outline">Eases on hover</button>
+    <button type="button" class="btn btn-outline transition-none">Snaps on hover</button>
+  </div>
+  <div class="d-grid gap-2">
+    <label class="form-label mb-0" for="motion-code">Invite code</label>
+    <input class="form-control is-invalid animation-shake" id="motion-code" value="ABCD-12" aria-describedby="motion-code-error">
+    <p class="text-sm fg-danger mb-0" id="motion-code-error">That code has expired.</p>
+  </div>
+  <div class="d-flex align-items-center gap-2 text-sm">
+    Inbox <span class="badge rounded-pill font-tabular-nums animation-pop">3</span>
+  </div>
+</div>`;
+
+export const opacityDemo = `<div class="d-grid gap-3 w-100" style="max-width: 22rem">
+  <div class="d-flex align-items-center gap-3 border rounded-7 p-4">
+    <span class="avatar"><img class="avatar-img" src="https://github.com/shadcn.png" alt="@shadcn"><span class="avatar-fallback">CN</span></span>
+    <span class="text-sm fw-medium flex-fill">Available</span>
+  </div>
+  <div class="d-flex align-items-center gap-3 border rounded-7 p-4 opacity-50">
+    <span class="avatar"><img class="avatar-img" src="https://github.com/evilrabbit.png" alt="@evilrabbit"><span class="avatar-fallback">ER</span></span>
+    <span class="text-sm fw-medium flex-fill">Away</span>
+  </div>
+</div>`;
+
+export const shadowDemo = `<div class="d-flex flex-wrap gap-5 text-sm">
+  <div class="card shadow-none px-5 py-4">shadow-none</div>
+  <div class="card shadow-xs px-5 py-4">shadow-xs</div>
+  <div class="card shadow-sm px-5 py-4">shadow-sm</div>
+  <div class="card shadow px-5 py-4">shadow</div>
+  <div class="card shadow-lg px-5 py-4">shadow-lg</div>
+  <div class="card shadow-xl px-5 py-4">shadow-xl</div>
+</div>`;
+
+export const shadowTintDemo = `<div class="d-flex flex-wrap gap-5 text-sm">
+  <button type="button" class="btn btn-solid theme-primary shadow-lg shadow-primary">Tinted</button>
+  <button type="button" class="btn btn-solid theme-danger shadow-lg shadow-danger shadow-opacity-100">Stronger</button>
+  <div class="card shadow-lg shadow-opacity-20 px-5 py-4">Softer</div>
+</div>`;
+
+export const opacityTw = { "opacity-0": "opacity-0", "opacity-25": "opacity-25", "opacity-50": "opacity-50", "opacity-75": "opacity-75", "opacity-100": "opacity-100" };
+
+Effects change how an element looks without changing its layout. Components set their own shadows and motion; use these for your own blocks and to adjust a component in one place.
+
+## Motion
+
+`transition-none` makes state changes instant, and `animation-none` stops a running animation. `animation-shake` shakes an element once, for a field that failed validation, and `animation-pop` scales one in, for content that just appeared. Reload the page to replay them.
+
+<Example title="No transition, a shake and a pop" code={motionDemo} frameworks minHeight="16rem" />
+
+| Class | CSS | Tailwind CSS |
+| --- | --- | --- |
+| `transition-none` | `transition: none` | `transition-none` |
+| `animation-none` | `animation: none` | `animate-none` |
+| `animation-shake` | A 0.82s horizontal shake, once | |
+| `animation-pop` | A 0.3s scale-in with a slight overshoot, once | |
+
+Both animations are turned off when the user asks for reduced motion; `transition-none` and `animation-none` always apply. To replay an animation from JavaScript, remove the class and add it back on the next frame. There are no utilities for transition duration or easing (Tailwind's `duration-*`, `ease-*`) or for `animate-spin` and `animate-pulse`: [Spinner](/docs/components/spinner/) and [Skeleton](/docs/components/skeleton/) bring their own. [Motion](/docs/customize/motion/) covers the tokens behind component transitions.
+
+## Opacity
+
+`opacity-*` fades a whole element, children included. To fade only a color, use `fg-opacity-*`, `bg-opacity-*` or `border-opacity-*` from [Color](/docs/utilities/color/) and [Borders](/docs/utilities/borders/#border-color) instead.
+
+<Example title="A dimmed row" code={opacityDemo} frameworks minHeight="10rem" />
+
+<UtilityTable match="^opacity-" tailwind={opacityTw} />
+
+Bootstrap has five steps. For Tailwind's other values (`opacity-60`, `opacity-90`), set `style="opacity: 0.6"`. Dimming isn't disabling: a faded control still works, so pair it with `disabled` or `inert`.
+
+## Shadows
+
+`shadow-xs` to `shadow-xl` add a shadow, and `shadow-none` removes one, for example from an outline button.
+
+<Example title="Every shadow step" code={shadowDemo} frameworks minHeight="9rem" />
+
+| Class | Tailwind CSS |
+| --- | --- |
+| `shadow-xs` | `shadow-xs` |
+| `shadow-sm` | `shadow-sm` |
+| `shadow` | `shadow-md` |
+| `shadow-lg` | `shadow-lg` |
+| `shadow-xl` | `shadow-xl`, `shadow-2xl` |
+| `shadow-none` | `shadow-none` |
+
+These are Bootstrap's own shadows, kept on purpose. They differ from Tailwind's fixed scale in three ways:
+
+- **Layered.** Each step stacks two to four soft shadows, so `shadow-lg` reads as depth rather than a dark edge. `shadow-xs` and `shadow-sm` are close to shadcn's.
+- **Stronger in dark mode.** Under `data-bs-theme="dark"` every shadow is about 2.4 times stronger, so it still shows on a dark page. Tailwind's shadows stay the same and mostly vanish.
+- **Tintable.** `shadow-primary`, `shadow-danger` and the other theme colors tint a shadow; `shadow-opacity-10` to `shadow-opacity-100` scale it, where `shadow-opacity-50` is the default strength and `100` doubles it. That's Tailwind's `shadow-blue-500/50` in two classes.
+
+<Example title="Tinted and scaled shadows" code={shadowTintDemo} frameworks minHeight="8rem" />
+
+shadcn-bootstrap's components (buttons, inputs, cards) draw shadcn's own soft shadows instead, and the bridge sets `--bs-box-shadow-xs` and `--bs-box-shadow-sm` to those values. To give your own element exactly shadcn's shadow, use the variable: `style="box-shadow: var(--bs-box-shadow-sm)"`. For a card that lifts on hover, see [Hover lift](/docs/utilities/helpers/#hover-lift).
+
+<BootstrapRef />

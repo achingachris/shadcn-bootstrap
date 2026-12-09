@@ -66,8 +66,7 @@
     "bubble"
   ],
   "cssVars": [
-    "--muted-foreground",
-    "--radius"
+    "--muted-foreground"
   ],
   "variants": [
     {

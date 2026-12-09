@@ -46,7 +46,8 @@
       &:focus-visible,
       &:focus-within,
       &[aria-invalid="true"],
-      &.is-invalid {
+      &.is-invalid,
+      &:user-invalid {
         border-color: transparent;
         outline: 0;
       }
@@ -76,7 +77,8 @@
       @include focus-ring;
     }
 
-    &:has([aria-invalid="true"], .is-invalid) {
+    &:has([aria-invalid="true"], .is-invalid),
+    [data-bs-validate] &:has(:user-invalid) {
       border-color: var(--destructive);
       outline-color: var(--bs-danger-focus-ring);
     }

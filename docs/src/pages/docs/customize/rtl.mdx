@@ -1,0 +1,90 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: RTL
+description: Right-to-left layouts from one dir attribute, through Bootstrap 6's logical properties.
+eyebrow: Customize
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+import { bootstrap, shadcnBootstrapCdn } from "../../../lib/build-info";
+
+Bootstrap 6 has no separate RTL stylesheet. Its CSS uses logical properties (`margin-inline-start`, `padding-inline-end`, `inset-inline-start`) that follow the reading direction, and shadcn-bootstrap's component CSS does the same. Set `dir="rtl"` and everything mirrors.
+
+## Make a page RTL
+
+Set `dir` and `lang` on `<html>`:
+
+export const page = `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="${bootstrap.css.href}"
+        integrity="${bootstrap.css.integrity}" crossorigin="anonymous">
+  <link rel="stylesheet" href="${shadcnBootstrapCdn()}">
+</head>
+<body>
+  <div class="d-flex gap-2">
+    <button class="btn btn-solid theme-primary">ابدأ الآن</button>
+    <button class="btn btn-outline">اعرف المزيد</button>
+  </div>
+</body>
+</html>`;
+
+<Example code={page} document title="index.html" minHeight="8rem" />
+
+Bootstrap's JavaScript reads the direction in two ways. Menu and tooltip placement, submenu arrow keys and carousel arrow keys and slide direction check `<html>`'s `dir` only, so a `dir` on a wrapper doesn't change them. The Drawer's swipe direction, the Datepicker and the Combobox control read the direction of their own element, so they follow a `dir` set closer to them. Set `dir` on `<html>` for a fully RTL page.
+
+## Mix directions
+
+`dir` on any element mirrors the CSS inside it. The [Direction](/docs/components/direction/) component is shadcn's `DirectionProvider`: a wrapper with `display: contents`, so it adds `dir` without adding a box to the layout.
+
+export const mixed = `<div class="d-grid gap-4" style="width: 22rem">
+  <div class="direction" dir="ltr">
+    <div class="input-group">
+      <span class="input-group-text">@</span>
+      <input class="form-control" placeholder="Username" aria-label="Username">
+    </div>
+  </div>
+  <div class="direction" dir="rtl">
+    <div class="input-group">
+      <span class="input-group-text">@</span>
+      <input class="form-control" placeholder="اسم المستخدم" aria-label="اسم المستخدم">
+    </div>
+  </div>
+</div>`;
+
+<Example code={mixed} title="LTR and RTL side by side" minHeight="9rem" frameworks />
+
+## What mirrors
+
+- **Spacing and borders.** Use `.ms-*`, `.me-*`, `.ps-*`, `.pe-*`, `.border-start`, `.border-end`, `.start-0` and `.end-0`. "Start" is the left in LTR and the right in RTL.
+- **Text alignment and floats.** `.text-start`, `.text-end`, `.float-start`, `.float-end`.
+- **Sides.** shadcn's `side="right"` on a Sheet is Bootstrap's `.drawer-end`, so it opens from the left under `dir="rtl"`. Popover and Hover Card's `data-side="right"` is the inline end too.
+- **Direction-dependent parts.** Breadcrumb separators, Pagination's previous and next arrows, Carousel controls, Slider fills and Calendar navigation flip under `:dir(rtl)`.
+
+Keep content that is always left-to-right (an email address, a URL, code) in `dir="ltr"`, as the email field in the [Direction](/docs/components/direction/) example does.
+
+## Writing your own CSS
+
+Use logical properties so your styles mirror too:
+
+export const logicalCss = `@layer custom {
+  .callout {
+    padding-inline-start: 1rem;
+    border-inline-start: 3px solid var(--primary);
+  }
+}`;
+
+export const logicalHtml = `<div class="d-grid gap-3" style="width: 22rem">
+  <p class="callout mb-0" dir="ltr">The border sits at the start of the line.</p>
+  <p class="callout mb-0" dir="rtl">الحد في بداية السطر.</p>
+</div>`;
+
+<Example title="border-inline-start" css={logicalCss} code={logicalHtml} minHeight="8rem" />
+
+For anything that has to know the direction, such as an icon that points forward, use `:dir(rtl)`, which matches whatever the nearest `dir` says.
+
+To check a page, set `dir="rtl"` on `<html>` in your browser's developer tools. Look at spacing, icons that point somewhere, and overlays.
+
+<BootstrapRef />

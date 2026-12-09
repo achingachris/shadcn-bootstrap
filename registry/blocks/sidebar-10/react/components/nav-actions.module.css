@@ -1,0 +1,16 @@
+/* The sidebar inside the popover: shadcn's bg-transparent, and none of the page column's width
+   or sticky position (the sidebar puts those on its inner element). */
+@layer custom {
+  .inPopover:global(.sidebar[data-variant]) > :global(.sidebar-inner) {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin: 0;
+    background-color: transparent;
+  }
+
+  /* shadcn's border-b last:border-none on each group. */
+  .group:not(:last-child) {
+    border-block-end: 1px solid var(--border);
+  }
+}

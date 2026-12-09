@@ -1,0 +1,12 @@
+/* The group labels are collapsible triggers: full-color text and a hover background, like
+   shadcn's text-sidebar-foreground hover:bg-sidebar-accent. */
+@layer custom {
+  :global(.sidebar-group-label).label {
+    color: var(--sidebar-foreground);
+  }
+
+  :global(.sidebar-group-label).label:hover {
+    color: var(--sidebar-accent-foreground);
+    background-color: var(--sidebar-accent);
+  }
+}

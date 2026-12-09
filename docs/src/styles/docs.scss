@@ -161,6 +161,13 @@
     }
   }
 
+  // Wide pages (chart galleries): no "On this page" column.
+  .docs-shell-wide {
+    @media (width >= 1280px) {
+      grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr);
+    }
+  }
+
   .docs-sidebar {
     display: none;
     position: sticky;
@@ -358,6 +365,69 @@
 
   .docs-table-wrap {
     overflow-x: auto;
+  }
+
+  // UtilityTable: class, declarations, Tailwind equivalent.
+  .docs-utility-table {
+    td:first-child {
+      white-space: nowrap;
+    }
+
+    pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .docs-utility-more {
+    margin-block: -1rem 1.5rem;
+    font-size: 0.875rem;
+
+    > summary {
+      padding: 0.5rem 0.75rem;
+      color: var(--muted-foreground);
+      cursor: pointer;
+    }
+
+    .docs-table {
+      margin-top: 0;
+    }
+  }
+
+  .docs-utility-note {
+    margin-top: -0.75rem;
+  }
+
+  // BootstrapRef: links to the Bootstrap 6 pages a page covers.
+  .docs-bootstrap-ref {
+    padding: 1rem 1.25rem;
+    margin-block: 2.5rem 1rem;
+    font-size: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 4px);
+
+    .docs-bootstrap-ref-title {
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+
+    .docs-bootstrap-ref-text {
+      margin-bottom: 0.5rem;
+      color: var(--muted-foreground);
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
   }
 
   // TOC
@@ -704,24 +774,6 @@
     white-space: pre-wrap;
   }
 
-  // Footer
-  .docs-footer {
-    padding-block: 1.5rem;
-    margin-top: auto;
-    font-size: 0.8125rem;
-    color: var(--muted-foreground);
-    border-top: 1px solid var(--border);
-
-    p {
-      max-width: 52rem;
-      margin: 0;
-    }
-
-    a {
-      color: var(--foreground);
-    }
-  }
-
   // Swatches (theming page, generator)
   .docs-swatch {
     display: inline-block;
@@ -787,6 +839,208 @@
 
     dd {
       margin: 0;
+    }
+  }
+
+  // Block pages (/docs/blocks/) and chart galleries (/docs/charts/<type>/): the pages, as pills
+  // under the page actions; they scroll sideways on narrow screens.
+  .blocks-nav,
+  .charts-nav {
+    display: flex;
+    gap: 0.25rem;
+    padding-bottom: 0.25rem;
+    margin-top: 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    a {
+      flex: none;
+      padding: 0.375rem 0.875rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      text-decoration: none;
+      white-space: nowrap;
+      border-radius: 999px;
+      transition: color 0.15s, background-color 0.15s;
+
+      &:hover {
+        color: var(--foreground);
+      }
+
+      &:focus-visible {
+        outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+        outline-offset: 1px;
+      }
+
+      &[aria-current="page"] {
+        color: var(--foreground);
+        background-color: var(--muted);
+      }
+    }
+  }
+
+  // Blocks (/docs/blocks/): one viewer per block, a framed preview or its files.
+  .blocks-list {
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  .block-viewer {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+    scroll-margin-top: 5rem;
+  }
+
+  .block-viewer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .block-viewer-title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: baseline;
+
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+    }
+
+    code {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+    }
+  }
+
+  .block-viewer-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+
+    .block-viewer-widths[hidden] {
+      display: none;
+    }
+  }
+
+  // The frame sits on a muted, dotted backdrop that shows when it is narrower than the page.
+  .block-viewer-preview {
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .block-viewer-frame {
+    max-width: 100%;
+    margin-inline: auto;
+    background-color: var(--background);
+    transition: max-width 0.2s ease;
+
+    iframe {
+      display: block;
+      width: 100%;
+      border: 0;
+    }
+  }
+
+  .block-viewer-frame:not([style*="100%"]):is([style*="max-width"]) {
+    border-inline: 1px solid var(--border);
+  }
+
+  .block-viewer-code {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .block-viewer-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    padding: 0;
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+    list-style: none;
+  }
+
+  .blocks-planned {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+
+  // As many columns as fit beside the sidebar: one on phones, two or three on desktops.
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 2rem 1.5rem;
+  }
+
+  .charts-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    margin: 0;
+    scroll-margin-top: 5rem;
+
+    > .card {
+      flex: 1 1 auto;
+    }
+  }
+
+  .charts-item-wide {
+    grid-column: 1 / -1;
+  }
+
+  .charts-item-bar {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+  }
+
+  .charts-grid + .docs-content {
+    margin-top: 1rem;
+  }
+
+  // "View code" dialog: the code scrolls, the dialog doesn't.
+  .charts-code {
+    [data-code-slot] {
+      min-width: 0;
+    }
+
+    .docs-syntax {
+      margin-block: 0;
+    }
+
+    .docs-code pre {
+      max-height: min(60vh, 40rem);
     }
   }
 }

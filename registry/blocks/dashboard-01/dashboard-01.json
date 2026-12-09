@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "dashboard-01",
+  "type": "registry:block",
+  "title": "Dashboard 01",
+  "description": "A dashboard with sidebar, charts and data table.",
+  "categories": ["dashboard"],
+  "registryDependencies": ["sidebar", "separator", "button", "badge", "card", "chart", "select", "toggle-group", "tabs", "table", "checkbox", "dropdown-menu", "drawer", "grid", "input", "label", "avatar", "spinner", "toast"],
+  "dependencies": ["lucide-react", "@tanstack/react-table", "@dnd-kit/core", "@dnd-kit/modifiers", "@dnd-kit/sortable", "@dnd-kit/utilities", "zod"],
+  "meta": { "iframeHeight": "1000px", "shadcn": "dashboard-01" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
+    { "path": "react/page.module.css", "type": "file", "framework": "react", "target": "app/dashboard/page.module.css" },
+    { "path": "react/data.json", "type": "file", "framework": "react", "target": "app/dashboard/data.json" },
+    { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/area-chart.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/chart-area-interactive.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/chart-area-interactive.module.css", "type": "component", "framework": "react" },
+    { "path": "react/components/data-table.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/data-table.module.css", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-documents.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-main.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-main.module.css", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-secondary.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-user.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/section-cards.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/section-cards.module.css", "type": "component", "framework": "react" },
+    { "path": "react/components/site-header.tsx", "type": "component", "framework": "react" }
+  ]
+}

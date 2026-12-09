@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "login-04",
+  "type": "registry:block",
+  "title": "Login 04",
+  "description": "A login page with form and image.",
+  "categories": ["authentication", "login"],
+  "registryDependencies": ["button", "card", "field", "input"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "800px", "shadcn": "login-04" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/login/page.tsx" },
+    { "path": "react/components/login-form.module.css", "type": "component", "framework": "react" },
+    { "path": "react/components/login-form.tsx", "type": "component", "framework": "react" }
+  ]
+}

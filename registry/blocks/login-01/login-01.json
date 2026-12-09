@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "login-01",
+  "type": "registry:block",
+  "title": "Login 01",
+  "description": "A simple login form.",
+  "categories": ["authentication", "login"],
+  "registryDependencies": ["button", "card", "field", "input"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "760px", "shadcn": "login-01" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/login/page.tsx" },
+    { "path": "react/components/login-form.tsx", "type": "component", "framework": "react" }
+  ]
+}

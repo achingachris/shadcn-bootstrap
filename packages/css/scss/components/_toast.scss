@@ -20,6 +20,11 @@
 //
 // Bootstrap's JS shows and hides a toast (Toast.getOrCreateInstance(el).show(), autohide after
 // data-bs-delay) and closes it from data-bs-dismiss="toast". It has no toast() queue.
+//
+// A modal <dialog> is in the browser's top layer and makes the rest of the page inert, so a
+// pinned toaster left in <body> shows under it and can't be clicked. The Toaster components move
+// themselves into the open modal and back. In plain HTML, append the toaster to the dialog while
+// it is open: it keeps its place on screen, since it is position: fixed.
 @layer custom {
   .toast {
     --bs-toast-padding-x: 1rem;

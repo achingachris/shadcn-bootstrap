@@ -1,17 +1,23 @@
 <script setup lang="ts">
-import { inject } from "vue";
+import { inject, onMounted, ref } from "vue";
 import { selectKey } from ".";
 
 const props = withDefaults(defineProps<{ size?: "sm" | "default"; disabled?: boolean }>(), { size: "default" });
 const select = inject(selectKey, null);
+const el = ref<HTMLButtonElement>();
+
+// data-bs-toggle="combobox" is set once mounted, not rendered: in server-rendered markup Bootstrap's
+// auto-init would write the selected option into the trigger before hydration, which then fails.
+// Bootstrap still creates the combobox on the first click.
+onMounted(() => el.value?.setAttribute("data-bs-toggle", "combobox"));
 </script>
 
 <template>
   <button
+    ref="el"
     type="button"
     data-slot="select-trigger"
     :data-size="props.size"
-    data-bs-toggle="combobox"
     role="combobox"
     aria-haspopup="listbox"
     aria-expanded="false"

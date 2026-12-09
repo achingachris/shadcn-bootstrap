@@ -1,0 +1,60 @@
+---
+layout: ../../layouts/DocsLayout.astro
+title: Bootstrap coverage
+description: Every page of Bootstrap 6's docs and where shadcn-bootstrap covers it.
+eyebrow: Docs
+---
+import BootstrapCoverage from "../../components/BootstrapCoverage.astro";
+import { bootstrap } from "../../lib/build-info";
+import { bootstrapPages } from "../../lib/bootstrap-coverage";
+
+shadcn-bootstrap loads on top of Bootstrap 6, so everything Bootstrap 6 ({bootstrap.version}) has is available: every component, form control, layout class, helper and utility. shadcn-bootstrap changes how it looks, not what it is, so Bootstrap's own docs stay a valid reference for class names and options.
+
+The tables below list all {bootstrapPages.length} pages of Bootstrap's docs and where this site covers each one, the shadcn way:
+
+- **Own page**: a page here is about it, with examples built from shadcn-bootstrap's components.
+- **Component**: a component page covers it, with React, Vue, Angular and HTML versions.
+- **Section**: a section of a page here covers it.
+- **Bootstrap's docs**: nothing changes with shadcn-bootstrap (build tool guides, contributing), so Bootstrap's page is the reference.
+
+Component pages and the pages here that cover a Bootstrap docs page end with a **Bootstrap reference** box linking back to it, for the full class lists and Sass options.
+
+## Getting started
+
+<BootstrapCoverage section="Getting started" />
+
+## Guides
+
+<BootstrapCoverage section="Guides" />
+
+## Customize
+
+<BootstrapCoverage section="Customize" />
+
+## Layout
+
+<BootstrapCoverage section="Layout" />
+
+## Content
+
+<BootstrapCoverage section="Content" />
+
+## Forms
+
+<BootstrapCoverage section="Forms" />
+
+## Components
+
+Components Bootstrap 6 has and shadcn/ui doesn't (Chip, List Group, Navbar, Stepper and others) are built the shadcn way and listed with the rest under [Components](/docs/components/). Components marked planned on their page show how they will be built; until then, Bootstrap's markup for them works and picks up shadcn's colors through the bridge.
+
+<BootstrapCoverage section="Components" />
+
+## Helpers
+
+<BootstrapCoverage section="Helpers" />
+
+## Utilities
+
+Bootstrap's utility classes work unchanged and read the bridge's tokens: `.bg-2` is `--muted`, `.rounded-6` is `--radius`. The utility pages here list every class with its CSS and the Tailwind class it replaces.
+
+<BootstrapCoverage section="Utilities" />

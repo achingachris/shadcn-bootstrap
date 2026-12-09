@@ -2,7 +2,7 @@
   "$schema": "../schema.json#/$defs/manifest",
   "name": "resizable",
   "title": "Resizable",
-  "description": "Accessible resizable panel groups and layouts.",
+  "description": "Resizable panel group layout and handle styling. Drag and keyboard resizing are not built yet; the handle is not focusable.",
   "tier": 3,
   "bootstrap": {
     "classes": [
@@ -51,6 +51,7 @@
   "cssVars": [
     "--border",
     "--muted-foreground",
-    "--ring"
+    "--ring",
+    "--radius"
   ]
 }

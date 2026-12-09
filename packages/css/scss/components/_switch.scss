@@ -46,6 +46,19 @@
       @include focus-ring;
     }
 
+    // Invalid: shadcn's destructive border and ring. Bootstrap's own rules switch tokens this file
+    // sets, so they never show. aria-invalid can sit on the input or on the wrapper.
+    &[aria-invalid="true"],
+    &:has(input:is([aria-invalid="true"], .is-invalid)),
+    [data-bs-validate] &:has(input:user-invalid) {
+      --bs-switch-border-color: var(--destructive);
+      --bs-switch-checked-border-color: var(--destructive);
+
+      &:has(input:focus-visible) {
+        outline-color: var(--bs-danger-focus-ring);
+      }
+    }
+
     &:has(input:disabled) {
       opacity: 0.5;
 

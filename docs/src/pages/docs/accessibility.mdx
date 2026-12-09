@@ -1,0 +1,93 @@
+---
+layout: ../../layouts/DocsLayout.astro
+title: Accessibility
+description: What shadcn-bootstrap's components do for keyboard, screen reader and reduced motion users, and what's left to you.
+eyebrow: Docs
+---
+import Example from "../../components/Example.astro";
+import BootstrapRef from "../../components/BootstrapRef.astro";
+
+shadcn/ui builds on Radix, which handles focus, keyboard and ARIA in JavaScript. shadcn-bootstrap gets the same from two other places: the browser's own elements (`<dialog>`, the `popover` attribute, `<details>`, native form controls) and Bootstrap 6's JavaScript, which adds keyboard support for menus, tabs, comboboxes and the rest. The components render that markup with the ARIA attributes in place. Your part is the content: labels, alt text, headings and colors you add.
+
+## What the components handle
+
+| Component | What you get |
+| --- | --- |
+| Dialog, Alert Dialog, Sheet, Drawer | Native `<dialog>` opened with `showModal()`: focus moves in, the page behind is inert, Escape closes, focus returns to the trigger |
+| Dropdown Menu, Context Menu, Menubar | Arrow keys, Home and End, Escape closes, sub-menus open with the arrow key. Bootstrap's menus have no type-to-jump (typeahead) |
+| Navigation Menu | Tab moves through the triggers and links, Enter or Space opens a trigger, Escape closes the panel. The arrow keys do not move between links: its links are not `.menu-item`s, which Bootstrap's menu keyboard handling works on |
+| Select, Combobox | `role="combobox"` and `listbox`, arrow keys, `aria-expanded` and `aria-selected` kept in sync. Only Combobox has a search field that filters the list; Select does not filter |
+| Tabs | `role="tablist"`, arrow keys between tabs, the panel linked with `aria-controls` |
+| Accordion | Native `<details>` and `<summary>`: keyboard and open state come from the browser |
+| Collapsible | Bootstrap's collapse, with `aria-expanded` on the trigger |
+| Popover | The native `popover` attribute: light dismiss, Escape, top layer |
+| Tooltip | Shown on hover and on keyboard focus; the trigger gets `aria-describedby` |
+| Toast | A live region (`aria-live="polite"`), so new toasts are announced |
+| Field | `role="group"` around label, control, description and error; errors have `role="alert"` |
+| Checkbox, Radio Group, Switch, Slider | Native inputs: labels, keyboard and form submission work as in plain HTML |
+
+Each component page's examples show the attributes it needs. Keep them when you change the markup.
+
+## Focus
+
+Every interactive component has shadcn's focus ring: 3px of `--ring` at 50%, on `:focus-visible`, so it appears for keyboard users and not on mouse clicks. The bridge sets it through Bootstrap's `--bs-focus-ring-*` variables, so Bootstrap's own components get it too. For your own elements, use [`.focus-ring`](/docs/utilities/helpers/#focus-ring).
+
+export const focus = `<div class="d-flex flex-wrap gap-3 align-items-center">
+  <button type="button" class="btn btn-solid theme-primary">Button</button>
+  <button type="button" class="btn btn-outline">Outline</button>
+  <input class="form-control" placeholder="Input" aria-label="Input" style="width: 10rem">
+  <div class="switch"><input type="checkbox" role="switch" aria-label="Switch"></div>
+</div>`;
+
+<Example title="Press Tab to move through these" code={focus} minHeight="7rem" frameworks />
+
+The ring is an `outline`, which forced colors mode keeps and recolors, so focus stays visible there too.
+
+## Labels and names
+
+- Every form control needs a label: a `<label for>`, a [Field](/docs/components/field/), or `aria-label` when there's no room for visible text.
+- Icon-only buttons need a name: `aria-label="Close"`, or a `.visually-hidden` span.
+- Images need `alt`; decorative ones need `alt=""`. Icons inside buttons have `aria-hidden="true"` in every example.
+- Dialogs and sheets point `aria-labelledby` at their title.
+
+export const icon = `<div class="d-flex gap-2">
+  <button type="button" class="btn btn-outline btn-icon" aria-label="Previous page">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+  </button>
+  <button type="button" class="btn btn-outline btn-icon" aria-label="Next page">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
+</div>`;
+
+<Example title="Icon buttons with names" code={icon} minHeight="6rem" frameworks />
+
+## Color contrast
+
+shadcn's default tokens meet WCAG AA (4.5:1) for body text: `--foreground` on `--background`, `--muted-foreground` on `--background`, and each `-foreground` token on its surface, with one exception below. `--muted-foreground` on `--muted` is just under it, so keep long muted text off muted surfaces. When you change tokens, with the [theme generator](/themes/) or by hand, check the pairs you changed. The generator picks the text color on a custom accent for contrast; the other pairs are up to you.
+
+Three places need care:
+
+- **Status colors.** `--success` and `--info` pass AA as text on `--background`; `--warning` (amber) is a fill color, so the bridge darkens it when it is used as text in light mode. `accent` keeps Bootstrap's indigo (see [Colors](/docs/customize/colors/)): check it against your background before using it for text.
+- **Destructive in dark mode.** `--destructive-foreground` (white) on `--destructive` is about 4.8:1 in light mode but only about 2.9:1 in dark mode, where `--destructive` is a lighter red. Buttons and badges stay readable because the bridge dims their solid fill in dark mode (`--bs-danger-bg`, shadcn's `dark:bg-destructive/60`), which gives about 4.4:1 over the default dark background: close to AA, not over it. If you use `--destructive` as a fill yourself, apply the same dimming, or choose a darker red or a darker foreground, and check the pair.
+- **Color alone.** Don't let color be the only signal. An invalid field has a red border and an error message; a destructive button says what it does.
+
+## Reduced motion
+
+Bootstrap's transitions and shadcn-bootstrap's animations only run under `prefers-reduced-motion: no-preference`. With reduced motion on, dialogs, popovers and toasts appear without moving, and the skeleton stops pulsing. See [Motion](/docs/customize/motion/#reduced-motion).
+
+## Forced colors
+
+In forced colors mode (Windows high contrast themes), the browser replaces page colors with a few system colors. Bootstrap keeps parts drawn only with a background (progress bars, sliders, close buttons) visible with transparent outlines, and shadcn-bootstrap's borders and focus outlines stay visible because they are borders and outlines. Check custom components that rely on background colors alone.
+
+## Right to left
+
+`dir="rtl"` mirrors every component. See [RTL](/docs/customize/rtl/).
+
+## Test your pages
+
+- Use the keyboard alone: Tab through every control, open and close every overlay, and check the focus ring is always visible.
+- Use a screen reader: VoiceOver on macOS and iOS, NVDA on Windows, TalkBack on Android.
+- Run an automated check (Lighthouse, axe) for missing labels and low contrast. It catches some problems, not all.
+- Zoom to 200% and narrow the window to 320px: nothing should be cut off.
+
+<BootstrapRef />

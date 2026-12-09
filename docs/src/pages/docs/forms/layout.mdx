@@ -1,0 +1,178 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Form layout
+description: Stacked fields with Field, fields side by side on the grid, labels beside controls, and inline forms.
+eyebrow: Forms
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+Form controls are full width, so fields stack by default. [Field](/docs/components/field/) spaces them the shadcn way; the [grid](/docs/layout/grid/) and flex utilities put them side by side.
+
+## Stacked
+
+`.field-group` stacks `.form-field`s with shadcn's spacing. Each field stacks its label, control and description.
+
+export const stacked = `<div class="field-group" style="max-width: 24rem">
+  <div class="form-field" role="group">
+    <label class="form-label" for="layout-username">Username</label>
+    <input class="form-control" id="layout-username" placeholder="maxleiter">
+    <p class="form-text">This is your public display name.</p>
+  </div>
+  <div class="form-field" role="group">
+    <label class="form-label" for="layout-bio">Bio</label>
+    <textarea class="form-control" id="layout-bio" placeholder="Tell us a little about yourself"></textarea>
+  </div>
+</div>`;
+
+<Example title="field-group" code={stacked} minHeight="16rem" frameworks />
+
+## Sections
+
+Group related fields in a `<fieldset class="field-set">` with a `.field-legend`, and separate sections with `.field-separator`.
+
+export const sections = `<div class="field-group" style="max-width: 26rem">
+  <fieldset class="field-set">
+    <legend class="field-legend">Payment method</legend>
+    <p class="form-text">All transactions are secure and encrypted.</p>
+    <div class="field-group">
+      <div class="form-field" role="group">
+        <label class="form-label" for="layout-card-name">Name on card</label>
+        <input class="form-control" id="layout-card-name" placeholder="Max Leiter">
+      </div>
+    </div>
+  </fieldset>
+  <div class="field-separator"></div>
+  <fieldset class="field-set">
+    <legend class="field-legend">Billing address</legend>
+    <div class="field-group">
+      <div class="form-field form-field-horizontal" role="group">
+        <input class="check" type="checkbox" id="layout-same" checked>
+        <label class="form-label" for="layout-same">Same as shipping address</label>
+      </div>
+    </div>
+  </fieldset>
+</div>`;
+
+<Example title="field-set, field-legend and field-separator" code={sections} minHeight="18rem" frameworks />
+
+## Side by side
+
+Put fields in a `.row` with columns. `.g-*` sets the space between them; shadcn forms usually use `gap-4` (1rem), which is `.g-5`.
+
+export const sideBySide = `<div class="row g-5 w-100" style="max-width: 28rem">
+  <div class="col">
+    <div class="form-field" role="group">
+      <label class="form-label" for="layout-first">First name</label>
+      <input class="form-control" id="layout-first" placeholder="Max" autocomplete="given-name">
+    </div>
+  </div>
+  <div class="col">
+    <div class="form-field" role="group">
+      <label class="form-label" for="layout-last">Last name</label>
+      <input class="form-control" id="layout-last" placeholder="Leiter" autocomplete="family-name">
+    </div>
+  </div>
+</div>`;
+
+<Example title="Two columns" code={sideBySide} minHeight="9rem" frameworks />
+
+Give columns sizes for uneven fields, and breakpoint prefixes to stack them on phones:
+
+export const address = `<div class="row g-5 w-100" style="max-width: 32rem">
+  <div class="col-12">
+    <div class="form-field" role="group">
+      <label class="form-label" for="layout-street">Street</label>
+      <input class="form-control" id="layout-street" placeholder="123 Main St" autocomplete="address-line1">
+    </div>
+  </div>
+  <div class="sm:col-6">
+    <div class="form-field" role="group">
+      <label class="form-label" for="layout-city">City</label>
+      <input class="form-control" id="layout-city" placeholder="New York" autocomplete="address-level2">
+    </div>
+  </div>
+  <div class="col-6 sm:col-3">
+    <div class="form-field" role="group">
+      <label class="form-label" for="layout-state">State</label>
+      <input class="form-control" id="layout-state" placeholder="NY" autocomplete="address-level1">
+    </div>
+  </div>
+  <div class="col-6 sm:col-3">
+    <div class="form-field" role="group">
+      <label class="form-label" for="layout-zip">ZIP</label>
+      <input class="form-control" id="layout-zip" placeholder="10001" autocomplete="postal-code">
+    </div>
+  </div>
+</div>`;
+
+<Example title="col-12, sm:col-6 and sm:col-3" code={address} minHeight="14rem" frameworks />
+
+## Horizontal
+
+For a checkbox or switch, put the control and label on one line with `.form-field-horizontal`. A label first and the control last reads like a settings list:
+
+export const horizontal = `<div class="field-group" style="max-width: 24rem">
+  <div class="form-field form-field-horizontal" role="group">
+    <div class="form-field-content">
+      <label class="form-label" for="layout-marketing">Marketing emails</label>
+      <p class="form-text">Receive emails about new products and features.</p>
+    </div>
+    <div class="switch"><input type="checkbox" role="switch" id="layout-marketing"></div>
+  </div>
+  <div class="form-field form-field-horizontal" role="group">
+    <div class="form-field-content">
+      <label class="form-label" for="layout-security">Security emails</label>
+      <p class="form-text">Receive emails about your account security.</p>
+    </div>
+    <div class="switch"><input type="checkbox" role="switch" id="layout-security" checked></div>
+  </div>
+</div>`;
+
+<Example title="form-field-horizontal" code={horizontal} minHeight="10rem" frameworks />
+
+For text inputs with the label beside them, use a row: a label column and a control column, stacked on phones. `.align-items-center` on the row lines the label up with the input.
+
+export const labelBeside = `<div class="d-grid gap-5 w-100" style="max-width: 32rem">
+  <div class="row g-3 align-items-center">
+    <label class="form-label mb-0 sm:col-3" for="layout-h-email">Email</label>
+    <div class="sm:col-9">
+      <input class="form-control" id="layout-h-email" type="email" placeholder="m@example.com">
+    </div>
+  </div>
+  <div class="row g-3 align-items-center">
+    <label class="form-label mb-0 sm:col-3" for="layout-h-password">Password</label>
+    <div class="sm:col-9">
+      <input class="form-control" id="layout-h-password" type="password">
+    </div>
+  </div>
+  <div class="row g-3">
+    <div class="sm:col-9 sm:offset-3">
+      <button type="button" class="btn btn-solid theme-primary">Sign in</button>
+    </div>
+  </div>
+</div>`;
+
+<Example title="Label column and control column" code={labelBeside} minHeight="12rem" frameworks />
+
+Bootstrap's `.col-form-label` also works on the label: it pads the label to the input's height instead of centering it, which keeps labels at the top when a control is taller than one line.
+
+## Inline
+
+For a single line of controls (a search, a newsletter signup, filters), use a flex row. `.flex-grow-1` lets the input take the space left:
+
+export const inline = `<form class="d-flex flex-wrap gap-2 w-100" style="max-width: 32rem" role="search">
+  <input class="form-control flex-grow-1 w-auto" type="search" placeholder="Search documentation" aria-label="Search documentation">
+  <select class="form-control w-auto" aria-label="Section">
+    <option>All</option>
+    <option>Components</option>
+    <option>Blocks</option>
+  </select>
+  <button type="submit" class="btn btn-solid theme-primary">Search</button>
+</form>`;
+
+<Example title="An inline form" code={inline} minHeight="6rem" frameworks />
+
+Every control on that line needs a label for screen readers. When there's no room for a visible one, use `aria-label`, or a `<label class="visually-hidden">`.
+
+<BootstrapRef />

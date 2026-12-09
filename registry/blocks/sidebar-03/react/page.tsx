@@ -1,0 +1,53 @@
+import { AppSidebar } from "@/components/app-sidebar";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { Separator } from "@/components/ui/separator";
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { Col, Row } from "@/components/ui/grid";
+
+export default function Page() {
+  return (
+    <SidebarProvider>
+      <AppSidebar />
+      <SidebarInset>
+        <header className="d-flex flex-shrink-0 align-items-center gap-3 border-bottom" style={{ height: "4rem" }}>
+          <div className="d-flex align-items-center gap-3 px-4">
+            <SidebarTrigger />
+            <Separator orientation="vertical" className="me-3 align-self-center" style={{ height: "1rem" }} />
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem className="d-none md:d-block">
+                  <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="d-none md:d-block" />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Data Fetching</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </div>
+        </header>
+        <div className="d-flex flex-grow-1 flex-column gap-5 p-5">
+          <Row cols={{ base: 1, md: 3 }} gutter={5}>
+            <Col>
+              <div className="bg-1 rounded-7" style={{ aspectRatio: "16 / 9" }} />
+            </Col>
+            <Col>
+              <div className="bg-1 rounded-7" style={{ aspectRatio: "16 / 9" }} />
+            </Col>
+            <Col>
+              <div className="bg-1 rounded-7" style={{ aspectRatio: "16 / 9" }} />
+            </Col>
+          </Row>
+          <div className="flex-grow-1 bg-1 rounded-7" />
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}

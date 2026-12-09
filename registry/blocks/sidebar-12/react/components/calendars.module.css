@@ -1,0 +1,12 @@
+/* The group label as a full-strength collapsible trigger with a hover fill, like shadcn's
+   text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground. */
+@layer custom {
+  .label:global(.sidebar-group-label) {
+    color: var(--sidebar-foreground);
+  }
+
+  .label:global(.sidebar-group-label):hover {
+    color: var(--sidebar-accent-foreground);
+    background-color: var(--sidebar-accent);
+  }
+}

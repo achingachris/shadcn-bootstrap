@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "sidebar-05",
+  "type": "registry:block",
+  "title": "Sidebar 05",
+  "description": "A sidebar with collapsible submenus.",
+  "categories": ["sidebar", "dashboard"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "collapsible", "label", "grid"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "800px", "shadcn": "sidebar-05" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
+    { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/search-form.tsx", "type": "component", "framework": "react" }
+  ]
+}

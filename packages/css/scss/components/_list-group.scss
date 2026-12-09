@@ -1,0 +1,79 @@
+// List Group: a bordered list on card surfaces, on Bootstrap 6's .list-group.
+//
+//   ul.list-group                                  ListGroup (ol + .list-group-numbered: numbered)
+//     li.list-group-item                           ListGroupItem
+//   div.list-group                                 a list of actions
+//     a|button.list-group-item.list-group-item-action   ListGroupItem asChild / as="a" / a[sbListGroupItem]
+//   .list-group-item.active[aria-current="true"]   active (accent, medium weight, like a sidebar item)
+//   .disabled[aria-disabled="true"] or :disabled   disabled
+//   + .list-group-flush                            variant="flush": no outer border, radius or fill
+//   + .list-group-horizontal                       orientation="horizontal" (sm:, md:… with a query container)
+//
+// Rows are text-sm with px-4 py-3. Lay out a row's content with utilities
+// (d-flex justify-content-between align-items-center) and put a Badge or a Switch at the end.
+@use "../mixins" as *;
+
+@layer custom {
+  .list-group {
+    --bs-list-group-color: var(--card-foreground);
+    --bs-list-group-bg: var(--card);
+    --bs-list-group-border-color: var(--border);
+    --bs-list-group-border-radius: var(--bs-radius-7);
+    --bs-list-group-item-padding-x: 1rem;
+    --bs-list-group-item-padding-y: 0.75rem;
+    --bs-list-group-action-color: var(--card-foreground);
+    --bs-list-group-action-hover-color: var(--accent-foreground);
+    --bs-list-group-action-hover-bg: light-dark(var(--accent), color-mix(in oklch, var(--accent) 50%, transparent));
+    --bs-list-group-action-active-color: var(--accent-foreground);
+    --bs-list-group-action-active-bg: var(--bs-list-group-action-hover-bg);
+    --bs-list-group-disabled-color: var(--muted-foreground);
+    --bs-list-group-disabled-bg: var(--bs-list-group-bg);
+    --bs-list-group-active-color: var(--accent-foreground);
+    --bs-list-group-active-bg: var(--accent);
+    --bs-list-group-active-border-color: var(--bs-list-group-border-color);
+
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    box-shadow: $shadow-xs;
+  }
+
+  .list-group-item {
+    transition: color 0.15s, background-color 0.15s;
+
+    &.active {
+      font-weight: 500;
+    }
+
+    &[aria-disabled="true"] {
+      color: var(--bs-list-group-disabled-color);
+      pointer-events: none;
+      background-color: var(--bs-list-group-disabled-bg);
+    }
+  }
+
+  .list-group-item-action {
+    cursor: pointer;
+
+    &:focus-visible {
+      z-index: 3;
+      outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+      outline-offset: calc(-1 * var(--bs-focus-ring-width));
+    }
+  }
+
+  .list-group-numbered > .list-group-item::before {
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .list-group-flush {
+    --bs-list-group-bg: transparent;
+
+    box-shadow: none;
+  }
+
+  // In a Card, a flush list lines up with the card's content inset.
+  .card > .list-group-flush {
+    --bs-list-group-item-padding-x: var(--bs-card-spacer-x);
+  }
+}

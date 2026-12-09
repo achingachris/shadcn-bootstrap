@@ -62,7 +62,7 @@ Bootstrap's CSS goes first, shadcn-bootstrap's second. The order matters: the br
 - The two SRI hashes above are for Bootstrap `6.0.0-alpha.2` only. For shadcn-bootstrap, copy the hash for the exact file and version from jsDelivr's package page (jsdelivr.com/package/npm/shadcn-bootstrap). Never guess an SRI hash, and keep `crossorigin="anonymous"` when you add one.
 - Keep the version in every URL so an update never changes the page unannounced.
 - `bootstrap.bundle.min.js` includes Floating UI (menus, popovers, tooltips) and Vanilla Calendar Pro (datepicker).
-- `shadcn-bootstrap.min.css` contains tokens, bridge and the CSS of every component released in that version. All 66 components are built in the repository; only those whose catalog `release` is at or below `<version>` are in the published package (eight in `0.0.x`; the rest target `0.1.0`).
+- `shadcn-bootstrap.min.css` contains tokens, bridge and the CSS of every component released in that version. Every catalog component is built in the repository; only those whose catalog `release` is at or below `<version>` are in the published package (shadcn/ui's 66 are in `0.0.4` and later; the Bootstrap 6 components shadcn/ui has no counterpart for, such as Navbar, Stepper and Grid, are in `0.0.5` and later).
 
 ---
 
@@ -116,7 +116,7 @@ For accent colors, radius, scoped themes and dark mode, use the `shadcn-bootstra
 
 ## Step 5: Write Bootstrap 6 markup
 
-Plain HTML uses Bootstrap 6 class names, which differ from Bootstrap 5. Check names in `node_modules/bootstrap/dist/css/bootstrap.css` before using one.
+Plain HTML uses Bootstrap 6 class names, which differ from Bootstrap 5. Check names in `node_modules/bootstrap/dist/css/bootstrap.css` and `node_modules/shadcn-bootstrap/dist/css/shadcn-bootstrap.css` before using one (component classes such as `.card-title` and `.kbd` exist only in the second).
 
 | shadcn | Bootstrap 6 markup |
 | --- | --- |
@@ -127,7 +127,8 @@ Plain HTML uses Bootstrap 6 class names, which differ from Bootstrap 5. Check na
 | Badge | `<span class="badge">`, `badge theme-danger`, `badge badge-outline` |
 | Input | `<input class="form-control">` with `<label class="form-label">` |
 | Checkbox / Switch | `<input type="checkbox" class="check">` / `<div class="switch"><input type="checkbox" role="switch"></div>` |
-| Card | `.card` > `.card-header` (`.card-title`, `.card-description`), `.card-body`, `.card-footer` |
+| Card | `.card` > `.card-header` (`.card-title`, `.card-description`, `.card-action`), `.card-body`, `.card-footer`; Bootstrap's `.card-img-top`, `.card-text`, `.card-subtitle`, `.list-group-flush`, `.card-row`, `.card-group` work too |
+| Grid | `.container`, `.row` > `.col-*` (`<Container>`, `<Row>`, `<Col>` in the frameworks, from the Grid component, release `0.0.5`) |
 | Alert | `<div class="alert" role="alert">` with `.alert-title`, `.alert-description` |
 | Muted text | `fg-3` (not `text-muted` or `text-body-secondary`) |
 

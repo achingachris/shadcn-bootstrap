@@ -6,6 +6,15 @@ import { cn } from "@/lib/utils";
 // click. Panels are grids: give NavigationMenuContent grid-cols-* utilities
 // (md:grid-cols-2 …) and a width.
 
+// Children passed from a Server Component can arrive as a lazy reference instead of an element
+// (Next.js does this in development). asChild unwraps it before merging props into it.
+function resolveChild(child: React.ReactNode): React.ReactNode {
+  const lazy = child as { $$typeof?: symbol; _payload?: PromiseLike<React.ReactNode> } | null;
+  return lazy?.$$typeof === Symbol.for("react.lazy") && typeof lazy._payload?.then === "function"
+    ? React.use(lazy._payload)
+    : child;
+}
+
 function NavigationMenu({ className, ...props }: React.ComponentProps<"nav">) {
   return <nav data-slot="navigation-menu" className={cn("navigation-menu", className)} {...props} />;
 }
@@ -69,6 +78,7 @@ function NavigationMenuLink({ className, active, asChild = false, children, ...p
     "aria-current": active ? ("page" as const) : undefined,
     ...props,
   };
+  if (asChild) children = resolveChild(children);
   if (asChild && React.isValidElement<{ className?: string }>(children)) {
     return React.cloneElement(children, {
       ...attrs,

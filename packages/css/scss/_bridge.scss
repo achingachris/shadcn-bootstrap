@@ -13,11 +13,11 @@
 :root,
 :host,
 [data-sb-theme] {
-  // Typography
-  --font-sans: "Geist", "Inter", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", sfmono-regular, menlo, monaco, consolas, monospace;
-  --bs-body-font-family: var(--font-sans);
-  --bs-font-mono: var(--font-mono);
+  // Typography. --font-sans and --font-mono are tokens (tokens.css, a theme file). They are
+  // not declared here: this block is unlayered and would beat every theme. The fallbacks only
+  // apply to a tokens file written before the font tokens existed.
+  --bs-body-font-family: var(--font-sans, system-ui, sans-serif);
+  --bs-font-mono: var(--font-mono, ui-monospace, monospace);
   --bs-code-color: var(--foreground);
   --bs-heading-color: var(--foreground);
 
@@ -122,21 +122,138 @@
   --bs-secondary-focus-ring: color-mix(in oklch, var(--ring) 50%, transparent);
   --bs-secondary-contrast: var(--secondary-foreground);
 
+  // Status themes share one recipe: the token is the text color and the solid fill, tints
+  // mix it into --background, emphasis text mixes it into --foreground. Those mixes are in
+  // oklab, not oklch: --background and --foreground are (near) gray, and oklch would carry
+  // their arbitrary hue into the tint (a green mixed with dark zinc turns blue-violet).
   --bs-danger-base: var(--destructive);
   --bs-danger-fg: var(--destructive);
-  --bs-danger-fg-emphasis: color-mix(in oklch, var(--destructive) 80%, var(--foreground));
+  --bs-danger-fg-emphasis: color-mix(in oklab, var(--destructive) 80%, var(--foreground));
   // Solid destructive fills (buttons, badges) are dimmed in dark mode, as shadcn's
   // dark:bg-destructive/60, so white text keeps its contrast.
   --bs-danger-bg: light-dark(var(--destructive), color-mix(in oklch, var(--destructive) 60%, transparent));
-  --bs-danger-bg-subtle: color-mix(in oklch, var(--destructive) 10%, var(--background));
-  --bs-danger-bg-muted: color-mix(in oklch, var(--destructive) 20%, var(--background));
-  --bs-danger-border: color-mix(in oklch, var(--destructive) 40%, var(--background));
-  --bs-danger-focus-ring: color-mix(in oklch, var(--destructive) 30%, transparent);
+  --bs-danger-bg-subtle: color-mix(in oklab, var(--destructive) 10%, var(--background));
+  --bs-danger-bg-muted: color-mix(in oklab, var(--destructive) 20%, var(--background));
+  --bs-danger-border: color-mix(in oklab, var(--destructive) 40%, var(--background));
+  // shadcn's aria-invalid ring: destructive at 20%, 40% in dark mode. Every invalid control uses this one.
+  --bs-danger-focus-ring: light-dark(color-mix(in oklch, var(--destructive) 20%, transparent), color-mix(in oklch, var(--destructive) 40%, transparent));
   --bs-danger-contrast: var(--destructive-foreground);
+
+  // success, warning and info follow --success, --warning and --info (themes.mjs). Their
+  // -foreground tokens are dark in dark mode, so the solid fills need no dimming.
+  --bs-success-base: var(--success);
+  --bs-success-fg: var(--success);
+  --bs-success-fg-emphasis: color-mix(in oklab, var(--success) 80%, var(--foreground));
+  --bs-success-bg: var(--success);
+  --bs-success-bg-subtle: color-mix(in oklab, var(--success) 10%, var(--background));
+  --bs-success-bg-muted: color-mix(in oklab, var(--success) 20%, var(--background));
+  --bs-success-border: color-mix(in oklab, var(--success) 40%, var(--background));
+  --bs-success-focus-ring: color-mix(in oklch, var(--success) 30%, transparent);
+  --bs-success-contrast: var(--success-foreground);
+
+  --bs-warning-base: var(--warning);
+  // Amber is a fill color: as text on a light background it is darkened toward --foreground
+  // (AA on white and on the subtle tint).
+  --bs-warning-fg: light-dark(color-mix(in oklab, var(--warning) 60%, var(--foreground)), var(--warning));
+  --bs-warning-fg-emphasis: light-dark(
+    color-mix(in oklab, var(--warning) 50%, var(--foreground)),
+    color-mix(in oklab, var(--warning) 80%, var(--foreground))
+  );
+  --bs-warning-bg: var(--warning);
+  --bs-warning-bg-subtle: color-mix(in oklab, var(--warning) 10%, var(--background));
+  --bs-warning-bg-muted: color-mix(in oklab, var(--warning) 20%, var(--background));
+  --bs-warning-border: color-mix(in oklab, var(--warning) 40%, var(--background));
+  --bs-warning-focus-ring: color-mix(in oklch, var(--warning) 30%, transparent);
+  --bs-warning-contrast: var(--warning-foreground);
+
+  --bs-info-base: var(--info);
+  --bs-info-fg: var(--info);
+  --bs-info-fg-emphasis: color-mix(in oklab, var(--info) 80%, var(--foreground));
+  --bs-info-bg: var(--info);
+  --bs-info-bg-subtle: color-mix(in oklab, var(--info) 10%, var(--background));
+  --bs-info-bg-muted: color-mix(in oklab, var(--info) 20%, var(--background));
+  --bs-info-border: color-mix(in oklab, var(--info) 40%, var(--background));
+  --bs-info-focus-ring: color-mix(in oklch, var(--info) 30%, transparent);
+  --bs-info-contrast: var(--info-foreground);
+
+  // inverse: the page's own colors swapped, --foreground as the fill.
+  --bs-inverse-base: var(--foreground);
+  --bs-inverse-fg: var(--foreground);
+  --bs-inverse-fg-emphasis: var(--foreground);
+  --bs-inverse-bg: var(--foreground);
+  --bs-inverse-bg-subtle: var(--muted);
+  --bs-inverse-bg-muted: color-mix(in oklab, var(--foreground) 15%, var(--background));
+  --bs-inverse-border: color-mix(in oklab, var(--foreground) 40%, var(--background));
+  --bs-inverse-focus-ring: color-mix(in oklch, var(--ring) 50%, transparent);
+  --bs-inverse-contrast: var(--background);
+
+  // Bootstrap's `accent` theme (.theme-accent, .bg-accent, .fg-accent…) is left on its own
+  // indigo palette on purpose. shadcn's --accent is a neutral hover surface, not a brand
+  // color, so mapping one onto the other would make .theme-accent a gray.
 
   // shadcn's soft shadows
   --bs-box-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 5%);
   --bs-box-shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%);
+}
+
+// Radius utilities. bootstrap@6.0.0-alpha.2 compiles .rounded-1…9 (and .rounded-size-*,
+// -top-*, -end-*, -bottom-*, -start-*, plain .rounded) with literal rem values instead of
+// var(--bs-radius-*), so the radius scale above never reached them and `rounded-6` stayed
+// 0.625rem whatever --radius was. These rules point them back at the scale. They are
+// unlayered for the same reason as the :root block: they must beat `@layer utilities`,
+// and only unlayered CSS does. They only restate Bootstrap's own selectors and properties.
+//
+// The side classes set the corners themselves, so they keep Bootstrap's cascade only if every
+// one of them is restated, in Bootstrap's order: each side's steps 0-9, plain, circle, pill,
+// side after side (top, end, bottom, start). Then `rounded-top-3 rounded-start-0` still squares
+// the shared corner, as the later `start` class does in Bootstrap. The whole-corner classes
+// (.rounded-*, .rounded-size-*) set --bs-rounded-size, which their layered border-radius
+// reads, so they are restated the same way (`rounded-3 rounded-pill` stays a pill).
+$sb-radius-sides: (
+  top: (border-start-start-radius, border-start-end-radius),
+  end: (border-start-end-radius, border-end-end-radius),
+  bottom: (border-end-start-radius, border-end-end-radius),
+  start: (border-start-start-radius, border-end-start-radius),
+);
+$sb-radius-steps: (
+  "-0": 0,
+  "-1": var(--bs-radius-1),
+  "-2": var(--bs-radius-2),
+  "-3": var(--bs-radius-3),
+  "-4": var(--bs-radius-4),
+  "-5": var(--bs-radius-5),
+  "-6": var(--bs-radius-6),
+  "-7": var(--bs-radius-7),
+  "-8": var(--bs-radius-8),
+  "-9": var(--bs-radius-9),
+  "": var(--bs-radius-5),
+  "-circle": 50%,
+  "-pill": var(--bs-radius-pill),
+);
+
+@each $family in ("rounded", "rounded-size") {
+  @each $suffix, $value in $sb-radius-steps {
+    .#{$family}#{$suffix} {
+      --bs-rounded-size: #{$value};
+    }
+  }
+}
+
+@each $side, $props in $sb-radius-sides {
+  @each $suffix, $step in $sb-radius-steps {
+    // A plain side class (.rounded-top) follows the element's --bs-rounded-size, as Bootstrap's does.
+    $value: $step;
+
+    @if $suffix == "" {
+      $value: var(--bs-rounded-size, var(--bs-radius-5));
+    }
+
+    .rounded-#{$side}#{$suffix} {
+      @each $prop in $props {
+        #{$prop}: $value;
+      }
+    }
+  }
 }
 
 @layer custom {
@@ -144,5 +261,11 @@
     font-feature-settings: "rlig" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  // font-family is inherited as a computed value, so a scoped --font-sans needs the
+  // property set again where the bridge re-applies.
+  [data-sb-theme] {
+    font-family: var(--bs-body-font-family);
   }
 }

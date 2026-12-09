@@ -1,0 +1,126 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Component tokens
+description: Restyle one component by setting its --bs-* variables in @layer custom, after shadcn-bootstrap.
+eyebrow: Customize
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+Every Bootstrap 6 component reads its own variables: `--bs-card-*`, `--bs-badge-*`, `--bs-dialog-*`. shadcn-bootstrap's component CSS gives those variables shadcn's values, and so can you. Set them again in `@layer custom`, after shadcn-bootstrap loads, and only that component changes.
+
+For a change that should reach every component (a color, the radius, the font), change a token instead: see [Theming](/docs/theming/).
+
+## How the CSS is layered
+
+Bootstrap 6 puts its CSS in cascade layers, in this order:
+
+export const layers = `@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;`;
+
+<Example
+  code={layers}
+  lang="css"
+  label="The layer order"
+  preview={`<div class="d-flex flex-wrap gap-2 align-items-center"><span class="badge badge-outline">components</span><span class="badge">custom</span><span class="badge badge-outline">helpers</span><span class="badge badge-outline">utilities</span></div>`}
+  caption="Later layers win over earlier ones, whatever the selector. shadcn-bootstrap's rules all live in custom."
+  minHeight="6rem"
+/>
+
+- **`custom`** is an empty slot Bootstrap leaves for you. Every shadcn-bootstrap component file declares this order first and puts all of its rules in `custom`, so they beat Bootstrap's `components` and `forms` without needing stronger selectors.
+- **`helpers` and `utilities`** come after `custom`, so a utility class still wins over a component: `.rounded-0` on a card squares it, `.shadow-none` removes its shadow.
+- **The bridge's `:root` block is unlayered.** Bootstrap 6 Alpha 2 writes its own `:root` variables outside any layer, and unlayered CSS beats every layer, so the bridge has to be unlayered too, loaded after Bootstrap. Its `.rounded-*` rules are unlayered for a similar reason: Alpha 2 writes fixed sizes into the radius utilities, and only unlayered CSS can point them back at `--bs-radius-*`.
+
+Your own overrides go in `custom` as well. Within one layer, the later rule wins when selectors are equally specific, so load your file after shadcn-bootstrap.
+
+## Change one component everywhere
+
+Repeat the component's selector and set the variables you want. Here every badge becomes a pill:
+
+export const pillCss = `@layer custom {
+  .badge {
+    --bs-badge-border-radius: var(--bs-radius-pill);
+    --bs-badge-padding-x: 0.625rem;
+  }
+}`;
+
+export const badges = `<div class="d-flex flex-wrap gap-2 align-items-center">
+  <span class="badge">Badge</span>
+  <span class="badge theme-secondary">Secondary</span>
+  <span class="badge theme-danger">Destructive</span>
+  <span class="badge badge-outline">Outline</span>
+</div>`;
+
+<Example title="Pill badges" css={pillCss} code={badges} frameworks />
+
+## Add a variant
+
+A modifier class next to the component's class only applies where you use it. Two classes outrank one, so it also wins over the component's own rule. This compact card sets `--sb-card-spacing`, the one variable behind every inset of shadcn-bootstrap's card (shadcn/ui's `--card-spacing`), and two of Bootstrap's card variables:
+
+export const compactCss = `@layer custom {
+  .card.card-compact {
+    --sb-card-spacing: 1rem;
+    --bs-card-border-radius: var(--bs-radius-6);
+    --bs-card-box-shadow: none;
+  }
+}`;
+
+export const cards = `<div class="d-flex flex-wrap gap-4 align-items-start">
+  <div class="card" style="width: 16rem">
+    <div class="card-header">
+      <h3 class="card-title">Default</h3>
+      <p class="card-description">shadcn's spacing.</p>
+    </div>
+    <div class="card-body">
+      <p class="mb-0">Card content</p>
+    </div>
+  </div>
+  <div class="card card-compact" style="width: 16rem">
+    <div class="card-header">
+      <h3 class="card-title">Compact</h3>
+      <p class="card-description">Tighter padding, no shadow.</p>
+    </div>
+    <div class="card-body">
+      <p class="mb-0">Card content</p>
+    </div>
+  </div>
+</div>`;
+
+<Example title="A compact card" css={compactCss} code={cards} minHeight="12rem" frameworks />
+
+In React and Vue, pass the class through `className` or `class`. In Angular, put it on the element.
+
+## Scope a change to part of a page
+
+Component variables are declared on the component's own class, so setting `--bs-card-*` on a parent has no effect: the card's own declaration wins. Use a descendant selector instead:
+
+export const scopedCss = `@layer custom {
+  .settings-panel .form-control {
+    --bs-control-border-radius: var(--bs-radius-pill);
+    --bs-control-padding-x: 1rem;
+  }
+}`;
+
+export const scopedHtml = `<div class="d-grid gap-4" style="width: 20rem">
+  <input class="form-control" placeholder="Outside the panel" aria-label="Outside the panel">
+  <div class="settings-panel">
+    <input class="form-control" placeholder="Inside .settings-panel" aria-label="Inside the panel">
+  </div>
+</div>`;
+
+<Example title="Scoped to a panel" css={scopedCss} code={scopedHtml} minHeight="9rem" />
+
+Tokens are different: `--primary`, `--radius` and the rest are inherited, so setting them on a parent does reach everything inside. See [Theming: Scope a theme](/docs/theming/#scope-a-theme-to-part-of-a-page).
+
+## Find a component's variables
+
+- Each component page has a **CSS** section with the file shadcn-bootstrap ships for it. The variables it sets are the ones it changed from Bootstrap's defaults.
+- Bootstrap's own page for the component lists every variable it reads, and its Sass token map.
+- In your browser's developer tools, select the element: its `--bs-*` variables are listed on the component's class.
+
+Some shadcn looks aren't variables in Bootstrap (the input's `shadow-xs`), so shadcn-bootstrap sets those as properties. Override them as properties too.
+
+## Edit the copied CSS
+
+With the [CLI](/docs/cli/), each component's CSS is a file in your project, and you own it. For changes you want everywhere, editing that file is simpler than an override. Overrides are better when you load the bundle from npm or a CDN, which you can't edit.
+
+<BootstrapRef />

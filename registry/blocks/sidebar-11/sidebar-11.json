@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "sidebar-11",
+  "type": "registry:block",
+  "title": "Sidebar 11",
+  "description": "A sidebar with a collapsible file tree.",
+  "categories": ["sidebar", "dashboard"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "collapsible", "grid"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "800px", "shadcn": "sidebar-11" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
+    { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" }
+  ]
+}

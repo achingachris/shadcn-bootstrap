@@ -8,6 +8,7 @@ import CodeBlock from "../../components/CodeBlock.astro";
 import { projectAgentsMd } from "../../lib/ai";
 import { skills, REPO } from "../../lib/skills";
 import { allPages } from "../../lib/nav";
+import BootstrapRef from "../../components/BootstrapRef.astro";
 
 export const guideTitle = (href) => (href === "/docs/components/" ? "Components" : allPages.find((p) => p.href === href)?.title ?? href);
 
@@ -44,7 +45,7 @@ Every skill's page shows the whole skill, with buttons to copy or download its `
   </table>
 </div>
 
-The setup skills follow the framework guides, the components skill covers adding and using components (copied by hand today, by the planned CLI later; all 66 are built, gated by each entry's catalog `release`), the migration skills move a shadcn/ui or Bootstrap 5 project over, the upgrade skill moves a project to a newer shadcn-bootstrap or Bootstrap 6 alpha and merges upstream changes into the components you copied, the agents skill sets up your own project's agents (below), and the contributor skill follows the repository's `AGENTS.md` for changing or reviewing those components, starting with a check that Bootstrap 6 doesn't already ship the base.
+The setup skills follow the framework guides, the components skill covers adding and using components (copied by hand today, by the planned CLI later; every component is built, gated by each entry's catalog `release`), the migration skills move a shadcn/ui or Bootstrap 5 project over, the upgrade skill moves a project to a newer shadcn-bootstrap or Bootstrap 6 alpha and merges upstream changes into the components you copied, the agents skill sets up your own project's agents (below), and the contributor skill follows the repository's `AGENTS.md` for changing or reviewing those components, starting with a check that Bootstrap 6 doesn't already ship the base.
 
 ## Bootstrap's skills
 
@@ -65,3 +66,5 @@ Then point the other agents at that file instead of copying it:
 - **GitHub Copilot**: add a line to `.github/copilot-instructions.md` that says to follow the "UI: shadcn-bootstrap" section of `AGENTS.md`.
 
 Start a new agent session after changing these files, then ask for something that tempts it toward Tailwind or Radix ("add a confirmation dialog before deleting an item") and check that it uses your components and `data-bs-*` attributes.
+
+<BootstrapRef />

@@ -122,10 +122,10 @@ New components appear in `node_modules/shadcn-bootstrap/dist/registry/catalog.js
 
 ## Step 7: Check for renamed Bootstrap classes
 
-After a Bootstrap alpha bump, a class it removed silently stops doing anything. Search your markup and templates for the class names you use, and confirm each one still exists:
+After a Bootstrap alpha bump, a class it removed silently stops doing anything. Search your markup and templates for the class names you use, and confirm each one still exists in Bootstrap's CSS or in shadcn-bootstrap's own (component classes such as `.card-title` and `.kbd` come only from the latter, so a class missing from `bootstrap.css` is not necessarily gone):
 
 ```sh
-grep -cE '\.btn-solid[ ,{.:]' node_modules/bootstrap/dist/css/bootstrap.css
+cat node_modules/bootstrap/dist/css/bootstrap.css node_modules/shadcn-bootstrap/dist/css/shadcn-bootstrap.css | grep -cE '\.btn-solid[ ,{.:]'
 ```
 
 The fastest list of what disappeared is a diff of the selectors between the two Bootstrap versions:

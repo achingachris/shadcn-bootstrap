@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "sidebar-10",
+  "type": "registry:block",
+  "title": "Sidebar 10",
+  "description": "A sidebar in a popover.",
+  "categories": ["sidebar", "dashboard"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "button", "popover", "collapsible", "dropdown-menu"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "800px", "shadcn": "sidebar-10" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
+    { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/app-sidebar.module.css", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-actions.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-actions.module.css", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-favorites.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-main.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-secondary.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-workspaces.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/team-switcher.tsx", "type": "component", "framework": "react" }
+  ]
+}

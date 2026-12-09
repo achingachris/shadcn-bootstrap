@@ -3,6 +3,7 @@
 // skill itself rendered, so readers can see what their agent will be told.
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import Terminal from "../../../components/Terminal.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
 import { skills, installCommand, type Skill } from "../../../lib/skills";
 import { allPages } from "../../../lib/nav";
 
@@ -77,6 +78,7 @@ const DOWNLOAD_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 2
   <div class="skill-body">
     <Content />
   </div>
+  <BootstrapRef />
 
   <nav class="skill-pager" aria-label="Other skills">
     {prev ? <a href={prev.page}>← {prev.name}</a> : <span></span>}

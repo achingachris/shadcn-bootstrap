@@ -1,5 +1,7 @@
 // Validates registry manifests + catalog, compiles each component's CSS on its own,
 // and writes dist/registry/ (index, manifests, CSS, examples, sha256 per file).
+// Blocks (page layouts built from the components) live in registry/blocks/<name>/ and are
+// validated and copied to dist/registry/blocks/<name>/ the same way.
 import { readFile, readdir, rm, access } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
@@ -17,6 +19,7 @@ const ajv = new Ajv2020({ allErrors: true, strict: false });
 ajv.addSchema(schema, "schema");
 const validateManifest = ajv.getSchema("schema#/$defs/manifest");
 const validateCatalog = ajv.getSchema("schema#/$defs/catalog");
+const validateBlock = ajv.getSchema("schema#/$defs/block");
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
@@ -25,9 +28,9 @@ const catalog = await readJson(join(registryDir, "catalog.json"));
 if (!validateCatalog(catalog)) fail(`catalog.json: ${ajv.errorsText(validateCatalog.errors)}`);
 const catalogByName = new Map(catalog.components.map((c) => [c.name, c]));
 
-// Folders starting with "_" hold shared files (e.g. _lib/utils.ts), not components.
+// Folders starting with "_" hold shared files (e.g. _lib/utils.ts), not components; blocks/ holds blocks.
 const dirs = (await readdir(registryDir, { withFileTypes: true }))
-  .filter((d) => d.isDirectory() && !d.name.startsWith("_"))
+  .filter((d) => d.isDirectory() && !d.name.startsWith("_") && d.name !== "blocks")
   .map((d) => d.name)
   .sort();
 const manifests = [];
@@ -51,6 +54,33 @@ for (const m of manifests) {
 }
 for (const c of catalog.components) {
   if (c.status === "built" && !dirs.includes(c.name)) fail(`catalog.json: "${c.name}" is marked built but has no registry folder`);
+}
+
+// Blocks: registry/blocks/<name>/<name>.json, listed in catalog.json `blocks`.
+const blocksDir = join(registryDir, "blocks");
+const blockDirs = (await exists(blocksDir))
+  ? (await readdir(blocksDir, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name).sort()
+  : [];
+const blockCatalog = new Map((catalog.blocks ?? []).map((b) => [b.name, b]));
+const blocks = [];
+for (const name of blockDirs) {
+  const file = join(blocksDir, name, `${name}.json`);
+  if (!(await exists(file))) { fail(`blocks/${name}/: missing ${name}.json`); continue; }
+  const b = await readJson(file);
+  if (!validateBlock(b)) { fail(`blocks/${name}/${name}.json: ${ajv.errorsText(validateBlock.errors)}`); continue; }
+  if (b.name !== name) fail(`blocks/${name}/${name}.json: name "${b.name}" doesn't match its folder`);
+  const entry = blockCatalog.get(name);
+  if (!entry) fail(`blocks/${name}: not in catalog.json blocks`);
+  for (const f of b.files) {
+    if (!(await exists(join(blocksDir, name, f.path)))) fail(`blocks/${name}: file "${f.path}" is missing`);
+    if (entry && entry.frameworks[f.framework] !== "built") fail(`blocks/${name}: has ${f.framework} files but catalog.json says ${f.framework} is "${entry.frameworks[f.framework]}"`);
+  }
+  for (const dep of b.registryDependencies) if (!dirs.includes(dep)) fail(`blocks/${name}: unknown registryDependency "${dep}"`);
+  blocks.push(b);
+}
+for (const b of catalog.blocks ?? []) {
+  const built = Object.entries(b.frameworks).filter(([, s]) => s === "built").map(([f]) => f);
+  if (built.length && !blockDirs.includes(b.name)) fail(`catalog.json: block "${b.name}" is marked built for ${built.join(", ")} but has no folder`);
 }
 
 if (errors.length) {
@@ -85,6 +115,27 @@ for (const m of manifests) {
   });
 }
 
+const blockIndex = [];
+for (const b of blocks) {
+  const files = [];
+  for (const f of b.files) {
+    const contents = await readFile(join(blocksDir, b.name, f.path), "utf8");
+    await write(join(out, "blocks", b.name, f.path), contents);
+    files.push({ ...f, sha256: sha256(contents) });
+  }
+  const manifest = { ...b, files };
+  delete manifest.$schema;
+  await write(join(out, "blocks", b.name, `${b.name}.json`), JSON.stringify(manifest, null, 2) + "\n");
+  blockIndex.push({
+    name: b.name,
+    title: b.title,
+    description: b.description,
+    categories: b.categories,
+    frameworks: [...new Set(b.files.map((f) => f.framework))],
+    registryDependencies: b.registryDependencies,
+  });
+}
+
 // Shared helpers the React and Vue components import from "@/lib/utils".
 const libSource = await readFile(join(registryDir, "_lib/utils.ts"), "utf8");
 await write(join(out, "lib/utils.ts"), libSource);
@@ -98,6 +149,7 @@ await write(
       bootstrap: pkg.peerDependencies.bootstrap,
       lib: [{ path: "lib/utils.ts", sha256: sha256(libSource), frameworks: ["react", "vue"] }],
       components: index,
+      blocks: blockIndex,
     },
     null,
     2,
@@ -105,4 +157,4 @@ await write(
 );
 await write(join(out, "catalog.json"), JSON.stringify(catalog, null, 2) + "\n");
 await write(join(out, "schema.json"), JSON.stringify(schema, null, 2) + "\n");
-console.log(`✓ dist/registry: ${index.length} components (catalog: ${catalog.components.length})`);
+console.log(`✓ dist/registry: ${index.length} components (catalog: ${catalog.components.length}), ${blockIndex.length} blocks (catalog: ${catalog.blocks?.length ?? 0})`);

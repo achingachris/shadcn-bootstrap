@@ -1,0 +1,116 @@
+"use client";
+
+import * as React from "react";
+import {
+  Camera,
+  ChartBar,
+  CircleArrowUp,
+  CircleHelp,
+  ClipboardList,
+  Database,
+  File,
+  FileCode,
+  FileText,
+  Folder,
+  LayoutDashboard,
+  List,
+  Search,
+  Settings,
+  Users,
+} from "lucide-react";
+
+import { NavDocuments } from "@/components/nav-documents";
+import { NavMain } from "@/components/nav-main";
+import { NavSecondary } from "@/components/nav-secondary";
+import { NavUser } from "@/components/nav-user";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "@/components/ui/sidebar";
+
+const data = {
+  user: {
+    name: "shadcn",
+    email: "m@example.com",
+    avatar: "/placeholder.svg",
+  },
+  navMain: [
+    { title: "Dashboard", url: "#", icon: LayoutDashboard },
+    { title: "Lifecycle", url: "#", icon: List },
+    { title: "Analytics", url: "#", icon: ChartBar },
+    { title: "Projects", url: "#", icon: Folder },
+    { title: "Team", url: "#", icon: Users },
+  ],
+  navClouds: [
+    {
+      title: "Capture",
+      icon: Camera,
+      isActive: true,
+      url: "#",
+      items: [
+        { title: "Active Proposals", url: "#" },
+        { title: "Archived", url: "#" },
+      ],
+    },
+    {
+      title: "Proposal",
+      icon: FileText,
+      url: "#",
+      items: [
+        { title: "Active Proposals", url: "#" },
+        { title: "Archived", url: "#" },
+      ],
+    },
+    {
+      title: "Prompts",
+      icon: FileCode,
+      url: "#",
+      items: [
+        { title: "Active Proposals", url: "#" },
+        { title: "Archived", url: "#" },
+      ],
+    },
+  ],
+  navSecondary: [
+    { title: "Settings", url: "#", icon: Settings },
+    { title: "Get Help", url: "#", icon: CircleHelp },
+    { title: "Search", url: "#", icon: Search },
+  ],
+  documents: [
+    { name: "Data Library", url: "#", icon: Database },
+    { name: "Reports", url: "#", icon: ClipboardList },
+    { name: "Word Assistant", url: "#", icon: File },
+  ],
+};
+
+export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  return (
+    <Sidebar collapsible="offcanvas" {...props}>
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild className="p-2">
+              <a href="#">
+                <CircleArrowUp style={{ width: "1.25rem", height: "1.25rem" }} />
+                <span className="fs-md fw-semibold">Acme Inc.</span>
+              </a>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        <NavMain items={data.navMain} />
+        <NavDocuments items={data.documents} />
+        <NavSecondary items={data.navSecondary} className="mt-auto" />
+      </SidebarContent>
+      <SidebarFooter>
+        <NavUser user={data.user} />
+      </SidebarFooter>
+    </Sidebar>
+  );
+}

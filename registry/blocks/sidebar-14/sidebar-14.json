@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "sidebar-14",
+  "type": "registry:block",
+  "title": "Sidebar 14",
+  "description": "A sidebar on the right.",
+  "categories": ["sidebar", "dashboard"],
+  "registryDependencies": ["sidebar", "breadcrumb", "grid"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "800px", "shadcn": "sidebar-14" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
+    { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" }
+  ]
+}

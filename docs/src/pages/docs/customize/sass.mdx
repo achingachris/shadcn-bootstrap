@@ -1,0 +1,213 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Sass
+description: Compile Bootstrap 6 from its Sass source with your own options, prefix its variables, then load shadcn-bootstrap's CSS after it.
+eyebrow: Customize
+---
+import Example from "../../../components/Example.astro";
+import Terminal from "../../../components/Terminal.astro";
+import CodeBlock from "../../../components/CodeBlock.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+shadcn-bootstrap ships plain CSS, and so does Bootstrap's `dist/` folder. You only need Sass to change Bootstrap's build-time options (breakpoints, grid columns, spacers, which parts are compiled). Compile Bootstrap from its source, give its variables the `bs-` prefix that `bootstrap.css` has, then load shadcn-bootstrap's CSS after it, exactly as you would after `bootstrap.css`.
+
+Colors, radius, fonts and everything else that makes the shadcn look are tokens, not Sass variables. Change those in CSS: see [Theming](/docs/theming/).
+
+## Compile Bootstrap
+
+Three steps: compile Bootstrap, prefix its variables, load shadcn-bootstrap after it.
+
+Install Sass and PostCSS next to Bootstrap and shadcn-bootstrap:
+
+<Terminal command="npm install --save-dev sass postcss postcss-cli postcss-prefix-custom-properties" />
+
+Write an entry file that loads Bootstrap with your options:
+
+export const mainScss = `// Bootstrap 6 from source, with your options.
+@use "bootstrap/scss/bootstrap" with (
+  $enable-smooth-scroll: true
+);`;
+
+export const demo = `<div class="card" style="width: 20rem">
+  <div class="card-header">
+    <h3 class="card-title">Compiled from Sass</h3>
+    <p class="card-description">Bootstrap from source, shadcn-bootstrap on top.</p>
+  </div>
+  <div class="card-footer gap-2">
+    <button type="button" class="btn btn-outline">Cancel</button>
+    <button type="button" class="btn btn-solid theme-primary">Continue</button>
+  </div>
+</div>`;
+
+<Example
+  code={mainScss}
+  lang="scss"
+  label="scss/bootstrap.scss"
+  title="The compiled file with shadcn-bootstrap after it"
+  preview={demo}
+  caption="The preview loads Bootstrap's own compiled CSS and the shadcn-bootstrap bundle, which is what the three steps produce. Smooth scrolling is the one difference, and it has nothing to show here."
+  minHeight="12rem"
+/>
+
+Compile it with node_modules on the load path:
+
+<Terminal command="npx sass --load-path=node_modules scss/bootstrap.scss css/bootstrap.css" />
+
+### Prefix the variables
+
+Bootstrap 6's Sass writes its CSS variables without a prefix: `--theme-bg`, `--blue-500`, `--bg-body`. Its own build then adds `bs-` with PostCSS, which is why `dist/css/bootstrap.css` has `--bs-theme-bg`. shadcn-bootstrap's bridge maps the prefixed names, so a file you compile yourself needs the same step, with the plugin and options Bootstrap's build uses:
+
+export const postcssConfig = `import prefixCustomProperties from "postcss-prefix-custom-properties";
+
+export default {
+  plugins: [prefixCustomProperties({ prefix: "bs-", ignore: [/^--bs-/] })],
+};`;
+
+<CodeBlock code={postcssConfig} lang="js" label="postcss.config.mjs" />
+
+<Terminal command="npx postcss css/bootstrap.css --replace" />
+
+Without it nothing errors, and nothing matches: Bootstrap reads `--theme-bg` while the bridge sets `--bs-theme-bg`, so the page keeps Bootstrap's blue.
+
+### Load shadcn-bootstrap after it
+
+Import the compiled `css/bootstrap.css` where you would import Bootstrap's CSS, then `shadcn-bootstrap`, as in [Installation](/docs/installation/). The order is what matters.
+
+Run only Bootstrap's file through the prefixer. shadcn's tokens (`--primary`, `--background`, `--radius`) have no prefix on purpose, and prefixing them breaks every component. For the same reason, don't `@use` shadcn-bootstrap's CSS in the Sass file you prefix, and if your bundler (Vite, Next.js, Angular) runs PostCSS over every stylesheet, keep this plugin out of its config: compile and prefix Bootstrap as its own script, and import the result.
+
+## Layer order
+
+Bootstrap 6 declares its cascade layers at the top of its CSS, and shadcn-bootstrap declares the same list at the top of each of its files, so the order holds whichever loads first:
+
+export const layerOrder = `@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;`;
+
+<Example
+  code={layerOrder}
+  lang="css"
+  label="The layer order"
+  preview={`<div class="d-flex flex-wrap gap-2 align-items-center"><span class="badge badge-outline">Bootstrap's components</span><span class="badge">custom: shadcn-bootstrap</span><span class="badge badge-outline">helpers, utilities</span></div>`}
+  caption="shadcn-bootstrap puts its component rules in custom, so they beat Bootstrap's components and lose to its utilities."
+  minHeight="6rem"
+/>
+
+If you add layers of your own, declare them around this list, never between `components` and `utilities`, so shadcn-bootstrap keeps its place. The unlayered parts are in the bridge: its `:root` block, which has to come after Bootstrap's own `:root` variables, and the `.rounded-*` rules that point Bootstrap's radius utilities at the radius scale. Another reason to load shadcn-bootstrap last. See [Component tokens](/docs/customize/components/#how-the-css-is-layered) for why.
+
+## Options
+
+Bootstrap's switches live in `scss/_config.scss`. Pass them through `with ()`:
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `$enable-transitions` | `true` | Bootstrap's component transitions. shadcn-bootstrap's own animations are separate, see [Motion](/docs/customize/motion/) |
+| `$enable-reduced-motion` | `true` | Wraps transitions in `prefers-reduced-motion: no-preference` |
+| `$enable-smooth-scroll` | `false` | `scroll-behavior: smooth`, except for reduced motion |
+| `$enable-grid-classes` | `true` | `.row`, `.col-*` and the gutter classes |
+| `$enable-cssgrid` | `true` | `.grid` and `.g-col-*` |
+| `$enable-container-classes` | `true` | `.container` and the responsive containers |
+| `$enable-forced-colors` | `true` | Fixes that keep components visible in forced colors mode |
+| `$enable-button-pointers` | `true` | `cursor: pointer` on buttons |
+| `$enable-rounded` | `true` | Bootstrap's own `border-radius`. shadcn-bootstrap's components set radius from `--radius` either way |
+| `$enable-shadows` | `true` | Bootstrap's decorative shadows. shadcn's `shadow-xs` and `shadow-sm` stay |
+| `$enable-gradients` | `true` | Gradients on some components |
+| `$enable-deprecation-messages` | `true` | Sass warnings for deprecated mixins |
+
+And the maps and values that shape layout:
+
+| Variable | Default | Used for |
+| --- | --- | --- |
+| `$breakpoints` | `xs: 0, sm: 576px, md: 768px, lg: 1024px, xl: 1280px, 2xl: 1536px` | Every `md:` prefix, media and container queries |
+| `$container-max-widths` | `sm: 540px` up to `2xl: 1440px` | `.container` widths |
+| `$grid-columns` | `12` | Columns in `.row` and `.grid` |
+| `$grid-gutter-x`, `$grid-gutter-y` | `1.5rem`, `0` | Default gutters |
+| `$spacer`, `$spacers` | `1rem`, steps `0` to `12` | Spacing, gap and gutter utilities |
+| `$utilities` | Bootstrap's utility map | Which utilities exist, see Bootstrap's Utility API |
+
+A few values are overridden by the bridge whatever you compile: the body font, the `--bs-radius-*` scale, the focus ring, every theme color except `accent`, and the surface, text and border colors. Change those with tokens.
+
+shadcn-bootstrap's own CSS writes a few of Bootstrap's default breakpoints as plain media queries: the input's font size switches at 768px, the Sidebar's desktop layout starts at 768px, and Dialog's footer row starts at 576px. If you change `$breakpoints`, check those components.
+
+## Theme colors
+
+Bootstrap generates its theme names from the `$theme-colors` map in `scss/_theme.scss`: the `.theme-*` class, and the color utilities for each name (`bg-*`, `fg-*`, `border-*`, `shadow-*`, `underline-*` and their subtle, muted, emphasis and contrast forms). The map you pass is merged over the built-in one:
+
+| You pass | Result |
+| --- | --- |
+| A new name with its nine keys | A new theme color with its class and utilities |
+| A built-in name | Replaces that color. The merge is one level deep, so give all nine keys |
+| A name set to `null` | Removes that color and its classes |
+
+export const themeScss = `@use "bootstrap/scss/bootstrap" with (
+  $theme-colors: (
+    "brand": (
+      "base": var(--teal-600),
+      "fg": light-dark(var(--teal-700), var(--teal-400)),
+      "fg-emphasis": light-dark(var(--teal-800), var(--teal-200)),
+      "bg": var(--teal-600),
+      "bg-subtle": light-dark(var(--teal-100), var(--teal-900)),
+      "bg-muted": light-dark(var(--teal-200), var(--teal-800)),
+      "border": light-dark(var(--teal-300), var(--teal-600)),
+      "focus-ring": color-mix(in oklch, var(--teal-500) 50%, transparent),
+      "contrast": var(--white)
+    ),
+    "accent": null
+  )
+);`;
+
+export const themeDemo = `<div class="d-flex flex-wrap align-items-center gap-2" style="--bs-theme-base: var(--bs-teal-600); --bs-theme-fg: light-dark(var(--bs-teal-700), var(--bs-teal-400)); --bs-theme-fg-emphasis: light-dark(var(--bs-teal-800), var(--bs-teal-200)); --bs-theme-bg: var(--bs-teal-600); --bs-theme-bg-subtle: light-dark(var(--bs-teal-100), var(--bs-teal-900)); --bs-theme-bg-muted: light-dark(var(--bs-teal-200), var(--bs-teal-800)); --bs-theme-border: light-dark(var(--bs-teal-300), var(--bs-teal-600)); --bs-theme-focus-ring: color-mix(in oklch, var(--bs-teal-500) 50%, transparent); --bs-theme-contrast: var(--bs-white)">
+  <button type="button" class="btn btn-solid">Brand</button>
+  <button type="button" class="btn btn-outline">Outline</button>
+  <span class="badge">Badge</span>
+</div>`;
+
+<Example
+  code={themeScss}
+  lang="scss"
+  label="scss/bootstrap.scss"
+  title="What theme-brand gives a button and a badge"
+  preview={themeDemo}
+  caption="The preview sets the nine variables that .theme-brand would set, since this site loads Bootstrap's stock CSS, which has no brand color."
+  minHeight="7rem"
+/>
+
+Inside the map, write Bootstrap's variables the way its source does, without the prefix (`var(--teal-600)`): the prefix step turns them into `--bs-teal-600`. That step would also rename a shadcn token used there, so to make a Sass-built color follow one of your tokens, build it as above and then point its `--bs-brand-*` variables at the token in CSS, after shadcn-bootstrap. That is what the bridge does for `primary`, `secondary`, `danger`, `success`, `warning`, `info` and `inverse`, which is why changing those in Sass has no effect: change their tokens instead. For one color that only components need, the CSS-only `.theme-brand` in [Theming](/docs/theming/#add-a-color) skips the Sass build.
+
+## Compile only what you use
+
+Instead of `bootstrap/scss/bootstrap`, `@use` its parts: `root` first, then `content`, `layout`, `forms`, `buttons`, the components you need, `helpers` and `utilities/api`. Each shadcn-bootstrap component restyles a Bootstrap base, so leave out a part only when you use none of the components in its row. The list is each component's Bootstrap base from the [Components](/docs/components/) pages:
+
+| Bootstrap part | shadcn-bootstrap components that need it |
+| --- | --- |
+| `root` | All of them: the bridge maps tokens onto its `:root` variables. Load it first |
+| `content` | Table, Data Table, Typography |
+| `layout` | Grid, Footer |
+| `forms` | Input, Textarea, Native Select, Label, Field, Checkbox, Radio Group, Switch, Slider, Input Group, Floating Label, Select, Combobox, Input OTP, Password Strength, Calendar, Date Picker |
+| `buttons` | Button, Button Group, Toggle, Toggle Group, Close Button |
+| `accordion` | Accordion |
+| `alert` | Alert |
+| `avatar` | Avatar |
+| `badge` | Badge |
+| `breadcrumb` | Breadcrumb |
+| `card` | Card |
+| `carousel` | Carousel |
+| `chip` | Chip |
+| `dialog` | Dialog, Alert Dialog |
+| `drawer` | Sheet, Drawer, Sidebar, Navbar |
+| `list-group` | List Group |
+| `menu` | Dropdown Menu, Context Menu, Menubar, Navigation Menu, Select, Combobox |
+| `nav` | Tabs, Navigation Menu, Scrollspy |
+| `nav-overflow` | Nav Overflow |
+| `navbar` | Navbar |
+| `pagination` | Pagination |
+| `placeholder` | Skeleton |
+| `popover` | Popover, Hover Card |
+| `progress` | Progress |
+| `spinner` | Spinner |
+| `stepper` | Stepper |
+| `toasts` | Toast |
+| `tooltip` | Tooltip |
+| `transitions` | Collapsible, Accordion |
+| `helpers`, `utilities/api` | The helper and utility classes in the examples (`.d-flex`, `.gap-2`, `.visually-hidden`) |
+
+Components that are custom CSS with no Bootstrap base (Chart, Command, Item, Empty, Scroll Area, Kbd and the like) need only `root`, and `buttons` or `forms` where they contain buttons or inputs. Which JavaScript each component needs is in [Optimize](/docs/customize/optimize/#import-only-the-javascript-you-use).
+
+<BootstrapRef />

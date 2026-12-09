@@ -1,0 +1,89 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Containers
+description: Center a page's content and cap its width with .container, its responsive versions and .container-fluid.
+eyebrow: Layout
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+A container centers your content and gives it side padding. It's the outermost layout box of a page, like Tailwind's `container mx-auto px-*` in a shadcn app.
+
+In React, Next.js, Vue and Angular it is the `<Container>` component of [Grid](/docs/components/grid/): `<Container>`, `<Container fluid>` or `<Container fluid="md">`. Plain HTML uses the classes below.
+
+## The three kinds
+
+| Class | Width |
+| --- | --- |
+| `.container` | 100% on phones, then capped at each breakpoint |
+| `.md:container` (and `sm:`, `lg:`, `xl:`, `2xl:`) | 100% until that breakpoint, then capped like `.container` |
+| `.container-fluid` | Always 100% |
+
+Every container has `1.5rem` of total inline padding (`0.75rem` each side) and `margin-inline: auto`.
+
+| | Below 576px | `sm` 576px | `md` 768px | `lg` 1024px | `xl` 1280px | `2xl` 1536px |
+| --- | --- | --- | --- | --- | --- | --- |
+| `.container` | 100% | 540px | 720px | 960px | 1200px | 1440px |
+| `.sm:container` | 100% | 540px | 720px | 960px | 1200px | 1440px |
+| `.md:container` | 100% | 100% | 720px | 960px | 1200px | 1440px |
+| `.lg:container` | 100% | 100% | 100% | 960px | 1200px | 1440px |
+| `.xl:container` | 100% | 100% | 100% | 100% | 1200px | 1440px |
+| `.2xl:container` | 100% | 100% | 100% | 100% | 100% | 1440px |
+| `.container-fluid` | 100% | 100% | 100% | 100% | 100% | 100% |
+
+## A page layout
+
+The usual shape: a full-width header and footer with borders, and a container inside each to line their content up with the page.
+
+export const page = `<div class="w-100 border rounded-6 overflow-hidden">
+  <header class="border-bottom">
+    <div class="container d-flex align-items-center gap-4 py-4">
+      <span class="fw-semibold">Acme</span>
+      <nav class="d-flex gap-4 small fg-3">
+        <a href="#" class="fg-reset text-decoration-none">Docs</a>
+        <a href="#" class="fg-reset text-decoration-none">Pricing</a>
+      </nav>
+      <button type="button" class="btn btn-solid theme-primary btn-sm ms-auto">Sign up</button>
+    </div>
+  </header>
+  <main class="container py-9">
+    <h2 class="fs-xl fw-semibold mb-2">Dashboard</h2>
+    <p class="fg-3 mb-0">The container keeps this text in line with the header above.</p>
+  </main>
+</div>`;
+
+<Example title="Header and main in containers" code={page} minHeight="16rem" frameworks />
+
+In the preview the container fills the box, because the box is narrower than its cap. On a real page it stops growing at the widths above.
+
+## Fluid and responsive
+
+Use `.container-fluid` for dashboards and app shells that should use the whole window. Use `.md:container` when phones and small tablets should get the full width, and larger screens a fixed one.
+
+export const fluid = `<div class="d-grid gap-3 w-100">
+  <div class="container-fluid"><div class="bg-2 rounded-4 p-4 small">.container-fluid</div></div>
+  <div class="md:container"><div class="bg-2 rounded-4 p-4 small">.md:container</div></div>
+  <div class="container"><div class="bg-2 rounded-4 p-4 small">.container</div></div>
+</div>`;
+
+<Example title="Fluid, responsive and default" code={fluid} minHeight="12rem" frameworks />
+
+## Change the widths
+
+With Sass, set `$container-max-widths` and `$container-padding-x` (see [Sass](/docs/customize/sass/#options)). Without Sass, cap a container yourself: the padding is `--bs-gutter-x`, so it stays in step with the grid.
+
+export const narrowCss = `@layer custom {
+  .container-prose {
+    max-width: 42rem;
+  }
+}`;
+
+export const narrowHtml = `<div class="w-100">
+  <div class="container container-prose">
+    <div class="bg-2 rounded-4 p-4 small">.container.container-prose: capped at 42rem</div>
+  </div>
+</div>`;
+
+<Example title="A narrower container" css={narrowCss} code={narrowHtml} minHeight="8rem" />
+
+<BootstrapRef />

@@ -7,6 +7,15 @@ import { cn } from "@/lib/utils";
 // Escape or an outside click, and CSS anchor positioning places it next to the trigger.
 // PopoverContent must come straight after PopoverTrigger.
 
+// Children passed from a Server Component can arrive as a lazy reference instead of an element
+// (Next.js does this in development). asChild unwraps it before merging props into it.
+function resolveChild(child: React.ReactNode): React.ReactNode {
+  const lazy = child as { $$typeof?: symbol; _payload?: PromiseLike<React.ReactNode> } | null;
+  return lazy?.$$typeof === Symbol.for("react.lazy") && typeof lazy._payload?.then === "function"
+    ? React.use(lazy._payload)
+    : child;
+}
+
 const PopoverContext = React.createContext<string | null>(null);
 
 function usePopoverId(part: string) {
@@ -27,6 +36,7 @@ type PopoverTriggerProps = React.ComponentProps<"button"> & {
 
 function PopoverTrigger({ asChild = false, children, ...props }: PopoverTriggerProps) {
   const id = usePopoverId("PopoverTrigger");
+  if (asChild) children = resolveChild(children);
   if (asChild && React.isValidElement(children)) {
     return React.cloneElement(children, { ...props, "data-slot": "popover-trigger", popoverTarget: id } as React.Attributes);
   }

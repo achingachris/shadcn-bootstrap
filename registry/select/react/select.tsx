@@ -83,15 +83,31 @@ function SelectTrigger({
   size = "default",
   disabled,
   children,
+  ref,
   ...props
 }: React.ComponentProps<"button"> & { size?: "sm" | "default" }) {
   const ctx = useSelect();
+  const node = React.useRef<HTMLButtonElement | null>(null);
+  const setRef = React.useCallback(
+    (el: HTMLButtonElement | null) => {
+      node.current = el;
+      if (typeof ref === "function") ref(el);
+      else if (ref) ref.current = el;
+    },
+    [ref],
+  );
+  // data-bs-toggle="combobox" is set once mounted, not rendered: in server-rendered markup Bootstrap's
+  // auto-init would write the selected option into the trigger before hydration, which then fails.
+  // Bootstrap still creates the combobox on the first click.
+  React.useEffect(() => {
+    node.current?.setAttribute("data-bs-toggle", "combobox");
+  }, []);
   return (
     <button
+      ref={setRef}
       type="button"
       data-slot="select-trigger"
       data-size={size}
-      data-bs-toggle="combobox"
       role="combobox"
       aria-haspopup="listbox"
       aria-expanded={false}
@@ -108,17 +124,38 @@ function SelectTrigger({
   );
 }
 
+// Bootstrap reads data-bs-* values through decodeURIComponent and JSON.parse, so "10" would arrive
+// as a number (which it rejects as a placeholder). An encoded JSON string always reads back as text.
+const asBootstrapString = (text: string) => JSON.stringify(encodeURIComponent(text));
+
 /** Bootstrap rewrites this element's text on selection, so it renders plain text only. */
 function SelectValue({
   className,
   placeholder,
   children,
+  ref,
   ...props
 }: Omit<React.ComponentProps<"span">, "children"> & { placeholder?: string; children?: string }) {
   const ctx = useSelect();
   const text = children ?? ctx?.label;
+  const node = React.useRef<HTMLSpanElement | null>(null);
+  const setRef = React.useCallback(
+    (el: HTMLSpanElement | null) => {
+      node.current = el;
+      if (typeof ref === "function") ref(el);
+      else if (ref) ref.current = el;
+    },
+    [ref],
+  );
+  // With no option selected, Bootstrap writes its own placeholder option into this element: give it
+  // this one, or it empties the trigger.
+  React.useEffect(() => {
+    const trigger = node.current?.closest("[data-slot=select-trigger]");
+    if (placeholder) trigger?.setAttribute("data-bs-placeholder", asBootstrapString(placeholder));
+    else trigger?.removeAttribute("data-bs-placeholder");
+  }, [placeholder]);
   return (
-    <span data-slot="select-value" className={cn("combobox-value", !text && "combobox-placeholder", className)} {...props}>
+    <span ref={setRef} data-slot="select-value" className={cn("combobox-value", !text && "combobox-placeholder", className)} {...props}>
       {text ?? placeholder}
     </span>
   );

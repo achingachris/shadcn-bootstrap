@@ -7,6 +7,7 @@ import Example from "../../components/Example.astro";
 import TokenTable from "../../components/TokenTable.astro";
 import { renderTheme } from "../../../../packages/css/themes/themes.mjs";
 import { shadcnBootstrapCdn } from "../../lib/build-info";
+import BootstrapRef from "../../components/BootstrapRef.astro";
 
 export const snippet1 = `:root {
   --primary: light-dark(oklch(0.546 0.245 262.881), oklch(0.623 0.214 259.815));
@@ -15,19 +16,33 @@ export const snippet1 = `:root {
   --radius: 1rem;
 }`;
 export const snippet2 = `:root {
-  --warning: light-dark(oklch(0.769 0.188 70.08), oklch(0.828 0.189 84.429));
-  --warning-foreground: oklch(0.279 0.077 45.635);
+  --brand: light-dark(oklch(0.541 0.281 293.009), oklch(0.606 0.25 292.717));
+  --brand-foreground: oklch(0.969 0.016 293.756);
+}
 
-  --bs-warning-bg: var(--warning);
-  --bs-warning-contrast: var(--warning-foreground);
-  --bs-warning-fg: light-dark(oklch(0.555 0.163 48.998), var(--warning));
-  --bs-warning-bg-subtle: color-mix(in oklch, var(--warning) 15%, var(--background));
-  --bs-warning-border: color-mix(in oklch, var(--warning) 50%, var(--background));
-  --bs-warning-focus-ring: color-mix(in oklch, var(--warning) 50%, transparent);
+.theme-brand {
+  --bs-theme-base: var(--brand);
+  --bs-theme-fg: var(--brand);
+  --bs-theme-fg-emphasis: color-mix(in oklab, var(--brand) 80%, var(--foreground));
+  --bs-theme-bg: var(--brand);
+  --bs-theme-bg-subtle: color-mix(in oklab, var(--brand) 10%, var(--background));
+  --bs-theme-bg-muted: color-mix(in oklab, var(--brand) 20%, var(--background));
+  --bs-theme-border: color-mix(in oklab, var(--brand) 40%, var(--background));
+  --bs-theme-focus-ring: color-mix(in oklch, var(--brand) 30%, transparent);
+  --bs-theme-contrast: var(--brand-foreground);
 }`;
 export const snippet3 = `<div class="d-flex flex-wrap gap-2 align-items-center">
+  <button class="btn btn-solid theme-brand">Upgrade</button>
+  <button class="btn btn-outline theme-brand">Compare plans</button>
+  <span class="badge theme-brand">Pro</span>
+</div>`;
+export const statusSnippet = `<div class="d-flex flex-wrap gap-2 align-items-center">
+  <button class="btn btn-solid theme-success">Success</button>
   <button class="btn btn-solid theme-warning">Warning</button>
+  <button class="btn btn-solid theme-info">Info</button>
+  <span class="badge theme-success">Active</span>
   <span class="badge theme-warning">Pending</span>
+  <span class="badge theme-info">New</span>
 </div>`;
 export const snippet4 = `[data-sb-theme="rose"] {
   --primary: light-dark(oklch(0.586 0.253 17.585), oklch(0.645 0.246 16.439));
@@ -48,6 +63,8 @@ Defaults below are the **zinc** base color. "Now" shows a swatch of the value in
 <TokenTable />
 
 Each surface token has a matching foreground token for text on top of it: `--background` with `--foreground`, `--primary` with `--primary-foreground`, `--card` with `--card-foreground`, and so on.
+
+The font tokens name families; they don't load them. Load the fonts they lead with (Geist and Geist Mono by default) from your page, or change the token to a font you already load.
 
 ## Change a token
 
@@ -87,18 +104,32 @@ Five base colors ship as theme files: **zinc** (default), **slate**, **stone**, 
   minHeight="14rem"
 />
 
-For accent colors and radius, use the [theme generator](/themes/). It outputs a block like the one above.
+For accent colors, radius, a font or a base and accent built from your own colors, use the [theme generator](/themes/). It outputs a block like the one above.
+
+## Status colors
+
+shadcn/ui only defines `--destructive`. shadcn-bootstrap adds `--success`, `--warning` and `--info` (Tailwind's green, amber and sky), each with a `-foreground` token for text on the solid fill. The bridge maps them, and `--destructive`, onto Bootstrap's `success`, `warning`, `info` and `danger` themes, so `.theme-*` classes and their utilities (`bg-*`, `fg-*`, `border-*`, `shadow-*`) use them. `.theme-inverse` swaps `--foreground` and `--background`.
+
+<Example
+  title="Status themes"
+  code={statusSnippet}
+  frameworks
+/>
+
+Change a status color like any other token: set `--warning` and `--warning-foreground` and everything themed `warning` follows. Bootstrap's `accent` theme keeps its own indigo: shadcn's `--accent` is a neutral hover surface, not a brand color.
 
 ## Add a color
 
-Bootstrap 6 components accept `.theme-*` classes. To give one a shadcn-style color, add tokens and map them onto Bootstrap's variables for that theme.
+Bootstrap 6 generates its theme names (`.theme-primary`, `.bg-primary`, `.fg-primary`…) from a Sass map, so a new name with all its utilities needs a Sass build. A `.theme-*` class alone needs only CSS: components read the nine `--bs-theme-*` variables it sets. Add a token and point those variables at it.
 
 <Example
-  title="A warning color"
+  title="A brand color"
   css={snippet2}
   code={snippet3}
   frameworks
 />
+
+The class works on everything that takes a theme (buttons, badges, alerts, toasts, checkboxes, radios). Utilities such as `bg-brand` don't exist without the Sass build.
 
 ## Scope a theme to part of a page
 
@@ -110,3 +141,5 @@ Put tokens on an element with a `data-sb-theme` attribute. The bridge re-applies
   code={snippet5}
   frameworks
 />
+
+<BootstrapRef />

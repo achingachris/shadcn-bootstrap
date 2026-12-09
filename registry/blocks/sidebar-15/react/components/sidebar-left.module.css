@@ -1,0 +1,6 @@
+/* shadcn's border-r-0: no border between the left sidebar and the page. */
+@layer custom {
+  .root[data-variant][data-side] > :global(.sidebar-inner) {
+    border-inline-end: 0;
+  }
+}

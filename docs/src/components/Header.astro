@@ -1,9 +1,13 @@
 ---
-import { allPages } from "../lib/nav";
+import Logo from "./Logo.astro";
+import { allPages, chartNav } from "../lib/nav";
 const path = Astro.url.pathname;
 const links = [
   { href: "/docs/", label: "Docs" },
   { href: "/docs/components/", label: "Components" },
+  { href: "/docs/blocks/", label: "UI Blocks" },
+  ...(chartNav.length ? [{ href: chartNav[0].href, label: "Charts" }] : []),
+  { href: "/docs/utilities/", label: "Utilities" },
   { href: "/docs/changelog/", label: "Changelog" },
   { href: "/themes/", label: "Themes" },
 ];
@@ -13,9 +17,14 @@ const active = (href: string) => {
       path === "/docs/" ||
       (path.startsWith("/docs/") &&
         !path.startsWith("/docs/components") &&
+        !path.startsWith("/docs/blocks") &&
+        !path.startsWith("/docs/charts") &&
+        !path.startsWith("/docs/utilities") &&
         !path.startsWith("/docs/changelog"))
     );
   }
+  // "Charts" links to the first gallery and stays active on all of them.
+  if (href.startsWith("/docs/charts/")) return path.startsWith("/docs/charts/");
   return path.startsWith(href);
 };
 ---
@@ -25,7 +34,7 @@ const active = (href: string) => {
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
     <a href="/" class="docs-logo">
-      <img src="/favicon.svg" alt="" width="24" height="24">
+      <Logo size={24} />
       <span class="docs-logo-text">shadcn-bootstrap</span>
     </a>
     <nav class="docs-header-nav d-none md:d-flex" aria-label="Main">

@@ -1,0 +1,47 @@
+---
+// /docs/blocks/<category>/: every block of one category (sidebar, login, signup), and
+// /docs/blocks/<name>/ for a component the docs list under UI Blocks (Footer), which gets the
+// component page.
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import BlocksNav from "../../../components/BlocksNav.astro";
+import BlocksList from "../../../components/BlocksList.astro";
+import ComponentPage from "../components/[slug].astro";
+import { blockCategories, blocksIn, plannedIn } from "../../../lib/blocks";
+import { blockParts, isReleased, type CatalogEntry } from "../../../lib/catalog";
+import { VERSION } from "../../../lib/build-info";
+
+export function getStaticPaths() {
+  return [
+    ...blockCategories.map((c) => ({ params: { category: c.name }, props: { title: c.title } })),
+    ...blockParts.map((entry) => ({ params: { category: entry.name }, props: { title: entry.title, entry } })),
+  ];
+}
+
+interface Props { title: string; entry?: CatalogEntry }
+const { category } = Astro.params;
+const { title, entry } = Astro.props;
+// A block is in a release once its catalog `release` is at most the published package version.
+const inCategory = entry ? [] : blocksIn(category!);
+const unreleased = inCategory.filter((b) => !isReleased({ status: "built", release: b.release } as never, VERSION));
+const leads: Record<string, string> = {
+  sidebar: "Sidebar layouts: grouped and collapsible navigation, submenus, icons only, floating and inset, on the right or on both sides.",
+  login: "Login pages: a card, two columns with a cover image, a muted background, email only.",
+  signup: "Signup pages: a card, two columns with a cover image, a muted background, social providers.",
+};
+---
+{entry ? (
+  <ComponentPage entry={entry} />
+) : (
+  <DocsLayout title={`${title} blocks`} description={`${leads[category]} React and Next.js first.`} eyebrow="UI Blocks" wide>
+    <BlocksNav slot="header" current={category} />
+    {unreleased.length > 0 && (
+      <div class="alert mb-5" role="status">
+        <div class="alert-title">Not in a release yet</div>
+        <div class="alert-description">
+          {unreleased.length === inCategory.length ? "These blocks are not in the published package" : "Some of these blocks are not in the published package"} ({VERSION}). They are built in the repository and ship in {unreleased[0].release}.
+        </div>
+      </div>
+    )}
+    <BlocksList blocks={blocksIn(category)} planned={plannedIn(category)} />
+  </DocsLayout>
+)}

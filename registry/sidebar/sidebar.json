@@ -169,17 +169,17 @@
   "registryDependencies": [
     "button",
     "input",
+    "separator",
     "tooltip"
   ],
   "cssVars": [
     "--sidebar",
     "--sidebar-foreground",
-    "--sidebar-primary",
-    "--sidebar-primary-foreground",
     "--sidebar-accent",
     "--sidebar-accent-foreground",
     "--sidebar-border",
     "--sidebar-ring",
-    "--background"
+    "--background",
+    "--radius"
   ]
 }

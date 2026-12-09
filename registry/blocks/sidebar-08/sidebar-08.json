@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "sidebar-08",
+  "type": "registry:block",
+  "title": "Sidebar 08",
+  "description": "An inset sidebar with secondary navigation.",
+  "categories": ["sidebar", "dashboard"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "collapsible", "dropdown-menu", "avatar", "grid"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "800px", "shadcn": "sidebar-08" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
+    { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-main.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-projects.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-secondary.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/nav-user.tsx", "type": "component", "framework": "react" }
+  ]
+}

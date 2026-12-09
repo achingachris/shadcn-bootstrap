@@ -1,6 +1,8 @@
 # Branch flow: feature branches -> dev -> main.
 # Pull requests into main may only come from dev or from release-please's release
-# branch. The `source-branch` check is required by the main ruleset.
+# branch. The `source-branch` check flags other PRs but is not a required check: the main
+# ruleset requires no status checks (release-please's PRs don't trigger CI), so merging
+# from dev or release-please is the maintainer's convention, not a ruleset rule.
 name: PR target
 
 on:

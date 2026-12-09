@@ -7,19 +7,34 @@ description: Use shadcn-bootstrap components in a Next.js App Router project.
 import Example from "../../../components/Example.astro";
 import Terminal from "../../../components/Terminal.astro";
 import { installCommand, installOutput, addCommand, demoHtml, jsDemoHtml, modeToggleHtml, next } from "../../../lib/framework-snippets";
-import { CLI_VERSION } from "../../../lib/build-info";
 
-Components work like shadcn/ui: the CLI (planned for {CLI_VERSION}) will copy `button.tsx`, `card.tsx` and so on into `components/ui/`, and you use `<Button variant="outline">`. Underneath they render Bootstrap 6 classes, styled by shadcn-bootstrap's CSS. This guide uses the App Router.
+export const copyCommand = `mkdir -p components/ui lib
+for c in button card input label; do cp node_modules/shadcn-bootstrap/dist/registry/$c/react/$c.tsx components/ui/; done
+cp node_modules/shadcn-bootstrap/dist/registry/lib/utils.ts lib/
+ls components/ui lib`;
+export const copyOutput = `components/ui:
+button.tsx  card.tsx  input.tsx  label.tsx
+
+lib:
+utils.ts`;
+
+Components work like shadcn/ui: the CLI (planned) will copy `button.tsx`, `card.tsx` and so on into `components/ui/`, and today you copy them from the package by hand. You use `<Button variant="outline">`. Underneath they render Bootstrap 6 classes, styled by shadcn-bootstrap's CSS. This guide uses the App Router.
 
 ## Install
 
 <Terminal command={installCommand} output={installOutput} />
 
-Set up the project. The CLI will detect Next.js, write `tokens.css`, `bridge.css`, an empty `components/index.css` and `lib/utils.ts`, and print the imports for your layout:
+Set up the project. The CLI will detect Next.js, write `tokens.css`, `bridge.css`, an empty `styles/components/index.css` and `lib/utils.ts`, and print the imports for your layout:
 
 <Terminal command="npx shadcn-bootstrap init" output={next.init} planned />
 
-## Add components
+## Get the components
+
+Until the CLI ships, copy the files by hand. They are in the package you just installed, one folder per component under `node_modules/shadcn-bootstrap/dist/registry/`. The CSS comes from the bundle you import below, so copy only the component files, plus `lib/utils.ts`, the `cn` helper they import from `@/lib/utils`. A component's `<name>.json` lists the other components it needs in `registryDependencies` (Input needs Label, which the commands below include).
+
+<Terminal command={copyCommand} output={copyOutput} />
+
+The CLI will do this, and add the component's CSS, with one command:
 
 <Terminal command={addCommand} output={next.add} planned />
 
@@ -29,13 +44,13 @@ Import Bootstrap first, then shadcn-bootstrap's files, in the root layout. Order
 
 <Example title="Output: a page in this layout" label="app/layout.tsx" lang="tsx" code={next.layout} preview={demoHtml} minHeight="20rem" />
 
-These are the files the CLI writes. Until the CLI ships in {CLI_VERSION}, those three files don't exist in your project yet: import the bundle instead, with `import "shadcn-bootstrap";` in their place. It holds the tokens, the bridge and the CSS of every component released in the version you installed.
+These are the files the CLI writes. Until the CLI ships, those three files don't exist in your project yet: import the bundle instead, with `import "shadcn-bootstrap";` in their place. It holds the tokens, the bridge and the CSS of every component released in the version you installed.
 
 The inline script applies a saved color mode before the first paint, and `suppressHydrationWarning` stops React from warning that the script changed `<html>`. See [Dark mode](#dark-mode).
 
 ## Load Bootstrap's JavaScript
 
-Bootstrap 6's JavaScript is ESM and reads `document`, so it can't run on the server. Import it from a client component after hydration. It handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes then work in every server and client component, including the shadcn-bootstrap components. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
+Bootstrap 6's JavaScript is ESM and reads `document`, so it can't run on the server. Import it from a client component after hydration. It handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes then work in every server and client component, including the shadcn-bootstrap components. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar, Nav Overflow, Scrollspy) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
 
 <Example title="Output: data-bs-toggle works" label="app/bootstrap-client.tsx" lang="tsx" code={next.bootstrapClient} preview={jsDemoHtml} js minHeight="14rem" />
 
@@ -46,6 +61,10 @@ Most components are plain function components. The ones that keep state or conte
 <Example title="Output" label="app/page.tsx" lang="tsx" code={next.page} preview={demoHtml} minHeight="20rem" />
 
 Every component page shows its examples in the **React / Next.js** tab.
+
+## UI Blocks
+
+[UI Blocks](/docs/blocks/) are whole pages built from these components: login and signup pages, sidebar layouts and a dashboard. Each one is written for the App Router: a `page.tsx` for its route (`app/login/page.tsx`, `app/dashboard/page.tsx`), its parts in `components/`, and the components it uses in `components/ui/`. They link with plain `<a>` so the previews run outside Next.js; swap in `next/link` when you copy one. Blocks that are not in the published release yet are marked on the [UI Blocks](/docs/blocks/) pages.
 
 ## Dark mode
 

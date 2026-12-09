@@ -3,7 +3,8 @@
 //
 //   <div class="select">
 //     <button type="button" class="form-control combobox-toggle select-trigger" data-bs-toggle="combobox"
-//             role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Fruit">
+//             data-bs-placeholder="Select a fruit" role="combobox" aria-haspopup="listbox"
+//             aria-expanded="false" aria-label="Fruit">
 //       <span class="combobox-value combobox-placeholder">Select a fruit</span>
 //       <svg class="combobox-caret">…chevron-down…</svg>
 //     </button>
@@ -19,7 +20,10 @@
 //   </div>
 //
 //   trigger size sm: .form-control-sm · selected item: .selected + aria-selected="true"
+//   list outside a scroll area: data-bs-strategy="fixed" on the trigger, --bs-menu-min-width on the list
 //   form submission: data-bs-name="fruit" on the trigger (Bootstrap adds a hidden input)
+//   placeholder: data-bs-placeholder on the trigger, with the same text in .combobox-value. Bootstrap
+//   writes the value element from that option when nothing is selected, so text alone is cleared.
 @use "../mixins" as *;
 
 @layer custom {
@@ -155,6 +159,13 @@
       font-size: 0.75rem;
       line-height: 1rem;
     }
+  }
+
+  // data-bs-strategy="fixed" on the trigger positions the list against the viewport (to leave a
+  // scroll area such as a table's), where 100% is the viewport's width. Set --bs-menu-min-width
+  // on the list to match the trigger instead.
+  .select:has(> [data-bs-strategy="fixed"]) > .menu.select-content {
+    min-width: var(--bs-menu-min-width);
   }
 
   .select-group {

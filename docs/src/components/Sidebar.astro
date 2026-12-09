@@ -1,10 +1,30 @@
 ---
-import { gettingStarted, frameworkNav, componentNav } from "../lib/nav";
+import {
+  gettingStarted,
+  frameworkNav,
+  customizeNav,
+  layoutNav,
+  contentNav,
+  formsNav,
+  componentNav,
+  blockNav,
+  chartNav,
+  utilitiesNav,
+} from "../lib/nav";
 const path = Astro.url.pathname;
+// Bootstrap's own order (Customize, Layout, Content, Forms, Components, Utilities), with
+// shadcn's sections (UI Blocks, Charts) after the components.
 const sections = [
   { title: "Getting started", items: gettingStarted },
   { title: "Frameworks", items: frameworkNav },
+  { title: "Customize", items: customizeNav },
+  { title: "Layout", items: layoutNav },
+  { title: "Content", items: contentNav },
+  { title: "Forms", items: formsNav },
   { title: "Components", items: componentNav },
+  { title: "UI Blocks", items: blockNav },
+  { title: "Charts", items: chartNav },
+  { title: "Utilities", items: utilitiesNav },
 ];
 ---
 <aside class="docs-sidebar" id="docs-sidebar">

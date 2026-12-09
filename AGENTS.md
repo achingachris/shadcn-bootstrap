@@ -7,12 +7,13 @@ Guidance for coding agents working in this repository. Humans should start with 
 shadcn-bootstrap is an **unofficial community port** of shadcn/ui for **Bootstrap 6** (`6.0.0-alpha.2`). It ships:
 
 1. **CSS**: shadcn tokens, a bridge onto Bootstrap's `--bs-*` variables, and one CSS file per component.
-2. **Components**: shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) for React/Next.js, Vue and Angular. They render Bootstrap classes; the CSS does the styling and Bootstrap's own JavaScript (`data-bs-*`) does the behavior.
+2. **Components**: shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) for React/Next.js, Vue and Angular. They render Bootstrap classes; the CSS does the styling and Bootstrap's own JavaScript (`data-bs-*`) does the behavior. Besides shadcn/ui's 66, Bootstrap 6 components shadcn/ui has no counterpart for (Chip, List Group, Navbar, Stepper…) are built the same way (`origin: "bootstrap"` in the catalog).
 3. **A registry** (on npm/jsDelivr) that a future CLI copies into users' projects, shadcn-style. Users own the copied files.
+4. **Blocks**: page layouts built from the components (login, signup, sidebar, dashboard), modeled on shadcn/ui's blocks. React and Next.js (App Router) first; Vue, Angular and plain HTML versions come later.
 
 Plain HTML projects skip the components and write Bootstrap markup directly. The primary audience is React, Next.js, Vue and Angular.
 
-The working plan (decisions, phases, status of all 66 components) is [agents/IMPLEMENTATION_PLAN.md](agents/IMPLEMENTATION_PLAN.md). Read it before larger changes.
+The goal is everything Bootstrap 6 offers (its layout, utilities, helpers and components) presented and designed the shadcn/ui way. The working plan (decisions, phases, status of every component) is [agents/IMPLEMENTATION_PLAN.md](agents/IMPLEMENTATION_PLAN.md). Read it before larger changes.
 
 ## Setup and commands
 
@@ -29,6 +30,10 @@ npm install
 | `npm run typecheck` | Type-checks every registry component: React 19 (`tsc`), Vue 3 (`vue-tsc`), Angular 20 (`ngc`, `strictTemplates`). Pass `react`, `vue` or `angular` to check only those |
 | `npm run docs:dev` | Docs site at http://localhost:4321 (also `.claude/launch.json` → `docs`) |
 | `npm run docs:build` | `npm run build`, then the static docs build into `docs/dist` |
+| `npm run build:charts` | Rewrites the chart galleries, `registry/chart/<type>.example.html` (the charts on `/docs/charts/<type>/`), and the small charts at the top of `registry/chart/chart.example.html`, from the data and options in `scripts/build-chart-examples.mjs`. The output is committed; run it after changing that script |
+| `npm run build:brand` | Rewrites the logo files in `docs/public` (`logo.svg`, `logo-dark.svg`, `logo-tile.svg`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og.png`) from `docs/src/lib/logo.mjs`. The output is committed; run it only after changing the mark or the Open Graph card |
+
+The theme generator's font picker lists every Google Fonts family when `GOOGLE_FONTS_API_KEY` is set: copy `docs/.env.example` to `docs/.env` (gitignored) locally, and set the same variable in the Vercel project. The key is read at build time only (`docs/src/lib/google-fonts.ts`) and written into nothing: pages get the list as `/themes/fonts.json`. Without a key (CI, forks) the build uses the short list in `docs/src/lib/google-fonts-fallback.json`. Never give the variable a `PUBLIC_` prefix or read it in a client script.
 
 CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint`, `npm run typecheck` and `npm run docs:build` on Node 24.
 
@@ -37,20 +42,24 @@ The docs site deploys on Vercel from `main` (previews for other branches). The V
 ## Repository map
 
 ```
-packages/css/themes/themes.mjs     Tokens: base colors, accents, radius, renderTheme(). Single source of truth.
+packages/css/themes/themes.mjs     Tokens: base colors, accents, radius, fonts, custom colors, renderTheme(). Single source of truth.
 packages/css/scss/_bridge.scss     shadcn tokens -> Bootstrap --bs-* variables
 packages/css/scss/_layers.scss     Bootstrap 6's cascade-layer order
 packages/css/scss/components/      One partial per component (_button.scss …)
 packages/css/scss/entries/         Bundle and bridge entry points
-registry/catalog.json              All 66 shadcn components: tier, batch, status, approach
+registry/catalog.json              All components: shadcn's 66, Bootstrap-only ones (`origin: "bootstrap"`), Footer (`origin: "project"`, `section: "blocks"`); tier, batch, status, approach
 registry/schema.json               JSON Schema for manifests + catalog
 registry/<name>/<name>.json        Manifest (built components only)
 registry/<name>/<name>.example.html  Reference markup, sections split by <!-- example: Title -->
+registry/chart/<type>.example.html   Chart galleries for /docs/charts/<type>/ (area, bar, line, pie, radar, radial, tooltip), same sections, one chart each. Generated: see `npm run build:charts`
 registry/<name>/{react,vue,angular}/ Component source per framework
+registry/blocks/<name>/            Blocks: <name>.json (registry:block) + react/page.tsx, react/components/*.tsx
 registry/_lib/utils.ts             cn() helper used by React and Vue components
-scripts/                           build-css, build-registry, build-plan, typecheck-registry (+ lib.mjs)
+scripts/                           build-css, build-registry, build-plan, build-chart-examples, build-brand, typecheck-registry (+ lib.mjs)
 typecheck/                         Compilers and tsconfig for `npm run typecheck` (npm workspace, never published)
 docs/                              Astro docs site (npm workspace)
+docs/src/lib/bootstrap-coverage.ts Every page of Bootstrap 6's docs and where we cover it: drives the Customize, Layout, Content, Forms and Utilities menus, <BootstrapRef /> and /docs/bootstrap/
+docs/src/lib/logo.mjs              The logo's paths. Single source for the header logo and the generated files in docs/public
 skills/<name>/SKILL.md             Agent skills (playbooks for coding agents), documented at /docs/ai/
 agents/                            Internal plan for maintainers and agents
 dist/                              Build output (gitignored, published to npm)
@@ -64,23 +73,29 @@ dist/                              Build output (gitignored, published to npm)
 - Variants are classes plus a theme: `.btn.btn-solid.theme-primary`, `.btn-outline`, `.btn-text` (ghost), `.badge.theme-danger`.
 - Responsive utilities use a prefix: `md:d-flex`, `lg:d-none` (not `d-md-flex`).
 - Its JavaScript is ESM-only and reads `document`; load it client-side only.
+- Its Sass writes CSS variables without a prefix (`--theme-bg`, `var(--blue-500)`); Bootstrap's build adds `bs-` afterwards with `postcss-prefix-custom-properties`. Read `scss/**` for names and defaults, but write `--bs-*` in our CSS, and never tell users to compile Bootstrap from Sass without that prefix step (`/docs/customize/sass/`).
+- Bootstrap plans to rename `data-bs-theme` to `data-bs-color-scheme` (twbs/bootstrap#43438; values and `.theme-*` classes stay). alpha.2 still uses `data-bs-theme`. When an alpha ships the rename, change it everywhere in one PR: `grep -rn "data-bs-theme\|bsTheme" docs/src packages registry skills README.md`.
+- Bootstrap's blog runs a series on v6 (`blog.getbootstrap.com`, from 2026-10-08; colors and theming on 2026-12-08). Check a new post against `docs/src/lib/bootstrap-coverage.ts` and the pages it touches.
 
 ### Cascade layers
 
 - All shadcn-bootstrap rules go in **`@layer custom`** (Bootstrap's empty slot above `components`/`forms`, below `helpers`/`utilities`).
-- **Exception: the bridge's `:root` block is unlayered.** Bootstrap 6 alpha.2 emits its `:root` tokens outside any layer, and unlayered CSS beats every layer. Keep it unlayered and loaded after Bootstrap. If a later alpha moves those tokens into `@layer root`, move the bridge into `custom`.
+- **Exception: the bridge's `:root` block is unlayered.** Bootstrap 6 alpha.2 emits its `:root` tokens outside any layer, and unlayered CSS beats every layer. Keep it unlayered and loaded after Bootstrap. If a later alpha moves those tokens into `@layer root`, move the bridge into `custom`. The bridge's `.rounded-*` rules are unlayered too: alpha.2 compiles the radius utilities with literal rem values, and only unlayered CSS can point them back at `--bs-radius-*` above `@layer utilities`. Drop them when Bootstrap's utilities read the variables. Nothing else is unlayered.
 - Every output file starts with the full layer-order statement (`@use "layers"`).
 
 ### Tokens
 
 - Edit tokens only in `packages/css/themes/themes.mjs`. The build and the docs theme generator both import it.
 - Colors are `light-dark(light, dark)`. `light-dark()` only accepts colors, so never wrap lengths or percentages in it.
+- `--font-sans` and `--font-mono` are tokens too (`fonts` in `themes.mjs`). Don't declare them in the bridge: its `:root` block is unlayered and would beat every theme file. The bridge only maps them onto `--bs-body-font-family` and `--bs-font-mono`.
 - `[data-sb-theme]` re-applies the bridge inside a subtree, so scoped themes work. Keep that selector on the bridge.
 
 ### Components
 
 - Keep them thin: map props to Bootstrap classes; no behavior. Every framework must render the same classes so one CSS file serves all of them.
-- APIs match shadcn: React has `variant`, `size`, `asChild`, `buttonVariants()`, `data-slot`, React 19 ref-as-prop (no `forwardRef`). Vue uses `<script setup>` SFCs, `as` instead of `asChild`, `v-model` on form controls, with `default-checked` (Checkbox, Switch) and `default-value` (Input, Textarea) for uncontrolled ones. A boolean model that has a `default-*` fallback is declared `defineModel<boolean | undefined>({ default: undefined })`: Vue casts an absent Boolean prop to `false`, so without it the fallback never runs. Angular uses standalone, signal inputs, an `sb` prefix, directives on native elements (`<button sbButton>`, `<input sbInput>`) and elements for composites (`<sb-card>`, `<sb-switch>`).
+- A component that covers both a Bootstrap component and a shadcn/ui one is a superset: Bootstrap's structure and every part it documents, plus shadcn/ui's parts, props, look and examples. Card is the model: `.card-header` with a plain label is Bootstrap's cap, one that holds a `.card-title` or `.card-description` is shadcn/ui's header (no fill, no rule, and the card's footer matches), `size="sm"` is `.card-sm`, and `--sb-card-spacing` is shadcn/ui's `--card-spacing`. Don't drop one side's examples when adding the other's.
+- Rows, columns and containers are components in framework code: `<Row>`, `<Col>` and `<Container>` from Grid (`registry/grid`, no CSS of its own: `hasCss()` in `docs/src/lib/catalog.ts`). Use them in blocks and hand-written framework snippets instead of `<div className="row">`; example HTML keeps Bootstrap's classes, and `mapGrid()` in `docs/src/lib/frameworks.ts` turns them into the components for the framework tabs. Bootstrap's 2xl breakpoint is the `xxl` prop.
+- APIs match shadcn: React has `variant`, `size`, `asChild`, `buttonVariants()`, `data-slot`, React 19 ref-as-prop (no `forwardRef`). A React part with `asChild` passes its child through the file's own `resolveChild()` before `isValidElement` (copy it from `button.tsx`): in `next dev` a child from a Server Component arrives as a lazy reference, not an element. Vue uses `<script setup>` SFCs, `as` instead of `asChild`, `v-model` on form controls, with `default-checked` (Checkbox, Switch) and `default-value` (Input, Textarea) for uncontrolled ones. A boolean model that has a `default-*` fallback is declared `defineModel<boolean | undefined>({ default: undefined })`: Vue casts an absent Boolean prop to `false`, so without it the fallback never runs. Angular uses standalone, signal inputs, an `sb` prefix, directives on native elements (`<button sbButton>`, `<input sbInput>`) and elements for composites (`<sb-card>`, `<sb-switch>`).
 - React and Vue import `cn` from `@/lib/utils`.
 
 ### Docs
@@ -89,17 +104,19 @@ dist/                              Build output (gitignored, published to npm)
 - Component examples get React / Vue / Angular / HTML tabs from `<Example frameworks>`. Those versions are generated from the HTML by `docs/src/lib/frameworks.ts`; teach its `map()` any new markup instead of hand-writing framework code.
 - **MDX strips leading spaces from multi-line strings inside indented JSX attributes.** Put multi-line snippets in an `export const` at column 0 or a TypeScript module (see `docs/src/lib/framework-snippets.ts`), never inline in an attribute.
 - CLI output in the docs is the designed behavior (the CLI isn't built yet); keep `planned` on those `<Terminal>`s.
+- The menu follows Bootstrap's docs: Customize, Layout, Content, Forms, Components (shadcn/ui's and Bootstrap's in one list), UI Blocks, Charts, Utilities. The menu and pages call the blocks section "UI Blocks" (URLs stay `/docs/blocks/`). A registry component with `section: "blocks"` in the catalog (Footer) is a page section: the docs list it under UI Blocks and serve its component page at `/docs/blocks/<name>/`; build its URL with `componentHref()` from `docs/src/lib/catalog.ts`, never by hand. The Forms menu has an entry for every page of Bootstrap's Forms section (`formsNav`); most link the component page, which Components lists too. Pages in those Bootstrap sections are written the shadcn/ui way (short lead, live previews built from our components, Tailwind equivalents) and end with `<BootstrapRef />`, which links the Bootstrap pages they cover. `docs/src/lib/bootstrap-coverage.ts` lists every Bootstrap docs page; when a Bootstrap alpha adds, renames or drops one, update it there. `<UtilityTable match="^gap-" />` lists a utility family straight from the installed `bootstrap.css`, so reference tables follow each alpha.
 - Don't mention or link `agents/` or the implementation plan from the README or the docs site.
 - **Never hard-code the package version in the docs.** Use `VERSION` from `docs/src/lib/build-info.ts` (read from `package.json`, which release-please bumps) for npm and CDN URLs, and `CLI_VERSION` for anything about the planned CLI. The docs then follow each release with no edits.
 
 ### Generated files
 
 - `agents/IMPLEMENTATION_PLAN.md` is generated. Edit `agents/IMPLEMENTATION_PLAN.template.md`; component tables come from `registry/catalog.json`.
+- `registry/chart/<type>.example.html` and the chart sections at the top of `registry/chart/chart.example.html` (Area chart … Radial chart) are generated. Edit `scripts/build-chart-examples.mjs` and run `npm run build:charts`; the other sections of `chart.example.html` are hand-written and kept. A new chart type is a new gallery in that script, listed in `registry/chart/chart.json`: the docs give it a page at `/docs/charts/<type>/`, a place in the menu and in the type switcher, and its "How it works" section in `docs/src/components/ChartGuide.astro`.
 - Never edit `dist/` or `docs/dist/`.
 
 ### Naming
 
-Say "unofficial community port" wherever the project describes itself. Don't use the shadcn logo or imply endorsement. Keep shadcn's MIT notice in `LICENSE`.
+Don't use the shadcn logo or imply endorsement by or affiliation with shadcn. Keep shadcn's MIT notice in `LICENSE`. The README carries no separate disclaimer notice, and "unofficial community port" is not required wherever the project describes itself.
 
 ### Writing (docs, README, skills, comments, examples)
 
@@ -113,12 +130,22 @@ Say "unofficial community port" wherever the project describes itself. Don't use
 
 ## Adding a component
 
-1. **Check what Bootstrap 6 already ships before creating anything new.** Search `node_modules/bootstrap/scss/**`, `node_modules/bootstrap/js/src/**` and `node_modules/bootstrap/dist/css/bootstrap.css` for the component or a base for it (Bootstrap 6 has a datepicker, combobox (including Alpha 2 combobox-control), OTP input, stepper, chips and more), and build on it. Write a custom class only when Bootstrap has nothing; record the base in `registry/catalog.json` (`bootstrap`) and pick the tier from it. Then read that source and its `--bs-<component>-*` tokens.
+1. **Check what Bootstrap 6 already ships before creating anything new.** Search `node_modules/bootstrap/scss/**`, `node_modules/bootstrap/js/src/**` and `node_modules/bootstrap/dist/css/bootstrap.css` for the component or a base for it (Bootstrap 6 has a datepicker, combobox (including Alpha 2 combobox-control), OTP input, stepper, chips and more), and build on it. Write a custom class only when Bootstrap has nothing; record the base in `registry/catalog.json` (`bootstrap`) and pick the tier from it. A Bootstrap component shadcn/ui doesn't have gets `origin: "bootstrap"` and a design that follows shadcn/ui's (its tokens, sizes, variants and part names); the docs list it with the other components. Then read that source and its `--bs-<component>-*` tokens.
 2. Write `packages/css/scss/components/_<name>.scss` in `@layer custom`: override tokens first, properties second. Import it in `entries/shadcn-bootstrap.scss`.
 3. Write `registry/<name>/react/<name>.tsx`, `vue/*.vue` + `vue/index.ts`, and `angular/<name>.ts`.
 4. Add `registry/<name>/<name>.json` listing every file, and `<name>.example.html`. Set `status: "built"` in `registry/catalog.json`.
 5. Extend `map()` in `docs/src/lib/frameworks.ts` for the new markup.
 6. Run `npm run build`, `npm run lint`, `npm run typecheck` and `npm run docs:build`, then check the page in `npm run docs:dev`: light, dark, `dir="rtl"`, keyboard focus, disabled and invalid states.
+
+## Adding a block
+
+Blocks are listed in `blocks` in `registry/catalog.json` (a status per framework) and live in `registry/blocks/<name>/`.
+
+1. Write the block like an installed Next.js project: `react/page.tsx` (default export, `target` such as `app/login/page.tsx`), its parts in `react/components/*.tsx` (installed to `components/`), data in a `file` with a `target`. Import `@/components/ui/<component>`, `@/lib/utils` and `@/components/<part>`, as shadcn's blocks do.
+2. No `next/*` imports (plain `<a>`, `<img>`): the docs preview renders the same file outside Next.js. `"use client"` only where state lives.
+3. Layout with `<Row>` and `<Col>` (Grid, listed in `registryDependencies`) for columns, and Bootstrap 6 utilities for the rest (check each name in `node_modules/bootstrap/dist/css/bootstrap.css`; the spacing scale differs from Tailwind's: `p-7` is 1.5rem, `p-11` is 2.5rem). A grid on a component (`<Field className="d-grid grid-cols-2">`, `<CardContent>`) stays on that component. Use the components for everything else, and `lucide-react` for icons (listed in `dependencies`). When no utility exists (a dark-mode filter, a breakpoint-dependent max width), add a CSS module next to the file that uses it (`page.module.css`, `components/<part>.module.css`), with its rules in `@layer custom`; images point at `/placeholder.svg` (`docs/public/placeholder.svg` in the docs). Charts are our CSS charts, not Recharts; toasts are `toast`, not sonner. A dropdown menu inside a sidebar takes Bootstrap options on its trigger instead of shadcn's `isMobile` switch: a responsive placement (`data-bs-placement="bottom-start md:end-start"`) and `data-bs-strategy="fixed"`, so the sidebar's scroll area doesn't clip it. A Select in a scroll area (a table cell) takes `data-bs-strategy="fixed"` on its trigger and `--bs-menu-min-width` on its content, since the list can't size itself to the trigger there. Bootstrap's responsive prefixes are media queries; shadcn's `@container` variants (`@container/main`, `@[540px]/card`) become `@container` rules in a CSS module, with `container-type` set in the same module.
+4. Add `<name>.json` (`$defs/block` in `registry/schema.json`): every file with its `framework`, the components in `registryDependencies`, npm packages in `dependencies`, `meta.iframeHeight` for the preview. Set the framework to `"built"` in the catalog entry.
+5. Run `npm run build`, `npm run typecheck react` (each block is checked on its own, staged at its install paths) and `npm run docs:build`, then check `/docs/blocks/<category>/` and `/view/<name>/`: light, dark, `dir="rtl"`, the phone width and keyboard focus.
 
 ## Verifying changes
 
@@ -136,11 +163,13 @@ Say "unofficial community port" wherever the project describes itself. Don't use
 
 **Releases are automated with release-please** (`.github/workflows/publish.yml`, `release-please-config.json`, `.release-please-manifest.json`):
 
-1. Each push to `main` updates a release PR that bumps `package.json`, updates `.release-please-manifest.json` and writes `CHANGELOG.md`. Before 1.0, `feat:` and breaking changes bump the minor version and `fix:` bumps the patch; `docs:`, `chore:`, `ci:` and the like don't trigger a release.
+1. Each push to `main` updates a release PR that bumps `package.json`, updates `.release-please-manifest.json` and writes `CHANGELOG.md`. Before 1.0, `feat:` and breaking changes bump the minor version and `fix:` bumps the patch. `docs:` and `chore:` are changelog sections too (`release-please-config.json`), so on their own they still open a release PR with a patch bump; only the hidden types (`ci:`, `build:`, `style:`, `refactor:`, `test:`) don't trigger a release.
 2. When the maintainer merges the release PR, the same workflow tags the release, creates the GitHub release and runs `npm publish` through npm trusted publishing (OIDC, no token). npm's staged publishing may hold the version for the maintainer's approval.
 3. Afterwards, `main` is merged back into `dev` so `dev` has the new version and changelog.
 
-**Keeping docs in step with releases.** Version strings in `README.md` are bumped by release-please (`extra-files` in `release-please-config.json`): a line ending in `<!-- x-release-please-version -->`, or a block between `<!-- x-release-please-start-version -->` and `<!-- x-release-please-end -->`. Every semver in a marked line or block is replaced, so never mark a line that also holds another version (such as `bootstrap@6.0.0-alpha.2`). When you add a versioned URL to the README, mark it.
+**Forcing a version.** release-please works the next version out from the commits (before 1.0, a `feat:` or breaking change would jump to 0.1.0). To set one yourself, end the body of a commit with a `Release-As: <version>` footer. 0.0.4 and 0.0.41 were set this way (`git log --grep Release-As`). The footer has to be in a commit that reaches `main` intact: put it in the body of the squash-merged commit on `dev` (the PR title is the subject; check the merge dialog that the body carries the footer), since `dev` merges into `main` with a merge commit that keeps it.
+
+**Keeping docs in step with releases.** Version strings in `README.md` are bumped by release-please (`extra-files` in `release-please-config.json`, generic updater): a line ending in `<!-- x-release-please-version -->`, or a block between `<!-- x-release-please-start-version -->` and `<!-- x-release-please-end -->`. The updater replaces only the **first** semver on each marked line (and on each line in a block); later ones stay as they are (the releases that bumped the Status line left `6.0.0-alpha.2` after it alone). So a marked line holds one version, the package's, and any other version on it (such as `bootstrap@6.0.0-alpha.2`) goes on a line that isn't marked; a Bootstrap version placed before the package version on a marked line would be the one replaced. That is why the README's Status line and the Bootstrap pin are separate paragraphs. When you add a versioned URL to the README, mark it.
 
 Release-please only bumps numbers. When a release changes what's true (the package or CLI is published, a component ships, a "planned" feature lands), update the prose too, in the same PR or straight after the merge-back into `dev`:
 

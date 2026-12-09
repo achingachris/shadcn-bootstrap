@@ -29,9 +29,12 @@ let unmounted = false;
 
 const initial = () => props.selected ?? props.defaultSelected;
 
+// data-bs-toggle="datepicker" is set once mounted, not rendered: in server-rendered markup it would let
+// Bootstrap's own auto-init draw the calendar before hydration, which then fails.
 onMounted(async () => {
   const el = root.value;
   if (!el) return;
+  el.setAttribute("data-bs-toggle", "datepicker");
   const { Datepicker } = await import("bootstrap");
   if (unmounted) return;
   instance = Datepicker.getOrCreateInstance(el);
@@ -57,7 +60,6 @@ watch(
   <div
     ref="root"
     data-slot="calendar"
-    data-bs-toggle="datepicker"
     data-bs-inline="true"
     :data-bs-selection-mode="props.mode === 'single' ? undefined : selectionMode(props.mode)"
     :data-bs-selected-dates="initial()?.length ? JSON.stringify(initial()) : undefined"

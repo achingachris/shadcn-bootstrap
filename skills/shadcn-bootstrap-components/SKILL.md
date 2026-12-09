@@ -1,6 +1,6 @@
 ---
 name: shadcn-bootstrap-components
-description: Add shadcn-bootstrap components (an unofficial community port of shadcn/ui for Bootstrap 6) to an app and use them in React, Next.js, Vue or Angular. Covers checking a component's catalog release against the installed package (all 66 are built; only those at or below your version ship on npm), copying files and registryDependencies from node_modules/shadcn-bootstrap/dist/registry until the planned CLI does it, how props map to Bootstrap 6 classes, behavior through Bootstrap's data-bs-* JavaScript loaded on the client, ComboboxControl for multiple values (Bootstrap 6 Alpha 2), and per-framework usage (React asChild, Vue as and v-model, Angular sb-prefixed directives and elements). Use when adding a component such as Button, Dialog, Select, Combobox, Tabs or Dropdown Menu, copying components by hand, a component renders unstyled or does nothing when clicked, opening a dialog from code, or asking what props or variants a component has.
+description: Add shadcn-bootstrap components (an unofficial community port of shadcn/ui for Bootstrap 6) to an app and use them in React, Next.js, Vue or Angular. Covers checking a component's catalog release against the installed package (every catalog component is built; only those at or below your version ship on npm), copying files and registryDependencies from node_modules/shadcn-bootstrap/dist/registry until the planned CLI does it, how props map to Bootstrap 6 classes, behavior through Bootstrap's data-bs-* JavaScript loaded on the client, ComboboxControl for multiple values (Bootstrap 6 Alpha 2), and per-framework usage (React asChild, Vue as and v-model, Angular sb-prefixed directives and elements). Use when adding a component such as Button, Dialog, Select, Combobox, Tabs or Dropdown Menu, copying components by hand, a component renders unstyled or does nothing when clicked, opening a dialog from code, or asking what props or variants a component has.
 guide: /docs/components/
 ---
 
@@ -31,7 +31,7 @@ ls node_modules/shadcn-bootstrap/dist/registry
 ```
 
 - `registry.json` lists the components in the version you installed, with their frameworks and `registryDependencies`.
-- `catalog.json` lists all 66 shadcn components. Every entry is `status: "built"`; `release` is the first npm version that ships it. A component whose `release` is newer than your installed version is not in `dist/registry` yet (docs show Built · unreleased until then).
+- `catalog.json` lists every component: shadcn/ui's 66, the Bootstrap 6 components shadcn/ui has no counterpart for (`origin: "bootstrap"`, such as Chip, Navbar and Stepper) and Footer (`section: "blocks"`). Every entry is `status: "built"`; `release` is the first npm version that ships it. A component whose `release` is newer than your installed version is not in `dist/registry` yet (docs show Built · unreleased until then).
 - Each component folder holds `<name>.json` (the manifest), `<name>.css`, `<name>.example.html`, and `react/`, `vue/`, `angular/` sources.
 - `lib/utils.ts` is the `cn()` helper the React and Vue components import from `@/lib/utils`.
 
@@ -81,7 +81,7 @@ The files are yours now: edit them freely. Upstream changes won't reach them unl
 ## Step 4: Make sure its CSS and Bootstrap's JavaScript load
 
 - **CSS**: `import "shadcn-bootstrap"` (or `dist/css/shadcn-bootstrap.min.css` in Angular) already contains every component's CSS in your version. If you copied the CSS files instead, import each `<name>.css` after `tokens.css` and `bridge.css`, dependencies' CSS included.
-- **JavaScript**: Dialog, Alert Dialog, Drawer, Sheet, Dropdown Menu, Context Menu, Menubar, Navigation Menu, Select, Combobox, Tabs, Tooltip, Toast, Toggle, Slider, Sidebar, Collapsible, Carousel, Input OTP, Calendar, Date Picker, Command (its dialog), Breadcrumb (its dropdown), Code Block (its wrap toggle) and Trace (its collapsible rows) rely on Bootstrap's plugins. The manifest's `bootstrap.js: true` is the authoritative list; `data-bs-` in `<name>.example.html` is not, because some components start the plugin themselves. Bootstrap's JS is ESM and reads `document`, so load it client-side only: `import "bootstrap"` in a Vite entry, `useEffect(() => { import("bootstrap") }, [])` in a Next.js client component, `afterNextRender(() => import("bootstrap"))` in Angular, a `.client.ts` plugin in Nuxt.
+- **JavaScript**: Dialog, Alert Dialog, Drawer, Sheet, Dropdown Menu, Context Menu, Menubar, Navigation Menu, Select, Combobox, Tabs, Tooltip, Toast, Toggle, Slider, Sidebar, Collapsible, Carousel, Input OTP, Calendar, Date Picker, Navbar (its drawer), Nav Overflow, Scrollspy, Password Strength, Command (its dialog), Breadcrumb (its dropdown), Code Block (its wrap toggle) and Trace (its collapsible rows) rely on Bootstrap's plugins (29 components in all). Close Button only renders `data-bs-dismiss`, which needs the plugin of whatever it closes (Dialog, Drawer, Toast or Alert). The manifest's `bootstrap.js: true` is the authoritative list; `data-bs-` in `<name>.example.html` is not, because some components start the plugin themselves. Bootstrap's JS is ESM and reads `document`, so load it client-side only: `import "bootstrap"` in a Vite entry, `useEffect(() => { import("bootstrap") }, [])` in a Next.js client component, `afterNextRender(() => import("bootstrap"))` in Angular, a `.client.ts` plugin in Nuxt.
 
 ---
 
@@ -139,7 +139,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 <sb-switch inputId="airplane" [(checked)]="airplane" />
 ```
 
-The docs component pages (`/docs/components/<name>/`) show every example in React / Next.js, Vue, Angular and HTML tabs, plus the full source.
+The docs component pages (`/docs/components/<name>/`; a page section such as Footer is at `/docs/blocks/<name>/`) show every example in React / Next.js, Vue, Angular and HTML tabs, plus the full source.
 
 ---
 

@@ -1,0 +1,16 @@
+/* shadcn's md:max-h-[500px] md:max-w-[700px] lg:max-w-[800px]. Bootstrap's own max-width still
+   keeps the dialog inside small viewports. */
+@layer custom {
+  @media (width >= 768px) {
+    .settings {
+      width: 43.75rem;
+      max-height: 31.25rem;
+    }
+  }
+
+  @media (width >= 1024px) {
+    .settings {
+      width: 50rem;
+    }
+  }
+}

@@ -1,0 +1,97 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Forms
+description: Which component to use for each form control, and how they fit together with Field.
+eyebrow: Forms
+---
+import Example from "../../../components/Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+Bootstrap 6's form controls are native elements with a class: `<input class="form-control">`, `<input class="check">`, `<select class="form-control">`. shadcn-bootstrap styles them as shadcn's inputs, and its components render them, so a form keeps the browser's own behavior (autofill, validation, keyboard, mobile keyboards) with shadcn's look.
+
+export const form = `<div class="card w-100" style="max-width: 26rem">
+  <div class="card-header">
+    <h3 class="card-title">Create an account</h3>
+    <p class="card-description">Enter your details to get started.</p>
+  </div>
+  <div class="card-body">
+    <form id="forms-signup">
+      <div class="field-group">
+        <div class="form-field" role="group">
+          <label class="form-label" for="forms-name">Name</label>
+          <input class="form-control" id="forms-name" placeholder="Max Leiter" autocomplete="name">
+        </div>
+        <div class="form-field" role="group">
+          <label class="form-label" for="forms-email">Email</label>
+          <input class="form-control" id="forms-email" type="email" placeholder="m@example.com" autocomplete="email">
+          <p class="form-text">We'll never share your email.</p>
+        </div>
+        <div class="form-field" role="group">
+          <label class="form-label" for="forms-role">Role</label>
+          <select class="form-control" id="forms-role">
+            <option value="">Select a role</option>
+            <option value="developer">Developer</option>
+            <option value="designer">Designer</option>
+            <option value="manager">Manager</option>
+          </select>
+        </div>
+        <div class="form-field form-field-horizontal" role="group">
+          <input class="check" type="checkbox" id="forms-terms">
+          <label class="form-label" for="forms-terms">Accept terms and conditions</label>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="card-footer">
+    <button type="submit" form="forms-signup" class="btn btn-solid theme-primary w-100">Create account</button>
+  </div>
+</div>`;
+
+<Example title="A form built from Field, Input, Native Select and Checkbox" code={form} minHeight="30rem" frameworks />
+
+## Pick a control
+
+| You need | Component | Renders |
+| --- | --- | --- |
+| A label, description and error around any control | [Field](/docs/components/field/) | `.form-field`, `.field-group`, `.field-set` |
+| A label on its own | [Label](/docs/components/label/) | `label.form-label` |
+| Text, email, number, file | [Input](/docs/components/input/) | `input.form-control` |
+| Several lines of text | [Textarea](/docs/components/textarea/) | `textarea.form-control` |
+| A list the browser draws | [Native Select](/docs/components/native-select/) | `select.form-control` |
+| A styled list of options | [Select](/docs/components/select/) | Bootstrap's `.combobox` |
+| A list you can type to filter | [Combobox](/docs/components/combobox/) | Bootstrap's searchable `.combobox` |
+| On or off, agreed or not | [Checkbox](/docs/components/checkbox/) | `input.check` |
+| One choice from a few | [Radio Group](/docs/components/radio-group/) | `.radio-group` of `input.radio` |
+| A setting that applies at once | [Switch](/docs/components/switch/) | `.switch` around a checkbox |
+| A number in a range | [Slider](/docs/components/slider/) | Bootstrap's `.form-range` |
+| Text with an icon, prefix or button | [Input Group](/docs/components/input-group/) | `.input-group` |
+| Just an icon or a unit inside an input, no component | [Form adorn](/docs/forms/form-adorn/) | `.form-control.form-adorn` |
+| A one-time code | [Input OTP](/docs/components/input-otp/) | Bootstrap's `.otp` |
+| A date | [Date Picker](/docs/components/date-picker/) | Bootstrap's datepicker |
+| A label inside the input | [Floating Label](/docs/components/floating-label/) | `.form-floating` |
+| Feedback on a new password | [Password Strength](/docs/components/password-strength/) | Bootstrap's `.strength` |
+
+Native Select or Select? Native Select is a real `<select>`: it's lighter, works in every form without JavaScript, and opens the phone's own picker on mobile. Select draws the list itself, for options with icons, groups or a custom look.
+
+## Field
+
+[Field](/docs/components/field/) is the frame around every control: `role="group"` ties a label, the control, its description (`.form-text`) and its error (`.field-error`) together, and `.field-group` spaces a list of fields. Use it for every control in a form, even when you only need a label, so spacing stays the same.
+
+## Sizes
+
+Inputs, selects and buttons share one height, `2.25rem` (shadcn's `h-9`), from Bootstrap's shared `--bs-btn-input-*` variables, which the bridge sets. A button next to an input lines up without extra classes:
+
+export const inline = `<div class="d-flex gap-2 w-100" style="max-width: 24rem">
+  <input class="form-control" type="email" placeholder="Email" aria-label="Email">
+  <button type="submit" class="btn btn-outline">Subscribe</button>
+</div>`;
+
+<Example title="Input and button side by side" code={inline} minHeight="6rem" frameworks />
+
+## Adornments, layout and validation
+
+- [Form adorn](/docs/forms/form-adorn/): icons, units and an icon button inside an input, with classes only.
+- [Layout](/docs/forms/layout/): stacked fields, fields side by side, labels beside controls, inline forms.
+- [Validation](/docs/forms/validation/): invalid states, error messages, and the browser's built-in checks.
+
+<BootstrapRef />

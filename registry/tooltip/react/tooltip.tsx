@@ -6,6 +6,15 @@ import * as React from "react";
 // hovered or focused. <Tooltip> reads <TooltipContent>'s text and side and puts them on
 // <TooltipTrigger>, so both must be direct children of <Tooltip>. The content is plain text.
 
+// Children passed from a Server Component can arrive as a lazy reference instead of an element
+// (Next.js does this in development). asChild unwraps it before merging props into it.
+function resolveChild(child: React.ReactNode): React.ReactNode {
+  const lazy = child as { $$typeof?: symbol; _payload?: PromiseLike<React.ReactNode> } | null;
+  return lazy?.$$typeof === Symbol.for("react.lazy") && typeof lazy._payload?.then === "function"
+    ? React.use(lazy._payload)
+    : child;
+}
+
 type Side = "top" | "right" | "bottom" | "left";
 
 /** Kept for shadcn compatibility; Bootstrap needs no provider. */
@@ -82,6 +91,7 @@ function TooltipTrigger({ asChild = false, children, ref, ...props }: TooltipTri
     };
   }, []);
 
+  if (asChild) children = resolveChild(children);
   const child = asChild && React.isValidElement<{ ref?: React.Ref<HTMLElement> }>(children) ? children : null;
   const attrs = {
     "data-slot": "tooltip-trigger",

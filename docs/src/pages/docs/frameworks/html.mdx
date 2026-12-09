@@ -1,0 +1,101 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: HTML
+description: "Use shadcn-bootstrap in a plain HTML page: Bootstrap 6 markup, no build step."
+eyebrow: Frameworks
+---
+import Example from "../../../components/Example.astro";
+import Terminal from "../../../components/Terminal.astro";
+import { bootstrap, shadcnBootstrapCdn } from "../../../lib/build-info";
+import { addOutput } from "../../../lib/cli-output";
+import { demoHtml, jsDemoHtml, noFlashScript } from "../../../lib/framework-snippets";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+
+No framework, no build step: link two stylesheets and one script from a CDN, then write Bootstrap 6 markup. shadcn-bootstrap's CSS turns `<button class="btn btn-solid theme-primary">` into shadcn's button. Every component page has an **HTML** tab with the markup to copy.
+
+## Create a page
+
+Save this as `index.html` and open it in a browser. Bootstrap's CSS goes first, then shadcn-bootstrap. Bootstrap 6's JavaScript is an ES module, so its script tag needs `type="module"`.
+
+export const page = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My app</title>
+  <link rel="stylesheet" href="${bootstrap.css.href}"
+        integrity="${bootstrap.css.integrity}" crossorigin="anonymous">
+  <link rel="stylesheet" href="${shadcnBootstrapCdn()}">
+</head>
+<body>
+  <main class="container py-9">
+    <h1 class="fs-2xl fw-semibold mb-2">Hello, world</h1>
+    <p class="fg-3 mb-5">Bootstrap 6 markup with shadcn's look.</p>
+    <div class="d-flex gap-2">
+      <button class="btn btn-solid theme-primary">Get started</button>
+      <button class="btn btn-outline">Learn more</button>
+    </div>
+  </main>
+  <script type="module" src="${bootstrap.js.src}"
+          integrity="${bootstrap.js.integrity}" crossorigin="anonymous"></script>
+</body>
+</html>`;
+
+<Example code={page} document title="index.html" minHeight="14rem" />
+
+Keep the versions in both URLs, so an update never changes your page unannounced. [Installation](/docs/installation/#cdn) has the npm alternative.
+
+## Load the fonts
+
+shadcn's default fonts are Geist and Geist Mono. The tokens name them but don't load them, so add them to `<head>`, or set `--font-sans` and `--font-mono` to fonts you already load (see [Theming](/docs/theming/#tokens)):
+
+export const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">`;
+
+<Example
+  code={fonts}
+  title="Geist in the preview"
+  preview={`<p class="mb-0 fs-lg">The quick brown fox, in Geist. <code>And Geist Mono.</code></p>`}
+  caption="Every preview on this site loads these two fonts."
+  minHeight="6rem"
+/>
+
+## Add components
+
+Copy a component's markup from its page's HTML tab. This card is [Card](/docs/components/card/), [Label](/docs/components/label/), [Input](/docs/components/input/) and [Button](/docs/components/button/):
+
+<Example code={demoHtml} title="Card from the HTML tabs" minHeight="16rem" />
+
+Bootstrap's layout and utility classes work alongside: `d-flex`, `gap-2`, `md:col-6`. See [Layout](/docs/layout/grid/) and [Utilities](/docs/utilities/).
+
+## Interactive components
+
+Dialogs, menus, tabs, tooltips and the rest work through `data-bs-*` attributes. Bootstrap's script handles them for everything on the page, including markup you add later:
+
+<Example code={jsDemoHtml} title="Output: data-bs-toggle works" js minHeight="12rem" />
+
+A few plugins (Input OTP, Slider, Combobox's control, Carousel) set themselves up once, when the page loads. For markup you add after that, import the plugin in a module script and call `getOrCreateInstance(element)`.
+
+## Dark mode
+
+Pages follow the system's light or dark setting by default. To let people choose, set `data-bs-theme` on `<html>` from a button: [Dark mode](/docs/dark-mode/#add-a-toggle) has the script. To restore the saved choice without a flash, put this in `<head>` before the stylesheets:
+
+export const noFlash = `<script>${noFlashScript}</script>`;
+
+<Example
+  code={noFlash}
+  title="Applies the saved mode before the first paint"
+  preview={`<p class="mb-0 small fg-3">Nothing to see: it sets <code>data-bs-theme</code> before the page renders.</p>`}
+  minHeight="5rem"
+/>
+
+## Only the CSS you use
+
+The bundle has every component. To load only the ones you use, the CLI (planned) will copy their CSS into your project:
+
+<Terminal command="npx shadcn-bootstrap add button card input label" output={addOutput(["button", "card", "input", "label"], "html")} planned />
+
+Until then, copy the files by hand from the npm package. See [Optimize](/docs/customize/optimize/) for what to load.
+
+<BootstrapRef />

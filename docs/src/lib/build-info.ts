@@ -1,4 +1,5 @@
 // Build-time helpers (run in Node while Astro renders pages).
+import { installCodeBlockCopyHelper } from "./code-block-copy-helper";
 import { installContextMenuHelper } from "./context-menu-helper";
 import * as sass from "sass";
 import { existsSync, readFileSync } from "node:fs";
@@ -44,6 +45,9 @@ export const bootstrap = {
   js: { src: cdn("dist/js/bootstrap.bundle.min.js"), integrity: sri(join(bootstrapDir, "dist/js/bootstrap.bundle.min.js")) },
 };
 
+/** Bootstrap 6's own docs. Pages link to them for the full class lists. */
+export const BOOTSTRAP_DOCS = "https://getbootstrap.com/docs/6.0";
+
 export const shadcnBootstrapCdn = (file = "dist/css/shadcn-bootstrap.min.css") =>
   `https://cdn.jsdelivr.net/npm/shadcn-bootstrap@${VERSION}/${file}`;
 
@@ -85,7 +89,8 @@ export interface FrameOptions {
 export function frameDoc({ html, css = "", base = "bundle", depsCss = "", document = false, theme, js = false }: FrameOptions): string {
   const bsJs = js
     ? `<script type="module" src="${bootstrap.js.src}" integrity="${bootstrap.js.integrity}" crossorigin="anonymous"></script>` +
-      `<script>(${installContextMenuHelper.toString()})(document)</script>`
+      `<script>(${installContextMenuHelper.toString()})(document)</script>` +
+      `<script>(${installCodeBlockCopyHelper.toString()})(document)</script>`
     : "";
   const baseCss = base === "bundle" ? bundleCss() : base === "bridge" ? `${tokensCss()}\n${bridgeCss()}` : "";
   const local = [baseCss, depsCss].filter(Boolean).join("\n");

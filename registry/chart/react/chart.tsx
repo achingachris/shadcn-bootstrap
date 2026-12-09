@@ -8,7 +8,10 @@ import { cn } from "@/lib/utils";
 // Unlike shadcn/ui, this port does NOT wrap Recharts (or any chart library).
 // Wire Recharts, Chart.js, etc. in the app and point series fills at
 // var(--chart-1)…var(--chart-5). These components only render presentational
-// containers for the plot, tooltip and legend.
+// containers for the plot, tooltip and legend. The CSS alone draws bar, area,
+// line, pie, radar and radial charts (.chart-bars, .chart-area, .chart-line,
+// .chart-pie, .chart-radar, .chart-radial): plain elements with their values
+// in style custom properties, inside ChartContainer.
 
 function ChartContainer({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="chart" className={cn("chart", className)} {...props} />;

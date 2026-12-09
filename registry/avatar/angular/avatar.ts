@@ -1,4 +1,4 @@
-import { Component, Directive, computed, input, signal } from "@angular/core";
+import { Component, Directive, ElementRef, afterNextRender, computed, inject, input, signal } from "@angular/core";
 
 const sizes = { default: "", sm: "avatar-sm", lg: "avatar-lg" } as const;
 
@@ -28,6 +28,15 @@ export class SbAvatar {
 })
 export class SbAvatarImage {
   protected readonly failed = signal(false);
+
+  constructor() {
+    // Rendered on the server, the image can fail before hydration, while Angular isn't listening
+    // for its error event yet. decode() rejects for an image that has finished and is broken.
+    const img = inject<ElementRef<HTMLImageElement>>(ElementRef).nativeElement;
+    afterNextRender(() => {
+      if (img.complete) img.decode().catch(() => this.failed.set(true));
+    });
+  }
 }
 
 @Component({ selector: "sb-avatar-fallback", host: { class: "avatar-fallback", "data-slot": "avatar-fallback" }, template: "<ng-content />" })

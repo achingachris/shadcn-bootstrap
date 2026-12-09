@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "sidebar-02",
+  "type": "registry:block",
+  "title": "Sidebar 02",
+  "description": "A sidebar with collapsible sections.",
+  "categories": ["sidebar", "dashboard"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "collapsible", "dropdown-menu", "label"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "800px", "shadcn": "sidebar-02" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
+    { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/app-sidebar.module.css", "type": "component", "framework": "react" },
+    { "path": "react/components/search-form.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/version-switcher.tsx", "type": "component", "framework": "react" }
+  ]
+}

@@ -35,8 +35,8 @@
       "batch": 0,
       "status": "built",
       "release": "0.0.1",
-      "bootstrap": "`.card`",
-      "approach": "header/title/description/content/footer spacing, card tokens"
+      "bootstrap": "`.card`, `.card-header`, `.card-body`, `.card-footer`, `.card-img-*`, `.card-img-overlay`, `.card-row`, `.card-subtle`, `.card-translucent`, `.card-group`",
+      "approach": "Bootstrap's structure and parts on card tokens; shadcn/ui's header (title, description, action), plain footer, `size` and one spacing variable on top"
     },
     {
       "name": "alert",
@@ -299,6 +299,18 @@
       "approach": "icon/title/description/actions"
     },
     {
+      "name": "footer",
+      "title": "Footer",
+      "origin": "project",
+      "section": "blocks",
+      "tier": 1,
+      "batch": null,
+      "status": "built",
+      "release": "0.0.5",
+      "bootstrap": "custom `.footer` (Bootstrap 6 ships no footer; not one of shadcn/ui's components, modeled on its blocks)",
+      "approach": "brand/description, columns of links in a `nav`, bottom row with copyright and legal or social links; layout follows the footer's width (container query)"
+    },
+    {
       "name": "scroll-area",
       "title": "Scroll Area",
       "tier": 1,
@@ -556,7 +568,7 @@
       "status": "built",
       "release": "0.0.4",
       "bootstrap": "custom `.chart` (no Bootstrap chart base; `--chart-1\u20265` from themes)",
-      "approach": "`.chart` aliases series tokens; presentational tooltip/legend chrome; app wires the chart library"
+      "approach": "`.chart` aliases series tokens; tooltip/legend chrome; area, bar, line, pie, radar and radial charts drawn in CSS from custom properties in the markup, with tooltips, legends and no-script controls; or the app wires a chart library"
     },
     {
       "name": "command",
@@ -667,6 +679,447 @@
       "release": "0.0.4",
       "bootstrap": "custom `.trace` (Collapsible / `details`)",
       "approach": "icon/title/description/status; shimmer via skeleton pulse; expand via Collapsible"
+    },
+    {
+      "name": "close-button",
+      "title": "Close Button",
+      "origin": "bootstrap",
+      "tier": 1,
+      "batch": null,
+      "status": "built",
+      "release": "0.0.5",
+      "bootstrap": "`.btn-close`",
+      "approach": "ghost icon button with lucide's X (the icon Dialog and Sheet use) in a box that takes the accent background on hover"
+    },
+    {
+      "name": "chip",
+      "title": "Chip",
+      "origin": "bootstrap",
+      "tier": 1,
+      "batch": null,
+      "status": "built",
+      "release": "0.0.5",
+      "bootstrap": "`.chip` (scss/_chip.scss)",
+      "approach": "removable and selectable chips on badge and outline tokens; shares its look with Combobox chips"
+    },
+    {
+      "name": "list-group",
+      "title": "List Group",
+      "origin": "bootstrap",
+      "tier": 1,
+      "batch": null,
+      "status": "built",
+      "release": "0.0.5",
+      "bootstrap": "`.list-group`",
+      "approach": "bordered list on card tokens, actionable items, flush, numbered, with Badge"
+    },
+    {
+      "name": "floating-label",
+      "title": "Floating Label",
+      "origin": "bootstrap",
+      "tier": 1,
+      "batch": null,
+      "status": "built",
+      "release": "0.0.5",
+      "bootstrap": "`.form-floating` (forms/_floating-labels.scss)",
+      "approach": "label inside Input, Textarea or Native Select that moves up on focus or when filled"
+    },
+    {
+      "name": "password-strength",
+      "title": "Password Strength",
+      "origin": "bootstrap",
+      "tier": 2,
+      "batch": null,
+      "status": "built",
+      "release": "0.0.5",
+      "bootstrap": "`.strength` (forms/_strength.scss, Bootstrap Strength JS)",
+      "approach": "meter segments on muted, destructive and success tokens under a password Input"
+    },
+    {
+      "name": "stepper",
+      "title": "Stepper",
+      "origin": "bootstrap",
+      "tier": 1,
+      "batch": null,
+      "status": "built",
+      "release": "0.0.5",
+      "bootstrap": "`.stepper` (scss/_stepper.scss)",
+      "approach": "numbered steps with complete, active and upcoming states, horizontal and vertical"
+    },
+    {
+      "name": "navbar",
+      "title": "Navbar",
+      "origin": "bootstrap",
+      "tier": 2,
+      "batch": null,
+      "status": "built",
+      "release": "0.0.5",
+      "bootstrap": "`.navbar` + `.{bp}:navbar-expand`, Drawer (Bootstrap Drawer)",
+      "approach": "brand, links and actions; collapses into a Drawer on small screens"
+    },
+    {
+      "name": "grid",
+      "title": "Grid",
+      "origin": "bootstrap",
+      "tier": 1,
+      "batch": null,
+      "status": "built",
+      "release": "0.0.5",
+      "bootstrap": "`.container`, `.row`, `.col-*`, `.row-cols-*`, `.g-*`, `.offset-*`",
+      "approach": "`Container`, `Row` and `Col` map props to Bootstrap's grid classes; no CSS of its own"
+    },
+    {
+      "name": "nav-overflow",
+      "title": "Nav Overflow",
+      "origin": "bootstrap",
+      "tier": 2,
+      "batch": null,
+      "status": "built",
+      "release": "0.0.5",
+      "bootstrap": "`.nav-overflow` (Bootstrap NavOverflow JS)",
+      "approach": "links that don't fit move into a More menu"
+    },
+    {
+      "name": "scrollspy",
+      "title": "Scrollspy",
+      "origin": "bootstrap",
+      "tier": 2,
+      "batch": null,
+      "status": "built",
+      "release": "0.0.5",
+      "bootstrap": "`data-bs-spy=\"scroll\"` (Bootstrap ScrollSpy) on `.nav`",
+      "approach": "on this page table of contents that marks the section in view"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "dashboard-01",
+      "title": "A dashboard with sidebar, charts and data table",
+      "category": "dashboard",
+      "featured": true,
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-01",
+      "title": "A simple sidebar with navigation grouped by section",
+      "category": "sidebar",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-02",
+      "title": "A sidebar with collapsible sections",
+      "category": "sidebar",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-03",
+      "title": "A sidebar with submenus",
+      "category": "sidebar",
+      "featured": true,
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-04",
+      "title": "A floating sidebar with submenus",
+      "category": "sidebar",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-05",
+      "title": "A sidebar with collapsible submenus",
+      "category": "sidebar",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-06",
+      "title": "A sidebar with submenus as dropdowns",
+      "category": "sidebar",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-07",
+      "title": "A sidebar that collapses to icons",
+      "category": "sidebar",
+      "featured": true,
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-08",
+      "title": "An inset sidebar with secondary navigation",
+      "category": "sidebar",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-09",
+      "title": "Collapsible nested sidebars",
+      "category": "sidebar",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-10",
+      "title": "A sidebar in a popover",
+      "category": "sidebar",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-11",
+      "title": "A sidebar with a collapsible file tree",
+      "category": "sidebar",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-12",
+      "title": "A sidebar with a calendar",
+      "category": "sidebar",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-13",
+      "title": "A sidebar in a dialog",
+      "category": "sidebar",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-14",
+      "title": "A sidebar on the right",
+      "category": "sidebar",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-15",
+      "title": "A left and right sidebar",
+      "category": "sidebar",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "sidebar-16",
+      "title": "A sidebar with a sticky site header",
+      "category": "sidebar",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "login-01",
+      "title": "A simple login form",
+      "category": "login",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "login-02",
+      "title": "A two column login page with a cover image",
+      "category": "login",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "login-03",
+      "title": "A login page with a muted background color",
+      "category": "login",
+      "featured": true,
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "login-04",
+      "title": "A login page with form and image",
+      "category": "login",
+      "featured": true,
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "login-05",
+      "title": "A simple email-only login page",
+      "category": "login",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "signup-01",
+      "title": "A simple signup form",
+      "category": "signup",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "signup-02",
+      "title": "A two column signup page with a cover image",
+      "category": "signup",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "signup-03",
+      "title": "A signup page with a muted background color",
+      "category": "signup",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "signup-04",
+      "title": "A signup page with form and image",
+      "category": "signup",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
+    },
+    {
+      "name": "signup-05",
+      "title": "A simple signup form with social providers",
+      "category": "signup",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "planned"
+      }
     }
   ]
 }

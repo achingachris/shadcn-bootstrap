@@ -74,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ## Step 3: Load Bootstrap's JavaScript on the client
 
-Import it from a client component after hydration. It handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes then work in every server and client component. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
+Import it from a client component after hydration. It handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes then work in every server and client component. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow, password strength, scrollspy) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Nav Overflow, Password Strength, Scrollspy, Carousel, Calendar) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
 
 `app/bootstrap-client.tsx`:
 
@@ -108,6 +108,8 @@ done
 ```
 
 Also copy every name in each component's `registryDependencies` (`dist/registry/<name>/<name>.json`). Only components in the version you installed are in the package. See `shadcn-bootstrap-components`.
+
+Whole pages (login, signup, sidebar layouts, a dashboard) are blocks: see https://shadcn-bootstrap.vercel.app/docs/blocks/. A block is in `dist/registry/blocks/<name>/` from the version in its catalog `release` (the first blocks ship in `0.0.5`, so earlier versions have none); its `<name>.json` gives each file's `target` (such as `app/login/page.tsx`; files without one go in `components/`), the components to copy first (`registryDependencies`) and the npm packages it imports (`dependencies`).
 
 ---
 

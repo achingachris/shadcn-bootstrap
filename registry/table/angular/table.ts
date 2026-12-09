@@ -6,7 +6,7 @@ import { Component, Directive, input } from "@angular/core";
  *
  * Angular always applies a static `class` to the host, so `class` on <sb-table> styles the
  * scroll container. Pass classes for the <table> (where React and Vue put `className`/`class`)
- * through `tableClass`: <sb-table tableClass="table-fixed">.
+ * through `tableClass`: <sb-table tableClass="table-striped">.
  */
 @Component({
   selector: "sb-table",

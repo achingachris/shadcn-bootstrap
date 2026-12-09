@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "chip",
+  "title": "Chip",
+  "description": "A compact tag, value or filter that can be removed or selected.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".chip",
+      ".chip-outline",
+      ".chip-icon",
+      ".chip-img",
+      ".chip-dismiss",
+      ".active"
+    ]
+  },
+  "files": [
+    {
+      "path": "chip.css",
+      "type": "css"
+    },
+    {
+      "path": "chip.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/chip.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Chip.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ChipRemove.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/chip.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--foreground",
+    "--primary",
+    "--primary-foreground",
+    "--secondary",
+    "--secondary-foreground",
+    "--accent",
+    "--accent-foreground",
+    "--border",
+    "--ring",
+    "--radius"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "chip"
+    },
+    {
+      "name": "outline",
+      "classes": "chip chip-outline"
+    }
+  ]
+}

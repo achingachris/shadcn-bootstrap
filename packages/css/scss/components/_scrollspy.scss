@@ -1,0 +1,83 @@
+// Scrollspy: an "On this page" table of contents, as on shadcn's docs pages. Bootstrap 6's
+// ScrollSpy marks the link of the section in view with .active: it turns to the foreground
+// color and lights its stretch of the start border.
+//
+//   nav.nav.scrollspy#toc                                              Scrollspy (container, topMargin, smoothScroll)
+//     p.scrollspy-title                                                ScrollspyTitle
+//     a.nav-link.scrollspy-link[href="#section"]                       ScrollspyLink
+//       [data-depth="2"] / [data-depth="3"]                            depth={2} / {3}: nested headings
+//
+// Plain HTML turns it on from the scrolled element:
+//   <div data-bs-spy="scroll" data-bs-target="#toc" data-bs-smooth-scroll="true" tabindex="0">…sections with ids…</div>
+// (or on <body> when the page itself scrolls). The framework components start it themselves.
+@use "../mixins" as *;
+
+@layer custom {
+  .scrollspy {
+    --bs-nav-gap: 0;
+    --bs-nav-link-justify: flex-start;
+    --bs-nav-link-padding-x: 0.75rem;
+    --bs-nav-link-padding-y: 0.25rem;
+    --bs-nav-link-font-weight: 400;
+    --bs-nav-link-color: var(--muted-foreground);
+    --bs-nav-link-hover-color: var(--foreground);
+    --bs-nav-link-hover-bg: transparent;
+    --bs-nav-link-active-color: var(--foreground);
+    --bs-nav-link-active-bg: transparent;
+    --bs-nav-link-disabled-color: var(--muted-foreground);
+    --bs-nav-link-transition-property: color, border-color;
+    --sb-scrollspy-track: var(--border);
+    --sb-scrollspy-indicator: var(--foreground);
+
+    flex-flow: column nowrap;
+    min-width: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .scrollspy-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5rem;
+    color: var(--muted-foreground);
+  }
+
+  // One continuous track down the start edge; the active link lights its part of it.
+  .scrollspy-link {
+    white-space: normal;
+    border: 0;
+    border-inline-start: 1px solid var(--sb-scrollspy-track);
+    border-radius: 0;
+    outline: 0;
+
+    &[data-depth="2"] {
+      padding-inline-start: 1.5rem;
+    }
+
+    &[data-depth="3"] {
+      padding-inline-start: 2.25rem;
+    }
+
+    &.active {
+      border-inline-start-color: var(--sb-scrollspy-indicator);
+    }
+
+    &:focus-visible {
+      border-radius: var(--bs-radius-3);
+
+      @include focus-ring;
+    }
+
+    &.disabled,
+    &[aria-disabled="true"] {
+      opacity: 0.5;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scrollspy-link {
+      transition: none;
+    }
+  }
+}

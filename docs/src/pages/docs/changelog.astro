@@ -2,11 +2,12 @@
 import DocsLayout from "../../layouts/DocsLayout.astro";
 import { bootstrap, VERSION } from "../../lib/build-info";
 import { builtComponents, isReleased } from "../../lib/catalog";
+import { blocks } from "../../lib/blocks";
 import { changelogEntries } from "../../lib/changelog";
 
 const publishedVersions = new Set(changelogEntries.map((e) => e.version));
 const pendingComponents = builtComponents.filter((c) => !isReleased(c, VERSION));
-/** Earliest semver those pending components are marked for (today: 0.1.0). */
+/** Earliest semver those pending components are marked for (today: 0.0.5). */
 const nextRelease =
   pendingComponents
     .map((c) => c.release)
@@ -15,14 +16,13 @@ const nextRelease =
 /** Draft notes stay under Unreleased until that version appears in CHANGELOG.md. */
 const showUnreleased = Boolean(nextRelease) && !publishedVersions.has(nextRelease!);
 
-const bootstrapSlug = `bootstrap-${bootstrap.version.replace(/[^a-z0-9]+/gi, "-")}`;
-
 const headings = [
   ...(showUnreleased
     ? [
         { depth: 2, slug: "unreleased", text: "Unreleased" },
-        { depth: 3, slug: bootstrapSlug, text: `Bootstrap ${bootstrap.version}` },
+        { depth: 3, slug: "breaking-changes", text: "Breaking changes" },
         { depth: 3, slug: "components", text: "Components" },
+        { depth: 3, slug: "blocks", text: "Blocks" },
         { depth: 3, slug: "fixes", text: "Fixes" },
       ]
     : []),
@@ -52,54 +52,56 @@ const headings = [
         release-please writes that version below and this section goes away.
       </p>
 
-      <h3 id={bootstrapSlug}>Bootstrap {bootstrap.version}</h3>
-      <p>
-        Dependency and docs target{" "}
-        <a href="https://blog.getbootstrap.com/2026/11/23/bootstrap-6-alpha-2/">Bootstrap 6 Alpha 2</a>{" "}
-        (up from <code>6.0.0-alpha.1</code>). See Bootstrap's{" "}
-        <a href="https://getbootstrap.com/docs/6.0/guides/migration/">Alpha 2 migration guide</a>{" "}
-        and the <a href="https://github.com/twbs/bootstrap/releases/tag/v6.0.0-alpha.2">GitHub release</a>.
-      </p>
+      <h3 id="breaking-changes">Breaking changes</h3>
+      <p>Three changes need an edit in a project that upgrades. Everything else here is additive.</p>
       <ul>
         <li>
-          <strong>Security.</strong> Alpha 2 fixes two medium XSS advisories in Datepicker and Toggler
-          that affect Alpha 1. Upgrade if you still pin Alpha 1
-          (<a href="https://github.com/advisories/GHSA-hhp5-vh47-5858">GHSA-hhp5-vh47-5858</a>,{" "}
-          <a href="https://github.com/advisories/GHSA-pj28-6c95-2682">GHSA-pj28-6c95-2682</a>).
+          <strong>Font tokens.</strong> <code>--font-sans</code> and <code>--font-mono</code> are now
+          tokens, written by <code>tokens.css</code> and the theme files, and the bridge only maps them
+          onto Bootstrap's font variables. If you load <code>bridge.css</code> with a tokens file you
+          wrote earlier, the fonts fall back to the system fonts until you copy the two tokens in from
+          the new <code>tokens.css</code>. Projects on the bundle are not affected. The{" "}
+          <a href="/themes/">theme generator</a> also takes a Google Fonts family, custom base and accent
+          colors and any radius up to 1.5rem.
         </li>
         <li>
-          <strong>Browser floor</strong> matches Bootstrap 6 Alpha 2: Chrome and Edge 138+, Firefox 147+,
-          Safari 26+ (macOS and iOS). <code>browserslist</code> in this package was raised to match.
+          <strong>Charts.</strong> Every shadcn chart type is drawn in CSS (area, bar, line, pie, radar,
+          radial and tooltips; 70 charts in the <a href="/docs/charts/area/">galleries</a>). The bar chart
+          demo classes from 0.0.4 are gone: <code>.chart-bar-col</code>, <code>.chart-bar-group</code>,{" "}
+          <code>.chart-bar-label</code> and <code>--chart-bar-height</code>. A bar is now a{" "}
+          <code>.chart-bar</code> with <code>--chart-value</code>, inside a <code>.chart-point</code> of{" "}
+          <code>.chart-bars</code>. Rewrite any bar chart markup you copied.
         </li>
         <li>
-          <strong>Combobox.</strong> Chip input is gone; editable search, multiple selection, and custom
-          values live on <code>.combobox-control</code> with <code>.form-ghost.combobox-input</code>.
-          Combobox restyles that control and ships a Multiple example, with <code>ComboboxControl</code>,{" "}
-          <code>ComboboxControlInput</code>, <code>ComboboxControlList</code> and <code>ComboboxControlItem</code>{" "}
-          for React, Vue and Angular. Button-style triggers still work
-          for single-select Combobox and Select. Multiple values submit as separate fields with the same
-          name.
-        </li>
-        <li>
-          <strong>Dialog.</strong> Default width rules leave Bootstrap's <code>.dialog-2xl</code> alone
-          (up to 1440px). Scroll locking and drawer backdrop fade-out come from Bootstrap's JS.
-        </li>
-        <li>
-          <strong>Datepicker / Calendar / Date Picker.</strong> Behavior fixes (locale display, ISO submit,
-          safer options from HTML) come from the upgraded Bootstrap plugin; our components stay thin
-          wrappers on <code>data-bs-toggle="datepicker"</code>.
-        </li>
-        <li>
-          <strong>Tabs and Collapse.</strong> Bootstrap can open a pane or section from a URL fragment
-          when you add <code>data-bs-hash</code>. No shadcn-bootstrap CSS change required.
-        </li>
-        <li>
-          <strong>Grid gutters.</strong> Rows use native CSS <code>gap</code>; keep <code>.g-*</code> /{" "}
-          <code>.gx-*</code> / <code>.gy-*</code>. This port does not restyle the grid.
-        </li>
-        <li>
-          <strong>Bridge layering.</strong> Alpha 2 still emits <code>:root</code> tokens unlayered in the
-          compiled CSS, so the bridge stays unlayered and must load after Bootstrap.
+          <strong>Bootstrap 6 coverage.</strong> Card, the status themes and the radius utilities changed:
+          <ul>
+            <li>
+              <code>.card</code> has no padding or gap of its own. Padding and gap utilities on a Card
+              (<code>py-*</code>, <code>gap-*</code>) no longer replace its spacing: set{" "}
+              <code>--sb-card-spacing</code> or use <code>size="sm"</code> (<code>.card-sm</code>).
+            </li>
+            <li>
+              A <code>.card-header</code> without a <code>.card-title</code> or{" "}
+              <code>.card-description</code> is now a filled cap with a rule, and so is the{" "}
+              <code>.card-footer</code> of a card without such a header. Cards composed the shadcn/ui way
+              look as before.
+            </li>
+            <li>
+              The <code>success</code>, <code>warning</code> and <code>info</code> themes follow the
+              new <code>--success</code>, <code>--warning</code> and <code>--info</code> tokens instead of
+              Bootstrap's palette. Add the tokens to a tokens file you wrote earlier.
+            </li>
+            <li>
+              <code>.rounded</code>, <code>.rounded-1</code> to <code>.rounded-9</code> and the side
+              variants map onto shadcn's <code>--bs-radius-*</code> scale, so they change size: at the
+              default radius, <code>rounded-3</code> goes from 0.25rem to 0.375rem. The bridge sets them
+              outside any layer, so they can't be overridden from an <code>@layer</code>.
+            </li>
+            <li>
+              Footer moved from <code>/docs/components/footer/</code> to{" "}
+              <a href="/docs/blocks/footer/"><code>/docs/blocks/footer/</code></a>. The old URL redirects.
+            </li>
+          </ul>
         </li>
       </ul>
 
@@ -110,30 +112,59 @@ const headings = [
           <code>{nextRelease}</code> (CSS plus React, Vue and Angular). They show as Built · unreleased
           on <a href="/docs/components/">Components</a> until that version publishes.
         </li>
+        <li>
+          <strong>New from Bootstrap 6.</strong> Close Button, Chip, List Group, Floating Label, Password
+          Strength, Stepper, Navbar, Nav Overflow and Scrollspy, each designed the shadcn way. Grid adds{" "}
+          <code>Container</code>, <code>Row</code> and <code>Col</code> (no CSS of its own), and Card
+          gains <code>CardSubtitle</code>, <code>CardText</code>, <code>CardImage</code>,{" "}
+          <code>CardImageOverlay</code> and <code>CardGroup</code>. Footer is a new page section.
+        </li>
+        <li>
+          <strong>Docs.</strong> Pages for every section of Bootstrap's docs (Customize, Layout, Content,
+          Forms, Utilities), an accessibility page, a plain HTML framework page, and a{" "}
+          <a href="/docs/bootstrap/">coverage page</a> that maps each Bootstrap page to ours.
+        </li>
+      </ul>
+
+      <h3 id="blocks">Blocks</h3>
+      <ul>
+        <li>
+          <strong>{blocks.length} blocks for React and Next.js</strong> (App Router): a dashboard,
+          sidebars, login and signup pages, ported from shadcn/ui. Each is a page plus its parts, with
+          live previews on <a href="/docs/blocks/">UI Blocks</a>. Vue, Angular and plain HTML versions
+          follow.
+        </li>
       </ul>
 
       <h3 id="fixes">Fixes</h3>
       <p>Changes to parts that are already in <code>{VERSION}</code>.</p>
       <ul>
         <li>
-          <strong>Checkbox and Switch (Vue).</strong> <code>default-checked</code> now sets the initial
-          state. Before, it was ignored.
+          <strong>Toast.</strong> A toast fired on submit no longer fades out with the dialog it was
+          fired from, and comes back when an open dialog is removed from the page.
         </li>
         <li>
-          <strong>Input and Textarea (Vue).</strong> A new <code>default-value</code> prop sets an initial
-          value without <code>v-model</code>. A plain <code>value</code> attribute was cleared on mount.
+          <strong>Scrollspy.</strong> It no longer reuses or disposes a Bootstrap instance it didn't
+          create, and warns when its container already spies another nav.
         </li>
         <li>
-          <strong>Switch (React).</strong> The file now starts with <code>"use client"</code>, so a Next.js
-          server component can import it.
+          <strong>Password Strength (Vue, Angular).</strong> Setting or unsetting <code>value</code> after
+          mount switches between a fixed level and the plugin's scoring, as React already did.
         </li>
         <li>
-          <strong>TypeScript.</strong> <code>import "shadcn-bootstrap"</code> now type-checks when{" "}
-          <code>noUncheckedSideEffectImports</code> is on, as in Vite's templates.
+          <strong>Radius utilities.</strong> Combined classes such as <code>rounded-top-3 rounded-start-0</code>{" "}
+          and <code>rounded-3 rounded-pill</code> resolve as in Bootstrap.
         </li>
         <li>
-          <strong>CSS bundle.</strong> <code>@charset</code> is now the first line of the unminified
-          bundle. It sat in the middle of the file, where browsers ignore it.
+          <strong>Select and Combobox.</strong> The placeholder stays visible once Bootstrap's script has
+          started: the HTML examples carry <code>data-bs-placeholder</code>.
+        </li>
+        <li>
+          <strong>Toggle.</strong> A pressed outline toggle keeps its <code>shadow-xs</code>, and the
+          prose blockquote rule has the same <code>:not([class])</code> filter as the others.
+        </li>
+        <li>
+          <strong>Images.</strong> The Open Graph, touch icon and logo images are smaller.
         </li>
       </ul>
     </>

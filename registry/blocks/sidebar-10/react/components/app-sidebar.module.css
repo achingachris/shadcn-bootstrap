@@ -1,0 +1,10 @@
+/* shadcn's border-r-0: no border between the column and the page. The sidebar draws it on its
+   inner element, so the class on <Sidebar> can't remove it with a utility. The mobile drawer
+   keeps its edge, as in shadcn. */
+@layer custom {
+  @media (width >= 768px) {
+    .borderless:global(.sidebar[data-variant]) > :global(.sidebar-inner) {
+      border-inline: 0;
+    }
+  }
+}

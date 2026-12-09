@@ -87,7 +87,6 @@
   ],
   "registryDependencies": [],
   "cssVars": [
-    "--foreground",
     "--muted",
     "--muted-foreground",
     "--accent",

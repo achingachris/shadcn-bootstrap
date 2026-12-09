@@ -1,0 +1,10 @@
+/* The column sits below the sticky site header (--header-height, set on the page), like shadcn's
+   top-(--header-height) h-[calc(100svh-var(--header-height))]. */
+@layer custom {
+  @media (width >= 768px) {
+    .root > :global(.sidebar-inner) {
+      top: var(--header-height);
+      max-height: calc(100svh - var(--header-height));
+    }
+  }
+}
