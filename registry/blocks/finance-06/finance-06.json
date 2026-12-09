@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "finance-06",
+  "type": "registry:block",
+  "title": "Payment methods",
+  "description": "Bank accounts and cards management with a selectable default method.",
+  "categories": ["finance"],
+  "registryDependencies": ["badge", "button", "label", "radio-group", "separator"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "560px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/finance/methods/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ai-06",
+  "type": "registry:block",
+  "title": "Model Selector",
+  "description": "Model and agent selector with capabilities.",
+  "categories": ["ai"],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "card",
+    "chip",
+    "grid",
+    "separator"
+  ],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/ai/models/page.tsx"
+    }
+  ]
+}

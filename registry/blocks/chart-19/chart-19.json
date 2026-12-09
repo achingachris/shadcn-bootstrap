@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-19",
+  "type": "registry:block",
+  "title": "Bubble Chart",
+  "description": "A bubble chart sized by a third measure.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "grid"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "680px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/charts/chart-19/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/charts/chart-19/page.module.css"
+    }
+  ]
+}

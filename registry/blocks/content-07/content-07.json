@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "content-07",
+  "type": "registry:block",
+  "title": "Resource downloads",
+  "description": "Resource downloads with file type, size, and version.",
+  "categories": ["content"],
+  "registryDependencies": ["badge", "button", "separator"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "600px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/content/downloads/page.tsx"
+    }
+  ]
+}

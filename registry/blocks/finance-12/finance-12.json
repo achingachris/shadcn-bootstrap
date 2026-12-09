@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "finance-12",
+  "type": "registry:block",
+  "title": "Subscription paywall",
+  "description": "Subscription paywall layered over locked premium content.",
+  "categories": ["finance"],
+  "registryDependencies": ["button", "card"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "460px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/finance/paywall/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/finance/paywall/page.module.css"
+    }
+  ]
+}

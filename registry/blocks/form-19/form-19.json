@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-19",
+  "type": "registry:block",
+  "title": "Date Picker Presets",
+  "description": "Date picker field with quick presets for common days.",
+  "categories": ["forms"],
+  "registryDependencies": ["button", "date-picker", "field"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "520px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/schedule/date/page.tsx"
+    }
+  ]
+}

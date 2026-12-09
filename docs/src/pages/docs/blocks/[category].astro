@@ -1,5 +1,5 @@
 ---
-// /docs/blocks/<category>/: every block of one category (sidebar, login, signup), and
+// /docs/blocks/<category>/: every block of one category (sidebar, auth, navigation), and
 // /docs/blocks/<name>/ for a component the docs list under UI Blocks (Footer), which gets the
 // component page.
 import DocsLayout from "../../../layouts/DocsLayout.astro";
@@ -7,12 +7,17 @@ import BlocksNav from "../../../components/BlocksNav.astro";
 import BlocksList from "../../../components/BlocksList.astro";
 import ComponentPage from "../components/[slug].astro";
 import { blockCategories, blocksIn, plannedIn } from "../../../lib/blocks";
+import { blockGroups, blockLeads } from "../../../lib/block-groups";
 import { blockParts, isReleased, type CatalogEntry } from "../../../lib/catalog";
 import { VERSION } from "../../../lib/build-info";
 
 export function getStaticPaths() {
+  // A category that is also a component (Footer) is the component page, which lists its blocks.
+  const partNames = new Set(blockParts.map((p) => p.name));
   return [
-    ...blockCategories.map((c) => ({ params: { category: c.name }, props: { title: c.title } })),
+    ...blockCategories
+      .filter((c) => !partNames.has(c.name))
+      .map((c) => ({ params: { category: c.name }, props: { title: c.title } })),
     ...blockParts.map((entry) => ({ params: { category: entry.name }, props: { title: entry.title, entry } })),
   ];
 }
@@ -24,10 +29,111 @@ const { title, entry } = Astro.props;
 const inCategory = entry ? [] : blocksIn(category!);
 const unreleased = inCategory.filter((b) => !isReleased({ status: "built", release: b.release } as never, VERSION));
 const leads: Record<string, string> = {
+  dashboard: "Operational dashboards: analytics overviews, KPI cards, activity streams, transactions, quotas, goals, team views, revenue, system health, and leaderboards.",
+  "app-shell": "Application shells, multi-pane layouts, settings, docs, editors, empty states, error pages, maintenance, offline mode, and status pages.",
+  data: "Data display blocks: tables, spreadsheets, pivots, lists, cards, trees, timelines, Kanban, calendars, roadmaps, maps, diffs, logs, terminals, JSON, and tags.",
   sidebar: "Sidebar layouts: grouped and collapsible navigation, submenus, icons only, floating and inset, on the right or on both sides.",
-  login: "Login pages: a card, two columns with a cover image, a muted background, email only.",
-  signup: "Signup pages: a card, two columns with a cover image, a muted background, social providers.",
+  nav: "Navigation for a product: navbars, sidebars, tabs, pagination, wayfinding, menus, and the small pieces around a page.",
+  auth: "Account and onboarding pages: login, signup, verification, SSO, passkeys, password recovery, and guided workspace setup.",
+  headers: "Page headers and heroes: a centered or split opening, a photograph, a film, an illustration, a form, a product shot, a code sample, a moving background, and the compact headers a product page uses.",
+  marketing: "Marketing sections: proof, features, pricing, calls to action, the company, events, writing, and contact.",
+  ...blockLeads,
 };
+const appShellGroups = category === "app-shell"
+  ? [
+      { title: "App layouts", id: "layouts", names: ["app-shell-01", "app-shell-02", "app-shell-03", "app-shell-04", "app-shell-05", "app-shell-06", "app-shell-07", "app-shell-08", "app-shell-09"] },
+      { title: "Empty states", id: "empty-states", names: ["app-shell-10", "app-shell-11", "app-shell-12", "app-shell-13"] },
+      { title: "System & status", id: "system", names: ["app-shell-14", "app-shell-15", "app-shell-16", "app-shell-17", "app-shell-18"] },
+    ].map((group) => ({
+      title: group.title,
+      id: group.id,
+      blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
+    }))
+  : null;
+const dashboardGroups = category === "dashboard"
+  ? [
+      { title: "Overviews & metrics", id: "overviews", names: ["dashboard-01", "dashboard-02", "dashboard-03", "dashboard-10", "dashboard-12"] },
+      { title: "Operations & streams", id: "operations", names: ["dashboard-04", "dashboard-05", "dashboard-08", "dashboard-09", "dashboard-13"] },
+      { title: "Planning & teams", id: "planning", names: ["dashboard-06", "dashboard-07", "dashboard-11", "dashboard-14"] },
+    ].map((group) => ({
+      title: group.title,
+      id: group.id,
+      blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
+    }))
+  : null;
+const dataGroups = category === "data"
+  ? [
+      { title: "Tables & grids", id: "tables", names: ["data-01", "data-02", "data-03", "data-04", "data-05", "data-06"] },
+      { title: "Lists, cards & trees", id: "lists", names: ["data-07", "data-08", "data-09", "data-10", "data-11", "data-12", "data-13"] },
+      { title: "Schedules & workflows", id: "schedules", names: ["data-14", "data-15", "data-16", "data-17", "data-18", "data-19", "data-20"] },
+      { title: "Maps & locations", id: "maps", names: ["data-21", "data-22"] },
+      { title: "Developer & metadata", id: "developer", names: ["data-23", "data-24", "data-25", "data-26", "data-27", "data-28", "data-29", "data-30"] },
+    ].map((group) => ({
+      title: group.title,
+      id: group.id,
+      blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
+    }))
+  : null;
+const navGroups = category === "nav"
+  ? [
+      { title: "Navbar", id: "navbar", names: ["nav-01", "nav-02", "nav-03", "nav-04", "nav-05", "nav-06", "nav-07"] },
+      { title: "Sidebar", id: "sidebar", names: ["nav-08", "nav-09", "nav-10", "nav-11"] },
+      { title: "Tabs", id: "tabs", names: ["nav-14", "nav-15", "nav-16", "nav-12"] },
+      { title: "Pagination", id: "pagination", names: ["nav-17", "nav-18", "nav-19"] },
+      { title: "Wayfinding", id: "wayfinding", names: ["nav-13", "nav-20", "nav-28", "nav-29"] },
+      { title: "Menus", id: "menus", names: ["nav-21", "nav-22", "nav-23", "nav-24", "nav-25"] },
+      { title: "Page chrome", id: "chrome", names: ["nav-26", "nav-27", "nav-30"] },
+    ].map((group) => ({
+      title: group.title,
+      id: group.id,
+      blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
+    }))
+  : null;
+const authGroups = category === "auth"
+  ? [
+      { title: "Login", id: "login", blocks: inCategory.filter((b) => b.name.startsWith("login-")) },
+      { title: "Signup", id: "signup", blocks: inCategory.filter((b) => b.name.startsWith("signup-")) },
+      { title: "Verification & access", id: "verification", blocks: inCategory.filter((b) => b.name.startsWith("auth-")) },
+      { title: "Reset password", id: "reset-password", blocks: inCategory.filter((b) => b.name.startsWith("reset-password")) },
+      { title: "Forgot password", id: "forgot-password", blocks: inCategory.filter((b) => b.name.startsWith("forgot-password")) },
+      { title: "Onboarding", id: "onboarding", blocks: inCategory.filter((b) => b.name.startsWith("onboarding-")) },
+    ]
+  : null;
+const headerGroups = category === "headers"
+  ? [
+      { title: "Hero", id: "hero", names: ["header-01", "header-02", "header-03", "header-04", "header-05", "header-06", "header-07", "header-08", "header-09", "header-10", "header-17"] },
+      { title: "Page header", id: "page-header", names: ["header-11", "header-12", "header-13", "header-14"] },
+      { title: "Sections", id: "sections", names: ["header-15", "header-16"] },
+    ].map((group) => ({
+      title: group.title,
+      id: group.id,
+      blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
+    }))
+  : null;
+const marketingGroups = category === "marketing"
+  ? [
+      { title: "Proof", id: "proof", names: ["marketing-01", "marketing-02", "marketing-03", "marketing-04", "marketing-05", "marketing-06", "marketing-07", "marketing-08"] },
+      { title: "Features", id: "features", names: ["marketing-09", "marketing-10", "marketing-11", "marketing-12", "marketing-13", "marketing-14", "marketing-15", "marketing-16", "marketing-17", "marketing-18"] },
+      { title: "Pricing", id: "pricing", names: ["marketing-19", "marketing-20", "marketing-21", "marketing-22", "marketing-23"] },
+      { title: "Calls to action", id: "cta", names: ["marketing-24", "marketing-25", "marketing-26", "marketing-27", "marketing-28", "marketing-29", "marketing-30", "marketing-31", "marketing-32", "marketing-33"] },
+      { title: "Company", id: "company", names: ["marketing-34", "marketing-35", "marketing-36", "marketing-37", "marketing-38", "marketing-39", "marketing-40", "marketing-41", "marketing-42"] },
+      { title: "Events", id: "events", names: ["marketing-43", "marketing-44", "marketing-45", "marketing-46", "marketing-47", "marketing-48", "marketing-49"] },
+      { title: "Writing", id: "writing", names: ["marketing-50", "marketing-51", "marketing-52", "marketing-53"] },
+      { title: "Contact", id: "contact", names: ["marketing-54", "marketing-55", "marketing-56", "marketing-57"] },
+    ].map((group) => ({
+      title: group.title,
+      id: group.id,
+      blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
+    }))
+  : null;
+// The newer categories keep their sections in lib/block-groups.ts.
+const listedGroups = blockGroups[category!]?.map((group) => ({
+  title: group.title,
+  id: group.id,
+  blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
+}));
+const groups = (appShellGroups ?? dashboardGroups ?? dataGroups ?? authGroups ?? navGroups ?? headerGroups ?? marketingGroups ?? listedGroups)
+  ?.filter((group) => group.blocks.length > 0);
 ---
 {entry ? (
   <ComponentPage entry={entry} />
@@ -42,6 +148,15 @@ const leads: Record<string, string> = {
         </div>
       </div>
     )}
-    <BlocksList blocks={blocksIn(category)} planned={plannedIn(category)} />
+    {groups ? (
+      groups.map((group) => (
+        <section class="blocks-group" id={group.id}>
+          <h2>{group.title}</h2>
+          <BlocksList blocks={group.blocks} />
+        </section>
+      ))
+    ) : (
+      <BlocksList blocks={blocksIn(category)} planned={plannedIn(category)} />
+    )}
   </DocsLayout>
 )}

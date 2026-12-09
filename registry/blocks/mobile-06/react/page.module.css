@@ -1,0 +1,58 @@
+@layer custom {
+  .frame {
+    width: 100%;
+    max-width: 375px;
+    height: 720px;
+    margin-inline: auto;
+    border: 1px solid var(--border);
+    border-radius: 1.75rem;
+    overflow: hidden;
+    position: relative;
+    background: var(--background);
+  }
+
+  .splash {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+    background: var(--foreground);
+    color: var(--background);
+    z-index: 2;
+    transition: opacity 280ms ease, visibility 280ms ease;
+  }
+
+  .splashHidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .mark {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 1rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid color-mix(in oklab, var(--background) 35%, transparent);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+
+  .app {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .splash {
+      transition: none;
+    }
+  }
+}

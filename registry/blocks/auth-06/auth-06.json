@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "auth-06",
+  "type": "registry:block",
+  "title": "Auth 06",
+  "description": "Enterprise SSO and SAML sign-in with company domain detection.",
+  "categories": [
+    "authentication"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "field",
+    "grid",
+    "input"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "620px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/sso/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/sso/page.module.css"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+@layer custom {
+  .preview {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    transition: transform 180ms ease, filter 180ms ease;
+  }
+
+  .previewMotionOff {
+    transition: none;
+  }
+
+  .previewContrast {
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  .previewContrast :is(h2, p) {
+    color: inherit;
+  }
+}

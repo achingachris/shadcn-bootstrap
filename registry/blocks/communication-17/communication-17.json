@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-17",
+  "type": "registry:block",
+  "title": "Followers Lists",
+  "description": "Followers and following lists with follow buttons.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "input",
+    "tabs"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/followers/page.tsx"
+    }
+  ]
+}

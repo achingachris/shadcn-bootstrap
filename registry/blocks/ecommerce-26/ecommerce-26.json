@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-26",
+  "type": "registry:block",
+  "title": "Shipment tracker",
+  "description": "Shipment tracker with a progress timeline.",
+  "categories": ["ecommerce"],
+  "registryDependencies": ["badge", "stepper"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "540px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/account/orders/[id]/tracking/page.tsx"
+    }
+  ]
+}

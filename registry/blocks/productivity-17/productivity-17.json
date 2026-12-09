@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-17",
+  "type": "registry:block",
+  "title": "Incident page",
+  "description": "An incident page with impact summary, a timeline, and status updates.",
+  "categories": ["productivity"],
+  "registryDependencies": ["badge", "button", "field", "grid", "textarea"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/incident/page.tsx"
+    }
+  ]
+}

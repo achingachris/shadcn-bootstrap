@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "auth-01",
+  "type": "registry:block",
+  "title": "Auth 01",
+  "description": "Sign-in with social providers and an email link fallback.",
+  "categories": [
+    "authentication"
+  ],
+  "registryDependencies": [
+    "button",
+    "field",
+    "grid",
+    "input"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "720px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/login/social/page.tsx"
+    }
+  ]
+}

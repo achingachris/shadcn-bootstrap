@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "footer-03",
+  "type": "registry:block",
+  "title": "Footer 03",
+  "description": "The name, one row of links, and the year.",
+  "categories": [
+    "footer"
+  ],
+  "registryDependencies": [
+    "footer"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "280px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    },
+    {
+      "path": "react/components/site-footer.tsx",
+      "type": "component",
+      "framework": "react"
+    }
+  ]
+}

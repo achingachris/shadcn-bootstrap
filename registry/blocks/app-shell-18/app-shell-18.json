@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "app-shell-18",
+  "type": "registry:block",
+  "title": "App Shell 18",
+  "description": "A public status page with 30-day uptime bars, component statuses, and incident history.",
+  "categories": [
+    "app-shell"
+  ],
+  "registryDependencies": [
+    "badge"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "680px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/status/page.tsx"
+    }
+  ]
+}

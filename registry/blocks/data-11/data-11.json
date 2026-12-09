@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-11",
+  "type": "registry:block",
+  "title": "Data 11",
+  "description": "A horizontal card list with search, sort selector, event metrics, and configure actions.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "badge",
+    "input",
+    "input-group",
+    "native-select"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "540px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/card-list/page.tsx"
+    }
+  ]
+}

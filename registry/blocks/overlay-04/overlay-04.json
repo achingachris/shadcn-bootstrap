@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-04",
+  "type": "registry:block",
+  "title": "Full-screen dialog",
+  "description": "Full-screen dialog with a sticky header and sticky footer around a long form.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "dialog", "field", "grid", "input", "textarea"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/fullscreen-dialog/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/overlays/fullscreen-dialog/page.module.css"
+    }
+  ]
+}

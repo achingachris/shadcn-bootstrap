@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-19",
+  "type": "registry:block",
+  "title": "Data 19",
+  "description": "A horizontal Gantt roadmap with half-year zoom controls and milestone status bars.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "520px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/gantt/page.tsx"
+    }
+  ]
+}

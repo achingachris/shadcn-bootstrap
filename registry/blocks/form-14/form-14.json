@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-14",
+  "type": "registry:block",
+  "title": "File Upload",
+  "description": "Dropzone upload with a progress list for each file.",
+  "categories": ["forms"],
+  "registryDependencies": ["button", "progress"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "500px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/uploads/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/uploads/page.module.css"
+    }
+  ]
+}

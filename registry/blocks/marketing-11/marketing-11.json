@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-11",
+  "type": "registry:block",
+  "title": "Marketing 11",
+  "description": "Text and a picture, swapping sides as the page goes down.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [
+    "grid",
+    "image"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "1360px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

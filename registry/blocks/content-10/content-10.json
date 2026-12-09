@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "content-10",
+  "type": "registry:block",
+  "title": "Before and after slider",
+  "description": "A before and after image slider.",
+  "categories": [
+    "content"
+  ],
+  "registryDependencies": [
+    "image"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "720px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/content/before-after/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/content/before-after/page.module.css"
+    }
+  ]
+}

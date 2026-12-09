@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-06",
+  "type": "registry:block",
+  "title": "Data 06",
+  "description": "A specification comparison table with a differences-only toggle.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "switch",
+    "table"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "460px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/comparison/page.tsx"
+    }
+  ]
+}

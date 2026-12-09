@@ -1,0 +1,40 @@
+@layer custom {
+  .hoverSwap {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hoverSwap img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: opacity 200ms ease;
+  }
+
+  .hoverSwap .primary,
+  .hoverSwap .alt {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hoverSwap .alt {
+    opacity: 0;
+  }
+
+  .hoverSwap:hover .primary,
+  .hoverSwap:focus-within .primary {
+    opacity: 0;
+  }
+
+  .hoverSwap:hover .alt,
+  .hoverSwap:focus-within .alt {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hoverSwap img {
+      transition: none;
+    }
+  }
+}

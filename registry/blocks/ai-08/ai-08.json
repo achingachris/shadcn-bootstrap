@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ai-08",
+  "type": "registry:block",
+  "title": "Inline Suggestion",
+  "description": "Inline AI suggestion with accept and dismiss.",
+  "categories": ["ai"],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "textarea"
+  ],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "560px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/ai/inline-suggest/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/ai/inline-suggest/page.module.css"
+    }
+  ]
+}

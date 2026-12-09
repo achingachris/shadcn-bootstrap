@@ -117,6 +117,10 @@ Amber is too light to read on white, so `fg-warning` darkens `--warning` toward 
 
 Add `fg-opacity-10` to `fg-opacity-100` to fade a text color, like Tailwind's `/50` modifier: `fg-danger fg-opacity-50` is `text-destructive/50`. The opacity class fades the color a `fg-*` class set, so it needs one: `.theme-danger` alone gives it nothing to fade. The same goes for `bg-opacity-*` with `bg-*` and `border-opacity-*` with `border-*`.
 
+A `fg-*` class is a single class, so a more specific selector in your CSS or a component's can beat it. When that happens, put the class on a wrapping element instead and let the color inherit.
+
+Color alone doesn't reach screen readers, and some people can't tell the colors apart. Say it in the text too ("2 invoices are overdue", not a red number), or add a `.visually-hidden` label, as in [Accessibility](/docs/accessibility/).
+
 <UtilityTable match="^fg-" tailwind={fgTw} limit={14} />
 
 ## Background
@@ -141,7 +145,7 @@ Add `fg-opacity-10` to `fg-opacity-100` to fade a text color, like Tailwind's `/
 
 Watch two names. `bg-accent` is Bootstrap's indigo accent color; shadcn's `bg-accent` is `bg-3`. And `bg-muted-*` is Bootstrap's muted fill of a theme color; shadcn's `bg-muted` is `bg-2`.
 
-`bg-opacity-10` to `bg-opacity-100` fade a background (`bg-primary bg-opacity-50` is `bg-primary/50`), and `bg-gradient` lays a light gradient over any fill. There's no utility for `--card`, `--popover` or `--sidebar`: use the component, or `style="background: var(--card)"`.
+`bg-opacity-10` to `bg-opacity-100` fade a background (`bg-primary bg-opacity-50` is `bg-primary/50`), the subtle and muted fills included: `bg-muted-success bg-opacity-40`. `bg-gradient` lays a light gradient over any fill; in your own CSS, the same gradient is `background-image: var(--bs-gradient)`. There's no utility for `--card`, `--popover` or `--sidebar`: use the component, or `style="background: var(--card)"`.
 
 <UtilityTable match="^bg-" tailwind={bgTw} limit={14} />
 
@@ -159,7 +163,37 @@ The `color-scheme-*` utilities set only the CSS `color-scheme` property, which t
 | `color-scheme-dark` | `color-scheme: dark` | One native control that must stay dark |
 | `color-scheme-auto` | `color-scheme: light dark` | An element that follows the system, whatever the page theme |
 
-Every shadcn token is a `light-dark()` pair, and `light-dark()` reads `color-scheme`. So these classes also flip the tokens inside the element, while the background behind it doesn't change. Use `data-bs-theme` to switch a whole subtree and keep the utilities for native parts. [Dark mode](/docs/dark-mode/) has the full setup.
+Put the class on the element itself (the `<input>`, the `<iframe>`), not on a wrapper. Every shadcn token is a `light-dark()` pair, and `light-dark()` reads `color-scheme`. So these classes also flip the tokens inside the element, while the background behind it doesn't change. Use `data-bs-theme` to switch a whole subtree and keep the utilities for native parts. [Dark mode](/docs/dark-mode/) has the full setup.
+
+An embedded page can't see your `data-bs-theme`: it follows the system. Bootstrap's Reboot already gives every `<iframe>` `color-scheme: light dark`, which keeps the embed's background transparent instead of an opaque white or black box. Add `color-scheme-light` only to an embed that has no dark mode.
+
+CSS also has `normal` and `only light`. Bootstrap leaves them out because they misbehave on iframes; if you need them, add them to the `color-scheme` utility in a [Sass build](/docs/customize/sass/), restating the three defaults:
+
+export const schemeScss = `@use "bootstrap/scss/bootstrap" with (
+  $utilities: (
+    "color-scheme": (
+      property: color-scheme,
+      class: color-scheme,
+      values: (
+        light: light,
+        dark: dark,
+        auto: light dark,
+        normal: normal,
+        only-light: only light
+      )
+    )
+  )
+);`;
+
+<Example
+  code={schemeScss}
+  lang="scss"
+  label="scss/bootstrap.scss"
+  title="Adds color-scheme-normal and color-scheme-only-light"
+  preview={`<div class="d-flex flex-wrap gap-3"><input class="form-control" type="date" style="width: 11rem; color-scheme: normal" aria-label="color-scheme-normal"><input class="form-control" type="date" style="width: 11rem; color-scheme: only light" aria-label="color-scheme-only-light"></div>`}
+  caption="The preview sets the two values inline, since this site loads Bootstrap's stock CSS."
+  minHeight="6rem"
+/>
 
 ## Theme
 
@@ -178,6 +212,17 @@ Every shadcn token is a `light-dark()` pair, and `light-dark()` reads `color-sch
 | `theme-muted` | Stronger background, emphasized text |
 | `theme-border` | A 1px border in the color |
 | `theme-reset` | Drops an inherited theme color |
+
+A theme color is inherited, so set it once on a container and the components inside take it. `theme-reset` on one of them drops it again, back to the component's own colors:
+
+export const containerDemo = `<div class="theme-danger d-flex flex-wrap align-items-center gap-2">
+  <span class="badge theme-contrast">Contrast</span>
+  <span class="badge theme-subtle">Subtle</span>
+  <span class="badge theme-muted">Muted</span>
+  <span class="badge theme-reset">Reset</span>
+</div>`;
+
+<Example title="One theme color for a group" code={containerDemo} frameworks minHeight="6rem" />
 
 For `theme-primary` and `theme-secondary`, the subtle and muted fills are shadcn's neutral `--muted` and `--accent`, because shadcn has no tinted primary surface. To change what a theme color looks like, override its tokens; see [Colors](/docs/customize/colors/).
 

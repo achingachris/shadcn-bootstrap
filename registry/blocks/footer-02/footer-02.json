@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "footer-02",
+  "type": "registry:block",
+  "title": "Footer 02",
+  "description": "A site footer that floats inset from the page edges.",
+  "categories": ["footer"],
+  "registryDependencies": ["footer"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "820px" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" },
+    { "path": "react/components/site-footer.tsx", "type": "component", "framework": "react" },
+    { "path": "html/footer-02.html", "type": "page", "framework": "html", "target": "index.html" }
+  ]
+}

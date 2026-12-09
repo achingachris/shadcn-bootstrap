@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-08",
+  "type": "registry:block",
+  "title": "Mentions Picker",
+  "description": "Mentions in a composer with a people picker.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "field",
+    "textarea"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "560px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/mentions/page.tsx"
+    }
+  ]
+}

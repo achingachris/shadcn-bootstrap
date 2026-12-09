@@ -76,7 +76,7 @@ export const bootstrapPages: BootstrapPage[] = [
 
   p("Content", "Reboot", "content/reboot", "page", "/docs/content/reboot/"),
   c("Content", "Typography", "content/typography", "typography"),
-  p("Content", "Images", "content/images", "page", "/docs/content/images/"),
+  c("Content", "Images", "content/images", "image"),
   c("Content", "Tables", "content/tables", "table"),
   c("Content", "Prose", "content/prose", "typography"),
 
@@ -217,7 +217,7 @@ export const layoutNav = [
 
 export const contentNav = [
   { title: "Reboot", href: "/docs/content/reboot/" },
-  { title: "Images", href: "/docs/content/images/" },
+  { title: "Images", href: "/docs/components/image/" },
 ];
 
 /**

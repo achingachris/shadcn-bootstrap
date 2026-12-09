@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "header-12",
+  "type": "registry:block",
+  "title": "Header 12",
+  "description": "A page header with tabs.",
+  "categories": [
+    "headers"
+  ],
+  "registryDependencies": [
+    "button",
+    "tabs"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "480px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

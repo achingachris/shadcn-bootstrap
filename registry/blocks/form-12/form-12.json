@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-12",
+  "type": "registry:block",
+  "title": "Faceted Filters",
+  "description": "Sidebar facets with counts and a filtered results list.",
+  "categories": ["forms"],
+  "registryDependencies": ["badge", "button", "checkbox", "field", "grid"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "820px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/catalog/page.tsx"
+    }
+  ]
+}

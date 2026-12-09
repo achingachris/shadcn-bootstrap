@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "dashboard-10",
+  "type": "registry:block",
+  "title": "Dashboard 10",
+  "description": "A welcome greeting card paired with an interactive daily focus checklist.",
+  "categories": [
+    "dashboard"
+  ],
+  "registryDependencies": [
+    "button",
+    "checkbox",
+    "grid"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "400px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/dashboard/welcome/page.tsx"
+    }
+  ]
+}

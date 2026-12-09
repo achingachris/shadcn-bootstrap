@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-07",
+  "type": "registry:block",
+  "title": "Stacked Bar Filter",
+  "description": "A stacked bar chart with a legend that filters series.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart",
+    "grid"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/charts/chart-07/page.tsx"
+    }
+  ]
+}

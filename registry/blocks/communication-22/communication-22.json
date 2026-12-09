@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-22",
+  "type": "registry:block",
+  "title": "Share Invite",
+  "description": "Share and invite modal with a link and people.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "checkbox",
+    "dialog",
+    "field",
+    "input"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "560px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/share/page.tsx"
+    }
+  ]
+}

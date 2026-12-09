@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "app-shell-06",
+  "type": "registry:block",
+  "title": "App Shell 06",
+  "description": "A settings layout with vertical side tabs and section forms.",
+  "categories": [
+    "app-shell"
+  ],
+  "registryDependencies": [
+    "button",
+    "field",
+    "input",
+    "switch",
+    "tabs"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "620px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/shell/settings/page.tsx"
+    }
+  ]
+}

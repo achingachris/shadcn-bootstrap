@@ -1,0 +1,17 @@
+@layer custom {
+  .locked {
+    filter: blur(5px);
+    user-select: none;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .locked {
+      filter: blur(3px);
+    }
+  }
+
+  .scrim {
+    background: color-mix(in oklch, var(--background) 72%, transparent);
+  }
+}

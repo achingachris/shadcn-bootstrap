@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "app-shell-08",
+  "type": "registry:block",
+  "title": "App Shell 08",
+  "description": "A distraction-free full-screen editor layout with live word count and preview toggle.",
+  "categories": [
+    "app-shell"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "input",
+    "textarea"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "600px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/shell/editor/page.tsx"
+    }
+  ]
+}

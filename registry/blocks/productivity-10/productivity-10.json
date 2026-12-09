@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-10",
+  "type": "registry:block",
+  "title": "Notes app",
+  "description": "A notes app with a list, an editor, and tags.",
+  "categories": ["productivity"],
+  "registryDependencies": ["badge", "button", "chip", "grid", "input", "input-group", "textarea"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "540px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/notes/page.tsx"
+    }
+  ]
+}

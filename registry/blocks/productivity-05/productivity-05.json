@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-05",
+  "type": "registry:block",
+  "title": "Weekly timesheet",
+  "description": "A weekly timesheet grid with day totals and a submit action.",
+  "categories": ["productivity"],
+  "registryDependencies": ["badge", "button", "input", "table"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "620px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/timesheet/page.tsx"
+    }
+  ]
+}

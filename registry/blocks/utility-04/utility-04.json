@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "utility-04",
+  "type": "registry:block",
+  "title": "Utility 04",
+  "description": "A region, language, and currency selector.",
+  "categories": ["utility"],
+  "registryDependencies": ["button", "field", "native-select"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/utility/locale/page.tsx"
+    }
+  ]
+}

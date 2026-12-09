@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "finance-14",
+  "type": "registry:block",
+  "title": "Payment result",
+  "description": "Payment success and failure states with a retry path.",
+  "categories": ["finance"],
+  "registryDependencies": ["alert", "button"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/finance/payment-result/page.tsx"
+    }
+  ]
+}

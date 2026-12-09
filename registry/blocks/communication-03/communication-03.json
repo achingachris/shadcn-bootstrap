@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-03",
+  "type": "registry:block",
+  "title": "Typing Presence",
+  "description": "Typing indicator and presence states for a conversation.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "separator"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "560px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/presence/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/communication/presence/page.module.css"
+    }
+  ]
+}

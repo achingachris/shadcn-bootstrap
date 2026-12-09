@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-14",
+  "type": "registry:block",
+  "title": "Spend Treemap",
+  "description": "A treemap of spend by category.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "grid"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/charts/chart-14/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/charts/chart-14/page.module.css"
+    }
+  ]
+}

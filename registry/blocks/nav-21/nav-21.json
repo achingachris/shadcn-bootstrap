@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "nav-21",
+  "type": "registry:block",
+  "title": "Nav 21",
+  "description": "A command palette.",
+  "categories": ["nav"],
+  "registryDependencies": ["button", "command", "dialog", "kbd"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "520px" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" },
+    { "path": "react/components/command-menu.tsx", "type": "component", "framework": "react" }
+  ]
+}

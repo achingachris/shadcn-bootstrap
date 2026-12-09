@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-20",
+  "type": "registry:block",
+  "title": "NPS prompt",
+  "description": "NPS prompt with a score and a follow-up question on an app shell backdrop.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "card", "field", "textarea"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/nps/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/overlays/nps/page.module.css"
+    }
+  ]
+}

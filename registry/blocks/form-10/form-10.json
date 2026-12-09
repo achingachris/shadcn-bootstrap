@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-10",
+  "type": "registry:block",
+  "title": "Search Bar",
+  "description": "Search with a scope select and a list of recent queries.",
+  "categories": ["forms"],
+  "registryDependencies": ["button", "input", "input-group", "select"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "520px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/search/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-15",
+  "type": "registry:block",
+  "title": "Settings 15",
+  "description": "Feature flags with environments and rollout percentage.",
+  "categories": ["settings"],
+  "registryDependencies": ["badge", "button", "field", "slider", "switch", "table"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/flags/page.tsx"
+    }
+  ]
+}

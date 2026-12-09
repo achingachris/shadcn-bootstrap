@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-15",
+  "type": "registry:block",
+  "title": "Avatar Upload",
+  "description": "Avatar upload with crop frame, zoom slider, and live preview.",
+  "categories": [
+    "forms"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "field",
+    "image",
+    "slider"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "720px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/avatar/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/settings/avatar/page.module.css"
+    }
+  ]
+}

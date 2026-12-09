@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-14",
+  "type": "registry:block",
+  "title": "Settings 14",
+  "description": "Integrations and connected apps with connect and manage.",
+  "categories": ["settings"],
+  "registryDependencies": ["badge", "button", "grid"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/integrations/page.tsx"
+    }
+  ]
+}

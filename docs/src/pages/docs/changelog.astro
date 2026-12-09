@@ -7,7 +7,7 @@ import { changelogEntries } from "../../lib/changelog";
 
 const publishedVersions = new Set(changelogEntries.map((e) => e.version));
 const pendingComponents = builtComponents.filter((c) => !isReleased(c, VERSION));
-/** Earliest semver those pending components are marked for (today: 0.0.5). */
+/** Earliest semver those pending components are marked for (today: 0.0.6). */
 const nextRelease =
   pendingComponents
     .map((c) => c.release)
@@ -15,15 +15,15 @@ const nextRelease =
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))[0] ?? null;
 /** Draft notes stay under Unreleased until that version appears in CHANGELOG.md. */
 const showUnreleased = Boolean(nextRelease) && !publishedVersions.has(nextRelease!);
+const pendingBlocks = blocks.filter((b) => !isReleased({ status: "built", release: b.release } as never, VERSION));
 
 const headings = [
   ...(showUnreleased
     ? [
         { depth: 2, slug: "unreleased", text: "Unreleased" },
-        { depth: 3, slug: "breaking-changes", text: "Breaking changes" },
         { depth: 3, slug: "components", text: "Components" },
         { depth: 3, slug: "blocks", text: "Blocks" },
-        { depth: 3, slug: "fixes", text: "Fixes" },
+        { depth: 3, slug: "docs-changes", text: "Docs" },
       ]
     : []),
   ...changelogEntries.map((e) => ({ depth: 2, slug: e.version, text: e.version })),
@@ -52,119 +52,60 @@ const headings = [
         release-please writes that version below and this section goes away.
       </p>
 
-      <h3 id="breaking-changes">Breaking changes</h3>
-      <p>Three changes need an edit in a project that upgrades. Everything else here is additive.</p>
-      <ul>
-        <li>
-          <strong>Font tokens.</strong> <code>--font-sans</code> and <code>--font-mono</code> are now
-          tokens, written by <code>tokens.css</code> and the theme files, and the bridge only maps them
-          onto Bootstrap's font variables. If you load <code>bridge.css</code> with a tokens file you
-          wrote earlier, the fonts fall back to the system fonts until you copy the two tokens in from
-          the new <code>tokens.css</code>. Projects on the bundle are not affected. The{" "}
-          <a href="/themes/">theme generator</a> also takes a Google Fonts family, custom base and accent
-          colors and any radius up to 1.5rem.
-        </li>
-        <li>
-          <strong>Charts.</strong> Every shadcn chart type is drawn in CSS (area, bar, line, pie, radar,
-          radial and tooltips; 70 charts in the <a href="/docs/charts/area/">galleries</a>). The bar chart
-          demo classes from 0.0.4 are gone: <code>.chart-bar-col</code>, <code>.chart-bar-group</code>,{" "}
-          <code>.chart-bar-label</code> and <code>--chart-bar-height</code>. A bar is now a{" "}
-          <code>.chart-bar</code> with <code>--chart-value</code>, inside a <code>.chart-point</code> of{" "}
-          <code>.chart-bars</code>. Rewrite any bar chart markup you copied.
-        </li>
-        <li>
-          <strong>Bootstrap 6 coverage.</strong> Card, the status themes and the radius utilities changed:
-          <ul>
-            <li>
-              <code>.card</code> has no padding or gap of its own. Padding and gap utilities on a Card
-              (<code>py-*</code>, <code>gap-*</code>) no longer replace its spacing: set{" "}
-              <code>--sb-card-spacing</code> or use <code>size="sm"</code> (<code>.card-sm</code>).
-            </li>
-            <li>
-              A <code>.card-header</code> without a <code>.card-title</code> or{" "}
-              <code>.card-description</code> is now a filled cap with a rule, and so is the{" "}
-              <code>.card-footer</code> of a card without such a header. Cards composed the shadcn/ui way
-              look as before.
-            </li>
-            <li>
-              The <code>success</code>, <code>warning</code> and <code>info</code> themes follow the
-              new <code>--success</code>, <code>--warning</code> and <code>--info</code> tokens instead of
-              Bootstrap's palette. Add the tokens to a tokens file you wrote earlier.
-            </li>
-            <li>
-              <code>.rounded</code>, <code>.rounded-1</code> to <code>.rounded-9</code> and the side
-              variants map onto shadcn's <code>--bs-radius-*</code> scale, so they change size: at the
-              default radius, <code>rounded-3</code> goes from 0.25rem to 0.375rem. The bridge sets them
-              outside any layer, so they can't be overridden from an <code>@layer</code>.
-            </li>
-            <li>
-              Footer moved from <code>/docs/components/footer/</code> to{" "}
-              <a href="/docs/blocks/footer/"><code>/docs/blocks/footer/</code></a>. The old URL redirects.
-            </li>
-          </ul>
-        </li>
-      </ul>
+      <p>Nothing here needs an edit in a project that upgrades: every change is additive.</p>
 
       <h3 id="components">Components</h3>
       <ul>
         <li>
-          <strong>{pendingComponents.length}</strong> built components are marked for{" "}
-          <code>{nextRelease}</code> (CSS plus React, Vue and Angular). They show as Built · unreleased
-          on <a href="/docs/components/">Components</a> until that version publishes.
+          <strong>Image.</strong> Bootstrap 6's <code>.img-fluid</code>, <code>.img-thumbnail</code>,{" "}
+          <code>.figure</code> and <code>.figure-caption</code> as a component for React, Vue and Angular:{" "}
+          <code>Image</code>, <code>Figure</code>, <code>FigureCaption</code> and <code>Picture</code>. In
+          Next.js, pass <code>next/image</code> through <code>asChild</code> (see the{" "}
+          <a href="/docs/frameworks/next/">Next.js guide</a>). A round thumbnail (
+          <code>img-thumbnail rounded-circle</code>) gets a full circle and a thinner frame.
         </li>
         <li>
-          <strong>New from Bootstrap 6.</strong> Close Button, Chip, List Group, Floating Label, Password
-          Strength, Stepper, Navbar, Nav Overflow and Scrollspy, each designed the shadcn way. Grid adds{" "}
-          <code>Container</code>, <code>Row</code> and <code>Col</code> (no CSS of its own), and Card
-          gains <code>CardSubtitle</code>, <code>CardText</code>, <code>CardImage</code>,{" "}
-          <code>CardImageOverlay</code> and <code>CardGroup</code>. Footer is a new page section.
-        </li>
-        <li>
-          <strong>Docs.</strong> Pages for every section of Bootstrap's docs (Customize, Layout, Content,
-          Forms, Utilities), an accessibility page, a plain HTML framework page, and a{" "}
-          <a href="/docs/bootstrap/">coverage page</a> that maps each Bootstrap page to ours.
+          <strong>Navbar and Footer.</strong> <code>.navbar-floating</code> and{" "}
+          <code>.footer-floating</code> inset the bar from the page edges with a border, radius and
+          shadow, and keep it stuck to the top or bottom of the page.
         </li>
       </ul>
 
       <h3 id="blocks">Blocks</h3>
       <ul>
         <li>
-          <strong>{blocks.length} blocks for React and Next.js</strong> (App Router): a dashboard,
-          sidebars, login and signup pages, ported from shadcn/ui. Each is a page plus its parts, with
-          live previews on <a href="/docs/blocks/">UI Blocks</a>. Vue, Angular and plain HTML versions
-          follow.
+          <strong>{pendingBlocks.length} new blocks for React and Next.js</strong>, in every category on{" "}
+          <a href="/docs/blocks/">UI Blocks</a>: navigation, headers, marketing, footers, auth, app
+          shells, data display, charts, forms, settings, ecommerce, finance, communication, AI,
+          productivity, overlays, content, mobile and utility. Six of them (two navbars, two footers, and
+          the forgot and reset password pages) also come as plain HTML.
+        </li>
+        <li>
+          <strong>Images in blocks</strong> go through the Image component, so blocks that show one list{" "}
+          <code>image</code> in <code>registryDependencies</code>. That includes login-04 and signup-04
+          from <code>{VERSION}</code>: copy <code>image</code> when you update them.
         </li>
       </ul>
 
-      <h3 id="fixes">Fixes</h3>
-      <p>Changes to parts that are already in <code>{VERSION}</code>.</p>
+      <h3 id="docs-changes">Docs</h3>
       <ul>
         <li>
-          <strong>Toast.</strong> A toast fired on submit no longer fades out with the dialog it was
-          fired from, and comes back when an open dialog is removed from the page.
+          <strong>Customize.</strong> Which Sass token overrides survive our CSS and which theme colors
+          must stay (<a href="/docs/customize/sass/">Sass</a>), text and background pairings
+          (<a href="/docs/customize/colors/">Colors</a>), custom color modes on a subtree
+          (<a href="/docs/dark-mode/">Dark mode</a>), your own component on the theme tokens
+          (<a href="/docs/customize/components/">Components</a>) and a Content Security Policy note
+          (<a href="/docs/customize/optimize/">Optimize</a>). The{" "}
+          <a href="/docs/utilities/color/">Color utilities</a> page covers opacity on subtle fills,
+          color scheme and theme colors set on a container.
         </li>
         <li>
-          <strong>Scrollspy.</strong> It no longer reuses or disposes a Bootstrap instance it didn't
-          create, and warns when its container already spies another nav.
+          <strong>Mode toggle.</strong> The toggle in the framework guides and skills offers Light, Dark
+          and System. System removes <code>data-bs-theme</code> and the saved choice.
         </li>
         <li>
-          <strong>Password Strength (Vue, Angular).</strong> Setting or unsetting <code>value</code> after
-          mount switches between a fixed level and the plugin's scoring, as React already did.
-        </li>
-        <li>
-          <strong>Radius utilities.</strong> Combined classes such as <code>rounded-top-3 rounded-start-0</code>{" "}
-          and <code>rounded-3 rounded-pill</code> resolve as in Bootstrap.
-        </li>
-        <li>
-          <strong>Select and Combobox.</strong> The placeholder stays visible once Bootstrap's script has
-          started: the HTML examples carry <code>data-bs-placeholder</code>.
-        </li>
-        <li>
-          <strong>Toggle.</strong> A pressed outline toggle keeps its <code>shadow-xs</code>, and the
-          prose blockquote rule has the same <code>:not([class])</code> filter as the others.
-        </li>
-        <li>
-          <strong>Images.</strong> The Open Graph, touch icon and logo images are smaller.
+          <strong>Navigation.</strong> The docs sidebar collapses, keeps one section open at a time and
+          opens the current page's section on load.
         </li>
       </ul>
     </>

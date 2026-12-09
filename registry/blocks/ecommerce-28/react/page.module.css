@@ -1,0 +1,13 @@
+@layer custom {
+  @media print {
+    .noPrint {
+      display: none !important;
+    }
+
+    .receipt {
+      border: 0 !important;
+      padding: 0 !important;
+      max-inline-size: none !important;
+    }
+  }
+}

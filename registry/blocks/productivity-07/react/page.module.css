@@ -1,0 +1,39 @@
+@layer custom {
+  .canvas {
+    position: relative;
+    min-height: 28rem;
+    background-color: var(--background);
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .note {
+    position: absolute;
+    width: 10.5rem;
+    min-height: 7.5rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 0.75);
+    box-shadow: none;
+    resize: none;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--foreground);
+  }
+
+  .note:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .note {
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+  }
+}

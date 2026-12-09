@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "onboarding-06",
+  "type": "registry:block",
+  "title": "Onboarding 06",
+  "description": "Onboarding plan selection with monthly/yearly toggle and free skip option.",
+  "categories": [
+    "authentication",
+    "onboarding"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "grid",
+    "switch"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "700px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/onboarding/plan/page.tsx"
+    }
+  ]
+}

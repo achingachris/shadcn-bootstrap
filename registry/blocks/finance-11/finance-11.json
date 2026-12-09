@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "finance-11",
+  "type": "registry:block",
+  "title": "Budget overview",
+  "description": "Budget overview with category limits, spent amounts, and remaining.",
+  "categories": ["finance"],
+  "registryDependencies": ["badge", "progress", "separator"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/finance/budget/page.tsx"
+    }
+  ]
+}

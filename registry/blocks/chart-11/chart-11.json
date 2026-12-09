@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-11",
+  "type": "registry:block",
+  "title": "Waterfall Chart",
+  "description": "A waterfall chart from opening to closing balance.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "grid"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/charts/chart-11/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/charts/chart-11/page.module.css"
+    }
+  ]
+}

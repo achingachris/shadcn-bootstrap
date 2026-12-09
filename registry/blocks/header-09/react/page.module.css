@@ -1,0 +1,30 @@
+@layer custom {
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 4rem 1.5rem;
+    text-align: center;
+    background: linear-gradient(120deg, oklch(0.32 0.12 280), oklch(0.42 0.14 230), oklch(0.38 0.16 330), oklch(0.3 0.1 250));
+    background-size: 240% 240%;
+    animation: header-drift 16s ease-in-out infinite;
+  }
+
+  @keyframes header-drift {
+    0%,
+    100% {
+      background-position: 0% 40%;
+    }
+
+    50% {
+      background-position: 100% 60%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero {
+      animation: none;
+    }
+  }
+}

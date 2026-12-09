@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-22",
+  "type": "registry:block",
+  "title": "Payment method selector",
+  "description": "Payment method selector for card, PayPal, and M-Pesa.",
+  "categories": ["ecommerce"],
+  "registryDependencies": ["button", "field", "input", "label", "radio-group"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/checkout/payment/page.tsx"
+    }
+  ]
+}

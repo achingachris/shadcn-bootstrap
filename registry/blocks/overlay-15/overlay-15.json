@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-15",
+  "type": "registry:block",
+  "title": "Loading skeletons",
+  "description": "Loading skeletons for a card, a list, and a table with a toggle to reveal content.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "card", "grid", "skeleton", "table"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/skeletons/page.tsx"
+    }
+  ]
+}

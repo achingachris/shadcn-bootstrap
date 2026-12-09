@@ -11,7 +11,9 @@ import BootstrapRef from "../../../components/BootstrapRef.astro";
 
 shadcn-bootstrap ships plain CSS, and so does Bootstrap's `dist/` folder. You only need Sass to change Bootstrap's build-time options (breakpoints, grid columns, spacers, which parts are compiled). Compile Bootstrap from its source, give its variables the `bs-` prefix that `bootstrap.css` has, then load shadcn-bootstrap's CSS after it, exactly as you would after `bootstrap.css`.
 
-Colors, radius, fonts and everything else that makes the shadcn look are tokens, not Sass variables. Change those in CSS: see [Theming](/docs/theming/).
+Colors, radius, fonts and everything else that makes the shadcn look are tokens, not Sass variables. Change those in CSS: see [Theming](/docs/theming/). Sass is for what CSS can't do: which classes, sizes, variants and palette colors exist at all (see [Token maps](#token-maps)).
+
+Some icons, in Bootstrap and in shadcn-bootstrap, are SVGs embedded in the CSS. If your site sends a Content Security Policy, see [Optimize](/docs/customize/optimize/#content-security-policy).
 
 ## Compile Bootstrap
 
@@ -134,7 +136,7 @@ Bootstrap generates its theme names from the `$theme-colors` map in `scss/_theme
 | --- | --- |
 | A new name with its nine keys | A new theme color with its class and utilities |
 | A built-in name | Replaces that color. The merge is one level deep, so give all nine keys |
-| A name set to `null` | Removes that color and its classes |
+| A name set to `null` | Removes that color and its classes. Keep `primary`, `success` and `danger`, which Bootstrap requires, and `secondary`, `warning` and `info`, which shadcn-bootstrap's Badge, Button and Toast render. `accent` and `inverse` are free to remove |
 
 export const themeScss = `@use "bootstrap/scss/bootstrap" with (
   $theme-colors: (
@@ -170,6 +172,77 @@ export const themeDemo = `<div class="d-flex flex-wrap align-items-center gap-2"
 />
 
 Inside the map, write Bootstrap's variables the way its source does, without the prefix (`var(--teal-600)`): the prefix step turns them into `--bs-teal-600`. That step would also rename a shadcn token used there, so to make a Sass-built color follow one of your tokens, build it as above and then point its `--bs-brand-*` variables at the token in CSS, after shadcn-bootstrap. That is what the bridge does for `primary`, `secondary`, `danger`, `success`, `warning`, `info` and `inverse`, which is why changing those in Sass has no effect: change their tokens instead. For one color that only components need, the CSS-only `.theme-brand` in [Theming](/docs/theming/#add-a-color) skips the Sass build.
+
+## Token maps
+
+Every map in Bootstrap 6's Sass is merged over its defaults, so you pass only the keys you change, and a key set to `null` is removed.
+
+### Component tokens
+
+Each component's variables come from a map: `$alert-tokens`, `$card-tokens`, `$badge-tokens` and so on, written without the prefix (`--card-spacer-x`). Overriding one changes Bootstrap's default, but shadcn-bootstrap's component CSS sets many of the same variables again in `@layer custom`, and that wins. Check the component's CSS file first: for a variable it sets, override it in CSS instead, as in [Component tokens](/docs/customize/components/).
+
+### Sizes and variants
+
+Size maps (`$button-sizes`, `$avatar-sizes`, `$dialog-sizes`, `$form-control-sizes`, `$pagination-sizes`, `$otp-sizes`, `$input-group-sizes`) and variant maps (`$button-variants`, `$badge-variants`) decide which modifier classes get compiled. Leaving out the ones you don't use makes the CSS smaller. Keep the ones shadcn-bootstrap's components render:
+
+| Class | Map | Rendered by |
+| --- | --- | --- |
+| `.btn-solid`, `.btn-outline`, `.btn-text` | `$button-variants` | Button's `default`, `secondary`, `destructive`, `outline` and `ghost` variants, and the components built on Button |
+| `.btn-sm`, `.btn-lg` | `$button-sizes` | Button and Toggle sizes, Combobox, Sidebar |
+| `.btn-xs` | `$button-sizes` | Code Block's copy button |
+| `.badge-outline` | `$badge-variants` | Badge's `outline` variant |
+| `.avatar-sm`, `.avatar-lg` | `$avatar-sizes` | Avatar's `sm` and `lg` sizes |
+| `.dialog-sm` | `$dialog-sizes` | Alert Dialog's `size="sm"` |
+| `.form-control-sm` | `$form-control-sizes` | Native Select's and Select's `size="sm"` |
+
+The `subtle` variant of buttons and badges is Bootstrap's own and none of the components uses it, so it's safe to drop:
+
+export const variantsScss = `@use "bootstrap/scss/bootstrap" with (
+  $button-variants: ("subtle": null),
+  $badge-variants: ("subtle": null)
+);`;
+
+<Example
+  code={variantsScss}
+  lang="scss"
+  label="scss/bootstrap.scss"
+  title="Buttons without the subtle variant"
+  preview={`<div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-solid theme-primary">Default</button><button type="button" class="btn btn-solid theme-secondary">Secondary</button><button type="button" class="btn btn-outline">Outline</button><button type="button" class="btn btn-text">Ghost</button></div>`}
+  caption="Every Button variant still renders: none of them is .btn-subtle."
+  minHeight="6rem"
+/>
+
+### Palette colors
+
+`$colors` holds the sixteen hues of Bootstrap's palette. Each one becomes thirteen variables, `025` to `975`: the value you give is `500`, lighter steps mix it with white and darker ones with black. Add a hue with its `500` value, or remove one with `null`:
+
+export const colorsScss = `@use "bootstrap/scss/bootstrap" with (
+  $colors: (
+    "slate": oklch(55% 0.04 255)
+  )
+);`;
+
+export const slatePreview = `<div class="d-flex gap-2">
+  <div class="rounded-4" style="width: 2.5rem; height: 2.5rem; background: color-mix(in oklch, var(--bs-white) 80%, oklch(55% 0.04 255))" title="--bs-slate-100"></div>
+  <div class="rounded-4" style="width: 2.5rem; height: 2.5rem; background: color-mix(in oklch, var(--bs-white) 40%, oklch(55% 0.04 255))" title="--bs-slate-300"></div>
+  <div class="rounded-4" style="width: 2.5rem; height: 2.5rem; background: oklch(55% 0.04 255)" title="--bs-slate-500"></div>
+  <div class="rounded-4" style="width: 2.5rem; height: 2.5rem; background: color-mix(in oklch, var(--bs-black) 32%, oklch(55% 0.04 255))" title="--bs-slate-700"></div>
+  <div class="rounded-4" style="width: 2.5rem; height: 2.5rem; background: color-mix(in oklch, var(--bs-black) 64%, oklch(55% 0.04 255))" title="--bs-slate-900"></div>
+</div>`;
+
+<Example
+  code={colorsScss}
+  lang="scss"
+  label="scss/bootstrap.scss"
+  title="A slate hue: --bs-slate-100 to --bs-slate-900"
+  preview={slatePreview}
+  caption="The preview writes out the color-mix() values the build gives --bs-slate-100, 300, 500, 700 and 900."
+  minHeight="6rem"
+/>
+
+`$color-tints` and `$color-shades` set the mix percentage of each step, `$tint-color` and `$shade-color` what each step mixes with, and `$color-mix-space` the color space (`oklch`). Bootstrap's own theme colors are built from these scales, so remove a hue only if no theme color you keep uses it.
+
+A new hue is a set of variables, not classes. Use it in your own CSS, as the value of a token, or as a theme color through `$theme-colors` as above. For utility classes such as `.fg-slate-500`, add them to `$utilities` with Bootstrap's [Utility API](https://getbootstrap.com/docs/6.0/utilities/api/).
 
 ## Compile only what you use
 

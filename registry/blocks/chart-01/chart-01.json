@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-01",
+  "type": "registry:block",
+  "title": "Line Chart Card",
+  "description": "A line chart card with series toggles and a range switch.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart",
+    "grid",
+    "toggle-group"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/charts/chart-01/page.tsx"
+    }
+  ]
+}

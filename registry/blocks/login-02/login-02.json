@@ -4,13 +4,41 @@
   "type": "registry:block",
   "title": "Login 02",
   "description": "A two column login page with a cover image.",
-  "categories": ["authentication", "login"],
-  "registryDependencies": ["button", "field", "input", "grid"],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "800px", "shadcn": "login-02" },
+  "categories": [
+    "authentication",
+    "login"
+  ],
+  "registryDependencies": [
+    "button",
+    "field",
+    "grid",
+    "image",
+    "input"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "800px",
+    "shadcn": "login-02"
+  },
   "files": [
-    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/login/page.tsx" },
-    { "path": "react/page.module.css", "type": "file", "framework": "react", "target": "app/login/page.module.css" },
-    { "path": "react/components/login-form.tsx", "type": "component", "framework": "react" }
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/login/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/login/page.module.css"
+    },
+    {
+      "path": "react/components/login-form.tsx",
+      "type": "component",
+      "framework": "react"
+    }
   ]
 }

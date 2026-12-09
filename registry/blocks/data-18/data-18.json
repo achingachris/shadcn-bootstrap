@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-18",
+  "type": "registry:block",
+  "title": "Data 18",
+  "description": "A booking scheduler with day selection, 30-minute slot picker, timezone switcher, and confirmation.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "button",
+    "grid",
+    "native-select"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "460px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/scheduler/page.tsx"
+    }
+  ]
+}

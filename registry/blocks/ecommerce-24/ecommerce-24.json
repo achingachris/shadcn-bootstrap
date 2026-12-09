@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-24",
+  "type": "registry:block",
+  "title": "Order history",
+  "description": "Order history with status and reorder.",
+  "categories": ["ecommerce"],
+  "registryDependencies": ["badge", "button", "separator"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "780px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/account/orders/page.tsx"
+    }
+  ]
+}

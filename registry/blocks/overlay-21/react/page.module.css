@@ -1,0 +1,30 @@
+@layer custom {
+  .spotlight {
+    position: relative;
+    z-index: 2;
+    outline: 2px solid var(--foreground);
+    outline-offset: 4px;
+    border-radius: calc(var(--radius) + 2px);
+    background: var(--background);
+  }
+
+  .veil {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: color-mix(in oklch, var(--foreground) 28%, transparent);
+  }
+
+  .coach {
+    position: absolute;
+    z-index: 3;
+    width: min(100%, 18rem);
+    margin-top: 0.75rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spotlight {
+      transition: none;
+    }
+  }
+}

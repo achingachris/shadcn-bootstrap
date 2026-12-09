@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-17",
+  "type": "registry:block",
+  "title": "Radar Profiles",
+  "description": "A radar chart comparing two profiles.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart",
+    "grid"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "680px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/charts/chart-17/page.tsx"
+    }
+  ]
+}

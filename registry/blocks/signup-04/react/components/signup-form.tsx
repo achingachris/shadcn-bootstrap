@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Image } from "@/components/ui/image";
 import styles from "./signup-form.module.css";
 
 // Links are plain <a> so the block runs anywhere React does; in Next.js, swap them for next/link.
@@ -77,7 +78,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
             </FieldGroup>
           </form>
           <div className="position-relative d-none md:d-block bg-2">
-            <img
+            <Image
               src="/placeholder.svg"
               alt="Image"
               className={cn("position-absolute top-0 start-0 w-100 h-100 object-fit-cover", styles.cover)}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "nav-12",
+  "type": "registry:block",
+  "title": "Nav 12",
+  "description": "A bottom tab bar.",
+  "categories": ["nav"],
+  "registryDependencies": [],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "680px" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" },
+    { "path": "react/components/tab-bar.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/tab-bar.module.css", "type": "component", "framework": "react" }
+  ]
+}

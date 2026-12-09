@@ -1,0 +1,14 @@
+@layer custom {
+  .lineGrid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 768px) {
+    .lineGrid {
+      grid-template-columns: minmax(0, 1fr) 5rem 7rem auto;
+      align-items: end;
+    }
+  }
+}

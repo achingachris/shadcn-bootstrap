@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-21",
+  "type": "registry:block",
+  "title": "Product tour coachmarks",
+  "description": "Product tour with coachmarks and steps over a dashboard shell.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "card", "grid"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/product-tour/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/overlays/product-tour/page.module.css"
+    }
+  ]
+}

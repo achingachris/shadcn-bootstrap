@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "app-shell-05",
+  "type": "registry:block",
+  "title": "App Shell 05",
+  "description": "A nested split pane layout using ResizablePanelGroup with layout presets.",
+  "categories": [
+    "app-shell"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "resizable"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "600px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/shell/split-pane/page.tsx"
+    }
+  ]
+}

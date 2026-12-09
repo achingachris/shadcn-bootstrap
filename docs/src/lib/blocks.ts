@@ -8,7 +8,8 @@ export type BlockStatus = "built" | "in-progress" | "planned";
 export interface BlockEntry {
   name: string;
   title: string;
-  category: "dashboard" | "sidebar" | "login" | "signup";
+  category: "dashboard" | "sidebar" | "app-shell" | "data" | "nav" | "headers" | "marketing" | "footer" | "auth"
+    | "charts" | "forms" | "settings" | "ecommerce" | "finance" | "communication" | "ai" | "productivity" | "overlays" | "content" | "mobile" | "utility";
   featured?: boolean;
   release: string;
   frameworks: Record<BlockFramework, BlockStatus>;
@@ -45,9 +46,27 @@ const manifests = new Map(Object.values(manifestModules).map((m) => [m.name, m])
 
 /** Block categories with a page at /docs/blocks/<category>/, in menu order. */
 export const blockCategories = [
+  { name: "dashboard", title: "Dashboard" },
+  { name: "app-shell", title: "App Shell" },
+  { name: "data", title: "Data Display" },
   { name: "sidebar", title: "Sidebar" },
-  { name: "login", title: "Login" },
-  { name: "signup", title: "Signup" },
+  { name: "auth", title: "Auth" },
+  { name: "nav", title: "Navigation" },
+  { name: "headers", title: "Headers" },
+  { name: "marketing", title: "Marketing" },
+  { name: "footer", title: "Footer" },
+  { name: "charts", title: "Charts" },
+  { name: "forms", title: "Forms & Inputs" },
+  { name: "settings", title: "Settings & Admin" },
+  { name: "ecommerce", title: "E-commerce" },
+  { name: "finance", title: "Finance & Payments" },
+  { name: "communication", title: "Communication & Social" },
+  { name: "ai", title: "AI Interfaces" },
+  { name: "productivity", title: "Productivity & Dev Tools" },
+  { name: "overlays", title: "Overlays & Feedback" },
+  { name: "content", title: "Content & Media" },
+  { name: "mobile", title: "Mobile" },
+  { name: "utility", title: "Utility" },
 ] as const;
 
 /** Every block that has a manifest (at least one framework built), in catalog order. */

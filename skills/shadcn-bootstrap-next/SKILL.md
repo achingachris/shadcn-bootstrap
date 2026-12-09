@@ -109,7 +109,7 @@ done
 
 Also copy every name in each component's `registryDependencies` (`dist/registry/<name>/<name>.json`). Only components in the version you installed are in the package. See `shadcn-bootstrap-components`.
 
-Whole pages (login, signup, sidebar layouts, a dashboard) are blocks: see https://shadcn-bootstrap.vercel.app/docs/blocks/. A block is in `dist/registry/blocks/<name>/` from the version in its catalog `release` (the first blocks ship in `0.0.5`, so earlier versions have none); its `<name>.json` gives each file's `target` (such as `app/login/page.tsx`; files without one go in `components/`), the components to copy first (`registryDependencies`) and the npm packages it imports (`dependencies`).
+Whole pages and page sections (navbars, login and signup pages, sidebar layouts, dashboards, marketing sections and more) are blocks: see https://shadcn-bootstrap.vercel.app/docs/blocks/. A block is in `dist/registry/blocks/<name>/` from the version in its catalog `release` (the dashboard, login, signup and sidebar blocks ship in `0.0.5`, the rest in `0.0.6`, so earlier versions have none); its `<name>.json` gives each file's `target` (such as `app/login/page.tsx`; files without one go in `components/`), the components to copy first (`registryDependencies`) and the npm packages it imports (`dependencies`).
 
 ---
 
@@ -145,7 +145,7 @@ export default function Page() {
 }
 ```
 
-Event handlers (`onClick`, `onCheckedChange`, `onValueChange`) need a client component, as in any App Router project. Use `<Button asChild><Link href="/docs">Docs</Link></Button>` to style a `next/link` as a button.
+Event handlers (`onClick`, `onCheckedChange`, `onValueChange`) need a client component, as in any App Router project. Use `<Button asChild><Link href="/docs">Docs</Link></Button>` to style a `next/link` as a button, and `<Image asChild fluid><NextImage src="/hero.jpg" alt="…" width={800} height={450} /></Image>` to give a `next/image` Bootstrap's `.img-fluid` or `.img-thumbnail` (Image, release `0.0.6`): `src`, `alt` and the size go on the Next.js image, `fluid` and `thumbnail` on ours.
 
 ---
 
@@ -156,22 +156,52 @@ Event handlers (`onClick`, `onCheckedChange`, `onValueChange`) need a client com
 ```tsx
 "use client";
 
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
+type Mode = "light" | "dark" | "system";
+
+const modes: { value: Mode; label: string }[] = [
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+  { value: "system", label: "System" },
+];
+
 export function ModeToggle() {
-  function toggle() {
+  const [mode, setMode] = useState<Mode>("system");
+
+  // Read the saved choice after mounting, so the server render and the first client render match.
+  useEffect(() => {
+    const saved = localStorage.getItem("color-mode");
+    if (saved === "light" || saved === "dark") setMode(saved);
+  }, []);
+
+  function choose(next: Mode) {
     const root = document.documentElement;
-    const current = root.getAttribute("data-bs-theme") ??
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const next = current === "dark" ? "light" : "dark";
-    root.setAttribute("data-bs-theme", next);
-    localStorage.setItem("color-mode", next);
+    if (next === "system") {
+      root.removeAttribute("data-bs-theme");
+      localStorage.removeItem("color-mode");
+    } else {
+      root.setAttribute("data-bs-theme", next);
+      localStorage.setItem("color-mode", next);
+    }
+    setMode(next);
   }
 
   return (
-    <Button variant="outline" onClick={toggle}>
-      Toggle dark mode
-    </Button>
+    <div role="group" aria-label="Color mode" className="d-flex gap-1">
+      {modes.map(({ value, label }) => (
+        <Button
+          key={value}
+          size="sm"
+          variant={mode === value ? "secondary" : "ghost"}
+          aria-pressed={mode === value}
+          onClick={() => choose(value)}
+        >
+          {label}
+        </Button>
+      ))}
+    </div>
   );
 }
 ```

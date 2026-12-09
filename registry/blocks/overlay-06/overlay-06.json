@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-06",
+  "type": "registry:block",
+  "title": "Bottom drawer stepper",
+  "description": "Bottom drawer with a handle and a multi-step invite flow.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "drawer", "field", "grid", "input", "stepper"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/bottom-drawer/page.tsx"
+    }
+  ]
+}

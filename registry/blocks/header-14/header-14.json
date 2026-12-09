@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "header-14",
+  "type": "registry:block",
+  "title": "Header 14",
+  "description": "A page header with stats.",
+  "categories": [
+    "headers"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "grid"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "520px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

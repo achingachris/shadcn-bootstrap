@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "mobile-03",
+  "type": "registry:block",
+  "title": "Mobile 03",
+  "description": "An app bar with a large title that collapses on scroll in a phone shell.",
+  "categories": [
+    "mobile"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "800px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/mobile/collapsing-title/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "target": "app/mobile/collapsing-title/page.module.css",
+      "framework": "react"
+    }
+  ]
+}

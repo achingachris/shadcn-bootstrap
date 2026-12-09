@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-16",
+  "type": "registry:block",
+  "title": "Rich Text Editor",
+  "description": "Contenteditable surface with a formatting toolbar.",
+  "categories": ["forms"],
+  "registryDependencies": ["button", "separator"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/editor/rich/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/editor/rich/page.module.css"
+    }
+  ]
+}

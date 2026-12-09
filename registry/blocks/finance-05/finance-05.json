@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "finance-05",
+  "type": "registry:block",
+  "title": "Payment request",
+  "description": "Payment request with amount, shareable link, and live status.",
+  "categories": ["finance"],
+  "registryDependencies": ["badge", "button", "card", "field", "input", "input-group"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "680px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/finance/requests/page.tsx"
+    }
+  ]
+}

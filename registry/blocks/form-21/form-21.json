@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-21",
+  "type": "registry:block",
+  "title": "Time Picker",
+  "description": "Time slots with a switch between 12 and 24 hour formats.",
+  "categories": ["forms"],
+  "registryDependencies": ["button", "field", "switch"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/schedule/time/page.tsx"
+    }
+  ]
+}

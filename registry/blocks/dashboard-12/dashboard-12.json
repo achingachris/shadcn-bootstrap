@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "dashboard-12",
+  "type": "registry:block",
+  "title": "Dashboard 12",
+  "description": "A revenue summary with monthly and quarterly toggles, headline metrics, and plan tier share bar.",
+  "categories": [
+    "dashboard"
+  ],
+  "registryDependencies": [
+    "button",
+    "grid"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "460px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/dashboard/revenue/page.tsx"
+    }
+  ]
+}

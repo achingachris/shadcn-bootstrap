@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-09",
+  "type": "registry:block",
+  "title": "Hover card person preview",
+  "description": "Hover card previewing a person mentioned in activity text.",
+  "categories": ["overlays"],
+  "registryDependencies": ["avatar", "badge", "button", "hover-card"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "560px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/hover-card/page.tsx"
+    }
+  ]
+}

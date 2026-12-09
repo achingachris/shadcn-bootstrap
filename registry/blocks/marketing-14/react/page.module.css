@@ -1,0 +1,22 @@
+@layer custom {
+  .steps {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 992px) {
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .step {
+      padding-inline-end: 2rem;
+    }
+
+    .step + .step {
+      padding-inline-start: 2rem;
+      border-left: 1px solid var(--border);
+    }
+  }
+}

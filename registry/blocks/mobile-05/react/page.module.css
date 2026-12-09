@@ -1,0 +1,44 @@
+@layer custom {
+  .frame {
+    width: 100%;
+    max-width: 375px;
+    height: 720px;
+    margin-inline: auto;
+    border: 1px solid var(--border);
+    border-radius: 1.75rem;
+    overflow: hidden;
+    background: var(--background);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+
+  .indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 0;
+    overflow: hidden;
+    color: var(--muted-foreground, var(--foreground));
+    font-size: 0.8125rem;
+    transition: height 160ms ease;
+  }
+
+  .indicatorVisible {
+    height: 2.75rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .indicator {
+      transition: none;
+    }
+  }
+}

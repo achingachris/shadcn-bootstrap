@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-23",
+  "type": "registry:block",
+  "title": "Referral Program",
+  "description": "Referral program with a link, rewards, and progress.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "progress",
+    "separator"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/referral/page.tsx"
+    }
+  ]
+}

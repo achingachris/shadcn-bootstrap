@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "app-shell-14",
+  "type": "registry:block",
+  "title": "App Shell 14",
+  "description": "A typographic 404 not-found page with recovery links.",
+  "categories": [
+    "app-shell"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "600px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/not-found.tsx"
+    }
+  ]
+}

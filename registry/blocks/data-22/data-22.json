@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-22",
+  "type": "registry:block",
+  "title": "Data 22",
+  "description": "A store locator with search, open-now filter, distance list, and linked map pins.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "badge",
+    "grid",
+    "input",
+    "input-group",
+    "switch"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "480px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/store-locator/page.tsx"
+    }
+  ]
+}

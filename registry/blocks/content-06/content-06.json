@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "content-06",
+  "type": "registry:block",
+  "title": "Legal page with contents",
+  "description": "A legal page with numbered sections and a contents list.",
+  "categories": ["content"],
+  "registryDependencies": ["grid", "separator"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "900px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/legal/terms/page.tsx"
+    }
+  ]
+}

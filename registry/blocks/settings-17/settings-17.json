@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-17",
+  "type": "registry:block",
+  "title": "Settings 17",
+  "description": "Domains with DNS records and verification status.",
+  "categories": ["settings"],
+  "registryDependencies": ["alert", "badge", "button", "field", "input", "table"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/domains/page.tsx"
+    }
+  ]
+}

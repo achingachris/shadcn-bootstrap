@@ -154,10 +154,12 @@
 
     @media (width >= 992px) {
       grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr);
+      column-gap: 0;
     }
 
     @media (width >= 1280px) {
       grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr) var(--docs-toc-width);
+      column-gap: 0;
     }
   }
 
@@ -175,7 +177,10 @@
     height: calc(100vh - var(--docs-header-height) - 1.75rem);
     overflow-y: auto;
     padding-block: 1.5rem;
-    padding-inline-end: 0.5rem;
+    padding-inline-end: 1.25rem;
+    margin-inline-end: 1.75rem;
+    // Stronger than `--border` so the nav column reads apart from the page body.
+    border-inline-end: 1px solid color-mix(in oklab, var(--foreground) 28%, transparent);
     scrollbar-width: thin;
 
     @media (width >= 992px) {
@@ -191,6 +196,7 @@
       display: block;
       height: auto;
       padding-inline: 1.5rem;
+      border-inline-end: none;
       background-color: var(--background);
     }
 
@@ -225,20 +231,79 @@
   }
 
   .docs-sidebar-section + .docs-sidebar-section {
-    margin-top: 1.5rem;
+    margin-top: 0.75rem;
   }
 
   .docs-sidebar-heading {
-    padding-inline: 0.5rem;
-    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.35rem 0.5rem;
+    margin-bottom: 0.15rem;
     font-size: 0.75rem;
     font-weight: 500;
     color: var(--muted-foreground);
+    list-style: none;
+    cursor: pointer;
+    border-radius: var(--bs-radius-5);
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::marker {
+      content: "";
+    }
+
+    &:hover {
+      color: var(--foreground);
+      background-color: var(--accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    &::after {
+      content: "";
+      flex-shrink: 0;
+      width: 0.35rem;
+      height: 0.35rem;
+      margin-inline-end: 0.15rem;
+      border-inline-end: 1.5px solid currentColor;
+      border-block-end: 1.5px solid currentColor;
+      transform: rotate(45deg);
+      transition: transform 150ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::after {
+        transition: none;
+      }
+    }
+  }
+
+  .docs-sidebar-section[open] > .docs-sidebar-heading {
+    margin-bottom: 0.25rem;
+    color: var(--foreground);
+
+    &::after {
+      transform: rotate(-135deg);
+      margin-block-start: 0.2rem;
+    }
   }
 
   .docs-main {
     min-width: 0;
     padding-block: 2rem 4rem;
+
+    @media (width >= 992px) {
+      padding-inline-start: 0.25rem;
+    }
   }
 
   .docs-page-header {
@@ -441,6 +506,9 @@
 
     @media (width >= 1280px) {
       display: block;
+      margin-inline-start: 1.75rem;
+      padding-inline-start: 1.25rem;
+      border-inline-start: 1px solid color-mix(in oklab, var(--foreground) 28%, transparent);
     }
 
     ul {
@@ -843,7 +911,8 @@
   }
 
   // Block pages (/docs/blocks/) and chart galleries (/docs/charts/<type>/): the pages, as pills
-  // under the page actions; they scroll sideways on narrow screens.
+  // under the page actions. The chart pills scroll sideways on narrow screens; the block pills
+  // are too many for that (their scrollbar is hidden, so most would never be seen) and wrap.
   .blocks-nav,
   .charts-nav {
     display: flex;
@@ -880,10 +949,31 @@
     }
   }
 
+  .blocks-nav {
+    flex-wrap: wrap;
+    row-gap: 0.125rem;
+    overflow-x: visible;
+  }
+
   // Blocks (/docs/blocks/): one viewer per block, a framed preview or its files.
   .blocks-list {
     display: grid;
     gap: 3.5rem;
+  }
+
+  .blocks-group {
+    display: grid;
+    gap: 1.5rem;
+
+    + .blocks-group {
+      margin-top: 3.5rem;
+    }
+
+    > h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
   }
 
   .block-viewer {
@@ -896,61 +986,92 @@
   .block-viewer-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.75rem 1rem;
     align-items: center;
     justify-content: space-between;
-  }
-
-  .block-viewer-title {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: baseline;
 
     h2 {
       margin: 0;
-      font-size: 1rem;
-      font-weight: 500;
-    }
+      font-size: 0.875rem;
+      font-weight: 400;
 
-    a {
-      color: inherit;
-      text-decoration: none;
+      a {
+        color: inherit;
+        text-decoration: none;
 
-      &:hover {
-        text-decoration: underline;
-        text-underline-offset: 4px;
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
       }
     }
 
     code {
+      flex-shrink: 0;
       font-size: 0.75rem;
       color: var(--muted-foreground);
     }
   }
 
+  // Caption row holds the screen-size, code and full-page icons, so the frame
+  // starts at the preview. The muted backdrop only shows beside a narrower frame.
   .block-viewer-tools {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    flex-shrink: 0;
+    gap: 0.75rem;
     align-items: center;
-
-    .block-viewer-widths[hidden] {
-      display: none;
-    }
   }
 
-  // The frame sits on a muted, dotted backdrop that shows when it is narrower than the page.
-  .block-viewer-preview {
-    padding: 0;
+  .block-viewer-stage {
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
     background-color: var(--muted);
     border: 1px solid var(--border);
     border-radius: var(--radius);
   }
 
+  .block-viewer-preview {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .block-viewer-dock {
+    display: flex;
+    gap: 0.125rem;
+    align-items: center;
+    padding: 0.125rem;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    .btn-check:has(input:checked) {
+      color: var(--foreground);
+      background-color: var(--muted);
+    }
+
+    [hidden] {
+      display: none;
+    }
+
+    .btn {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+
+    svg {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+
+    [aria-pressed="true"] {
+      color: var(--foreground);
+      background-color: var(--muted);
+    }
+  }
+
   .block-viewer-frame {
-    max-width: 100%;
+    max-width: min(100%, var(--block-frame, 100%));
     margin-inline: auto;
     background-color: var(--background);
     transition: max-width 0.2s ease;
@@ -962,7 +1083,7 @@
     }
   }
 
-  .block-viewer-frame:not([style*="100%"]):is([style*="max-width"]) {
+  .block-viewer-frame[data-narrow] {
     border-inline: 1px solid var(--border);
   }
 
@@ -970,6 +1091,7 @@
     display: grid;
     gap: 1rem;
     min-width: 0;
+    padding: 0.75rem;
 
     &[hidden] {
       display: none;

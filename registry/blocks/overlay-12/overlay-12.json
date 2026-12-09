@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-12",
+  "type": "registry:block",
+  "title": "Toasts feedback",
+  "description": "Toasts for success, error, undo, and a pending action on a settings page.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "card", "grid", "toast"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/toasts/page.tsx"
+    }
+  ]
+}

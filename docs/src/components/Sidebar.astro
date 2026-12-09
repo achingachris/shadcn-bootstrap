@@ -26,12 +26,15 @@ const sections = [
   { title: "Charts", items: chartNav },
   { title: "Utilities", items: utilitiesNav },
 ];
+// One open section at a time. Prefer the last match so a Forms link that points at a
+// component page opens Components, not Forms.
+const activeSection = [...sections].reverse().find((s) => s.items.some((item) => path === item.href))?.title;
 ---
 <aside class="docs-sidebar" id="docs-sidebar">
   <nav aria-label="Docs">
     {sections.map((s) => (
-      <div class="docs-sidebar-section">
-        <h2 class="docs-sidebar-heading">{s.title}</h2>
+      <details class="docs-sidebar-section" open={s.title === activeSection}>
+        <summary class="docs-sidebar-heading">{s.title}</summary>
         <ul>
           {s.items.map((item) => (
             <li>
@@ -42,7 +45,7 @@ const sections = [
             </li>
           ))}
         </ul>
-      </div>
+      </details>
     ))}
   </nav>
 </aside>

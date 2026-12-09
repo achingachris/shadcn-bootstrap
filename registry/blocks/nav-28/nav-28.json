@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "nav-28",
+  "type": "registry:block",
+  "title": "Nav 28",
+  "description": "A table of contents.",
+  "categories": ["nav"],
+  "registryDependencies": ["scrollspy"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" },
+    { "path": "react/page.module.css", "type": "file", "framework": "react", "target": "app/page.module.css" }
+  ]
+}

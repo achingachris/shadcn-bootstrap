@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-14",
+  "type": "registry:block",
+  "title": "Data 14",
+  "description": "A vertical timeline with hairline markers and event category filters.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "badge",
+    "chip"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "540px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/timeline/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "utility-07",
+  "type": "registry:block",
+  "title": "Utility 07",
+  "description": "A help center search with popular topics.",
+  "categories": ["utility"],
+  "registryDependencies": ["badge", "button", "card", "grid", "input"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "760px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/utility/help-center/page.tsx"
+    }
+  ]
+}

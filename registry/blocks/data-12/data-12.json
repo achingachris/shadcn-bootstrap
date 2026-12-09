@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-12",
+  "type": "registry:block",
+  "title": "Data 12",
+  "description": "An accessible collapsible tree view with expand-all and collapse-all controls.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "460px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/tree-view/page.tsx"
+    }
+  ]
+}

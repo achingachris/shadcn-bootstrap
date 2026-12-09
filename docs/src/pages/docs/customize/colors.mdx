@@ -59,6 +59,19 @@ Each theme color is nine variables. The bridge sets all nine for every theme col
 | `--bs-{color}-border` | Borders | `--border` | `--border` | `--destructive` at 40% |
 | `--bs-{color}-focus-ring` | Focus outlines | `--ring` at 50% | `--ring` at 50% | `--destructive` at 20%, 40% in dark mode |
 
+### Pairings
+
+The variables are made to be used in pairs, which keeps text readable in light and dark mode. The [style classes](#theme-classes) below apply each pair for you:
+
+| Text | On | Style class |
+| --- | --- | --- |
+| `contrast` | `bg` | `.theme-contrast` |
+| `fg` | `bg-subtle` | `.theme-subtle` |
+| `fg-emphasis` | `bg-muted` | `.theme-muted` |
+| `border` | `bg-subtle` or `bg-muted` | `.theme-border` |
+
+`fg` also reads on the page background, which is how links and colored text use it. To try values for every token at once, in both modes, use the [theme generator](/themes/).
+
 ## Theme classes
 
 A `.theme-*` class copies one theme color's nine variables into `--bs-theme-*` on that element. Bootstrap's components read `--bs-theme-*`, so the same class colors a button, a badge, an alert or a link, and everything inside the element inherits it.
@@ -127,7 +140,7 @@ export const ramp = `<div class="d-flex flex-wrap gap-2 small">
 
 <Example code={`<div>\n${ramp}\n</div>`} title="Surface and text steps" minHeight="9rem" />
 
-Every class for these colors is on the [Color utilities](/docs/utilities/color/) page.
+Bootstrap's Theme page names these steps by role (`secondary`, `subtle`, `muted`) in its tables, while the CSS in Alpha 2 ships the numbered names used here. Every class for these colors is on the [Color utilities](/docs/utilities/color/) page.
 
 ## Color scales
 

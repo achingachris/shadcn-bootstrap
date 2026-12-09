@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "dashboard-13",
+  "type": "registry:block",
+  "title": "Dashboard 13",
+  "description": "A system health monitor with telemetry cards and regional cluster latency and CPU status.",
+  "categories": [
+    "dashboard"
+  ],
+  "registryDependencies": [
+    "badge",
+    "grid",
+    "progress",
+    "table"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "580px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/dashboard/health/page.tsx"
+    }
+  ]
+}

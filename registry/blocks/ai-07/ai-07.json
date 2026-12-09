@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ai-07",
+  "type": "registry:block",
+  "title": "Suggestion Chips",
+  "description": "Suggestion chips that fill the prompt.",
+  "categories": ["ai"],
+  "registryDependencies": [
+    "button",
+    "chip",
+    "empty",
+    "textarea"
+  ],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/ai/suggestions/page.tsx"
+    }
+  ]
+}

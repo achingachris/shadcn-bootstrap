@@ -1,0 +1,24 @@
+@layer custom {
+  .shot {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background:
+      linear-gradient(135deg, color-mix(in oklab, var(--primary) 14%, transparent), transparent 55%),
+      var(--muted);
+    aspect-ratio: 16 / 10;
+    display: grid;
+    place-items: center;
+  }
+
+  .diagnostics {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: color-mix(in oklab, var(--muted) 70%, var(--background));
+    padding: 0.875rem 1rem;
+    white-space: pre-wrap;
+  }
+}

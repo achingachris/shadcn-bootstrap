@@ -1,0 +1,49 @@
+@layer custom {
+  .stars {
+    display: inline-flex;
+    gap: 0.15rem;
+  }
+
+  .starButton {
+    position: relative;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--border);
+    cursor: pointer;
+  }
+
+  .starButton svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .fill {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    color: var(--foreground);
+    pointer-events: none;
+  }
+
+  .halfHit,
+  .fullHit {
+    position: absolute;
+    inset-block: 0;
+    width: 50%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .halfHit {
+    inset-inline-start: 0;
+  }
+
+  .fullHit {
+    inset-inline-end: 0;
+  }
+}

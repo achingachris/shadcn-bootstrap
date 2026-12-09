@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-06",
+  "type": "registry:block",
+  "title": "Meeting scheduler",
+  "description": "A meeting scheduler that finds a shared time across attendees.",
+  "categories": ["productivity"],
+  "registryDependencies": ["avatar", "badge", "button", "field", "grid", "input"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "700px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/meetings/page.tsx"
+    }
+  ]
+}

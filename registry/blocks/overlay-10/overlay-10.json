@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-10",
+  "type": "registry:block",
+  "title": "Dropdown menu groups",
+  "description": "Dropdown menu with groups, checks, shortcuts, and a submenu on a document header.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "dropdown-menu"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "560px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/dropdown-menu/page.tsx"
+    }
+  ]
+}

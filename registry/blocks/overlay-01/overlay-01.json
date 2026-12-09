@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-01",
+  "type": "registry:block",
+  "title": "Confirm dialog",
+  "description": "Confirm dialog with a clear primary action on a project settings backdrop.",
+  "categories": ["overlays"],
+  "registryDependencies": ["alert-dialog", "button", "card", "grid"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/confirm/page.tsx"
+    }
+  ]
+}

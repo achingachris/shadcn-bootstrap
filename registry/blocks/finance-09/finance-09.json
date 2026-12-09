@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "finance-09",
+  "type": "registry:block",
+  "title": "Invoice view",
+  "description": "Invoice view with status, pay action, and download.",
+  "categories": ["finance"],
+  "registryDependencies": ["badge", "button", "separator", "table"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "860px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/finance/invoices/[id]/page.tsx"
+    }
+  ]
+}

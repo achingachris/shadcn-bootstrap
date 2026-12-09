@@ -1,0 +1,56 @@
+@layer custom {
+  .bar {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-start: 0;
+    z-index: 20;
+    background-color: transparent;
+    border-block-end-color: transparent;
+    color: white;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .bar :global(.navbar-brand),
+  .bar :global(.navbar-nav) :global(.nav-link),
+  .bar :global(.navbar-toggler) {
+    color: white;
+  }
+
+  .bar :global(.navbar-nav) :global(.nav-link:hover) {
+    color: white;
+    background-color: rgb(255 255 255 / 14%);
+  }
+
+  .bar :global(.btn).ghost {
+    color: white;
+  }
+
+  .bar :global(.btn).ghost:hover {
+    background-color: rgb(255 255 255 / 14%);
+  }
+
+  .solid {
+    background-color: color-mix(in oklch, var(--background) 92%, transparent);
+    border-block-end-color: var(--border);
+    color: var(--foreground);
+  }
+
+  .solid :global(.navbar-brand),
+  .solid :global(.navbar-nav) :global(.nav-link),
+  .solid :global(.navbar-toggler),
+  .solid :global(.btn).ghost {
+    color: var(--foreground);
+  }
+
+  .solid :global(.navbar-nav) :global(.nav-link:hover),
+  .solid :global(.btn).ghost:hover {
+    color: var(--foreground);
+    background-color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar {
+      transition: none;
+    }
+  }
+}

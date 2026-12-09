@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "nav-27",
+  "type": "registry:block",
+  "title": "Nav 27",
+  "description": "A skip-to-content link.",
+  "categories": ["nav"],
+  "registryDependencies": [],
+  "dependencies": [],
+  "meta": { "iframeHeight": "480px" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" }
+  ]
+}

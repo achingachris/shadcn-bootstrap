@@ -1,5 +1,5 @@
 ---
-// Featured, Sidebar, Login, Signup, Footer: the UI Blocks pages, as pills under the page actions.
+// Featured, every block category, then block parts such as Footer: the UI Blocks pages, as pills under the page actions.
 import { blockCategories } from "../lib/blocks";
 import { blockParts, componentHref } from "../lib/catalog";
 
@@ -8,7 +8,9 @@ const { current } = Astro.props;
 const links = [
   { href: "/docs/blocks/", title: "Featured", name: "featured" },
   ...blockCategories.map((c) => ({ href: `/docs/blocks/${c.name}/`, title: c.title, name: c.name })),
-  ...blockParts.map((c) => ({ href: componentHref(c), title: c.title, name: c.name })),
+  ...blockParts
+    .filter((c) => !blockCategories.some((cat) => cat.name === c.name))
+    .map((c) => ({ href: componentHref(c), title: c.title, name: c.name })),
 ];
 ---
 <nav class="blocks-nav" aria-label="Block categories">

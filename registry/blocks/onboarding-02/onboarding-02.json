@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "onboarding-02",
+  "type": "registry:block",
+  "title": "Onboarding 02",
+  "description": "A skippable onboarding carousel with progress bar and step controls.",
+  "categories": [
+    "authentication",
+    "onboarding"
+  ],
+  "registryDependencies": [
+    "button",
+    "grid",
+    "progress"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/onboarding/tour/page.tsx"
+    }
+  ]
+}

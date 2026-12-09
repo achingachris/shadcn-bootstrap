@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floating footer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.5/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .footer-floating {
+      position: sticky;
+      inset-block-end: 0.75rem;
+      z-index: var(--bs-z-sticky);
+      width: auto;
+      margin: 0.75rem;
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 8%), 0 4px 6px -4px rgb(0 0 0 / 8%);
+    }
+  </style>
+</head>
+<body class="bg-2">
+  <div class="d-flex min-vh-100 flex-column">
+    <main class="d-flex flex-grow-1 flex-column gap-4 p-7">
+      <h1 class="h3 mb-0">Acme Inc</h1>
+      <p class="fg-3 mb-0" style="max-width: 36rem">The footer floats inset from the edges and stays at the bottom while the page scrolls.</p>
+      <div class="rounded-7 bg-body" style="height: 16rem"></div>
+      <div class="rounded-7 bg-body" style="height: 16rem"></div>
+    </main>
+    <footer class="footer footer-floating">
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 Acme Inc.</p>
+        <ul class="footer-list">
+          <li><a class="footer-link" href="#">Docs</a></li>
+          <li><a class="footer-link" href="#">Blog</a></li>
+          <li><a class="footer-link" href="#">Privacy</a></li>
+          <li><a class="footer-link" href="#">Terms</a></li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

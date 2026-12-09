@@ -146,22 +146,55 @@ export class CreateProject {}
 `src/app/mode-toggle.ts`:
 
 ```ts
-import { Component } from "@angular/core";
+import { Component, afterNextRender, signal } from "@angular/core";
 import { SbButton } from "./ui/button";
+
+type Mode = "light" | "dark" | "system";
 
 @Component({
   selector: "app-mode-toggle",
   imports: [SbButton],
-  template: `<button sbButton variant="outline" (click)="toggle()">Toggle dark mode</button>`,
+  template: `
+    <div role="group" aria-label="Color mode" class="d-flex gap-1">
+      @for (m of modes; track m.value) {
+        <button
+          sbButton
+          size="sm"
+          [variant]="mode() === m.value ? 'secondary' : 'ghost'"
+          [attr.aria-pressed]="mode() === m.value"
+          (click)="choose(m.value)"
+        >
+          {{ m.label }}
+        </button>
+      }
+    </div>
+  `,
 })
 export class ModeToggle {
-  toggle() {
+  readonly modes: { value: Mode; label: string }[] = [
+    { value: "light", label: "Light" },
+    { value: "dark", label: "Dark" },
+    { value: "system", label: "System" },
+  ];
+  readonly mode = signal<Mode>("system");
+
+  constructor() {
+    afterNextRender(() => {
+      const saved = localStorage.getItem("color-mode");
+      if (saved === "light" || saved === "dark") this.mode.set(saved);
+    });
+  }
+
+  choose(next: Mode) {
     const root = document.documentElement;
-    const current = root.getAttribute("data-bs-theme") ??
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const next = current === "dark" ? "light" : "dark";
-    root.setAttribute("data-bs-theme", next);
-    localStorage.setItem("color-mode", next);
+    if (next === "system") {
+      root.removeAttribute("data-bs-theme");
+      localStorage.removeItem("color-mode");
+    } else {
+      root.setAttribute("data-bs-theme", next);
+      localStorage.setItem("color-mode", next);
+    }
+    this.mode.set(next);
   }
 }
 ```

@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-01",
+  "type": "registry:block",
+  "title": "Product grid with sort and count",
+  "description": "A product grid with a result count and sort control.",
+  "categories": [
+    "ecommerce"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "grid",
+    "image",
+    "native-select"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "1020px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/shop/page.tsx"
+    }
+  ]
+}

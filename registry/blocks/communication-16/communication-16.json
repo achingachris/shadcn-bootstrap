@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-16",
+  "type": "registry:block",
+  "title": "User Profile",
+  "description": "User profile page with cover, stats, and tabs.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "grid",
+    "image",
+    "separator",
+    "tabs"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "760px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/profile/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/communication/profile/page.module.css"
+    }
+  ]
+}

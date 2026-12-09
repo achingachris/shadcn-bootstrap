@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ai-15",
+  "type": "registry:block",
+  "title": "AI Search Results",
+  "description": "AI search results with an answer and sources.",
+  "categories": ["ai"],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "input",
+    "separator"
+  ],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/ai/search/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-22",
+  "type": "registry:block",
+  "title": "Color Picker",
+  "description": "Swatches and hex input with a contrast check against the page.",
+  "categories": ["forms"],
+  "registryDependencies": ["button", "field", "input"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/theme/color/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/theme/color/page.module.css"
+    }
+  ]
+}

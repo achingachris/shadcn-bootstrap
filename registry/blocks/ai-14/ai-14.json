@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ai-14",
+  "type": "registry:block",
+  "title": "Message Versions",
+  "description": "Regenerate, edit, and copy controls with versions.",
+  "categories": ["ai"],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "bubble",
+    "message",
+    "message-scroller",
+    "textarea"
+  ],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/ai/versions/page.tsx"
+    }
+  ]
+}

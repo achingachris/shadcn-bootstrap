@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-03",
+  "type": "registry:block",
+  "title": "Marketing 03",
+  "description": "A number that keeps climbing, with the people behind it.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [
+    "avatar"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "420px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

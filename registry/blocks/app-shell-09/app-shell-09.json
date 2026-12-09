@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "app-shell-09",
+  "type": "registry:block",
+  "title": "App Shell 09",
+  "description": "A responsive master-detail view with filterable list and mobile detail navigation.",
+  "categories": [
+    "app-shell"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "input"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "600px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/shell/master-detail/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/shell/master-detail/page.module.css"
+    }
+  ]
+}

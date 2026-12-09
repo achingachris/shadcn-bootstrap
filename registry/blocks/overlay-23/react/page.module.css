@@ -1,0 +1,56 @@
+@layer custom {
+  .thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 2px);
+    background: color-mix(in oklch, var(--foreground) 6%, transparent);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .thumb:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    min-height: 16rem;
+    background: color-mix(in oklch, var(--foreground) 4%, transparent);
+    border-radius: calc(var(--radius) + 2px);
+  }
+
+  .stageImg {
+    max-width: 100%;
+    max-height: min(50vh, 22rem);
+    object-fit: contain;
+  }
+
+  .thumbs {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-block: 0.25rem;
+  }
+
+  .thumbMini {
+    width: 3.5rem;
+    height: 2.75rem;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0;
+    opacity: 0.65;
+    background: transparent;
+  }
+
+  .thumbMini[aria-current="true"] {
+    opacity: 1;
+    outline: 2px solid var(--foreground);
+    outline-offset: 1px;
+  }
+}

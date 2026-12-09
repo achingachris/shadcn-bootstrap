@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-10",
+  "type": "registry:block",
+  "title": "Forum Threads",
+  "description": "Forum thread list with tags, replies, and last activity.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "chip",
+    "input"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "680px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/forum/page.tsx"
+    }
+  ]
+}

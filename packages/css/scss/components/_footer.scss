@@ -172,6 +172,19 @@
     }
   }
 
+  // Inset from the page edges, stuck to the bottom of the scrollport.
+  .footer-floating {
+    position: sticky;
+    inset-block-end: 0.75rem;
+    z-index: var(--bs-z-sticky);
+    width: auto;
+    margin: 0.75rem;
+    background-color: var(--bs-footer-bg);
+    border: 1px solid var(--bs-footer-border-color);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 8%), 0 4px 6px -4px rgb(0 0 0 / 8%);
+  }
+
   .footer-copyright {
     margin: 0;
     color: var(--bs-footer-muted-color);

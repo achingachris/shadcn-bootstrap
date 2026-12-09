@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-10",
+  "type": "registry:block",
+  "title": "Data 10",
+  "description": "A filterable three-column card grid with wrapping category chips and status metadata.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "badge",
+    "chip",
+    "grid"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "580px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/card-grid/page.tsx"
+    }
+  ]
+}

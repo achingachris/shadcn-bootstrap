@@ -43,26 +43,99 @@ export const jsDemoHtml = `<div style="width: 20rem">
   </div>
 </div>`;
 
-/** Plain-JS equivalent of each guide's mode toggle, run inside the preview frame. */
-export const modeToggleHtml = `<button type="button" class="btn btn-outline" id="mode-toggle">Toggle dark mode</button>
+/**
+ * Plain-JS mode toggle: Light, Dark or System. The HTML version on /docs/dark-mode/, and the
+ * preview of each framework guide's ModeToggle. System removes data-bs-theme, so the page
+ * follows prefers-color-scheme again.
+ */
+export const modeToggleHtml = `<div role="group" aria-label="Color mode" class="d-flex gap-1">
+  <button type="button" class="btn btn-sm btn-text" data-mode="light">Light</button>
+  <button type="button" class="btn btn-sm btn-text" data-mode="dark">Dark</button>
+  <button type="button" class="btn btn-sm btn-text" data-mode="system">System</button>
+</div>
 <script>
-  document.getElementById("mode-toggle").addEventListener("click", () => {
-    const root = document.documentElement;
-    const current = root.getAttribute("data-bs-theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    root.setAttribute("data-bs-theme", current === "dark" ? "light" : "dark");
-  });
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll("[data-mode]");
+
+  function show(mode) {
+    for (const button of buttons) {
+      const on = button.dataset.mode === mode;
+      button.setAttribute("aria-pressed", String(on));
+      button.className = "btn btn-sm " + (on ? "btn-solid theme-secondary" : "btn-text");
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const mode = button.dataset.mode;
+      if (mode === "system") root.removeAttribute("data-bs-theme");
+      else root.setAttribute("data-bs-theme", mode);
+      try {
+        if (mode === "system") localStorage.removeItem("color-mode");
+        else localStorage.setItem("color-mode", mode);
+      } catch {}
+      show(mode);
+    });
+  }
+
+  show(root.getAttribute("data-bs-theme") ?? "system");
 </script>`;
 
-const toggleBody = (n: number) =>
+/** The `choose()` body shared by the framework ModeToggles. */
+const chooseBody = (n: number) =>
   indent(
     `const root = document.documentElement;
-const current = root.getAttribute("data-bs-theme") ??
-  (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-const next = current === "dark" ? "light" : "dark";
-root.setAttribute("data-bs-theme", next);
-localStorage.setItem("color-mode", next);`,
+if (next === "system") {
+  root.removeAttribute("data-bs-theme");
+  localStorage.removeItem("color-mode");
+} else {
+  root.setAttribute("data-bs-theme", next);
+  localStorage.setItem("color-mode", next);
+}`,
     n,
   );
+
+const reactModeToggle = (useClient: boolean) => `${useClient ? `"use client";\n\n` : ""}import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+
+type Mode = "light" | "dark" | "system";
+
+const modes: { value: Mode; label: string }[] = [
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+  { value: "system", label: "System" },
+];
+
+export function ModeToggle() {
+  const [mode, setMode] = useState<Mode>("system");
+
+  // Read the saved choice after mounting, so the server render and the first client render match.
+  useEffect(() => {
+    const saved = localStorage.getItem("color-mode");
+    if (saved === "light" || saved === "dark") setMode(saved);
+  }, []);
+
+  function choose(next: Mode) {
+${chooseBody(4)}
+    setMode(next);
+  }
+
+  return (
+    <div role="group" aria-label="Color mode" className="d-flex gap-1">
+      {modes.map(({ value, label }) => (
+        <Button
+          key={value}
+          size="sm"
+          variant={mode === value ? "secondary" : "ghost"}
+          aria-pressed={mode === value}
+          onClick={() => choose(value)}
+        >
+          {label}
+        </Button>
+      ))}
+    </div>
+  );
+}`;
 
 /** Inline <head> script that applies the saved mode before first paint. */
 export const noFlashScript = `try{const m=localStorage.getItem("color-mode");if(m)document.documentElement.setAttribute("data-bs-theme",m)}catch(e){}`;
@@ -126,21 +199,7 @@ export default function Page() {
 ${indent(demo.reactMarkup, 4)}
   );
 }`,
-  modeToggle: `"use client";
-
-import { Button } from "@/components/ui/button";
-
-export function ModeToggle() {
-  function toggle() {
-${toggleBody(4)}
-  }
-
-  return (
-    <Button variant="outline" onClick={toggle}>
-      Toggle dark mode
-    </Button>
-  );
-}`,
+  modeToggle: reactModeToggle(true),
 };
 
 // --- React (Vite) -----------------------------------------------------------
@@ -175,19 +234,7 @@ export default function App() {
 ${indent(demo.reactMarkup, 4)}
   );
 }`,
-  modeToggle: `import { Button } from "@/components/ui/button";
-
-export function ModeToggle() {
-  function toggle() {
-${toggleBody(4)}
-  }
-
-  return (
-    <Button variant="outline" onClick={toggle}>
-      Toggle dark mode
-    </Button>
-  );
-}`,
+  modeToggle: reactModeToggle(false),
 };
 
 // --- Vue --------------------------------------------------------------------
@@ -220,15 +267,43 @@ const name = ref("");
 ${indent(demo.vueMarkup.replace('placeholder="Name of your project" />', 'placeholder="Name of your project" v-model="name" />'), 2)}
 </template>`,
   modeToggle: `<script setup lang="ts">
+import { onMounted, ref } from "vue";
 import { Button } from "@/components/ui/button";
 
-function toggle() {
-${toggleBody(2)}
+type Mode = "light" | "dark" | "system";
+
+const modes: { value: Mode; label: string }[] = [
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+  { value: "system", label: "System" },
+];
+
+const mode = ref<Mode>("system");
+
+onMounted(() => {
+  const saved = localStorage.getItem("color-mode");
+  if (saved === "light" || saved === "dark") mode.value = saved;
+});
+
+function choose(next: Mode) {
+${chooseBody(2)}
+  mode.value = next;
 }
 </script>
 
 <template>
-  <Button variant="outline" @click="toggle">Toggle dark mode</Button>
+  <div role="group" aria-label="Color mode" class="d-flex gap-1">
+    <Button
+      v-for="{ value, label } in modes"
+      :key="value"
+      size="sm"
+      :variant="mode === value ? 'secondary' : 'ghost'"
+      :aria-pressed="mode === value"
+      @click="choose(value)"
+    >
+      {{ label }}
+    </Button>
+  </div>
 </template>`,
   nuxtConfig: `export default defineNuxtConfig({
   css: [
@@ -285,17 +360,48 @@ ${indent(demo.angularMarkup, 4)}
   \`,
 })
 export class CreateProject {}`,
-  modeToggle: `import { Component } from "@angular/core";
+  modeToggle: `import { Component, afterNextRender, signal } from "@angular/core";
 import { SbButton } from "./ui/button";
+
+type Mode = "light" | "dark" | "system";
 
 @Component({
   selector: "app-mode-toggle",
   imports: [SbButton],
-  template: \`<button sbButton variant="outline" (click)="toggle()">Toggle dark mode</button>\`,
+  template: \`
+    <div role="group" aria-label="Color mode" class="d-flex gap-1">
+      @for (m of modes; track m.value) {
+        <button
+          sbButton
+          size="sm"
+          [variant]="mode() === m.value ? 'secondary' : 'ghost'"
+          [attr.aria-pressed]="mode() === m.value"
+          (click)="choose(m.value)"
+        >
+          {{ m.label }}
+        </button>
+      }
+    </div>
+  \`,
 })
 export class ModeToggle {
-  toggle() {
-${toggleBody(4)}
+  readonly modes: { value: Mode; label: string }[] = [
+    { value: "light", label: "Light" },
+    { value: "dark", label: "Dark" },
+    { value: "system", label: "System" },
+  ];
+  readonly mode = signal<Mode>("system");
+
+  constructor() {
+    afterNextRender(() => {
+      const saved = localStorage.getItem("color-mode");
+      if (saved === "light" || saved === "dark") this.mode.set(saved);
+    });
+  }
+
+  choose(next: Mode) {
+${chooseBody(4)}
+    this.mode.set(next);
   }
 }`,
 };

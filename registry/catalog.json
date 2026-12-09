@@ -199,6 +199,17 @@
       "approach": "docs + `aspect-ratio` helper"
     },
     {
+      "name": "image",
+      "title": "Image",
+      "origin": "bootstrap",
+      "tier": 1,
+      "batch": null,
+      "status": "built",
+      "release": "0.0.6",
+      "bootstrap": "`.img-fluid`, `.img-thumbnail`, `.figure`, `.figure-caption` (content/_images.scss)",
+      "approach": "responsive and thumbnail imgs, figure + caption, picture wrapper; React asChild for next/image; tokens on card/border/muted"
+    },
+    {
       "name": "breadcrumb",
       "title": "Breadcrumb",
       "tier": 1,
@@ -1002,7 +1013,7 @@
     {
       "name": "login-01",
       "title": "A simple login form",
-      "category": "login",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
@@ -1014,7 +1025,7 @@
     {
       "name": "login-02",
       "title": "A two column login page with a cover image",
-      "category": "login",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
@@ -1026,7 +1037,7 @@
     {
       "name": "login-03",
       "title": "A login page with a muted background color",
-      "category": "login",
+      "category": "auth",
       "featured": true,
       "release": "0.0.5",
       "frameworks": {
@@ -1039,7 +1050,7 @@
     {
       "name": "login-04",
       "title": "A login page with form and image",
-      "category": "login",
+      "category": "auth",
       "featured": true,
       "release": "0.0.5",
       "frameworks": {
@@ -1052,7 +1063,7 @@
     {
       "name": "login-05",
       "title": "A simple email-only login page",
-      "category": "login",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
@@ -1064,7 +1075,7 @@
     {
       "name": "signup-01",
       "title": "A simple signup form",
-      "category": "signup",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
@@ -1076,7 +1087,7 @@
     {
       "name": "signup-02",
       "title": "A two column signup page with a cover image",
-      "category": "signup",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
@@ -1088,7 +1099,7 @@
     {
       "name": "signup-03",
       "title": "A signup page with a muted background color",
-      "category": "signup",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
@@ -1100,7 +1111,7 @@
     {
       "name": "signup-04",
       "title": "A signup page with form and image",
-      "category": "signup",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
@@ -1112,7 +1123,7 @@
     {
       "name": "signup-05",
       "title": "A simple signup form with social providers",
-      "category": "signup",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
@@ -1120,6 +1131,2966 @@
         "angular": "planned",
         "html": "planned"
       }
+    },
+    {
+      "name": "nav-01",
+      "title": "A simple navbar with links and actions",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "built"
+      }
+    },
+    {
+      "name": "nav-02",
+      "title": "A site header that floats inset from the page edges",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "built"
+      }
+    },
+    {
+      "name": "nav-03",
+      "title": "A navbar with the brand centered",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-04",
+      "title": "A navbar with a search field",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-05",
+      "title": "A navbar with a mega menu",
+      "category": "nav",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-06",
+      "title": "A navbar that stays on screen while the page scrolls",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-07",
+      "title": "A transparent navbar over a hero",
+      "category": "nav",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-08",
+      "title": "A sidebar that collapses out of the way",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-09",
+      "title": "A sidebar with nested links",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-10",
+      "title": "An icon-only navigation rail",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-11",
+      "title": "Two sidebars, navigation on the left and context on the right",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-12",
+      "title": "A bottom tab bar",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-13",
+      "title": "Breadcrumbs for the page you are on",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-14",
+      "title": "Tabs with an underline",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-15",
+      "title": "Tabs as pills",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-16",
+      "title": "Vertical tabs",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-17",
+      "title": "Numbered pagination",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-18",
+      "title": "A list that loads more",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-19",
+      "title": "A list that loads as you scroll",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-20",
+      "title": "A stepper",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-21",
+      "title": "A command palette",
+      "category": "nav",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-22",
+      "title": "A user menu",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-23",
+      "title": "A workspace switcher",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-24",
+      "title": "A language switcher",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-25",
+      "title": "A theme toggle",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-26",
+      "title": "An announcement bar",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-27",
+      "title": "A skip-to-content link",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-28",
+      "title": "A table of contents",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-29",
+      "title": "A back-to-top button",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-30",
+      "title": "A floating action button",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-01",
+      "title": "A centered hero",
+      "category": "headers",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-02",
+      "title": "A split hero",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-03",
+      "title": "A hero with a photograph",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-04",
+      "title": "A hero with a film",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-05",
+      "title": "A hero with an illustration",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-06",
+      "title": "A hero with a form",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-07",
+      "title": "A hero with an app screenshot",
+      "category": "headers",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-08",
+      "title": "A hero with a code snippet",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-09",
+      "title": "A hero with a moving gradient",
+      "category": "headers",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-10",
+      "title": "A hero with a parallax background",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-11",
+      "title": "A page header with a title and actions",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-12",
+      "title": "A page header with tabs",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-13",
+      "title": "A page header with breadcrumbs",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-14",
+      "title": "A page header with stats",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-15",
+      "title": "A section heading",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-16",
+      "title": "A banner header",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-17",
+      "title": "A hero with a fixed photograph and color",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-01",
+      "title": "A logo cloud",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-02",
+      "title": "A stats strip",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-03",
+      "title": "A social proof counter",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-04",
+      "title": "A grid of testimonials",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-05",
+      "title": "A testimonial carousel",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-06",
+      "title": "A masonry of testimonials",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-07",
+      "title": "A single quote",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-08",
+      "title": "A video testimonial",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-09",
+      "title": "A feature grid",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-10",
+      "title": "A feature list with icons",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-11",
+      "title": "Alternating feature rows",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-12",
+      "title": "A feature with a screenshot",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-13",
+      "title": "A bento grid",
+      "category": "marketing",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-14",
+      "title": "How it works",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-15",
+      "title": "Use cases",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-16",
+      "title": "An integrations grid",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-17",
+      "title": "A comparison",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-18",
+      "title": "Security and compliance",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-19",
+      "title": "Pricing tiers",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-20",
+      "title": "A single plan",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-21",
+      "title": "A pricing comparison",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-22",
+      "title": "Pricing with a yearly toggle",
+      "category": "marketing",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-23",
+      "title": "A usage calculator",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-24",
+      "title": "An FAQ accordion",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-25",
+      "title": "A two-column FAQ",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-26",
+      "title": "A banner call to action",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-27",
+      "title": "A split call to action",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-28",
+      "title": "A call to action with an image",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-29",
+      "title": "A newsletter signup",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-30",
+      "title": "A waitlist",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-31",
+      "title": "A coming soon page",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-32",
+      "title": "A download section",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-33",
+      "title": "A countdown",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-34",
+      "title": "A team grid",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-35",
+      "title": "An about section",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-36",
+      "title": "Values",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-37",
+      "title": "A company timeline",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-38",
+      "title": "Job listings",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-39",
+      "title": "Press and awards",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-40",
+      "title": "Partner tiers",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-41",
+      "title": "A case study",
+      "category": "marketing",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-42",
+      "title": "A customer story",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-43",
+      "title": "A portfolio",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-44",
+      "title": "A masonry gallery",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-45",
+      "title": "An event agenda",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-46",
+      "title": "A speaker grid",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-47",
+      "title": "A venue",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-48",
+      "title": "A public roadmap",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-49",
+      "title": "A changelog",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-50",
+      "title": "A blog list",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-51",
+      "title": "A blog post header",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-52",
+      "title": "An author bio",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-53",
+      "title": "Related posts",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-54",
+      "title": "A contact form",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-55",
+      "title": "A contact map",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-56",
+      "title": "Contact details",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-57",
+      "title": "Office locations",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "footer-01",
+      "title": "A site footer with a brand, columns of links, and a bottom row",
+      "category": "footer",
+      "release": "0.0.6",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "built"
+      }
+    },
+    {
+      "name": "footer-02",
+      "title": "A site footer that floats inset from the page edges",
+      "category": "footer",
+      "release": "0.0.6",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "built"
+      }
+    },
+    {
+      "name": "footer-03",
+      "title": "A simple footer",
+      "category": "footer",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "footer-04",
+      "title": "A footer with a newsletter",
+      "category": "footer",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "footer-05",
+      "title": "A sitemap footer",
+      "category": "footer",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "footer-06",
+      "title": "A minimal footer",
+      "category": "footer",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "reset-password-01",
+      "title": "A form for choosing a new password",
+      "category": "auth",
+      "release": "0.0.6",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "built"
+      }
+    },
+    {
+      "name": "forgot-password-01",
+      "title": "A form that emails a password reset link",
+      "category": "auth",
+      "release": "0.0.6",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "built"
+      }
+    },
+    {
+      "name": "auth-01",
+      "title": "Social login buttons with an email link fallback",
+      "category": "auth",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "auth-02",
+      "title": "Magic link sent confirmation with resend timer",
+      "category": "auth",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "auth-03",
+      "title": "Email verification with resend and inline address change",
+      "category": "auth",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "auth-04",
+      "title": "Two-factor verification with OTP input and recovery code",
+      "category": "auth",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "auth-05",
+      "title": "Passkey sign-in and enrollment prompt",
+      "category": "auth",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "auth-06",
+      "title": "Enterprise SSO and SAML login by company domain",
+      "category": "auth",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "auth-07",
+      "title": "Session expired lock screen with quick re-authentication",
+      "category": "auth",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "auth-08",
+      "title": "Workspace invite acceptance with role and team details",
+      "category": "auth",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "onboarding-01",
+      "title": "Split onboarding welcome screen with live preview",
+      "category": "auth",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "onboarding-02",
+      "title": "Skippable onboarding carousel with step controls",
+      "category": "auth",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "onboarding-03",
+      "title": "Interactive onboarding checklist with live progress",
+      "category": "auth",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "onboarding-04",
+      "title": "Profile setup wizard with vertical stepper",
+      "category": "auth",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "onboarding-05",
+      "title": "Workspace creation with live URL preview",
+      "category": "auth",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "onboarding-06",
+      "title": "Onboarding plan selection with billing toggle",
+      "category": "auth",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "onboarding-07",
+      "title": "Device permission requests for notifications, location, and camera",
+      "category": "auth",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-01",
+      "title": "Collapsible sidebar layout with top bar and overview",
+      "category": "app-shell",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-02",
+      "title": "Top-nav application layout with search and content header",
+      "category": "app-shell",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-03",
+      "title": "Stacked layout with inverted header band and overlapping sheet",
+      "category": "app-shell",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-04",
+      "title": "Three-column inbox layout with folders, message list, and reading pane",
+      "category": "app-shell",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-05",
+      "title": "Split pane layout with resizable panels and ratio presets",
+      "category": "app-shell",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-06",
+      "title": "Settings layout with vertical side tabs",
+      "category": "app-shell",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-07",
+      "title": "Documentation layout with sidebar, article column, and table of contents",
+      "category": "app-shell",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-08",
+      "title": "Full-screen document editor layout with preview toggle and word count",
+      "category": "app-shell",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-09",
+      "title": "Master-detail layout with searchable record list and detail panel",
+      "category": "app-shell",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-10",
+      "title": "First-use empty state with primary action and starter templates",
+      "category": "app-shell",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-11",
+      "title": "No-results empty state with removable filter chips",
+      "category": "app-shell",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-12",
+      "title": "Error empty state with alert semantics and retry action",
+      "category": "app-shell",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-13",
+      "title": "No-permissions empty state with role details and access request",
+      "category": "app-shell",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-14",
+      "title": "Typographic 404 not-found page with recovery links",
+      "category": "app-shell",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-15",
+      "title": "500 internal server error page with copyable request ID",
+      "category": "app-shell",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-16",
+      "title": "Scheduled maintenance page with upgrade progress and steps",
+      "category": "app-shell",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-17",
+      "title": "Offline state page with queued edits and cached documents",
+      "category": "app-shell",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "app-shell-18",
+      "title": "Public status page with 30-day uptime bars and incident history",
+      "category": "app-shell",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "dashboard-02",
+      "title": "Analytics overview with range toggle, KPI strip, bar chart, and channels",
+      "category": "dashboard",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "dashboard-03",
+      "title": "KPI and stat cards with trend, sparkline, progress bar, and highlight",
+      "category": "dashboard",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "dashboard-04",
+      "title": "Recent activity stream with category filter chips",
+      "category": "dashboard",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "dashboard-05",
+      "title": "Recent orders and transactions table with expandable receipt details",
+      "category": "dashboard",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "dashboard-06",
+      "title": "Usage and quota meters with progress bars and threshold status",
+      "category": "dashboard",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "dashboard-07",
+      "title": "Goals and OKR progress tracker with quarter switcher",
+      "category": "dashboard",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "dashboard-08",
+      "title": "Notifications panel with unread filter and bulk mark-read",
+      "category": "dashboard",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "dashboard-09",
+      "title": "Quick actions command grid with keyboard shortcuts",
+      "category": "dashboard",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "dashboard-10",
+      "title": "Welcome greeting card with interactive daily focus list",
+      "category": "dashboard",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "dashboard-11",
+      "title": "Team overview table with status badges and workload bars",
+      "category": "dashboard",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "dashboard-12",
+      "title": "Revenue summary with monthly and quarterly breakdown",
+      "category": "dashboard",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "dashboard-13",
+      "title": "System health telemetry and regional cluster status",
+      "category": "dashboard",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "dashboard-14",
+      "title": "Sales leaderboard with top-three cards and full standings table",
+      "category": "dashboard",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-01",
+      "title": "Data table with sort, filter, search, column toggle, bulk actions, and pagination",
+      "category": "data",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-02",
+      "title": "Data table with expandable rows and inline cell editing",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-03",
+      "title": "Sticky-header data table with 1,000-row scroll virtualization",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-04",
+      "title": "Editable spreadsheet grid with coordinate bar and live totals",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-05",
+      "title": "Pivot table with dimension grouping and grand totals",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-06",
+      "title": "Comparison and specification table with differences-only toggle",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-07",
+      "title": "Description list for key-value metadata with copy actions",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-08",
+      "title": "Simple and avatar directory list with density toggle",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-09",
+      "title": "List with inline and reveal swipe action tray",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-10",
+      "title": "Filterable three-column card grid with category chips",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-11",
+      "title": "Horizontal card list with search and sort controls",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-12",
+      "title": "Collapsible tree view with expand and collapse controls",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-13",
+      "title": "File explorer with breadcrumbs, list/grid toggle, and inspector",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-14",
+      "title": "Vertical timeline with hairline markers and event filters",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-15",
+      "title": "Activity feed with avatars and inline comment composer",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-16",
+      "title": "Kanban board with four stages, quick add, and card transitions",
+      "category": "data",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-17",
+      "title": "Multi-view calendar supporting month, week, day, and agenda",
+      "category": "data",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-18",
+      "title": "Booking scheduler with day picker, 30-minute slots, and timezone",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-19",
+      "title": "Gantt roadmap with half-year zoom and status bars",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-20",
+      "title": "Hierarchical org chart with department filter chips",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-21",
+      "title": "Regional map with interactive markers and detail panel",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-22",
+      "title": "Store locator with open-now filter, branch list, and map",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-23",
+      "title": "Code diff viewer with unified and split view toggle",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-24",
+      "title": "Version history with revision rail and restore action",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-25",
+      "title": "Logs viewer with level filter chips and expandable JSON payloads",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-26",
+      "title": "Interactive terminal console with built-in commands",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-27",
+      "title": "Collapsible JSON tree viewer with copy action",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-28",
+      "title": "Multi-file code block with highlighted lines and copy button",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-29",
+      "title": "Editable badge and tag list with removable chips",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "data-30",
+      "title": "Avatar groups across sizes with overflow counter and member roster",
+      "category": "data",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-01",
+      "title": "Line chart card with series toggles and a range switch",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-02",
+      "title": "Area chart comparing this period with the last",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-03",
+      "title": "Sparkline table with an inline trend per row",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-04",
+      "title": "Candlestick chart with volume bars and interval tabs",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-05",
+      "title": "Vertical bar chart with a highlighted bar and average line",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-06",
+      "title": "Horizontal bar ranking with value labels",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-07",
+      "title": "Stacked bar chart with a legend that filters series",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-08",
+      "title": "Grouped bar chart comparing two years by quarter",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-09",
+      "title": "Histogram with bin size control and median marker",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-10",
+      "title": "Box plot comparing distributions across groups",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-11",
+      "title": "Waterfall chart from opening to closing balance",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-12",
+      "title": "Pie chart with a ranked legend and percentages",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-13",
+      "title": "Donut chart with a center total and selectable segments",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-14",
+      "title": "Treemap of spend by category",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-15",
+      "title": "Conversion funnel with step-to-step drop-off",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-16",
+      "title": "Radial gauge with target, thresholds, and status",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-17",
+      "title": "Radar chart comparing two profiles",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-18",
+      "title": "Scatter plot with a trend line and quadrant labels",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-19",
+      "title": "Bubble chart sized by a third measure",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-20",
+      "title": "Sankey diagram of traffic from source to outcome",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-21",
+      "title": "Heatmap of activity by weekday and hour",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-22",
+      "title": "Contribution graph for a year of daily activity",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "chart-23",
+      "title": "Choropleth tile map with a value scale",
+      "category": "charts",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-01",
+      "title": "Password change form with strength meter and requirements",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-02",
+      "title": "Address form with country-aware fields and saved addresses",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-03",
+      "title": "Payment card form with a live card preview",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-04",
+      "title": "Billing details form with company and tax fields",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-05",
+      "title": "Survey with mixed question types and a progress bar",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-06",
+      "title": "Multi-step form wizard with per-step validation and review",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-07",
+      "title": "Form validation summary linking to each invalid field",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-08",
+      "title": "Form builder with a field palette, canvas, and field settings",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-09",
+      "title": "Inline edit fields that save on Enter and cancel on Escape",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-10",
+      "title": "Search bar with scope select and recent searches",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-11",
+      "title": "Search with autocomplete, grouped suggestions, and highlights",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-12",
+      "title": "Faceted filters sidebar with counts and a results list",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-13",
+      "title": "Filter bar with removable chips and saved views",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-14",
+      "title": "File upload dropzone with a progress list",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-15",
+      "title": "Avatar upload with crop, zoom, and preview",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-16",
+      "title": "Rich text editor with a formatting toolbar",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-17",
+      "title": "Markdown editor with split preview",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-18",
+      "title": "Signature pad with clear and typed-name fallback",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-19",
+      "title": "Date picker field with presets",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-20",
+      "title": "Date range picker with two months and quick ranges",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-21",
+      "title": "Time picker with slots and a 12 or 24 hour switch",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-22",
+      "title": "Color picker with swatches, hex input, and contrast check",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-23",
+      "title": "Tag input with suggestions and multi-select",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-24",
+      "title": "Combobox with avatars, groups, and a create option",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-25",
+      "title": "Range sliders for price, with linked number inputs",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-26",
+      "title": "Rating input with stars, half steps, and labels",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "form-27",
+      "title": "Phone input with country code select and formatting",
+      "category": "forms",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-01",
+      "title": "General settings with workspace name, URL, language, and time zone",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-02",
+      "title": "Profile settings with avatar, bio, and links",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-03",
+      "title": "Security settings with two-factor setup, sessions, and devices",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-04",
+      "title": "Notification settings as a channel by event matrix",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-05",
+      "title": "Appearance settings with theme, accent, density, and a live preview",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-06",
+      "title": "Billing settings with payment method and invoice history",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-07",
+      "title": "Subscription management with plan change and cancellation",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-08",
+      "title": "Plan usage with limits and an upgrade prompt",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-09",
+      "title": "Team members table with roles and row actions",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-10",
+      "title": "Invite members by email with role and pending invites",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-11",
+      "title": "Permissions matrix of roles by capability",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-12",
+      "title": "API keys with create, reveal once, and revoke",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-13",
+      "title": "Webhooks with endpoints, events, and delivery log",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-14",
+      "title": "Integrations and connected apps with connect and manage",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-15",
+      "title": "Feature flags with environments and rollout percentage",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-16",
+      "title": "Single sign-on configuration with SAML fields and test",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-17",
+      "title": "Domains with DNS records and verification status",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-18",
+      "title": "Audit log with actor, action, and filters",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-19",
+      "title": "Data export and CSV import with column mapping",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-20",
+      "title": "Privacy and consent settings with data requests",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "settings-21",
+      "title": "Danger zone with transfer and delete account",
+      "category": "settings",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-01",
+      "title": "Product grid with sort and a result count",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-02",
+      "title": "Product cards: simple, with quick view, and with a hover image",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-03",
+      "title": "Category page with filters and a product grid",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-04",
+      "title": "Collection banner with a title, copy, and a shop link",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-05",
+      "title": "Promo banner with a discount code and countdown",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-06",
+      "title": "Product detail with gallery, variants, size guide, and add to cart",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-07",
+      "title": "Quick view modal with variants and add to cart",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-08",
+      "title": "Size and variant picker with unavailable options",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-09",
+      "title": "Stock indicators: in stock, low, back-order, and sold out",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-10",
+      "title": "Reviews and ratings with a breakdown and sort",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-11",
+      "title": "Review form with star rating and photo upload",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-12",
+      "title": "Cart drawer with line items and a subtotal",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-13",
+      "title": "Cart page with quantity steppers and an order summary",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-14",
+      "title": "Mini cart popover in the header",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-15",
+      "title": "Coupon input with applied, invalid, and expired states",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-16",
+      "title": "Gift card purchase with amount, message, and preview",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-17",
+      "title": "Order summary with totals, tax, and shipping",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-18",
+      "title": "Single-page checkout with contact, shipping, and payment",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-19",
+      "title": "Multi-step checkout with a step indicator",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-20",
+      "title": "Guest checkout with an express pay row",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-21",
+      "title": "Shipping method selector with prices and delivery dates",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-22",
+      "title": "Payment method selector for card, PayPal, and M-Pesa",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-23",
+      "title": "Order confirmation with next steps",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-24",
+      "title": "Order history with status and reorder",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-25",
+      "title": "Order detail with items, addresses, and payment",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-26",
+      "title": "Shipment tracker with a progress timeline",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-27",
+      "title": "Return and refund request with reasons and a method",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-28",
+      "title": "Printable receipt with line items and totals",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-29",
+      "title": "Wishlist with move to cart",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-30",
+      "title": "Recently viewed products row",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ecommerce-31",
+      "title": "Recommendations and bundle upsell",
+      "category": "ecommerce",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "finance-01",
+      "title": "Wallet balance card with accounts and quick actions",
+      "category": "finance",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "finance-02",
+      "title": "Transaction list grouped by day with filters",
+      "category": "finance",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "finance-03",
+      "title": "Transaction detail with status timeline and receipt",
+      "category": "finance",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "finance-04",
+      "title": "Send and receive money with amount keypad and recipient",
+      "category": "finance",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "finance-05",
+      "title": "Payment request with a shareable link and status",
+      "category": "finance",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "finance-06",
+      "title": "Bank accounts and cards management with a default method",
+      "category": "finance",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "finance-07",
+      "title": "Payouts with schedule, balance, and history",
+      "category": "finance",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "finance-08",
+      "title": "Invoice builder with line items and live totals",
+      "category": "finance",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "finance-09",
+      "title": "Invoice view with status, pay, and download",
+      "category": "finance",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "finance-10",
+      "title": "Expense tracker with categories and a monthly total",
+      "category": "finance",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "finance-11",
+      "title": "Budget overview with category limits and remaining",
+      "category": "finance",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "finance-12",
+      "title": "Subscription paywall over locked content",
+      "category": "finance",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "finance-13",
+      "title": "Upgrade modal comparing the current plan with the next",
+      "category": "finance",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "finance-14",
+      "title": "Payment success and failure states with retry",
+      "category": "finance",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-01",
+      "title": "Chat with a thread list and a conversation",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-02",
+      "title": "Message bubbles with grouping, replies, and read receipts",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-03",
+      "title": "Typing indicator and presence states",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-04",
+      "title": "Chat input with attachments, emoji, and send",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-05",
+      "title": "Email reader with a thread, attachments, and quick reply",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-06",
+      "title": "Email composer with recipients, formatting, and attachments",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-07",
+      "title": "Comments thread with nested replies and sort",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-08",
+      "title": "Mentions in a composer with a people picker",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-09",
+      "title": "Reactions bar with counts and a picker",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-10",
+      "title": "Forum thread list with tags, replies, and last activity",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-11",
+      "title": "Question and answers with voting and an accepted answer",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-12",
+      "title": "Polls with live results after voting",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-13",
+      "title": "Notifications dropdown with tabs and mark all read",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-14",
+      "title": "Video call with a participant grid and controls",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-15",
+      "title": "Voice call with incoming, active, and ended states",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-16",
+      "title": "User profile page with cover, stats, and tabs",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-17",
+      "title": "Followers and following lists with follow buttons",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-18",
+      "title": "Post composer with media, audience, and a character count",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-19",
+      "title": "Social feed with a composer, posts, and a side column",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-20",
+      "title": "Post cards: text, image, link preview, and repost",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-21",
+      "title": "Stories strip with a viewer",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-22",
+      "title": "Share and invite modal with a link and people",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-23",
+      "title": "Referral program with a link, rewards, and progress",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "communication-24",
+      "title": "Notification center page with filters, groups, and bulk actions",
+      "category": "communication",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ai-01",
+      "title": "AI chat with messages, a prompt, and an empty state",
+      "category": "ai",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ai-02",
+      "title": "Streaming message with a stop button and a caret",
+      "category": "ai",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ai-03",
+      "title": "Conversation history sidebar grouped by date with search",
+      "category": "ai",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ai-04",
+      "title": "Copilot side panel next to a document",
+      "category": "ai",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ai-05",
+      "title": "Prompt input with attachments and tools",
+      "category": "ai",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ai-06",
+      "title": "Model and agent selector with capabilities",
+      "category": "ai",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ai-07",
+      "title": "Suggestion chips that fill the prompt",
+      "category": "ai",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ai-08",
+      "title": "Inline AI suggestion with accept and dismiss",
+      "category": "ai",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ai-09",
+      "title": "Tool call and reasoning trace with expandable steps",
+      "category": "ai",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ai-10",
+      "title": "Source citations panel with numbered references",
+      "category": "ai",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ai-11",
+      "title": "Token and usage meter with context window and cost",
+      "category": "ai",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ai-12",
+      "title": "Generated artifact preview with code and preview tabs",
+      "category": "ai",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ai-13",
+      "title": "Feedback with thumbs up and down and a reason form",
+      "category": "ai",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ai-14",
+      "title": "Regenerate, edit, and copy controls with versions",
+      "category": "ai",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "ai-15",
+      "title": "AI search results with an answer and sources",
+      "category": "ai",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-01",
+      "title": "Task list with sections, priorities, and quick add",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-02",
+      "title": "Task detail with properties, subtasks, and activity",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-03",
+      "title": "Project portfolio with health, progress, and owners",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-04",
+      "title": "Time tracker with a running timer and today's entries",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-05",
+      "title": "Weekly timesheet grid with totals and submit",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-06",
+      "title": "Meeting scheduler that finds a time across attendees",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-07",
+      "title": "Whiteboard canvas with sticky notes and a toolbar",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-08",
+      "title": "Workflow editor with nodes, connections, and an inspector",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-09",
+      "title": "Report builder with dimensions, measures, and a preview",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-10",
+      "title": "Notes app with a list, an editor, and tags",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-11",
+      "title": "Media library with a grid, selection, and details",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-12",
+      "title": "CMS entry editor with fields, status, and publish",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-13",
+      "title": "SQL console with a query editor, results, and history",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-14",
+      "title": "API playground with a request builder and a response",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-15",
+      "title": "Deployments list with status, commit, and duration",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-16",
+      "title": "CI pipeline view with stages, jobs, and logs",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-17",
+      "title": "Incident page with a timeline, impact, and updates",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-18",
+      "title": "File manager with folders, breadcrumbs, and multi-select",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "productivity-19",
+      "title": "Calendar booking with availability slots and confirmation",
+      "category": "productivity",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-01",
+      "title": "Confirm dialog with a clear primary action",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-02",
+      "title": "Form dialog that validates before closing",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-03",
+      "title": "Destructive dialog that asks you to type the name",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-04",
+      "title": "Full-screen dialog with a header and a sticky footer",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-05",
+      "title": "Side sheet for editing a record",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-06",
+      "title": "Bottom drawer with a handle and a stepper",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-07",
+      "title": "Popover with a small form",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-08",
+      "title": "Tooltips on a toolbar with keyboard shortcuts",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-09",
+      "title": "Hover card previewing a person",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-10",
+      "title": "Dropdown menu with groups, checks, shortcuts, and a submenu",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-11",
+      "title": "Context menu on a file row",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-12",
+      "title": "Toasts for success, error, undo, and a pending action",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-13",
+      "title": "Page banners for info, success, warning, and error",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-14",
+      "title": "Inline alerts inside forms and cards",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-15",
+      "title": "Loading skeletons for a card, a list, and a table",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-16",
+      "title": "Spinners in a button, a section, and a full overlay",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-17",
+      "title": "Progress as a bar, a circle, and steps",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-18",
+      "title": "Cookie consent with preferences",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-19",
+      "title": "Feedback widget with a category and a message",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-20",
+      "title": "NPS prompt with a follow-up question",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-21",
+      "title": "Product tour with coachmarks and steps",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-22",
+      "title": "What's new popup with release highlights",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "overlay-23",
+      "title": "Image lightbox with thumbnails and keyboard navigation",
+      "category": "overlays",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "content-01",
+      "title": "Article page with a reading column, figures, and footnotes",
+      "category": "content",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "content-02",
+      "title": "Pull quotes and block quotes in running text",
+      "category": "content",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "content-03",
+      "title": "Callout boxes for note, tip, warning, and danger",
+      "category": "content",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "content-04",
+      "title": "Tabbed content with panels of text and media",
+      "category": "content",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "content-05",
+      "title": "Glossary with an A to Z index and search",
+      "category": "content",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "content-06",
+      "title": "Legal page with numbered sections and a contents list",
+      "category": "content",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "content-07",
+      "title": "Resource downloads with file type, size, and version",
+      "category": "content",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "content-08",
+      "title": "Image gallery with captions and a category filter",
+      "category": "content",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "content-09",
+      "title": "Carousel with thumbnails, arrows, and a counter",
+      "category": "content",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "content-10",
+      "title": "Before and after image slider",
+      "category": "content",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "content-11",
+      "title": "Video player with custom controls and chapters",
+      "category": "content",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "content-12",
+      "title": "Podcast player with speed, skip, and show notes",
+      "category": "content",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "content-13",
+      "title": "Playlist with a now-playing row and a queue",
+      "category": "content",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "content-14",
+      "title": "Embeds for a video, a map, and a post, loaded on click",
+      "category": "content",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "mobile-01",
+      "title": "Bottom sheet with snap points over a map",
+      "category": "mobile",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "mobile-02",
+      "title": "Action sheet with a destructive option and cancel",
+      "category": "mobile",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "mobile-03",
+      "title": "App bar with a large title that collapses on scroll",
+      "category": "mobile",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "mobile-04",
+      "title": "Segmented control switching between views",
+      "category": "mobile",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "mobile-05",
+      "title": "Pull to refresh on a list",
+      "category": "mobile",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "mobile-06",
+      "title": "Splash screen that hands over to the app",
+      "category": "mobile",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "utility-01",
+      "title": "Offline banner that reports reconnection",
+      "category": "utility",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "utility-02",
+      "title": "Update available banner with reload and release notes",
+      "category": "utility",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "utility-03",
+      "title": "Age gate with a date of birth check",
+      "category": "utility",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "utility-04",
+      "title": "Region, language, and currency selector",
+      "category": "utility",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "utility-05",
+      "title": "Accessibility settings for text size, contrast, and motion",
+      "category": "utility",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "utility-06",
+      "title": "Keyboard shortcuts dialog with search",
+      "category": "utility",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "utility-07",
+      "title": "Help center search with popular topics",
+      "category": "utility",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "utility-08",
+      "title": "Support widget with articles and a message form",
+      "category": "utility",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "utility-09",
+      "title": "Contact support form with category, severity, and attachments",
+      "category": "utility",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "utility-10",
+      "title": "Report a problem with a screenshot and diagnostics",
+      "category": "utility",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "utility-11",
+      "title": "Print view of a document with print styles",
+      "category": "utility",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
     }
   ]
 }

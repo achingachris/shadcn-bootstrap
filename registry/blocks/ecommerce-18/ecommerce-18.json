@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-18",
+  "type": "registry:block",
+  "title": "Single-page checkout",
+  "description": "Single-page checkout with contact, shipping, and payment.",
+  "categories": ["ecommerce"],
+  "registryDependencies": ["button", "checkbox", "field", "grid", "input", "label", "native-select", "separator"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "940px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/checkout/page.tsx"
+    }
+  ]
+}

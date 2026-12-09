@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-07",
+  "type": "registry:block",
+  "title": "Popover small form",
+  "description": "Popover with a small form for adding a label from a board card.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "field", "input", "popover"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "560px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/popover-form/page.tsx"
+    }
+  ]
+}

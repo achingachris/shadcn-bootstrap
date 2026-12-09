@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-21",
+  "type": "registry:block",
+  "title": "Settings 21",
+  "description": "Danger zone with transfer and delete account.",
+  "categories": ["settings"],
+  "registryDependencies": ["alert", "button", "dialog", "field", "input"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "680px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/danger/page.tsx"
+    }
+  ]
+}
