@@ -14,7 +14,7 @@ Give Bootstrap 6 projects the shadcn/ui look and the shadcn "own your code" work
 
 **Primary audience: React, Next.js, Vue and Angular apps.** They get components with shadcn's structure and props (`<Button variant="outline" size="sm">`, `<Card>`, `<CardHeader>`, `<CardTitle>`…) that render Bootstrap 6 classes. Bootstrap's own JavaScript (`data-bs-*` attributes, delegated on `document`) supplies behavior in every framework. **Plain HTML projects** keep the Bootstrap markup and use the same CSS.
 
-**Shipped (0.0.41 on npm and jsDelivr):** tokens + bridge, all 66 of shadcn's components as CSS plus React, Vue and Angular components (0.0.4), the registry (`dist/registry`), a precompiled CSS bundle, per-framework setup guides, the docs site with a theme generator, a shadcn/ui migration guide and agent skills. Everything else in the catalog is built in the repository and ships in 0.0.5 (`release: "0.0.5"`): the Bootstrap-only components, Footer and the React/Next.js blocks.
+**Shipped (0.0.5 on npm and jsDelivr):** tokens + bridge, all 66 of shadcn's components as CSS plus React, Vue and Angular components (0.0.4), the Bootstrap-only components and Footer (0.0.5), the first 27 React/Next.js blocks (dashboard, login, signup, sidebar; 0.0.5), the registry (`dist/registry`), a precompiled CSS bundle, per-framework setup guides, the docs site with a theme generator, a shadcn/ui migration guide and agent skills. Everything else in the catalog is built in the repository and ships in 0.0.6 (`release: "0.0.6"`): Image and the other 416 React/Next.js blocks.
 
 **Next (0.1.0):** the `init` / `add` / `diff` / `list` CLI with framework detection (#32). **v1.0 bar:** CLI, every component verified in real framework apps (#22) and the accessibility follow-ups (#27).
 
@@ -143,11 +143,11 @@ Releases are automated with release-please (see AGENTS.md, "Git and releases"). 
 - [x] `.github/workflows/publish.yml`: on every push to `main`, release-please opens or updates the release PR (version bump in `package.json`, `.release-please-manifest.json` and the marked README lines, plus `CHANGELOG.md`); merging it tags the release and creates the GitHub release
 - [x] The same workflow's `publish` job runs `npm ci`, `npm run build` and `npm publish` through npm trusted publishing (OIDC, no token); npm's staged publishing may hold a version for the maintainer's approval
 - [x] `.github/workflows/pr-target.yml`: only `dev` or release-please's branch may open a PR into `main`
-- [x] Released: 0.0.1 (starter set), 0.0.2, 0.0.3, 0.0.4 (all 66 components, forced with a `Release-As:` footer), 0.0.41 (also forced)
+- [x] Released: 0.0.1 (starter set), 0.0.2, 0.0.3, 0.0.4 (all 66 components, forced with a `Release-As:` footer), 0.0.41 (also forced), 0.0.5 (Bootstrap-only components, Footer and the first blocks, also forced)
 - [ ] Visual tests and a smoke test of `npx shadcn-bootstrap@<v> list` before publishing (the second needs the CLI)
 - [ ] Purge jsDelivr `@latest` after release (manual; not automated)
 - [ ] SRI hashes for shadcn-bootstrap's own CDN files in release notes
-- [ ] v0.0.5: Bootstrap-only components, Footer and blocks (their catalog `release`)
+- [ ] v0.0.6: Image and the remaining blocks (their catalog `release`; forced with `Release-As: 0.0.6` in #71)
 - [ ] v0.1.0: CLI
 
 ### Phase 7: Docs + launch
@@ -174,7 +174,7 @@ Everything Bootstrap 6 documents, presented the shadcn/ui way. `docs/src/lib/boo
 
 ## Components
 
-Status: ✅ built · 🟡 in progress · ⬜ planned. Every catalog component is built. Batch 0 is the starter set (released in 0.0.1), batches 1 to 6 the rest of shadcn's 66 (0.0.4); the Release column is the version each ships in (components at `0.0.5` are built but unreleased until then).
+Status: ✅ built · 🟡 in progress · ⬜ planned. Every catalog component is built. Batch 0 is the starter set (released in 0.0.1), batches 1 to 6 the rest of shadcn's 66 (0.0.4); 0.0.5 added the Bootstrap-only components and Footer; the Release column is the version each ships in (components at `0.0.6` are built but unreleased until then).
 
 %%COMPONENT_TABLES%%
 

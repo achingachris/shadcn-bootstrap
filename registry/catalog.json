@@ -1136,7 +1136,7 @@
       "name": "nav-01",
       "title": "A simple navbar with links and actions",
       "category": "nav",
-      "release": "0.0.5",
+      "release": "0.0.6",
       "frameworks": {
         "react": "built",
         "vue": "planned",
@@ -1148,7 +1148,7 @@
       "name": "nav-02",
       "title": "A site header that floats inset from the page edges",
       "category": "nav",
-      "release": "0.0.5",
+      "release": "0.0.6",
       "frameworks": {
         "react": "built",
         "vue": "planned",
@@ -1883,7 +1883,7 @@
       "name": "footer-01",
       "title": "A site footer with a brand, columns of links, and a bottom row",
       "category": "footer",
-      "release": "0.0.5",
+      "release": "0.0.6",
       "frameworks": {
         "react": "built",
         "vue": "planned",
@@ -1895,7 +1895,7 @@
       "name": "footer-02",
       "title": "A site footer that floats inset from the page edges",
       "category": "footer",
-      "release": "0.0.5",
+      "release": "0.0.6",
       "frameworks": {
         "react": "built",
         "vue": "planned",
@@ -1935,7 +1935,7 @@
       "name": "reset-password-01",
       "title": "A form for choosing a new password",
       "category": "auth",
-      "release": "0.0.5",
+      "release": "0.0.6",
       "frameworks": {
         "react": "built",
         "vue": "planned",
@@ -1947,7 +1947,7 @@
       "name": "forgot-password-01",
       "title": "A form that emails a password reset link",
       "category": "auth",
-      "release": "0.0.5",
+      "release": "0.0.6",
       "frameworks": {
         "react": "built",
         "vue": "planned",
