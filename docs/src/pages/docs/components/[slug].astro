@@ -7,9 +7,11 @@ import Terminal from "../../../components/Terminal.astro";
 import CodeBlock from "../../../components/CodeBlock.astro";
 import FrameworkTabs from "../../../components/FrameworkTabs.astro";
 import BlocksNav from "../../../components/BlocksNav.astro";
+import BlocksList from "../../../components/BlocksList.astro";
 import BootstrapRef from "../../../components/BootstrapRef.astro";
-import { catalog, componentHref, getExamples, getManifest, hasCss, isBlockPart, type CatalogEntry } from "../../../lib/catalog";
-import { CLI_VERSION, componentCss, ROOT } from "../../../lib/build-info";
+import { catalog, componentHref, getExamples, getManifest, hasCss, isBlockPart, isReleased, type CatalogEntry } from "../../../lib/catalog";
+import { blocksIn, plannedIn } from "../../../lib/blocks";
+import { CLI_VERSION, componentCss, ROOT, VERSION } from "../../../lib/build-info";
 import { AI_PROVIDERS, componentPrompt } from "../../../lib/ai";
 import { REPO } from "../../../lib/skills";
 import { addOutput, addedFiles } from "../../../lib/cli-output";
@@ -125,8 +127,14 @@ const aiPrompt = built
     })
   : "";
 
+// Page layouts in this component's category (Footer). They are the same page, not a second menu item.
+const layouts = isBlockPart(entry) ? blocksIn(entry.name) : [];
+const plannedLayouts = isBlockPart(entry) ? plannedIn(entry.name) : [];
+const unreleasedLayouts = layouts.filter((b) => !isReleased({ status: "built", release: b.release } as never, VERSION));
+
 const headings = built
   ? [
+      ...(layouts.length > 0 || plannedLayouts.length > 0 ? [{ depth: 2, slug: "blocks", text: "Blocks" }] : []),
       { depth: 2, slug: "installation", text: "Installation" },
       ...(manifest.variants?.length ? [{ depth: 2, slug: "variants", text: "Variants" }] : []),
       { depth: 2, slug: "examples", text: "Examples" },
@@ -138,6 +146,21 @@ const headings = built
 ---
 <DocsLayout title={entry.title} description={manifest?.description ?? `Planned for ${entry.release}.`} eyebrow={isBlockPart(entry) ? "UI Blocks" : "Components"} headings={headings}>
   {isBlockPart(entry) && <BlocksNav slot="header" current={entry.name} />}
+  {(layouts.length > 0 || plannedLayouts.length > 0) && (
+    <>
+      <h2 id="blocks">Blocks</h2>
+      <p>Page layouts built from {entry.title}.</p>
+      {unreleasedLayouts.length > 0 && (
+        <div class="alert mb-5" role="status">
+          <div class="alert-title">Not in a release yet</div>
+          <div class="alert-description">
+            {unreleasedLayouts.length === layouts.length ? "These blocks are not in the published package" : "Some of these blocks are not in the published package"} ({VERSION}). They are built in the repository and ship in {unreleasedLayouts[0].release}.
+          </div>
+        </div>
+      )}
+      <BlocksList blocks={layouts} planned={plannedLayouts} />
+    </>
+  )}
   {built ? (
     <>
       <h2 id="installation">Installation</h2>

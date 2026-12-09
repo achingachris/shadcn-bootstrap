@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "nav-13",
+  "type": "registry:block",
+  "title": "Nav 13",
+  "description": "Breadcrumbs for the page you are on.",
+  "categories": ["nav"],
+  "registryDependencies": ["breadcrumb"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "420px" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" }
+  ]
+}

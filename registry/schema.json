@@ -358,8 +358,9 @@
                 "enum": [
                   "dashboard",
                   "sidebar",
-                  "login",
-                  "signup"
+                  "nav",
+                  "footer",
+                  "auth"
                 ]
               },
               "featured": {

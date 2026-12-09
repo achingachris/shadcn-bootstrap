@@ -1002,7 +1002,7 @@
     {
       "name": "login-01",
       "title": "A simple login form",
-      "category": "login",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
@@ -1014,7 +1014,7 @@
     {
       "name": "login-02",
       "title": "A two column login page with a cover image",
-      "category": "login",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
@@ -1026,7 +1026,7 @@
     {
       "name": "login-03",
       "title": "A login page with a muted background color",
-      "category": "login",
+      "category": "auth",
       "featured": true,
       "release": "0.0.5",
       "frameworks": {
@@ -1039,7 +1039,7 @@
     {
       "name": "login-04",
       "title": "A login page with form and image",
-      "category": "login",
+      "category": "auth",
       "featured": true,
       "release": "0.0.5",
       "frameworks": {
@@ -1052,7 +1052,7 @@
     {
       "name": "login-05",
       "title": "A simple email-only login page",
-      "category": "login",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
@@ -1064,7 +1064,7 @@
     {
       "name": "signup-01",
       "title": "A simple signup form",
-      "category": "signup",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
@@ -1076,7 +1076,7 @@
     {
       "name": "signup-02",
       "title": "A two column signup page with a cover image",
-      "category": "signup",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
@@ -1088,7 +1088,7 @@
     {
       "name": "signup-03",
       "title": "A signup page with a muted background color",
-      "category": "signup",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
@@ -1100,7 +1100,7 @@
     {
       "name": "signup-04",
       "title": "A signup page with form and image",
-      "category": "signup",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
@@ -1112,13 +1112,284 @@
     {
       "name": "signup-05",
       "title": "A simple signup form with social providers",
-      "category": "signup",
+      "category": "auth",
       "release": "0.0.5",
       "frameworks": {
         "react": "built",
         "vue": "planned",
         "angular": "planned",
         "html": "planned"
+      }
+    },
+    {
+      "name": "nav-01",
+      "title": "A simple navbar with links and actions",
+      "category": "nav",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "built"
+      }
+    },
+    {
+      "name": "nav-02",
+      "title": "A site header that floats inset from the page edges",
+      "category": "nav",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "built"
+      }
+    },
+    {
+      "name": "nav-03",
+      "title": "A navbar with the brand centered",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-04",
+      "title": "A navbar with a search field",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-05",
+      "title": "A navbar with a mega menu",
+      "category": "nav",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-06",
+      "title": "A navbar that stays on screen while the page scrolls",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-07",
+      "title": "A transparent navbar over a hero",
+      "category": "nav",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-08",
+      "title": "A sidebar that collapses out of the way",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-09",
+      "title": "A sidebar with nested links",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-10",
+      "title": "An icon-only navigation rail",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-11",
+      "title": "Two sidebars, navigation on the left and context on the right",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-12",
+      "title": "A bottom tab bar",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-13",
+      "title": "Breadcrumbs for the page you are on",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-14",
+      "title": "Tabs with an underline",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-15",
+      "title": "Tabs as pills",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-16",
+      "title": "Vertical tabs",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-17",
+      "title": "Numbered pagination",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-18",
+      "title": "A list that loads more",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-19",
+      "title": "A list that loads as you scroll",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-20",
+      "title": "A stepper",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-21",
+      "title": "A command palette",
+      "category": "nav",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-22",
+      "title": "A user menu",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-23",
+      "title": "A workspace switcher",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-24",
+      "title": "A language switcher",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-25",
+      "title": "A theme toggle",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-26",
+      "title": "An announcement bar",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-27",
+      "title": "A skip-to-content link",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-28",
+      "title": "A table of contents",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-29",
+      "title": "A back-to-top button",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "nav-30",
+      "title": "A floating action button",
+      "category": "nav",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "footer-01",
+      "title": "A site footer with a brand, columns of links, and a bottom row",
+      "category": "footer",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "built"
+      }
+    },
+    {
+      "name": "footer-02",
+      "title": "A site footer that floats inset from the page edges",
+      "category": "footer",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "built"
+      }
+    },
+    {
+      "name": "reset-password-01",
+      "title": "A form for choosing a new password",
+      "category": "auth",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "built"
+      }
+    },
+    {
+      "name": "forgot-password-01",
+      "title": "A form that emails a password reset link",
+      "category": "auth",
+      "release": "0.0.5",
+      "frameworks": {
+        "react": "built",
+        "vue": "planned",
+        "angular": "planned",
+        "html": "built"
       }
     }
   ]

@@ -1,0 +1,6 @@
+@layer custom {
+  .section {
+    min-height: 70vh;
+    scroll-margin-top: 1.5rem;
+  }
+}

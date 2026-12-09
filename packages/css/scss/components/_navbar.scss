@@ -62,6 +62,19 @@ $close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' v
     }
   }
 
+  // Inset from the page edges: a full border, a radius and a shadow, stuck to the top.
+  .navbar-floating {
+    position: sticky;
+    inset-block-start: 0.75rem;
+    z-index: var(--bs-z-sticky);
+    width: auto;
+    margin: 0.75rem;
+    background-color: var(--bs-navbar-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 8%), 0 4px 6px -4px rgb(0 0 0 / 8%);
+  }
+
   // shadcn's sticky header: stays on top, translucent with a blur where supported. The blur
   // sits on a ::before (as Bootstrap's .navbar-translucent does), so the navbar itself gets
   // no backdrop-filter, which would trap fixed-position descendants.

@@ -301,16 +301,50 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 | sidebar-14 | sidebar | A sidebar on the right | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
 | sidebar-15 | sidebar | A left and right sidebar | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
 | sidebar-16 | sidebar | A sidebar with a sticky site header | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
-| login-01 | login | A simple login form | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
-| login-02 | login | A two column login page with a cover image | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
-| login-03 ★ | login | A login page with a muted background color | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
-| login-04 ★ | login | A login page with form and image | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
-| login-05 | login | A simple email-only login page | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
-| signup-01 | signup | A simple signup form | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
-| signup-02 | signup | A two column signup page with a cover image | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
-| signup-03 | signup | A signup page with a muted background color | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
-| signup-04 | signup | A signup page with form and image | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
-| signup-05 | signup | A simple signup form with social providers | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| login-01 | auth | A simple login form | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| login-02 | auth | A two column login page with a cover image | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| login-03 ★ | auth | A login page with a muted background color | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| login-04 ★ | auth | A login page with form and image | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| login-05 | auth | A simple email-only login page | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| signup-01 | auth | A simple signup form | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| signup-02 | auth | A two column signup page with a cover image | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| signup-03 | auth | A signup page with a muted background color | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| signup-04 | auth | A signup page with form and image | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| signup-05 | auth | A simple signup form with social providers | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| nav-01 | nav | A simple navbar with links and actions | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
+| nav-02 | nav | A site header that floats inset from the page edges | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
+| nav-03 | nav | A navbar with the brand centered | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-04 | nav | A navbar with a search field | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-05 ★ | nav | A navbar with a mega menu | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-06 | nav | A navbar that stays on screen while the page scrolls | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-07 ★ | nav | A transparent navbar over a hero | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-08 | nav | A sidebar that collapses out of the way | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-09 | nav | A sidebar with nested links | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-10 | nav | An icon-only navigation rail | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-11 | nav | Two sidebars, navigation on the left and context on the right | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-12 | nav | A bottom tab bar | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-13 | nav | Breadcrumbs for the page you are on | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-14 | nav | Tabs with an underline | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-15 | nav | Tabs as pills | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-16 | nav | Vertical tabs | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-17 | nav | Numbered pagination | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-18 | nav | A list that loads more | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-19 | nav | A list that loads as you scroll | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-20 | nav | A stepper | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-21 ★ | nav | A command palette | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-22 | nav | A user menu | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-23 | nav | A workspace switcher | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-24 | nav | A language switcher | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-25 | nav | A theme toggle | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-26 | nav | An announcement bar | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-27 | nav | A skip-to-content link | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-28 | nav | A table of contents | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-29 | nav | A back-to-top button | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| nav-30 | nav | A floating action button | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| footer-01 | footer | A site footer with a brand, columns of links, and a bottom row | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
+| footer-02 | footer | A site footer that floats inset from the page edges | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
+| reset-password-01 | auth | A form for choosing a new password | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
+| forgot-password-01 | auth | A form that emails a password reset link | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
 
 ## Open decisions
 - [ ] Package name: keep `shadcn-bootstrap` or rebrand

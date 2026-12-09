@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "nav-02",
+  "type": "registry:block",
+  "title": "Nav 02",
+  "description": "A site header that floats inset from the page edges.",
+  "categories": ["nav"],
+  "registryDependencies": ["button", "navbar"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" },
+    { "path": "react/components/site-header.tsx", "type": "component", "framework": "react" },
+    { "path": "html/nav-02.html", "type": "page", "framework": "html", "target": "nav.html" }
+  ]
+}

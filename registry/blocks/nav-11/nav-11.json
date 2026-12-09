@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "nav-11",
+  "type": "registry:block",
+  "title": "Nav 11",
+  "description": "Two sidebars, navigation on the left and context on the right.",
+  "categories": ["nav"],
+  "registryDependencies": ["sidebar"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" },
+    { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/sidebar-right.tsx", "type": "component", "framework": "react" }
+  ]
+}
