@@ -5,6 +5,7 @@ description: Every token has a light and a dark value. Bootstrap 6's color-schem
 ---
 import Example from "../../components/Example.astro";
 import BootstrapRef from "../../components/BootstrapRef.astro";
+import { modeToggleHtml } from "../../lib/framework-snippets";
 
 Each color token is written as `light-dark(light, dark)`. Bootstrap 6 sets `color-scheme: light dark` on the root, so by default the page follows the operating system. Every example on this site has its own **Light** and **Dark** buttons to try both.
 
@@ -27,23 +28,11 @@ export const forced = `<div class="d-flex flex-wrap gap-3">
 
 ## Add a toggle
 
-A toggle only needs to set `data-bs-theme` on `<html>` and remember the choice. Run the snippet in the preview; it toggles that preview only. Each framework guide has the same toggle as a component: [React](/docs/frameworks/react/#dark-mode), [Next.js](/docs/frameworks/next/#dark-mode), [Vue](/docs/frameworks/vue/#dark-mode), [Angular](/docs/frameworks/angular/#dark-mode).
+A toggle sets `data-bs-theme` on `<html>` and remembers the choice. Give it a **System** option too: it removes the attribute, so the page follows the operating system again. Run the snippet in the preview; it toggles that preview only. Each framework guide has the same toggle as a component: [React](/docs/frameworks/react/#dark-mode), [Next.js](/docs/frameworks/next/#dark-mode), [Vue](/docs/frameworks/vue/#dark-mode), [Angular](/docs/frameworks/angular/#dark-mode).
 
-export const toggle = `<button type="button" class="btn btn-outline" id="mode-toggle">Toggle dark mode</button>
-<script>
-  const root = document.documentElement;
-  document.getElementById("mode-toggle").addEventListener("click", () => {
-    const current = root.getAttribute("data-bs-theme") ??
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const next = current === "dark" ? "light" : "dark";
-    root.setAttribute("data-bs-theme", next);
-    try { localStorage.setItem("color-mode", next); } catch {}
-  });
-</script>`;
+<Example code={modeToggleHtml} frame title="Light, Dark and System" minHeight="8rem" />
 
-<Example code={toggle} frame title="Toggle button" minHeight="8rem" />
-
-To avoid a flash of the wrong mode on load, apply the saved value in a small inline script in `<head>`, before any CSS. This site does the same.
+To avoid a flash of the wrong mode on load, apply the saved value in a small inline script in `<head>`, before any CSS ([HTML guide](/docs/frameworks/html/#dark-mode)). This site does the same.
 
 ## Color scheme utilities
 
@@ -73,6 +62,57 @@ export const schemes = `<div class="d-flex flex-wrap gap-3">
 <Example code={schemes} title="Color scheme utilities" minHeight="12rem" frameworks />
 
 Prefer `data-bs-theme` for whole sections: it also sets `color-scheme`, and it adjusts Bootstrap's shadow strength for dark backgrounds. The utilities suit small parts, such as a dark code panel on a light page.
+
+## Custom color modes
+
+`data-bs-theme` takes any name, not only `light` and `dark`. A custom mode is a set of tokens under that name, plus the `color-scheme` it builds on: tokens you don't set keep their `light-dark()` values, and `color-scheme` picks which side they take.
+
+export const midnightCss = `[data-bs-theme="midnight"] {
+  color-scheme: dark;
+  --bs-shadow-strength: 2.4;
+  --background: oklch(0.21 0.04 265);
+  --foreground: oklch(0.96 0.01 265);
+  --card: oklch(0.25 0.045 265);
+  --card-foreground: oklch(0.96 0.01 265);
+  --popover: oklch(0.25 0.045 265);
+  --popover-foreground: oklch(0.96 0.01 265);
+  --primary: oklch(0.75 0.13 245);
+  --primary-foreground: oklch(0.21 0.04 265);
+  --secondary: oklch(0.3 0.05 265);
+  --secondary-foreground: oklch(0.96 0.01 265);
+  --muted: oklch(0.3 0.05 265);
+  --muted-foreground: oklch(0.74 0.03 265);
+  --accent: oklch(0.33 0.055 265);
+  --accent-foreground: oklch(0.96 0.01 265);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.75 0.13 245);
+}`;
+
+export const midnightHtml = `<div data-bs-theme="midnight" data-sb-theme class="bg-body rounded-7 p-5" style="width: 20rem">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Midnight</h3>
+      <p class="card-description">A custom color mode.</p>
+    </div>
+    <div class="card-body d-grid gap-3">
+      <input class="form-control" placeholder="Email" aria-label="Email">
+      <button type="button" class="btn btn-solid theme-primary">Subscribe</button>
+    </div>
+  </div>
+</div>`;
+
+<Example title="A midnight mode" css={midnightCss} code={midnightHtml} minHeight="16rem" frameworks />
+
+- **On `<html>`**, the attribute alone is enough. Load the rule after your tokens file, since both set the same tokens on the root.
+- **On part of a page**, add `data-sb-theme` next to it, as in the example. The bridge maps tokens onto Bootstrap's `--bs-*` variables on the root, and `data-sb-theme` makes it map them again inside the subtree, as for a [scoped theme](/docs/theming/#scope-a-theme-to-part-of-a-page).
+- Set `color-scheme: dark` for a dark mode, so native controls and every token you didn't set follow, and raise `--bs-shadow-strength` as Bootstrap's own dark mode does (`2.4`), so shadows still show on a dark background.
+
+A few of Bootstrap's own rules are written for the value `dark` itself (the navbar's link colors, for one), so a custom mode doesn't get them. Set those components' variables in the mode's rule if you use them.
+
+## Sass: `$color-mode-type`
+
+Bootstrap's `color-mode()` mixin writes a rule for one mode: inside `@media (prefers-color-scheme)` with `$color-mode-type: "media-query"` (the default), or under `[data-bs-theme]` with `"data"`. In Alpha 2, none of Bootstrap's own CSS uses it, so the setting only changes what the mixin writes in your Sass. shadcn-bootstrap doesn't use it either: its tokens follow `color-scheme` through `light-dark()`, and `data-bs-theme` sets `color-scheme`. With either setting, the operating system's preference and the attribute both switch shadcn-bootstrap's colors, with or without a Sass build. See [Sass](/docs/customize/sass/).
 
 ## Why `light-dark()`
 

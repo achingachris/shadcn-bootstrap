@@ -111,6 +111,37 @@ export const scopedHtml = `<div class="d-grid gap-4" style="width: 20rem">
 
 Tokens are different: `--primary`, `--radius` and the rest are inherited, so setting them on a parent does reach everything inside. See [Theming: Scope a theme](/docs/theming/#scope-a-theme-to-part-of-a-page).
 
+## Make your own component theme-aware
+
+Bootstrap's components take a color from the `.theme-*` classes because they read the `--bs-theme-*` variables those classes set, with their own variable as the fallback. Nothing sets `--bs-theme-*` by default, so without a class the fallback applies. Write your own components the same way and every theme color works on them, with no CSS per color:
+
+export const calloutCss = `@layer custom {
+  .callout {
+    --callout-color: var(--foreground);
+    --callout-bg: var(--muted);
+    --callout-border-color: var(--border);
+
+    padding: 0.75rem 1rem;
+    color: var(--bs-theme-fg, var(--callout-color));
+    background-color: var(--bs-theme-bg-subtle, var(--callout-bg));
+    border: 1px solid var(--bs-theme-border, var(--callout-border-color));
+    border-inline-start-width: 4px;
+    border-radius: var(--bs-radius-5);
+  }
+}`;
+
+export const calloutHtml = `<div class="d-grid gap-3" style="width: 22rem">
+  <div class="callout small">A callout with no theme class uses its own colors.</div>
+  <div class="callout theme-info small">With theme-info, it takes the info color.</div>
+  <div class="callout theme-danger small">With theme-danger, the destructive color.</div>
+</div>`;
+
+<Example title="A callout that takes any theme color" css={calloutCss} code={calloutHtml} minHeight="12rem" />
+
+- Read the pair that fits the job: `bg` with `contrast` for a solid fill, `bg-subtle` with `fg` for a tint, as in [Colors: Pairings](/docs/customize/colors/#pairings).
+- `.theme-reset` sets every `--bs-theme-*` back to nothing, so a callout inside a themed area falls back to its own colors again.
+- Keep the component's own variables out of the `--bs-` namespace (`--callout-*` here), so a later Bootstrap release can't define the same names.
+
 ## Find a component's variables
 
 - Each component page has a **CSS** section with the file shadcn-bootstrap ships for it. The variables it sets are the ones it changed from Bootstrap's defaults.
