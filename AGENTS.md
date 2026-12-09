@@ -61,6 +61,7 @@ docs/                              Astro docs site (npm workspace)
 docs/src/lib/bootstrap-coverage.ts Every page of Bootstrap 6's docs and where we cover it: drives the Customize, Layout, Content, Forms and Utilities menus, <BootstrapRef /> and /docs/bootstrap/
 docs/src/lib/logo.mjs              The logo's paths. Single source for the header logo and the generated files in docs/public
 skills/<name>/SKILL.md             Agent skills (playbooks for coding agents), documented at /docs/ai/
+.cursor/skills/                    Internal design skills for agents in this repo. Not published. .claude/skills/ links here.
 agents/                            Internal plan for maintainers and agents
 dist/                              Build output (gitignored, published to npm)
 ```
@@ -127,6 +128,13 @@ Don't use the shadcn logo or imply endorsement by or affiliation with shadcn. Ke
 ### Skills
 
 `skills/` holds agent skills in Bootstrap's format (`npx skills add achingachris/shadcn-bootstrap`): frontmatter `name`, `description` (what it does and "Use when…", under 1024 characters) and `guide` (the matching docs page), then a workflow checklist and steps. They follow the docs, so when a change makes a skill wrong (setup steps, file paths, component APIs, the CLI shipping), update the skill in the same PR. The list on `/docs/ai/` comes from the skills' frontmatter, and each skill gets its own page at `/docs/ai/<name>/` (rendered from its `SKILL.md`, also served raw at `/skills/<name>/SKILL.md`), so a new skill needs no docs edits beyond its place in `ORDER` in `docs/src/lib/skills.ts`.
+
+`.cursor/skills/` is separate and stays off the docs site. It holds skills for designing this repo, not skills a user's project installs:
+
+- `shadcn-bootstrap-design` says how to design a block, a docs page, or component CSS here. Read it before that work.
+- `ui-ux-pro-max` is UI UX Pro Max 2.15.0, MIT, vendored from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (see its `LICENSE` and `SOURCE.md`). Run `python3 .cursor/skills/ui-ux-pro-max/scripts/search.py`. Its palettes, fonts, and a suggestion to skip dark mode do not override `themes.mjs` or the requirement that light and dark both work. The design skill says which parts to keep.
+
+`.claude/skills/` is a symlink to those two folders so Claude Code loads the same files. Do not add either skill to `skills/` or to `ORDER` in `docs/src/lib/skills.ts`.
 
 ## Adding a component
 
