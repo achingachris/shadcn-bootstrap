@@ -7,7 +7,7 @@ import { changelogEntries } from "../../lib/changelog";
 
 const publishedVersions = new Set(changelogEntries.map((e) => e.version));
 const pendingComponents = builtComponents.filter((c) => !isReleased(c, VERSION));
-/** Earliest semver those pending components are marked for (today: 0.1.0). */
+/** Earliest semver those pending components are marked for (today: 0.0.5). */
 const nextRelease =
   pendingComponents
     .map((c) => c.release)
