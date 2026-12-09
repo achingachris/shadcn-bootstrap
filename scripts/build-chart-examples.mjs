@@ -263,7 +263,7 @@ function xy(o) {
       .map((k, s) => {
         const dotColor = o.dotColors ? d.color : color(k);
         const inner = o.dotIcon ? `\n  ${o.dotIcon}\n` : o.labels?.[k] ? `<span class="chart-label">${o.labels[k](d)}</span>` : "";
-        return `<span class="chart-dot"${attrs({ "data-chart-show": o.show?.[k] })} style="--chart-value: ${tops[i][keys.indexOf(k)]}${o.dotColors ? `; --chart-color: ${dotColor}` : ""}">${inner}</span>`;
+        return `<span class="chart-dot"${attrs({ "data-chart-show": o.show?.[k] })} style="--chart-value: ${tops[i][keys.indexOf(k)]}; --chart-color: ${dotColor}">${inner}</span>`;
       });
     const rows = keys.map((k) => ({
       name: o.rowName ?? SERIES[k].name,
@@ -694,6 +694,7 @@ const kcalRows = (d) => [{ name: "Running", value: d.running, color: SERIES.runn
 const tooltips = [
   ["Default", tipCard("Tooltip - Default", "Default tooltip with ChartTooltipContent.", activity({}))],
   ["Line indicator", tipCard("Tooltip - Line Indicator", "Tooltip with line indicator.", activity({ indicator: "line" }))],
+  ["Dashed indicator", tipCard("Tooltip - Dashed Indicator", "Tooltip with dashed indicator.", activity({ indicator: "dashed" }))],
   ["No indicator", tipCard("Tooltip - No Indicator", "Tooltip with no indicator.", activity({ indicator: "none" }))],
   ["Custom label", tipCard("Tooltip - Custom label", "Tooltip with custom label from chartConfig.", activity({ indicator: "line", tooltipLabel: () => "Activities" }))],
   ["Label formatter", tipCard("Tooltip - Label Formatter", "Tooltip with label formatter.", activity({ tooltipLabel: (d) => d.long }))],

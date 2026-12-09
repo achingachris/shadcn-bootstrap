@@ -125,7 +125,7 @@ Coming from shadcn/ui, `<InputGroup>` maps to Input Group. The older pattern of 
 
 ## Tokens
 
-Set these on the wrapper, or on a parent to change every adorned input in it.
+`.form-adorn` declares these itself, so a value set on a parent doesn't reach it. Set them on the wrapper (`style="--bs-form-adorn-gap: 0.75rem"`), or in a rule that targets `.form-adorn`, such as `.toolbar .form-adorn { … }`, to change every adorned input in a place.
 
 | Token | Default | Sets |
 | --- | --- | --- |

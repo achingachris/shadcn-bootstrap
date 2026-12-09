@@ -37,8 +37,12 @@ interface ComponentPromptInput {
   installUrl: string;
   /** First npm version that ships the component. */
   release: string;
-  /** Registry dependencies, transitively, dependencies first. */
+  /** Registry dependencies, transitively, dependencies first (including those without CSS). */
   deps: string[];
+  /** The components among `deps` and `name` that ship a CSS file, dependencies first. */
+  cssFiles: string[];
+  /** The component or one of its dependencies uses Bootstrap's JavaScript (data-bs-* attributes). */
+  usesJs: boolean;
   /** Release the CLI is planned for. */
   cliVersion: string;
   /** GitHub "owner/repo" for the agent skills. */
@@ -49,14 +53,31 @@ interface ComponentPromptInput {
 export function componentPrompt(c: ComponentPromptInput): string {
   const all = [...c.deps, c.name];
   const list = (names: string[]) => names.map((n) => `\`${n}\``).join(", ");
+  const styled = c.cssFiles.length > 0;
+  const steps = [
+    `Work out my framework (React, Next.js, Vue, Angular or plain HTML). If shadcn-bootstrap and Bootstrap 6 are not set up yet, follow ${c.installUrl} first.`,
+    `${c.title} ships in shadcn-bootstrap ${c.release}. If node_modules/shadcn-bootstrap/dist/registry/${c.name} is missing from my installed version, upgrade the package, or copy the files from the Source${styled ? " and CSS sections" : " section"} of the docs page.`,
+    `Copy ${c.deps.length ? `${list(all)} (${c.title} and its dependencies, in that order)` : list(all)} from node_modules/shadcn-bootstrap/dist/registry/<name>/: the source for my framework into my UI components folder (components/ui in Next.js, src/components/ui in a Vite React project, src/components/ui/<name> in Vue, src/app/ui in Angular; under src/ if my Next.js project has one)${
+      styled
+        ? ` and ${list(c.cssFiles.map((n) => `${n}.css`))} into my component styles. Plain HTML projects need only the CSS.`
+        : `. It has no CSS file of its own: it renders classes Bootstrap already ships, so plain HTML projects write those classes directly, as the HTML examples in the docs show.`
+    } React and Vue components import \`cn\` from \`@/lib/utils\`; copy dist/registry/lib/utils.ts there if it is missing.`,
+    ...(styled || c.usesJs
+      ? [
+          [
+            styled ? `Load ${c.cssFiles.length > 1 ? "each CSS file" : "the CSS file"} after Bootstrap 6, tokens.css and bridge.css.` : "",
+            c.usesJs ? "Make sure Bootstrap's JavaScript loads on the client (it drives the data-bs-* behavior)." : "",
+          ]
+            .filter(Boolean)
+            .join(" "),
+        ]
+      : []),
+    "Use it once on a page, following the examples in the docs, and check it in light and dark mode.",
+  ];
   return [
     `Add the ${c.title} component from shadcn-bootstrap (an unofficial community port of shadcn/ui for Bootstrap 6) to my project. Docs: ${c.url}`,
     "",
-    `1. Work out my framework (React, Next.js, Vue, Angular or plain HTML). If shadcn-bootstrap and Bootstrap 6 are not set up yet, follow ${c.installUrl} first.`,
-    `2. ${c.title} ships in shadcn-bootstrap ${c.release}. If node_modules/shadcn-bootstrap/dist/registry/${c.name} is missing from my installed version, upgrade the package, or copy the files from the Source and CSS sections of the docs page.`,
-    `3. Copy ${c.deps.length ? `${list(all)} (${c.title} and its dependencies, in that order)` : list(all)} from node_modules/shadcn-bootstrap/dist/registry/<name>/: the source for my framework into my UI components folder (components/ui in React and Next.js, src/components/ui/<name> in Vue, src/app/ui in Angular) and <name>.css into my component styles. Plain HTML projects need only the CSS. React and Vue components import \`cn\` from \`@/lib/utils\`; copy dist/registry/lib/utils.ts there if it is missing.`,
-    "4. Load each CSS file after Bootstrap 6, tokens.css and bridge.css, and make sure Bootstrap's JavaScript loads on the client (it drives the data-bs-* behavior).",
-    `5. Use it once on a page, following the examples in the docs, and check it in light and dark mode.`,
+    ...steps.map((step, i) => `${i + 1}. ${step}`),
     "",
     `The \`npx shadcn-bootstrap add ${c.name}\` CLI (planned for ${c.cliVersion}) will do steps 2 and 3 for you; until it ships, copy by hand. If you support agent skills, \`npx skills add ${c.repo}\` installs the shadcn-bootstrap-components skill, which covers these steps.`,
   ].join("\n");
@@ -119,10 +140,10 @@ This project uses shadcn-bootstrap (an unofficial community port of shadcn/ui) o
 
 - Components live in \`<components folder>\` and are ours to edit. Use them like shadcn/ui: \`<Button variant="outline">\`, \`<Card>\`, \`<DialogTrigger>\`. Add a new one from \`node_modules/shadcn-bootstrap/dist/registry/<name>/\`, never from ui.shadcn.com.
 - Styling is Bootstrap 6 classes plus shadcn-bootstrap's CSS. Never write Tailwind classes (\`flex\`, \`space-y-4\`, \`text-muted-foreground\`).
-- Bootstrap 6 renamed many Bootstrap 5 classes: \`.btn-primary\` is \`.btn-solid.theme-primary\`, \`.form-check\` is \`.check\`, \`.form-select\` is \`select.form-control\`, \`.modal\` is \`<dialog class="dialog">\`, \`.dropdown\` is \`.menu\`, \`.text-muted\` is \`.fg-3\`. Before using a class, confirm it exists in \`node_modules/bootstrap/dist/css/bootstrap.css\`.
+- Bootstrap 6 renamed many Bootstrap 5 classes: \`.btn-primary\` is \`.btn-solid.theme-primary\`, \`.form-check\` is \`.check\`, \`.form-select\` is \`select.form-control\`, \`.modal\` is \`<dialog class="dialog">\`, \`.dropdown\` is \`.menu\`, \`.text-muted\` is \`.fg-3\`. Before using a class, confirm it exists in \`node_modules/bootstrap/dist/css/bootstrap.css\` or in shadcn-bootstrap's own CSS (\`node_modules/shadcn-bootstrap/dist/css/shadcn-bootstrap.css\`); classes such as \`.card-title\` and \`.kbd\` come only from the latter.
 - Responsive utilities use a prefix: \`md:d-flex\`, \`md:col-6\`, not \`d-md-flex\`.
 - Spacing steps differ from Tailwind's: \`gap-3\` is 0.5rem, \`gap-5\` is 1rem.
-- Behavior comes from Bootstrap's JavaScript through \`data-bs-*\` attributes. It is loaded once, on the client, in \`<file>\`. Overlays have no \`open\` prop: to open one from code, give it an \`id\` and call \`Dialog.getOrCreateInstance("#id").show()\` from \`bootstrap\`.
+- Behavior comes from Bootstrap's JavaScript through \`data-bs-*\` attributes. It is loaded once, on the client, in \`<file>\`. Overlays have no \`open\` prop: to open one from code, give it an \`id\` and call \`Dialog.getOrCreateInstance("#id").show()\` from \`bootstrap\` (\`Drawer.getOrCreateInstance\` for Sheet and Drawer).
 - Colors and radius are shadcn tokens (\`--primary\`, \`--muted-foreground\`, \`--radius\`) overridden in \`<token file>\`. Colors are \`light-dark(light, dark)\`. Don't hard-code colors; use a token or a Bootstrap utility (\`fg-3\`, \`bg-2\`).
 - Dark mode is \`data-bs-theme="dark"\` on \`<html>\`, not a \`.dark\` class.
 - \`bootstrap\` and \`shadcn-bootstrap\` are pinned to exact versions. Don't change them unless asked to upgrade.

@@ -145,7 +145,6 @@
     "--input",
     "--ring",
     "--background",
-    "--border",
     "--radius"
   ]
 }

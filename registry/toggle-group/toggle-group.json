@@ -48,6 +48,7 @@
     "--accent",
     "--accent-foreground",
     "--input",
-    "--ring"
+    "--ring",
+    "--radius"
   ]
 }

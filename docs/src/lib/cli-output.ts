@@ -54,7 +54,7 @@ export function addOutput(names: string[], framework: CliFramework = "react"): s
     lines.push(`Link ${styled.length === 1 ? "it" : "them"} after tokens.css and bridge.css:`);
     for (const n of styled) lines.push(`  <link rel="stylesheet" href="css/components/${n}.css">`);
   } else {
-    lines.push(`CSS is imported from ${CSS_DIR[framework]}/index.css, which init added to your entry file.`);
+    lines.push(`This CSS reaches the page through ${CSS_DIR[framework]}/index.css. Import that file once in your entry file, as init printed.`);
   }
   return lines.join("\n");
 }
@@ -72,7 +72,7 @@ export function addBlockOutput(block: { name: string; registryDependencies: stri
     lines.push("The block imports these packages. Install them with:");
     lines.push(`  npm install ${block.dependencies.join(" ")}`);
   } else {
-    lines.push(`CSS is imported from ${CSS_DIR.react}/index.css, which init added to your entry file.`);
+    lines.push(`This CSS reaches the page through ${CSS_DIR.react}/index.css. Import that file once in your entry file, as init printed.`);
   }
   return lines.join("\n");
 }

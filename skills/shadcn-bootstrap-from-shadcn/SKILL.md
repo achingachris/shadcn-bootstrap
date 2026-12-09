@@ -6,7 +6,7 @@ guide: /docs/migration/
 
 # Convert shadcn/ui code to shadcn-bootstrap
 
-shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6. Components keep shadcn's names, parts and most props, so imports and JSX usually survive. What changes: Radix behavior becomes Bootstrap's JavaScript (`data-bs-*`), and Tailwind classes become Bootstrap 6 utilities. Bootstrap 6 (`6.0.0-alpha.2`) renamed many Bootstrap 5 classes, so check every class name against the installed CSS.
+shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6. Components keep shadcn's names, parts and most props, so imports and JSX usually survive. What changes: Radix behavior becomes Bootstrap's JavaScript (`data-bs-*`), and Tailwind classes become Bootstrap 6 utilities. Bootstrap 6 (`6.0.0-alpha.2`) renamed many Bootstrap 5 classes, so check every class name against Bootstrap's installed CSS and shadcn-bootstrap's own.
 
 Set up the project first with the framework skill (`shadcn-bootstrap-react`, `-next`, `-vue`, `-angular`), then copy components with `shadcn-bootstrap-components`.
 
@@ -57,7 +57,7 @@ Same as shadcn: `variant`, `size`, `asChild`, `buttonVariants()`, `className`, `
 
 Different, because Bootstrap's JavaScript owns the behavior:
 
-- **Overlays** (Dialog, Alert Dialog, Sheet, Drawer): no `open` / `onOpenChange`. Triggers render `data-bs-toggle` and `data-bs-target="#<id>"`. To open from code, set `id` on the root (`<Dialog id="edit">`) and call `Dialog.getOrCreateInstance("#edit").show()` from `import("bootstrap")`.
+- **Overlays** (Dialog, Alert Dialog, Sheet, Drawer): no `open` / `onOpenChange`. Triggers render `data-bs-toggle` and `data-bs-target="#<id>"`. To open from code, set `id` on the root (`<Dialog id="edit">`) and call `Dialog.getOrCreateInstance("#edit").show()` from `import("bootstrap")` (`Drawer.getOrCreateInstance` for Sheet and Drawer).
 - **Dropdown Menu**: placement and offset are Bootstrap options on the trigger (`<DropdownMenuTrigger data-bs-placement="bottom-end" data-bs-offset="0,4">`), not `align` / `sideOffset` on the content. Items must be direct children of `DropdownMenuContent`.
 - **Tooltip**: content is plain text; `TooltipProvider` is accepted but does nothing.
 - **Checkbox, Switch, Radio**: native `<input>` elements, so `checked`, `defaultChecked`, `name` and `required` behave like any input.
@@ -137,11 +137,12 @@ These follow the bridge in `bridge.css` (`--bs-fg-3: var(--muted-foreground)`, `
 
 ## Step 6: Check every class name
 
-Bootstrap 6 is alpha and renamed much of Bootstrap 5 (`.form-check` is `.check`/`.radio`, `.form-switch` is `.switch`, `.form-select` is `select.form-control`, `.modal` is `.dialog`, `.offcanvas` is `.drawer`, `.dropdown` is `.menu`, `.text-body-secondary` and `.text-muted` are `.fg-3`, `.btn-primary` is `.btn-solid.theme-primary`, and `fs-1` to `fs-6` are gone in favor of `fs-xs`, `fs-sm`, `fs-md`, `fs-lg`, `fs-xl`, `fs-2xl` up to `fs-6xl`). Before keeping a class, confirm it exists:
+Bootstrap 6 is alpha and renamed much of Bootstrap 5 (`.form-check` is `.check`/`.radio`, `.form-switch` is `.switch`, `.form-select` is `select.form-control`, `.modal` is `.dialog`, `.offcanvas` is `.drawer`, `.dropdown` is `.menu`, `.text-body-secondary` and `.text-muted` are `.fg-3`, `.btn-primary` is `.btn-solid.theme-primary`, and `fs-1` to `fs-6` are gone in favor of `fs-xs`, `fs-sm`, `fs-md`, `fs-lg`, `fs-xl`, `fs-2xl` up to `fs-6xl`). Before keeping a class, confirm it exists in Bootstrap's CSS or in shadcn-bootstrap's own (`.card-title`, `.kbd` and the other component classes come only from the latter):
 
 ```sh
 grep -E '^\s*\.fg-3 ?[,{]' node_modules/bootstrap/dist/css/bootstrap.css
 grep -c 'md\\:d-flex' node_modules/bootstrap/dist/css/bootstrap.css
+grep -cE '\.card-title[ ,{.:]' node_modules/shadcn-bootstrap/dist/css/shadcn-bootstrap.css
 grep -n "gap" node_modules/bootstrap/scss/_utilities.scss | head
 ```
 

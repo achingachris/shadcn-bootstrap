@@ -5,7 +5,7 @@
   "title": "Sidebar 06",
   "description": "A sidebar with submenus as dropdowns.",
   "categories": ["sidebar", "dashboard"],
-  "registryDependencies": ["sidebar", "breadcrumb", "separator", "dropdown-menu", "card", "button"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "dropdown-menu", "card", "button", "grid"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "800px", "shadcn": "sidebar-06" },
   "files": [

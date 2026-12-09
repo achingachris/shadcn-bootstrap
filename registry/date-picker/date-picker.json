@@ -2,7 +2,7 @@
   "$schema": "../schema.json#/$defs/manifest",
   "name": "date-picker",
   "title": "Date Picker",
-  "description": "A date picker component with range and presets.",
+  "description": "A date picker that opens Bootstrap's datepicker from a button or input, with single, multiple and range selection.",
   "tier": 2,
   "bootstrap": {
     "classes": [

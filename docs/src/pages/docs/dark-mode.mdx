@@ -4,6 +4,7 @@ title: Dark mode
 description: Every token has a light and a dark value. Bootstrap 6's color-scheme decides which one you see.
 ---
 import Example from "../../components/Example.astro";
+import BootstrapRef from "../../components/BootstrapRef.astro";
 
 Each color token is written as `light-dark(light, dark)`. Bootstrap 6 sets `color-scheme: light dark` on the root, so by default the page follows the operating system. Every example on this site has its own **Light** and **Dark** buttons to try both.
 
@@ -76,3 +77,5 @@ Prefer `data-bs-theme` for whole sections: it also sets `color-scheme`, and it a
 ## Why `light-dark()`
 
 Using `light-dark()` instead of a `.dark` class means one token definition covers both modes and nested overrides just work. It needs Chrome/Edge 123+, Firefox 120+ and Safari 17.5+, all below Bootstrap 6's own browser floor.
+
+<BootstrapRef />

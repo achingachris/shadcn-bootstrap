@@ -4,7 +4,7 @@
 //     <input type="range" class="form-range-input" min="0" max="100" value="50">
 //   </div>
 //
-// The filled part of the track comes from --bs-range-fill (0–1) on .form-range:
+// The filled part of the track comes from --bs-range-fill (0 to 1) on .form-range:
 // Bootstrap's Range plugin keeps it in sync in plain HTML, the components set it.
 $fill-rtl: linear-gradient(
   to left,

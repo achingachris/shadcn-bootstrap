@@ -548,6 +548,15 @@ $chart-max-axes: 12;
 
   :is(.chart-area, .chart-line) .chart-dot {
     inset-block-start: calc((var(--chart-max, 100) - var(--chart-value, 0)) / (var(--chart-max, 100) - var(--chart-min, 0)) * 100%);
+
+    // A dot sits in its point, not inside its series, so it can't inherit the series' color.
+    // Without a --chart-color of its own, the nth dot of a point takes --chart-n, which is what
+    // the nth series defaults to. A dot's own --chart-color (inline) still wins.
+    @for $i from 2 through 5 {
+      &:nth-child(#{$i} of .chart-dot) {
+        --chart-color: var(--chart-#{$i});
+      }
+    }
   }
 
   .chart-dots .chart-dot {

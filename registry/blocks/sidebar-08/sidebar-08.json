@@ -5,7 +5,7 @@
   "title": "Sidebar 08",
   "description": "An inset sidebar with secondary navigation.",
   "categories": ["sidebar", "dashboard"],
-  "registryDependencies": ["sidebar", "breadcrumb", "separator", "collapsible", "dropdown-menu", "avatar"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "collapsible", "dropdown-menu", "avatar", "grid"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "800px", "shadcn": "sidebar-08" },
   "files": [

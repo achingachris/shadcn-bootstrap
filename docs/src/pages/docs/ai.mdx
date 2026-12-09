@@ -8,6 +8,7 @@ import CodeBlock from "../../components/CodeBlock.astro";
 import { projectAgentsMd } from "../../lib/ai";
 import { skills, REPO } from "../../lib/skills";
 import { allPages } from "../../lib/nav";
+import BootstrapRef from "../../components/BootstrapRef.astro";
 
 export const guideTitle = (href) => (href === "/docs/components/" ? "Components" : allPages.find((p) => p.href === href)?.title ?? href);
 
@@ -65,3 +66,5 @@ Then point the other agents at that file instead of copying it:
 - **GitHub Copilot**: add a line to `.github/copilot-instructions.md` that says to follow the "UI: shadcn-bootstrap" section of `AGENTS.md`.
 
 Start a new agent session after changing these files, then ask for something that tempts it toward Tailwind or Radix ("add a confirmation dialog before deleting an item") and check that it uses your components and `data-bs-*` attributes.
+
+<BootstrapRef />

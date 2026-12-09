@@ -68,6 +68,7 @@
     "--border",
     "--background",
     "--card",
-    "--ring"
+    "--ring",
+    "--radius"
   ]
 }

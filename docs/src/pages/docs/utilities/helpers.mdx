@@ -59,7 +59,7 @@ export const iconLink = `<div class="d-flex flex-wrap gap-6 align-items-center">
 
 <Example title="icon-link and icon-link-hover" code={iconLink} minHeight="6rem" frameworks />
 
-The icon moves towards the inline end; in [RTL](/docs/customize/rtl/), flip an arrow icon with `:dir(rtl)` so it points the same way it moves.
+The hover nudge is a physical `translate3d(0.25em, 0, 0)`, so the icon always moves to the right, and nothing flips an arrow icon in [RTL](/docs/customize/rtl/). Under `dir="rtl"` the icon sits on the left of the text and the nudge moves it right, toward the text. For an RTL page, use a left-pointing arrow and set `--bs-icon-link-icon-transform` to `translate3d(-0.25em, 0, 0)`.
 
 ## Position
 

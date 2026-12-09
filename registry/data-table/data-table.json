@@ -2,7 +2,7 @@
   "$schema": "../schema.json#/$defs/manifest",
   "name": "data-table",
   "title": "Data Table",
-  "description": "A powerful table for displaying and managing large sets of data, with sorting, filtering, and more.",
+  "description": "Table chrome for large data sets: toolbar, sortable column header button, empty row and pagination. Sorting, filtering and selection logic stay with the app.",
   "tier": 3,
   "bootstrap": {
     "classes": [

@@ -5,9 +5,10 @@ description: Load shadcn-bootstrap from a CDN, install it from npm, or copy comp
 ---
 import Example from "../../components/Example.astro";
 import Terminal from "../../components/Terminal.astro";
-import { bootstrap, shadcnBootstrapCdn, VERSION, CLI_VERSION } from "../../lib/build-info";
+import { bootstrap, shadcnBootstrapCdn, VERSION } from "../../lib/build-info";
 import { addOutput } from "../../lib/cli-output";
 import { installOutput } from "../../lib/framework-snippets";
+import BootstrapRef from "../../components/BootstrapRef.astro";
 
 export const snippet1 = `✔ Wrote components.json
 ✔ Created css/tokens.css
@@ -37,13 +38,13 @@ shadcn-bootstrap supports the browsers Bootstrap 6 Alpha 2 supports, and adds no
 | Firefox | 147 |
 | Safari, on macOS, iOS and iPadOS | 26 |
 
-Browsers built on the same engines (Brave, Opera, Vivaldi, Arc) work at the same engine versions. The CSS relies on these platform features, all available from the versions above unless the table says otherwise:
+Browsers built on the same engines (Brave, Opera, Vivaldi, Arc) work at the same engine versions. The CSS of Bootstrap 6 and shadcn-bootstrap relies on these platform features, all available from the versions above unless the table says otherwise:
 
 | Feature | Used for | Available from |
 | --- | --- | --- |
 | `light-dark()` | Every color token, so one value covers both modes | Chrome 123, Firefox 120, Safari 17.5 |
 | `oklch()` and `color-mix()` | Token values, and tints such as `--destructive` at 10% | Chrome 111, Firefox 113, Safari 16.2 |
-| Relative colors (`oklch(from …)`) | Bootstrap's button hover and active colors, Chart | Chrome 119, Firefox 128, Safari 16.4. Complete from Chrome 131, Firefox 133, Safari 18 |
+| Relative colors (`oklch(from …)`) | Bootstrap's own CSS, for its shadows and some button hover and active colors. shadcn-bootstrap's CSS doesn't use them | Chrome 119, Firefox 128, Safari 16.4. Complete from Chrome 131, Firefox 133, Safari 18 |
 | Cascade layers (`@layer`) | Keeping component CSS above Bootstrap's and below utilities | Chrome 99, Firefox 97, Safari 15.4 |
 | `:has()` | Field, Input Group, Label and other parts that style a parent by its contents | Chrome 105, Firefox 121, Safari 15.4 |
 | Container queries | CSS Grid's `g-col-*`, stacks, Footer | Chrome 105, Firefox 110, Safari 16 |
@@ -105,7 +106,7 @@ export const importCss = `@import "bootstrap/dist/css/bootstrap.css";
 
 ## CLI
 
-The CLI will copy files into your project instead of linking a bundle, so you can edit them: CSS for every project, plus React, Vue or Angular components in framework projects. It's the shadcn workflow, planned for {CLI_VERSION}. Until then, every component released in the version you installed is in the npm package under `node_modules/shadcn-bootstrap/dist/registry/<name>/` (CSS, plus `react/`, `vue/` and `angular/` folders) for you to copy by hand. The React and Vue components import `cn` from `@/lib/utils`, so also copy `node_modules/shadcn-bootstrap/dist/registry/lib/utils.ts` to where `@/lib/utils` resolves: `src/lib/utils.ts` in a Vite project (React, Vue), `lib/utils.ts` in Next.js. In a plain HTML project the CLI will look like this:
+The CLI will copy files into your project instead of linking a bundle, so you can edit them: CSS for every project, plus React, Vue or Angular components in framework projects. It's the shadcn workflow, and it is planned. Until it ships, every component released in the version you installed is in the npm package under `node_modules/shadcn-bootstrap/dist/registry/<name>/` (CSS, plus `react/`, `vue/` and `angular/` folders) for you to copy by hand. The React and Vue components import `cn` from `@/lib/utils`, so also copy `node_modules/shadcn-bootstrap/dist/registry/lib/utils.ts` to where `@/lib/utils` resolves: `src/lib/utils.ts` in a Vite project (React, Vue), `lib/utils.ts` in Next.js. In a plain HTML project the CLI will look like this:
 
 <Terminal
   command="npx shadcn-bootstrap init"
@@ -116,3 +117,5 @@ The CLI will copy files into your project instead of linking a bundle, so you ca
 <Terminal command="npx shadcn-bootstrap add button card input" output={addOutput(["button", "card", "input"], "html")} planned />
 
 See [CLI](/docs/cli/) for every command.
+
+<BootstrapRef />

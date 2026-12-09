@@ -10,7 +10,7 @@
 //         [data-bs-toggle="drawer"][data-bs-target="#id"]
 //       a.navbar-brand                                               NavbarBrand
 //       dialog.drawer.drawer-start.navbar-content#id                 NavbarContent (side="left")
-//         .drawer-header > h2.drawer-title                           title="Menu"
+//         .drawer-header > h2.drawer-title                           heading="Menu" (default)
 //         .drawer-body                                               its children
 //           ul.nav.navbar-nav                                        NavbarNav
 //             li.nav-item > a.nav-link(.active)                      NavbarItem > NavbarLink (active)

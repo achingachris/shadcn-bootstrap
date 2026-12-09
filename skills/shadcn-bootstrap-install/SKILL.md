@@ -116,7 +116,7 @@ For accent colors, radius, scoped themes and dark mode, use the `shadcn-bootstra
 
 ## Step 5: Write Bootstrap 6 markup
 
-Plain HTML uses Bootstrap 6 class names, which differ from Bootstrap 5. Check names in `node_modules/bootstrap/dist/css/bootstrap.css` before using one.
+Plain HTML uses Bootstrap 6 class names, which differ from Bootstrap 5. Check names in `node_modules/bootstrap/dist/css/bootstrap.css` and `node_modules/shadcn-bootstrap/dist/css/shadcn-bootstrap.css` before using one (component classes such as `.card-title` and `.kbd` exist only in the second).
 
 | shadcn | Bootstrap 6 markup |
 | --- | --- |

@@ -63,10 +63,10 @@ This project uses shadcn-bootstrap (an unofficial community port of shadcn/ui) o
 
 - Components live in `<components folder>` and are ours to edit. Use them like shadcn/ui: `<Button variant="outline">`, `<Card>`, `<DialogTrigger>`. Add a new one from `node_modules/shadcn-bootstrap/dist/registry/<name>/`, never from ui.shadcn.com.
 - Styling is Bootstrap 6 classes plus shadcn-bootstrap's CSS. Never write Tailwind classes (`flex`, `space-y-4`, `text-muted-foreground`).
-- Bootstrap 6 renamed many Bootstrap 5 classes: `.btn-primary` is `.btn-solid.theme-primary`, `.form-check` is `.check`, `.form-select` is `select.form-control`, `.modal` is `<dialog class="dialog">`, `.dropdown` is `.menu`, `.text-muted` is `.fg-3`. Before using a class, confirm it exists in `node_modules/bootstrap/dist/css/bootstrap.css`.
+- Bootstrap 6 renamed many Bootstrap 5 classes: `.btn-primary` is `.btn-solid.theme-primary`, `.form-check` is `.check`, `.form-select` is `select.form-control`, `.modal` is `<dialog class="dialog">`, `.dropdown` is `.menu`, `.text-muted` is `.fg-3`. Before using a class, confirm it exists in `node_modules/bootstrap/dist/css/bootstrap.css` or in shadcn-bootstrap's own CSS (`node_modules/shadcn-bootstrap/dist/css/shadcn-bootstrap.css`); classes such as `.card-title` and `.kbd` come only from the latter.
 - Responsive utilities use a prefix: `md:d-flex`, `md:col-6`, not `d-md-flex`.
 - Spacing steps differ from Tailwind's: `gap-3` is 0.5rem, `gap-5` is 1rem.
-- Behavior comes from Bootstrap's JavaScript through `data-bs-*` attributes. It is loaded once, on the client, in `<file>`. Overlays have no `open` prop: to open one from code, give it an `id` and call `Dialog.getOrCreateInstance("#id").show()` from `bootstrap`.
+- Behavior comes from Bootstrap's JavaScript through `data-bs-*` attributes. It is loaded once, on the client, in `<file>`. Overlays have no `open` prop: to open one from code, give it an `id` and call `Dialog.getOrCreateInstance("#id").show()` from `bootstrap` (`Drawer.getOrCreateInstance` for Sheet and Drawer).
 - Colors and radius are shadcn tokens (`--primary`, `--muted-foreground`, `--radius`) overridden in `<token file>`. Colors are `light-dark(light, dark)`. Don't hard-code colors; use a token or a Bootstrap utility (`fg-3`, `bg-2`).
 - Dark mode is `data-bs-theme="dark"` on `<html>`, not a `.dark` class.
 - `bootstrap` and `shadcn-bootstrap` are pinned to exact versions. Don't change them unless asked to upgrade.
@@ -112,7 +112,7 @@ Add the project's real commands to `AGENTS.md`, so an agent runs them before cal
 ## Checks
 
 - `<build command>` and `<type-check command>` pass.
-- Every new class exists: `grep -cE '\.<class>[ ,{.:]' node_modules/bootstrap/dist/css/bootstrap.css` (escape the colon of prefixed classes: `md\\:d-flex`).
+- Every new class exists in Bootstrap's CSS or shadcn-bootstrap's own: `cat node_modules/bootstrap/dist/css/bootstrap.css node_modules/shadcn-bootstrap/dist/css/shadcn-bootstrap.css | grep -cE '\.<class>[ ,{.:]'` (escape the colon of prefixed classes: `md\\:d-flex`).
 - No Tailwind or Radix: `grep -rnE '@radix-ui|tailwind-merge|class-variance-authority' <src folder>` finds nothing.
 ```
 

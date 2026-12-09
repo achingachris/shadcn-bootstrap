@@ -1,4 +1,4 @@
-import { Component, Directive, ElementRef, computed, inject, input, model } from "@angular/core";
+import { Component, Directive, ElementRef, booleanAttribute, computed, inject, input, model } from "@angular/core";
 
 const variants = {
   default: "",
@@ -15,6 +15,7 @@ export function chipVariants({ variant = "default" }: { variant?: ChipVariant } 
  * <span sbChip>, <a sbChip href="…">, or a filter chip: <button sbChip [(pressed)]="on">.
  * On a <button>, binding `pressed` makes it a toggle with aria-pressed.
  * Put a <button sbChipRemove> inside a static chip to make it removable.
+ * `disabled`: a <button> chip gets the disabled attribute; any other gets aria-disabled="true".
  */
 @Directive({
   selector: "span[sbChip], a[sbChip], button[sbChip]",
@@ -22,12 +23,15 @@ export function chipVariants({ variant = "default" }: { variant?: ChipVariant } 
     "data-slot": "chip",
     "[attr.type]": "isButton ? 'button' : null",
     "[attr.aria-pressed]": "pressed() ?? null",
+    "[attr.disabled]": "isButton && disabled() ? '' : null",
+    "[attr.aria-disabled]": "!isButton && disabled() ? 'true' : null",
     "[class]": "classes()",
     "(click)": "toggle()",
   },
 })
 export class SbChip {
   readonly variant = input<ChipVariant>("default");
+  readonly disabled = input(false, { transform: booleanAttribute });
   /** Selectable chip: undefined for a plain chip, true or false for a toggle. */
   readonly pressed = model<boolean | undefined>(undefined);
   protected readonly isButton = inject(ElementRef<HTMLElement>).nativeElement.localName === "button";
@@ -35,6 +39,7 @@ export class SbChip {
 
   protected toggle() {
     const on = this.pressed();
+    if (this.disabled()) return;
     if (on !== undefined) this.pressed.set(!on);
   }
 }

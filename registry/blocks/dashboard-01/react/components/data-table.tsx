@@ -30,7 +30,7 @@ import {
   useTable,
   type ColumnFiltersState,
   type ColumnVisibilityState,
-  type Row,
+  type Row as TanstackRow,
   type SortingState,
 } from "@tanstack/react-table";
 import {
@@ -71,6 +71,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Col, Row } from "@/components/ui/grid";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -273,7 +274,7 @@ const columns = columnHelper.columns([
   }),
 ]);
 
-function DraggableRow({ row }: { row: Row<typeof features, Item> }) {
+function DraggableRow({ row }: { row: TanstackRow<typeof features, Item> }) {
   const { transform, transition, setNodeRef, isDragging } = useSortable({
     id: row.original.id,
   });
@@ -620,49 +621,57 @@ function TableCellViewer({ item }: { item: Item }) {
               <Label htmlFor={id("header")}>Header</Label>
               <Input id={id("header")} defaultValue={item.header} />
             </div>
-            <div className="d-grid grid-cols-2 gap-5">
-              <div className="d-flex flex-column gap-4">
-                <Label htmlFor={id("type")}>Type</Label>
-                <Select defaultValue={item.type}>
-                  <SelectTrigger id={id("type")} className="w-100">
-                    <SelectValue placeholder="Select a type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Table of Contents">Table of Contents</SelectItem>
-                    <SelectItem value="Executive Summary">Executive Summary</SelectItem>
-                    <SelectItem value="Technical Approach">Technical Approach</SelectItem>
-                    <SelectItem value="Design">Design</SelectItem>
-                    <SelectItem value="Capabilities">Capabilities</SelectItem>
-                    <SelectItem value="Focus Documents">Focus Documents</SelectItem>
-                    <SelectItem value="Narrative">Narrative</SelectItem>
-                    <SelectItem value="Cover Page">Cover Page</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="d-flex flex-column gap-4">
-                <Label htmlFor={id("status")}>Status</Label>
-                <Select defaultValue={item.status}>
-                  <SelectTrigger id={id("status")} className="w-100">
-                    <SelectValue placeholder="Select a status" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Done">Done</SelectItem>
-                    <SelectItem value="In Progress">In Progress</SelectItem>
-                    <SelectItem value="Not Started">Not Started</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-            <div className="d-grid grid-cols-2 gap-5">
-              <div className="d-flex flex-column gap-4">
-                <Label htmlFor={id("target")}>Target</Label>
-                <Input id={id("target")} defaultValue={item.target} />
-              </div>
-              <div className="d-flex flex-column gap-4">
-                <Label htmlFor={id("limit")}>Limit</Label>
-                <Input id={id("limit")} defaultValue={item.limit} />
-              </div>
-            </div>
+            <Row cols={2} gutter={5}>
+              <Col>
+                <div className="d-flex flex-column gap-4">
+                  <Label htmlFor={id("type")}>Type</Label>
+                  <Select defaultValue={item.type}>
+                    <SelectTrigger id={id("type")} className="w-100">
+                      <SelectValue placeholder="Select a type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Table of Contents">Table of Contents</SelectItem>
+                      <SelectItem value="Executive Summary">Executive Summary</SelectItem>
+                      <SelectItem value="Technical Approach">Technical Approach</SelectItem>
+                      <SelectItem value="Design">Design</SelectItem>
+                      <SelectItem value="Capabilities">Capabilities</SelectItem>
+                      <SelectItem value="Focus Documents">Focus Documents</SelectItem>
+                      <SelectItem value="Narrative">Narrative</SelectItem>
+                      <SelectItem value="Cover Page">Cover Page</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </Col>
+              <Col>
+                <div className="d-flex flex-column gap-4">
+                  <Label htmlFor={id("status")}>Status</Label>
+                  <Select defaultValue={item.status}>
+                    <SelectTrigger id={id("status")} className="w-100">
+                      <SelectValue placeholder="Select a status" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Done">Done</SelectItem>
+                      <SelectItem value="In Progress">In Progress</SelectItem>
+                      <SelectItem value="Not Started">Not Started</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </Col>
+            </Row>
+            <Row cols={2} gutter={5}>
+              <Col>
+                <div className="d-flex flex-column gap-4">
+                  <Label htmlFor={id("target")}>Target</Label>
+                  <Input id={id("target")} defaultValue={item.target} />
+                </div>
+              </Col>
+              <Col>
+                <div className="d-flex flex-column gap-4">
+                  <Label htmlFor={id("limit")}>Limit</Label>
+                  <Input id={id("limit")} defaultValue={item.limit} />
+                </div>
+              </Col>
+            </Row>
             <div className="d-flex flex-column gap-4">
               <Label htmlFor={id("reviewer")}>Reviewer</Label>
               <Select defaultValue={item.reviewer}>

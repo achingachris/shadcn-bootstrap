@@ -1,6 +1,6 @@
 # shadcn-bootstrap: Implementation Plan
 
-Last updated 22 Nov 2026 · owner: Chris Achinga
+Last updated 9 Dec 2026 · owner: Chris Achinga
 
 > Internal working plan for maintainers and coding agents. Not linked from the README or the docs site. The component tables are generated from `registry/catalog.json` by `npm run build` (template: `agents/IMPLEMENTATION_PLAN.template.md`); edit the template, not this file.
 
@@ -10,13 +10,15 @@ This is the working plan for building shadcn-bootstrap. It turns the Build & Rel
 
 ## Goal
 
-Give Bootstrap 6 projects the shadcn/ui look and the shadcn "own your code" workflow. shadcn-bootstrap adds design tokens, a bridge onto Bootstrap's `--bs-*` variables, per-component CSS, and shadcn-style components, all copied into your project by a CLI.
+Give Bootstrap 6 projects the shadcn/ui look and the shadcn "own your code" workflow. shadcn-bootstrap adds design tokens, a bridge onto Bootstrap's `--bs-*` variables, per-component CSS, and shadcn-style components, copied into your project (by the planned CLI; until it ships, by hand from `node_modules/shadcn-bootstrap/dist/registry/`).
 
 **Primary audience: React, Next.js, Vue and Angular apps.** They get components with shadcn's structure and props (`<Button variant="outline" size="sm">`, `<Card>`, `<CardHeader>`, `<CardTitle>`…) that render Bootstrap 6 classes. Bootstrap's own JavaScript (`data-bs-*` attributes, delegated on `document`) supplies behavior in every framework. **Plain HTML projects** keep the Bootstrap markup and use the same CSS.
 
-**v1.0 ships** tokens + bridge, Tiers 1 and 2 (55 of shadcn's 66 components) as CSS plus React, Vue and Angular components, the registry on npm/jsDelivr, the `init` / `add` / `diff` / `list` CLI with framework detection, a precompiled CSS bundle, setup guides for React (Vite), Next.js, Vue (Vite, Nuxt) and Angular, and this docs site with a theme generator.
+**Shipped (0.0.41 on npm and jsDelivr):** tokens + bridge, all 66 of shadcn's components as CSS plus React, Vue and Angular components (0.0.4), the registry (`dist/registry`), a precompiled CSS bundle, per-framework setup guides, the docs site with a theme generator, a shadcn/ui migration guide and agent skills. Everything else in the catalog is built in the repository and ships in the next minor (`release: "0.1.0"`): the Bootstrap-only components, Footer and the React/Next.js blocks.
 
-**Out of scope for v1:** components published as npm packages (they're copied, as in shadcn), Svelte/Solid components, forking or recompiling Bootstrap, Bootstrap 5 and earlier, charts, server-framework templates (Django, Jinja and others).
+**Next (0.1.0):** the `init` / `add` / `diff` / `list` CLI with framework detection (#32). **v1.0 bar:** CLI, every component verified in real framework apps (#22) and the accessibility follow-ups (#27).
+
+**Out of scope for v1:** components published as npm packages (they're copied, as in shadcn), Svelte/Solid components, forking or recompiling Bootstrap, Bootstrap 5 and earlier, chart libraries (charts are CSS only), server-framework templates (Django, Jinja and others).
 
 ## Decisions and corrections
 
@@ -30,11 +32,11 @@ Checked against `bootstrap@6.0.0-alpha.2` (npm `next` tag) on 5 Dec 2026.
 | Token source | Tokens live in `packages/css/themes/themes.mjs` (data + `renderTheme()`), not SCSS. The build and the docs theme generator import the same module, so the generator outputs exactly what ships. |
 | Package | One npm package at the repo root (`package.json`), building into root `dist/`. The release plan's `packages/css/package.json` and `packages/css/registry/` paths are dropped. |
 | Component CSS | Single source: `packages/css/scss/components/_<name>.scss`. `registry/<name>/` holds only the manifest and example HTML; the registry build compiles `dist/registry/<name>/<name>.css`. |
-| v1 bar | The release plan says 53 components in scope but "12 components" in the launch checklist. **Tiers 1 + 2 are the v1.0 bar** (53, then 55 once Calendar and Date Picker moved to Tier 2: Bootstrap 6 ships a Datepicker). |
+| v1 bar | The release plan said Tiers 1 + 2 were the v1.0 bar (55 components once Calendar and Date Picker moved to Tier 2: Bootstrap 6 ships a Datepicker). All 66 are built and released as of 0.0.4, so the bar is now the CLI, verification in real framework apps and accessibility. |
 | Bootstrap 6 renames | `.form-check` → `.check` / `.radio`; `.form-switch` → `.switch`; `.form-select` → `select.form-control`; `.modal` → `.dialog`; `.offcanvas` → `.drawer`; `.dropdown` → `.menu`; `.ratio` → `.ratio-16x9` etc. New: `.chip` (presentation), `.stepper`, `.otp`, `.prose`, `.avatar`, `.combobox` / `.combobox-control` (Alpha 2 replaces Chip input), `.dialog-2xl`; Datepicker under `scss/forms`. |
 | Variants | shadcn variants map to Bootstrap 6 classes, not new class names: default = `.btn-solid.theme-primary`, destructive = `.theme-danger`, outline = `.btn-outline`, ghost = `.btn-text`. Un-themed `.btn-outline` / `.btn-text` are restyled to shadcn's neutral outline/ghost. |
 | Primary audience | React, Next.js, Vue, Angular (decided 22 Nov 2026), with shadcn's component structure. Plain HTML keeps Bootstrap markup. |
-| Components | Copied into the user's project, never installed from npm. **React/Next.js:** function components in `components/ui/<name>.tsx` (React 19, ref as a prop, no `forwardRef`), shadcn's props (`variant`, `size`, `asChild`), `buttonVariants()`-style helpers, `data-slot` attributes, `cn` from `@/lib/utils`; no client-only code, so they work in server components. **Vue:** `<script setup>` SFCs in `components/ui/<name>/`, `as` instead of `asChild`, `v-model` (and `default-checked`) on form controls. **Angular:** standalone, signal inputs, `sb` prefix; directives on native elements (`<button sbButton variant="outline">`, `<input sbInput>`) so forms and a11y work as usual, elements for composites (`<sb-card>`, `<sb-switch>`), as spartan/ui does. All three render the same Bootstrap classes, so one CSS file per component serves every framework. Sources live in `registry/<name>/{react,vue,angular}/` and are type-checked against React 19, Vue 3 and Angular 20. |
+| Components | Copied into the user's project, never installed from npm. **React/Next.js:** function components in `components/ui/<name>.tsx` (React 19, ref as a prop, no `forwardRef`), shadcn's props (`variant`, `size`, `asChild`), `buttonVariants()`-style helpers, `data-slot` attributes, `cn` from `@/lib/utils`. 37 of the 77 React components start with `"use client"` (those that keep state, context or effects: Dialog, Tabs, Select, Toggle and others); the rest are plain function components, and server components can import all of them. **Vue:** `<script setup>` SFCs in `components/ui/<name>/`, `as` instead of `asChild`, `v-model` (and `default-checked`) on form controls. **Angular:** standalone, signal inputs, `sb` prefix; directives on native elements (`<button sbButton variant="outline">`, `<input sbInput>`) so forms and a11y work as usual, elements for composites (`<sb-card>`, `<sb-switch>`), as spartan/ui does. All three render the same Bootstrap classes, so one CSS file per component serves every framework. Sources live in `registry/<name>/{react,vue,angular}/` and are type-checked against React 19, Vue 3 and Angular 20. |
 | Framework setup | CSS: Bootstrap first, then shadcn-bootstrap, imported once at the app root (Next.js `app/layout.tsx`, Vite `main.tsx`/`main.ts`, Nuxt `css`, Angular `angular.json` `styles`). JavaScript: Bootstrap 6 is ESM and reads `document`, so it loads client-only (Next.js client component `useEffect`, Nuxt `.client` plugin, Angular `afterNextRender`); in client-only Vite apps a top-level `import "bootstrap"` is fine. |
 | Docs syntax | Every component example has **React / Next.js**, **Vue**, **Angular** and **HTML** tabs. The framework versions are generated from the one HTML example at build time (`docs/src/lib/frameworks.ts` maps Bootstrap markup to components), so they can't drift. One choice applies site-wide. |
 | Docs stack | Astro (decided). MDX prose; every HTML/CSS snippet renders its output; commands show their output. |
@@ -54,29 +56,36 @@ registry/catalog.json             all components (shadcn's 66, Bootstrap-only on
 registry/schema.json              JSON Schema for manifests + catalog
 registry/<name>/<name>.json       manifest (built components only)
 registry/<name>/<name>.example.html  reference markup, split by <!-- example: Title -->
-registry/<name>/react/<name>.tsx  React / Next.js component
+registry/<name>/react/<name>.tsx  React / Next.js component ("use client" only where state lives)
 registry/<name>/vue/*.vue, index.ts  Vue components + variant helpers
 registry/<name>/angular/<name>.ts    Angular components / directives
 registry/_lib/utils.ts            cn() helper (React, Vue)
 registry/blocks/<name>/           blocks (page layouts): <name>.json + react/page.tsx, react/components/*.tsx
 scripts/build-css.mjs             dist/css: bundle, tokens, bridge, themes (+ .min, maps)
 scripts/build-registry.mjs        validates registry, writes dist/registry (+ sha256 per file)
-docs/                             Astro docs site
-packages/cli/                     (phase 5) zero-dep CLI
+scripts/build-plan.mjs            regenerates agents/IMPLEMENTATION_PLAN.md from this template and the catalog
+scripts/build-chart-examples.mjs  chart galleries (committed output)
+scripts/build-brand.mjs           logo and Open Graph files for docs/public (committed output)
+scripts/typecheck-registry.mjs    stages the sources and runs tsc, vue-tsc and ngc (typecheck/ workspace)
+skills/<name>/SKILL.md            agent skills, documented at /docs/ai/
+.github/workflows/                ci.yml, publish.yml (release-please + npm publish), pr-target.yml (source-branch check)
+release-please-config.json        release-please settings (+ .release-please-manifest.json)
+docs/                             Astro docs site (deployed on Vercel from main)
+packages/cli/                     (phase 5, not started) zero-dep CLI
 ```
 
 ## Phases
 
 ### Phase 1: Setup
 - [x] npm name `shadcn-bootstrap` confirmed free (22 Nov 2026)
-- [ ] **You:** publish placeholder `0.0.1` to reserve the name; claim the GitHub org/repo. Fallback name: `@achinga/shadcn-bootstrap`
+- [x] Name reserved: `0.0.0-stage` placeholder, then `0.0.1` on npm; repo at github.com/achingachris/shadcn-bootstrap
 - [x] Root package, npm workspaces (`docs`), `.editorconfig`, `.gitignore`, Stylelint config, browserslist = Bootstrap 6 floor
 - [x] Dev tooling: Dart Sass, PostCSS (autoprefixer, cssnano), Stylelint, Ajv
 - [x] `bootstrap@6.0.0-alpha.2` pinned as devDependency; `peerDependencies: ^6.0.0-alpha.2` (optional)
-- [ ] CI workflow (`.github/workflows/ci.yml`): `npm ci` → `npm run build` → `npm run lint` → docs build
-- [ ] ESLint for `scripts/` and `packages/cli/`
+- [x] CI workflow (`.github/workflows/ci.yml`, Node 24): `npm ci` → `npm run lint` → `npm run typecheck` → `npm run docs:build` (which runs `npm run build` first)
+- [ ] ESLint for `scripts/` and `packages/cli/` (not set up; Stylelint covers the SCSS only)
 
-**Done when:** `npm run build` and `npm run lint` pass in CI on a clean clone.
+**Done when:** `npm run build` and `npm run lint` pass in CI on a clean clone. (Met, except ESLint.)
 
 ### Phase 2: Tokens + bridge
 - [x] `themes.mjs`: shadcn tokens (`--background`, `--foreground`, `--card`, `--popover`, `--primary`, `--secondary`, `--muted`, `--accent`, `--destructive`, `--border`, `--input`, `--ring`, `--radius`, `--chart-1…5`, `--sidebar-*`) as `light-dark()` pairs
@@ -95,14 +104,17 @@ Build in batches (table below). For each component:
 4. Add `registry/<name>/<name>.json` (listing every file) + `<name>.example.html`; set `status: "built"` in `catalog.json`. If the component introduces new markup, teach `docs/src/lib/frameworks.ts` to map it.
 5. Check light, dark, `dir="rtl"`, keyboard focus, disabled and invalid states on the docs page.
 
-**Done when:** every Tier 1 and 2 component is built and passes visual + accessibility checks.
+- [x] All 77 catalog components built (CSS, React, Vue, Angular, manifest, example): shadcn's 66, ten Bootstrap-only components and Footer
+- [ ] Visual and accessibility pass on every component, in real framework apps (#22, #27; other open fixes: #23 to #26, #28, #30)
+
+**Done when:** every component is built (met) and passes visual + accessibility checks.
 
 ### Phase 4: Registry
 - [x] `catalog.json` (all 66) and per-component manifests (files, `registryDependencies`, `cssVars`, variants)
 - [x] `build-registry.mjs` validates against `schema.json`, checks file sources, dependency names and catalog status; fails the build on any error
 - [x] Output `dist/registry/` with `registry.json` index and sha256 per file (for CLI edit detection)
 - [x] Ship component sources per framework (`react`, `vue`, `angular` file types) and `lib/utils.ts`
-- [ ] Type-check script in CI (`tsc` for React/Angular, `vue-tsc` for Vue) against pinned React, Vue and Angular versions
+- [x] Type-check script in CI (`npm run typecheck`: `tsc` for React 19, `vue-tsc` for Vue 3, `ngc` for Angular 20 with `strictTemplates`; versions pinned in `typecheck/package.json`)
 
 ### Phase 4b: Blocks
 Page layouts built from the components, modeled on shadcn/ui's blocks (dashboard-01, sidebar-01…16, login-01…05, signup-01…05). React / Next.js (App Router) first; Vue, Angular and plain HTML later (GitHub issues #44, #45, #46), CLI install in #47, chart blocks in #48.
@@ -127,32 +139,41 @@ Page layouts built from the components, modeled on shadcn/ui's blocks (dashboard
 - [ ] Add `"bin": { "shadcn-bootstrap": "dist/bin/cli.js" }` to `package.json`
 
 ### Phase 6: Publish
-- [ ] `.github/workflows/release.yml` on tag `v*`: build, registry validate, visual tests, `npm publish --provenance --access public`, smoke-test `npx shadcn-bootstrap@<v> list`, SRI hashes into release notes
-- [ ] Purge jsDelivr `@latest` after release
-- [ ] v0.1.0: batch 0 + CLI
+Releases are automated with release-please (see AGENTS.md, "Git and releases"). There is no `release.yml` and no tag-triggered workflow.
+- [x] `.github/workflows/publish.yml`: on every push to `main`, release-please opens or updates the release PR (version bump in `package.json`, `.release-please-manifest.json` and the marked README lines, plus `CHANGELOG.md`); merging it tags the release and creates the GitHub release
+- [x] The same workflow's `publish` job runs `npm ci`, `npm run build` and `npm publish` through npm trusted publishing (OIDC, no token); npm's staged publishing may hold a version for the maintainer's approval
+- [x] `.github/workflows/pr-target.yml`: only `dev` or release-please's branch may open a PR into `main`
+- [x] Released: 0.0.1 (starter set), 0.0.2, 0.0.3, 0.0.4 (all 66 components, forced with a `Release-As:` footer), 0.0.41 (also forced)
+- [ ] Visual tests and a smoke test of `npx shadcn-bootstrap@<v> list` before publishing (the second needs the CLI)
+- [ ] Purge jsDelivr `@latest` after release (manual; not automated)
+- [ ] SRI hashes for shadcn-bootstrap's own CDN files in release notes
+- [ ] v0.1.0: CLI, Bootstrap-only components, Footer and blocks (their catalog `release`)
 
 ### Phase 7: Docs + launch
-- [x] Astro site: landing, introduction, installation, theming, dark mode, CLI, components index (all 66), component pages, theme generator
+- [x] Astro site: landing, introduction, installation, theming, dark mode, CLI, components index (all 77), component pages, theme generator, charts, changelog, migration guide, AI page with agent skills (`/docs/ai/`), a header jump-to search
 - [x] Snippets always show output (`<Example>`, `<Terminal>`; build fails on bare HTML/CSS/JSX/Vue/shell fences)
 - [x] Framework guides: Next.js (App Router), React (Vite), Vue (Vite + Nuxt), Angular, each covering install, CSS import order, client-only Bootstrap JS and dark mode
 - [x] React / Vue / Angular / HTML tabs on every example, generated from the HTML (`docs/src/lib/frameworks.ts`); component pages show each framework's source
 - [ ] Starter repos (or StackBlitz links) for each framework guide
 - [ ] Verify each guide end-to-end in a freshly generated app once the package is published
-- [ ] Deploy (static host), search, SRI hashes in install docs once published
+- [x] Deployed on Vercel from `main` (`docs/vercel.json`, previews for other branches)
+- [x] SRI hashes for Bootstrap's CDN files in the install docs (`docs/src/lib/build-info.ts`)
+- [ ] SRI hashes for shadcn-bootstrap's own CDN files in the install docs
+- [ ] Full-text docs search (only the header jump-to exists)
 - [ ] v1.0.0 + launch post (dev.to, Bootstrap and frontend communities, Python Kenya)
 
 ### Phase 8: Bootstrap coverage
 Everything Bootstrap 6 documents, presented the shadcn/ui way. `docs/src/lib/bootstrap-coverage.ts` lists every page of Bootstrap's docs (its `site/data/sidebar.yml`) and where we cover it; `/docs/bootstrap/` renders it.
 - [x] Docs menu in Bootstrap's order: Customize, Layout, Content, Forms, Components (Bootstrap's extras in the same list), Utilities (one page per Bootstrap utility group), each page ending in `<BootstrapRef />`
 - [x] Bridge maps success, warning, info and inverse themes onto shadcn-style tokens; Placeholder, Icon link, Hover lift and image thumbnails restyled
-- [x] Bootstrap-only components as registry components (`origin: "bootstrap"`): Close Button, Chip, List Group, Floating Label, Password Strength, Stepper, Navbar, Nav Overflow, Scrollspy
+- [x] Bootstrap-only components as registry components (`origin: "bootstrap"`): Close Button, Chip, List Group, Floating Label, Password Strength, Stepper, Navbar, Grid, Nav Overflow, Scrollspy
 - [ ] Decide whether Input Group moves onto Bootstrap's `.form-adorn`
-- [ ] Banner, once Bootstrap documents it
+- [x] Banner: nothing to build, Bootstrap's `scss/_banner.scss` is only its license header (alpha.2)
 - [ ] On each Bootstrap alpha: diff its sidebar against `bootstrap-coverage.ts`, re-check every class used in the utility pages
 
 ## Components
 
-Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 complete v1.0; Tiers 3–4 ship in minor releases.
+Status: ✅ built · 🟡 in progress · ⬜ planned. Every catalog component is built. Batch 0 is the starter set (released in 0.0.1), batches 1 to 6 the rest of shadcn's 66 (0.0.4); the Release column is the version each ships in (components at `0.1.0` are built but unreleased until then).
 
 ### Tier 1: CSS on existing Bootstrap parts (34, 34 built)
 
@@ -302,25 +323,27 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 | --- | --- |
 | Bootstrap 6 is alpha; tokens, classes and layering can change (alpha.2 still emits `:root` tokens outside its declared `root` layer) | Exact pin, CI on each prerelease, all mappings in `_bridge.scss`, a name-diff script |
 | Browser floor Chrome/Edge 138+, Firefox 147+, Safari 26+ (Alpha 2) | Same floor, stated in docs; no fallbacks needed for `oklch()`, `color-mix()`, `light-dark()` |
-| Tier 3 needs JS Bootstrap doesn't ship | CSS + markup first, recommend a behavior library, small ESM helpers later |
-| Using the "shadcn" name | "Unofficial community port" everywhere, no logo, credit in LICENSE/README, rename if asked |
+| Tier 3 needed JS Bootstrap doesn't ship | Built with CSS, markup and Bootstrap's plugins where they exist; JS-driven components still need checking in real framework apps (#22) |
+| Using the "shadcn" name | No shadcn logo, no implied endorsement or affiliation, shadcn's MIT notice kept in LICENSE; "unofficial community port" stays in the npm description and docs where the project describes itself, but the README carries no separate disclaimer. Rename if asked |
 | Bootstrap 6 JS touching `document` during server rendering (Next.js, Nuxt, Angular SSR) | Guides load it client-only; CLI prints the client-only pattern for SSR frameworks |
 | Three component implementations per component to maintain | Keep components thin (props → classes, no behavior), generate docs usage from one HTML source, type-check all three in CI |
 | Overlap with Shadstrap / Bootwind | Lead with Bootstrap 6 support, first-class React/Next.js/Vue/Angular guides, and the registry + CLI ownership model |
 
 ## v1 launch checklist
-- [ ] Name reserved (npm placeholder, GitHub org/repo)
-- [x] README, npm description and docs say "unofficial community port"
+- [x] Name reserved (npm package, GitHub repo)
+- [x] npm description and docs say "unofficial community port" (the README intentionally has no separate notice)
 - [x] LICENSE includes shadcn's MIT notice
-- [ ] 55 components render correctly in light and dark mode
+- [ ] All 77 components render correctly in light and dark mode
 - [ ] Keyboard navigation and visible focus on every interactive component
 - [ ] WCAG AA contrast for every theme
 - [ ] `npx shadcn-bootstrap init && add button` in fresh Next.js, Vite React, Vite Vue, Angular and plain HTML projects
 - [ ] Framework guides checked against the current Next.js, Vite, Nuxt and Angular releases
-- [ ] npm package live, jsDelivr URLs resolving
+- [x] npm package live (0.0.41), jsDelivr URLs resolving
 - [ ] CLI on Node 18+ (macOS, Linux, Windows)
 - [ ] SRI hashes in docs and release notes
-- [ ] README: CDN install, CLI install, theming
-- [ ] Docs deployed with theme generator
-- [ ] CHANGELOG and CONTRIBUTING (adding a component to the registry)
+- [x] README: CDN install, npm install, theming
+- [ ] README: CLI install (once the CLI ships)
+- [x] Docs deployed (Vercel) with theme generator
+- [x] CHANGELOG (generated by release-please)
+- [ ] CONTRIBUTING (adding a component to the registry; AGENTS.md covers it for now)
 - [ ] Launch post and community shares

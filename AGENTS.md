@@ -55,7 +55,7 @@ registry/chart/<type>.example.html   Chart galleries for /docs/charts/<type>/ (a
 registry/<name>/{react,vue,angular}/ Component source per framework
 registry/blocks/<name>/            Blocks: <name>.json (registry:block) + react/page.tsx, react/components/*.tsx
 registry/_lib/utils.ts             cn() helper used by React and Vue components
-scripts/                           build-css, build-registry, build-plan, build-chart-examples, typecheck-registry (+ lib.mjs)
+scripts/                           build-css, build-registry, build-plan, build-chart-examples, build-brand, typecheck-registry (+ lib.mjs)
 typecheck/                         Compilers and tsconfig for `npm run typecheck` (npm workspace, never published)
 docs/                              Astro docs site (npm workspace)
 docs/src/lib/bootstrap-coverage.ts Every page of Bootstrap 6's docs and where we cover it: drives the Customize, Layout, Content, Forms and Utilities menus, <BootstrapRef /> and /docs/bootstrap/
@@ -167,7 +167,9 @@ Blocks are listed in `blocks` in `registry/catalog.json` (a status per framework
 2. When the maintainer merges the release PR, the same workflow tags the release, creates the GitHub release and runs `npm publish` through npm trusted publishing (OIDC, no token). npm's staged publishing may hold the version for the maintainer's approval.
 3. Afterwards, `main` is merged back into `dev` so `dev` has the new version and changelog.
 
-**Keeping docs in step with releases.** Version strings in `README.md` are bumped by release-please (`extra-files` in `release-please-config.json`): a line ending in `<!-- x-release-please-version -->`, or a block between `<!-- x-release-please-start-version -->` and `<!-- x-release-please-end -->`. Every semver in a marked line or block is replaced, so never mark a line that also holds another version (such as `bootstrap@6.0.0-alpha.2`). When you add a versioned URL to the README, mark it.
+**Forcing a version.** release-please works the next version out from the commits (before 1.0, a `feat:` or breaking change would jump to 0.1.0). To set one yourself, end the body of a commit with a `Release-As: <version>` footer. 0.0.4 and 0.0.41 were set this way (`git log --grep Release-As`). The footer has to be in a commit that reaches `main` intact: put it in the body of the squash-merged commit on `dev` (the PR title is the subject; check the merge dialog that the body carries the footer), since `dev` merges into `main` with a merge commit that keeps it.
+
+**Keeping docs in step with releases.** Version strings in `README.md` are bumped by release-please (`extra-files` in `release-please-config.json`, generic updater): a line ending in `<!-- x-release-please-version -->`, or a block between `<!-- x-release-please-start-version -->` and `<!-- x-release-please-end -->`. The updater replaces only the **first** semver on each marked line (and on each line in a block); later ones stay as they are (the releases that bumped the Status line left `6.0.0-alpha.2` after it alone). So a marked line holds one version, the package's, and any other version on it (such as `bootstrap@6.0.0-alpha.2`) goes on a line that isn't marked; a Bootstrap version placed before the package version on a marked line would be the one replaced. That is why the README's Status line and the Bootstrap pin are separate paragraphs. When you add a versioned URL to the README, mark it.
 
 Release-please only bumps numbers. When a release changes what's true (the package or CLI is published, a component ships, a "planned" feature lands), update the prose too, in the same PR or straight after the merge-back into `dev`:
 

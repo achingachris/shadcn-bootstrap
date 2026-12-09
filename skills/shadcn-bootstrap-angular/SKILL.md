@@ -58,7 +58,7 @@ Restart `ng serve` after editing `angular.json`.
 
 ## Step 3: Load Bootstrap's JavaScript
 
-Bootstrap 6's JavaScript is ESM and reads `document`. Import it in `afterNextRender`, which only runs in the browser, so it also works with server-side rendering. It handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes then work in every template. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
+Bootstrap 6's JavaScript is ESM and reads `document`. Import it in `afterNextRender`, which only runs in the browser, so it also works with server-side rendering. It handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes then work in every template. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow, password strength, scrollspy) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Nav Overflow, Password Strength, Scrollspy, Carousel, Calendar) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
 
 `src/app/app.ts`:
 

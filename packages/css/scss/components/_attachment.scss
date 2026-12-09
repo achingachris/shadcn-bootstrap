@@ -206,14 +206,14 @@
       @include focus-ring;
     }
   }
-}
 
-@keyframes sb-attachment-shimmer {
-  from {
-    background-position: 100% 0;
-  }
+  @keyframes sb-attachment-shimmer {
+    from {
+      background-position: 100% 0;
+    }
 
-  to {
-    background-position: -100% 0;
+    to {
+      background-position: -100% 0;
+    }
   }
 }

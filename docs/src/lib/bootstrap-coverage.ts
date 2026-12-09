@@ -52,7 +52,7 @@ export const bootstrapPages: BootstrapPage[] = [
   p("Guides", "Parcel", "guides/parcel", "bootstrap"),
   p("Guides", "Vite", "guides/vite", "section", "/docs/frameworks/react/"),
   p("Guides", "Contribute", "guides/contribute", "bootstrap"),
-  p("Guides", "Migration", "guides/migration", "section", "/docs/migration/"),
+  p("Guides", "Migration", "guides/migration", "page", "/docs/ai/shadcn-bootstrap-from-bootstrap5/"),
 
   p("Customize", "Overview", "customize/overview", "section", "/docs/customize/sass/"),
   p("Customize", "Sass", "customize/sass", "page", "/docs/customize/sass/"),
