@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.1.0](https://github.com/achingachris/shadcn-bootstrap/compare/v0.0.5...v0.1.0) (2026-12-09)
+
+
+### Features
+
+* **registry:** add UI blocks, Image component, and docs sidebar ([#71](https://github.com/achingachris/shadcn-bootstrap/issues/71)) ([b0c346e](https://github.com/achingachris/shadcn-bootstrap/commit/b0c346e318702ec2eafbfcf2be7bc022aac38f18))
+
+
+### Documentation
+
+* cover Bootstrap 6's customize and color utility pages ([#72](https://github.com/achingachris/shadcn-bootstrap/issues/72)) ([ac3f0d4](https://github.com/achingachris/shadcn-bootstrap/commit/ac3f0d435f8df63a10efab034155a9f8e90c23e9))
+
+
+### Miscellaneous Chores
+
+* merge dev into main for 0.0.6 ([c86e256](https://github.com/achingachris/shadcn-bootstrap/commit/c86e25691d0a45712a759366773f6d25e645d712))
+* merge main back into dev after the 0.0.5 release ([b0a9d56](https://github.com/achingachris/shadcn-bootstrap/commit/b0a9d560fa4a08c46a774e5794504811e5f6b325))
+* merge main back into dev after the 0.0.5 release ([4369152](https://github.com/achingachris/shadcn-bootstrap/commit/4369152ba5f3972c049916580c4f30388ea49c6e))
+* prepare release 0.0.6 ([#73](https://github.com/achingachris/shadcn-bootstrap/issues/73)) ([5388168](https://github.com/achingachris/shadcn-bootstrap/commit/538816871d87f94b7b137192973f5116d0cc8add))
+
 ## [0.0.5](https://github.com/achingachris/shadcn-bootstrap/compare/v0.0.41...v0.0.5) (2026-12-09)
 
 
