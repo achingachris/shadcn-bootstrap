@@ -6,11 +6,22 @@
 # Publishing lives in this workflow (not in one triggered by `release: published`)
 # because releases created with GITHUB_TOKEN don't start other workflows. The file
 # name must stay publish.yml: npm's trusted publisher is registered for it.
+#
+# Versions here run 0.0.4, 0.0.41 ... 0.0.49, 0.0.5. npm ranks them as integers, so
+# 0.0.5 sorts below 0.0.41 and npm won't apply the `latest` tag on its own. The
+# publish step passes `--tag latest` explicitly. To publish a release whose npm
+# publish failed, run this workflow by hand (Actions > Publish > Run workflow) with
+# the release's tag.
 name: Publish
 
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish to npm, such as v0.0.5
+        required: true
 
 permissions:
   contents: read
@@ -21,6 +32,7 @@ concurrency:
 
 jobs:
   release-please:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -38,7 +50,9 @@ jobs:
 
   publish:
     needs: release-please
-    if: needs.release-please.outputs.release_created == 'true'
+    if: >-
+      always() && (github.event_name == 'workflow_dispatch' ||
+      needs.release-please.outputs.release_created == 'true')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -46,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.release-please.outputs.tag_name }}
+          ref: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -56,4 +70,4 @@ jobs:
       - run: npm install -g npm@11
       - run: npm ci
       - run: npm run build
-      - run: npm publish
+      - run: npm publish --tag latest
