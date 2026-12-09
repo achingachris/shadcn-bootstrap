@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-05",
+  "type": "registry:block",
+  "title": "Marketing 05",
+  "description": "One story at a time, with previous and next.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "520px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

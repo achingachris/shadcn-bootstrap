@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-12",
+  "type": "registry:block",
+  "title": "Marketing 12",
+  "description": "The screen on one side and the sentence on the other.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [
+    "badge"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "560px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/page.module.css"
+    }
+  ]
+}

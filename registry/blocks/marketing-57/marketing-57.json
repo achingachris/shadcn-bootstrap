@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-57",
+  "type": "registry:block",
+  "title": "Marketing 57",
+  "description": "Where to find a person.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "480px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

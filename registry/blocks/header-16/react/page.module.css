@@ -1,0 +1,7 @@
+@layer custom {
+  .banner {
+    background:
+      radial-gradient(circle at 100% 0%, oklch(0.55 0.14 250 / 28%), transparent 42%),
+      linear-gradient(180deg, var(--muted), transparent);
+  }
+}

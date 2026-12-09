@@ -8,7 +8,7 @@ export type BlockStatus = "built" | "in-progress" | "planned";
 export interface BlockEntry {
   name: string;
   title: string;
-  category: "dashboard" | "sidebar" | "nav" | "footer" | "auth";
+  category: "dashboard" | "sidebar" | "nav" | "headers" | "marketing" | "footer" | "auth";
   featured?: boolean;
   release: string;
   frameworks: Record<BlockFramework, BlockStatus>;
@@ -48,6 +48,8 @@ export const blockCategories = [
   { name: "sidebar", title: "Sidebar" },
   { name: "auth", title: "Auth" },
   { name: "nav", title: "Navigation" },
+  { name: "headers", title: "Headers" },
+  { name: "marketing", title: "Marketing" },
   { name: "footer", title: "Footer" },
 ] as const;
 

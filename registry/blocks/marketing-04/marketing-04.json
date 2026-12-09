@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-04",
+  "type": "registry:block",
+  "title": "Marketing 04",
+  "description": "Three customers, side by side.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [
+    "grid"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

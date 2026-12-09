@@ -359,6 +359,8 @@
                   "dashboard",
                   "sidebar",
                   "nav",
+                  "headers",
+                  "marketing",
                   "footer",
                   "auth"
                 ]

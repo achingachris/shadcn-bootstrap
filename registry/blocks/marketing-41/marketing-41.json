@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-41",
+  "type": "registry:block",
+  "title": "Marketing 41",
+  "description": "The result first, then the numbers.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [
+    "grid"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "560px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

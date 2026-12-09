@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-45",
+  "type": "registry:block",
+  "title": "Marketing 45",
+  "description": "One day, in time order.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

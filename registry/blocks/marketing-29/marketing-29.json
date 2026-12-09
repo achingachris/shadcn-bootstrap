@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-29",
+  "type": "registry:block",
+  "title": "Marketing 29",
+  "description": "One field for a monthly letter.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [
+    "button",
+    "field",
+    "input"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "420px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

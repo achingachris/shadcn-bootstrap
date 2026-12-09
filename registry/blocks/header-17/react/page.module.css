@@ -1,0 +1,43 @@
+@layer custom {
+  /* The photograph and the color are fixed to the viewport. The page scrolls up over them. */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+.color {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    oklch(0.24 0.08 255 / 92%) 0%,
+    oklch(0.3 0.09 255 / 62%) 38%,
+    oklch(0.42 0.1 255 / 28%) 100%
+  );
+}
+
+  .hero,
+  .sheet {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    min-height: 100vh;
+  }
+
+  .sheet {
+    min-height: 100vh;
+    background: var(--background);
+  }
+}

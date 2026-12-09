@@ -31,6 +31,8 @@ const leads: Record<string, string> = {
   sidebar: "Sidebar layouts: grouped and collapsible navigation, submenus, icons only, floating and inset, on the right or on both sides.",
   nav: "Navigation for a product: navbars, sidebars, tabs, pagination, wayfinding, menus, and the small pieces around a page.",
   auth: "Account pages: every login, every signup, reset password, and forgot password.",
+  headers: "Page headers and heroes: a centered or split opening, a photograph, a film, an illustration, a form, a product shot, a code sample, a moving background, and the compact headers a product page uses.",
+  marketing: "Marketing sections: proof, features, pricing, calls to action, the company, events, writing, and contact.",
 };
 const navGroups = category === "nav"
   ? [
@@ -55,7 +57,34 @@ const authGroups = category === "auth"
       { title: "Forgot password", id: "forgot-password", blocks: inCategory.filter((b) => b.name.startsWith("forgot-password")) },
     ]
   : null;
-const groups = authGroups ?? navGroups;
+const headerGroups = category === "headers"
+  ? [
+      { title: "Hero", id: "hero", names: ["header-01", "header-02", "header-03", "header-04", "header-05", "header-06", "header-07", "header-08", "header-09", "header-10", "header-17"] },
+      { title: "Page header", id: "page-header", names: ["header-11", "header-12", "header-13", "header-14"] },
+      { title: "Sections", id: "sections", names: ["header-15", "header-16"] },
+    ].map((group) => ({
+      title: group.title,
+      id: group.id,
+      blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
+    }))
+  : null;
+const marketingGroups = category === "marketing"
+  ? [
+      { title: "Proof", id: "proof", names: ["marketing-01", "marketing-02", "marketing-03", "marketing-04", "marketing-05", "marketing-06", "marketing-07", "marketing-08"] },
+      { title: "Features", id: "features", names: ["marketing-09", "marketing-10", "marketing-11", "marketing-12", "marketing-13", "marketing-14", "marketing-15", "marketing-16", "marketing-17", "marketing-18"] },
+      { title: "Pricing", id: "pricing", names: ["marketing-19", "marketing-20", "marketing-21", "marketing-22", "marketing-23"] },
+      { title: "Calls to action", id: "cta", names: ["marketing-24", "marketing-25", "marketing-26", "marketing-27", "marketing-28", "marketing-29", "marketing-30", "marketing-31", "marketing-32", "marketing-33"] },
+      { title: "Company", id: "company", names: ["marketing-34", "marketing-35", "marketing-36", "marketing-37", "marketing-38", "marketing-39", "marketing-40", "marketing-41", "marketing-42"] },
+      { title: "Events", id: "events", names: ["marketing-43", "marketing-44", "marketing-45", "marketing-46", "marketing-47", "marketing-48", "marketing-49"] },
+      { title: "Writing", id: "writing", names: ["marketing-50", "marketing-51", "marketing-52", "marketing-53"] },
+      { title: "Contact", id: "contact", names: ["marketing-54", "marketing-55", "marketing-56", "marketing-57"] },
+    ].map((group) => ({
+      title: group.title,
+      id: group.id,
+      blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
+    }))
+  : null;
+const groups = authGroups ?? navGroups ?? headerGroups ?? marketingGroups;
 ---
 {entry ? (
   <ComponentPage entry={entry} />

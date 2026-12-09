@@ -341,8 +341,86 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 | nav-28 | nav | A table of contents | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
 | nav-29 | nav | A back-to-top button | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
 | nav-30 | nav | A floating action button | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-01 ★ | headers | A centered hero | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-02 | headers | A split hero | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-03 | headers | A hero with a photograph | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-04 | headers | A hero with a film | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-05 | headers | A hero with an illustration | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-06 | headers | A hero with a form | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-07 ★ | headers | A hero with an app screenshot | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-08 | headers | A hero with a code snippet | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-09 ★ | headers | A hero with a moving gradient | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-10 | headers | A hero with a parallax background | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-11 | headers | A page header with a title and actions | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-12 | headers | A page header with tabs | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-13 | headers | A page header with breadcrumbs | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-14 | headers | A page header with stats | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-15 | headers | A section heading | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-16 | headers | A banner header | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| header-17 | headers | A hero with a fixed photograph and color | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-01 | marketing | A logo cloud | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-02 | marketing | A stats strip | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-03 | marketing | A social proof counter | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-04 | marketing | A grid of testimonials | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-05 | marketing | A testimonial carousel | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-06 | marketing | A masonry of testimonials | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-07 | marketing | A single quote | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-08 | marketing | A video testimonial | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-09 | marketing | A feature grid | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-10 | marketing | A feature list with icons | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-11 | marketing | Alternating feature rows | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-12 | marketing | A feature with a screenshot | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-13 ★ | marketing | A bento grid | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-14 | marketing | How it works | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-15 | marketing | Use cases | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-16 | marketing | An integrations grid | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-17 | marketing | A comparison | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-18 | marketing | Security and compliance | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-19 | marketing | Pricing tiers | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-20 | marketing | A single plan | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-21 | marketing | A pricing comparison | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-22 ★ | marketing | Pricing with a yearly toggle | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-23 | marketing | A usage calculator | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-24 | marketing | An FAQ accordion | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-25 | marketing | A two-column FAQ | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-26 | marketing | A banner call to action | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-27 | marketing | A split call to action | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-28 | marketing | A call to action with an image | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-29 | marketing | A newsletter signup | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-30 | marketing | A waitlist | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-31 | marketing | A coming soon page | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-32 | marketing | A download section | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-33 | marketing | A countdown | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-34 | marketing | A team grid | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-35 | marketing | An about section | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-36 | marketing | Values | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-37 | marketing | A company timeline | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-38 | marketing | Job listings | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-39 | marketing | Press and awards | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-40 | marketing | Partner tiers | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-41 ★ | marketing | A case study | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-42 | marketing | A customer story | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-43 | marketing | A portfolio | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-44 | marketing | A masonry gallery | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-45 | marketing | An event agenda | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-46 | marketing | A speaker grid | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-47 | marketing | A venue | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-48 | marketing | A public roadmap | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-49 | marketing | A changelog | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-50 | marketing | A blog list | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-51 | marketing | A blog post header | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-52 | marketing | An author bio | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-53 | marketing | Related posts | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-54 | marketing | A contact form | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-55 | marketing | A contact map | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-56 | marketing | Contact details | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| marketing-57 | marketing | Office locations | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
 | footer-01 | footer | A site footer with a brand, columns of links, and a bottom row | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
 | footer-02 | footer | A site footer that floats inset from the page edges | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
+| footer-03 | footer | A simple footer | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| footer-04 | footer | A footer with a newsletter | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| footer-05 | footer | A sitemap footer | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| footer-06 | footer | A minimal footer | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
 | reset-password-01 | auth | A form for choosing a new password | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
 | forgot-password-01 | auth | A form that emails a password reset link | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
 

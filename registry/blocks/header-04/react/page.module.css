@@ -1,0 +1,57 @@
+@layer custom {
+  .stage {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100vh;
+    overflow: hidden;
+    background: oklch(0.16 0.02 270);
+  }
+
+  .poster {
+    position: absolute;
+    inset: -10%;
+    background:
+      radial-gradient(circle at 28% 38%, oklch(0.58 0.14 250 / 90%), transparent 42%),
+      radial-gradient(circle at 72% 62%, oklch(0.48 0.16 20 / 75%), transparent 40%),
+      oklch(0.2 0.03 270);
+    transition: transform 12s linear;
+  }
+
+  .stage[data-playing] .poster {
+    transform: scale(1.12);
+  }
+
+  .play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: 0;
+    color: white;
+    background: oklch(1 0 0 / 16%);
+    border: 1px solid oklch(1 0 0 / 35%);
+    border-radius: 999px;
+    transform: translate(-50%, -50%);
+    backdrop-filter: blur(8px);
+  }
+
+  .play:hover {
+    background: oklch(1 0 0 / 24%);
+  }
+
+  .play:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .poster {
+      transition: none;
+    }
+  }
+}

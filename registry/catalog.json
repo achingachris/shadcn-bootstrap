@@ -1345,6 +1345,530 @@
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
     },
     {
+      "name": "header-01",
+      "title": "A centered hero",
+      "category": "headers",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-02",
+      "title": "A split hero",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-03",
+      "title": "A hero with a photograph",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-04",
+      "title": "A hero with a film",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-05",
+      "title": "A hero with an illustration",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-06",
+      "title": "A hero with a form",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-07",
+      "title": "A hero with an app screenshot",
+      "category": "headers",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-08",
+      "title": "A hero with a code snippet",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-09",
+      "title": "A hero with a moving gradient",
+      "category": "headers",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-10",
+      "title": "A hero with a parallax background",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-11",
+      "title": "A page header with a title and actions",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-12",
+      "title": "A page header with tabs",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-13",
+      "title": "A page header with breadcrumbs",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-14",
+      "title": "A page header with stats",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-15",
+      "title": "A section heading",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-16",
+      "title": "A banner header",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "header-17",
+      "title": "A hero with a fixed photograph and color",
+      "category": "headers",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-01",
+      "title": "A logo cloud",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-02",
+      "title": "A stats strip",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-03",
+      "title": "A social proof counter",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-04",
+      "title": "A grid of testimonials",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-05",
+      "title": "A testimonial carousel",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-06",
+      "title": "A masonry of testimonials",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-07",
+      "title": "A single quote",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-08",
+      "title": "A video testimonial",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-09",
+      "title": "A feature grid",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-10",
+      "title": "A feature list with icons",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-11",
+      "title": "Alternating feature rows",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-12",
+      "title": "A feature with a screenshot",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-13",
+      "title": "A bento grid",
+      "category": "marketing",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-14",
+      "title": "How it works",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-15",
+      "title": "Use cases",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-16",
+      "title": "An integrations grid",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-17",
+      "title": "A comparison",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-18",
+      "title": "Security and compliance",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-19",
+      "title": "Pricing tiers",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-20",
+      "title": "A single plan",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-21",
+      "title": "A pricing comparison",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-22",
+      "title": "Pricing with a yearly toggle",
+      "category": "marketing",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-23",
+      "title": "A usage calculator",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-24",
+      "title": "An FAQ accordion",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-25",
+      "title": "A two-column FAQ",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-26",
+      "title": "A banner call to action",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-27",
+      "title": "A split call to action",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-28",
+      "title": "A call to action with an image",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-29",
+      "title": "A newsletter signup",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-30",
+      "title": "A waitlist",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-31",
+      "title": "A coming soon page",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-32",
+      "title": "A download section",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-33",
+      "title": "A countdown",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-34",
+      "title": "A team grid",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-35",
+      "title": "An about section",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-36",
+      "title": "Values",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-37",
+      "title": "A company timeline",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-38",
+      "title": "Job listings",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-39",
+      "title": "Press and awards",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-40",
+      "title": "Partner tiers",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-41",
+      "title": "A case study",
+      "category": "marketing",
+      "featured": true,
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-42",
+      "title": "A customer story",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-43",
+      "title": "A portfolio",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-44",
+      "title": "A masonry gallery",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-45",
+      "title": "An event agenda",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-46",
+      "title": "A speaker grid",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-47",
+      "title": "A venue",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-48",
+      "title": "A public roadmap",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-49",
+      "title": "A changelog",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-50",
+      "title": "A blog list",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-51",
+      "title": "A blog post header",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-52",
+      "title": "An author bio",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-53",
+      "title": "Related posts",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-54",
+      "title": "A contact form",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-55",
+      "title": "A contact map",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-56",
+      "title": "Contact details",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "marketing-57",
+      "title": "Office locations",
+      "category": "marketing",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
       "name": "footer-01",
       "title": "A site footer with a brand, columns of links, and a bottom row",
       "category": "footer",
@@ -1367,6 +1891,34 @@
         "angular": "planned",
         "html": "built"
       }
+    },
+    {
+      "name": "footer-03",
+      "title": "A simple footer",
+      "category": "footer",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "footer-04",
+      "title": "A footer with a newsletter",
+      "category": "footer",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "footer-05",
+      "title": "A sitemap footer",
+      "category": "footer",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
+    },
+    {
+      "name": "footer-06",
+      "title": "A minimal footer",
+      "category": "footer",
+      "release": "0.0.6",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "planned" }
     },
     {
       "name": "reset-password-01",

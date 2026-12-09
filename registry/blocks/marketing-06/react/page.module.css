@@ -1,0 +1,23 @@
+@layer custom {
+  .masonry {
+    columns: 1;
+    column-gap: 2.5rem;
+  }
+
+  .item {
+    break-inside: avoid;
+    margin-bottom: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .masonry {
+      columns: 2;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .masonry {
+      columns: 3;
+    }
+  }
+}

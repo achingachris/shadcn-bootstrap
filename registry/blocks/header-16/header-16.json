@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "header-16",
+  "type": "registry:block",
+  "title": "Header 16",
+  "description": "A banner header.",
+  "categories": [
+    "headers"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "520px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/page.module.css"
+    }
+  ]
+}
