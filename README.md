@@ -124,3 +124,5 @@ Thanks to everyone who has contributed to shadcn-bootstrap.
 <a href="https://github.com/achingachris/shadcn-bootstrap/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=achingachris/shadcn-bootstrap" alt="Contributors to shadcn-bootstrap">
 </a>
+
+The image counts commit authors only. Thanks also to [@Tech-Nalandadata](https://github.com/Tech-Nalandadata).
