@@ -68,6 +68,6 @@ Every component page shows its examples in the **React / Next.js** tab.
 
 ## Dark mode
 
-Tokens follow the OS by default. A toggle only sets `data-bs-theme` on `<html>`; the head script in the layout above restores it on the next visit.
+Tokens follow the OS by default. The toggle sets `data-bs-theme` on `<html>` for Light or Dark and removes it for System; the head script in the layout above restores the choice on the next visit.
 
 <Example title="Output: toggles the preview" label="components/mode-toggle.tsx" lang="tsx" code={next.modeToggle} preview={modeToggleHtml} frame minHeight="8rem" />

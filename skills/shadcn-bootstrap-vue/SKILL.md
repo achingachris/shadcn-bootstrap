@@ -143,20 +143,50 @@ const name = ref("");
 
 ```vue
 <script setup lang="ts">
+import { onMounted, ref } from "vue";
 import { Button } from "@/components/ui/button";
 
-function toggle() {
+type Mode = "light" | "dark" | "system";
+
+const modes: { value: Mode; label: string }[] = [
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+  { value: "system", label: "System" },
+];
+
+const mode = ref<Mode>("system");
+
+onMounted(() => {
+  const saved = localStorage.getItem("color-mode");
+  if (saved === "light" || saved === "dark") mode.value = saved;
+});
+
+function choose(next: Mode) {
   const root = document.documentElement;
-  const current = root.getAttribute("data-bs-theme") ??
-    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const next = current === "dark" ? "light" : "dark";
-  root.setAttribute("data-bs-theme", next);
-  localStorage.setItem("color-mode", next);
+  if (next === "system") {
+    root.removeAttribute("data-bs-theme");
+    localStorage.removeItem("color-mode");
+  } else {
+    root.setAttribute("data-bs-theme", next);
+    localStorage.setItem("color-mode", next);
+  }
+  mode.value = next;
 }
 </script>
 
 <template>
-  <Button variant="outline" @click="toggle">Toggle dark mode</Button>
+  <div role="group" aria-label="Color mode" class="d-flex gap-1">
+    <Button
+      v-for="{ value, label } in modes"
+      :key="value"
+      size="sm"
+      :variant="mode === value ? 'secondary' : 'ghost'"
+      :aria-pressed="mode === value"
+      @click="choose(value)"
+    >
+      {{ label }}
+    </Button>
+  </div>
 </template>
 ```
 

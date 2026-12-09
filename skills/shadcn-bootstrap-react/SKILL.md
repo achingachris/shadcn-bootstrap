@@ -152,27 +152,57 @@ export default function App() {
 
 ## Step 6: Add a dark mode toggle
 
-Tokens follow the OS by default. A toggle only sets Bootstrap's `data-bs-theme` on `<html>` and remembers the choice.
+Tokens follow the OS by default. The toggle sets Bootstrap's `data-bs-theme` on `<html>` for Light or Dark, removes it for System, and remembers the choice.
 
 `src/components/mode-toggle.tsx`:
 
 ```tsx
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
+type Mode = "light" | "dark" | "system";
+
+const modes: { value: Mode; label: string }[] = [
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+  { value: "system", label: "System" },
+];
+
 export function ModeToggle() {
-  function toggle() {
+  const [mode, setMode] = useState<Mode>("system");
+
+  // Read the saved choice after mounting, so the server render and the first client render match.
+  useEffect(() => {
+    const saved = localStorage.getItem("color-mode");
+    if (saved === "light" || saved === "dark") setMode(saved);
+  }, []);
+
+  function choose(next: Mode) {
     const root = document.documentElement;
-    const current = root.getAttribute("data-bs-theme") ??
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const next = current === "dark" ? "light" : "dark";
-    root.setAttribute("data-bs-theme", next);
-    localStorage.setItem("color-mode", next);
+    if (next === "system") {
+      root.removeAttribute("data-bs-theme");
+      localStorage.removeItem("color-mode");
+    } else {
+      root.setAttribute("data-bs-theme", next);
+      localStorage.setItem("color-mode", next);
+    }
+    setMode(next);
   }
 
   return (
-    <Button variant="outline" onClick={toggle}>
-      Toggle dark mode
-    </Button>
+    <div role="group" aria-label="Color mode" className="d-flex gap-1">
+      {modes.map(({ value, label }) => (
+        <Button
+          key={value}
+          size="sm"
+          variant={mode === value ? "secondary" : "ghost"}
+          aria-pressed={mode === value}
+          onClick={() => choose(value)}
+        >
+          {label}
+        </Button>
+      ))}
+    </div>
   );
 }
 ```

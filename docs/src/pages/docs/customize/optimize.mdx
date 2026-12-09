@@ -6,6 +6,7 @@ eyebrow: Customize
 ---
 import Example from "../../../components/Example.astro";
 import Terminal from "../../../components/Terminal.astro";
+import CodeBlock from "../../../components/CodeBlock.astro";
 import BootstrapRef from "../../../components/BootstrapRef.astro";
 import { shadcnBootstrapCdn } from "../../../lib/build-info";
 import { addOutput } from "../../../lib/cli-output";
@@ -121,5 +122,17 @@ Popover uses the browser's `popover` attribute, and Hover Card opens with CSS (`
 - Use the `.min.css` and `.min.js` files, and let your server or CDN compress them.
 - Pin exact versions in CDN URLs. jsDelivr caches a pinned URL for a long time.
 - Load Bootstrap's JavaScript with `type="module"`: modules are deferred, so they never block the first paint.
+
+## Content Security Policy
+
+Some icons are SVGs embedded in the CSS as `data:` URLs, so they need no extra requests. Bootstrap draws the checkbox ticks, the select caret, the close button, the navbar toggler, the carousel controls and the breadcrumb divider this way. shadcn-bootstrap swaps in Lucide's icons the same way, in the Breadcrumb, Close Button, Dialog, Sheet, Navbar, Native Select and Input OTP CSS.
+
+A Content Security Policy that limits `img-src` blocks those icons, and the controls show up without them. Allow `data:` for images:
+
+export const cspHeader = `Content-Security-Policy: default-src 'self'; img-src 'self' data:`;
+
+<CodeBlock code={cspHeader} lang="http" label="Response header" />
+
+If your policy can't allow `data:`, host the icons as files instead. Nearly every one is a CSS variable (`--bs-btn-close-icon`, `--bs-check-icon-checked`, `--bs-breadcrumb-divider-icon`, `--sb-select-caret` and the like), so point it at your file in `@layer custom`, as in [Component tokens](/docs/customize/components/). Input OTP's separator is the one exception: override the `mask` on `.otp-separator::before`.
 
 <BootstrapRef />
