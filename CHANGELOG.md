@@ -1,5 +1,44 @@
 # Changelog
 
+## [0.0.5](https://github.com/achingachris/shadcn-bootstrap/compare/v0.0.41...v0.0.5) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* cover Bootstrap 6's sections, components and layout ([#52](https://github.com/achingachris/shadcn-bootstrap/issues/52))
+* **css:** draw all shadcn chart types in CSS with docs galleries ([#43](https://github.com/achingachris/shadcn-bootstrap/issues/43))
+* **css:** add font tokens and custom colors for the theme generator ([#42](https://github.com/achingachris/shadcn-bootstrap/issues/42))
+
+### Features
+
+* cover Bootstrap 6's sections, components and layout ([#52](https://github.com/achingachris/shadcn-bootstrap/issues/52)) ([a529c47](https://github.com/achingachris/shadcn-bootstrap/commit/a529c478158ade23bec8178d8ef73c2a7c0199f1))
+* **css:** add font tokens and custom colors for the theme generator ([#42](https://github.com/achingachris/shadcn-bootstrap/issues/42)) ([c7c8b2d](https://github.com/achingachris/shadcn-bootstrap/commit/c7c8b2dfeacb5c6d979a56e8fa546dea316621e3))
+* **css:** draw all shadcn chart types in CSS with docs galleries ([#43](https://github.com/achingachris/shadcn-bootstrap/issues/43)) ([81f3d92](https://github.com/achingachris/shadcn-bootstrap/commit/81f3d92bae58cbede0078222a5a87232523dd1d9))
+* **registry:** add blocks for React and Next.js ([#49](https://github.com/achingachris/shadcn-bootstrap/issues/49)) ([9e31c28](https://github.com/achingachris/shadcn-bootstrap/commit/9e31c28852d2fc4b49cceb7fab62fbd4ee3d39d1))
+
+
+### Bug Fixes
+
+* **css:** keep shadow-xs on pressed outline toggle; add :not([class]) to prose blockquote ([#39](https://github.com/achingachris/shadcn-bootstrap/issues/39)) ([9507f7e](https://github.com/achingachris/shadcn-bootstrap/commit/9507f7e2206f291d1ea9497cd7cdc8ce53ec38f1)), closes [#31](https://github.com/achingachris/shadcn-bootstrap/issues/31)
+* **registry:** keep the Select and Combobox placeholder in plain HTML ([#55](https://github.com/achingachris/shadcn-bootstrap/issues/55)) ([5058acc](https://github.com/achingachris/shadcn-bootstrap/commit/5058acc4556d2d326e0a9c69d96647028e9796f7))
+* **registry:** keep toasts visible around modals and fix scrollspy, strength and radius edge cases ([#58](https://github.com/achingachris/shadcn-bootstrap/issues/58)) ([e7aaa26](https://github.com/achingachris/shadcn-bootstrap/commit/e7aaa26652d10e09bdbb2ea520964d46503e0954))
+* resolve review findings across docs, registry and skills ([#59](https://github.com/achingachris/shadcn-bootstrap/issues/59)) ([038391f](https://github.com/achingachris/shadcn-bootstrap/commit/038391f8b96b0f79e1e372b3a8f7fe43eae2ef1a))
+
+
+### Documentation
+
+* add the new logo, favicons and Open Graph image ([#41](https://github.com/achingachris/shadcn-bootstrap/issues/41)) ([83c9dfe](https://github.com/achingachris/shadcn-bootstrap/commit/83c9dfef386ec67e2eb3eae06c9d1aca54d86837))
+* align docs, skills and AGENTS.md with the current catalog and code ([#57](https://github.com/achingachris/shadcn-bootstrap/issues/57)) ([a1fcad2](https://github.com/achingachris/shadcn-bootstrap/commit/a1fcad2a811b92944161c27f8c7206f7e49c1b4f))
+* drop the community port notice from the README and AGENTS.md ([#56](https://github.com/achingachris/shadcn-bootstrap/issues/56)) ([4f53004](https://github.com/achingachris/shadcn-bootstrap/commit/4f530043d72848d8843cc344d9a5401df133a9df))
+* list components without tier grouping ([#53](https://github.com/achingachris/shadcn-bootstrap/issues/53)) ([dffaae6](https://github.com/achingachris/shadcn-bootstrap/commit/dffaae645a1cb6c684cf40153e54ac4f3edaeaf2))
+
+
+### Miscellaneous Chores
+
+* merge dev into main for 0.0.5 ([f8efc22](https://github.com/achingachris/shadcn-bootstrap/commit/f8efc2200c62a023c7dc6b188c44e6fb9ceda890))
+* merge main back into dev after the 0.0.41 release ([#54](https://github.com/achingachris/shadcn-bootstrap/issues/54)) ([543afdd](https://github.com/achingachris/shadcn-bootstrap/commit/543afddd70334a082c90289bcd3354bf6f807a9b))
+* prepare release 0.0.5 ([#60](https://github.com/achingachris/shadcn-bootstrap/issues/60)) ([b75f887](https://github.com/achingachris/shadcn-bootstrap/commit/b75f887317e4307445106fdab1e33d563150c96b))
+
 ## [0.0.41](https://github.com/achingachris/shadcn-bootstrap/compare/v0.0.4...v0.0.41) (2026-12-07)
 
 
