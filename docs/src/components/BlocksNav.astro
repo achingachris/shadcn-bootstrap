@@ -8,7 +8,9 @@ const { current } = Astro.props;
 const links = [
   { href: "/docs/blocks/", title: "Featured", name: "featured" },
   ...blockCategories.map((c) => ({ href: `/docs/blocks/${c.name}/`, title: c.title, name: c.name })),
-  ...blockParts.map((c) => ({ href: componentHref(c), title: c.title, name: c.name })),
+  ...blockParts
+    .filter((c) => !blockCategories.some((cat) => cat.name === c.name))
+    .map((c) => ({ href: componentHref(c), title: c.title, name: c.name })),
 ];
 ---
 <nav class="blocks-nav" aria-label="Block categories">

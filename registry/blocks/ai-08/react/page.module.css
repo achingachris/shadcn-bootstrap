@@ -1,0 +1,14 @@
+@layer custom {
+  .ghost {
+    background: color-mix(in oklch, var(--primary) 14%, transparent);
+    box-decoration-break: clone;
+    border-radius: 0.15em;
+  }
+
+  .bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-block-start: 0.5rem;
+  }
+}

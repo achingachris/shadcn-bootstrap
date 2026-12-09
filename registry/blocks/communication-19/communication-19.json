@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-19",
+  "type": "registry:block",
+  "title": "Social Feed",
+  "description": "Social feed with a composer, posts, and a side column.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "card",
+    "grid",
+    "separator",
+    "textarea"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "800px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/feed/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/communication/feed/page.module.css"
+    }
+  ]
+}

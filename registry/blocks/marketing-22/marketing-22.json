@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-22",
+  "type": "registry:block",
+  "title": "Marketing 22",
+  "description": "Monthly or yearly, and the price follows.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [
+    "button",
+    "grid",
+    "switch"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "580px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

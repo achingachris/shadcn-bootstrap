@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "content-14",
+  "type": "registry:block",
+  "title": "Click-to-load embeds",
+  "description": "Embeds for a video, a map, and a post, loaded on click.",
+  "categories": [
+    "content"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "grid",
+    "image"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "620px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/content/embeds/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/content/embeds/page.module.css"
+    }
+  ]
+}

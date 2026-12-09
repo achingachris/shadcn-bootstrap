@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-13",
+  "type": "registry:block",
+  "title": "Cart page",
+  "description": "Cart page with quantity steppers and an order summary.",
+  "categories": [
+    "ecommerce"
+  ],
+  "registryDependencies": [
+    "button",
+    "grid",
+    "image",
+    "separator"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "680px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/cart/page.tsx"
+    }
+  ]
+}

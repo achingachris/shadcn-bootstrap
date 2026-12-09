@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "content-04",
+  "type": "registry:block",
+  "title": "Tabbed content panels",
+  "description": "Tabbed content with panels of text and media.",
+  "categories": [
+    "content"
+  ],
+  "registryDependencies": [
+    "aspect-ratio",
+    "badge",
+    "grid",
+    "image",
+    "tabs",
+    "typography"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "600px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/content/tabs/page.tsx"
+    }
+  ]
+}

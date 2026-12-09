@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-04",
+  "type": "registry:block",
+  "title": "Billing Details",
+  "description": "Billing form with company name, tax ID, and invoice email.",
+  "categories": ["forms"],
+  "registryDependencies": ["button", "card", "field", "grid", "input", "select", "switch"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "780px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/billing/details/page.tsx"
+    }
+  ]
+}

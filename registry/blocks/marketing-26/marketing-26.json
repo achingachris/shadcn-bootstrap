@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-26",
+  "type": "registry:block",
+  "title": "Marketing 26",
+  "description": "One claim and one button, between sections.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "360px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

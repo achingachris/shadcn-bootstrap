@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-25",
+  "type": "registry:block",
+  "title": "Data 25",
+  "description": "A structured logs viewer with severity filter chips, search, and expandable JSON payloads.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "badge",
+    "chip",
+    "input",
+    "input-group"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "480px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/logs/page.tsx"
+    }
+  ]
+}

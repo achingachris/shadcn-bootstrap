@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { LoginForm } from "@/components/login-form";
 import styles from "./page.module.css";
 import { Col, Row } from "@/components/ui/grid";
+import { Image } from "@/components/ui/image";
 
 export default function LoginPage() {
   return (
@@ -26,7 +27,7 @@ export default function LoginPage() {
         </div>
       </Col>
       <Col lg={6} className="position-relative d-none lg:d-block bg-2">
-        <img
+        <Image
           src="/placeholder.svg"
           alt="Image"
           className={cn("position-absolute top-0 start-0 w-100 h-100 object-fit-cover", styles.cover)}

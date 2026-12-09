@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-02",
+  "type": "registry:block",
+  "title": "Task detail",
+  "description": "A task detail view with properties, subtasks, and an activity feed.",
+  "categories": ["productivity"],
+  "registryDependencies": ["avatar", "badge", "button", "checkbox", "field", "grid", "input", "separator", "textarea"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/tasks/detail/page.tsx"
+    }
+  ]
+}

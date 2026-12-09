@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-20",
+  "type": "registry:block",
+  "title": "Post Cards",
+  "description": "Post cards: text, image, link preview, and repost.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "card",
+    "image"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "1300px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/posts/page.tsx"
+    }
+  ]
+}

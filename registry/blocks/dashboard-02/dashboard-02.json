@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "dashboard-02",
+  "type": "registry:block",
+  "title": "Dashboard 02",
+  "description": "An analytics overview with date range toggle, KPI strip, CSS bar chart, and channel table.",
+  "categories": [
+    "dashboard"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "grid",
+    "table"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "680px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/dashboard/analytics/page.tsx"
+    }
+  ]
+}

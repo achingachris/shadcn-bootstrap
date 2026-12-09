@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-06",
+  "type": "registry:block",
+  "title": "Settings 06",
+  "description": "Billing settings with payment method and invoice history.",
+  "categories": ["settings"],
+  "registryDependencies": ["badge", "button", "table"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/billing/page.tsx"
+    }
+  ]
+}

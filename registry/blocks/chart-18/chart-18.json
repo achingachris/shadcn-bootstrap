@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-18",
+  "type": "registry:block",
+  "title": "Scatter with Trend",
+  "description": "A scatter plot with a trend line and quadrant labels.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "grid"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "680px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/charts/chart-18/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/charts/chart-18/page.module.css"
+    }
+  ]
+}

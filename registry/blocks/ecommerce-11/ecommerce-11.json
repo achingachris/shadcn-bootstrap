@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-11",
+  "type": "registry:block",
+  "title": "Review form",
+  "description": "Review form with star rating and photo upload.",
+  "categories": ["ecommerce"],
+  "registryDependencies": ["button", "field", "input", "textarea"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "780px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/product/review/new/page.tsx"
+    }
+  ]
+}

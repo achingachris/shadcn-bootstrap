@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "onboarding-03",
+  "type": "registry:block",
+  "title": "Onboarding 03",
+  "description": "An interactive onboarding checklist with live progress tracking.",
+  "categories": [
+    "authentication",
+    "onboarding"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "checkbox",
+    "grid",
+    "progress"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/onboarding/checklist/page.tsx"
+    }
+  ]
+}

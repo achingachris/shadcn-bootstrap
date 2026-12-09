@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-18",
+  "type": "registry:block",
+  "title": "Settings 18",
+  "description": "Audit log with actor, action, and filters.",
+  "categories": ["settings"],
+  "registryDependencies": ["badge", "button", "input", "select", "table"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/audit-log/page.tsx"
+    }
+  ]
+}

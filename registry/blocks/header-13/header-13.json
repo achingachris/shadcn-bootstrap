@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "header-13",
+  "type": "registry:block",
+  "title": "Header 13",
+  "description": "A page header with breadcrumbs.",
+  "categories": [
+    "headers"
+  ],
+  "registryDependencies": [
+    "breadcrumb",
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "480px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

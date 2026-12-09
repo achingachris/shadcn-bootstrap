@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-24",
+  "type": "registry:block",
+  "title": "Notification Center",
+  "description": "Notification center page with filters, groups, and bulk actions.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "checkbox",
+    "chip"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "760px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/notifications/page.tsx"
+    }
+  ]
+}

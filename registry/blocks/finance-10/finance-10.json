@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "finance-10",
+  "type": "registry:block",
+  "title": "Expense tracker",
+  "description": "Expense tracker with category filters and a monthly total.",
+  "categories": ["finance"],
+  "registryDependencies": ["button", "chip", "field", "input", "native-select"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "760px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/finance/expenses/page.tsx"
+    }
+  ]
+}

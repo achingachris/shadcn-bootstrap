@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-01",
+  "type": "registry:block",
+  "title": "Marketing 01",
+  "description": "A row of customer names.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "280px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

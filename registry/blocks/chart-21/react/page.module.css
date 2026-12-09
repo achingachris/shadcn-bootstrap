@@ -1,0 +1,51 @@
+@layer custom {
+  .grid {
+    display: grid;
+    grid-template-columns: 2.5rem repeat(24, minmax(0, 1fr));
+    gap: 0.2rem;
+    align-items: center;
+  }
+
+  .day {
+    font-size: 0.7rem;
+    color: var(--bs-secondary-color, var(--muted-foreground));
+  }
+
+  .cell {
+    aspect-ratio: 1;
+    border-radius: 0.15rem;
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .cell:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+  }
+
+  .hours {
+    display: grid;
+    grid-template-columns: 2.5rem repeat(24, minmax(0, 1fr));
+    gap: 0.2rem;
+    margin-block-start: 0.35rem;
+    font-size: 0.65rem;
+    color: var(--bs-secondary-color, var(--muted-foreground));
+    text-align: center;
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-block-start: 1rem;
+    font-size: 0.75rem;
+    color: var(--bs-secondary-color, var(--muted-foreground));
+  }
+
+  .swatch {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 0.15rem;
+  }
+}

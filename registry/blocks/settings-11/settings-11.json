@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-11",
+  "type": "registry:block",
+  "title": "Settings 11",
+  "description": "Permissions matrix of roles by capability.",
+  "categories": ["settings"],
+  "registryDependencies": ["button", "checkbox", "table"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "700px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/permissions/page.tsx"
+    }
+  ]
+}

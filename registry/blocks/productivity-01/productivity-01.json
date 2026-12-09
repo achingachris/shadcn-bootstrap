@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-01",
+  "type": "registry:block",
+  "title": "Task list",
+  "description": "A sectioned task list with priorities and a quick-add field.",
+  "categories": ["productivity"],
+  "registryDependencies": ["badge", "button", "checkbox", "input"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/tasks/page.tsx"
+    }
+  ]
+}

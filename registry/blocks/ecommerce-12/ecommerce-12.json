@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-12",
+  "type": "registry:block",
+  "title": "Cart drawer",
+  "description": "Cart drawer with line items and a subtotal.",
+  "categories": [
+    "ecommerce"
+  ],
+  "registryDependencies": [
+    "button",
+    "image",
+    "separator",
+    "sheet"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/shop/cart-drawer/page.tsx"
+    }
+  ]
+}

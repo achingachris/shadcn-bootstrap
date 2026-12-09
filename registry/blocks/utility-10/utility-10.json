@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "utility-10",
+  "type": "registry:block",
+  "title": "Utility 10",
+  "description": "Report a problem with a screenshot and diagnostics.",
+  "categories": [
+    "utility"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "checkbox",
+    "field",
+    "textarea"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "1040px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/utility/report-problem/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "target": "app/utility/report-problem/page.module.css",
+      "framework": "react"
+    }
+  ]
+}

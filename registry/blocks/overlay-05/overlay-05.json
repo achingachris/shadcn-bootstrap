@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-05",
+  "type": "registry:block",
+  "title": "Side sheet edit record",
+  "description": "Side sheet for editing a customer record from a list backdrop.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "field", "grid", "input", "sheet", "textarea"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "700px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/side-sheet/page.tsx"
+    }
+  ]
+}

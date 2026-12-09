@@ -36,11 +36,11 @@ const navItem = (c: CatalogEntry): NavItem => ({ title: c.title, href: component
 /** Every component, A to Z: shadcn/ui's and Bootstrap 6's extras. Page sections (Footer) are under UI Blocks. */
 export const componentNav: NavItem[] = [{ title: "Overview", href: "/docs/components/" }, ...menuComponents.map(navItem)];
 
-/** UI Blocks: the featured blocks, one page per category, then the page sections (Footer). */
+/** UI Blocks: featured, one page per category. A component that shares a category name (Footer) is that page, not a second link. */
 export const blockNav: NavItem[] = [
   { title: "Featured", href: "/docs/blocks/" },
   ...blockCategories.map((c) => ({ title: c.title, href: `/docs/blocks/${c.name}/` })),
-  ...blockParts.map(navItem),
+  ...blockParts.filter((c) => !blockCategories.some((cat) => cat.name === c.name)).map(navItem),
 ];
 
 /** Chart galleries: one page per chart type that has examples in registry/chart/. */

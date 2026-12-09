@@ -1,0 +1,11 @@
+@layer custom {
+  .cover {
+    height: 10rem;
+    background: var(--foreground);
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .avatarWrap {
+    margin-top: -2.5rem;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "nav-23",
+  "type": "registry:block",
+  "title": "Nav 23",
+  "description": "A workspace switcher.",
+  "categories": ["nav"],
+  "registryDependencies": ["button", "dropdown-menu"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "420px" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" },
+    { "path": "react/components/workspace-switcher.tsx", "type": "component", "framework": "react" }
+  ]
+}

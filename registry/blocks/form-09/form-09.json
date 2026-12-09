@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-09",
+  "type": "registry:block",
+  "title": "Inline Edit",
+  "description": "Inline fields that save on Enter and cancel on Escape.",
+  "categories": ["forms"],
+  "registryDependencies": ["button", "input"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "560px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/profile/inline/page.tsx"
+    }
+  ]
+}

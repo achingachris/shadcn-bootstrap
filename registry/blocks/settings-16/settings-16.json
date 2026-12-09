@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-16",
+  "type": "registry:block",
+  "title": "Settings 16",
+  "description": "Single sign-on configuration with SAML fields and test.",
+  "categories": ["settings"],
+  "registryDependencies": ["alert", "button", "field", "input", "switch", "textarea"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "780px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/sso/page.tsx"
+    }
+  ]
+}

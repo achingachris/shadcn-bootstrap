@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-29",
+  "type": "registry:block",
+  "title": "Data 29",
+  "description": "A wrapping badge and tag list supporting adding and removing chips alongside status badges.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "chip",
+    "input"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "420px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/tags/page.tsx"
+    }
+  ]
+}

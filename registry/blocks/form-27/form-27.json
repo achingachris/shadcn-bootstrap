@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-27",
+  "type": "registry:block",
+  "title": "Phone Input",
+  "description": "Phone field with country code select and national formatting.",
+  "categories": ["forms"],
+  "registryDependencies": ["button", "field", "input", "input-group", "select"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "480px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/account/phone/page.tsx"
+    }
+  ]
+}

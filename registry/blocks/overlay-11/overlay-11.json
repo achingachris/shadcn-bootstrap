@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-11",
+  "type": "registry:block",
+  "title": "Context menu file row",
+  "description": "Context menu on a file row inside a simple file list.",
+  "categories": ["overlays"],
+  "registryDependencies": ["context-menu", "dropdown-menu"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "560px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/context-menu/page.tsx"
+    }
+  ]
+}

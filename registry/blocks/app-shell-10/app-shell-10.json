@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "app-shell-10",
+  "type": "registry:block",
+  "title": "App Shell 10",
+  "description": "A first-use empty state with primary create and import actions.",
+  "categories": [
+    "app-shell"
+  ],
+  "registryDependencies": [
+    "button",
+    "empty"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "460px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/empty/first-use/page.tsx"
+    }
+  ]
+}

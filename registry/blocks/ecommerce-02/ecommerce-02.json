@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-02",
+  "type": "registry:block",
+  "title": "Product card variants",
+  "description": "Product cards: simple, with quick view, and with a hover image.",
+  "categories": [
+    "ecommerce"
+  ],
+  "registryDependencies": [
+    "button",
+    "dialog",
+    "grid",
+    "image"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "820px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/shop/cards/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/shop/cards/page.module.css"
+    }
+  ]
+}

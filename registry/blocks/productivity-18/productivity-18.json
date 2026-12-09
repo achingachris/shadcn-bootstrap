@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-18",
+  "type": "registry:block",
+  "title": "File manager",
+  "description": "A file manager with folders, breadcrumbs, and multi-select.",
+  "categories": ["productivity"],
+  "registryDependencies": ["badge", "breadcrumb", "button", "checkbox", "table"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/files/page.tsx"
+    }
+  ]
+}

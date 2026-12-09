@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-12",
+  "type": "registry:block",
+  "title": "CMS entry editor",
+  "description": "A CMS entry editor with fields, status, and a publish action.",
+  "categories": ["productivity"],
+  "registryDependencies": ["badge", "button", "field", "grid", "input", "select", "separator", "textarea"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/cms/page.tsx"
+    }
+  ]
+}

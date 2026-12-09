@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "utility-06",
+  "type": "registry:block",
+  "title": "Utility 06",
+  "description": "A keyboard shortcuts dialog with search.",
+  "categories": ["utility"],
+  "registryDependencies": ["button", "dialog", "input", "kbd", "separator"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/utility/shortcuts/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-23",
+  "type": "registry:block",
+  "title": "Order confirmation",
+  "description": "Order confirmation with next steps.",
+  "categories": ["ecommerce"],
+  "registryDependencies": ["button", "separator"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "440px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/checkout/confirmation/page.tsx"
+    }
+  ]
+}

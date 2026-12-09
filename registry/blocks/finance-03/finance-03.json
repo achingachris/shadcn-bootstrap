@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "finance-03",
+  "type": "registry:block",
+  "title": "Transaction detail",
+  "description": "Transaction detail with status timeline, receipt fields, and actions.",
+  "categories": ["finance"],
+  "registryDependencies": ["badge", "button", "card", "grid", "separator"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "620px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/finance/transactions/[id]/page.tsx"
+    }
+  ]
+}

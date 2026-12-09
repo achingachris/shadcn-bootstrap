@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "content-05",
+  "type": "registry:block",
+  "title": "Glossary A to Z",
+  "description": "A glossary with an A to Z index and search.",
+  "categories": ["content"],
+  "registryDependencies": ["button", "field", "input", "separator"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "1120px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/content/glossary/page.tsx"
+    }
+  ]
+}

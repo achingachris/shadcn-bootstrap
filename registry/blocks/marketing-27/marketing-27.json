@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-27",
+  "type": "registry:block",
+  "title": "Marketing 27",
+  "description": "The words on the left and the actions on the right.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "320px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

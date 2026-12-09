@@ -123,16 +123,36 @@ document.addEventListener("click", async (event) => {
   }
 });
 
-// Sidebar: scroll the current page's link into view (the Charts section sits below the long
-// component list), on load and when the mobile sidebar opens. Only the sidebar scrolls.
+// Sidebar: one open section at a time; scroll the current page's link into view on
+// load and when the mobile sidebar opens. Only the sidebar scrolls.
+function sidebarSections() {
+  return document.querySelectorAll<HTMLDetailsElement>(".docs-sidebar-section");
+}
+
+function openSidebarSection(section: HTMLDetailsElement | null | undefined) {
+  if (!section) return;
+  sidebarSections().forEach((other) => {
+    other.open = other === section;
+  });
+}
+
 function revealCurrentPage() {
   const sidebar = document.querySelector<HTMLElement>(".docs-sidebar");
   const current = sidebar?.querySelector<HTMLElement>('[aria-current="page"]');
   if (!sidebar || !current) return;
+  openSidebarSection(current.closest("details"));
   const offset = current.getBoundingClientRect().top - sidebar.getBoundingClientRect().top;
   if (offset > sidebar.clientHeight - current.offsetHeight) sidebar.scrollTop += offset - sidebar.clientHeight / 3;
 }
 revealCurrentPage();
+
+document.querySelector(".docs-sidebar")?.addEventListener("toggle", (event) => {
+  const section = event.target;
+  if (!(section instanceof HTMLDetailsElement) || !section.classList.contains("docs-sidebar-section") || !section.open) return;
+  sidebarSections().forEach((other) => {
+    if (other !== section) other.open = false;
+  });
+});
 
 // Code syntax: one choice for every example on the site, remembered across pages.
 // Tabs only some groups have (the component pages' "AI prompt") switch their own group.
@@ -218,18 +238,39 @@ document.querySelectorAll<HTMLFormElement>("[data-jump]").forEach((form) => {
 
 export {};
 
-// Block viewer (/docs/blocks/): Preview / Code, and the preview's width.
+// Block viewer (/docs/blocks/): screen size and landscape on the preview, and the code panel.
+function applyBlockViewer(viewer: HTMLElement) {
+  const code = viewer.querySelector<HTMLButtonElement>("[data-block-code]");
+  const showingCode = code?.getAttribute("aria-pressed") === "true";
+  viewer.querySelectorAll<HTMLElement>("[data-block-panel]").forEach((panel) => {
+    panel.hidden = showingCode ? panel.dataset.blockPanel !== "code" : panel.dataset.blockPanel !== "preview";
+  });
+  const width = viewer.querySelector<HTMLInputElement>("[data-block-width]:checked");
+  const orient = viewer.querySelector<HTMLButtonElement>("[data-block-orient]");
+  const sizes = viewer.querySelector<HTMLElement>(".block-viewer-dock .toggle-group");
+  const landscape = width?.dataset.landscape;
+  if (sizes) sizes.hidden = showingCode;
+  if (orient) orient.hidden = showingCode || !landscape;
+  const frame = viewer.querySelector<HTMLElement>(".block-viewer-frame");
+  if (!frame || !width) return;
+  const wide = orient?.getAttribute("aria-pressed") === "true" && landscape;
+  frame.style.setProperty("--block-frame", wide ? landscape : width.value);
+  if (width.value === "100%") frame.removeAttribute("data-narrow");
+  else frame.setAttribute("data-narrow", "");
+}
+
 document.addEventListener("change", (event) => {
   const input = event.target as HTMLInputElement;
   const viewer = input.closest<HTMLElement>("[data-block-viewer]");
+  if (!viewer || !input.matches("[data-block-width]")) return;
+  applyBlockViewer(viewer);
+});
+
+document.addEventListener("click", (event) => {
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-block-code], [data-block-orient]");
+  if (!button) return;
+  const viewer = button.closest<HTMLElement>("[data-block-viewer]");
   if (!viewer) return;
-  if (input.matches("[data-block-view]")) {
-    viewer.querySelectorAll<HTMLElement>("[data-block-panel]").forEach((panel) => {
-      panel.hidden = panel.dataset.blockPanel !== input.value;
-    });
-    viewer.querySelector<HTMLElement>(".block-viewer-widths")!.hidden = input.value !== "preview";
-  }
-  if (input.matches("[data-block-width]")) {
-    viewer.querySelector<HTMLElement>(".block-viewer-frame")!.style.maxWidth = input.value;
-  }
+  button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") === "true" ? "false" : "true");
+  applyBlockViewer(viewer);
 });

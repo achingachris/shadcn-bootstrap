@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-12",
+  "type": "registry:block",
+  "title": "Settings 12",
+  "description": "API keys with create, reveal once, and revoke.",
+  "categories": ["settings"],
+  "registryDependencies": ["alert", "badge", "button", "dialog", "field", "input", "table"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/api-keys/page.tsx"
+    }
+  ]
+}

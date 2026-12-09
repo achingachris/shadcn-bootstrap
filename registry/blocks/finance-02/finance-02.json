@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "finance-02",
+  "type": "registry:block",
+  "title": "Transaction list",
+  "description": "Transaction list grouped by day with type filters and search.",
+  "categories": ["finance"],
+  "registryDependencies": ["badge", "chip", "input", "input-group"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "840px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/finance/transactions/page.tsx"
+    }
+  ]
+}

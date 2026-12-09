@@ -1,0 +1,94 @@
+@layer custom {
+  .frame {
+    width: 100%;
+    max-width: 375px;
+    height: 720px;
+    margin-inline: auto;
+    border: 1px solid var(--border);
+    border-radius: 1.75rem;
+    overflow: hidden;
+    position: relative;
+    background: var(--background);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent);
+  }
+
+  .map {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, color-mix(in oklab, var(--primary) 12%, transparent), transparent 42%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 27px,
+        color-mix(in oklab, var(--border) 70%, transparent) 28px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 27px,
+        color-mix(in oklab, var(--border) 70%, transparent) 28px
+      ),
+      var(--muted);
+  }
+
+  .pin {
+    position: absolute;
+    top: 38%;
+    left: 52%;
+    transform: translate(-50%, -100%);
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  .sheet {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    border-top: 1px solid var(--border);
+    border-radius: 1.25rem 1.25rem 0 0;
+    transition: height 220ms ease;
+    z-index: 2;
+  }
+
+  .sheetPeek {
+    height: 28%;
+  }
+
+  .sheetHalf {
+    height: 52%;
+  }
+
+  .sheetFull {
+    height: 86%;
+  }
+
+  .handle {
+    width: 2.5rem;
+    height: 0.25rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--foreground) 22%, transparent);
+    margin: 0.625rem auto 0.25rem;
+  }
+
+  .sheetBody {
+    overflow: auto;
+    flex: 1;
+    min-height: 0;
+    overscroll-behavior: contain;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sheet {
+      transition: none;
+    }
+  }
+}

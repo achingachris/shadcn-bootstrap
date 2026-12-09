@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-19",
+  "type": "registry:block",
+  "title": "Multi-step checkout",
+  "description": "Multi-step checkout with a step indicator.",
+  "categories": ["ecommerce"],
+  "registryDependencies": ["button", "field", "grid", "input", "native-select", "stepper"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "660px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/checkout/steps/page.tsx"
+    }
+  ]
+}

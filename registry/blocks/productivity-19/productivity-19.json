@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-19",
+  "type": "registry:block",
+  "title": "Calendar booking",
+  "description": "A calendar booking flow with availability slots and confirmation.",
+  "categories": ["productivity"],
+  "registryDependencies": ["badge", "button", "field", "grid", "input"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "560px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/booking/page.tsx"
+    }
+  ]
+}

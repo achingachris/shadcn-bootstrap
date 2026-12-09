@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-16",
+  "type": "registry:block",
+  "title": "CI pipeline",
+  "description": "A CI pipeline view with stages, jobs, and a logs panel.",
+  "categories": ["productivity"],
+  "registryDependencies": ["badge", "button", "grid"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "700px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/ci/page.tsx"
+    }
+  ]
+}

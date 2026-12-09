@@ -1,0 +1,25 @@
+@layer custom {
+  .prompt {
+    position: fixed;
+    inset-inline: 1rem;
+    bottom: 1rem;
+    z-index: 1030;
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+
+  @media (width >= 768px) {
+    .prompt {
+      inset-inline: auto;
+      right: 1.5rem;
+      margin-inline: 0;
+      width: min(100%, 24rem);
+    }
+  }
+
+  .scoreGrid {
+    display: grid;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+}

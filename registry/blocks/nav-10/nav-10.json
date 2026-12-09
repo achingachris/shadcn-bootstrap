@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "nav-10",
+  "type": "registry:block",
+  "title": "Nav 10",
+  "description": "An icon-only navigation rail.",
+  "categories": ["nav"],
+  "registryDependencies": ["sidebar"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" },
+    { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" }
+  ]
+}

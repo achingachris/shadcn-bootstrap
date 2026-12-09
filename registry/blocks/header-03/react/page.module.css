@@ -1,0 +1,27 @@
+@layer custom {
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100vh;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    background: linear-gradient(to top, oklch(0.15 0.02 270 / 94%) 0%, oklch(0.15 0.02 270 / 78%) 42%, oklch(0.15 0.02 270 / 18%) 100%);
+  }
+}

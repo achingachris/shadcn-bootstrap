@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "utility-02",
+  "type": "registry:block",
+  "title": "Utility 02",
+  "description": "An update available banner with reload and release notes.",
+  "categories": ["utility"],
+  "registryDependencies": ["alert", "button", "dialog"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "560px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/utility/update-banner/page.tsx"
+    }
+  ]
+}

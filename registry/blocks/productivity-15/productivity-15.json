@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-15",
+  "type": "registry:block",
+  "title": "Deployments list",
+  "description": "A deployments list with status, commit, and duration.",
+  "categories": ["productivity"],
+  "registryDependencies": ["badge", "button", "table"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "620px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/deployments/page.tsx"
+    }
+  ]
+}

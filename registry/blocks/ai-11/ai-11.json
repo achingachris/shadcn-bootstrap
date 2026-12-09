@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ai-11",
+  "type": "registry:block",
+  "title": "Token Usage Meter",
+  "description": "Token and usage meter with context window and cost.",
+  "categories": ["ai"],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "card",
+    "progress",
+    "separator"
+  ],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "560px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/ai/usage/page.tsx"
+    }
+  ]
+}

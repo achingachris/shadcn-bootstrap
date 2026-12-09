@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-08",
+  "type": "registry:block",
+  "title": "Settings 08",
+  "description": "Plan usage with limits and an upgrade prompt.",
+  "categories": ["settings"],
+  "registryDependencies": ["alert", "button", "grid", "progress"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/usage/page.tsx"
+    }
+  ]
+}

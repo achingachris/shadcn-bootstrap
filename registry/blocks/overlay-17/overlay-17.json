@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-17",
+  "type": "registry:block",
+  "title": "Progress bar circle steps",
+  "description": "Progress as a bar, a circle, and steps on an upload and onboarding panel.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "card", "grid", "progress", "stepper"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "700px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/progress/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/overlays/progress/page.module.css"
+    }
+  ]
+}

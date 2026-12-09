@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-14",
+  "type": "registry:block",
+  "title": "Mini cart popover",
+  "description": "Mini cart popover in the header.",
+  "categories": [
+    "ecommerce"
+  ],
+  "registryDependencies": [
+    "button",
+    "image",
+    "popover",
+    "separator"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "420px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/shop/mini-cart/page.tsx"
+    }
+  ]
+}

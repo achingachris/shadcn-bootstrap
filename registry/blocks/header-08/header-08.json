@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "header-08",
+  "type": "registry:block",
+  "title": "Header 08",
+  "description": "A hero with a code snippet.",
+  "categories": [
+    "headers"
+  ],
+  "registryDependencies": [
+    "button",
+    "grid"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/page.module.css"
+    }
+  ]
+}

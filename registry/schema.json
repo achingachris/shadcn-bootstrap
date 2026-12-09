@@ -358,8 +358,25 @@
                 "enum": [
                   "dashboard",
                   "sidebar",
-                  "login",
-                  "signup"
+                  "app-shell",
+                  "data",
+                  "nav",
+                  "headers",
+                  "marketing",
+                  "footer",
+                  "auth",
+                  "charts",
+                  "forms",
+                  "settings",
+                  "ecommerce",
+                  "finance",
+                  "communication",
+                  "ai",
+                  "productivity",
+                  "overlays",
+                  "content",
+                  "mobile",
+                  "utility"
                 ]
               },
               "featured": {

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-18",
+  "type": "registry:block",
+  "title": "Cookie consent preferences",
+  "description": "Cookie consent banner with a preferences dialog on a marketing page backdrop.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "checkbox", "dialog", "field", "grid", "label"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "700px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/cookie-consent/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/overlays/cookie-consent/page.module.css"
+    }
+  ]
+}

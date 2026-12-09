@@ -1,0 +1,24 @@
+@layer custom {
+  .caret {
+    display: inline-block;
+    width: 0.45ch;
+    height: 1.1em;
+    margin-inline-start: 0.1ch;
+    vertical-align: text-bottom;
+    background: currentColor;
+    animation: ai02-blink 1s steps(1, end) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .caret {
+      animation: none;
+      opacity: 0.7;
+    }
+  }
+}
+
+@keyframes ai02-blink {
+  50% {
+    opacity: 0;
+  }
+}

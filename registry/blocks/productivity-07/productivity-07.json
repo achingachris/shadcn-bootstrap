@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-07",
+  "type": "registry:block",
+  "title": "Whiteboard",
+  "description": "A whiteboard canvas with sticky notes and a toolbar.",
+  "categories": ["productivity"],
+  "registryDependencies": ["button", "button-group"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/whiteboard/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/productivity/whiteboard/page.module.css"
+    }
+  ]
+}

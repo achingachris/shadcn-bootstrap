@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "dashboard-07",
+  "type": "registry:block",
+  "title": "Dashboard 07",
+  "description": "A goals and OKR progress tracker with quarter switcher, owner avatars, and target metrics.",
+  "categories": [
+    "dashboard"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "progress"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "560px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/dashboard/goals/page.tsx"
+    }
+  ]
+}

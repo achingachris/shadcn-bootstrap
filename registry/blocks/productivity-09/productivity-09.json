@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-09",
+  "type": "registry:block",
+  "title": "Report builder",
+  "description": "A report builder with dimensions, measures, and a live preview.",
+  "categories": ["productivity"],
+  "registryDependencies": ["badge", "button", "checkbox", "grid", "table"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "580px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/reports/page.tsx"
+    }
+  ]
+}

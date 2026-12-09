@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-13",
+  "type": "registry:block",
+  "title": "Settings 13",
+  "description": "Webhooks with endpoints, events, and delivery log.",
+  "categories": ["settings"],
+  "registryDependencies": ["badge", "button", "checkbox", "field", "input", "table"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "820px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/webhooks/page.tsx"
+    }
+  ]
+}

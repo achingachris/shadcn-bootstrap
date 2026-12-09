@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-02",
+  "type": "registry:block",
+  "title": "Period Area Chart",
+  "description": "An area chart comparing this period with the last.",
+  "categories": ["charts"],
+  "registryDependencies": ["card", "chart", "grid"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/charts/chart-02/page.tsx"
+    }
+  ]
+}

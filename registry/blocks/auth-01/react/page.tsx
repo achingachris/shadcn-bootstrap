@@ -1,0 +1,183 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowRight, KeyRound } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from "@/components/ui/field";
+import { Col, Row } from "@/components/ui/grid";
+import { Input } from "@/components/ui/input";
+
+const providers = [
+  {
+    id: "github",
+    name: "GitHub",
+    note: "Recommended for engineering teams",
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.23 1.84 1.23 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z" />
+      </svg>
+    ),
+  },
+  {
+    id: "google",
+    name: "Google",
+    note: "Workspace or personal account",
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48Z" />
+      </svg>
+    ),
+  },
+  {
+    id: "apple",
+    name: "Apple",
+    note: "Hide My Email supported",
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09ZM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701Z" />
+      </svg>
+    ),
+  },
+  {
+    id: "microsoft",
+    name: "Microsoft",
+    note: "Entra ID or personal account",
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M2 2h9.5v9.5H2V2Zm10.5 0H22v9.5h-9.5V2ZM2 12.5h9.5V22H2v-9.5Zm10.5 0H22V22h-9.5v-9.5Z" />
+      </svg>
+    ),
+  },
+];
+
+export default function Page() {
+  const [selected, setSelected] = useState<string | null>(null);
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+
+  return (
+    <main className="min-vh-100 d-flex">
+      <Row gutter={0} className="w-100 flex-grow-1">
+        <Col
+          span={12}
+          lg={5}
+          className="d-flex flex-column justify-content-between p-7 lg:p-11"
+          style={{ background: "var(--foreground)", color: "var(--background)" }}
+        >
+          <p className="fw-semibold mb-0">Acme</p>
+          <div className="my-5" style={{ maxWidth: "24rem" }}>
+            <h1
+              className="mb-3"
+              style={{
+                color: "inherit",
+                fontSize: "clamp(2.25rem, 4vw, 3.25rem)",
+                letterSpacing: "-0.045em",
+                lineHeight: 0.98,
+              }}
+            >
+              One key, fewer passwords.
+            </h1>
+            <p className="mb-0" style={{ opacity: 0.78, lineHeight: 1.55 }}>
+              Sign in with the provider your team already trusts. Password managers and passkeys work everywhere.
+            </p>
+          </div>
+          <p className="small mb-0" style={{ opacity: 0.65 }}>
+            No extra password to remember or rotate.
+          </p>
+        </Col>
+        <Col span={12} lg={7} className="d-flex align-items-center justify-content-center p-7 lg:p-11">
+          <div className="w-100 d-flex flex-column gap-4" style={{ maxWidth: "26rem" }}>
+            <div>
+              <h2 className="h3 mb-1" style={{ letterSpacing: "-0.03em" }}>
+                Sign in to Acme
+              </h2>
+              <p className="fg-3 mb-0">Pick a provider to continue, or use your work email.</p>
+            </div>
+
+            {selected ? (
+              <div role="status" className="border-top border-bottom py-3 d-flex align-items-center justify-content-between gap-3">
+                <p className="mb-0 small">
+                  Continuing with <strong>{selected}</strong>. Complete the prompt in the provider window.
+                </p>
+                <Button type="button" variant="ghost" size="sm" onClick={() => setSelected(null)}>
+                  Cancel
+                </Button>
+              </div>
+            ) : null}
+
+            <div className="d-flex flex-column gap-2">
+              {providers.map((provider) => (
+                <Button
+                  key={provider.id}
+                  type="button"
+                  variant="outline"
+                  className="w-100 justify-content-between px-3"
+                  style={{ minHeight: "3rem" }}
+                  onClick={() => {
+                    setSent(false);
+                    setSelected(provider.name);
+                  }}
+                >
+                  <span className="d-flex align-items-center gap-3">
+                    {provider.icon}
+                    <span>Continue with {provider.name}</span>
+                  </span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Button>
+              ))}
+            </div>
+
+            <FieldSeparator>Or continue with email</FieldSeparator>
+
+            {sent ? (
+              <div role="status" className="border-top pt-3 d-flex flex-column gap-2">
+                <p className="mb-0 fw-medium">Sign-in link sent to {email}</p>
+                <p className="fg-3 small mb-0">Open the link on this device to finish signing in.</p>
+                <div>
+                  <Button type="button" variant="ghost" size="sm" className="px-0" onClick={() => setSent(false)}>
+                    Use another address
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  setSelected(null);
+                  setSent(true);
+                }}
+              >
+                <FieldGroup>
+                  <Field>
+                    <FieldLabel htmlFor="social-login-email">Work email</FieldLabel>
+                    <Input
+                      id="social-login-email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      value={email}
+                      onChange={(event) => setEmail(event.target.value)}
+                      placeholder="amina@northwind.com"
+                    />
+                    <FieldDescription>We will email a one-time link instead of asking for a password.</FieldDescription>
+                  </Field>
+                  <Button type="submit" className="w-100">
+                    Email sign-in link
+                  </Button>
+                </FieldGroup>
+              </form>
+            )}
+
+            <p className="fg-3 small mb-0 d-flex align-items-center gap-2">
+              <KeyRound size={14} aria-hidden="true" />
+              <span>
+                Have a hardware key? <a href="#">Sign in with a passkey</a>
+              </span>
+            </p>
+          </div>
+        </Col>
+      </Row>
+    </main>
+  );
+}

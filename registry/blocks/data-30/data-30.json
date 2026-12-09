@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-30",
+  "type": "registry:block",
+  "title": "Data 30",
+  "description": "Avatar groups across sizes with overflow counters and an expandable collaborator roster.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "420px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/avatar-group/page.tsx"
+    }
+  ]
+}

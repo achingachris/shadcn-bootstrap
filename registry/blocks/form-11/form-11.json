@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-11",
+  "type": "registry:block",
+  "title": "Autocomplete Search",
+  "description": "Search with grouped suggestions and highlighted matches.",
+  "categories": ["forms"],
+  "registryDependencies": ["input", "input-group"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/search/autocomplete/page.tsx"
+    }
+  ]
+}

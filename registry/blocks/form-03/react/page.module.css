@@ -1,0 +1,25 @@
+@layer custom {
+  .preview {
+    aspect-ratio: 1.586 / 1;
+    border-radius: calc(var(--radius) + 0.25rem);
+    background: var(--foreground);
+    color: var(--background);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .preview h2,
+  .preview p {
+    color: inherit;
+    margin: 0;
+  }
+
+  .number {
+    font-size: 1.15rem;
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+}

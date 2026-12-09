@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-02",
+  "type": "registry:block",
+  "title": "Message Bubbles",
+  "description": "Message bubbles with grouping, replies, and read receipts.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "bubble",
+    "button",
+    "message"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "520px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/bubbles/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-02",
+  "type": "registry:block",
+  "title": "Form dialog",
+  "description": "Form dialog that validates required fields before it closes.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "dialog", "field", "grid", "input", "textarea"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "700px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/form-dialog/page.tsx"
+    }
+  ]
+}

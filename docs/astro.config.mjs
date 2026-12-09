@@ -65,6 +65,8 @@ export default defineConfig({
   // Footer moved from Components to UI Blocks; keep its old address working.
   redirects: {
     "/docs/components/footer/": "/docs/blocks/footer/",
+    "/docs/blocks/login/": "/docs/blocks/auth/",
+    "/docs/blocks/signup/": "/docs/blocks/auth/",
   },
   markdown: {
     shikiConfig: {

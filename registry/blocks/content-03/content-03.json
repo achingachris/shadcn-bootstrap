@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "content-03",
+  "type": "registry:block",
+  "title": "Callout boxes",
+  "description": "Callout boxes for note, tip, warning, and danger.",
+  "categories": ["content"],
+  "registryDependencies": ["alert", "typography"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/content/callouts/page.tsx"
+    }
+  ]
+}

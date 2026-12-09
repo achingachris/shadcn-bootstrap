@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ai-05",
+  "type": "registry:block",
+  "title": "Prompt with Attachments",
+  "description": "Prompt input with attachments and tools.",
+  "categories": ["ai"],
+  "registryDependencies": [
+    "attachment",
+    "button",
+    "dropdown-menu",
+    "textarea"
+  ],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "560px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/ai/prompt-tools/page.tsx"
+    }
+  ]
+}

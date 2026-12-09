@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-24",
+  "type": "registry:block",
+  "title": "Marketing 24",
+  "description": "Questions that open one at a time.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [
+    "accordion"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

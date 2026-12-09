@@ -424,6 +424,10 @@ const RULES: Rule[] = [
   { comp: "TraceDescription", module: "trace", cls: "trace-description", tag: "span", angular: el_("sb-trace-description") },
   { comp: "TraceCollapsibleContent", module: "trace", cls: "trace-collapsible-content", angular: dir_("sbTraceCollapsibleContent"),
     consume: ["collapse", "show"], drop: ["id"] },
+  // Image (responsive / thumbnail <img> is matched in map(); figure parts here)
+  { comp: "Figure", module: "image", cls: "figure", tag: "figure", angular: dir_("sbFigure") },
+  { comp: "FigureCaption", module: "image", cls: "figure-caption", tag: "figcaption", angular: dir_("sbFigureCaption") },
+  { comp: "Picture", module: "image", tag: "picture", angular: dir_("sbPicture") },
 ];
 
 for (const r of RULES) {
@@ -1015,6 +1019,13 @@ function map(el: El, parent: El | null = null): Mapped | null {
       if (has(`card-img-${position}`)) return base("CardImage", [`card-img-${position}`], { props: [["position", position]] });
     }
     if (has("card-img")) return base("CardImage", ["card-img"]);
+    // Image: .img-fluid and/or .img-thumbnail (card images above take precedence).
+    if (has("img-fluid") || has("img-thumbnail")) {
+      COMPONENTS.Image ??= { module: "image", angular: { directive: "sbImage" }, angularImport: "SbImage" };
+      return base("Image", ["img-fluid", "img-thumbnail"], {
+        bools: [...(has("img-fluid") ? ["fluid"] : []), ...(has("img-thumbnail") ? ["thumbnail"] : [])],
+      });
+    }
   }
   if (el.tag === "p" && has("card-text")) return base("CardText", ["card-text"]);
   const simple: [string, string][] = [

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-04",
+  "type": "registry:block",
+  "title": "Data 04",
+  "description": "An editable spreadsheet grid with active cell coordinate bar and live row and column totals.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "input"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "460px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/spreadsheet/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-27",
+  "type": "registry:block",
+  "title": "Return and refund request",
+  "description": "Return and refund request with reasons and a method.",
+  "categories": ["ecommerce"],
+  "registryDependencies": ["button", "checkbox", "field", "label", "native-select", "radio-group", "textarea"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "760px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/account/orders/[id]/return/page.tsx"
+    }
+  ]
+}

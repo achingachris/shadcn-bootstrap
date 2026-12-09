@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ai-12",
+  "type": "registry:block",
+  "title": "Artifact Preview",
+  "description": "Generated artifact preview with code and preview tabs.",
+  "categories": ["ai"],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "code-block",
+    "tabs"
+  ],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/ai/artifact/page.tsx"
+    }
+  ]
+}

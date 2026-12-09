@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-14",
+  "type": "registry:block",
+  "title": "Video Call",
+  "description": "Video call with a participant grid and controls.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/video/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/communication/video/page.module.css"
+    }
+  ]
+}

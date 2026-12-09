@@ -4,13 +4,38 @@
   "type": "registry:block",
   "title": "Signup 04",
   "description": "A signup page with form and image.",
-  "categories": ["authentication", "signup"],
-  "registryDependencies": ["button", "card", "field", "input"],
+  "categories": [
+    "authentication",
+    "signup"
+  ],
+  "registryDependencies": [
+    "button",
+    "card",
+    "field",
+    "image",
+    "input"
+  ],
   "dependencies": [],
-  "meta": { "iframeHeight": "840px", "shadcn": "signup-04" },
+  "meta": {
+    "iframeHeight": "840px",
+    "shadcn": "signup-04"
+  },
   "files": [
-    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/signup/page.tsx" },
-    { "path": "react/components/signup-form.module.css", "type": "component", "framework": "react" },
-    { "path": "react/components/signup-form.tsx", "type": "component", "framework": "react" }
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/signup/page.tsx"
+    },
+    {
+      "path": "react/components/signup-form.module.css",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "react/components/signup-form.tsx",
+      "type": "component",
+      "framework": "react"
+    }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-15",
+  "type": "registry:block",
+  "title": "Marketing 15",
+  "description": "The same product, for three jobs.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [
+    "grid"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "520px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

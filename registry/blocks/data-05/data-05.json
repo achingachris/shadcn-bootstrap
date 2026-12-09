@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-05",
+  "type": "registry:block",
+  "title": "Data 05",
+  "description": "A pivot table with dimension grouping toggle and live row and grand totals.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "button",
+    "table"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "440px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/pivot-table/page.tsx"
+    }
+  ]
+}

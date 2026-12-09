@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "header-05",
+  "type": "registry:block",
+  "title": "Header 05",
+  "description": "A hero with an illustration.",
+  "categories": [
+    "headers"
+  ],
+  "registryDependencies": [
+    "button",
+    "grid"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

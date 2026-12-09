@@ -1,0 +1,20 @@
+@layer custom {
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .backdrop {
+    position: absolute;
+    inset: -25% 0;
+    background:
+      linear-gradient(to top, oklch(0.14 0.02 270 / 78%), transparent 48%),
+      radial-gradient(circle at 18% 30%, oklch(0.62 0.12 220), transparent 36%),
+      radial-gradient(circle at 78% 70%, oklch(0.55 0.14 40), transparent 40%),
+      oklch(0.26 0.04 255);
+    will-change: transform;
+  }
+}

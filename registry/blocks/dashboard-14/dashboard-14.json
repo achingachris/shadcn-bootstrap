@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "dashboard-14",
+  "type": "registry:block",
+  "title": "Dashboard 14",
+  "description": "A ranked sales leaderboard with period switcher, top-three strip, and full standings table.",
+  "categories": [
+    "dashboard"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "grid",
+    "table"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "620px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/dashboard/leaderboard/page.tsx"
+    }
+  ]
+}

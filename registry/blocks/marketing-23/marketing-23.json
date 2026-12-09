@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "marketing-23",
+  "type": "registry:block",
+  "title": "Marketing 23",
+  "description": "A slider for seats, and the monthly total.",
+  "categories": [
+    "marketing"
+  ],
+  "registryDependencies": [
+    "button",
+    "field"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "520px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/page.tsx"
+    }
+  ]
+}

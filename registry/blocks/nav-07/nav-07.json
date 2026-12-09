@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "nav-07",
+  "type": "registry:block",
+  "title": "Nav 07",
+  "description": "A transparent navbar over a hero.",
+  "categories": ["nav"],
+  "registryDependencies": ["button", "navbar"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" },
+    { "path": "react/page.module.css", "type": "file", "framework": "react", "target": "app/page.module.css" },
+    { "path": "react/components/site-header.tsx", "type": "component", "framework": "react" },
+    { "path": "react/components/site-header.module.css", "type": "component", "framework": "react" }
+  ]
+}

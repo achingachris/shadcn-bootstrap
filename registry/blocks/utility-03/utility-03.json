@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "utility-03",
+  "type": "registry:block",
+  "title": "Utility 03",
+  "description": "An age gate with a date of birth check.",
+  "categories": ["utility"],
+  "registryDependencies": ["button", "field", "input"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/utility/age-gate/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-02",
+  "type": "registry:block",
+  "title": "Settings 02",
+  "description": "Profile settings with avatar, bio, and links.",
+  "categories": ["settings"],
+  "registryDependencies": ["avatar", "button", "field", "grid", "input", "textarea"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/profile/page.tsx"
+    }
+  ]
+}

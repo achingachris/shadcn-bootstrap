@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-08",
+  "type": "registry:block",
+  "title": "Data 08",
+  "description": "A directory list switching between simple and avatar layouts with compact and comfortable density.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "480px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/list/page.tsx"
+    }
+  ]
+}

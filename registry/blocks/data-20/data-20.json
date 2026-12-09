@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-20",
+  "type": "registry:block",
+  "title": "Data 20",
+  "description": "A hierarchical org chart with department filter chips and reporting tree lines.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "chip",
+    "grid"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "560px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/org-chart/page.tsx"
+    }
+  ]
+}

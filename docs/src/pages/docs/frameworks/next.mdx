@@ -62,6 +62,39 @@ Most components are plain function components. The ones that keep state or conte
 
 Every component page shows its examples in the **React / Next.js** tab.
 
+## Image with next/image
+
+[Image](/docs/components/image/) is a plain `<img>` by default. In Next.js, pass `next/image` through `asChild` so it keeps Bootstrap's `.img-fluid` / `.img-thumbnail` classes (and optimization). Put `src`, `alt`, `width`, `height` (or `fill`) on the Next.js image; put `fluid` / `thumbnail` on ours.
+
+export const nextImageCode = `import NextImage from "next/image";
+import { Figure, FigureCaption, Image } from "@/components/ui/image";
+
+export function HeroPhoto() {
+  return (
+    <Figure className="mb-0" style={{ maxWidth: "28rem" }}>
+      <Image asChild fluid className="rounded-6">
+        <NextImage
+          src="/hero.jpg"
+          alt="Product on a desk"
+          width={800}
+          height={450}
+          priority
+        />
+      </Image>
+      <FigureCaption>Optimized with next/image.</FigureCaption>
+    </Figure>
+  );
+}`;
+
+export const nextImagePreview = `<figure class="figure mb-0" style="max-width: 28rem">
+  <img class="img-fluid rounded-6" src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80" alt="Photo by Drew Beamer">
+  <figcaption class="figure-caption">Optimized with next/image.</figcaption>
+</figure>`;
+
+<Example title="Output: fluid figure" label="components/hero-photo.tsx" lang="tsx" code={nextImageCode} preview={nextImagePreview} minHeight="16rem" />
+
+Thumbnails are the same pattern: `<Image asChild thumbnail><NextImage … /></Image>`. Prefer `next/image`'s own `sizes` / `srcSet` over `<Picture>` when you are already on Next.js.
+
 ## UI Blocks
 
 [UI Blocks](/docs/blocks/) are whole pages built from these components: login and signup pages, sidebar layouts and a dashboard. Each one is written for the App Router: a `page.tsx` for its route (`app/login/page.tsx`, `app/dashboard/page.tsx`), its parts in `components/`, and the components it uses in `components/ui/`. They link with plain `<a>` so the previews run outside Next.js; swap in `next/link` when you copy one. Blocks that are not in the published release yet are marked on the [UI Blocks](/docs/blocks/) pages.

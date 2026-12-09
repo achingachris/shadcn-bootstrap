@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "app-shell-13",
+  "type": "registry:block",
+  "title": "App Shell 13",
+  "description": "A no-permissions state showing current role and one-click access request.",
+  "categories": [
+    "app-shell"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "460px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/empty/no-permissions/page.tsx"
+    }
+  ]
+}

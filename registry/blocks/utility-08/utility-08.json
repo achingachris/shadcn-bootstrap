@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "utility-08",
+  "type": "registry:block",
+  "title": "Utility 08",
+  "description": "A support widget with articles and a message form.",
+  "categories": [
+    "utility"
+  ],
+  "registryDependencies": [
+    "button",
+    "field",
+    "input",
+    "textarea"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "720px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/utility/support-widget/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "target": "app/utility/support-widget/page.module.css",
+      "framework": "react"
+    }
+  ]
+}

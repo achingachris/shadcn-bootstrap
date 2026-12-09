@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "content-12",
+  "type": "registry:block",
+  "title": "Podcast player",
+  "description": "A podcast player with speed, skip, and show notes.",
+  "categories": [
+    "content"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "grid",
+    "image",
+    "progress",
+    "separator"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "820px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/content/podcast/page.tsx"
+    }
+  ]
+}

@@ -79,6 +79,6 @@
 @use "../components/message-scroller";
 @use "../components/questionnaire";
 @use "../components/trace";
-@use "../components/images";
+@use "../components/image";
 // Last, so .icon-link wins ties with Typography's link rules.
 @use "../components/helpers";

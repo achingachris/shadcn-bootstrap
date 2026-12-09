@@ -1,0 +1,33 @@
+@layer custom {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+    min-height: 36rem;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .list {
+    border-inline-end: 1px solid var(--border);
+    background: var(--muted);
+  }
+
+  .threadBtn[data-active="true"] {
+    background: var(--background);
+  }
+
+  @media (max-width: 767.98px) {
+    .layout {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .list {
+      border-inline-end: 0;
+      border-bottom: 1px solid var(--border);
+      max-height: 14rem;
+    }
+  }
+}

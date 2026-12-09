@@ -1,0 +1,39 @@
+@layer custom {
+  .wrap {
+    display: grid;
+    grid-template-columns: 21rem 1fr;
+    min-height: 100vh;
+    background: var(--background);
+  }
+
+  .master {
+    border-inline-end: 1px solid var(--border);
+  }
+
+  .detail {
+    padding: 1.75rem 2rem;
+    min-width: 0;
+  }
+
+  @media (max-width: 767.98px) {
+    .wrap {
+      grid-template-columns: 1fr;
+    }
+
+    .master {
+      border-inline-end: 0;
+    }
+
+    .detail {
+      display: none;
+    }
+
+    .wrap[data-detail="true"] .master {
+      display: none;
+    }
+
+    .wrap[data-detail="true"] .detail {
+      display: block;
+    }
+  }
+}

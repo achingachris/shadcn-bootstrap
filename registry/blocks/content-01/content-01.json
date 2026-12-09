@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "content-01",
+  "type": "registry:block",
+  "title": "Article reading column",
+  "description": "An article page with a reading column, figures, and footnotes.",
+  "categories": [
+    "content"
+  ],
+  "registryDependencies": [
+    "badge",
+    "image",
+    "separator",
+    "typography"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "1420px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/content/article/page.tsx"
+    }
+  ]
+}

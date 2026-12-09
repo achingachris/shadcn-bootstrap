@@ -1,0 +1,28 @@
+@layer custom {
+  .spark {
+    display: block;
+    width: 6.5rem;
+    height: 1.75rem;
+  }
+
+  .line {
+    fill: none;
+    stroke: var(--chart-1);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .fill {
+    fill: color-mix(in oklab, var(--chart-1) 18%, transparent);
+    stroke: none;
+  }
+
+  .down .line {
+    stroke: var(--chart-5);
+  }
+
+  .down .fill {
+    fill: color-mix(in oklab, var(--chart-5) 18%, transparent);
+  }
+}

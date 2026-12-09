@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-17",
+  "type": "registry:block",
+  "title": "Markdown Editor",
+  "description": "Markdown source with a live split preview.",
+  "categories": ["forms"],
+  "registryDependencies": ["grid", "textarea"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/editor/markdown/page.tsx"
+    }
+  ]
+}

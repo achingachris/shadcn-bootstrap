@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "content-11",
+  "type": "registry:block",
+  "title": "Video player with chapters",
+  "description": "A video player with custom controls and chapters.",
+  "categories": [
+    "content"
+  ],
+  "registryDependencies": [
+    "button",
+    "image",
+    "progress",
+    "separator"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "840px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/content/video/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/content/video/page.module.css"
+    }
+  ]
+}

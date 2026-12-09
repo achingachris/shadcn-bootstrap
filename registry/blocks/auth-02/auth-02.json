@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "auth-02",
+  "type": "registry:block",
+  "title": "Auth 02",
+  "description": "A magic link confirmation screen with a resend countdown.",
+  "categories": [
+    "authentication"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "580px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/magic-link/page.tsx"
+    }
+  ]
+}

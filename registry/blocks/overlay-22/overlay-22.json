@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-22",
+  "type": "registry:block",
+  "title": "What's new popup",
+  "description": "What's new popup with release highlights over an app home backdrop.",
+  "categories": ["overlays"],
+  "registryDependencies": ["badge", "button", "dialog"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "700px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/whats-new/page.tsx"
+    }
+  ]
+}

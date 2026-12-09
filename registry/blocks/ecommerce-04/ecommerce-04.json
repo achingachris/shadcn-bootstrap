@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-04",
+  "type": "registry:block",
+  "title": "Collection banner",
+  "description": "A collection banner with a title, copy, and a shop link.",
+  "categories": [
+    "ecommerce"
+  ],
+  "registryDependencies": [
+    "button",
+    "grid",
+    "image"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "560px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/shop/collections/summer/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "app-shell-17",
+  "type": "registry:block",
+  "title": "App Shell 17",
+  "description": "An offline state screen with queued edit counter and cached documents.",
+  "categories": [
+    "app-shell"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "540px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/offline/page.tsx"
+    }
+  ]
+}

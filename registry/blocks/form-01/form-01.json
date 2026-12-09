@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-01",
+  "type": "registry:block",
+  "title": "Password Change",
+  "description": "Change password with a strength meter and checklist of requirements.",
+  "categories": ["forms"],
+  "registryDependencies": ["button", "card", "field", "input", "password-strength"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/account/password/page.tsx"
+    }
+  ]
+}

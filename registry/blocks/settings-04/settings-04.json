@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-04",
+  "type": "registry:block",
+  "title": "Settings 04",
+  "description": "Notification settings as a channel by event matrix.",
+  "categories": ["settings"],
+  "registryDependencies": ["button", "switch", "table"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "700px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/notifications/page.tsx"
+    }
+  ]
+}
