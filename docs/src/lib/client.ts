@@ -123,17 +123,36 @@ document.addEventListener("click", async (event) => {
   }
 });
 
-// Sidebar: scroll the current page's link into view (collapsed sections leave the
-// active one open), on load and when the mobile sidebar opens. Only the sidebar scrolls.
+// Sidebar: one open section at a time; scroll the current page's link into view on
+// load and when the mobile sidebar opens. Only the sidebar scrolls.
+function sidebarSections() {
+  return document.querySelectorAll<HTMLDetailsElement>(".docs-sidebar-section");
+}
+
+function openSidebarSection(section: HTMLDetailsElement | null | undefined) {
+  if (!section) return;
+  sidebarSections().forEach((other) => {
+    other.open = other === section;
+  });
+}
+
 function revealCurrentPage() {
   const sidebar = document.querySelector<HTMLElement>(".docs-sidebar");
   const current = sidebar?.querySelector<HTMLElement>('[aria-current="page"]');
   if (!sidebar || !current) return;
-  current.closest("details")?.setAttribute("open", "");
+  openSidebarSection(current.closest("details"));
   const offset = current.getBoundingClientRect().top - sidebar.getBoundingClientRect().top;
   if (offset > sidebar.clientHeight - current.offsetHeight) sidebar.scrollTop += offset - sidebar.clientHeight / 3;
 }
 revealCurrentPage();
+
+document.querySelector(".docs-sidebar")?.addEventListener("toggle", (event) => {
+  const section = event.target;
+  if (!(section instanceof HTMLDetailsElement) || !section.classList.contains("docs-sidebar-section") || !section.open) return;
+  sidebarSections().forEach((other) => {
+    if (other !== section) other.open = false;
+  });
+});
 
 // Code syntax: one choice for every example on the site, remembered across pages.
 // Tabs only some groups have (the component pages' "AI prompt") switch their own group.

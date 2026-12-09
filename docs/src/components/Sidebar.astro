@@ -26,26 +26,26 @@ const sections = [
   { title: "Charts", items: chartNav },
   { title: "Utilities", items: utilitiesNav },
 ];
+// One open section at a time. Prefer the last match so a Forms link that points at a
+// component page opens Components, not Forms.
+const activeSection = [...sections].reverse().find((s) => s.items.some((item) => path === item.href))?.title;
 ---
 <aside class="docs-sidebar" id="docs-sidebar">
   <nav aria-label="Docs">
-    {sections.map((s) => {
-      const isActive = s.items.some((item) => path === item.href);
-      return (
-        <details class="docs-sidebar-section" open={isActive}>
-          <summary class="docs-sidebar-heading">{s.title}</summary>
-          <ul>
-            {s.items.map((item) => (
-              <li>
-                <a href={item.href} aria-current={path === item.href ? "page" : undefined} class:list={[item.status === "planned" && "is-planned"]}>
-                  {item.title}
-                  {item.status === "planned" && <span class="visually-hidden"> (planned)</span>}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
-      );
-    })}
+    {sections.map((s) => (
+      <details class="docs-sidebar-section" open={s.title === activeSection}>
+        <summary class="docs-sidebar-heading">{s.title}</summary>
+        <ul>
+          {s.items.map((item) => (
+            <li>
+              <a href={item.href} aria-current={path === item.href ? "page" : undefined} class:list={[item.status === "planned" && "is-planned"]}>
+                {item.title}
+                {item.status === "planned" && <span class="visually-hidden"> (planned)</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))}
   </nav>
 </aside>
