@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.6](https://github.com/achingachris/shadcn-bootstrap/compare/v0.1.0...v0.0.6) (2026-12-09)
+
+
+### Miscellaneous Chores
+
+* merge dev into main for 0.0.6 ([4154678](https://github.com/achingachris/shadcn-bootstrap/commit/4154678fa5677442e82235fb79d8ce16cc3d20dd))
+* **release:** force 0.0.6 with release-as in the config ([#76](https://github.com/achingachris/shadcn-bootstrap/issues/76)) ([133c283](https://github.com/achingachris/shadcn-bootstrap/commit/133c283d60458347545255bcd7398a785ed7919c))
+
 ## [0.1.0](https://github.com/achingachris/shadcn-bootstrap/compare/v0.0.5...v0.1.0) (2026-12-09)
 
 
