@@ -32,7 +32,7 @@ List every `@/components/ui/<name>` import, every Radix or third-party import (`
 
 The shadcn-bootstrap component has the same name as shadcn's. Check its status in `registry/catalog.json` (in the repo) or `node_modules/shadcn-bootstrap/dist/registry/catalog.json`: only `"status": "built"` components exist, and only those whose `release` is at or below your installed version are in your `node_modules`.
 
-All 66 shadcn/ui components are built in the repository, but not all ship in every npm version: each catalog entry's `release` is the first version that includes it. The first eight (button, badge, card, alert, input, label, checkbox, switch) are in `0.0.1`; the other 58 are in `0.0.4`. The Bootstrap 6 components shadcn/ui has no counterpart for (Chip, Navbar, Stepper and the rest, `origin: "bootstrap"`) are in `0.0.5` and later. Check `release` against your installed version (`npm ls shadcn-bootstrap`) instead of assuming. If your installed version predates a component's `release`, keep the shadcn version, use Bootstrap 6 markup directly, or upgrade.
+All 66 shadcn/ui components are built in the repository, but not all ship in every npm version: each catalog entry's `release` is the first version that includes it. The first eight (button, badge, card, alert, input, label, checkbox, switch) are in `0.0.1`; the other 58 are in `0.0.4`. The Bootstrap 6 components shadcn/ui has no counterpart for (Chip, Navbar, Stepper and the rest, `origin: "bootstrap"`) are in `0.0.5` and later, except Image, in `0.0.6`. Check `release` against your installed version (`npm ls shadcn-bootstrap`) instead of assuming. If your installed version predates a component's `release`, keep the shadcn version, use Bootstrap 6 markup directly, or upgrade.
 
 Third-party pieces:
 

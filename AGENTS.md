@@ -9,7 +9,7 @@ shadcn-bootstrap is an **unofficial community port** of shadcn/ui for **Bootstra
 1. **CSS**: shadcn tokens, a bridge onto Bootstrap's `--bs-*` variables, and one CSS file per component.
 2. **Components**: shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) for React/Next.js, Vue and Angular. They render Bootstrap classes; the CSS does the styling and Bootstrap's own JavaScript (`data-bs-*`) does the behavior. Besides shadcn/ui's 66, Bootstrap 6 components shadcn/ui has no counterpart for (Chip, List Group, Navbar, Stepper…) are built the same way (`origin: "bootstrap"` in the catalog).
 3. **A registry** (on npm/jsDelivr) that a future CLI copies into users' projects, shadcn-style. Users own the copied files.
-4. **Blocks**: page layouts built from the components (login, signup, sidebar, dashboard), modeled on shadcn/ui's blocks. React and Next.js (App Router) first; Vue, Angular and plain HTML versions come later.
+4. **Blocks**: page layouts and page sections built from the components (navbars, auth pages, sidebars, dashboards, marketing, settings, ecommerce, AI and more, one category per page under `/docs/blocks/`), modeled on shadcn/ui's blocks. React and Next.js (App Router) first; Vue, Angular and plain HTML versions come later.
 
 Plain HTML projects skip the components and write Bootstrap markup directly. The primary audience is React, Next.js, Vue and Angular.
 
