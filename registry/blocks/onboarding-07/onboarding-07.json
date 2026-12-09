@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "onboarding-07",
+  "type": "registry:block",
+  "title": "Onboarding 07",
+  "description": "Device permission requests for notifications, location, and camera.",
+  "categories": [
+    "authentication",
+    "onboarding"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "620px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/onboarding/permissions/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "app-shell-01",
+  "type": "registry:block",
+  "title": "App Shell 01",
+  "description": "A collapsible sidebar app shell with top search bar and workspace content.",
+  "categories": [
+    "app-shell"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "input"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "620px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/shell/sidebar/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/shell/sidebar/page.module.css"
+    }
+  ]
+}

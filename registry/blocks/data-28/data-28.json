@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-28",
+  "type": "registry:block",
+  "title": "Data 28",
+  "description": "A multi-file code block with line numbers, line highlighting, and one-click copy.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "button",
+    "code-block"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "400px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/code-block/page.tsx"
+    }
+  ]
+}

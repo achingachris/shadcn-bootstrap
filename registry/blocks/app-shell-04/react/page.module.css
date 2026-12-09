@@ -1,0 +1,29 @@
+@layer custom {
+  .layout {
+    display: grid;
+    grid-template-columns: 11.5rem 16rem minmax(0, 1fr);
+    min-height: 100vh;
+    background: var(--background);
+  }
+
+  .rail {
+    background: var(--muted);
+    border-inline-end: 1px solid var(--border);
+  }
+
+  .list {
+    border-inline-end: 1px solid var(--border);
+  }
+
+  @media (max-width: 767.98px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .rail,
+    .list {
+      border-inline-end: 0;
+      border-bottom: 1px solid var(--border);
+    }
+  }
+}

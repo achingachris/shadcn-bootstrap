@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-17",
+  "type": "registry:block",
+  "title": "Data 17",
+  "description": "A multi-view calendar switching across month, week, day, and agenda layouts.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "620px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/calendar/page.tsx"
+    }
+  ]
+}

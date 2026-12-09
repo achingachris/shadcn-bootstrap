@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "dashboard-09",
+  "type": "registry:block",
+  "title": "Dashboard 09",
+  "description": "A quick actions command grid with keyboard shortcut badges and live feedback.",
+  "categories": [
+    "dashboard"
+  ],
+  "registryDependencies": [
+    "grid",
+    "kbd"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "460px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/dashboard/quick-actions/page.tsx"
+    }
+  ]
+}

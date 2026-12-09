@@ -358,6 +358,8 @@
                 "enum": [
                   "dashboard",
                   "sidebar",
+                  "app-shell",
+                  "data",
                   "nav",
                   "headers",
                   "marketing",

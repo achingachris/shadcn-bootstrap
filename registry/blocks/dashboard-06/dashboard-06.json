@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "dashboard-06",
+  "type": "registry:block",
+  "title": "Dashboard 06",
+  "description": "Usage and quota meters with progress bars, billing cycle context, and explicit threshold badges.",
+  "categories": [
+    "dashboard"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "grid",
+    "progress"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "540px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/dashboard/usage/page.tsx"
+    }
+  ]
+}

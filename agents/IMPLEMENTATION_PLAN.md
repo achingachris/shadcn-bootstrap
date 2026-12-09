@@ -423,6 +423,82 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 | footer-06 | footer | A minimal footer | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
 | reset-password-01 | auth | A form for choosing a new password | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
 | forgot-password-01 | auth | A form that emails a password reset link | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
+| auth-01 | auth | Social login buttons with an email link fallback | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| auth-02 | auth | Magic link sent confirmation with resend timer | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| auth-03 | auth | Email verification with resend and inline address change | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| auth-04 ★ | auth | Two-factor verification with OTP input and recovery code | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| auth-05 | auth | Passkey sign-in and enrollment prompt | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| auth-06 | auth | Enterprise SSO and SAML login by company domain | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| auth-07 | auth | Session expired lock screen with quick re-authentication | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| auth-08 | auth | Workspace invite acceptance with role and team details | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| onboarding-01 | auth | Split onboarding welcome screen with live preview | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| onboarding-02 | auth | Skippable onboarding carousel with step controls | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| onboarding-03 | auth | Interactive onboarding checklist with live progress | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| onboarding-04 ★ | auth | Profile setup wizard with vertical stepper | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| onboarding-05 | auth | Workspace creation with live URL preview | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| onboarding-06 | auth | Onboarding plan selection with billing toggle | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| onboarding-07 | auth | Device permission requests for notifications, location, and camera | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-01 ★ | app-shell | Collapsible sidebar layout with top bar and overview | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-02 | app-shell | Top-nav application layout with search and content header | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-03 | app-shell | Stacked layout with inverted header band and overlapping sheet | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-04 | app-shell | Three-column inbox layout with folders, message list, and reading pane | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-05 | app-shell | Split pane layout with resizable panels and ratio presets | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-06 | app-shell | Settings layout with vertical side tabs | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-07 ★ | app-shell | Documentation layout with sidebar, article column, and table of contents | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-08 | app-shell | Full-screen document editor layout with preview toggle and word count | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-09 | app-shell | Master-detail layout with searchable record list and detail panel | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-10 | app-shell | First-use empty state with primary action and starter templates | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-11 | app-shell | No-results empty state with removable filter chips | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-12 | app-shell | Error empty state with alert semantics and retry action | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-13 | app-shell | No-permissions empty state with role details and access request | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-14 | app-shell | Typographic 404 not-found page with recovery links | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-15 | app-shell | 500 internal server error page with copyable request ID | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-16 | app-shell | Scheduled maintenance page with upgrade progress and steps | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-17 | app-shell | Offline state page with queued edits and cached documents | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| app-shell-18 ★ | app-shell | Public status page with 30-day uptime bars and incident history | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| dashboard-02 ★ | dashboard | Analytics overview with range toggle, KPI strip, bar chart, and channels | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| dashboard-03 | dashboard | KPI and stat cards with trend, sparkline, progress bar, and highlight | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| dashboard-04 | dashboard | Recent activity stream with category filter chips | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| dashboard-05 | dashboard | Recent orders and transactions table with expandable receipt details | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| dashboard-06 | dashboard | Usage and quota meters with progress bars and threshold status | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| dashboard-07 | dashboard | Goals and OKR progress tracker with quarter switcher | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| dashboard-08 | dashboard | Notifications panel with unread filter and bulk mark-read | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| dashboard-09 | dashboard | Quick actions command grid with keyboard shortcuts | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| dashboard-10 | dashboard | Welcome greeting card with interactive daily focus list | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| dashboard-11 | dashboard | Team overview table with status badges and workload bars | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| dashboard-12 | dashboard | Revenue summary with monthly and quarterly breakdown | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| dashboard-13 | dashboard | System health telemetry and regional cluster status | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| dashboard-14 | dashboard | Sales leaderboard with top-three cards and full standings table | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-01 ★ | data | Data table with sort, filter, search, column toggle, bulk actions, and pagination | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-02 | data | Data table with expandable rows and inline cell editing | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-03 | data | Sticky-header data table with 1,000-row scroll virtualization | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-04 | data | Editable spreadsheet grid with coordinate bar and live totals | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-05 | data | Pivot table with dimension grouping and grand totals | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-06 | data | Comparison and specification table with differences-only toggle | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-07 | data | Description list for key-value metadata with copy actions | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-08 | data | Simple and avatar directory list with density toggle | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-09 | data | List with inline and reveal swipe action tray | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-10 | data | Filterable three-column card grid with category chips | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-11 | data | Horizontal card list with search and sort controls | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-12 | data | Collapsible tree view with expand and collapse controls | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-13 | data | File explorer with breadcrumbs, list/grid toggle, and inspector | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-14 | data | Vertical timeline with hairline markers and event filters | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-15 | data | Activity feed with avatars and inline comment composer | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-16 ★ | data | Kanban board with four stages, quick add, and card transitions | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-17 ★ | data | Multi-view calendar supporting month, week, day, and agenda | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-18 | data | Booking scheduler with day picker, 30-minute slots, and timezone | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-19 | data | Gantt roadmap with half-year zoom and status bars | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-20 | data | Hierarchical org chart with department filter chips | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-21 | data | Regional map with interactive markers and detail panel | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-22 | data | Store locator with open-now filter, branch list, and map | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-23 | data | Code diff viewer with unified and split view toggle | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-24 | data | Version history with revision rail and restore action | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-25 | data | Logs viewer with level filter chips and expandable JSON payloads | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-26 | data | Interactive terminal console with built-in commands | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-27 | data | Collapsible JSON tree viewer with copy action | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-28 | data | Multi-file code block with highlighted lines and copy button | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-29 | data | Editable badge and tag list with removable chips | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| data-30 | data | Avatar groups across sizes with overflow counter and member roster | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
 
 ## Open decisions
 - [ ] Package name: keep `shadcn-bootstrap` or rebrand

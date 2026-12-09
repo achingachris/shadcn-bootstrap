@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "app-shell-12",
+  "type": "registry:block",
+  "title": "App Shell 12",
+  "description": "An inline error state with error code, retry action, and live status announcement.",
+  "categories": [
+    "app-shell"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "460px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/empty/error/page.tsx"
+    }
+  ]
+}

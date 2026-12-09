@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "onboarding-04",
+  "type": "registry:block",
+  "title": "Onboarding 04",
+  "description": "A three-step profile setup wizard with a vertical stepper.",
+  "categories": [
+    "authentication",
+    "onboarding"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "field",
+    "grid",
+    "input",
+    "native-select",
+    "stepper",
+    "switch",
+    "textarea"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "680px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/onboarding/profile/page.tsx"
+    }
+  ]
+}

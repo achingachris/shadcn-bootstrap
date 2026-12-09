@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "dashboard-03",
+  "type": "registry:block",
+  "title": "Dashboard 03",
+  "description": "KPI and stat cards featuring trend badges, inline SVG sparkline, target progress bar, and inverted highlight.",
+  "categories": [
+    "dashboard"
+  ],
+  "registryDependencies": [
+    "badge",
+    "grid",
+    "progress"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "360px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/dashboard/kpis/page.tsx"
+    }
+  ]
+}

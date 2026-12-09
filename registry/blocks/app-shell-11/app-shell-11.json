@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "app-shell-11",
+  "type": "registry:block",
+  "title": "App Shell 11",
+  "description": "A no-results empty state with removable active filter chips and one-click reset.",
+  "categories": [
+    "app-shell"
+  ],
+  "registryDependencies": [
+    "button",
+    "chip",
+    "empty"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "480px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/empty/no-results/page.tsx"
+    }
+  ]
+}

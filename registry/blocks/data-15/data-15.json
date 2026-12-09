@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-15",
+  "type": "registry:block",
+  "title": "Data 15",
+  "description": "A threaded activity feed with avatars, timestamps, and an interactive reply composer.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "textarea"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "540px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/activity-feed/page.tsx"
+    }
+  ]
+}

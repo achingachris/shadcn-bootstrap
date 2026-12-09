@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "auth-03",
+  "type": "registry:block",
+  "title": "Auth 03",
+  "description": "An email verification screen with resend and inline address change.",
+  "categories": [
+    "authentication"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "field",
+    "grid",
+    "input"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "580px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/verify-email/page.tsx"
+    }
+  ]
+}

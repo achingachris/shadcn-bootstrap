@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "auth-08",
+  "type": "registry:block",
+  "title": "Auth 08",
+  "description": "A workspace invitation screen with role details and teammates.",
+  "categories": [
+    "authentication"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "580px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/invite/page.tsx"
+    }
+  ]
+}

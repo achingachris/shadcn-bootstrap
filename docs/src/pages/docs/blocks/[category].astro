@@ -28,12 +28,50 @@ const { title, entry } = Astro.props;
 const inCategory = entry ? [] : blocksIn(category!);
 const unreleased = inCategory.filter((b) => !isReleased({ status: "built", release: b.release } as never, VERSION));
 const leads: Record<string, string> = {
+  dashboard: "Operational dashboards: analytics overviews, KPI cards, activity streams, transactions, quotas, goals, team views, revenue, system health, and leaderboards.",
+  "app-shell": "Application shells, multi-pane layouts, settings, docs, editors, empty states, error pages, maintenance, offline mode, and status pages.",
+  data: "Data display blocks: tables, spreadsheets, pivots, lists, cards, trees, timelines, Kanban, calendars, roadmaps, maps, diffs, logs, terminals, JSON, and tags.",
   sidebar: "Sidebar layouts: grouped and collapsible navigation, submenus, icons only, floating and inset, on the right or on both sides.",
   nav: "Navigation for a product: navbars, sidebars, tabs, pagination, wayfinding, menus, and the small pieces around a page.",
-  auth: "Account pages: every login, every signup, reset password, and forgot password.",
+  auth: "Account and onboarding pages: login, signup, verification, SSO, passkeys, password recovery, and guided workspace setup.",
   headers: "Page headers and heroes: a centered or split opening, a photograph, a film, an illustration, a form, a product shot, a code sample, a moving background, and the compact headers a product page uses.",
   marketing: "Marketing sections: proof, features, pricing, calls to action, the company, events, writing, and contact.",
 };
+const appShellGroups = category === "app-shell"
+  ? [
+      { title: "App layouts", id: "layouts", names: ["app-shell-01", "app-shell-02", "app-shell-03", "app-shell-04", "app-shell-05", "app-shell-06", "app-shell-07", "app-shell-08", "app-shell-09"] },
+      { title: "Empty states", id: "empty-states", names: ["app-shell-10", "app-shell-11", "app-shell-12", "app-shell-13"] },
+      { title: "System & status", id: "system", names: ["app-shell-14", "app-shell-15", "app-shell-16", "app-shell-17", "app-shell-18"] },
+    ].map((group) => ({
+      title: group.title,
+      id: group.id,
+      blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
+    }))
+  : null;
+const dashboardGroups = category === "dashboard"
+  ? [
+      { title: "Overviews & metrics", id: "overviews", names: ["dashboard-01", "dashboard-02", "dashboard-03", "dashboard-10", "dashboard-12"] },
+      { title: "Operations & streams", id: "operations", names: ["dashboard-04", "dashboard-05", "dashboard-08", "dashboard-09", "dashboard-13"] },
+      { title: "Planning & teams", id: "planning", names: ["dashboard-06", "dashboard-07", "dashboard-11", "dashboard-14"] },
+    ].map((group) => ({
+      title: group.title,
+      id: group.id,
+      blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
+    }))
+  : null;
+const dataGroups = category === "data"
+  ? [
+      { title: "Tables & grids", id: "tables", names: ["data-01", "data-02", "data-03", "data-04", "data-05", "data-06"] },
+      { title: "Lists, cards & trees", id: "lists", names: ["data-07", "data-08", "data-09", "data-10", "data-11", "data-12", "data-13"] },
+      { title: "Schedules & workflows", id: "schedules", names: ["data-14", "data-15", "data-16", "data-17", "data-18", "data-19", "data-20"] },
+      { title: "Maps & locations", id: "maps", names: ["data-21", "data-22"] },
+      { title: "Developer & metadata", id: "developer", names: ["data-23", "data-24", "data-25", "data-26", "data-27", "data-28", "data-29", "data-30"] },
+    ].map((group) => ({
+      title: group.title,
+      id: group.id,
+      blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
+    }))
+  : null;
 const navGroups = category === "nav"
   ? [
       { title: "Navbar", id: "navbar", names: ["nav-01", "nav-02", "nav-03", "nav-04", "nav-05", "nav-06", "nav-07"] },
@@ -53,8 +91,10 @@ const authGroups = category === "auth"
   ? [
       { title: "Login", id: "login", blocks: inCategory.filter((b) => b.name.startsWith("login-")) },
       { title: "Signup", id: "signup", blocks: inCategory.filter((b) => b.name.startsWith("signup-")) },
+      { title: "Verification & access", id: "verification", blocks: inCategory.filter((b) => b.name.startsWith("auth-")) },
       { title: "Reset password", id: "reset-password", blocks: inCategory.filter((b) => b.name.startsWith("reset-password")) },
       { title: "Forgot password", id: "forgot-password", blocks: inCategory.filter((b) => b.name.startsWith("forgot-password")) },
+      { title: "Onboarding", id: "onboarding", blocks: inCategory.filter((b) => b.name.startsWith("onboarding-")) },
     ]
   : null;
 const headerGroups = category === "headers"
@@ -84,7 +124,7 @@ const marketingGroups = category === "marketing"
       blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
     }))
   : null;
-const groups = authGroups ?? navGroups ?? headerGroups ?? marketingGroups;
+const groups = appShellGroups ?? dashboardGroups ?? dataGroups ?? authGroups ?? navGroups ?? headerGroups ?? marketingGroups;
 ---
 {entry ? (
   <ComponentPage entry={entry} />

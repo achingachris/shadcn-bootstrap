@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-07",
+  "type": "registry:block",
+  "title": "Data 07",
+  "description": "A key-value description list with verification badges and copy-to-clipboard actions.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "460px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/description-list/page.tsx"
+    }
+  ]
+}

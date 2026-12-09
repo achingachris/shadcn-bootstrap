@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "auth-07",
+  "type": "registry:block",
+  "title": "Auth 07",
+  "description": "A session expired lock screen with password and passkey re-authentication.",
+  "categories": [
+    "authentication"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "field",
+    "input"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "620px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/session-expired/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/session-expired/page.module.css"
+    }
+  ]
+}

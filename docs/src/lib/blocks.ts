@@ -8,7 +8,7 @@ export type BlockStatus = "built" | "in-progress" | "planned";
 export interface BlockEntry {
   name: string;
   title: string;
-  category: "dashboard" | "sidebar" | "nav" | "headers" | "marketing" | "footer" | "auth";
+  category: "dashboard" | "sidebar" | "app-shell" | "data" | "nav" | "headers" | "marketing" | "footer" | "auth";
   featured?: boolean;
   release: string;
   frameworks: Record<BlockFramework, BlockStatus>;
@@ -45,6 +45,9 @@ const manifests = new Map(Object.values(manifestModules).map((m) => [m.name, m])
 
 /** Block categories with a page at /docs/blocks/<category>/, in menu order. */
 export const blockCategories = [
+  { name: "dashboard", title: "Dashboard" },
+  { name: "app-shell", title: "App Shell" },
+  { name: "data", title: "Data Display" },
   { name: "sidebar", title: "Sidebar" },
   { name: "auth", title: "Auth" },
   { name: "nav", title: "Navigation" },

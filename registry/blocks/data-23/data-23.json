@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-23",
+  "type": "registry:block",
+  "title": "Data 23",
+  "description": "A code diff viewer toggling between unified and side-by-side split views.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "code-block",
+    "grid"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "460px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/diff-viewer/page.tsx"
+    }
+  ]
+}

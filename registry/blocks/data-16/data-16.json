@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-16",
+  "type": "registry:block",
+  "title": "Data 16",
+  "description": "A four-column Kanban board with quick-add cards and keyboard-accessible stage transitions.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "grid",
+    "input"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "580px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/kanban/page.tsx"
+    }
+  ]
+}

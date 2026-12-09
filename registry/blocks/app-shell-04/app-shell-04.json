@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "app-shell-04",
+  "type": "registry:block",
+  "title": "App Shell 04",
+  "description": "A three-column multi-pane layout with folders, thread list, and reading pane.",
+  "categories": [
+    "app-shell"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "600px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/shell/multi-column/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/shell/multi-column/page.module.css"
+    }
+  ]
+}

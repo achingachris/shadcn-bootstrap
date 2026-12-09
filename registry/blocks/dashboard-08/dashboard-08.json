@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "dashboard-08",
+  "type": "registry:block",
+  "title": "Dashboard 08",
+  "description": "A notifications panel with all/unread filtering, individual mark-read actions, and bulk clear.",
+  "categories": [
+    "dashboard"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "540px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/dashboard/notifications/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "app-shell-07",
+  "type": "registry:block",
+  "title": "App Shell 07",
+  "description": "A three-column documentation layout with sidebar navigation, article body, and table of contents.",
+  "categories": [
+    "app-shell"
+  ],
+  "registryDependencies": [
+    "badge"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/shell/docs/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/shell/docs/page.module.css"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "onboarding-05",
+  "type": "registry:block",
+  "title": "Onboarding 05",
+  "description": "Workspace creation with live URL preview, region choice, and team size.",
+  "categories": [
+    "authentication",
+    "onboarding"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "field",
+    "grid",
+    "input",
+    "input-group",
+    "native-select",
+    "radio-group"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "700px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/onboarding/workspace/page.tsx"
+    }
+  ]
+}

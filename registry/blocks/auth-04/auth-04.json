@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "auth-04",
+  "type": "registry:block",
+  "title": "Auth 04",
+  "description": "Two-factor verification with a 6-digit OTP input and recovery code fallback.",
+  "categories": [
+    "authentication"
+  ],
+  "registryDependencies": [
+    "button",
+    "checkbox",
+    "field",
+    "input",
+    "input-otp"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "620px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/two-factor/page.tsx"
+    }
+  ]
+}

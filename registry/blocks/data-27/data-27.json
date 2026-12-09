@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-27",
+  "type": "registry:block",
+  "title": "Data 27",
+  "description": "A collapsible JSON tree viewer with expand/collapse controls and clipboard copy.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "460px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/json-viewer/page.tsx"
+    }
+  ]
+}

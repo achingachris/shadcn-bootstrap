@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "dashboard-11",
+  "type": "registry:block",
+  "title": "Dashboard 11",
+  "description": "A team overview roster with role details, availability badges, open task counts, and workload meters.",
+  "categories": [
+    "dashboard"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "progress",
+    "table"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "540px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/dashboard/team/page.tsx"
+    }
+  ]
+}

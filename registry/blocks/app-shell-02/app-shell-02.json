@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "app-shell-02",
+  "type": "registry:block",
+  "title": "App Shell 02",
+  "description": "A top-navigation app shell with project switcher, section tabs, and content.",
+  "categories": [
+    "app-shell"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "grid",
+    "input"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "620px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/shell/top-nav/page.tsx"
+    }
+  ]
+}

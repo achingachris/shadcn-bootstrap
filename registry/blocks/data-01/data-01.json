@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-01",
+  "type": "registry:block",
+  "title": "Data 01",
+  "description": "A full-featured data table with sorting, status filters, search, column visibility, bulk selection, and pagination.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "checkbox",
+    "chip",
+    "input",
+    "input-group",
+    "table"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "660px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/table/page.tsx"
+    }
+  ]
+}

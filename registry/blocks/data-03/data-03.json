@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-03",
+  "type": "registry:block",
+  "title": "Data 03",
+  "description": "A sticky-header data table using scroll windowing to virtualize 1,000 rows smoothly.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "badge"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "540px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/virtualized-table/page.tsx"
+    }
+  ]
+}

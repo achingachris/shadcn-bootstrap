@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "data-21",
+  "type": "registry:block",
+  "title": "Data 21",
+  "description": "An interactive regional map with clickable markers and a live telemetry detail panel.",
+  "categories": [
+    "data"
+  ],
+  "registryDependencies": [
+    "badge",
+    "grid"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "480px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/data/map/page.tsx"
+    }
+  ]
+}
