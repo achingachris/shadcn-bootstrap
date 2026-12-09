@@ -14,7 +14,7 @@ Give Bootstrap 6 projects the shadcn/ui look and the shadcn "own your code" work
 
 **Primary audience: React, Next.js, Vue and Angular apps.** They get components with shadcn's structure and props (`<Button variant="outline" size="sm">`, `<Card>`, `<CardHeader>`, `<CardTitle>`…) that render Bootstrap 6 classes. Bootstrap's own JavaScript (`data-bs-*` attributes, delegated on `document`) supplies behavior in every framework. **Plain HTML projects** keep the Bootstrap markup and use the same CSS.
 
-**Shipped (0.0.41 on npm and jsDelivr):** tokens + bridge, all 66 of shadcn's components as CSS plus React, Vue and Angular components (0.0.4), the registry (`dist/registry`), a precompiled CSS bundle, per-framework setup guides, the docs site with a theme generator, a shadcn/ui migration guide and agent skills. Everything else in the catalog is built in the repository and ships in the next minor (`release: "0.1.0"`): the Bootstrap-only components, Footer and the React/Next.js blocks.
+**Shipped (0.0.41 on npm and jsDelivr):** tokens + bridge, all 66 of shadcn's components as CSS plus React, Vue and Angular components (0.0.4), the registry (`dist/registry`), a precompiled CSS bundle, per-framework setup guides, the docs site with a theme generator, a shadcn/ui migration guide and agent skills. Everything else in the catalog is built in the repository and ships in 0.0.5 (`release: "0.0.5"`): the Bootstrap-only components, Footer and the React/Next.js blocks.
 
 **Next (0.1.0):** the `init` / `add` / `diff` / `list` CLI with framework detection (#32). **v1.0 bar:** CLI, every component verified in real framework apps (#22) and the accessibility follow-ups (#27).
 
@@ -147,7 +147,8 @@ Releases are automated with release-please (see AGENTS.md, "Git and releases"). 
 - [ ] Visual tests and a smoke test of `npx shadcn-bootstrap@<v> list` before publishing (the second needs the CLI)
 - [ ] Purge jsDelivr `@latest` after release (manual; not automated)
 - [ ] SRI hashes for shadcn-bootstrap's own CDN files in release notes
-- [ ] v0.1.0: CLI, Bootstrap-only components, Footer and blocks (their catalog `release`)
+- [ ] v0.0.5: Bootstrap-only components, Footer and blocks (their catalog `release`)
+- [ ] v0.1.0: CLI
 
 ### Phase 7: Docs + launch
 - [x] Astro site: landing, introduction, installation, theming, dark mode, CLI, components index (all 77), component pages, theme generator, charts, changelog, migration guide, AI page with agent skills (`/docs/ai/`), a header jump-to search
@@ -173,7 +174,7 @@ Everything Bootstrap 6 documents, presented the shadcn/ui way. `docs/src/lib/boo
 
 ## Components
 
-Status: ✅ built · 🟡 in progress · ⬜ planned. Every catalog component is built. Batch 0 is the starter set (released in 0.0.1), batches 1 to 6 the rest of shadcn's 66 (0.0.4); the Release column is the version each ships in (components at `0.1.0` are built but unreleased until then).
+Status: ✅ built · 🟡 in progress · ⬜ planned. Every catalog component is built. Batch 0 is the starter set (released in 0.0.1), batches 1 to 6 the rest of shadcn's 66 (0.0.4); the Release column is the version each ships in (components at `0.0.5` are built but unreleased until then).
 
 %%COMPONENT_TABLES%%
 

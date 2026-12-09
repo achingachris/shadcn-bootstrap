@@ -14,7 +14,7 @@ Give Bootstrap 6 projects the shadcn/ui look and the shadcn "own your code" work
 
 **Primary audience: React, Next.js, Vue and Angular apps.** They get components with shadcn's structure and props (`<Button variant="outline" size="sm">`, `<Card>`, `<CardHeader>`, `<CardTitle>`…) that render Bootstrap 6 classes. Bootstrap's own JavaScript (`data-bs-*` attributes, delegated on `document`) supplies behavior in every framework. **Plain HTML projects** keep the Bootstrap markup and use the same CSS.
 
-**Shipped (0.0.41 on npm and jsDelivr):** tokens + bridge, all 66 of shadcn's components as CSS plus React, Vue and Angular components (0.0.4), the registry (`dist/registry`), a precompiled CSS bundle, per-framework setup guides, the docs site with a theme generator, a shadcn/ui migration guide and agent skills. Everything else in the catalog is built in the repository and ships in the next minor (`release: "0.1.0"`): the Bootstrap-only components, Footer and the React/Next.js blocks.
+**Shipped (0.0.41 on npm and jsDelivr):** tokens + bridge, all 66 of shadcn's components as CSS plus React, Vue and Angular components (0.0.4), the registry (`dist/registry`), a precompiled CSS bundle, per-framework setup guides, the docs site with a theme generator, a shadcn/ui migration guide and agent skills. Everything else in the catalog is built in the repository and ships in 0.0.5 (`release: "0.0.5"`): the Bootstrap-only components, Footer and the React/Next.js blocks.
 
 **Next (0.1.0):** the `init` / `add` / `diff` / `list` CLI with framework detection (#32). **v1.0 bar:** CLI, every component verified in real framework apps (#22) and the accessibility follow-ups (#27).
 
@@ -147,7 +147,8 @@ Releases are automated with release-please (see AGENTS.md, "Git and releases"). 
 - [ ] Visual tests and a smoke test of `npx shadcn-bootstrap@<v> list` before publishing (the second needs the CLI)
 - [ ] Purge jsDelivr `@latest` after release (manual; not automated)
 - [ ] SRI hashes for shadcn-bootstrap's own CDN files in release notes
-- [ ] v0.1.0: CLI, Bootstrap-only components, Footer and blocks (their catalog `release`)
+- [ ] v0.0.5: Bootstrap-only components, Footer and blocks (their catalog `release`)
+- [ ] v0.1.0: CLI
 
 ### Phase 7: Docs + launch
 - [x] Astro site: landing, introduction, installation, theming, dark mode, CLI, components index (all 77), component pages, theme generator, charts, changelog, migration guide, AI page with agent skills (`/docs/ai/`), a header jump-to search
@@ -173,7 +174,7 @@ Everything Bootstrap 6 documents, presented the shadcn/ui way. `docs/src/lib/boo
 
 ## Components
 
-Status: ✅ built · 🟡 in progress · ⬜ planned. Every catalog component is built. Batch 0 is the starter set (released in 0.0.1), batches 1 to 6 the rest of shadcn's 66 (0.0.4); the Release column is the version each ships in (components at `0.1.0` are built but unreleased until then).
+Status: ✅ built · 🟡 in progress · ⬜ planned. Every catalog component is built. Batch 0 is the starter set (released in 0.0.1), batches 1 to 6 the rest of shadcn's 66 (0.0.4); the Release column is the version each ships in (components at `0.0.5` are built but unreleased until then).
 
 ### Tier 1: CSS on existing Bootstrap parts (34, 34 built)
 
@@ -208,7 +209,7 @@ Status: ✅ built · 🟡 in progress · ⬜ planned. Every catalog component is
 | ✅ | 2 | Table | `.table` | header/row/hover/caption/footer | 0.0.4 |
 | ✅ | 2 | Item | custom `.item` | media/content/actions layout, variants | 0.0.4 |
 | ✅ | 2 | Empty | custom `.empty` | icon/title/description/actions | 0.0.4 |
-| ✅ | – | Footer | custom `.footer` (Bootstrap 6 ships no footer; not one of shadcn/ui's components, modeled on its blocks) | brand/description, columns of links in a `nav`, bottom row with copyright and legal or social links; layout follows the footer's width (container query) | 0.1.0 |
+| ✅ | – | Footer | custom `.footer` (Bootstrap 6 ships no footer; not one of shadcn/ui's components, modeled on its blocks) | brand/description, columns of links in a `nav`, bottom row with copyright and legal or social links; layout follows the footer's width (container query) | 0.0.5 |
 | ✅ | 2 | Scroll Area | custom `.scroll-area` | `scrollbar-width` / `scrollbar-color` | 0.0.4 |
 | ✅ | 2 | Code Block | `pre` / `code` (custom `.code-block`) | header, line numbers, highlighted/diff lines, wrap toggle, copy-button slot | 0.0.4 |
 | ✅ | 2 | Typography | `.prose` + type utilities | h1 to h4, lead, muted, blockquote, lists, inline code | 0.0.4 |
@@ -266,16 +267,16 @@ Status: ✅ built · 🟡 in progress · ⬜ planned. Every catalog component is
 
 | | Batch | Component | Bootstrap 6 base | Approach | Release |
 | --- | --- | --- | --- | --- | --- |
-| ✅ | – | Close Button | `.btn-close` | ghost icon button with lucide's X (the icon Dialog and Sheet use) in a box that takes the accent background on hover | 0.1.0 |
-| ✅ | – | Chip | `.chip` (scss/_chip.scss) | removable and selectable chips on badge and outline tokens; shares its look with Combobox chips | 0.1.0 |
-| ✅ | – | List Group | `.list-group` | bordered list on card tokens, actionable items, flush, numbered, with Badge | 0.1.0 |
-| ✅ | – | Floating Label | `.form-floating` (forms/_floating-labels.scss) | label inside Input, Textarea or Native Select that moves up on focus or when filled | 0.1.0 |
-| ✅ | – | Password Strength | `.strength` (forms/_strength.scss, Bootstrap Strength JS) | meter segments on muted, destructive and success tokens under a password Input | 0.1.0 |
-| ✅ | – | Stepper | `.stepper` (scss/_stepper.scss) | numbered steps with complete, active and upcoming states, horizontal and vertical | 0.1.0 |
-| ✅ | – | Navbar | `.navbar` + `.{bp}:navbar-expand`, Drawer (Bootstrap Drawer) | brand, links and actions; collapses into a Drawer on small screens | 0.1.0 |
-| ✅ | – | Grid | `.container`, `.row`, `.col-*`, `.row-cols-*`, `.g-*`, `.offset-*` | `Container`, `Row` and `Col` map props to Bootstrap's grid classes; no CSS of its own | 0.1.0 |
-| ✅ | – | Nav Overflow | `.nav-overflow` (Bootstrap NavOverflow JS) | links that don't fit move into a More menu | 0.1.0 |
-| ✅ | – | Scrollspy | `data-bs-spy="scroll"` (Bootstrap ScrollSpy) on `.nav` | on this page table of contents that marks the section in view | 0.1.0 |
+| ✅ | – | Close Button | `.btn-close` | ghost icon button with lucide's X (the icon Dialog and Sheet use) in a box that takes the accent background on hover | 0.0.5 |
+| ✅ | – | Chip | `.chip` (scss/_chip.scss) | removable and selectable chips on badge and outline tokens; shares its look with Combobox chips | 0.0.5 |
+| ✅ | – | List Group | `.list-group` | bordered list on card tokens, actionable items, flush, numbered, with Badge | 0.0.5 |
+| ✅ | – | Floating Label | `.form-floating` (forms/_floating-labels.scss) | label inside Input, Textarea or Native Select that moves up on focus or when filled | 0.0.5 |
+| ✅ | – | Password Strength | `.strength` (forms/_strength.scss, Bootstrap Strength JS) | meter segments on muted, destructive and success tokens under a password Input | 0.0.5 |
+| ✅ | – | Stepper | `.stepper` (scss/_stepper.scss) | numbered steps with complete, active and upcoming states, horizontal and vertical | 0.0.5 |
+| ✅ | – | Navbar | `.navbar` + `.{bp}:navbar-expand`, Drawer (Bootstrap Drawer) | brand, links and actions; collapses into a Drawer on small screens | 0.0.5 |
+| ✅ | – | Grid | `.container`, `.row`, `.col-*`, `.row-cols-*`, `.g-*`, `.offset-*` | `Container`, `Row` and `Col` map props to Bootstrap's grid classes; no CSS of its own | 0.0.5 |
+| ✅ | – | Nav Overflow | `.nav-overflow` (Bootstrap NavOverflow JS) | links that don't fit move into a More menu | 0.0.5 |
+| ✅ | – | Scrollspy | `data-bs-spy="scroll"` (Bootstrap ScrollSpy) on `.nav` | on this page table of contents that marks the section in view | 0.0.5 |
 
 ## Blocks
 
@@ -283,33 +284,33 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 
 | Block | Category | Description | React | Vue | Angular | HTML | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| dashboard-01 ★ | dashboard | A dashboard with sidebar, charts and data table | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-01 | sidebar | A simple sidebar with navigation grouped by section | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-02 | sidebar | A sidebar with collapsible sections | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-03 ★ | sidebar | A sidebar with submenus | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-04 | sidebar | A floating sidebar with submenus | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-05 | sidebar | A sidebar with collapsible submenus | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-06 | sidebar | A sidebar with submenus as dropdowns | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-07 ★ | sidebar | A sidebar that collapses to icons | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-08 | sidebar | An inset sidebar with secondary navigation | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-09 | sidebar | Collapsible nested sidebars | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-10 | sidebar | A sidebar in a popover | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-11 | sidebar | A sidebar with a collapsible file tree | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-12 | sidebar | A sidebar with a calendar | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-13 | sidebar | A sidebar in a dialog | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-14 | sidebar | A sidebar on the right | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-15 | sidebar | A left and right sidebar | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| sidebar-16 | sidebar | A sidebar with a sticky site header | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| login-01 | login | A simple login form | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| login-02 | login | A two column login page with a cover image | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| login-03 ★ | login | A login page with a muted background color | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| login-04 ★ | login | A login page with form and image | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| login-05 | login | A simple email-only login page | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| signup-01 | signup | A simple signup form | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| signup-02 | signup | A two column signup page with a cover image | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| signup-03 | signup | A signup page with a muted background color | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| signup-04 | signup | A signup page with form and image | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
-| signup-05 | signup | A simple signup form with social providers | ✅ | ⬜ | ⬜ | ⬜ | 0.1.0 |
+| dashboard-01 ★ | dashboard | A dashboard with sidebar, charts and data table | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-01 | sidebar | A simple sidebar with navigation grouped by section | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-02 | sidebar | A sidebar with collapsible sections | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-03 ★ | sidebar | A sidebar with submenus | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-04 | sidebar | A floating sidebar with submenus | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-05 | sidebar | A sidebar with collapsible submenus | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-06 | sidebar | A sidebar with submenus as dropdowns | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-07 ★ | sidebar | A sidebar that collapses to icons | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-08 | sidebar | An inset sidebar with secondary navigation | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-09 | sidebar | Collapsible nested sidebars | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-10 | sidebar | A sidebar in a popover | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-11 | sidebar | A sidebar with a collapsible file tree | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-12 | sidebar | A sidebar with a calendar | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-13 | sidebar | A sidebar in a dialog | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-14 | sidebar | A sidebar on the right | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-15 | sidebar | A left and right sidebar | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| sidebar-16 | sidebar | A sidebar with a sticky site header | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| login-01 | login | A simple login form | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| login-02 | login | A two column login page with a cover image | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| login-03 ★ | login | A login page with a muted background color | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| login-04 ★ | login | A login page with form and image | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| login-05 | login | A simple email-only login page | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| signup-01 | signup | A simple signup form | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| signup-02 | signup | A two column signup page with a cover image | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| signup-03 | signup | A signup page with a muted background color | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| signup-04 | signup | A signup page with form and image | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
+| signup-05 | signup | A simple signup form with social providers | ✅ | ⬜ | ⬜ | ⬜ | 0.0.5 |
 
 ## Open decisions
 - [ ] Package name: keep `shadcn-bootstrap` or rebrand
