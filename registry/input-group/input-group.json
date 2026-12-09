@@ -50,6 +50,7 @@
     "--input",
     "--ring",
     "--muted-foreground",
-    "--destructive"
+    "--destructive",
+    "--radius"
   ]
 }

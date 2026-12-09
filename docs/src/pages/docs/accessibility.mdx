@@ -14,10 +14,12 @@ shadcn/ui builds on Radix, which handles focus, keyboard and ARIA in JavaScript.
 | Component | What you get |
 | --- | --- |
 | Dialog, Alert Dialog, Sheet, Drawer | Native `<dialog>` opened with `showModal()`: focus moves in, the page behind is inert, Escape closes, focus returns to the trigger |
-| Dropdown Menu, Context Menu, Menubar, Navigation Menu | Arrow keys, Home and End, type to jump, Escape closes, sub-menus open with the arrow key |
-| Select, Combobox | `role="combobox"` and `listbox`, arrow keys, typing to filter, `aria-expanded` and `aria-selected` kept in sync |
+| Dropdown Menu, Context Menu, Menubar | Arrow keys, Home and End, Escape closes, sub-menus open with the arrow key. Bootstrap's menus have no type-to-jump (typeahead) |
+| Navigation Menu | Tab moves through the triggers and links, Enter or Space opens a trigger, Escape closes the panel. The arrow keys do not move between links: its links are not `.menu-item`s, which Bootstrap's menu keyboard handling works on |
+| Select, Combobox | `role="combobox"` and `listbox`, arrow keys, `aria-expanded` and `aria-selected` kept in sync. Only Combobox has a search field that filters the list; Select does not filter |
 | Tabs | `role="tablist"`, arrow keys between tabs, the panel linked with `aria-controls` |
-| Accordion, Collapsible | `<details>` and `<summary>`, or Bootstrap's collapse with `aria-expanded` |
+| Accordion | Native `<details>` and `<summary>`: keyboard and open state come from the browser |
+| Collapsible | Bootstrap's collapse, with `aria-expanded` on the trigger |
 | Popover | The native `popover` attribute: light dismiss, Escape, top layer |
 | Tooltip | Shown on hover and on keyboard focus; the trigger gets `aria-describedby` |
 | Toast | A live region (`aria-live="polite"`), so new toasts are announced |
@@ -61,11 +63,12 @@ export const icon = `<div class="d-flex gap-2">
 
 ## Color contrast
 
-shadcn's default tokens meet WCAG AA (4.5:1) for body text: `--foreground` on `--background`, `--muted-foreground` on `--background`, and each `-foreground` token on its surface. `--muted-foreground` on `--muted` is just under it, so keep long muted text off muted surfaces. When you change tokens, with the [theme generator](/themes/) or by hand, check the pairs you changed. The generator picks the text color on a custom accent for contrast; the other pairs are up to you.
+shadcn's default tokens meet WCAG AA (4.5:1) for body text: `--foreground` on `--background`, `--muted-foreground` on `--background`, and each `-foreground` token on its surface, with one exception below. `--muted-foreground` on `--muted` is just under it, so keep long muted text off muted surfaces. When you change tokens, with the [theme generator](/themes/) or by hand, check the pairs you changed. The generator picks the text color on a custom accent for contrast; the other pairs are up to you.
 
-Two places need care:
+Three places need care:
 
 - **Status colors.** `--success` and `--info` pass AA as text on `--background`; `--warning` (amber) is a fill color, so the bridge darkens it when it is used as text in light mode. `accent` keeps Bootstrap's indigo (see [Colors](/docs/customize/colors/)): check it against your background before using it for text.
+- **Destructive in dark mode.** `--destructive-foreground` (white) on `--destructive` is about 4.8:1 in light mode but only about 2.9:1 in dark mode, where `--destructive` is a lighter red. Buttons and badges stay readable because the bridge dims their solid fill in dark mode (`--bs-danger-bg`, shadcn's `dark:bg-destructive/60`), which gives about 4.4:1 over the default dark background: close to AA, not over it. If you use `--destructive` as a fill yourself, apply the same dimming, or choose a darker red or a darker foreground, and check the pair.
 - **Color alone.** Don't let color be the only signal. An invalid field has a red border and an error message; a destructive button says what it does.
 
 ## Reduced motion

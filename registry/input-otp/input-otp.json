@@ -62,6 +62,7 @@
     "--foreground",
     "--input",
     "--ring",
-    "--destructive"
+    "--destructive",
+    "--radius"
   ]
 }

@@ -4,6 +4,11 @@ import DocsLayout from "../../../layouts/DocsLayout.astro";
 import BlocksNav from "../../../components/BlocksNav.astro";
 import BlocksList from "../../../components/BlocksList.astro";
 import { blocks, featuredBlocks, plannedBlocks } from "../../../lib/blocks";
+import { isReleased } from "../../../lib/catalog";
+import { VERSION } from "../../../lib/build-info";
+
+// A block is in a release once its catalog `release` is at most the published package version.
+const unreleased = blocks.filter((b) => !isReleased({ status: "built", release: b.release } as never, VERSION));
 
 // Until a featured block is built, show every built one, so the page is never empty.
 const shown = featuredBlocks.length ? featuredBlocks : blocks;
@@ -13,5 +18,13 @@ const description =
 ---
 <DocsLayout title="UI Blocks" description={description} eyebrow="UI Blocks" wide>
   <BlocksNav slot="header" current="featured" />
+  {unreleased.length > 0 && (
+    <div class="alert mb-5" role="status">
+      <div class="alert-title">{unreleased.length === blocks.length ? "Not in a release yet" : "Some blocks are not in a release yet"}</div>
+      <div class="alert-description">
+        {unreleased.length === blocks.length ? "No block is in the published package" : `${unreleased.length} of ${blocks.length} blocks are not in the published package`} ({VERSION}). They are built in the repository and ship in {unreleased[0].release}.
+      </div>
+    </div>
+  )}
   <BlocksList blocks={shown} planned={plannedBlocks.filter((b) => b.featured)} />
 </DocsLayout>

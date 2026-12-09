@@ -1,4 +1,5 @@
 // Build-time helpers (run in Node while Astro renders pages).
+import { installCodeBlockCopyHelper } from "./code-block-copy-helper";
 import { installContextMenuHelper } from "./context-menu-helper";
 import * as sass from "sass";
 import { existsSync, readFileSync } from "node:fs";
@@ -88,7 +89,8 @@ export interface FrameOptions {
 export function frameDoc({ html, css = "", base = "bundle", depsCss = "", document = false, theme, js = false }: FrameOptions): string {
   const bsJs = js
     ? `<script type="module" src="${bootstrap.js.src}" integrity="${bootstrap.js.integrity}" crossorigin="anonymous"></script>` +
-      `<script>(${installContextMenuHelper.toString()})(document)</script>`
+      `<script>(${installContextMenuHelper.toString()})(document)</script>` +
+      `<script>(${installCodeBlockCopyHelper.toString()})(document)</script>`
     : "";
   const baseCss = base === "bundle" ? bundleCss() : base === "bridge" ? `${tokensCss()}\n${bridgeCss()}` : "";
   const local = [baseCss, depsCss].filter(Boolean).join("\n");

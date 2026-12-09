@@ -5,7 +5,7 @@
   "title": "Dashboard 01",
   "description": "A dashboard with sidebar, charts and data table.",
   "categories": ["dashboard"],
-  "registryDependencies": ["sidebar", "separator", "button", "badge", "card", "chart", "select", "toggle-group", "tabs", "table", "checkbox", "dropdown-menu", "drawer", "input", "label", "avatar", "spinner", "toast"],
+  "registryDependencies": ["sidebar", "separator", "button", "badge", "card", "chart", "select", "toggle-group", "tabs", "table", "checkbox", "dropdown-menu", "drawer", "grid", "input", "label", "avatar", "spinner", "toast"],
   "dependencies": ["lucide-react", "@tanstack/react-table", "@dnd-kit/core", "@dnd-kit/modifiers", "@dnd-kit/sortable", "@dnd-kit/utilities", "zod"],
   "meta": { "iframeHeight": "1000px", "shadcn": "dashboard-01" },
   "files": [

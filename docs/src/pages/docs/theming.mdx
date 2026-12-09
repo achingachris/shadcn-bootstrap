@@ -7,6 +7,7 @@ import Example from "../../components/Example.astro";
 import TokenTable from "../../components/TokenTable.astro";
 import { renderTheme } from "../../../../packages/css/themes/themes.mjs";
 import { shadcnBootstrapCdn } from "../../lib/build-info";
+import BootstrapRef from "../../components/BootstrapRef.astro";
 
 export const snippet1 = `:root {
   --primary: light-dark(oklch(0.546 0.245 262.881), oklch(0.623 0.214 259.815));
@@ -140,3 +141,5 @@ Put tokens on an element with a `data-sb-theme` attribute. The bridge re-applies
   code={snippet5}
   frameworks
 />
+
+<BootstrapRef />

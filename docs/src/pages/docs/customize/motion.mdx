@@ -30,7 +30,7 @@ The state classes Bootstrap's JavaScript toggles:
 | `.hiding` | Only while an exit transition plays (alert, dialog, drawer) |
 | `.{component}-instant` | Opts one element out of its transition: `.dialog-instant`, `.toast-instant` |
 
-Collapse and Accordion animate their height with `interpolate-size`, so no JavaScript measures the content. Browsers without it open and close at once.
+Collapse and Accordion animate their height with `interpolate-size`, so no JavaScript measures the content. Accordion does it on its `<details>` panel; only Collapse goes through the collapse plugin. Browsers without it open and close at once.
 
 ## shadcn-bootstrap's animations
 
@@ -42,7 +42,8 @@ Collapse and Accordion animate their height with `interpolate-size`, so no JavaS
 | Dropdown Menu, Select, Combobox | Bootstrap's menu fade on the overlay curve |
 | Toast | Slides in, stacks behind newer toasts with a smaller scale, 300ms |
 | Skeleton | shadcn's `animate-pulse`, 2s |
-| Accordion, Collapsible | Height, through Bootstrap's collapse |
+| Accordion | Height, as a `<details>` element (CSS only, not Bootstrap's collapse plugin) |
+| Collapsible | Height, through Bootstrap's collapse |
 
 They use the same variables where Bootstrap has them, so the same overrides work. Here the dialog opens slowly:
 

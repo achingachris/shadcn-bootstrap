@@ -25,7 +25,7 @@ const data = {
   user: {
     name: "shadcn",
     email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
+    avatar: "/placeholder.svg",
   },
   teams: [
     { name: "Acme Inc", logo: GalleryVerticalEnd, plan: "Enterprise" },

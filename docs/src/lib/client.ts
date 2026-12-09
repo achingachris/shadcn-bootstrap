@@ -1,10 +1,12 @@
 // Docs page behavior: color mode, copy buttons, per-example color mode,
 // iframe auto-height, quick page jump, mobile sidebar, chart code dialogs.
 
+import { installCodeBlockCopyHelper } from "./code-block-copy-helper";
 import { installContextMenuHelper } from "./context-menu-helper";
 import { pageMarkdown } from "./page-markdown";
 
 installContextMenuHelper(document);
+installCodeBlockCopyHelper(document);
 
 const root = document.documentElement;
 const MODE_KEY = "sb-color-mode";

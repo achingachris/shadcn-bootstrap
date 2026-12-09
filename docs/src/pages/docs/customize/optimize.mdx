@@ -7,7 +7,7 @@ eyebrow: Customize
 import Example from "../../../components/Example.astro";
 import Terminal from "../../../components/Terminal.astro";
 import BootstrapRef from "../../../components/BootstrapRef.astro";
-import { shadcnBootstrapCdn, CLI_VERSION } from "../../../lib/build-info";
+import { shadcnBootstrapCdn } from "../../../lib/build-info";
 import { addOutput } from "../../../lib/cli-output";
 import { jsDemoHtml } from "../../../lib/framework-snippets";
 
@@ -52,7 +52,7 @@ export const bridgeDemo = `<div class="d-grid gap-3" style="width: 20rem">
 
 Each component's CSS is a separate file in the npm package, at `node_modules/shadcn-bootstrap/dist/registry/<name>/<name>.css`. Every file starts with the layer order, so they load in any order after `tokens.css` and `bridge.css`. Some build on another component's file (Alert Dialog needs Dialog's, Sheet needs Drawer's); each component page lists its dependencies under **CSS variables**.
 
-The CLI (planned for {CLI_VERSION}) will copy exactly those files and their dependencies:
+The CLI (planned) will copy exactly those files and their dependencies:
 
 <Terminal command="npx shadcn-bootstrap add button card input" output={addOutput(["button", "card", "input"], "html")} planned />
 
@@ -71,7 +71,7 @@ Bootstrap 6 also ships parts of itself as separate files in `bootstrap/dist/css/
 
 shadcn-bootstrap's component CSS restyles Bootstrap's components, so it needs them: load `bootstrap.css`, or a Sass build that includes the components you use. The bridge only needs Bootstrap's `:root` variables, so `bootstrap-reboot.css` and `bootstrap-utilities.css` with `tokens.css` and `bridge.css` give you shadcn-colored base styles and utilities without any components.
 
-To drop Bootstrap components you never use, compile it from Sass with only the parts you need. See [Sass](/docs/customize/sass/#compile-only-what-you-use).
+To drop Bootstrap components you never use, compile it from Sass with only the parts you need. See [Sass](/docs/customize/sass/#compile-only-what-you-use) for the Bootstrap parts and which components need each.
 
 ## Import only the JavaScript you use
 
@@ -114,7 +114,7 @@ Which plugin each shadcn-bootstrap component needs:
 | `scrollspy.js` | Scrollspy |
 | `strength.js` | Password Strength |
 
-Popover and Hover Card use the browser's `popover` attribute and CSS, and need no JavaScript. `menu.js`, `tooltip.js` and `popover.js` need `@floating-ui/dom`, and `datepicker.js` needs `vanilla-calendar-pro`: install them next to Bootstrap. The bundle includes both.
+Popover uses the browser's `popover` attribute, and Hover Card opens with CSS (`:hover` and `:focus-within`); neither needs JavaScript. `menu.js`, `tooltip.js` and `popover.js` need `@floating-ui/dom`, and `datepicker.js` needs `vanilla-calendar-pro`: install them next to Bootstrap. The bundle includes both.
 
 ## Serve it well
 

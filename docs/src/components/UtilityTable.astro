@@ -5,7 +5,7 @@
 // `tailwind` maps a class to its Tailwind equivalent for the third column.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT } from "../lib/build-info";
+import { bridgeCss, ROOT } from "../lib/build-info";
 
 interface Props {
   /** Regular expression (source) the class name must match, e.g. "^(m|mx|my)-". */
@@ -21,9 +21,22 @@ const { match, tailwind, exclude, limit = 24 } = Astro.props;
 
 const css = readFileSync(join(ROOT, "node_modules/bootstrap/dist/css/bootstrap.css"), "utf8");
 
-// Root custom properties, so `var(--bs-spacer-3)` can show its value.
+// Root custom properties, so `var(--bs-spacer-3)` can show its value. shadcn-bootstrap's bridge
+// re-points many of them at its own tokens (--bs-primary-fg: var(--primary)), so its values win
+// over Bootstrap's own: the table shows what a project with the bridge gets.
+const declared = /(--bs-[\w-]+):\s*([^;{}]+);/g;
 const vars = new Map<string, string>();
-for (const m of css.matchAll(/(--bs-[\w-]+):\s*([^;{}]+);/g)) if (!vars.has(m[1])) vars.set(m[1], m[2].trim());
+for (const m of bridgeCss().matchAll(declared)) if (!vars.has(m[1])) vars.set(m[1], m[2].trim());
+for (const m of css.matchAll(declared)) if (!vars.has(m[1])) vars.set(m[1], m[2].trim());
+const MAX_VALUE = 60;
+/** What `--bs-x` resolves to: its value, followed through any chain of single var() references. */
+function resolve(name: string, local: Map<string, string>, depth = 0): string | null {
+  const value = local.get(name) ?? vars.get(name);
+  if (!value) return null;
+  const next = value.match(/^var\((--bs-[\w-]+)\)$/);
+  const further = next && depth < 6 ? resolve(next[1], local, depth + 1) : null;
+  return further ?? value;
+}
 
 // Rules at the top level of the utilities/helpers layers: two-space indent, one selector.
 const rules: { cls: string; raw: string; decls: string }[] = [];
@@ -35,11 +48,20 @@ for (const layer of css.matchAll(/@layer (utilities|helpers) \{\n([\s\S]*?)\n\}\
     const cls = m[1].replace(/\\/g, "");
     if (cls.includes(":") || !re.test(cls) || (ex && ex.test(cls)) || seen.has(cls)) continue;
     seen.add(cls);
-    const decls = m[2]
-      .split("\n")
-      .map((l) => l.trim().replace(/ !important/, ""))
-      .filter(Boolean)
-      .map((d) => d.replace(/var\((--bs-[\w-]+)\)/g, (all, v) => (vars.has(v) && vars.get(v)!.length < 40 ? `${all} /* ${vars.get(v)} */` : all)))
+    const lines = m[2].split("\n").map((l) => l.trim().replace(/ !important/, "")).filter(Boolean);
+    // The rule's own custom properties (--bs-fg: var(--bs-primary-fg)) shadow the root ones.
+    const local = new Map<string, string>();
+    for (const l of lines) {
+      const d = l.match(/^(--bs-[\w-]+):\s*(.+?);?$/);
+      if (d) local.set(d[1], d[2]);
+    }
+    const decls = lines
+      .map((d) =>
+        d.replace(/var\((--bs-[\w-]+)\)/g, (all, v) => {
+          const value = resolve(v, local);
+          return value && value.length < MAX_VALUE && value !== all ? `${all} /* ${value} */` : all;
+        }),
+      )
       .join("\n");
     rules.push({ cls, raw: m[1], decls });
   }

@@ -5,7 +5,7 @@
   "title": "Sidebar 07",
   "description": "A sidebar that collapses to icons.",
   "categories": ["sidebar", "dashboard"],
-  "registryDependencies": ["sidebar", "breadcrumb", "separator", "collapsible", "dropdown-menu", "avatar"],
+  "registryDependencies": ["sidebar", "breadcrumb", "separator", "collapsible", "dropdown-menu", "avatar", "grid"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "800px", "shadcn": "sidebar-07" },
   "files": [

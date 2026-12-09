@@ -24,7 +24,10 @@ const leads: Record<string, string> = {
   radial: "Radial charts drawn in CSS: rings with tracks, labels, a grid, text in the middle, and stacked rings.",
   tooltip: "Chart tooltips: dot, line and dashed indicators or none, custom labels and formatters, icons and totals.",
 };
-const description = `${leads[type]} The values sit in custom properties in the markup, and tooltips open on hover and keyboard focus. No chart library and no JavaScript: copy a chart and put in your own numbers.`;
+// The Interactive area, bar and line charts have too many points to tab through: their tooltips
+// open on hover only. Pie's sectors take focus.
+const hoverOnly = type !== "pie" && charts.some((c) => c.title === "Interactive");
+const description = `${leads[type]} The values sit in custom properties in the markup, and tooltips open on hover and, where the points take focus, on the keyboard. No chart library and no JavaScript: copy a chart and put in your own numbers.`;
 ---
 <DocsLayout title={title} description={description} eyebrow="Charts" wide>
   <nav slot="header" class="charts-nav" aria-label="Chart types">
@@ -32,6 +35,15 @@ const description = `${leads[type]} The values sit in custom properties in the m
       <a href={`/docs/charts/${t}/`} aria-current={t === type ? "page" : undefined}>{t === "tooltip" ? "Tooltips" : `${t[0].toUpperCase()}${t.slice(1)}`}</a>
     ))}
   </nav>
+
+  {hoverOnly && (
+    <div class="alert mb-5" role="note">
+      <div class="alert-title">Keyboard use of the Interactive chart</div>
+      <div class="alert-description">
+        The controls above the chart are native form controls, so they work with the keyboard. The chart's own points are not focusable, because there are too many to tab through, so its tooltip opens on hover only. If keyboard and screen reader users need the values, give them a table or a list next to the chart.
+      </div>
+    </div>
+  )}
 
   <div class="charts-grid">
     {charts.map((c, i) => (

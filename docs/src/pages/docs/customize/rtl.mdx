@@ -33,7 +33,7 @@ export const page = `<!doctype html>
 
 <Example code={page} document title="index.html" minHeight="8rem" />
 
-Bootstrap's JavaScript reads the direction from `<html>` only. Menu and tooltip placement, carousel arrow keys and drawer swipes follow the page's `dir`, so set it there for a fully RTL page.
+Bootstrap's JavaScript reads the direction in two ways. Menu and tooltip placement, submenu arrow keys and carousel arrow keys and slide direction check `<html>`'s `dir` only, so a `dir` on a wrapper doesn't change them. The Drawer's swipe direction, the Datepicker and the Combobox control read the direction of their own element, so they follow a `dir` set closer to them. Set `dir` on `<html>` for a fully RTL page.
 
 ## Mix directions
 

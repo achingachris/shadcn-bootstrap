@@ -107,6 +107,7 @@
     "--secondary-foreground",
     "--input",
     "--border",
-    "--ring"
+    "--ring",
+    "--radius"
   ]
 }

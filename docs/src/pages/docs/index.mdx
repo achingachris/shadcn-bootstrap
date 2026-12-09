@@ -6,14 +6,16 @@ description: The shadcn/ui look and "own your code" workflow for Bootstrap 6. Un
 import Example from "../../components/Example.astro";
 import { catalog, isReleased } from "../../lib/catalog";
 import { blocks } from "../../lib/blocks";
-import { CLI_VERSION, VERSION } from "../../lib/build-info";
+import { VERSION } from "../../lib/build-info";
+import BootstrapRef from "../../components/BootstrapRef.astro";
 
 export const builtCount = catalog.components.filter((c) => c.status === "built").length;
 export const releasedCount = catalog.components.filter((c) => isReleased(c, VERSION)).length;
+export const releasedBlocks = blocks.filter((b) => isReleased({ status: "built", release: b.release }, VERSION)).length;
 
-shadcn-bootstrap gives Bootstrap 6 projects the [shadcn/ui](https://ui.shadcn.com) look. Bootstrap stays stock, loaded from its CDN or npm. shadcn-bootstrap adds CSS on top, and a CLI (planned for {CLI_VERSION}) will copy that CSS into your project so you can edit it.
+shadcn-bootstrap gives Bootstrap 6 projects the [shadcn/ui](https://ui.shadcn.com) look. Bootstrap stays stock, loaded from its CDN or npm. shadcn-bootstrap adds CSS on top, and a CLI (planned) will copy that CSS into your project so you can edit it.
 
-It's built for **React, Next.js, Vue and Angular**. Like shadcn/ui, you get components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that you copy into your project (by hand today, with the CLI from {CLI_VERSION}), so you own and edit them. Underneath, each component renders Bootstrap 6 classes, so plain HTML projects can use the same CSS with Bootstrap markup.
+It's built for **React, Next.js, Vue and Angular**. Like shadcn/ui, you get components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that you copy into your project (by hand today, with the CLI once it ships), so you own and edit them. Underneath, each component renders Bootstrap 6 classes, so plain HTML projects can use the same CSS with Bootstrap markup.
 
 > **Unofficial community port.** shadcn-bootstrap is not affiliated with or endorsed by shadcn. shadcn/ui is MIT licensed; its notice ships in this project's LICENSE.
 
@@ -32,7 +34,7 @@ export const sample = `<div class="d-flex flex-wrap gap-2 align-items-center">
 <Example code={sample} base="none" title="Stock Bootstrap 6" minHeight="8rem" />
 <Example code={sample} title="With shadcn-bootstrap" minHeight="8rem" frameworks />
 
-Component examples on this site have four tabs. **React / Next.js**, **Vue** and **Angular** show shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that you copy into your project (by hand today, with the CLI from {CLI_VERSION}). **HTML** shows the plain Bootstrap markup for projects without a framework. Your choice applies to every example.
+Component examples on this site have four tabs. **React / Next.js**, **Vue** and **Angular** show shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that you copy into your project (by hand today, with the CLI once it ships). **HTML** shows the plain Bootstrap markup for projects without a framework. Your choice applies to every example.
 
 ## How it works
 
@@ -51,7 +53,7 @@ One exception: Bootstrap 6 alpha.2 emits its `:root` tokens outside any layer, a
 
 ## Status
 
-{builtCount} of {catalog.components.length} components are built, and {releasedCount === builtCount ? "all of them are" : `${releasedCount} of them are`} in the published {VERSION}{releasedCount < builtCount ? '. The others show as "Built · unreleased" until the release that ships them' : ""}. [Components](/docs/components/) shows the status of each. {blocks.length} [blocks](/docs/blocks/) (whole pages built from the components, modeled on shadcn/ui's) are built for React and Next.js, with more on the way. Bootstrap 6 is itself in alpha, so class and token names can still change.
+{builtCount} of {catalog.components.length} components are built, and {releasedCount === builtCount ? "all of them are" : `${releasedCount} of them are`} in the published {VERSION}{releasedCount < builtCount ? '. The others show as "Built · unreleased" until the release that ships them' : ""}. [Components](/docs/components/) shows the status of each. {blocks.length} [blocks](/docs/blocks/) (whole pages built from the components, modeled on shadcn/ui's) are built for React and Next.js, with more on the way{releasedBlocks === blocks.length ? "" : releasedBlocks === 0 ? `. None of them is in the published ${VERSION} yet` : `. ${releasedBlocks} of them are in the published ${VERSION}`}. Bootstrap 6 is itself in alpha, so class and token names can still change.
 
 ## Why components on top of Bootstrap
 
@@ -64,3 +66,5 @@ shadcn/ui's components wrap Radix, which supplies the behavior. Here, Bootstrap 
 - [UI Blocks](/docs/blocks/): login, signup and other pages to start from, and a footer
 - [Theming](/docs/theming/): tokens, base colors and your own colors
 - [Theme generator](/themes/): build a `tokens.css` block visually
+
+<BootstrapRef />

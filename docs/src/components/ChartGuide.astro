@@ -113,7 +113,9 @@ const sectors = ["pie", "radial"].includes(type);
       <p>
         A point can hold one <code>.chart-dot</code> per series, at its <code>--chart-value</code>. Dots show on the
         hovered or focused point, like Recharts' active dot; add <code>.chart-dots</code> to the chart to show them all
-        the time. A dot takes its series' <code>--chart-color</code> unless you set its own, and an SVG inside it
+        the time. A dot sits in its point, not in its series, so it can't inherit the series' color: the first dot of a
+        point is <code>var(--chart-1)</code>, the second <code>var(--chart-2)</code> and on, matching the default series
+        colors. Set <code>--chart-color</code> on the dot when its series uses another color. An SVG inside it
         replaces the circle. A <code>.chart-label</code> inside a dot sits above it.
       </p>
     </Fragment>

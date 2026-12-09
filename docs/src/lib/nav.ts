@@ -49,7 +49,7 @@ export const chartNav: NavItem[] = chartTypes.map((t) => ({ title: chartTitle(t)
 /** One page per agent skill. Not in the sidebar (the AI page lists them), but in search. */
 export const skillNav: NavItem[] = skills.map((s) => ({ title: `Skill: ${s.name}`, href: s.page }));
 
-export const allPages: NavItem[] = [
+const pages: NavItem[] = [
   ...gettingStarted,
   ...frameworkNav,
   ...customizeNav,
@@ -63,3 +63,23 @@ export const allPages: NavItem[] = [
   ...utilitiesNav.map((i) => ({ ...i, title: `Utilities: ${i.title}` })),
   ...skillNav,
 ];
+
+// Search finds a page by its title, so two pages can't share one ("Sidebar" is a component and a
+// block). The first keeps its title; a later one is told apart by its section.
+const SECTION_LABELS: [string, string][] = [
+  ["/docs/components/", "component"],
+  ["/docs/blocks/", "block"],
+  ["/docs/charts/", "chart"],
+  ["/docs/forms/", "form"],
+  ["/docs/utilities/", "utility"],
+];
+const used = new Set<string>();
+export const allPages: NavItem[] = pages.map((page) => {
+  let title = page.title;
+  if (used.has(title)) {
+    const label = SECTION_LABELS.find(([prefix]) => page.href.startsWith(prefix))?.[1] ?? page.href.replace(/^\/docs\/|\/$/g, "");
+    title = `${page.title} (${label})`;
+  }
+  used.add(title);
+  return title === page.title ? page : { ...page, title };
+});

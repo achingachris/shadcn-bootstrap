@@ -8,9 +8,21 @@ import Example from "../../../components/Example.astro";
 import Terminal from "../../../components/Terminal.astro";
 import CodeBlock from "../../../components/CodeBlock.astro";
 import { installCommand, installOutput, addCommand, demoHtml, jsDemoHtml, modeToggleHtml, vue } from "../../../lib/framework-snippets";
-import { CLI_VERSION } from "../../../lib/build-info";
 
-The CLI (planned for {CLI_VERSION}) will copy single-file components into `src/components/ui/<name>/`, and you use them like shadcn-vue: `<Button variant="outline">`, `<Card>`, `v-model` on `<Input>`, `<Checkbox>` and `<Switch>`. They render Bootstrap 6 classes, styled by shadcn-bootstrap's CSS.
+export const copyCommand = `mkdir -p src/components/ui src/lib
+for c in button card input label; do cp -R node_modules/shadcn-bootstrap/dist/registry/$c/vue src/components/ui/$c; done
+cp node_modules/shadcn-bootstrap/dist/registry/lib/utils.ts src/lib/
+ls src/components/ui src/components/ui/button src/lib`;
+export const copyOutput = `src/components/ui:
+button  card  input  label
+
+src/components/ui/button:
+Button.vue  index.ts
+
+src/lib:
+utils.ts`;
+
+The CLI (planned) will copy single-file components into `src/components/ui/<name>/`, and today you copy them from the package by hand. You use them like shadcn-vue: `<Button variant="outline">`, `<Card>`, `v-model` on `<Input>`, `<Checkbox>` and `<Switch>`. They render Bootstrap 6 classes, styled by shadcn-bootstrap's CSS.
 
 ## Install
 
@@ -20,7 +32,13 @@ The CLI (planned for {CLI_VERSION}) will copy single-file components into `src/c
 
 The components import from `@/`, so add the alias to `vite.config.ts` and `tsconfig.json` if your template doesn't have it.
 
-## Add components
+## Get the components
+
+Until the CLI ships, copy the files by hand. They are in the package you just installed, one folder per component under `node_modules/shadcn-bootstrap/dist/registry/`. The CSS comes from the bundle you import below, so copy only the component files, plus `lib/utils.ts`, the `cn` helper they import from `@/lib/utils`. Each component's `vue/` folder becomes `src/components/ui/<name>/`. A component's `<name>.json` lists the other components it needs in `registryDependencies` (Input needs Label, which the commands below include).
+
+<Terminal command={copyCommand} output={copyOutput} />
+
+The CLI will do this, and add the component's CSS, with one command:
 
 <Terminal command={addCommand} output={vue.add} planned />
 
@@ -30,7 +48,7 @@ The components import from `@/`, so add the alias to `vite.config.ts` and `tscon
 
 Bootstrap's JavaScript handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes work in everything Vue renders later. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar, Nav Overflow, Scrollspy) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
 
-The CSS imports are the files the CLI writes. Until the CLI ships in {CLI_VERSION}, those three files don't exist in your project yet: import the bundle instead, with `import "shadcn-bootstrap";` in their place (in Nuxt, `"shadcn-bootstrap"` in the `css` array). It holds the tokens, the bridge and the CSS of every component released in the version you installed.
+The CSS imports are the files the CLI writes. Until the CLI ships, those three files don't exist in your project yet: import the bundle instead, with `import "shadcn-bootstrap";` in their place (in Nuxt, `"shadcn-bootstrap"` in the `css` array). It holds the tokens, the bridge and the CSS of every component released in the version you installed.
 
 ## Use components
 

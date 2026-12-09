@@ -173,6 +173,41 @@ Inside the map, write Bootstrap's variables the way its source does, without the
 
 ## Compile only what you use
 
-Instead of `bootstrap/scss/bootstrap`, `@use` its parts: `root` first, then `content`, `layout`, `forms`, `buttons`, the components you need, `helpers` and `utilities/api`. [Optimize](/docs/customize/optimize/) has the list and what shadcn-bootstrap's components need from it.
+Instead of `bootstrap/scss/bootstrap`, `@use` its parts: `root` first, then `content`, `layout`, `forms`, `buttons`, the components you need, `helpers` and `utilities/api`. Each shadcn-bootstrap component restyles a Bootstrap base, so leave out a part only when you use none of the components in its row. The list is each component's Bootstrap base from the [Components](/docs/components/) pages:
+
+| Bootstrap part | shadcn-bootstrap components that need it |
+| --- | --- |
+| `root` | All of them: the bridge maps tokens onto its `:root` variables. Load it first |
+| `content` | Table, Data Table, Typography |
+| `layout` | Grid, Footer |
+| `forms` | Input, Textarea, Native Select, Label, Field, Checkbox, Radio Group, Switch, Slider, Input Group, Floating Label, Select, Combobox, Input OTP, Password Strength, Calendar, Date Picker |
+| `buttons` | Button, Button Group, Toggle, Toggle Group, Close Button |
+| `accordion` | Accordion |
+| `alert` | Alert |
+| `avatar` | Avatar |
+| `badge` | Badge |
+| `breadcrumb` | Breadcrumb |
+| `card` | Card |
+| `carousel` | Carousel |
+| `chip` | Chip |
+| `dialog` | Dialog, Alert Dialog |
+| `drawer` | Sheet, Drawer, Sidebar, Navbar |
+| `list-group` | List Group |
+| `menu` | Dropdown Menu, Context Menu, Menubar, Navigation Menu, Select, Combobox |
+| `nav` | Tabs, Navigation Menu, Scrollspy |
+| `nav-overflow` | Nav Overflow |
+| `navbar` | Navbar |
+| `pagination` | Pagination |
+| `placeholder` | Skeleton |
+| `popover` | Popover, Hover Card |
+| `progress` | Progress |
+| `spinner` | Spinner |
+| `stepper` | Stepper |
+| `toasts` | Toast |
+| `tooltip` | Tooltip |
+| `transitions` | Collapsible, Accordion |
+| `helpers`, `utilities/api` | The helper and utility classes in the examples (`.d-flex`, `.gap-2`, `.visually-hidden`) |
+
+Components that are custom CSS with no Bootstrap base (Chart, Command, Item, Empty, Scroll Area, Kbd and the like) need only `root`, and `buttons` or `forms` where they contain buttons or inputs. Which JavaScript each component needs is in [Optimize](/docs/customize/optimize/#import-only-the-javascript-you-use).
 
 <BootstrapRef />

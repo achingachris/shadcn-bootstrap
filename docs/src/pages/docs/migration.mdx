@@ -6,7 +6,7 @@ description: Move a shadcn/ui project (Radix UI and Tailwind CSS) to shadcn-boot
 import Example from "../../components/Example.astro";
 import Terminal from "../../components/Terminal.astro";
 import { catalog, isReleased } from "../../lib/catalog";
-import { VERSION, CLI_VERSION } from "../../lib/build-info";
+import { VERSION } from "../../lib/build-info";
 import { installCommand, installOutput } from "../../lib/framework-snippets";
 
 export const shadcnComponents = catalog.components.filter((c) => !c.origin || c.origin === "shadcn");
@@ -100,7 +100,7 @@ Install both side by side with Tailwind for now. You remove Tailwind at the end,
 
 Then follow your framework's guide for where the CSS and JavaScript load: [React](/docs/frameworks/react/), [Next.js](/docs/frameworks/next/), [Vue](/docs/frameworks/vue/) or [Angular](/docs/frameworks/angular/). The parts that matter for a migration:
 
-- **CSS**: Bootstrap first, then shadcn-bootstrap. Until the CLI ships in {CLI_VERSION}, import the bundle.
+- **CSS**: Bootstrap first, then shadcn-bootstrap. Until the CLI ships, import the bundle.
 - **JavaScript**: import `bootstrap` on the client only (its JavaScript reads `document`). In Next.js that's a client component in the root layout. Without it, triggers render but nothing opens.
 
 <Example code={cssEntry} lang="css" label="src/index.css" title="Output: Bootstrap 6 + shadcn-bootstrap" preview={buttons} minHeight="8rem" />
@@ -123,7 +123,7 @@ Then switch dark mode from the class to the attribute. A toggle sets `data-bs-th
 
 ## 3. Replace the components
 
-Swap one component at a time and keep the import paths. Copy shadcn-bootstrap's version over the shadcn/ui file in `components/ui/` (by hand today: the files are in `node_modules/shadcn-bootstrap/dist/registry/<name>/`; with `npx shadcn-bootstrap add` from {CLI_VERSION}). Also replace `lib/utils.ts` with shadcn-bootstrap's `cn()`, from `dist/registry/lib/utils.ts`.
+Swap one component at a time and keep the import paths. Copy shadcn-bootstrap's version over the shadcn/ui file in `components/ui/` (by hand today: the files are in `node_modules/shadcn-bootstrap/dist/registry/<name>/`; with `npx shadcn-bootstrap add` once the CLI ships). Also replace `lib/utils.ts` with shadcn-bootstrap's `cn()`, from `dist/registry/lib/utils.ts`.
 
 Most call sites need no change: `<Button variant="outline" size="sm">`, `<Card>`, `<Badge variant="secondary">`, `<Tabs defaultValue="account">`, `<Checkbox onCheckedChange={…}>` and `asChild` all work as before.
 
@@ -221,7 +221,7 @@ Grid columns come in 1, 2, 3, 4 and 6, with no `col-span-*`; for spans use Boots
 | `min-h-screen`, `h-dvh` | `min-vh-100`, `dvh-100` |
 | `size-4`, `h-9`, `max-w-sm` | No utility: `style="width: 1rem; height: 1rem"`, `style="max-width: 24rem"`, or [your own class](/docs/utilities/#add-your-own) |
 
-**[Type](/docs/utilities/type/).** Font sizes from `text-xl` up are fluid in Bootstrap 6 and run one step larger than Tailwind's of the same name, so a shadcn `text-2xl` is closest to `text-xl`.
+**[Type](/docs/utilities/type/).** Bootstrap 6's font sizes are fluid from `text-lg` up: they scale with the viewport between a minimum and a maximum, so `text-lg` is 18px to 20px where Tailwind's is a fixed 18px. From `text-xl` up they also run a full step larger than Tailwind's of the same name, so a shadcn `text-2xl` is closest to `text-xl`.
 
 | Tailwind | Bootstrap 6 |
 | --- | --- |
@@ -267,7 +267,7 @@ Responsive utilities use a prefix like Tailwind's (`md:d-flex`), not Bootstrap 5
 
 Anything without a utility can read a token directly: `style={{ color: "var(--muted-foreground)" }}`.
 
-Bootstrap 6 also renamed many Bootstrap 5 classes (`.form-check` is `.check`, `.modal` is `.dialog`, `.text-muted` is `.fg-3`). A class that doesn't exist does nothing, so check doubtful ones against `node_modules/bootstrap/dist/css/bootstrap.css`.
+Bootstrap 6 also renamed many Bootstrap 5 classes (`.form-check` is `.check`, `.modal` is `.dialog`, `.text-muted` is `.fg-3`). A class that doesn't exist does nothing, so check doubtful ones against both stylesheets: `node_modules/bootstrap/dist/css/bootstrap.css` and shadcn-bootstrap's `dist/css/shadcn-bootstrap.css`. Some classes exist only in the latter (`.card-title`, `.kbd`), so a name missing from Bootstrap's file may still be fine.
 
 ## 5. Remove Tailwind and Radix
 

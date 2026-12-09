@@ -7,6 +7,7 @@ import Terminal from "../../../components/Terminal.astro";
 import CodeBlock from "../../../components/CodeBlock.astro";
 import FrameworkTabs from "../../../components/FrameworkTabs.astro";
 import BlocksNav from "../../../components/BlocksNav.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
 import { catalog, componentHref, getExamples, getManifest, hasCss, isBlockPart, type CatalogEntry } from "../../../lib/catalog";
 import { CLI_VERSION, componentCss, ROOT } from "../../../lib/build-info";
 import { AI_PROVIDERS, componentPrompt } from "../../../lib/ai";
@@ -81,15 +82,32 @@ const variantHtml = (classes: string, name: string) =>
   : entry.name === "bubble" ? `<div class="${classes}"><div class="bubble-content">${cap(name)}</div></div>`
   : entry.name === "attachment" ? `<div class="${classes}"><div class="attachment-media"></div><div class="attachment-content"><div class="attachment-title">${cap(name)}</div></div></div>`
   : entry.name === "marker" ? `<div class="${classes}"><div class="marker-content">${cap(name)}</div></div>`
-  : entry.name === "trace" ? `<div class="trace"><span class="${classes}"><span class="trace-title">${cap(name)}</span></span></div>`
+  : entry.name === "trace" ? `<span class="${classes}"><span class="trace-title">${cap(name)}</span></span>`
+  : entry.name === "chip" ? `<span class="${classes}">${cap(name)}</span>`
+  : entry.name === "close-button" ? `<button type="button" class="${classes}" aria-label="Close"></button>`
+  : entry.name === "list-group" ? `<ul class="${classes}"><li class="list-group-item">${cap(name)}</li></ul>`
+  : entry.name === "tabs" ? `<div class="${classes}" role="tablist"><button type="button" class="nav-link active" role="tab" aria-selected="true" data-value="${name}">${cap(name)}</button></div>`
   : "";
 // Output cell: some variants need their container to be visible (a menu item needs an open menu).
 const variantOutput = (html: string) =>
   entry.name === "alert" ? html.replace('class="', 'class="py-2 ')
   : entry.name === "dropdown-menu" ? `<div class="menu show" role="menu" style="position: static">${html}</div>`
+  : entry.name === "trace" ? `<div class="trace">${html}</div>`
   : html;
 /** The component's opening tag in usage (the table shows the prop, not the content). */
 const openingTag = (code: string) => code.match(/^<[^>]+>/)?.[0] ?? code;
+
+// Does the component (or one it builds on) need Bootstrap's JavaScript? Only when its examples or
+// its React source use data-bs-* attributes: most components are CSS and classes alone.
+const allDeps = built ? depsOf(entry.name) : [];
+const usesJs = Boolean(built) && (
+  examples.some((e) => e.code.includes("data-bs-")) ||
+  [entry.name, ...allDeps].some((n) =>
+    (getManifest(n)?.files ?? [])
+      .filter((f) => f.type === "react")
+      .some((f) => readFileSync(join(ROOT, "registry", n, f.path), "utf8").includes("data-bs-")),
+  )
+);
 
 // The "AI prompt" installation tab: what to paste into a coding agent to add this component.
 const aiPrompt = built
@@ -99,7 +117,9 @@ const aiPrompt = built
       url: new URL(Astro.url.pathname, Astro.site).href,
       installUrl: new URL("/docs/installation/", Astro.site).href,
       release: entry.release,
-      deps,
+      deps: allDeps,
+      cssFiles: [...deps, ...(ownCss ? [entry.name] : [])],
+      usesJs,
       cliVersion: CLI_VERSION,
       repo: REPO,
     })
@@ -122,10 +142,13 @@ const headings = built
     <>
       <h2 id="installation">Installation</h2>
       <p set:html={ownCss
-        ? `The CLI (planned for ${CLI_VERSION}) will copy the component into your project: a component for your framework plus its CSS. Plain HTML projects get the CSS only. The files are yours to edit.`
-        : `The CLI (planned for ${CLI_VERSION}) will copy the component into your project. It has no CSS of its own: it renders classes Bootstrap already ships, which plain HTML projects write directly. The files are yours to edit.`} />
+        ? `The CLI (planned) will copy the component into your project: a component for your framework plus its CSS. Plain HTML projects get the CSS only. The files are yours to edit.`
+        : `The CLI (planned) will copy the component into your project. It has no CSS of its own: it renders classes Bootstrap already ships, which plain HTML projects write directly. The files are yours to edit.`} />
       <FrameworkTabs label="Project type">
-        <Terminal slot="react" title="React / Next.js project" command={`npx shadcn-bootstrap add ${entry.name}`} output={addOutput([entry.name], "react")} planned />
+        <div slot="react">
+          <Terminal title="React / Next.js project" command={`npx shadcn-bootstrap add ${entry.name}`} output={addOutput([entry.name], "react")} planned />
+          <p class="docs-tab-note">These are the paths in a Next.js project. In a Vite project, <code>init</code> puts everything under <code>src/</code> (<code>src/components/ui/</code>, <code>src/styles/components/</code>).</p>
+        </div>
         <Terminal slot="vue" title="Vue project" command={`npx shadcn-bootstrap add ${entry.name}`} output={addOutput([entry.name], "vue")} planned />
         <Terminal slot="angular" title="Angular project" command={`npx shadcn-bootstrap add ${entry.name}`} output={addOutput([entry.name], "angular")} planned />
         <Terminal slot="html" title="Plain HTML project" command={`npx shadcn-bootstrap add ${entry.name}`} output={addOutput([entry.name], "html")} planned />
@@ -215,6 +238,7 @@ const headings = built
       {manifest.registryDependencies.length > 0 && (
         <p>Depends on: {manifest.registryDependencies.map((d, i) => <>{i > 0 && ", "}<a href={depHref(d)}>{catalog.components.find((c) => c.name === d)?.title ?? d}</a></>)}. <code>add</code> installs dependencies automatically.</p>
       )}
+      <BootstrapRef />
     </>
   ) : (
     <>
