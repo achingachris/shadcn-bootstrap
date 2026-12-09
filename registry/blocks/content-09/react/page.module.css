@@ -1,0 +1,53 @@
+@layer custom {
+  .stage {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--background);
+  }
+
+  .stage img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .thumbs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .thumb {
+    padding: 0;
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    opacity: 0.7;
+  }
+
+  .thumb[aria-current="true"] {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+
+  .thumb[aria-current="true"] img,
+  .thumb:hover img,
+  .thumb:focus-visible img {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .thumb img {
+      transition: opacity 150ms ease;
+    }
+  }
+}

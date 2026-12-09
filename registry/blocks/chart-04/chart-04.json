@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-04",
+  "type": "registry:block",
+  "title": "Candlestick Chart",
+  "description": "A candlestick chart with volume bars and interval tabs.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "grid",
+    "tabs"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "720px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/charts/chart-04/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/charts/chart-04/page.module.css"
+    }
+  ]
+}

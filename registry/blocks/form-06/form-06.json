@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-06",
+  "type": "registry:block",
+  "title": "Form Wizard",
+  "description": "Multi-step wizard with per-step validation and a final review.",
+  "categories": ["forms"],
+  "registryDependencies": ["button", "field", "input", "select", "stepper", "textarea"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "800px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/onboarding/project/page.tsx"
+    }
+  ]
+}

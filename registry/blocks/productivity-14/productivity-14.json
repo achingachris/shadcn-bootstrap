@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-14",
+  "type": "registry:block",
+  "title": "API playground",
+  "description": "An API playground with a request builder and a response panel.",
+  "categories": ["productivity"],
+  "registryDependencies": ["badge", "button", "field", "grid", "input", "tabs", "textarea"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/api/page.tsx"
+    }
+  ]
+}

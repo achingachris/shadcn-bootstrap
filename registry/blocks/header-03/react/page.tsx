@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { Image } from "@/components/ui/image";
 
 import styles from "./page.module.css";
 
@@ -15,7 +16,7 @@ const title = {
 export default function Page() {
   return (
     <section className={styles.hero}>
-      <img src="/placeholder.svg" alt="" />
+      <Image fluid src="/placeholder.svg" alt="" />
       <div className="d-flex flex-column align-items-start gap-4 p-7" style={{ maxWidth: "40rem" }}>
         <p className="mb-0 small" style={{ color: "rgb(255 255 255 / 75%)" }}>
           Field notes, issue 12

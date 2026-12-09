@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-03",
+  "type": "registry:block",
+  "title": "Destructive type-the-name dialog",
+  "description": "Destructive dialog that asks you to type the resource name before deleting.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "card", "dialog", "field", "grid", "input"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/delete-workspace/page.tsx"
+    }
+  ]
+}

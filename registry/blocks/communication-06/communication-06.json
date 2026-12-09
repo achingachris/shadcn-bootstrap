@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-06",
+  "type": "registry:block",
+  "title": "Email Composer",
+  "description": "Email composer with recipients, formatting, and attachments.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "attachment",
+    "button",
+    "button-group",
+    "chip",
+    "field",
+    "input",
+    "textarea"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "700px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/compose/page.tsx"
+    }
+  ]
+}

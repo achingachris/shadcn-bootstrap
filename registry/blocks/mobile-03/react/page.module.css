@@ -1,0 +1,69 @@
+@layer custom {
+  .frame {
+    width: 100%;
+    max-width: 375px;
+    height: 720px;
+    margin-inline: auto;
+    border: 1px solid var(--border);
+    border-radius: 1.75rem;
+    overflow: hidden;
+    background: var(--background);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .compactBar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid transparent;
+    background: color-mix(in oklab, var(--background) 92%, transparent);
+    backdrop-filter: blur(8px);
+    transition: border-color 160ms ease, background 160ms ease;
+  }
+
+  .compactBarOn {
+    border-bottom-color: var(--border);
+  }
+
+  .compactTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+
+  .compactTitleOn {
+    opacity: 1;
+    transform: none;
+  }
+
+  .largeTitle {
+    padding: 0.25rem 1rem 1rem;
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    font-weight: 650;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .compactBar,
+    .compactTitle {
+      transition: none;
+    }
+  }
+}

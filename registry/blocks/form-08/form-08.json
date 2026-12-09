@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-08",
+  "type": "registry:block",
+  "title": "Form Builder",
+  "description": "Field palette, canvas, and settings for building a form.",
+  "categories": ["forms"],
+  "registryDependencies": ["badge", "button", "field", "grid", "input", "select", "switch"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "860px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/forms/builder/page.tsx"
+    }
+  ]
+}

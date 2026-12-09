@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "utility-01",
+  "type": "registry:block",
+  "title": "Utility 01",
+  "description": "An offline banner that reports reconnection.",
+  "categories": ["utility"],
+  "registryDependencies": ["alert", "button"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "520px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/utility/offline-banner/page.tsx"
+    }
+  ]
+}

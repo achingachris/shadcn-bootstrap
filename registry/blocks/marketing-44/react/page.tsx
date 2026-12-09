@@ -1,3 +1,4 @@
+import { Image, Figure, FigureCaption } from "@/components/ui/image";
 import styles from "./page.module.css";
 
 const shots = [
@@ -15,10 +16,10 @@ export default function Page() {
       <h2 className="visually-hidden">Pictures from the studio</h2>
       <div className={styles.masonry}>
         {shots.map(([alt, ratio]) => (
-          <figure key={alt} className={styles.item}>
-            <img src="/placeholder.svg" alt={alt} style={{ aspectRatio: ratio }} />
-            <figcaption>{alt}</figcaption>
-          </figure>
+          <Figure key={alt} className={styles.item}>
+            <Image fluid src="/placeholder.svg" alt={alt} style={{ aspectRatio: ratio }} />
+            <FigureCaption>{alt}</FigureCaption>
+          </Figure>
         ))}
       </div>
     </section>

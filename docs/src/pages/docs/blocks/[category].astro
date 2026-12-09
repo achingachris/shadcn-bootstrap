@@ -7,6 +7,7 @@ import BlocksNav from "../../../components/BlocksNav.astro";
 import BlocksList from "../../../components/BlocksList.astro";
 import ComponentPage from "../components/[slug].astro";
 import { blockCategories, blocksIn, plannedIn } from "../../../lib/blocks";
+import { blockGroups, blockLeads } from "../../../lib/block-groups";
 import { blockParts, isReleased, type CatalogEntry } from "../../../lib/catalog";
 import { VERSION } from "../../../lib/build-info";
 
@@ -36,6 +37,7 @@ const leads: Record<string, string> = {
   auth: "Account and onboarding pages: login, signup, verification, SSO, passkeys, password recovery, and guided workspace setup.",
   headers: "Page headers and heroes: a centered or split opening, a photograph, a film, an illustration, a form, a product shot, a code sample, a moving background, and the compact headers a product page uses.",
   marketing: "Marketing sections: proof, features, pricing, calls to action, the company, events, writing, and contact.",
+  ...blockLeads,
 };
 const appShellGroups = category === "app-shell"
   ? [
@@ -124,7 +126,14 @@ const marketingGroups = category === "marketing"
       blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
     }))
   : null;
-const groups = appShellGroups ?? dashboardGroups ?? dataGroups ?? authGroups ?? navGroups ?? headerGroups ?? marketingGroups;
+// The newer categories keep their sections in lib/block-groups.ts.
+const listedGroups = blockGroups[category!]?.map((group) => ({
+  title: group.title,
+  id: group.id,
+  blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
+}));
+const groups = (appShellGroups ?? dashboardGroups ?? dataGroups ?? authGroups ?? navGroups ?? headerGroups ?? marketingGroups ?? listedGroups)
+  ?.filter((group) => group.blocks.length > 0);
 ---
 {entry ? (
   <ComponentPage entry={entry} />

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-26",
+  "type": "registry:block",
+  "title": "Star Rating",
+  "description": "Star rating with half steps and readable labels.",
+  "categories": ["forms"],
+  "registryDependencies": ["field"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "480px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/reviews/rating/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/reviews/rating/page.module.css"
+    }
+  ]
+}

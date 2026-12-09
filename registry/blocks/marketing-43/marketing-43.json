@@ -7,10 +7,12 @@
   "categories": [
     "marketing"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "image"
+  ],
   "dependencies": [],
   "meta": {
-    "iframeHeight": "680px"
+    "iframeHeight": "1320px"
   },
   "files": [
     {

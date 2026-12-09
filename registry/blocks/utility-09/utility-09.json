@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "utility-09",
+  "type": "registry:block",
+  "title": "Utility 09",
+  "description": "A contact support form with category, severity, and attachments.",
+  "categories": ["utility"],
+  "registryDependencies": ["attachment", "button", "field", "input", "native-select", "textarea"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "780px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/utility/contact-support/page.tsx"
+    }
+  ]
+}

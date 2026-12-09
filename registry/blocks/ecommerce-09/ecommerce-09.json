@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-09",
+  "type": "registry:block",
+  "title": "Stock indicators",
+  "description": "Stock indicators: in stock, low, back-order, and sold out.",
+  "categories": [
+    "ecommerce"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "grid",
+    "image"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "540px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/shop/stock/page.tsx"
+    }
+  ]
+}

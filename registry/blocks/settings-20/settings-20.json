@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-20",
+  "type": "registry:block",
+  "title": "Settings 20",
+  "description": "Privacy and consent settings with data requests.",
+  "categories": ["settings"],
+  "registryDependencies": ["badge", "button", "switch", "table"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/privacy/page.tsx"
+    }
+  ]
+}

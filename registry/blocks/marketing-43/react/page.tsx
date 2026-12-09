@@ -1,3 +1,4 @@
+import { Image } from "@/components/ui/image";
 const projects = [
   ["Harbor site", "2026", "A marketing site with one job: book a conversation.", "16 / 9"],
   ["Fieldnote app", "2025", "The letter, and the archive behind it.", "4 / 3"],
@@ -13,7 +14,7 @@ export default function Page() {
       <div className="d-flex flex-column gap-5">
         {projects.map(([title, year, body, ratio], index) => (
           <a key={title} href="#" className="text-decoration-none fg-body" style={{ cursor: "pointer" }}>
-            <img src="/placeholder.svg" alt="" className="w-100 object-fit-cover bg-1 mb-3" style={{ aspectRatio: ratio, maxHeight: index === 0 ? "28rem" : "16rem" }} />
+            <Image fluid src="/placeholder.svg" alt="" className="w-100 object-fit-cover bg-1 mb-3" style={{ aspectRatio: ratio, maxHeight: index === 0 ? "28rem" : "16rem" }} />
             <span className="d-flex justify-content-between gap-3">
               <span className="h4 mb-0">{title}</span>
               <span className="fg-3">{year}</span>

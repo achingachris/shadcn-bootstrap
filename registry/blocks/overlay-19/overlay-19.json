@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-19",
+  "type": "registry:block",
+  "title": "Feedback widget",
+  "description": "Feedback widget with a category and a message from a floating trigger.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "field", "popover", "textarea"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/feedback-widget/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/overlays/feedback-widget/page.module.css"
+    }
+  ]
+}

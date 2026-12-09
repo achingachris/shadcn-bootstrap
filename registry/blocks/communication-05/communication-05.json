@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-05",
+  "type": "registry:block",
+  "title": "Email Reader",
+  "description": "Email reader with a thread, attachments, and quick reply.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "attachment",
+    "avatar",
+    "badge",
+    "button",
+    "separator",
+    "textarea"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "720px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/email/page.tsx"
+    }
+  ]
+}

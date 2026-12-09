@@ -1,0 +1,7 @@
+@layer custom {
+  @media (max-width: 991.98px) {
+    .side {
+      order: -1;
+    }
+  }
+}

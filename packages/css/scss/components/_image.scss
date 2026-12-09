@@ -1,13 +1,14 @@
-// Images: Bootstrap 6's .img-thumbnail, .figure and .figure-caption on shadcn tokens.
+// Image: Bootstrap 6's .img-fluid, .img-thumbnail, .figure and .figure-caption on shadcn tokens.
 //
+//   <img class="img-fluid" src="…" alt="…">
 //   <img class="img-thumbnail" src="…" alt="…">
 //   <figure class="figure">
 //     <img class="img-fluid rounded-6" src="…" alt="…">
 //     <figcaption class="figure-caption">…</figcaption>
 //   </figure>
 //
-// A thumbnail is framed like a small shadcn card: --card behind a --border line, rounded-lg,
-// shadow-xs. Captions are shadcn's muted text-sm.
+// A thumbnail is framed like a small card: --card behind a --border line, radius-6, shadow-xs.
+// Captions use muted text-sm. Round thumbnails set --bs-thumbnail-border-radius: 50%.
 @layer custom {
   .img-thumbnail {
     --bs-thumbnail-padding: 0.25rem;
@@ -16,6 +17,11 @@
     --bs-thumbnail-border-color: var(--border);
     --bs-thumbnail-border-radius: var(--bs-radius-6);
     --bs-thumbnail-box-shadow: var(--bs-box-shadow-xs);
+  }
+
+  .img-thumbnail.rounded-circle {
+    --bs-thumbnail-border-radius: 50%;
+    --bs-thumbnail-padding: 0.125rem;
   }
 
   .figure {

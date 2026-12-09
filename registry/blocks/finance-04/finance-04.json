@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "finance-04",
+  "type": "registry:block",
+  "title": "Send and receive",
+  "description": "Send or receive money with an amount keypad and recipient picker.",
+  "categories": ["finance"],
+  "registryDependencies": ["avatar", "button", "field", "input", "tabs"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "820px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/finance/transfer/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+@layer custom {
+  .wrap {
+    position: relative;
+  }
+
+  .median {
+    position: absolute;
+    inset-block: 0 1.75rem;
+    z-index: 2;
+    width: 0;
+    border-inline-start: 1.5px solid var(--chart-3);
+    pointer-events: none;
+  }
+
+  .medianLabel {
+    position: absolute;
+    inset-block-start: 0;
+    translate: -50% -100%;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    color: var(--chart-3);
+  }
+}

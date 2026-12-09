@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "mobile-05",
+  "type": "registry:block",
+  "title": "Mobile 05",
+  "description": "Pull to refresh on a list inside a phone shell.",
+  "categories": [
+    "mobile"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "spinner"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "800px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/mobile/pull-refresh/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "target": "app/mobile/pull-refresh/page.module.css",
+      "framework": "react"
+    }
+  ]
+}

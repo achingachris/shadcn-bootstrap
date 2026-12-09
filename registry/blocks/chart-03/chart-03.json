@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-03",
+  "type": "registry:block",
+  "title": "Sparkline Table",
+  "description": "A table with an inline sparkline trend per row.",
+  "categories": ["charts"],
+  "registryDependencies": ["badge", "card", "grid", "table"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/charts/chart-03/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/charts/chart-03/page.module.css"
+    }
+  ]
+}

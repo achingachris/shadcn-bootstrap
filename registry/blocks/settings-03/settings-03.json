@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-03",
+  "type": "registry:block",
+  "title": "Settings 03",
+  "description": "Security settings with two-factor setup, sessions, and devices.",
+  "categories": ["settings"],
+  "registryDependencies": ["alert", "badge", "button", "switch", "table"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "780px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/security/page.tsx"
+    }
+  ]
+}

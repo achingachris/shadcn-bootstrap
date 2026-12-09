@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ai-01",
+  "type": "registry:block",
+  "title": "AI Chat Empty State",
+  "description": "AI chat with messages, a prompt, and an empty state.",
+  "categories": ["ai"],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "bubble",
+    "empty",
+    "message",
+    "message-scroller",
+    "textarea"
+  ],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/ai/chat/page.tsx"
+    }
+  ]
+}

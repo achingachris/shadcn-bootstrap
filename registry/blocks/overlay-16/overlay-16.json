@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-16",
+  "type": "registry:block",
+  "title": "Spinners",
+  "description": "Spinners in a button, a section, and a full overlay on a report page.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "card", "grid", "spinner"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "640px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/spinners/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/overlays/spinners/page.module.css"
+    }
+  ]
+}

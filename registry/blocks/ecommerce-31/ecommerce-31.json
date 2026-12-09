@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-31",
+  "type": "registry:block",
+  "title": "Recommendations and upsell",
+  "description": "Recommendations and bundle upsell.",
+  "categories": [
+    "ecommerce"
+  ],
+  "registryDependencies": [
+    "button",
+    "checkbox",
+    "grid",
+    "image",
+    "label",
+    "separator"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "900px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/product/recommendations/page.tsx"
+    }
+  ]
+}

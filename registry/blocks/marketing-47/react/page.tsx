@@ -1,3 +1,4 @@
+import { Image } from "@/components/ui/image";
 export default function Page() {
   return (
     <section>
@@ -10,7 +11,7 @@ export default function Page() {
           The hall is on the second floor. Lunch is in the courtyard. The nearest matatu stage is a three minute walk.
         </p>
       </div>
-      <img src="/placeholder.svg" alt="The block around the studio on Moi Avenue" className="w-100 object-fit-cover bg-1" style={{ aspectRatio: "16 / 7", maxHeight: "22rem" }} />
+      <Image fluid src="/placeholder.svg" alt="The block around the studio on Moi Avenue" className="w-100 object-fit-cover bg-1" style={{ aspectRatio: "16 / 7", maxHeight: "22rem" }} />
     </section>
   );
 }

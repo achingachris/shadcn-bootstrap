@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-11",
+  "type": "registry:block",
+  "title": "Q&A Voting",
+  "description": "Question and answers with voting and an accepted answer.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "separator"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "760px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/qa/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-20",
+  "type": "registry:block",
+  "title": "Date Range",
+  "description": "Date range picker with two months and quick ranges.",
+  "categories": ["forms"],
+  "registryDependencies": ["button", "date-picker", "field"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "560px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/reports/range/page.tsx"
+    }
+  ]
+}

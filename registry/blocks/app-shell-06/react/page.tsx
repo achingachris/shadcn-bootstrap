@@ -28,7 +28,7 @@ export default function Page() {
         orientation="vertical"
         className="flex-column md:flex-row align-items-stretch md:align-items-start gap-6"
       >
-        <TabsList aria-label="Workspace settings" className="w-100 md:w-auto flex-shrink-0" style={{ minWidth: "13rem" }}>
+        <TabsList aria-label="Workspace settings" className="flex-shrink-0" style={{ minWidth: "13rem" }}>
           <TabsTrigger value="general">General</TabsTrigger>
           <TabsTrigger value="security">Security</TabsTrigger>
           <TabsTrigger value="notifications">Notifications</TabsTrigger>

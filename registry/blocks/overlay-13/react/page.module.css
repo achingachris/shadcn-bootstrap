@@ -1,0 +1,22 @@
+@layer custom {
+  .banner {
+    border-inline-start-width: 3px;
+    border-inline-start-style: solid;
+  }
+
+  .info {
+    border-inline-start-color: var(--chart-2);
+  }
+
+  .success {
+    border-inline-start-color: var(--chart-1);
+  }
+
+  .warning {
+    border-inline-start-color: var(--chart-4);
+  }
+
+  .error {
+    border-inline-start-color: var(--destructive);
+  }
+}

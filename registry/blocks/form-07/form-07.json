@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-07",
+  "type": "registry:block",
+  "title": "Validation Summary",
+  "description": "Submit shows a summary that links to each invalid field.",
+  "categories": ["forms"],
+  "registryDependencies": ["alert", "button", "field", "grid", "input", "textarea"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "620px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/forms/profile/page.tsx"
+    }
+  ]
+}

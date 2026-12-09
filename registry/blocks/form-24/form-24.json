@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-24",
+  "type": "registry:block",
+  "title": "People Combobox",
+  "description": "Combobox with avatars, grouped people, and a create option.",
+  "categories": ["forms"],
+  "registryDependencies": ["avatar", "button", "combobox", "field"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "560px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/assign/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-08",
+  "type": "registry:block",
+  "title": "Tooltips toolbar shortcuts",
+  "description": "Tooltips on a document toolbar that surface keyboard shortcuts.",
+  "categories": ["overlays"],
+  "registryDependencies": ["button", "button-group", "kbd", "tooltip"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "520px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/toolbar-tooltips/page.tsx"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "image",
+  "title": "Image",
+  "description": "Responsive images, thumbnails, figures with captions, and picture sources. In Next.js, pass next/image through asChild.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".img-fluid",
+      ".img-thumbnail",
+      ".figure",
+      ".figure-caption"
+    ]
+  },
+  "files": [
+    {
+      "path": "image.css",
+      "type": "css"
+    },
+    {
+      "path": "image.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/image.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Image.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/Figure.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FigureCaption.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/Picture.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/image.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--card",
+    "--border",
+    "--muted-foreground"
+  ]
+}

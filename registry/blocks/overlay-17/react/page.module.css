@@ -1,0 +1,25 @@
+@layer custom {
+  .circle {
+    --_size: 5.5rem;
+    --_track: color-mix(in oklch, var(--border) 90%, transparent);
+    --_value: 0;
+    width: var(--_size);
+    height: var(--_size);
+    border-radius: 999px;
+    background: conic-gradient(var(--foreground) calc(var(--_value) * 1%), var(--_track) 0);
+    display: grid;
+    place-items: center;
+  }
+
+  .circleInner {
+    width: calc(var(--_size) - 0.85rem);
+    height: calc(var(--_size) - 0.85rem);
+    border-radius: 999px;
+    background: var(--background);
+    display: grid;
+    place-items: center;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.925rem;
+    font-weight: 600;
+  }
+}

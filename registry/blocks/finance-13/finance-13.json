@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "finance-13",
+  "type": "registry:block",
+  "title": "Upgrade modal",
+  "description": "Upgrade modal comparing the current plan with the next tier.",
+  "categories": ["finance"],
+  "registryDependencies": ["badge", "button", "separator"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/finance/upgrade/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/finance/upgrade/page.module.css"
+    }
+  ]
+}

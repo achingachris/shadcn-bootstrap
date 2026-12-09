@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { Image } from "@/components/ui/image";
 
 import styles from "./page.module.css";
 
@@ -14,7 +15,7 @@ export default function Page() {
   return (
     <div>
       <div className={styles.backdrop} aria-hidden="true">
-        <img src="/placeholder.svg" alt="" />
+        <Image fluid src="/placeholder.svg" alt="" />
         <div className={styles.color} />
       </div>
       <section className={styles.hero}>

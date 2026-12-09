@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-14",
+  "type": "registry:block",
+  "title": "Inline alerts",
+  "description": "Inline alerts inside a settings form and a billing card.",
+  "categories": ["overlays"],
+  "registryDependencies": ["alert", "button", "card", "field", "grid", "input"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "700px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/inline-alerts/page.tsx"
+    }
+  ]
+}

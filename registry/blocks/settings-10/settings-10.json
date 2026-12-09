@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-10",
+  "type": "registry:block",
+  "title": "Settings 10",
+  "description": "Invite members by email with role and pending invites.",
+  "categories": ["settings"],
+  "registryDependencies": ["badge", "button", "field", "grid", "input", "select"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "680px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/invites/page.tsx"
+    }
+  ]
+}

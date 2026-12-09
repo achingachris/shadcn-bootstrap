@@ -1,0 +1,33 @@
+@layer custom {
+  .funnel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--bs-border-radius, 0.5rem);
+    background: var(--chart-1);
+    color: var(--background);
+    min-height: 3rem;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    width: min(100%, 28rem);
+    margin-block: 0.15rem 0.35rem;
+    font-size: 0.8125rem;
+  }
+
+  .drop {
+    color: var(--bs-secondary-color, var(--muted-foreground));
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-25",
+  "type": "registry:block",
+  "title": "Price Range",
+  "description": "Linked min and max price sliders with number inputs.",
+  "categories": ["forms"],
+  "registryDependencies": ["button", "field", "grid", "input", "slider"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "560px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/catalog/price/page.tsx"
+    }
+  ]
+}

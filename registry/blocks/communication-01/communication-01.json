@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "communication-01",
+  "type": "registry:block",
+  "title": "Chat Threads",
+  "description": "Chat with a thread list and a conversation pane.",
+  "categories": [
+    "communication"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "input",
+    "scroll-area",
+    "separator"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "720px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/communication/chat/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/communication/chat/page.module.css"
+    }
+  ]
+}

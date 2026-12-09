@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ai-02",
+  "type": "registry:block",
+  "title": "Streaming Message",
+  "description": "Streaming message with a stop button and a caret.",
+  "categories": ["ai"],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "bubble",
+    "message",
+    "message-scroller",
+    "textarea"
+  ],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/ai/streaming/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/ai/streaming/page.module.css"
+    }
+  ]
+}

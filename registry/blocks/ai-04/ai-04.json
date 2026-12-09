@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ai-04",
+  "type": "registry:block",
+  "title": "Copilot Side Panel",
+  "description": "Copilot side panel next to a document.",
+  "categories": ["ai"],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "bubble",
+    "chip",
+    "message",
+    "message-scroller",
+    "scroll-area",
+    "separator",
+    "textarea"
+  ],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "760px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/ai/copilot/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/ai/copilot/page.module.css"
+    }
+  ]
+}

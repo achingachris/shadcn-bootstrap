@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-11",
+  "type": "registry:block",
+  "title": "Media library",
+  "description": "A media library with a grid, multi-select, and a details panel.",
+  "categories": [
+    "productivity"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "checkbox",
+    "grid",
+    "image"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "680px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/media/page.tsx"
+    }
+  ]
+}

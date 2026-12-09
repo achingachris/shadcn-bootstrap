@@ -263,10 +263,11 @@ Status: ✅ built · 🟡 in progress · ⬜ planned. Every catalog component is
 | ✅ | – | Questionnaire | custom `.questionnaire` (compose `.radio` / `.check` / `.form-control` / `.progress` / `.btn` / `.card`; Bootstrap `.stepper` is unrelated) | Custom layout mirroring shadcn Questionnaire parts; no step state; host owns previous/next/skip | 0.0.4 |
 | ✅ | – | Trace | custom `.trace` (Collapsible / `details`) | icon/title/description/status; shimmer via skeleton pulse; expand via Collapsible | 0.0.4 |
 
-### From Bootstrap: Bootstrap 6 components shadcn/ui has no counterpart for (10, 10 built)
+### From Bootstrap: Bootstrap 6 components shadcn/ui has no counterpart for (11, 11 built)
 
 | | Batch | Component | Bootstrap 6 base | Approach | Release |
 | --- | --- | --- | --- | --- | --- |
+| ✅ | – | Image | `.img-fluid`, `.img-thumbnail`, `.figure`, `.figure-caption` (content/_images.scss) | responsive and thumbnail imgs, figure + caption, picture wrapper; React asChild for next/image; tokens on card/border/muted | 0.0.6 |
 | ✅ | – | Close Button | `.btn-close` | ghost icon button with lucide's X (the icon Dialog and Sheet use) in a box that takes the accent background on hover | 0.0.5 |
 | ✅ | – | Chip | `.chip` (scss/_chip.scss) | removable and selectable chips on badge and outline tokens; shares its look with Combobox chips | 0.0.5 |
 | ✅ | – | List Group | `.list-group` | bordered list on card tokens, actionable items, flush, numbered, with Badge | 0.0.5 |
@@ -499,6 +500,234 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 | data-28 | data | Multi-file code block with highlighted lines and copy button | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
 | data-29 | data | Editable badge and tag list with removable chips | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
 | data-30 | data | Avatar groups across sizes with overflow counter and member roster | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-01 | charts | Line chart card with series toggles and a range switch | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-02 | charts | Area chart comparing this period with the last | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-03 | charts | Sparkline table with an inline trend per row | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-04 | charts | Candlestick chart with volume bars and interval tabs | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-05 | charts | Vertical bar chart with a highlighted bar and average line | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-06 | charts | Horizontal bar ranking with value labels | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-07 | charts | Stacked bar chart with a legend that filters series | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-08 | charts | Grouped bar chart comparing two years by quarter | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-09 | charts | Histogram with bin size control and median marker | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-10 | charts | Box plot comparing distributions across groups | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-11 | charts | Waterfall chart from opening to closing balance | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-12 | charts | Pie chart with a ranked legend and percentages | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-13 | charts | Donut chart with a center total and selectable segments | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-14 | charts | Treemap of spend by category | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-15 | charts | Conversion funnel with step-to-step drop-off | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-16 | charts | Radial gauge with target, thresholds, and status | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-17 | charts | Radar chart comparing two profiles | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-18 | charts | Scatter plot with a trend line and quadrant labels | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-19 | charts | Bubble chart sized by a third measure | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-20 | charts | Sankey diagram of traffic from source to outcome | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-21 | charts | Heatmap of activity by weekday and hour | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-22 | charts | Contribution graph for a year of daily activity | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| chart-23 | charts | Choropleth tile map with a value scale | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-01 | forms | Password change form with strength meter and requirements | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-02 | forms | Address form with country-aware fields and saved addresses | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-03 | forms | Payment card form with a live card preview | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-04 | forms | Billing details form with company and tax fields | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-05 | forms | Survey with mixed question types and a progress bar | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-06 | forms | Multi-step form wizard with per-step validation and review | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-07 | forms | Form validation summary linking to each invalid field | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-08 | forms | Form builder with a field palette, canvas, and field settings | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-09 | forms | Inline edit fields that save on Enter and cancel on Escape | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-10 | forms | Search bar with scope select and recent searches | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-11 | forms | Search with autocomplete, grouped suggestions, and highlights | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-12 | forms | Faceted filters sidebar with counts and a results list | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-13 | forms | Filter bar with removable chips and saved views | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-14 | forms | File upload dropzone with a progress list | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-15 | forms | Avatar upload with crop, zoom, and preview | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-16 | forms | Rich text editor with a formatting toolbar | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-17 | forms | Markdown editor with split preview | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-18 | forms | Signature pad with clear and typed-name fallback | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-19 | forms | Date picker field with presets | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-20 | forms | Date range picker with two months and quick ranges | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-21 | forms | Time picker with slots and a 12 or 24 hour switch | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-22 | forms | Color picker with swatches, hex input, and contrast check | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-23 | forms | Tag input with suggestions and multi-select | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-24 | forms | Combobox with avatars, groups, and a create option | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-25 | forms | Range sliders for price, with linked number inputs | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-26 | forms | Rating input with stars, half steps, and labels | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| form-27 | forms | Phone input with country code select and formatting | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-01 | settings | General settings with workspace name, URL, language, and time zone | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-02 | settings | Profile settings with avatar, bio, and links | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-03 | settings | Security settings with two-factor setup, sessions, and devices | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-04 | settings | Notification settings as a channel by event matrix | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-05 | settings | Appearance settings with theme, accent, density, and a live preview | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-06 | settings | Billing settings with payment method and invoice history | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-07 | settings | Subscription management with plan change and cancellation | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-08 | settings | Plan usage with limits and an upgrade prompt | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-09 | settings | Team members table with roles and row actions | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-10 | settings | Invite members by email with role and pending invites | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-11 | settings | Permissions matrix of roles by capability | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-12 | settings | API keys with create, reveal once, and revoke | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-13 | settings | Webhooks with endpoints, events, and delivery log | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-14 | settings | Integrations and connected apps with connect and manage | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-15 | settings | Feature flags with environments and rollout percentage | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-16 | settings | Single sign-on configuration with SAML fields and test | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-17 | settings | Domains with DNS records and verification status | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-18 | settings | Audit log with actor, action, and filters | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-19 | settings | Data export and CSV import with column mapping | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-20 | settings | Privacy and consent settings with data requests | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| settings-21 | settings | Danger zone with transfer and delete account | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-01 | ecommerce | Product grid with sort and a result count | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-02 | ecommerce | Product cards: simple, with quick view, and with a hover image | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-03 | ecommerce | Category page with filters and a product grid | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-04 | ecommerce | Collection banner with a title, copy, and a shop link | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-05 | ecommerce | Promo banner with a discount code and countdown | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-06 | ecommerce | Product detail with gallery, variants, size guide, and add to cart | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-07 | ecommerce | Quick view modal with variants and add to cart | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-08 | ecommerce | Size and variant picker with unavailable options | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-09 | ecommerce | Stock indicators: in stock, low, back-order, and sold out | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-10 | ecommerce | Reviews and ratings with a breakdown and sort | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-11 | ecommerce | Review form with star rating and photo upload | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-12 | ecommerce | Cart drawer with line items and a subtotal | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-13 | ecommerce | Cart page with quantity steppers and an order summary | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-14 | ecommerce | Mini cart popover in the header | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-15 | ecommerce | Coupon input with applied, invalid, and expired states | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-16 | ecommerce | Gift card purchase with amount, message, and preview | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-17 | ecommerce | Order summary with totals, tax, and shipping | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-18 | ecommerce | Single-page checkout with contact, shipping, and payment | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-19 | ecommerce | Multi-step checkout with a step indicator | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-20 | ecommerce | Guest checkout with an express pay row | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-21 | ecommerce | Shipping method selector with prices and delivery dates | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-22 | ecommerce | Payment method selector for card, PayPal, and M-Pesa | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-23 | ecommerce | Order confirmation with next steps | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-24 | ecommerce | Order history with status and reorder | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-25 | ecommerce | Order detail with items, addresses, and payment | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-26 | ecommerce | Shipment tracker with a progress timeline | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-27 | ecommerce | Return and refund request with reasons and a method | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-28 | ecommerce | Printable receipt with line items and totals | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-29 | ecommerce | Wishlist with move to cart | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-30 | ecommerce | Recently viewed products row | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ecommerce-31 | ecommerce | Recommendations and bundle upsell | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| finance-01 | finance | Wallet balance card with accounts and quick actions | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| finance-02 | finance | Transaction list grouped by day with filters | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| finance-03 | finance | Transaction detail with status timeline and receipt | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| finance-04 | finance | Send and receive money with amount keypad and recipient | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| finance-05 | finance | Payment request with a shareable link and status | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| finance-06 | finance | Bank accounts and cards management with a default method | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| finance-07 | finance | Payouts with schedule, balance, and history | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| finance-08 | finance | Invoice builder with line items and live totals | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| finance-09 | finance | Invoice view with status, pay, and download | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| finance-10 | finance | Expense tracker with categories and a monthly total | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| finance-11 | finance | Budget overview with category limits and remaining | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| finance-12 | finance | Subscription paywall over locked content | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| finance-13 | finance | Upgrade modal comparing the current plan with the next | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| finance-14 | finance | Payment success and failure states with retry | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-01 | communication | Chat with a thread list and a conversation | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-02 | communication | Message bubbles with grouping, replies, and read receipts | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-03 | communication | Typing indicator and presence states | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-04 | communication | Chat input with attachments, emoji, and send | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-05 | communication | Email reader with a thread, attachments, and quick reply | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-06 | communication | Email composer with recipients, formatting, and attachments | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-07 | communication | Comments thread with nested replies and sort | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-08 | communication | Mentions in a composer with a people picker | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-09 | communication | Reactions bar with counts and a picker | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-10 | communication | Forum thread list with tags, replies, and last activity | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-11 | communication | Question and answers with voting and an accepted answer | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-12 | communication | Polls with live results after voting | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-13 | communication | Notifications dropdown with tabs and mark all read | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-14 | communication | Video call with a participant grid and controls | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-15 | communication | Voice call with incoming, active, and ended states | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-16 | communication | User profile page with cover, stats, and tabs | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-17 | communication | Followers and following lists with follow buttons | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-18 | communication | Post composer with media, audience, and a character count | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-19 | communication | Social feed with a composer, posts, and a side column | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-20 | communication | Post cards: text, image, link preview, and repost | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-21 | communication | Stories strip with a viewer | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-22 | communication | Share and invite modal with a link and people | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-23 | communication | Referral program with a link, rewards, and progress | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| communication-24 | communication | Notification center page with filters, groups, and bulk actions | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ai-01 | ai | AI chat with messages, a prompt, and an empty state | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ai-02 | ai | Streaming message with a stop button and a caret | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ai-03 | ai | Conversation history sidebar grouped by date with search | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ai-04 | ai | Copilot side panel next to a document | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ai-05 | ai | Prompt input with attachments and tools | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ai-06 | ai | Model and agent selector with capabilities | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ai-07 | ai | Suggestion chips that fill the prompt | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ai-08 | ai | Inline AI suggestion with accept and dismiss | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ai-09 | ai | Tool call and reasoning trace with expandable steps | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ai-10 | ai | Source citations panel with numbered references | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ai-11 | ai | Token and usage meter with context window and cost | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ai-12 | ai | Generated artifact preview with code and preview tabs | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ai-13 | ai | Feedback with thumbs up and down and a reason form | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ai-14 | ai | Regenerate, edit, and copy controls with versions | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| ai-15 | ai | AI search results with an answer and sources | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-01 | productivity | Task list with sections, priorities, and quick add | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-02 | productivity | Task detail with properties, subtasks, and activity | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-03 | productivity | Project portfolio with health, progress, and owners | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-04 | productivity | Time tracker with a running timer and today's entries | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-05 | productivity | Weekly timesheet grid with totals and submit | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-06 | productivity | Meeting scheduler that finds a time across attendees | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-07 | productivity | Whiteboard canvas with sticky notes and a toolbar | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-08 | productivity | Workflow editor with nodes, connections, and an inspector | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-09 | productivity | Report builder with dimensions, measures, and a preview | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-10 | productivity | Notes app with a list, an editor, and tags | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-11 | productivity | Media library with a grid, selection, and details | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-12 | productivity | CMS entry editor with fields, status, and publish | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-13 | productivity | SQL console with a query editor, results, and history | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-14 | productivity | API playground with a request builder and a response | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-15 | productivity | Deployments list with status, commit, and duration | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-16 | productivity | CI pipeline view with stages, jobs, and logs | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-17 | productivity | Incident page with a timeline, impact, and updates | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-18 | productivity | File manager with folders, breadcrumbs, and multi-select | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| productivity-19 | productivity | Calendar booking with availability slots and confirmation | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-01 | overlays | Confirm dialog with a clear primary action | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-02 | overlays | Form dialog that validates before closing | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-03 | overlays | Destructive dialog that asks you to type the name | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-04 | overlays | Full-screen dialog with a header and a sticky footer | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-05 | overlays | Side sheet for editing a record | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-06 | overlays | Bottom drawer with a handle and a stepper | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-07 | overlays | Popover with a small form | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-08 | overlays | Tooltips on a toolbar with keyboard shortcuts | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-09 | overlays | Hover card previewing a person | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-10 | overlays | Dropdown menu with groups, checks, shortcuts, and a submenu | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-11 | overlays | Context menu on a file row | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-12 | overlays | Toasts for success, error, undo, and a pending action | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-13 | overlays | Page banners for info, success, warning, and error | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-14 | overlays | Inline alerts inside forms and cards | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-15 | overlays | Loading skeletons for a card, a list, and a table | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-16 | overlays | Spinners in a button, a section, and a full overlay | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-17 | overlays | Progress as a bar, a circle, and steps | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-18 | overlays | Cookie consent with preferences | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-19 | overlays | Feedback widget with a category and a message | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-20 | overlays | NPS prompt with a follow-up question | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-21 | overlays | Product tour with coachmarks and steps | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-22 | overlays | What's new popup with release highlights | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| overlay-23 | overlays | Image lightbox with thumbnails and keyboard navigation | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| content-01 | content | Article page with a reading column, figures, and footnotes | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| content-02 | content | Pull quotes and block quotes in running text | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| content-03 | content | Callout boxes for note, tip, warning, and danger | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| content-04 | content | Tabbed content with panels of text and media | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| content-05 | content | Glossary with an A to Z index and search | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| content-06 | content | Legal page with numbered sections and a contents list | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| content-07 | content | Resource downloads with file type, size, and version | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| content-08 | content | Image gallery with captions and a category filter | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| content-09 | content | Carousel with thumbnails, arrows, and a counter | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| content-10 | content | Before and after image slider | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| content-11 | content | Video player with custom controls and chapters | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| content-12 | content | Podcast player with speed, skip, and show notes | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| content-13 | content | Playlist with a now-playing row and a queue | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| content-14 | content | Embeds for a video, a map, and a post, loaded on click | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| mobile-01 | mobile | Bottom sheet with snap points over a map | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| mobile-02 | mobile | Action sheet with a destructive option and cancel | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| mobile-03 | mobile | App bar with a large title that collapses on scroll | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| mobile-04 | mobile | Segmented control switching between views | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| mobile-05 | mobile | Pull to refresh on a list | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| mobile-06 | mobile | Splash screen that hands over to the app | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| utility-01 | utility | Offline banner that reports reconnection | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| utility-02 | utility | Update available banner with reload and release notes | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| utility-03 | utility | Age gate with a date of birth check | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| utility-04 | utility | Region, language, and currency selector | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| utility-05 | utility | Accessibility settings for text size, contrast, and motion | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| utility-06 | utility | Keyboard shortcuts dialog with search | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| utility-07 | utility | Help center search with popular topics | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| utility-08 | utility | Support widget with articles and a message form | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| utility-09 | utility | Contact support form with category, severity, and attachments | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| utility-10 | utility | Report a problem with a screenshot and diagnostics | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
+| utility-11 | utility | Print view of a document with print styles | ✅ | ⬜ | ⬜ | ⬜ | 0.0.6 |
 
 ## Open decisions
 - [ ] Package name: keep `shadcn-bootstrap` or rebrand

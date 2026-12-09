@@ -7,7 +7,7 @@
   "categories": ["sidebar", "dashboard"],
   "registryDependencies": ["sidebar", "breadcrumb", "separator", "collapsible", "dropdown-menu", "avatar", "calendar"],
   "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "800px", "shadcn": "sidebar-15" },
+  "meta": { "iframeHeight": "1000px", "shadcn": "sidebar-15" },
   "files": [
     { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
     { "path": "react/components/calendars.tsx", "type": "component", "framework": "react" },

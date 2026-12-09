@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-16",
+  "type": "registry:block",
+  "title": "Gift card purchase",
+  "description": "Gift card purchase with amount, message, and preview.",
+  "categories": ["ecommerce"],
+  "registryDependencies": ["button", "field", "grid", "input", "textarea"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "720px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/gift-card/page.tsx"
+    }
+  ]
+}

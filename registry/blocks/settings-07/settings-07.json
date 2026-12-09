@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "settings-07",
+  "type": "registry:block",
+  "title": "Settings 07",
+  "description": "Subscription management with plan change and cancellation.",
+  "categories": ["settings"],
+  "registryDependencies": ["alert", "badge", "button", "dialog", "grid"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "780px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/settings/subscription/page.tsx"
+    }
+  ]
+}

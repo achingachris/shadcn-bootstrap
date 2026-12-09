@@ -1,0 +1,47 @@
+@layer custom {
+  .frame {
+    width: 100%;
+    max-width: 375px;
+    height: 720px;
+    margin-inline: auto;
+    border: 1px solid var(--border);
+    border-radius: 1.75rem;
+    overflow: hidden;
+    background: var(--background);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mapPane {
+    flex: 1;
+    min-height: 0;
+    background:
+      radial-gradient(circle at 40% 45%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 35%),
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 18px,
+        color-mix(in oklab, var(--border) 65%, transparent) 19px
+      ),
+      var(--muted);
+    position: relative;
+  }
+
+  .mapCard {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--background);
+  }
+
+  .listPane {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}

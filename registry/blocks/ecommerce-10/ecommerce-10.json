@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-10",
+  "type": "registry:block",
+  "title": "Reviews and ratings",
+  "description": "Reviews and ratings with a breakdown and sort.",
+  "categories": ["ecommerce"],
+  "registryDependencies": ["avatar", "field", "grid", "native-select", "progress", "separator"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "920px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/product/reviews/page.tsx"
+    }
+  ]
+}

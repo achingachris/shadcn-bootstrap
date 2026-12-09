@@ -1,0 +1,62 @@
+@layer custom {
+  .plot {
+    position: relative;
+    height: 18rem;
+    border: 1px solid var(--border);
+    border-radius: var(--bs-border-radius, 0.5rem);
+  }
+
+  .bubble {
+    position: absolute;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--chart-1) 55%, transparent);
+    border: 1px solid var(--chart-1);
+    translate: -50% 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  .bubble:nth-child(2) {
+    background: color-mix(in oklab, var(--chart-2) 55%, transparent);
+    border-color: var(--chart-2);
+  }
+
+  .bubble:nth-child(3) {
+    background: color-mix(in oklab, var(--chart-3) 55%, transparent);
+    border-color: var(--chart-3);
+  }
+
+  .bubble:nth-child(4) {
+    background: color-mix(in oklab, var(--chart-4) 55%, transparent);
+    border-color: var(--chart-4);
+  }
+
+  .bubble:nth-child(5) {
+    background: color-mix(in oklab, var(--chart-5) 55%, transparent);
+    border-color: var(--chart-5);
+  }
+
+  .bubble:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .axis {
+    display: flex;
+    justify-content: space-between;
+    margin-block-start: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--bs-secondary-color, var(--muted-foreground));
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-block-start: 1rem;
+    font-size: 0.8125rem;
+  }
+}

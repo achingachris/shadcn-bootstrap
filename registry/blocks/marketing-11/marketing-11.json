@@ -8,11 +8,12 @@
     "marketing"
   ],
   "registryDependencies": [
-    "grid"
+    "grid",
+    "image"
   ],
   "dependencies": [],
   "meta": {
-    "iframeHeight": "980px"
+    "iframeHeight": "1360px"
   },
   "files": [
     {

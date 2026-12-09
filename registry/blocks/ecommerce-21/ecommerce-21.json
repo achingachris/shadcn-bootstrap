@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-21",
+  "type": "registry:block",
+  "title": "Shipping method selector",
+  "description": "Shipping method selector with prices and delivery dates.",
+  "categories": ["ecommerce"],
+  "registryDependencies": ["button", "label", "radio-group"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "520px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/checkout/shipping/page.tsx"
+    }
+  ]
+}

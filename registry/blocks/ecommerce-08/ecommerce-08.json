@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-08",
+  "type": "registry:block",
+  "title": "Size and variant picker",
+  "description": "Size and variant picker with unavailable options.",
+  "categories": ["ecommerce"],
+  "registryDependencies": ["alert", "button", "label"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "520px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/product/variants/page.tsx"
+    }
+  ]
+}

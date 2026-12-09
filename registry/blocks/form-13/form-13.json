@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "form-13",
+  "type": "registry:block",
+  "title": "Filter Bar",
+  "description": "Filter bar with removable chips and saved views.",
+  "categories": ["forms"],
+  "registryDependencies": ["button", "chip", "select"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "520px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/issues/filters/page.tsx"
+    }
+  ]
+}

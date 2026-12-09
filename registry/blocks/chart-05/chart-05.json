@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-05",
+  "type": "registry:block",
+  "title": "Highlighted Bar Chart",
+  "description": "A vertical bar chart with a highlighted bar and average line.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart",
+    "grid"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "640px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/charts/chart-05/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/charts/chart-05/page.module.css"
+    }
+  ]
+}

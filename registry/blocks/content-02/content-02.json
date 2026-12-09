@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "content-02",
+  "type": "registry:block",
+  "title": "Pull quotes and block quotes",
+  "description": "Pull quotes and block quotes set inside running text.",
+  "categories": ["content"],
+  "registryDependencies": ["separator", "typography"],
+  "dependencies": [],
+  "meta": { "iframeHeight": "940px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/content/quotes/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/content/quotes/page.module.css"
+    }
+  ]
+}

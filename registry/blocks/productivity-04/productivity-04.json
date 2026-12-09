@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-04",
+  "type": "registry:block",
+  "title": "Time tracker",
+  "description": "A time tracker with a running timer and today's entries.",
+  "categories": ["productivity"],
+  "registryDependencies": ["badge", "button", "field", "input"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "660px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/time/page.tsx"
+    }
+  ]
+}

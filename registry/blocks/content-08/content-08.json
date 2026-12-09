@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "content-08",
+  "type": "registry:block",
+  "title": "Image gallery with filter",
+  "description": "An image gallery with captions and a category filter.",
+  "categories": [
+    "content"
+  ],
+  "registryDependencies": [
+    "button",
+    "grid",
+    "image"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "900px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/content/gallery/page.tsx"
+    }
+  ]
+}

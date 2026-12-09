@@ -123,12 +123,13 @@ document.addEventListener("click", async (event) => {
   }
 });
 
-// Sidebar: scroll the current page's link into view (the Charts section sits below the long
-// component list), on load and when the mobile sidebar opens. Only the sidebar scrolls.
+// Sidebar: scroll the current page's link into view (collapsed sections leave the
+// active one open), on load and when the mobile sidebar opens. Only the sidebar scrolls.
 function revealCurrentPage() {
   const sidebar = document.querySelector<HTMLElement>(".docs-sidebar");
   const current = sidebar?.querySelector<HTMLElement>('[aria-current="page"]');
   if (!sidebar || !current) return;
+  current.closest("details")?.setAttribute("open", "");
   const offset = current.getBoundingClientRect().top - sidebar.getBoundingClientRect().top;
   if (offset > sidebar.clientHeight - current.offsetHeight) sidebar.scrollTop += offset - sidebar.clientHeight / 3;
 }

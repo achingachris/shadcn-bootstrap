@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "mobile-01",
+  "type": "registry:block",
+  "title": "Mobile 01",
+  "description": "A bottom sheet with snap points over a map in a phone shell.",
+  "categories": [
+    "mobile"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "800px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/mobile/map-sheet/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "target": "app/mobile/map-sheet/page.module.css",
+      "framework": "react"
+    }
+  ]
+}

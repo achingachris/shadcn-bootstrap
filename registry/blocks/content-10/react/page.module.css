@@ -1,0 +1,81 @@
+@layer custom {
+  .frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    aspect-ratio: 16 / 10;
+    background: var(--background);
+    user-select: none;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .layer img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .after {
+    clip-path: inset(0 0 0 var(--reveal, 50%));
+  }
+
+  .handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--reveal, 50%);
+    width: 2px;
+    background: var(--foreground);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .handle::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 2px solid var(--foreground);
+    border-radius: 999px;
+    background: var(--background);
+    transform: translate(-50%, -50%);
+  }
+
+  .label {
+    position: absolute;
+    top: 0.75rem;
+    z-index: 1;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--border);
+    background: var(--background);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .labelBefore {
+    left: 0.75rem;
+  }
+
+  .labelAfter {
+    right: 0.75rem;
+  }
+
+  .range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "productivity-13",
+  "type": "registry:block",
+  "title": "SQL console",
+  "description": "A SQL console with a query editor, results table, and history.",
+  "categories": ["productivity"],
+  "registryDependencies": ["badge", "button", "grid", "table", "textarea"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "620px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/productivity/sql/page.tsx"
+    }
+  ]
+}

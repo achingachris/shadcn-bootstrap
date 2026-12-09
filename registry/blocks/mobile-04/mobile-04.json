@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "mobile-04",
+  "type": "registry:block",
+  "title": "Mobile 04",
+  "description": "A segmented control that switches between list and map views in a phone shell.",
+  "categories": [
+    "mobile"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "toggle-group"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "800px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/mobile/segmented/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "target": "app/mobile/segmented/page.module.css",
+      "framework": "react"
+    }
+  ]
+}

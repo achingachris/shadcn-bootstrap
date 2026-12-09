@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ecommerce-05",
+  "type": "registry:block",
+  "title": "Promo banner with countdown",
+  "description": "A promo banner with a discount code and countdown.",
+  "categories": ["ecommerce"],
+  "registryDependencies": ["button"],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "280px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/shop/promo/page.tsx"
+    }
+  ]
+}

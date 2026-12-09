@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-16",
+  "type": "registry:block",
+  "title": "Radial Gauge",
+  "description": "A radial gauge with target, thresholds, and status.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "badge",
+    "card",
+    "chart",
+    "grid"
+  ],
+  "dependencies": [],
+  "meta": {
+    "iframeHeight": "560px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/charts/chart-16/page.tsx"
+    }
+  ]
+}

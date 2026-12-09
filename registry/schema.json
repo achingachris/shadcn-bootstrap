@@ -364,7 +364,19 @@
                   "headers",
                   "marketing",
                   "footer",
-                  "auth"
+                  "auth",
+                  "charts",
+                  "forms",
+                  "settings",
+                  "ecommerce",
+                  "finance",
+                  "communication",
+                  "ai",
+                  "productivity",
+                  "overlays",
+                  "content",
+                  "mobile",
+                  "utility"
                 ]
               },
               "featured": {

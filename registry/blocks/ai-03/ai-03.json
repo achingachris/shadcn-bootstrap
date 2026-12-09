@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "ai-03",
+  "type": "registry:block",
+  "title": "Conversation History",
+  "description": "Conversation history sidebar grouped by date with search.",
+  "categories": ["ai"],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "bubble",
+    "input",
+    "message",
+    "message-scroller",
+    "scroll-area",
+    "separator",
+    "textarea"
+  ],
+  "dependencies": ["lucide-react"],
+  "meta": { "iframeHeight": "760px" },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/ai/history/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/ai/history/page.module.css"
+    }
+  ]
+}

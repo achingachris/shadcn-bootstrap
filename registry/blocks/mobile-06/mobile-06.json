@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "mobile-06",
+  "type": "registry:block",
+  "title": "Mobile 06",
+  "description": "A splash screen that hands over to the app inside a phone shell.",
+  "categories": [
+    "mobile"
+  ],
+  "registryDependencies": [
+    "button",
+    "progress"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "800px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/mobile/splash/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "target": "app/mobile/splash/page.module.css",
+      "framework": "react"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { Col, Row } from "@/components/ui/grid";
+import { Image, Figure, FigureCaption } from "@/components/ui/image";
 
 const rows = [
   { title: "Write it once", body: "The brief lives on the project. People comment on the line, not in a side thread.", alt: "A brief with three comments in the margin", flip: false },
@@ -12,10 +13,10 @@ export default function Page() {
       {rows.map((row) => (
         <Row key={row.title} gutter={5} className="align-items-center">
           <Col span={12} lg={7} className={row.flip ? "lg:order-2" : undefined}>
-            <figure className="mb-0">
-              <img src="/placeholder.svg" alt={row.alt} className="w-100 object-fit-cover bg-1" style={{ aspectRatio: "16 / 10" }} />
-              <figcaption className="fg-3 small mt-2">{row.alt}</figcaption>
-            </figure>
+            <Figure className="mb-0">
+              <Image fluid src="/placeholder.svg" alt={row.alt} className="w-100 object-fit-cover bg-1" style={{ aspectRatio: "16 / 10" }} />
+              <FigureCaption className="fg-3 small mt-2">{row.alt}</FigureCaption>
+            </Figure>
           </Col>
           <Col span={12} lg={5} className={row.flip ? "lg:order-1" : undefined}>
             <h2 className="h1 mb-3" style={{ letterSpacing: "-0.04em" }}>

@@ -1,0 +1,42 @@
+@layer custom {
+  .stage {
+    min-height: 28rem;
+    background: var(--foreground);
+    color: var(--background);
+    border-radius: var(--radius);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    overflow: hidden;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .tile {
+    background: color-mix(in oklab, var(--background) 12%, transparent);
+    border-radius: calc(var(--radius) - 2px);
+    min-height: 8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: color-mix(in oklab, var(--background) 8%, transparent);
+  }
+
+  @media (min-width: 768px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}

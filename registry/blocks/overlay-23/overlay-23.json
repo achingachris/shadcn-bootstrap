@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "overlay-23",
+  "type": "registry:block",
+  "title": "Image lightbox",
+  "description": "Image lightbox with thumbnails and keyboard navigation over a gallery backdrop.",
+  "categories": [
+    "overlays"
+  ],
+  "registryDependencies": [
+    "button",
+    "dialog",
+    "grid",
+    "image"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "meta": {
+    "iframeHeight": "720px"
+  },
+  "files": [
+    {
+      "path": "react/page.tsx",
+      "type": "page",
+      "framework": "react",
+      "target": "app/overlays/lightbox/page.tsx"
+    },
+    {
+      "path": "react/page.module.css",
+      "type": "file",
+      "framework": "react",
+      "target": "app/overlays/lightbox/page.module.css"
+    }
+  ]
+}

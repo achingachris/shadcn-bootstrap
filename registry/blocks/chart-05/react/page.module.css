@@ -1,0 +1,26 @@
+@layer custom {
+  .wrap {
+    position: relative;
+  }
+
+  .avg {
+    position: absolute;
+    inset-inline: 0;
+    z-index: 2;
+    height: 0;
+    border-block-start: 1.5px dashed var(--chart-3);
+    pointer-events: none;
+  }
+
+  .avgLabel {
+    position: absolute;
+    inset-inline-end: 0;
+    translate: 0 -120%;
+    font-size: 0.75rem;
+    color: var(--chart-3);
+  }
+
+  .muted {
+    opacity: 0.45;
+  }
+}
