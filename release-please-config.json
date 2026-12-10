@@ -4,7 +4,6 @@
   "packages": {
     ".": {
       "release-type": "node",
-      "release-as": "0.0.6",
       "package-name": "shadcn-bootstrap",
       "changelog-path": "CHANGELOG.md",
       "include-component-in-tag": false,
