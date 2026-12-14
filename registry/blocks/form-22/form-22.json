@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/theme/color/page.module.css"
+    },
+    {
+      "path": "html/form-22.html",
+      "type": "page",
+      "framework": "html",
+      "target": "color.html"
     }
   ]
 }

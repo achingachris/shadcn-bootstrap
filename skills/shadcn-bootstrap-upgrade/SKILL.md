@@ -1,12 +1,12 @@
 ---
 name: shadcn-bootstrap-upgrade
-description: Upgrade shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6, or the Bootstrap 6 alpha it runs on, in an existing project. Covers finding the installed versions, reading the changelog between them, checking the Bootstrap peer dependency, upgrading both packages with exact pins, updating jsDelivr URLs and SRI hashes, merging upstream changes into component files you copied and edited (a three-way merge with git merge-file against the old and new registry), picking up newly released components, and catching class names a new Bootstrap alpha renamed. Use when upgrading or updating shadcn-bootstrap or Bootstrap 6, bumping the CDN version, a component looks or behaves differently after an update, or asking what changed in a new shadcn-bootstrap release.
+description: Upgrade shadcn-bootstrap or the Bootstrap 6 alpha it runs on, in an existing project. Covers finding the installed versions, reading the changelog between them, checking the Bootstrap peer dependency, upgrading both packages with exact pins, updating jsDelivr URLs and SRI hashes, merging upstream changes into component files you copied and edited (a three-way merge with git merge-file against the old and new registry), picking up newly released components, and catching class names a new Bootstrap alpha renamed. Use when upgrading or updating shadcn-bootstrap or Bootstrap 6, bumping the CDN version, a component looks or behaves differently after an update, or asking what changed in a new shadcn-bootstrap release.
 guide: /docs/changelog/
 ---
 
 # Upgrade shadcn-bootstrap and Bootstrap 6
 
-shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6. Both it and Bootstrap 6 are pre-release, so treat every upgrade as possibly breaking: before 1.0, a minor bump (`0.0.x` to `0.1.0`) can change markup, class names or component APIs, and each Bootstrap 6 alpha can rename classes.
+shadcn-bootstrap targets Bootstrap 6. Both it and Bootstrap 6 are pre-release, so treat every upgrade as possibly breaking: before 1.0, a minor bump (`0.0.x` to `0.1.0`) can change markup, class names or component APIs, and each Bootstrap 6 alpha can rename classes.
 
 What an upgrade touches depends on how the project uses shadcn-bootstrap:
 

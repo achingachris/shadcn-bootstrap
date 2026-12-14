@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width:36rem">
+    <header>
+      <h1 class="h3 mb-1" style="letter-spacing:-0.03em">Search</h1>
+      <p class="fg-3 mb-0">Scope the query, then pick a recent search.</p>
+    </header>
+    <form class="d-flex flex-column gap-3">
+      <div class="d-flex flex-wrap gap-2">
+        <div class="select">
+          <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="form-10-1" class="form-control combobox-toggle select-trigger w-auto" aria-label="Search scope" data-bs-toggle="combobox"><span class="combobox-value combobox-placeholder"></span><svg class="combobox-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+          <div id="form-10-1" role="listbox" class="menu select-content">
+            <button type="button" role="option" aria-selected="true" data-bs-value="all" class="menu-item selected">All<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+            <button type="button" role="option" aria-selected="false" data-bs-value="docs" class="menu-item">Docs<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+            <button type="button" role="option" aria-selected="false" data-bs-value="blocks" class="menu-item">Blocks<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+            <button type="button" role="option" aria-selected="false" data-bs-value="components" class="menu-item">Components<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+          </div>
+        </div>
+        <div role="group" class="input-group flex-grow-1">
+          <div class="input-group-text"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></div>
+          <input class="form-control" aria-label="Search query" placeholder="Search the library" value="">
+        </div>
+        <button class="btn btn-solid theme-primary" type="submit">Search</button>
+      </div>
+    </form>
+    <section>
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h2 class="h6 mb-0">Recent</h2>
+        <button class="btn btn-text btn-sm" type="button">Clear</button>
+      </div>
+      <ul class="list-unstyled mb-0 d-flex flex-column">
+        <li class="d-flex align-items-center gap-2 border-bottom py-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock fg-3" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          <button type="button" class="btn btn-link p-0 text-decoration-none flex-grow-1 text-start">invoice template</button>
+          <button class="btn btn-text btn-sm" type="button" aria-label="Remove invoice template"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        </li>
+        <li class="d-flex align-items-center gap-2 border-bottom py-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock fg-3" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          <button type="button" class="btn btn-link p-0 text-decoration-none flex-grow-1 text-start">sidebar nav</button>
+          <button class="btn btn-text btn-sm" type="button" aria-label="Remove sidebar nav"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        </li>
+        <li class="d-flex align-items-center gap-2 border-bottom py-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock fg-3" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          <button type="button" class="btn btn-link p-0 text-decoration-none flex-grow-1 text-start">password strength</button>
+          <button class="btn btn-text btn-sm" type="button" aria-label="Remove password strength"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        </li>
+        <li class="d-flex align-items-center gap-2 border-bottom py-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock fg-3" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          <button type="button" class="btn btn-link p-0 text-decoration-none flex-grow-1 text-start">date range</button>
+          <button class="btn btn-text btn-sm" type="button" aria-label="Remove date range"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

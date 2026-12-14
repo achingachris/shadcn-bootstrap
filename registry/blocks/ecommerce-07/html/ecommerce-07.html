@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open quick view from a card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 28rem">
+    <header>
+      <p class="fg-3 small mb-1">Product grid preview</p>
+      <h1 class="h4 mb-0" style="letter-spacing: -0.03em">Open quick view from a card</h1>
+    </header>
+
+    <article class="d-flex flex-column gap-3">
+      <div class="ratio-1x1 position-relative overflow-hidden d-block border">
+        <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+      </div>
+      <div>
+        <p class="fw-medium mb-1">Pleated midi skirt</p>
+        <p class="mb-0" style="font-variant-numeric: tabular-nums">$110</p>
+      </div>
+
+      <button type="button" class="btn btn-outline" data-bs-toggle="dialog" data-bs-target="#product-quick-view" aria-haspopup="dialog" aria-controls="product-quick-view">Quick view</button>
+      <dialog class="dialog dialog-lg" id="product-quick-view" aria-labelledby="product-quick-view-title" aria-describedby="product-quick-view-description">
+        <div class="dialog-header">
+          <h2 class="dialog-title" id="product-quick-view-title">Pleated midi skirt</h2>
+          <p class="dialog-description" id="product-quick-view-description">Pick a size and add it without leaving the grid.</p>
+        </div>
+        <div class="row g-4 mb-3">
+          <div class="col-12 md:col-6">
+            <div class="ratio-1x1 position-relative overflow-hidden d-block border">
+              <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+            </div>
+          </div>
+          <div class="col-12 md:col-6">
+            <p class="fs-lg mb-3" style="font-variant-numeric: tabular-nums">$110</p>
+            <label class="form-label mb-2 d-block">Size</label>
+            <div class="d-flex flex-wrap gap-2 mb-3" role="radiogroup" aria-label="Size">
+              <button type="button" role="radio" aria-checked="false" class="btn btn-outline">S</button>
+              <button type="button" role="radio" aria-checked="true" class="btn btn-solid">M</button>
+              <button type="button" role="radio" aria-checked="false" class="btn btn-outline">L</button>
+            </div>
+            <p class="fg-3 small mb-0">In stock · ships in 2 days</p>
+          </div>
+        </div>
+        <div class="dialog-footer">
+          <button type="button" class="btn btn-outline" data-bs-dismiss="dialog">Close</button>
+          <button type="button" class="btn btn-solid theme-primary">Add to cart</button>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </dialog>
+    </article>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

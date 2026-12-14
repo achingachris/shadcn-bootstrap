@@ -33,6 +33,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/communication/feed/page.module.css"
+    },
+    {
+      "path": "html/communication-19.html",
+      "type": "page",
+      "framework": "html",
+      "target": "feed.html"
     }
   ]
 }

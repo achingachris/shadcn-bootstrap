@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expenses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-5" style="max-width: 40rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <p class="fg-3 small mb-1">March 2026</p>
+        <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Expenses</h1>
+      </div>
+      <div class="text-end">
+        <p class="fg-3 small mb-1">Month total</p>
+        <p class="mb-0 fw-semibold" style="font-size: 1.5rem; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">$524.70</p>
+      </div>
+    </header>
+
+    <div class="d-flex flex-wrap gap-2" role="group" aria-label="Category filters">
+      <button type="button" class="chip chip-outline" aria-pressed="true">All</button>
+      <button type="button" class="chip chip-outline" aria-pressed="false">Travel</button>
+      <button type="button" class="chip chip-outline" aria-pressed="false">Software</button>
+      <button type="button" class="chip chip-outline" aria-pressed="false">Meals</button>
+      <button type="button" class="chip chip-outline" aria-pressed="false">Office</button>
+    </div>
+
+    <form class="border rounded-3 p-3 d-grid gap-3">
+      <p class="fw-medium mb-0">Add expense</p>
+      <div class="form-field" role="group">
+        <label class="form-label" for="expense-title">Description</label>
+        <input class="form-control" id="expense-title" required>
+      </div>
+      <div class="d-grid grid-cols-2 gap-3">
+        <div class="form-field" role="group">
+          <label class="form-label" for="expense-category">Category</label>
+          <select class="form-control" id="expense-category">
+            <option>Travel</option>
+            <option selected>Meals</option>
+            <option>Software</option>
+            <option>Office</option>
+          </select>
+        </div>
+        <div class="form-field" role="group">
+          <label class="form-label" for="expense-amount">Amount</label>
+          <input class="form-control" id="expense-amount" inputmode="decimal" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-solid theme-primary align-self-start"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add</button>
+    </form>
+
+    <ul class="list-unstyled mb-0">
+      <li class="border-top py-3 d-flex align-items-center justify-content-between gap-3">
+        <div class="min-w-0">
+          <p class="mb-0 fw-medium text-truncate">Airport transfer</p>
+          <p class="fg-3 small mb-0">Travel · Mar 4</p>
+        </div>
+        <span class="fw-semibold flex-shrink-0" style="font-variant-numeric: tabular-nums">$42.50</span>
+      </li>
+      <li class="border-top py-3 d-flex align-items-center justify-content-between gap-3">
+        <div class="min-w-0">
+          <p class="mb-0 fw-medium text-truncate">Figma seats</p>
+          <p class="fg-3 small mb-0">Software · Mar 3</p>
+        </div>
+        <span class="fw-semibold flex-shrink-0" style="font-variant-numeric: tabular-nums">$180.00</span>
+      </li>
+      <li class="border-top py-3 d-flex align-items-center justify-content-between gap-3">
+        <div class="min-w-0">
+          <p class="mb-0 fw-medium text-truncate">Client lunch</p>
+          <p class="fg-3 small mb-0">Meals · Mar 2</p>
+        </div>
+        <span class="fw-semibold flex-shrink-0" style="font-variant-numeric: tabular-nums">$68.20</span>
+      </li>
+      <li class="border-top py-3 d-flex align-items-center justify-content-between gap-3">
+        <div class="min-w-0">
+          <p class="mb-0 fw-medium text-truncate">Printer paper</p>
+          <p class="fg-3 small mb-0">Office · Mar 1</p>
+        </div>
+        <span class="fw-semibold flex-shrink-0" style="font-variant-numeric: tabular-nums">$24.00</span>
+      </li>
+      <li class="border-top py-3 d-flex align-items-center justify-content-between gap-3">
+        <div class="min-w-0">
+          <p class="mb-0 fw-medium text-truncate">Hotel night</p>
+          <p class="fg-3 small mb-0">Travel · Feb 28</p>
+        </div>
+        <span class="fw-semibold flex-shrink-0" style="font-variant-numeric: tabular-nums">$210.00</span>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inbox shell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .layout {
+      display: grid;
+      grid-template-columns: 11.5rem 16rem minmax(0, 1fr);
+      min-height: 100vh;
+      background: var(--background);
+    }
+    .rail { background: var(--muted); border-inline-end: 1px solid var(--border); }
+    .list { border-inline-end: 1px solid var(--border); }
+    @media (max-width: 767.98px) {
+      .layout { grid-template-columns: 1fr; }
+      .rail, .list { border-inline-end: 0; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="rail" aria-label="Folders">
+      <p class="fw-semibold px-3 py-3 mb-0 border-bottom">Mailroom</p>
+      <nav class="p-2 d-flex flex-column gap-1">
+        <button type="button" class="btn btn-text btn-sm w-100 justify-content-between" style="background: var(--background); font-weight: 600"><span class="d-flex align-items-center gap-2"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"></path></svg> Inbox</span><span class="fg-3 small">3</span></button>
+        <button type="button" class="btn btn-text btn-sm w-100 justify-content-between"><span class="d-flex align-items-center gap-2"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg> Assigned</span><span class="fg-3 small">2</span></button>
+        <button type="button" class="btn btn-text btn-sm w-100 justify-content-between"><span class="d-flex align-items-center gap-2"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg> Mentions</span><span class="fg-3 small">1</span></button>
+        <button type="button" class="btn btn-text btn-sm w-100 justify-content-between"><span class="d-flex align-items-center gap-2"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"></path><path d="M20.7 3.3 9.34 14.66"></path></svg> Sent</span></button>
+      </nav>
+    </aside>
+    <section class="list" aria-label="Thread list">
+      <div class="px-3 py-3 border-bottom d-flex align-items-center justify-content-between">
+        <span class="fw-medium text-capitalize">inbox</span>
+        <span class="fg-3 small">3 threads</span>
+      </div>
+      <ul class="list-unstyled mb-0">
+        <li class="border-bottom"><button type="button" class="w-100 text-start border-0 p-3 d-flex flex-column gap-1" style="background: var(--muted); color: var(--foreground); cursor: pointer"><div class="d-flex align-items-center justify-content-between gap-2 w-100"><span class="fw-medium small">Mei Lin</span><span class="fg-3" style="font-size: 0.75rem; font-variant-numeric: tabular-nums">10:14</span></div><p class="mb-0 small fw-medium text-truncate">Sign-off on Q3 pricing copy</p><p class="mb-0 fg-3 text-truncate" style="font-size: 0.8rem">Updated the annual discount line and removed the footnote.</p></button></li>
+        <li class="border-bottom"><button type="button" class="w-100 text-start border-0 p-3 d-flex flex-column gap-1" style="background: transparent; color: var(--foreground); cursor: pointer"><div class="d-flex align-items-center justify-content-between gap-2 w-100"><span class="fw-medium small">Samir Rahman</span><span class="fg-3" style="font-size: 0.75rem; font-variant-numeric: tabular-nums">09:42</span></div><p class="mb-0 small fw-medium text-truncate">Region selector for EU workspaces</p><p class="mb-0 fg-3 text-truncate" style="font-size: 0.8rem">Frankfurt cluster is live in staging. Ready for smoke test.</p></button></li>
+        <li class="border-bottom"><button type="button" class="w-100 text-start border-0 p-3 d-flex flex-column gap-1" style="background: transparent; color: var(--foreground); cursor: pointer"><div class="d-flex align-items-center justify-content-between gap-2 w-100"><span class="fw-medium small">Elena Voss</span><span class="fg-3" style="font-size: 0.75rem; font-variant-numeric: tabular-nums">Yesterday</span></div><p class="mb-0 small fw-medium text-truncate">Friday note draft #19</p><p class="mb-0 fg-3 text-truncate" style="font-size: 0.8rem">Three shipped items ready to edit before 16:00.</p></button></li>
+      </ul>
+    </section>
+    <main class="p-5 d-flex flex-column gap-4 min-w-0">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom pb-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="avatar"><span class="avatar-fallback">ML</span></span>
+          <div>
+            <h1 class="h5 mb-0">Sign-off on Q3 pricing copy</h1>
+            <p class="fg-3 small mb-0">Mei Lin · 10:14</p>
+          </div>
+        </div>
+        <span class="badge badge-outline">Review</span>
+      </div>
+      <p class="mb-0" style="max-width: 40rem; line-height: 1.65">Updated the annual discount line and removed the footnote. Let me know if anything else needs an edit before we publish to the workspace.</p>
+      <div class="d-flex gap-2 mt-auto border-top pt-3">
+        <button type="button" class="btn btn-solid theme-primary btn-sm">Approve</button>
+        <button type="button" class="btn btn-outline btn-sm">Reply</button>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

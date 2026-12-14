@@ -25,6 +25,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/charts/chart-01/page.tsx"
+    },
+    {
+      "path": "html/chart-01.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart.html"
     }
   ]
 }

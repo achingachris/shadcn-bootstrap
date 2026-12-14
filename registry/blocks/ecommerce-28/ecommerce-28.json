@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/account/orders/[id]/receipt/page.module.css"
+    },
+    {
+      "path": "html/ecommerce-28.html",
+      "type": "page",
+      "framework": "html",
+      "target": "receipt.html"
     }
   ]
 }

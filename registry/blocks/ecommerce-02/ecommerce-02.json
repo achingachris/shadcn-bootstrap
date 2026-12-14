@@ -31,6 +31,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/shop/cards/page.module.css"
+    },
+    {
+      "path": "html/ecommerce-02.html",
+      "type": "page",
+      "framework": "html",
+      "target": "product-cards.html"
     }
   ]
 }

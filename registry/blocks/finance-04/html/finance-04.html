@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Move money</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 24rem">
+    <header class="text-center">
+      <p class="fg-3 small mb-1">Transfer</p>
+      <h1 class="h3 mb-0" style="letter-spacing: -0.04em">Move money</h1>
+    </header>
+
+    <div class="tabs">
+      <div class="nav tabs-list tabs-list-line w-100" role="tablist">
+        <button type="button" class="nav-link active flex-grow-1" data-value="send" id="transfer-send-tab" data-bs-toggle="tab" data-bs-target="#transfer-send" role="tab" aria-controls="transfer-send" aria-selected="true">Send</button>
+        <button type="button" class="nav-link flex-grow-1" data-value="receive" id="transfer-receive-tab" data-bs-toggle="tab" data-bs-target="#transfer-receive" role="tab" aria-controls="transfer-receive" aria-selected="false" tabindex="-1">Receive</button>
+      </div>
+      <div class="tab-pane active pt-4" id="transfer-send" data-value="send" role="tabpanel" aria-labelledby="transfer-send-tab" tabindex="0">
+        <p class="visually-hidden">Send money to a contact</p>
+      </div>
+      <div class="tab-pane pt-4" id="transfer-receive" data-value="receive" role="tabpanel" aria-labelledby="transfer-receive-tab" tabindex="0">
+        <p class="visually-hidden">Request money from a contact</p>
+      </div>
+    </div>
+
+    <div class="text-center py-2">
+      <p class="fg-3 small mb-1" id="amount-label">Amount (USD)</p>
+      <p class="mb-0 fw-semibold" aria-labelledby="amount-label" style="font-size: clamp(2.5rem, 8vw, 3.25rem); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; line-height: 1">$0.00</p>
+    </div>
+
+    <div class="d-flex flex-column gap-2" role="listbox" aria-label="Recipient">
+      <button type="button" role="option" aria-selected="true" class="btn btn-outline d-flex align-items-center gap-3 text-start w-100" style="border-color: var(--foreground); background: color-mix(in oklch, var(--foreground) 4%, transparent)">
+        <span class="avatar avatar-sm"><span class="avatar-fallback">A</span></span>
+        <span class="flex-grow-1 min-w-0">
+          <span class="fw-medium d-block text-truncate">Ada Okonkwo</span>
+          <span class="fg-3 small">@ada</span>
+        </span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+      </button>
+      <button type="button" role="option" aria-selected="false" class="btn btn-outline d-flex align-items-center gap-3 text-start w-100">
+        <span class="avatar avatar-sm"><span class="avatar-fallback">N</span></span>
+        <span class="flex-grow-1 min-w-0">
+          <span class="fw-medium d-block text-truncate">Noah Kim</span>
+          <span class="fg-3 small">@noah</span>
+        </span>
+        
+      </button>
+      <button type="button" role="option" aria-selected="false" class="btn btn-outline d-flex align-items-center gap-3 text-start w-100">
+        <span class="avatar avatar-sm"><span class="avatar-fallback">P</span></span>
+        <span class="flex-grow-1 min-w-0">
+          <span class="fw-medium d-block text-truncate">Priya Nair</span>
+          <span class="fg-3 small">@priya</span>
+        </span>
+        
+      </button>
+    </div>
+
+    <div class="form-field" role="group">
+      <label class="form-label" for="transfer-note">Note</label>
+      <input class="form-control" id="transfer-note" placeholder="Optional message">
+    </div>
+
+    <div class="d-grid grid-cols-3 gap-2" role="group" aria-label="Amount keypad">
+      <button type="button" class="btn btn-outline justify-content-center" style="min-height: 3rem" aria-label="1">1</button>
+      <button type="button" class="btn btn-outline justify-content-center" style="min-height: 3rem" aria-label="2">2</button>
+      <button type="button" class="btn btn-outline justify-content-center" style="min-height: 3rem" aria-label="3">3</button>
+      <button type="button" class="btn btn-outline justify-content-center" style="min-height: 3rem" aria-label="4">4</button>
+      <button type="button" class="btn btn-outline justify-content-center" style="min-height: 3rem" aria-label="5">5</button>
+      <button type="button" class="btn btn-outline justify-content-center" style="min-height: 3rem" aria-label="6">6</button>
+      <button type="button" class="btn btn-outline justify-content-center" style="min-height: 3rem" aria-label="7">7</button>
+      <button type="button" class="btn btn-outline justify-content-center" style="min-height: 3rem" aria-label="8">8</button>
+      <button type="button" class="btn btn-outline justify-content-center" style="min-height: 3rem" aria-label="9">9</button>
+      <button type="button" class="btn btn-outline justify-content-center" style="min-height: 3rem" aria-label="Decimal">.</button>
+      <button type="button" class="btn btn-outline justify-content-center" style="min-height: 3rem" aria-label="0">0</button>
+      <button type="button" class="btn btn-outline justify-content-center" style="min-height: 3rem" aria-label="Delete"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/></svg></button>
+    </div>
+
+    <button type="button" class="btn btn-solid theme-primary btn-lg w-100" disabled>Send $0.00 to Ada Okonkwo</button>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

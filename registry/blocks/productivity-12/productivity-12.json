@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/productivity/cms/page.tsx"
+    },
+    {
+      "path": "html/productivity-12.html",
+      "type": "page",
+      "framework": "html",
+      "target": "cms.html"
     }
   ]
 }

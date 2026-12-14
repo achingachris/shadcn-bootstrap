@@ -20,6 +20,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/page.tsx"
+    },
+    {
+      "path": "html/marketing-32.html",
+      "type": "page",
+      "framework": "html",
+      "target": "app.html"
     }
   ]
 }

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Badge and tag list</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-5" style="max-width: 52rem">
+    <header>
+      <p class="fg-3 small mb-1">Taxonomy</p>
+      <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Badge and tag list</h1>
+    </header>
+    <section class="border p-4 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+      <h2 class="h6 mb-0">Editable tags</h2>
+      <div class="d-flex flex-wrap gap-2">
+        <span class="chip chip-outline">bootstrap-6<button type="button" class="chip-dismiss" aria-label="Remove bootstrap-6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span>
+        <span class="chip chip-outline">tokens<button type="button" class="chip-dismiss" aria-label="Remove tokens"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span>
+        <span class="chip chip-outline">a11y<button type="button" class="chip-dismiss" aria-label="Remove a11y"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span>
+        <span class="chip chip-outline">rtl<button type="button" class="chip-dismiss" aria-label="Remove rtl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span>
+        <span class="chip chip-outline">dark-mode<button type="button" class="chip-dismiss" aria-label="Remove dark-mode"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span>
+        <span class="chip chip-outline">registry<button type="button" class="chip-dismiss" aria-label="Remove registry"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span>
+      </div>
+      <form class="d-flex flex-wrap gap-2 pt-2">
+        <input class="form-control" placeholder="Add tag..." aria-label="New tag" style="max-width: 14rem">
+        <button type="submit" class="btn btn-outline btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Add tag</button>
+      </form>
+    </section>
+    <section class="border p-4 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+      <h2 class="h6 mb-0">Status badges</h2>
+      <div class="d-flex flex-wrap gap-2">
+        <span class="badge">Production</span>
+        <span class="badge theme-secondary">Verified</span>
+        <span class="badge badge-outline">Scheduled</span>
+        <span class="badge theme-danger">Degraded</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -21,6 +21,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/timeline/page.tsx"
+    },
+    {
+      "path": "html/data-14.html",
+      "type": "page",
+      "framework": "html",
+      "target": "timeline.html"
     }
   ]
 }

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sticky header and virtualized table</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width:68rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-2">
+      <div>
+        <p class="fg-3 small mb-1">High-volume stream</p>
+        <h1 class="h2 mb-0" style="letter-spacing:-0.04em">Sticky header and virtualized table</h1>
+      </div>
+      <span class="fg-3 small font-monospace">Rendering rows 1 to 17 of 1,000</span>
+    </header>
+    <div class="border overflow-auto" style="height:404px;border-radius:var(--radius)" tabindex="0" aria-label="Virtualized request log table">
+      <table class="table mb-0">
+        <thead style="position:sticky;top:0;z-index:1;background:var(--background)">
+          <tr>
+            <th scope="col">Event ID</th>
+            <th scope="col">Endpoint</th>
+            <th scope="col">Region</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="text-end">Latency</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-10000</td>
+            <td class="font-monospace small">/v2/events</td>
+            <td class="font-monospace small fg-3">us-east-1</td>
+            <td><span class="badge theme-danger">502 Bad Gateway</span></td>
+            <td class="text-end font-monospace small">24 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9999</td>
+            <td class="font-monospace small">/v2/invoices</td>
+            <td class="font-monospace small fg-3">eu-west-1</td>
+            <td><span class="badge badge-outline">201 Created</span></td>
+            <td class="text-end font-monospace small">61 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9998</td>
+            <td class="font-monospace small">/v2/users/sync</td>
+            <td class="font-monospace small fg-3">us-east-1</td>
+            <td><span class="badge badge-outline">204 No Content</span></td>
+            <td class="text-end font-monospace small">98 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9997</td>
+            <td class="font-monospace small">/v2/webhooks/deliver</td>
+            <td class="font-monospace small fg-3">eu-west-1</td>
+            <td><span class="badge badge-outline">200 OK</span></td>
+            <td class="text-end font-monospace small">135 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9996</td>
+            <td class="font-monospace small">/v2/tokens/verify</td>
+            <td class="font-monospace small fg-3">us-east-1</td>
+            <td><span class="badge badge-outline">201 Created</span></td>
+            <td class="text-end font-monospace small">172 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9995</td>
+            <td class="font-monospace small">/v2/events</td>
+            <td class="font-monospace small fg-3">eu-west-1</td>
+            <td><span class="badge badge-outline">204 No Content</span></td>
+            <td class="text-end font-monospace small">209 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9994</td>
+            <td class="font-monospace small">/v2/invoices</td>
+            <td class="font-monospace small fg-3">us-east-1</td>
+            <td><span class="badge badge-outline">200 OK</span></td>
+            <td class="text-end font-monospace small">36 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9993</td>
+            <td class="font-monospace small">/v2/users/sync</td>
+            <td class="font-monospace small fg-3">eu-west-1</td>
+            <td><span class="badge badge-outline">201 Created</span></td>
+            <td class="text-end font-monospace small">73 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9992</td>
+            <td class="font-monospace small">/v2/webhooks/deliver</td>
+            <td class="font-monospace small fg-3">us-east-1</td>
+            <td><span class="badge badge-outline">204 No Content</span></td>
+            <td class="text-end font-monospace small">110 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9991</td>
+            <td class="font-monospace small">/v2/tokens/verify</td>
+            <td class="font-monospace small fg-3">eu-west-1</td>
+            <td><span class="badge badge-outline">200 OK</span></td>
+            <td class="text-end font-monospace small">147 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9990</td>
+            <td class="font-monospace small">/v2/events</td>
+            <td class="font-monospace small fg-3">us-east-1</td>
+            <td><span class="badge badge-outline">201 Created</span></td>
+            <td class="text-end font-monospace small">184 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9989</td>
+            <td class="font-monospace small">/v2/invoices</td>
+            <td class="font-monospace small fg-3">eu-west-1</td>
+            <td><span class="badge">429 Throttled</span></td>
+            <td class="text-end font-monospace small">221 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9988</td>
+            <td class="font-monospace small">/v2/users/sync</td>
+            <td class="font-monospace small fg-3">us-east-1</td>
+            <td><span class="badge badge-outline">200 OK</span></td>
+            <td class="text-end font-monospace small">48 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9987</td>
+            <td class="font-monospace small">/v2/webhooks/deliver</td>
+            <td class="font-monospace small fg-3">eu-west-1</td>
+            <td><span class="badge badge-outline">201 Created</span></td>
+            <td class="text-end font-monospace small">85 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9986</td>
+            <td class="font-monospace small">/v2/tokens/verify</td>
+            <td class="font-monospace small fg-3">us-east-1</td>
+            <td><span class="badge badge-outline">204 No Content</span></td>
+            <td class="text-end font-monospace small">122 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9985</td>
+            <td class="font-monospace small">/v2/events</td>
+            <td class="font-monospace small fg-3">eu-west-1</td>
+            <td><span class="badge badge-outline">200 OK</span></td>
+            <td class="text-end font-monospace small">159 ms</td>
+          </tr>
+          <tr style="height:40px">
+            <td class="font-monospace small fw-medium">EVT-9984</td>
+            <td class="font-monospace small">/v2/invoices</td>
+            <td class="font-monospace small fg-3">us-east-1</td>
+            <td><span class="badge badge-outline">201 Created</span></td>
+            <td class="text-end font-monospace small">196 ms</td>
+          </tr>
+          <tr aria-hidden="true">
+            <td colSpan="5" style="height:39320px;padding:0;border:0"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

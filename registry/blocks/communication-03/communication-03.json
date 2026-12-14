@@ -31,6 +31,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/communication/presence/page.module.css"
+    },
+    {
+      "path": "html/communication-03.html",
+      "type": "page",
+      "framework": "html",
+      "target": "presence.html"
     }
   ]
 }

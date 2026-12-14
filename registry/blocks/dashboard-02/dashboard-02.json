@@ -25,6 +25,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/dashboard/analytics/page.tsx"
+    },
+    {
+      "path": "html/dashboard-02.html",
+      "type": "page",
+      "framework": "html",
+      "target": "analytics.html"
     }
   ]
 }

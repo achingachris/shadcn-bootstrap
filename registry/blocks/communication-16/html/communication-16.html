@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .sb-cover { height: 10rem; background: var(--foreground); border-radius: var(--radius) var(--radius) 0 0; }
+    .sb-avatar-wrap { margin-top: -2.5rem; }
+  </style>
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto" style="max-width: 48rem">
+    <section class="border overflow-hidden" style="border-radius: var(--radius)">
+      <div class="sb-cover" aria-hidden="true"></div>
+      <div class="px-4 pb-4">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 sb-avatar-wrap">
+          <span class="avatar" style="width: 5rem; height: 5rem; border: 3px solid var(--background)"><span class="avatar-fallback" style="font-size: 1.5rem">EV</span></span>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline btn-sm">Message</button>
+            <button type="button" class="btn btn-solid theme-primary btn-sm">Follow</button>
+          </div>
+        </div>
+        <h1 class="h3 mt-3 mb-1" style="letter-spacing: -0.03em">Elena Voss</h1>
+        <p class="fg-3 mb-3">@elena · Designs the quiet parts</p>
+        <div class="row g-3 text-center">
+          <div class="col-4"><p class="h5 mb-0" style="font-variant-numeric: tabular-nums">128</p><p class="fg-3 small mb-0">Posts</p></div>
+          <div class="col-4"><p class="h5 mb-0" style="font-variant-numeric: tabular-nums">2.4k</p><p class="fg-3 small mb-0">Followers</p></div>
+          <div class="col-4"><p class="h5 mb-0" style="font-variant-numeric: tabular-nums">310</p><p class="fg-3 small mb-0">Following</p></div>
+        </div>
+      </div>
+      <div class="separator" role="none"></div>
+      <div class="p-4">
+        <div class="tabs">
+          <div class="nav tabs-list" role="tablist">
+            <button type="button" class="nav-link active" data-bs-toggle="tab" data-bs-target="#profile-posts" role="tab" aria-controls="profile-posts" aria-selected="true">Posts</button>
+            <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-about" role="tab" aria-controls="profile-about" aria-selected="false" tabindex="-1">About</button>
+            <button type="button" class="nav-link" data-bs-toggle="tab" data-bs-target="#profile-media" role="tab" aria-controls="profile-media" aria-selected="false" tabindex="-1">Media</button>
+          </div>
+          <div class="tab-pane active mt-3" id="profile-posts" role="tabpanel" tabindex="0">
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
+              <li class="border-top pt-3">Shipped the forum thread list with tag filters.</li>
+              <li class="border-top pt-3">Notes from the EU region selector smoke test.</li>
+              <li class="border-top pt-3">Cover variants narrowed to the monochrome lockup.</li>
+            </ul>
+          </div>
+          <div class="tab-pane mt-3" id="profile-about" role="tabpanel" tabindex="0" hidden>
+            <dl class="mb-0">
+              <div class="d-flex justify-content-between gap-3 border-top py-2"><dt class="fg-3 mb-0">Role</dt><dd class="mb-0 fw-medium">Product design</dd></div>
+              <div class="d-flex justify-content-between gap-3 border-top py-2"><dt class="fg-3 mb-0">Location</dt><dd class="mb-0 fw-medium">Nairobi</dd></div>
+              <div class="d-flex justify-content-between gap-3 border-top py-2"><dt class="fg-3 mb-0">Joined</dt><dd class="mb-0 fw-medium">March 2024</dd></div>
+            </dl>
+          </div>
+          <div class="tab-pane mt-3" id="profile-media" role="tabpanel" tabindex="0" hidden>
+            <div class="row g-2">
+              <div class="col-4"><img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="img-fluid w-100 border" style="aspect-ratio: 1; object-fit: cover; border-radius: var(--radius)"></div>
+              <div class="col-4"><img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="img-fluid w-100 border" style="aspect-ratio: 1; object-fit: cover; border-radius: var(--radius)"></div>
+              <div class="col-4"><img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="img-fluid w-100 border" style="aspect-ratio: 1; object-fit: cover; border-radius: var(--radius)"></div>
+              <div class="col-4"><img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="img-fluid w-100 border" style="aspect-ratio: 1; object-fit: cover; border-radius: var(--radius)"></div>
+              <div class="col-4"><img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="img-fluid w-100 border" style="aspect-ratio: 1; object-fit: cover; border-radius: var(--radius)"></div>
+              <div class="col-4"><img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="img-fluid w-100 border" style="aspect-ratio: 1; object-fit: cover; border-radius: var(--radius)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-5" style="max-width: 54rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <p class="fg-3 small mb-1">Release log</p>
+        <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Timeline</h1>
+      </div>
+      <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter timeline">
+        <button type="button" class="chip chip-outline" aria-pressed="true">All</button>
+        <button type="button" class="chip chip-outline" aria-pressed="false">Release</button>
+        <button type="button" class="chip chip-outline" aria-pressed="false">Incident</button>
+        <button type="button" class="chip chip-outline" aria-pressed="false">Security</button>
+      </div>
+    </header>
+    <ol class="list-unstyled mb-0 position-relative" style="border-inline-start: 1px solid var(--border); padding-inline-start: 1.5rem">
+      <li class="pb-5 position-relative">
+        <span aria-hidden="true" style="position: absolute; inset-inline-start: -1.8125rem; top: 0.35rem; width: 0.625rem; height: 0.625rem; border-radius: 9999px; background: var(--foreground)"></span>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+          <span class="fg-3 small font-monospace">May 2 · 14:15</span>
+          <span class="badge badge-outline">Release</span>
+        </div>
+        <h2 class="h6 mb-1">v2.18.0 promoted to production</h2>
+        <p class="fg-3 small mb-0">Rolled out across us-east, eu-west, and ap-south with zero failed health checks.</p>
+      </li>
+      <li class="pb-5 position-relative">
+        <span aria-hidden="true" style="position: absolute; inset-inline-start: -1.8125rem; top: 0.35rem; width: 0.625rem; height: 0.625rem; border-radius: 9999px; background: var(--foreground)"></span>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+          <span class="fg-3 small font-monospace">May 2 · 11:40</span>
+          <span class="badge theme-danger">Incident</span>
+        </div>
+        <h2 class="h6 mb-1">Webhook queue latency spike resolved</h2>
+        <p class="fg-3 small mb-0">Scaled Frankfurt consumer pool from 8 to 14 workers.</p>
+      </li>
+      <li class="pb-5 position-relative">
+        <span aria-hidden="true" style="position: absolute; inset-inline-start: -1.8125rem; top: 0.35rem; width: 0.625rem; height: 0.625rem; border-radius: 9999px; background: var(--foreground)"></span>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+          <span class="fg-3 small font-monospace">May 1 · 17:05</span>
+          <span class="badge badge-outline">Security</span>
+        </div>
+        <h2 class="h6 mb-1">Quarterly SOC 2 access review completed</h2>
+        <p class="fg-3 small mb-0">100% of production IAM roles attested and logged.</p>
+      </li>
+      <li class="pb-5 position-relative">
+        <span aria-hidden="true" style="position: absolute; inset-inline-start: -1.8125rem; top: 0.35rem; width: 0.625rem; height: 0.625rem; border-radius: 9999px; background: var(--foreground)"></span>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+          <span class="fg-3 small font-monospace">Apr 29 · 09:30</span>
+          <span class="badge badge-outline">Release</span>
+        </div>
+        <h2 class="h6 mb-1">Bootstrap 6 alpha.2 token bridge shipped</h2>
+        <p class="fg-3 small mb-0">Updated radius utilities and color-mix surface tokens.</p>
+      </li>
+    </ol>
+  </main>
+</body>
+</html>

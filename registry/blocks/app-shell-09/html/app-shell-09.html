@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Master detail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .wrap {
+      display: grid;
+      grid-template-columns: 21rem 1fr;
+      min-height: 100vh;
+      background: var(--background);
+    }
+    .master { border-inline-end: 1px solid var(--border); }
+    .detail { padding: 1.75rem 2rem; min-width: 0; }
+    @media (max-width: 767.98px) {
+      .wrap { grid-template-columns: 1fr; }
+      .master { border-inline-end: 0; }
+      .detail { display: none; }
+      .wrap[data-detail="true"] .master { display: none; }
+      .wrap[data-detail="true"] .detail { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" data-detail="true">
+    <aside class="master" aria-label="Incident list">
+      <div class="p-3 border-bottom d-flex flex-column gap-2">
+        <div class="d-flex align-items-center justify-content-between">
+          <h1 class="h5 mb-0">Incidents</h1>
+          <span class="fg-3 small" style="font-variant-numeric: tabular-nums">4</span>
+        </div>
+        <div class="d-flex align-items-center gap-2 border px-2" style="border-radius: var(--radius)">
+          <svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          <input class="form-control border-0 shadow-none form-control-sm px-0" aria-label="Filter incidents" placeholder="Filter by ID or title">
+        </div>
+      </div>
+      <ul class="list-unstyled mb-0">
+        <li class="border-bottom"><button type="button" class="w-100 text-start border-0 p-3 d-flex flex-column gap-1" style="background: var(--muted); color: var(--foreground); cursor: pointer"><div class="d-flex align-items-center justify-content-between gap-2 w-100"><span class="font-monospace small fg-3">INC-204</span><span class="badge theme-danger">High</span></div><p class="mb-0 small fw-medium">Webhook retry delay on eu-west</p><p class="mb-0 fg-3" style="font-size: 0.75rem">Samir Rahman · 8m ago</p></button></li>
+        <li class="border-bottom"><button type="button" class="w-100 text-start border-0 p-3 d-flex flex-column gap-1" style="background: transparent; color: var(--foreground); cursor: pointer"><div class="d-flex align-items-center justify-content-between gap-2 w-100"><span class="font-monospace small fg-3">INC-203</span><span class="badge badge-outline">Medium</span></div><p class="mb-0 small fw-medium">PDF export font fallback for Arabic</p><p class="mb-0 fg-3" style="font-size: 0.75rem">Mei Lin · 2h ago</p></button></li>
+        <li class="border-bottom"><button type="button" class="w-100 text-start border-0 p-3 d-flex flex-column gap-1" style="background: transparent; color: var(--foreground); cursor: pointer"><div class="d-flex align-items-center justify-content-between gap-2 w-100"><span class="font-monospace small fg-3">INC-202</span><span class="badge theme-danger">High</span></div><p class="mb-0 small fw-medium">SSO callback redirect loop on Safari</p><p class="mb-0 fg-3" style="font-size: 0.75rem">Jordan Kim · Yesterday</p></button></li>
+        <li class="border-bottom"><button type="button" class="w-100 text-start border-0 p-3 d-flex flex-column gap-1" style="background: transparent; color: var(--foreground); cursor: pointer"><div class="d-flex align-items-center justify-content-between gap-2 w-100"><span class="font-monospace small fg-3">INC-201</span><span class="badge badge-outline">Low</span></div><p class="mb-0 small fw-medium">CSV import skipped trailing blank column</p><p class="mb-0 fg-3" style="font-size: 0.75rem">Amina Okonkwo · 3d ago</p></button></li>
+      </ul>
+    </aside>
+    <main class="detail">
+      <div class="md:d-none mb-3">
+        <button type="button" class="btn btn-text btn-sm px-0"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg> Back to list</button>
+      </div>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom pb-3 mb-4">
+        <div class="d-flex align-items-center gap-2">
+          <span class="font-monospace small fg-3">INC-204</span>
+          <span class="badge theme-danger">High severity</span>
+        </div>
+        <span class="fg-3 small">Updated 8m ago</span>
+      </div>
+      <h2 class="h3 mb-3" style="letter-spacing: -0.03em">Webhook retry delay on eu-west</h2>
+      <p class="mb-4" style="max-width: 42rem; line-height: 1.65">Elevated p99 delivery latency for outgoing webhooks in Frankfurt. Queue depth is draining after scaling workers from 6 to 10.</p>
+      <dl class="d-grid grid-cols-1 sm:grid-cols-2 gap-3 border-top pt-4 mb-0 small" style="max-width: 30rem">
+        <div><dt class="fg-3 fw-normal">Incident owner</dt><dd class="mb-0 fw-medium">Samir Rahman</dd></div>
+        <div><dt class="fg-3 fw-normal">Status</dt><dd class="mb-0 fw-medium">Monitoring fix</dd></div>
+      </dl>
+    </main>
+  </div>
+</body>
+</html>

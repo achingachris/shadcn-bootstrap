@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Header</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <section class="d-flex min-vh-100 align-items-center px-7 py-11">
+    <div class="row g-7 align-items-center w-100">
+      <div class="col-12 lg:col-6">
+        <div class="d-flex flex-column gap-4" style="max-width: 32rem">
+          <h1 class="mb-0" style="font-size: clamp(2.25rem, 4vw, 3.5rem); letter-spacing: -0.035em; line-height: 1.08; font-weight: 600">A short letter, once a month</h1>
+          <p class="fg-3 mb-0" style="font-size: 1.0625rem; line-height: 1.6">The form is the second column. Ask for one thing, and say what the person gets back.</p>
+        </div>
+      </div>
+      <div class="col-12 lg:col-5">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Send me the letter</div>
+            <div class="card-description">One email a month. No product pitches, and you can leave any time.</div>
+          </div>
+          <div class="card-body">
+            <form>
+              <div class="field-group">
+                <div class="form-field" role="group">
+                  <label class="form-label" for="letter-email">Email</label>
+                  <input class="form-control" id="letter-email" type="email" placeholder="amina@acme.com" autocomplete="email" required>
+                </div>
+                <div class="form-field" role="group">
+                  <button class="btn btn-solid theme-primary" type="submit">Send it to me</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -23,6 +23,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/action-list/page.tsx"
+    },
+    {
+      "path": "html/data-09.html",
+      "type": "page",
+      "framework": "html",
+      "target": "action-list.html"
     }
   ]
 }

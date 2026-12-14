@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 74rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div><p class="fg-3 small mb-1">Analytics</p><h1 class="h2 mb-0" style="letter-spacing: -0.04em">Report builder</h1></div>
+      <button type="button" class="btn btn-solid theme-primary btn-sm"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg> Run preview</button>
+    </header>
+    <div class="row g-4">
+      <div class="md:col-4 d-flex flex-column gap-4">
+        <section class="border p-4 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+          <h2 class="h6 mb-0">Dimensions</h2>
+          <label class="d-flex align-items-center gap-2 small" style="cursor: pointer"><input class="check" type="checkbox" checked> Project</label>
+          <label class="d-flex align-items-center gap-2 small" style="cursor: pointer"><input class="check" type="checkbox" checked> Owner</label>
+          <label class="d-flex align-items-center gap-2 small" style="cursor: pointer"><input class="check" type="checkbox"> Week</label>
+        </section>
+        <section class="border p-4 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+          <h2 class="h6 mb-0">Measures</h2>
+          <label class="d-flex align-items-center gap-2 small" style="cursor: pointer"><input class="check" type="checkbox" checked> Hours</label>
+          <label class="d-flex align-items-center gap-2 small" style="cursor: pointer"><input class="check" type="checkbox" checked> Tasks closed</label>
+          <label class="d-flex align-items-center gap-2 small" style="cursor: pointer"><input class="check" type="checkbox"> Incidents</label>
+        </section>
+      </div>
+      <div class="md:col-8">
+        <div class="border overflow-x-auto" style="border-radius: var(--radius)">
+          <div class="px-4 py-3 border-bottom d-flex align-items-center justify-content-between gap-2"><h2 class="h6 mb-0">Preview</h2><span class="badge badge-outline">5 rows</span></div>
+          <div class="table-container">
+            <table class="table mb-0">
+              <thead><tr><th>Project</th><th>Owner</th><th class="text-end">Hours</th><th class="text-end">Tasks closed</th></tr></thead>
+              <tbody>
+                <tr><td>Blocks catalog</td><td>Amara</td><td class="text-end font-monospace small">38</td><td class="text-end font-monospace small">12</td></tr>
+                <tr><td>Blocks catalog</td><td>Noah</td><td class="text-end font-monospace small">22</td><td class="text-end font-monospace small">7</td></tr>
+                <tr><td>Theme generator</td><td>Noah</td><td class="text-end font-monospace small">18</td><td class="text-end font-monospace small">4</td></tr>
+                <tr><td>Docs coverage</td><td>Priya</td><td class="text-end font-monospace small">30</td><td class="text-end font-monospace small">9</td></tr>
+                <tr><td>CLI scaffolding</td><td>Claire</td><td class="text-end font-monospace small">16</td><td class="text-end font-monospace small">3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

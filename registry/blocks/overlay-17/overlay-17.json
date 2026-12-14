@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/overlays/progress/page.module.css"
+    },
+    {
+      "path": "html/overlay-17.html",
+      "type": "page",
+      "framework": "html",
+      "target": "overlay.html"
     }
   ]
 }

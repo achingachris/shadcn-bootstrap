@@ -25,6 +25,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/qa/page.tsx"
+    },
+    {
+      "path": "html/communication-11.html",
+      "type": "page",
+      "framework": "html",
+      "target": "qa.html"
     }
   ]
 }

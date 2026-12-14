@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 d-flex align-items-center justify-content-center p-7 md:p-11">
+    <div class="w-100" style="max-width: 60rem">
+      <header class="d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom pb-3 mb-5">
+        <span class="fw-semibold">Acme</span>
+        <span class="fg-3 small">Create workspace</span>
+      </header>
+
+      <div class="row g-6 align-items-start">
+        <div class="col-12 lg:col-6">
+          <form class="d-flex flex-column gap-4">
+            <div>
+              <h1 class="h2 mb-2" style="letter-spacing: -0.04em">Create your workspace</h1>
+              <p class="fg-3 mb-0">
+                Workspaces hold projects, members, and billing. You can add more later.
+              </p>
+            </div>
+
+            <div class="field-group">
+              <div class="form-field" role="group">
+                <label class="form-label" for="ws-name">Workspace name</label>
+                <input class="form-control" id="ws-name" required value="Northwind">
+              </div>
+
+              <div class="form-field" role="group">
+                <label class="form-label" for="ws-slug">Workspace URL</label>
+                <div class="input-group">
+                  <span class="input-group-text">acme.app/</span>
+                  <input class="form-control" id="ws-slug" required value="northwind">
+                </div>
+                <p class="form-text">Lowercase letters, numbers, and hyphens only.</p>
+              </div>
+
+              <div class="form-field" role="group">
+                <label class="form-label" for="ws-region">Data residency region</label>
+                <select class="form-control" id="ws-region">
+                  <option value="eu-west" selected>Europe (Frankfurt)</option>
+                  <option value="af-east">Africa (Nairobi)</option>
+                  <option value="us-east">United States (Virginia)</option>
+                </select>
+              </div>
+
+              <fieldset class="field-set">
+                <legend class="field-legend field-legend-label" id="ws-size-label">Team size</legend>
+                <div class="radio-group d-grid grid-cols-1 sm:grid-cols-2 gap-2" role="radiogroup" aria-labelledby="ws-size-label">
+                  <label for="size-1-5" class="d-flex align-items-center gap-2 border p-3 mb-0 small" style="border-radius: var(--radius); cursor: pointer">
+                    <input type="radio" class="radio" name="ws-size" value="1-5" id="size-1-5">
+                    <span>Just a few (1 to 5)</span>
+                  </label>
+                  <label for="size-6-25" class="d-flex align-items-center gap-2 border p-3 mb-0 small" style="border-radius: var(--radius); cursor: pointer; border-color: var(--foreground)">
+                    <input type="radio" class="radio" name="ws-size" value="6-25" id="size-6-25" checked>
+                    <span>Growing team (6 to 25)</span>
+                  </label>
+                  <label for="size-26-100" class="d-flex align-items-center gap-2 border p-3 mb-0 small" style="border-radius: var(--radius); cursor: pointer">
+                    <input type="radio" class="radio" name="ws-size" value="26-100" id="size-26-100">
+                    <span>Multiple squads (26 to 100)</span>
+                  </label>
+                  <label for="size-100" class="d-flex align-items-center gap-2 border p-3 mb-0 small" style="border-radius: var(--radius); cursor: pointer">
+                    <input type="radio" class="radio" name="ws-size" value="100+" id="size-100">
+                    <span>Organization (100+)</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <button type="submit" class="btn btn-solid theme-primary align-self-start">
+              Create workspace
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <div class="col-12 lg:col-6">
+          <aside class="bg-1 border p-5 md:p-6 d-flex flex-column gap-4" style="border-radius: calc(var(--radius) + 6px)" aria-label="Workspace preview">
+            <div class="d-flex align-items-center justify-content-between gap-2 border-bottom pb-3">
+              <span class="fg-3 small font-monospace text-truncate">https://acme.app/northwind</span>
+              <span class="badge badge-outline">eu-west</span>
+            </div>
+
+            <div class="bg-body border p-4 d-flex flex-column gap-4" style="border-radius: var(--radius)">
+              <div class="d-flex align-items-center gap-3">
+                <span class="d-inline-flex align-items-center justify-content-center fw-semibold flex-shrink-0" style="width: 2.75rem; height: 2.75rem; border-radius: var(--radius); background: var(--foreground); color: var(--background)">
+                  N
+                </span>
+                <div class="min-w-0">
+                  <p class="mb-0 fw-semibold text-truncate">Northwind</p>
+                  <p class="fg-3 small mb-0">6-25 seats · Free trial</p>
+                </div>
+              </div>
+
+              <dl class="d-flex flex-column gap-2 border-top pt-3 mb-0 small">
+                <div class="d-flex justify-content-between gap-2">
+                  <dt class="fg-3 fw-normal">Default role</dt>
+                  <dd class="mb-0">Editor</dd>
+                </div>
+                <div class="d-flex justify-content-between gap-2">
+                  <dt class="fg-3 fw-normal">Residency</dt>
+                  <dd class="mb-0 d-inline-flex align-items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                    eu-west
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

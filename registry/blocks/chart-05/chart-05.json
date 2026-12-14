@@ -28,6 +28,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/charts/chart-05/page.module.css"
+    },
+    {
+      "path": "html/chart-05.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart.html"
     }
   ]
 }

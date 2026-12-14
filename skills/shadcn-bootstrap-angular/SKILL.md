@@ -1,12 +1,12 @@
 ---
 name: shadcn-bootstrap-angular
-description: Set up shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6, in an Angular app. Covers installing Bootstrap 6 and shadcn-bootstrap, listing the CSS in angular.json styles in order, loading Bootstrap's ESM JavaScript in afterNextRender (safe with server-side rendering), copying standalone components and directives into src/app/ui/, using sb-prefixed directives on native elements (<button sbButton>, <input sbInput>) and elements for composites (<sb-card>, <sb-switch>), forms, and a dark mode toggle. Use when adding shadcn-bootstrap or Bootstrap 6 to an Angular project, using shadcn-style components in Angular templates, wiring Bootstrap's JS into Angular or Angular SSR, or when data-bs-toggle does nothing in an Angular app.
+description: Set up shadcn-bootstrap in an Angular app. Covers installing Bootstrap 6 and shadcn-bootstrap, listing the CSS in angular.json styles in order, loading Bootstrap's ESM JavaScript in afterNextRender (safe with server-side rendering), copying standalone components and directives into src/app/ui/, using sb-prefixed directives on native elements (<button sbButton>, <input sbInput>) and elements for composites (<sb-card>, <sb-switch>), forms, and a dark mode toggle. Use when adding shadcn-bootstrap or Bootstrap 6 to an Angular project, using shadcn-style components in Angular templates, wiring Bootstrap's JS into Angular or Angular SSR, or when data-bs-toggle does nothing in an Angular app.
 guide: /docs/frameworks/angular/
 ---
 
 # shadcn-bootstrap with Angular
 
-shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6. In Angular it follows Angular conventions (as spartan/ui does): native elements get an attribute directive, `<button sbButton variant="outline">` and `<input sbInput>`, so forms and accessibility work as usual; composite parts are elements, `<sb-card>`, `<sb-card-header>`, `<sb-switch>`. Everything is standalone with signal inputs, renders Bootstrap 6 classes, and is styled by shadcn-bootstrap's CSS. Bootstrap's JavaScript supplies behavior through `data-bs-*` attributes.
+shadcn-bootstrap targets Bootstrap 6. In Angular it follows Angular conventions (as spartan/ui does): native elements get an attribute directive, `<button sbButton variant="outline">` and `<input sbInput>`, so forms and accessibility work as usual; composite parts are elements, `<sb-card>`, `<sb-card-header>`, `<sb-switch>`. Everything is standalone with signal inputs, renders Bootstrap 6 classes, and is styled by shadcn-bootstrap's CSS. Bootstrap's JavaScript supplies behavior through `data-bs-*` attributes.
 
 The components are written for current Angular (standalone by default, signal `input()` and `model()`, `@if` control flow, `afterNextRender`); the repository type-checks them against Angular 20.
 
@@ -38,7 +38,7 @@ Angular components don't use `cn` or the `@/` alias, so there is no `lib/utils.t
 
 ## Step 2: Add the CSS to angular.json
 
-List Bootstrap first, then shadcn-bootstrap, in the build target's `styles` (`projects.<app>.architect.build.options.styles`):
+List Bootstrap first, then shadcn-bootstrap in the build target's `styles` (`projects.<app>.architect.build.options.styles`):
 
 ```json
 "styles": [

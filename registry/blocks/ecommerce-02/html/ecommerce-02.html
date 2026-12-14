@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product card patterns</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .hover-swap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hover-swap img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      transition: opacity 200ms ease;
+    }
+
+    .hover-swap .hover-primary,
+    .hover-swap .hover-alt {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hover-swap .hover-alt {
+      opacity: 0;
+    }
+
+    .hover-swap:hover .hover-primary,
+    .hover-swap:focus-within .hover-primary {
+      opacity: 0;
+    }
+
+    .hover-swap:hover .hover-alt,
+    .hover-swap:focus-within .hover-alt {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hover-swap img {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-5" style="max-width: 64rem">
+    <header class="border-bottom pb-4">
+      <p class="fg-3 small mb-1">Components</p>
+      <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Product card patterns</h1>
+    </header>
+
+    <div class="row row-cols-1 md:row-cols-3 g-5">
+      <div class="col">
+        <p class="fg-3 small mb-2">Simple</p>
+        <article class="d-flex flex-column gap-3">
+          <a href="#" class="ratio-1x1 position-relative overflow-hidden d-block border bg-2 text-decoration-none">
+            <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+          </a>
+          <div>
+            <a href="#" class="fw-medium text-decoration-none d-block" style="color: inherit">Cotton tee</a>
+            <p class="mb-0 mt-1" style="font-variant-numeric: tabular-nums">$32</p>
+          </div>
+          <a href="#" class="btn btn-outline btn-sm align-self-start">View</a>
+        </article>
+      </div>
+
+      <div class="col">
+        <p class="fg-3 small mb-2">Quick view</p>
+        <article class="d-flex flex-column gap-3">
+          <a href="#" class="ratio-1x1 position-relative overflow-hidden d-block border bg-2 text-decoration-none">
+            <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+          </a>
+          <div>
+            <a href="#" class="fw-medium text-decoration-none d-block" style="color: inherit">Denim jacket</a>
+            <p class="mb-0 mt-1" style="font-variant-numeric: tabular-nums">$148</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm align-self-start" data-bs-toggle="dialog" data-bs-target="#quick-view-demo" aria-haspopup="dialog" aria-controls="quick-view-demo">Quick view</button>
+          <dialog class="dialog" id="quick-view-demo" aria-labelledby="quick-view-demo-title" aria-describedby="quick-view-demo-description">
+            <div class="dialog-header">
+              <h2 class="dialog-title" id="quick-view-demo-title">Denim jacket</h2>
+              <p class="dialog-description" id="quick-view-demo-description">A short look at fit and fabric before you open the full page.</p>
+            </div>
+            <div class="ratio-4x3 position-relative overflow-hidden d-block border mb-3">
+              <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+            </div>
+            <p class="mb-0" style="font-variant-numeric: tabular-nums">$148</p>
+            <div class="dialog-footer">
+              <button type="button" class="btn btn-outline" data-bs-dismiss="dialog">Close</button>
+              <button type="button" class="btn btn-solid theme-primary">Add to cart</button>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+          </dialog>
+        </article>
+      </div>
+
+      <div class="col">
+        <p class="fg-3 small mb-2">Hover image</p>
+        <article class="d-flex flex-column gap-3">
+          <a href="#" class="ratio-1x1 position-relative overflow-hidden d-block border hover-swap" aria-label="Wool scarf, alternate view on hover">
+            <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="img-fluid hover-primary">
+            <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="img-fluid hover-alt" style="filter: invert(0.08)">
+          </a>
+          <div>
+            <a href="#" class="fw-medium text-decoration-none d-block" style="color: inherit">Wool scarf</a>
+            <p class="mb-0 mt-1" style="font-variant-numeric: tabular-nums">$64</p>
+          </div>
+          <a href="#" class="btn btn-outline btn-sm align-self-start">View</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

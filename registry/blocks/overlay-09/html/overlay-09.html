@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hover card person preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <link rel="preload" as="image" href="https://shadcn-bootstrap.vercel.app/placeholder.svg">
+  <main class="min-vh-100 px-7 py-9">
+    <div class="mx-auto" style="max-width:36rem">
+      <p class="fg-3 small mb-2">Activity · Project</p>
+      <h1 class="h3 mb-5" style="letter-spacing:-0.03em">Recent updates</h1>
+      <ol class="list-unstyled border-top mb-0">
+        <li class="border-bottom py-4">
+          <p class="mb-1">
+            <div class="hover-card" style="--sb-hover-card-open-delay:200ms;--sb-hover-card-close-delay:150ms">
+              <a class="hover-card-trigger fw-medium text-decoration-none" href="#">Amina Otieno</a>
+              <div data-side="top" data-align="start" class="popover hover-card-content" style="width:18rem">
+                <div class="d-flex gap-3">
+                  <span class="avatar"><img class="avatar-img" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt=""><span class="avatar-fallback">AO</span></span>
+                  <div class="d-flex flex-column gap-2">
+                    <div>
+                      <p class="mb-0 fw-medium">Amina Otieno</p>
+                      <p class="fg-3 small mb-0">Product · Nairobi</p>
+                    </div>
+                    <span class="badge theme-secondary align-self-start">Online</span>
+                    <a href="#" class="btn btn-outline btn-sm">View profile</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            merged the billing export branch.
+          </p>
+          <p class="fg-3 small mb-0">2 hours ago</p>
+        </li>
+        <li class="border-bottom py-4">
+          <p class="mb-1"><span class="fw-medium">Samir Rahman</span> left a comment on Invoice CSV.</p>
+          <p class="fg-3 small mb-0">Yesterday</p>
+        </li>
+        <li class="border-bottom py-4">
+          <p class="mb-1"><span class="fw-medium">Leila Kamau</span> invited three viewers.</p>
+          <p class="fg-3 small mb-0">Monday</p>
+        </li>
+      </ol>
+    </div>
+  </main>
+</body>
+</html>

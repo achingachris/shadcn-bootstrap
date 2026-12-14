@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language switcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <div class="d-flex min-vh-100 flex-column">
+    <header class="d-flex align-items-center gap-3 border-bottom px-4" style="height: 3.5rem">
+      <span class="fw-medium">Acme</span>
+      <div class="dropdown-menu ms-auto">
+        <button type="button" class="btn btn-outline btn-sm gap-2" data-bs-toggle="menu" data-bs-placement="bottom-end" data-bs-offset="0,8" aria-haspopup="menu" aria-expanded="false" aria-label="Language: English">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          EN
+        </button>
+        <div class="menu" role="menu" style="width: 14rem">
+          <button type="button" class="menu-item" role="menuitemradio" value="en" aria-checked="true"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span><span class="d-flex flex-grow-1 align-items-center gap-2">English<span class="ms-auto fg-3 fs-xs">EN</span></span></button>
+          <button type="button" class="menu-item" role="menuitemradio" value="fr" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span><span class="d-flex flex-grow-1 align-items-center gap-2">Français<span class="ms-auto fg-3 fs-xs">FR</span></span></button>
+          <button type="button" class="menu-item" role="menuitemradio" value="es" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span><span class="d-flex flex-grow-1 align-items-center gap-2">Español<span class="ms-auto fg-3 fs-xs">ES</span></span></button>
+          <button type="button" class="menu-item" role="menuitemradio" value="de" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span><span class="d-flex flex-grow-1 align-items-center gap-2">Deutsch<span class="ms-auto fg-3 fs-xs">DE</span></span></button>
+          <button type="button" class="menu-item" role="menuitemradio" value="sw" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span><span class="d-flex flex-grow-1 align-items-center gap-2">Kiswahili<span class="ms-auto fg-3 fs-xs">SW</span></span></button>
+        </div>
+      </div>
+    </header>
+    <main class="p-7">
+      <h1 class="h3 mb-2">English</h1>
+      <p class="fg-3 mb-0" style="max-width: 36rem">The button shows the code. The menu uses each language's own name, and the check follows the choice.</p>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

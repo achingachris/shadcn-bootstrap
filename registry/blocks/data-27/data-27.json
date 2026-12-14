@@ -22,6 +22,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/json-viewer/page.tsx"
+    },
+    {
+      "path": "html/data-27.html",
+      "type": "page",
+      "framework": "html",
+      "target": "json-viewer.html"
     }
   ]
 }

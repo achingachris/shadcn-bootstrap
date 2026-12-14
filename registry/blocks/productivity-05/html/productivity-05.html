@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timesheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 78rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div><p class="fg-3 small mb-1">Week of Mar 9</p><h1 class="h2 mb-0" style="letter-spacing: -0.04em">Timesheet</h1></div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge badge-outline">39h total</span>
+        <button type="button" class="btn btn-solid theme-primary btn-sm"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"></path><path d="M20.7 3.3 9.34 14.66"></path></svg> Submit week</button>
+      </div>
+    </header>
+    <div class="border overflow-x-auto" style="border-radius: var(--radius)">
+      <div class="table-container">
+        <table class="table mb-0">
+          <thead><tr><th>Project</th><th class="text-center" style="min-width: 4.5rem">Mon</th><th class="text-center" style="min-width: 4.5rem">Tue</th><th class="text-center" style="min-width: 4.5rem">Wed</th><th class="text-center" style="min-width: 4.5rem">Thu</th><th class="text-center" style="min-width: 4.5rem">Fri</th><th class="text-center" style="min-width: 4.5rem">Sat</th><th class="text-center" style="min-width: 4.5rem">Sun</th><th class="text-end">Row</th></tr></thead>
+          <tbody>
+            <tr><td class="fw-medium">Blocks catalog</td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="6" aria-label="Blocks catalog Mon hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="5" aria-label="Blocks catalog Tue hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="7" aria-label="Blocks catalog Wed hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="4" aria-label="Blocks catalog Thu hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="3" aria-label="Blocks catalog Fri hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="0" aria-label="Blocks catalog Sat hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="0" aria-label="Blocks catalog Sun hours" style="width: 4.25rem; margin-inline: auto"></td><td class="text-end font-monospace small">25</td></tr>
+            <tr><td class="fw-medium">Theme generator</td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="1" aria-label="Theme generator Mon hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="2" aria-label="Theme generator Tue hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="0" aria-label="Theme generator Wed hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="3" aria-label="Theme generator Thu hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="2" aria-label="Theme generator Fri hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="0" aria-label="Theme generator Sat hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="0" aria-label="Theme generator Sun hours" style="width: 4.25rem; margin-inline: auto"></td><td class="text-end font-monospace small">8</td></tr>
+            <tr><td class="fw-medium">Docs coverage</td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="1" aria-label="Docs coverage Mon hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="1" aria-label="Docs coverage Tue hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="1" aria-label="Docs coverage Wed hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="1" aria-label="Docs coverage Thu hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="2" aria-label="Docs coverage Fri hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="0" aria-label="Docs coverage Sat hours" style="width: 4.25rem; margin-inline: auto"></td><td><input class="form-control text-center" type="number" min="0" max="24" step="0.5" value="0" aria-label="Docs coverage Sun hours" style="width: 4.25rem; margin-inline: auto"></td><td class="text-end font-monospace small">6</td></tr>
+          </tbody>
+          <tfoot><tr><td class="fw-medium">Daily total</td><td class="text-center font-monospace small">8</td><td class="text-center font-monospace small">8</td><td class="text-center font-monospace small">8</td><td class="text-center font-monospace small">8</td><td class="text-center font-monospace small">7</td><td class="text-center font-monospace small">0</td><td class="text-center font-monospace small">0</td><td class="text-end font-monospace small fw-medium">39</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

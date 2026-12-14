@@ -23,6 +23,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/shell/stacked/page.tsx"
+    },
+    {
+      "path": "html/app-shell-03.html",
+      "type": "page",
+      "framework": "html",
+      "target": "stacked.html"
     }
   ]
 }

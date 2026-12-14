@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs layout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .docs {
+      display: grid;
+      grid-template-columns: 13.5rem minmax(0, 1fr) 11.5rem;
+      min-height: 100vh;
+      background: var(--background);
+    }
+    .nav-pane {
+      padding: 1.5rem 1rem;
+      background: color-mix(in oklch, var(--muted) 55%, var(--background));
+      border-inline-end: 1px solid var(--border);
+    }
+    .toc {
+      padding: 1.75rem 1.25rem;
+      border-inline-start: 1px solid var(--border);
+    }
+    .toc-link {
+      display: block;
+      padding-inline-start: 0.75rem;
+      border-inline-start: 2px solid transparent;
+      color: var(--muted-foreground);
+      text-decoration: none;
+    }
+    .toc-link[data-active="true"] {
+      border-inline-start-color: var(--foreground);
+      color: var(--foreground);
+      font-weight: 600;
+    }
+    @media (max-width: 859.98px) {
+      .docs { grid-template-columns: 13rem minmax(0, 1fr); }
+      .toc { display: none; }
+    }
+    @media (max-width: 639.98px) {
+      .docs { grid-template-columns: 1fr; }
+      .nav-pane { border-inline-end: 0; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <div class="docs">
+    <aside class="nav-pane" aria-label="Documentation navigation">
+      <div class="d-flex align-items-center gap-2 pb-3 mb-4 border-bottom fw-semibold small">
+        <svg width="15" height="15" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path></svg>
+        <span>Acme Docs</span>
+        <span class="badge badge-outline ms-auto">v2.4</span>
+      </div>
+      <div class="d-flex flex-column gap-4">
+        <div>
+          <p class="fg-3 small fw-semibold mb-2 px-2" style="font-size: 0.75rem; letter-spacing: 0.02em">Getting started</p>
+          <ul class="list-unstyled d-flex flex-column gap-1 mb-0">
+            <li><button type="button" class="btn btn-text btn-sm w-100 justify-content-start px-2">Introduction</button></li>
+            <li><button type="button" class="btn btn-text btn-sm w-100 justify-content-start px-2">Installation</button></li>
+            <li><button type="button" class="btn btn-text btn-sm w-100 justify-content-start px-2">Quickstart</button></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fg-3 small fw-semibold mb-2 px-2" style="font-size: 0.75rem; letter-spacing: 0.02em">Core concepts</p>
+          <ul class="list-unstyled d-flex flex-column gap-1 mb-0">
+            <li><button type="button" class="btn btn-text btn-sm w-100 justify-content-start px-2" aria-current="page" style="background: var(--background); font-weight: 600; box-shadow: inset 0 0 0 1px var(--border)">Tokens</button></li>
+            <li><button type="button" class="btn btn-text btn-sm w-100 justify-content-start px-2">Cascade layers</button></li>
+            <li><button type="button" class="btn btn-text btn-sm w-100 justify-content-start px-2">Dark mode</button></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fg-3 small fw-semibold mb-2 px-2" style="font-size: 0.75rem; letter-spacing: 0.02em">API reference</p>
+          <ul class="list-unstyled d-flex flex-column gap-1 mb-0">
+            <li><button type="button" class="btn btn-text btn-sm w-100 justify-content-start px-2">Webhooks</button></li>
+            <li><button type="button" class="btn btn-text btn-sm w-100 justify-content-start px-2">Rate limits</button></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+    <main class="p-5 md:p-7 min-w-0">
+      <article class="mx-auto d-flex flex-column gap-4" style="max-width: 42rem">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge badge-outline">Core concepts</span>
+          <span class="fg-3 small">Updated May 2026</span>
+        </div>
+        <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Tokens</h1>
+        <p class="fg-3 mb-0" style="font-size: 1.0625rem; line-height: 1.6">Every surface, border, and foreground color reads from semantic CSS variables declared once at the root so light and dark themes switch without per-component overrides.</p>
+        <section id="overview" class="border-top pt-4">
+          <h2 class="h4 mb-2">Overview</h2>
+          <p class="mb-0" style="line-height: 1.65">Define colors with <code class="font-monospace">light-dark()</code> so the browser picks the right value from the active color scheme. Keep spacing and radius tokens outside color functions.</p>
+        </section>
+        <section id="tokens" class="border-top pt-4">
+          <h2 class="h4 mb-2">Semantic tokens</h2>
+          <p class="mb-0" style="line-height: 1.65">Use <code class="font-monospace">--background</code> and <code class="font-monospace">--foreground</code> for primary reading surfaces, and <code class="font-monospace">--muted</code> for subtle rails and secondary panels.</p>
+        </section>
+        <section id="layers" class="border-top pt-4">
+          <h2 class="h4 mb-2">Cascade layers</h2>
+          <p class="mb-0" style="line-height: 1.65">Component rules sit inside <code class="font-monospace">@layer custom</code>, below utilities and above base resets, keeping overrides predictable.</p>
+        </section>
+        <section id="verification" class="border-top pt-4">
+          <h2 class="h4 mb-2">Verification</h2>
+          <p class="mb-0" style="line-height: 1.65">Check every page in both color modes, right-to-left direction, and 375px phone width before merging.</p>
+        </section>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On this page">
+      <p class="fg-3 small fw-semibold mb-3" style="font-size: 0.75rem; letter-spacing: 0.02em">On this page</p>
+      <ul class="list-unstyled d-flex flex-column gap-2 mb-0 small">
+        <li><a href="#overview" class="toc-link" data-active="true">Overview</a></li>
+        <li><a href="#tokens" class="toc-link">Semantic tokens</a></li>
+        <li><a href="#layers" class="toc-link">Cascade layers</a></li>
+        <li><a href="#verification" class="toc-link">Verification</a></li>
+      </ul>
+    </aside>
+  </div>
+</body>
+</html>

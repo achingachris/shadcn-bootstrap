@@ -18,6 +18,7 @@
     { "path": "react/components/nav-user.tsx", "type": "component", "framework": "react" },
     { "path": "react/components/search-form.tsx", "type": "component", "framework": "react" },
     { "path": "react/components/site-header.tsx", "type": "component", "framework": "react" },
-    { "path": "react/components/site-header.module.css", "type": "component", "framework": "react" }
+    { "path": "react/components/site-header.module.css", "type": "component", "framework": "react" },
+    { "path": "html/sidebar-16.html", "type": "page", "framework": "html", "target": "dashboard.html" }
   ]
 }

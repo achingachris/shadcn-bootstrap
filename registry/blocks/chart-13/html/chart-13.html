@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visitors by browser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+
+  <section class="px-7 py-11">
+    <div class="row">
+      <div class="col-12 lg:col-8" style="margin-inline: auto">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Visitors by browser</div>
+            <div class="card-description">Select a segment to focus the center total</div>
+          </div>
+          <div class="card-body">
+            <div class="chart" style="--bs-chart-polar-size: 16rem">
+              <div class="chart-plot" role="group" aria-label="Donut chart of visitors by browser">
+                <div class="chart-pie" style="--chart-max: 925; --bs-chart-sector-gap: 5px; --bs-chart-active-offset: 0.04">
+                  <div class="chart-points" role="list">
+                    <div class="chart-point" role="listitem" data-chart-active="1" style="--chart-to: 275; --chart-inner: 0.48; --chart-color: var(--chart-1)">
+                      <span class="chart-sector active" tabindex="0" aria-label="Chrome: 275" aria-pressed="true"></span>
+                      <div class="chart-tooltip">
+                        <div class="chart-tooltip-content">
+                          <div class="chart-tooltip-item">
+                            <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                            <span class="chart-tooltip-name">Chrome</span>
+                            <span class="chart-tooltip-value">275</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="chart-point" role="listitem" style="--chart-from: 275; --chart-to: 475; --chart-inner: 0.48; --chart-color: var(--chart-2)">
+                      <span class="chart-sector" tabindex="0" aria-label="Safari: 200" aria-pressed="false"></span>
+                      <div class="chart-tooltip">
+                        <div class="chart-tooltip-content">
+                          <div class="chart-tooltip-item">
+                            <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-2)"></span>
+                            <span class="chart-tooltip-name">Safari</span>
+                            <span class="chart-tooltip-value">200</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="chart-point" role="listitem" style="--chart-from: 475; --chart-to: 662; --chart-inner: 0.48; --chart-color: var(--chart-3)">
+                      <span class="chart-sector" tabindex="0" aria-label="Firefox: 187" aria-pressed="false"></span>
+                      <div class="chart-tooltip">
+                        <div class="chart-tooltip-content">
+                          <div class="chart-tooltip-item">
+                            <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-3)"></span>
+                            <span class="chart-tooltip-name">Firefox</span>
+                            <span class="chart-tooltip-value">187</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="chart-point" role="listitem" style="--chart-from: 662; --chart-to: 835; --chart-inner: 0.48; --chart-color: var(--chart-4)">
+                      <span class="chart-sector" tabindex="0" aria-label="Edge: 173" aria-pressed="false"></span>
+                      <div class="chart-tooltip">
+                        <div class="chart-tooltip-content">
+                          <div class="chart-tooltip-item">
+                            <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-4)"></span>
+                            <span class="chart-tooltip-name">Edge</span>
+                            <span class="chart-tooltip-value">173</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="chart-point" role="listitem" style="--chart-from: 835; --chart-to: 925; --chart-inner: 0.48; --chart-color: var(--chart-5)">
+                      <span class="chart-sector" tabindex="0" aria-label="Other: 90" aria-pressed="false"></span>
+                      <div class="chart-tooltip">
+                        <div class="chart-tooltip-content">
+                          <div class="chart-tooltip-item">
+                            <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-5)"></span>
+                            <span class="chart-tooltip-name">Other</span>
+                            <span class="chart-tooltip-value">90</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chart-center">
+                    <span class="chart-center-value">275</span>
+                    <span class="chart-center-label">Chrome</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <div class="chart-legend-content">
+                  <button type="button" class="chart-legend-item border-0 bg-transparent p-0" aria-pressed="true" style="opacity: 1">
+                    <span class="chart-legend-swatch" style="background-color: var(--chart-1)"></span>
+                    Chrome
+                  </button>
+                  <button type="button" class="chart-legend-item border-0 bg-transparent p-0" aria-pressed="false" style="opacity: 0.55">
+                    <span class="chart-legend-swatch" style="background-color: var(--chart-2)"></span>
+                    Safari
+                  </button>
+                  <button type="button" class="chart-legend-item border-0 bg-transparent p-0" aria-pressed="false" style="opacity: 0.55">
+                    <span class="chart-legend-swatch" style="background-color: var(--chart-3)"></span>
+                    Firefox
+                  </button>
+                  <button type="button" class="chart-legend-item border-0 bg-transparent p-0" aria-pressed="false" style="opacity: 0.55">
+                    <span class="chart-legend-swatch" style="background-color: var(--chart-4)"></span>
+                    Edge
+                  </button>
+                  <button type="button" class="chart-legend-item border-0 bg-transparent p-0" aria-pressed="false" style="opacity: 0.55">
+                    <span class="chart-legend-swatch" style="background-color: var(--chart-5)"></span>
+                    Other
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -25,6 +25,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/inline-table/page.tsx"
+    },
+    {
+      "path": "html/data-02.html",
+      "type": "page",
+      "framework": "html",
+      "target": "inline-table.html"
     }
   ]
 }

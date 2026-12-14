@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto" style="max-width: 52rem">
+    <header class="border-bottom pb-4 mb-5">
+      <p class="fg-3 small mb-1">Settings</p>
+      <h1 class="h2 mb-1" style="letter-spacing: -0.04em">Profile</h1>
+      <p class="fg-3 mb-0">How you appear to teammates across the workspace.</p>
+    </header>
+    <form class="d-flex flex-column gap-5">
+      <div class="row g-5 align-items-start">
+        <div class="col-12 md:col-4">
+          <div class="d-flex flex-column align-items-start gap-3">
+            <span class="avatar" style="width: 5.5rem; height: 5.5rem">
+              <img class="avatar-img" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="">
+              <span class="avatar-fallback fs-xl">AO</span>
+            </span>
+            <div>
+              <p class="fw-medium mb-1">Avatar</p>
+              <p class="fg-3 small mb-3">PNG or JPG up to 2 MB. Square crops work best.</p>
+              <button type="button" class="btn btn-outline btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> Change photo</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 md:col-8">
+          <div class="field-group">
+            <div class="form-field" role="group">
+              <label class="form-label" for="profile-name">Display name</label>
+              <input class="form-control" id="profile-name" value="Amara Osei" required autocomplete="name">
+            </div>
+            <div class="form-field" role="group">
+              <label class="form-label" for="profile-title">Title</label>
+              <input class="form-control" id="profile-title" value="Head of Product" autocomplete="organization-title">
+            </div>
+            <div class="form-field" role="group">
+              <label class="form-label" for="profile-bio">Bio</label>
+              <textarea class="form-control" id="profile-bio" rows="4">Building calm tools for busy teams. Based in Mombasa.</textarea>
+              <p class="form-text">Shown on your profile and in mention cards. Keep it under 160 characters.</p>
+            </div>
+            <div class="form-field" role="group">
+              <label class="form-label" for="profile-website">Website</label>
+              <input class="form-control" id="profile-website" type="url" value="https://amara.dev" placeholder="https://">
+            </div>
+            <div class="form-field" role="group">
+              <label class="form-label" for="profile-twitter">X / Twitter</label>
+              <input class="form-control font-monospace" id="profile-twitter" value="@amaraosei">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-3 border-top pt-4">
+        <button class="btn btn-solid theme-primary" type="submit">Save profile</button>
+      </div>
+    </form>
+  </main>
+
+</body>
+</html>

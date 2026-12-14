@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .stage {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-height: 24rem;
+      overflow: hidden;
+      background: var(--foreground);
+      border-radius: calc(var(--radius) + 8px);
+    }
+    .poster {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 40%, color-mix(in oklch, var(--background) 28%, transparent), transparent 46%),
+        radial-gradient(circle at 72% 68%, color-mix(in oklch, var(--background) 16%, transparent), transparent 42%);
+      transition: transform 12s linear;
+    }
+    .stage[data-playing] .poster {
+      transform: scale(1.08);
+    }
+    .play {
+      position: relative;
+      display: inline-flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 1.25rem;
+      padding: 0.7rem 1rem;
+      color: var(--foreground);
+      cursor: pointer;
+      background: var(--background);
+      border: 0;
+      border-radius: 999px;
+      transition: transform 180ms ease;
+    }
+    .play:hover { transform: translateY(-1px); }
+    .play:focus-visible {
+      outline: 2px solid var(--background);
+      outline-offset: 3px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .poster, .play { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="px-7 py-11">
+    <div class="row g-5 align-items-stretch">
+      <div class="col-12 lg:col-7">
+        <div class="stage">
+          <div class="poster"></div>
+          <button type="button" class="play" aria-pressed="false" aria-label="Play the film">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <span>Play</span>
+          </button>
+        </div>
+      </div>
+      <div class="col-12 lg:col-5">
+        <div class="d-flex flex-column justify-content-between gap-4 h-100 py-2">
+          <p class="fg-3 small mb-0">1 min 12 sec</p>
+          <blockquote class="mb-0" style="font-size: 1.75rem; letter-spacing: -0.03em; line-height: 1.2">We moved the review onto the project. The Monday meeting is gone.</blockquote>
+          <p class="mb-0">Amina Okonkwo<span class="d-block fg-3 small">Product, Northwind</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

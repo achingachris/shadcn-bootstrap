@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock indicators</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-5" style="max-width: 64rem">
+    <header class="border-bottom pb-4">
+      <p class="fg-3 small mb-1">Inventory</p>
+      <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Stock indicators</h1>
+    </header>
+
+    <div class="row row-cols-1 md:row-cols-2 g-4">
+      <div class="col">
+        <article class="border p-4 h-100 d-flex gap-3">
+          <div class="ratio-1x1 position-relative overflow-hidden d-block border flex-shrink-0" style="inline-size: 6rem">
+            <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+          </div>
+          <div class="d-flex flex-column gap-2 flex-grow-1 min-w-0">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h2 class="h6 mb-0 text-truncate">Crew socks</h2>
+              <span class="badge">In stock</span>
+            </div>
+            <p class="fg-3 small mb-0">Ships today</p>
+            <p class="mb-0" style="font-variant-numeric: tabular-nums">$14</p>
+            <button type="button" class="btn btn-solid theme-primary btn-sm align-self-start mt-auto">Add to cart</button>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <article class="border p-4 h-100 d-flex gap-3">
+          <div class="ratio-1x1 position-relative overflow-hidden d-block border flex-shrink-0" style="inline-size: 6rem">
+            <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+          </div>
+          <div class="d-flex flex-column gap-2 flex-grow-1 min-w-0">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h2 class="h6 mb-0 text-truncate">Cap toe oxford</h2>
+              <span class="badge theme-secondary">Only 3 left</span>
+            </div>
+            <p class="fg-3 small mb-0">Low stock</p>
+            <p class="mb-0" style="font-variant-numeric: tabular-nums">$210</p>
+            <button type="button" class="btn btn-solid theme-primary btn-sm align-self-start mt-auto">Add to cart</button>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <article class="border p-4 h-100 d-flex gap-3">
+          <div class="ratio-1x1 position-relative overflow-hidden d-block border flex-shrink-0" style="inline-size: 6rem">
+            <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+          </div>
+          <div class="d-flex flex-column gap-2 flex-grow-1 min-w-0">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h2 class="h6 mb-0 text-truncate">Structured tote</h2>
+              <span class="badge badge-outline">Back-order</span>
+            </div>
+            <p class="fg-3 small mb-0">Ships in 3 weeks</p>
+            <p class="mb-0" style="font-variant-numeric: tabular-nums">$96</p>
+            <button type="button" class="btn btn-solid theme-primary btn-sm align-self-start mt-auto">Pre-order</button>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <article class="border p-4 h-100 d-flex gap-3">
+          <div class="ratio-1x1 position-relative overflow-hidden d-block border flex-shrink-0" style="inline-size: 6rem">
+            <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+          </div>
+          <div class="d-flex flex-column gap-2 flex-grow-1 min-w-0">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h2 class="h6 mb-0 text-truncate">Waxed field coat</h2>
+              <span class="badge theme-danger">Sold out</span>
+            </div>
+            <p class="fg-3 small mb-0">Notify when available</p>
+            <p class="mb-0" style="font-variant-numeric: tabular-nums">$340</p>
+            <button type="button" class="btn btn-outline btn-sm align-self-start mt-auto">Notify me</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

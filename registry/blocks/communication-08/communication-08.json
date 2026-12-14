@@ -25,6 +25,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/mentions/page.tsx"
+    },
+    {
+      "path": "html/communication-08.html",
+      "type": "page",
+      "framework": "html",
+      "target": "mentions.html"
     }
   ]
 }

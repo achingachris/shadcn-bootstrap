@@ -94,7 +94,7 @@ export default function Page() {
                     aria-invalid={confirm.length > 0 && !match ? true : undefined}
                   />
                   {confirm.length > 0 && !match ? (
-                    <FieldDescription className="text-danger mb-0">Passwords do not match.</FieldDescription>
+                    <FieldDescription className="fg-danger mb-0">Passwords do not match.</FieldDescription>
                   ) : null}
                 </Field>
               </FieldGroup>
@@ -103,7 +103,7 @@ export default function Page() {
                 {checks.map((check) => (
                   <li key={check.id} className="d-flex align-items-center gap-2 small">
                     {check.ok ? (
-                      <Check size={14} className="text-success" aria-hidden="true" />
+                      <Check size={14} className="fg-success" aria-hidden="true" />
                     ) : (
                       <X size={14} className="fg-3" aria-hidden="true" />
                     )}

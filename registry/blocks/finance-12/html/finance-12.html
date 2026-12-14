@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quarterly finance brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .locked { filter: blur(5px); user-select: none; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { .locked { filter: blur(3px); } }
+    .scrim { background: color-mix(in oklch, var(--background) 72%, transparent); }
+  </style>
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto" style="max-width: 42rem">
+    <header class="mb-4">
+      <p class="fg-3 small mb-1">Insights</p>
+      <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Quarterly finance brief</h1>
+    </header>
+
+    <div class="position-relative">
+      <article class="d-flex flex-column gap-3 locked" aria-hidden="true">
+        <p class="mb-0" style="line-height: 1.65">Q1 revenue rose 18% against plan, led by enterprise seats.</p>
+        <p class="mb-0" style="line-height: 1.65">Churn stayed under 1.2% after the pricing change in February.</p>
+        <p class="mb-0" style="line-height: 1.65">Cash runway extends to 19 months at the current burn.</p>
+        <p class="mb-0" style="line-height: 1.65">Operating expenses tracked 4 points below forecast after the office consolidation closed.</p>
+        <p class="mb-0" style="line-height: 1.65">Pipeline coverage for next quarter sits at 3.1x, with three enterprise renewals still open.</p>
+      </article>
+
+      <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3 scrim">
+        <div class="card w-100" style="max-width: 22rem">
+          <div class="card-header">
+            <div class="card-title d-flex align-items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Pro content</div>
+            <div class="card-description">Unlock the full brief and archive for your workspace.</div>
+          </div>
+          <div class="card-body">
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+              <li class="d-flex align-items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="small">Full report PDF</span></li>
+              <li class="d-flex align-items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="small">Exportable tables</span></li>
+              <li class="d-flex align-items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="small">Team seats included</span></li>
+            </ul>
+          </div>
+          <div class="card-footer d-flex flex-column gap-2 align-items-stretch">
+            <button type="button" class="btn btn-solid theme-primary">Upgrade to Pro · $29/mo</button>
+            <button type="button" class="btn btn-text btn-sm">Compare plans</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

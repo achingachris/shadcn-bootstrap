@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report a problem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .shot {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, color-mix(in oklab, var(--primary) 14%, transparent), transparent 55%),
+        var(--muted);
+      aspect-ratio: 16 / 10;
+      display: grid;
+      place-items: center;
+    }
+    .diagnostics {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: color-mix(in oklab, var(--muted) 70%, var(--background));
+      padding: 0.875rem 1rem;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto" style="max-width: 42rem">
+    <header class="mb-5 border-bottom pb-4">
+      <p class="fg-3 small mb-1">Diagnostics</p>
+      <h1 class="h2 mb-1" style="letter-spacing: -0.04em">Report a problem</h1>
+      <p class="fg-3 mb-0">Attach a screenshot and optional environment details.</p>
+    </header>
+    <form class="d-flex flex-column gap-4">
+      <div>
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+          <p class="fw-medium mb-0">Screenshot</p>
+          <span class="badge theme-secondary">Auto-captured</span>
+        </div>
+        <div class="shot" role="img" aria-label="Screenshot of the billing invoices page">
+          <span class="d-inline-flex align-items-center gap-2 small fg-3">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            billing / invoices
+          </span>
+        </div>
+      </div>
+      <div class="form-field" role="group">
+        <label class="form-label" for="problem-note">What went wrong?</label>
+        <textarea class="form-control" id="problem-note" rows="4" required placeholder="Describe the unexpected behavior"></textarea>
+        <p class="form-text">Avoid passwords or personal data in the note.</p>
+      </div>
+      <label class="d-flex align-items-start gap-3 border rounded-4 p-3">
+        <input class="check mt-1" type="checkbox" checked>
+        <span>
+          <span class="d-block fw-medium">Include diagnostics</span>
+          <span class="fg-3 small d-block">Browser, route, and the last client error. No account secrets.</span>
+        </span>
+      </label>
+      <pre class="diagnostics mb-0" aria-label="Diagnostics preview">app: northwind-web@0.0.6
+browser: Safari 19.1
+os: macOS 15.3
+viewport: 1280x800
+locale: en-KE
+session: 8f2c1a
+lastRoute: /billing/invoices
+errors: 1 (TypeError: Cannot read properties of undefined)</pre>
+      <button type="submit" class="btn btn-solid theme-primary align-self-start">Send report</button>
+    </form>
+  </main>
+</body>
+</html>

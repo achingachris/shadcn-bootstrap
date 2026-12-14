@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recent activity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto" style="max-width: 56rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3 border-bottom pb-4 mb-4">
+      <div>
+        <p class="fg-3 small mb-1">Workspace stream</p>
+        <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Recent activity</h1>
+      </div>
+      <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter activity">
+        <button type="button" class="chip chip-outline" aria-pressed="true">All</button>
+        <button type="button" class="chip chip-outline" aria-pressed="false">Deploy</button>
+        <button type="button" class="chip chip-outline" aria-pressed="false">Billing</button>
+        <button type="button" class="chip chip-outline" aria-pressed="false">Access</button>
+      </div>
+    </header>
+    <ol class="list-unstyled mb-0">
+      <li class="border-bottom py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="avatar"><span class="avatar-fallback">AO</span></span>
+          <div class="small"><span class="fw-medium">Amara Osei</span> <span class="fg-3">promoted release</span> <span class="fw-medium font-monospace">v2.18.0 to eu-west</span></div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge badge-outline">Deploy</span>
+          <span class="fg-3 small" style="min-width: 4.5rem; text-align: end">3m ago</span>
+        </div>
+      </li>
+      <li class="border-bottom py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="avatar"><span class="avatar-fallback">NK</span></span>
+          <div class="small"><span class="fw-medium">Noah Kim</span> <span class="fg-3">rotated signing key</span> <span class="fw-medium font-monospace">prod-webhook-key</span></div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge badge-outline">Access</span>
+          <span class="fg-3 small" style="min-width: 4.5rem; text-align: end">21m ago</span>
+        </div>
+      </li>
+      <li class="border-bottom py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="avatar"><span class="avatar-fallback">PN</span></span>
+          <div class="small"><span class="fw-medium">Priya Nair</span> <span class="fg-3">updated seat cap</span> <span class="fw-medium font-monospace">Enterprise plan (120 seats)</span></div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge badge-outline">Billing</span>
+          <span class="fg-3 small" style="min-width: 4.5rem; text-align: end">1h ago</span>
+        </div>
+      </li>
+      <li class="border-bottom py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="avatar"><span class="avatar-fallback">TK</span></span>
+          <div class="small"><span class="fw-medium">Tomasz Kowalski</span> <span class="fg-3">rolled back migration</span> <span class="fw-medium font-monospace">0042_drop_legacy_tokens</span></div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge badge-outline">Deploy</span>
+          <span class="fg-3 small" style="min-width: 4.5rem; text-align: end">2h ago</span>
+        </div>
+      </li>
+      <li class="border-bottom py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="avatar"><span class="avatar-fallback">CD</span></span>
+          <div class="small"><span class="fw-medium">Claire Dubois</span> <span class="fg-3">approved SCIM sync</span> <span class="fw-medium font-monospace">Okta Production</span></div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge badge-outline">Access</span>
+          <span class="fg-3 small" style="min-width: 4.5rem; text-align: end">4h ago</span>
+        </div>
+      </li>
+      <li class="border-bottom py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="avatar"><span class="avatar-fallback">DP</span></span>
+          <div class="small"><span class="fw-medium">Dev Patel</span> <span class="fg-3">downloaded invoice</span> <span class="fw-medium font-monospace">INV-2026-0419</span></div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge badge-outline">Billing</span>
+          <span class="fg-3 small" style="min-width: 4.5rem; text-align: end">Yesterday</span>
+        </div>
+      </li>
+    </ol>
+  </main>
+</body>
+</html>

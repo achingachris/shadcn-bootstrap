@@ -21,6 +21,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/gantt/page.tsx"
+    },
+    {
+      "path": "html/data-19.html",
+      "type": "page",
+      "framework": "html",
+      "target": "gantt.html"
     }
   ]
 }

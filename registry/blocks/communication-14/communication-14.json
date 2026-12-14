@@ -30,6 +30,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/communication/video/page.module.css"
+    },
+    {
+      "path": "html/communication-14.html",
+      "type": "page",
+      "framework": "html",
+      "target": "video.html"
     }
   ]
 }

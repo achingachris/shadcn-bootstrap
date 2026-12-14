@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wallet balance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-5" style="max-width: 42rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <p class="fg-3 small mb-1">Wallet</p>
+        <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Balance</h1>
+      </div>
+      <span class="badge badge-outline">USD</span>
+    </header>
+
+    <section class="p-6 md:p-7 d-flex flex-column gap-4 rounded-3" style="background: var(--foreground); color: var(--background)" aria-labelledby="wallet-total">
+      <div class="d-flex align-items-center gap-2" style="opacity: 0.78">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+        <span class="small">Available across accounts</span>
+      </div>
+      <p id="wallet-total" class="mb-0 fw-semibold" style="color: inherit; font-size: clamp(2.25rem, 6vw, 3rem); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; line-height: 1">$16,599.72</p>
+      <div class="d-grid grid-cols-2 md:grid-cols-4 gap-2 pt-1">
+        <button type="button" class="btn btn-outline w-100 justify-content-center" style="--bs-btn-color: var(--background); --bs-btn-bg: transparent; --bs-btn-border-color: color-mix(in oklch, var(--background) 35%, transparent); --bs-btn-hover-color: var(--foreground); --bs-btn-hover-bg: var(--background); --bs-btn-hover-border-color: var(--background)"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>Send</button>
+        <button type="button" class="btn btn-outline w-100 justify-content-center" style="--bs-btn-color: var(--background); --bs-btn-bg: transparent; --bs-btn-border-color: color-mix(in oklch, var(--background) 35%, transparent); --bs-btn-hover-color: var(--foreground); --bs-btn-hover-bg: var(--background); --bs-btn-hover-border-color: var(--background)"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg>Request</button>
+        <button type="button" class="btn btn-outline w-100 justify-content-center" style="--bs-btn-color: var(--background); --bs-btn-bg: transparent; --bs-btn-border-color: color-mix(in oklch, var(--background) 35%, transparent); --bs-btn-hover-color: var(--foreground); --bs-btn-hover-bg: var(--background); --bs-btn-hover-border-color: var(--background)"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Top up</button>
+        <button type="button" class="btn btn-outline w-100 justify-content-center" style="--bs-btn-color: var(--background); --bs-btn-bg: transparent; --bs-btn-border-color: color-mix(in oklch, var(--background) 35%, transparent); --bs-btn-hover-color: var(--foreground); --bs-btn-hover-bg: var(--background); --bs-btn-hover-border-color: var(--background)"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>Cards</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="accounts-heading">
+      <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+        <h2 id="accounts-heading" class="h5 mb-0">Accounts</h2>
+        <button type="button" class="btn btn-text btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Link</button>
+      </div>
+      <div class="row g-3">
+        <div class="col-12">
+          <div class="card card-sm">
+            <div class="card-header">
+              <div class="card-title d-flex align-items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>Checking</div>
+              <div class="card-description">Harbor Bank ···4412</div>
+            </div>
+            <div class="card-body">
+              <p class="mb-0 fw-semibold" style="font-variant-numeric: tabular-nums; letter-spacing: -0.02em">$4,280.12</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="card card-sm">
+            <div class="card-header">
+              <div class="card-title d-flex align-items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>Savings</div>
+              <div class="card-description">Harbor Bank ···1188</div>
+            </div>
+            <div class="card-body">
+              <p class="mb-0 fw-semibold" style="font-variant-numeric: tabular-nums; letter-spacing: -0.02em">$12,640.00</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="card card-sm">
+            <div class="card-header">
+              <div class="card-title d-flex align-items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>Visa Business</div>
+              <div class="card-description">Acme Card ···9021</div>
+            </div>
+            <div class="card-body">
+              <p class="mb-0 fw-semibold fg-danger" style="font-variant-numeric: tabular-nums; letter-spacing: -0.02em">-$320.40</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4">
+      <p class="fg-3 small mb-0">Balances refresh every few minutes. Card balances may include pending charges.</p>
+    </section>
+  </main>
+</body>
+</html>

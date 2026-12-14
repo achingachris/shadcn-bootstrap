@@ -1,12 +1,12 @@
 ---
 name: shadcn-bootstrap-next
-description: Set up shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6, in a Next.js App Router project. Covers installing Bootstrap 6 and shadcn-bootstrap, importing the CSS in order in app/layout.tsx, loading Bootstrap's ESM JavaScript from a client component after hydration, copying components into components/ui/, server versus client components, and a dark mode toggle that avoids a flash. Use when adding shadcn-bootstrap or Bootstrap 6 to Next.js, using shadcn-style components with server rendering, fixing "document is not defined" from Bootstrap's JS, or when data-bs-toggle does nothing in a Next.js app.
+description: Set up shadcn-bootstrap in a Next.js App Router project. Covers installing Bootstrap 6 and shadcn-bootstrap, importing the CSS in order in app/layout.tsx, loading Bootstrap's ESM JavaScript from a client component after hydration, copying components into components/ui/, server versus client components, and a dark mode toggle that avoids a flash. Use when adding shadcn-bootstrap or Bootstrap 6 to Next.js, using shadcn-style components with server rendering, fixing "document is not defined" from Bootstrap's JS, or when data-bs-toggle does nothing in a Next.js app.
 guide: /docs/frameworks/next/
 ---
 
 # shadcn-bootstrap with Next.js (App Router)
 
-shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6. Components work like shadcn/ui (`<Button variant="outline">`, `<Card>`), render Bootstrap 6 classes, and get their look from shadcn-bootstrap's CSS. Behavior comes from Bootstrap's JavaScript, which is ESM and reads `document`, so it must load in the browser only.
+shadcn-bootstrap targets Bootstrap 6. Components work like shadcn/ui (`<Button variant="outline">`, `<Card>`), render Bootstrap 6 classes, and get their look from shadcn-bootstrap's CSS. Behavior comes from Bootstrap's JavaScript, which is ESM and reads `document`, so it must load in the browser only.
 
 The components are the same `.tsx` files as the React (Vite) setup and target **React 19**, which the App Router already uses.
 

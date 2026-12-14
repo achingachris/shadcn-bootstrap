@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan comparison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+
+  <section class="px-7 py-11">
+    <div class="row">
+      <div class="col-12 lg:col-8" style="margin-inline: auto">
+        <div class="card">
+          <div class="card-header text-center">
+            <div class="card-title">Plan comparison</div>
+            <div class="card-description">Your scores against the peer average</div>
+          </div>
+          <div class="card-body">
+            <div class="chart">
+              <div class="chart-plot" role="group" aria-label="Radar comparing your plan to peer average">
+                <div class="chart-radar" style="--chart-axes: 6; --chart-max: 100">
+                  <div class="chart-radar-grid">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="chart-series" style="--chart-color: var(--chart-1); --chart-v1: 82; --chart-v2: 90; --chart-v3: 74; --chart-v4: 68; --chart-v5: 88; --chart-v6: 79"></div>
+                  <div class="chart-series" style="--chart-color: var(--chart-2); --bs-chart-fill-opacity: 0.35; --chart-v1: 70; --chart-v2: 88; --chart-v3: 80; --chart-v4: 75; --chart-v5: 72; --chart-v6: 84"></div>
+                  <div class="chart-points" role="list">
+                      <div class="chart-point" role="listitem" tabindex="0">
+                        <span class="chart-tick">Speed</span>
+                        <div class="chart-tooltip">
+                          <div class="chart-tooltip-content">
+                            <div class="chart-tooltip-label">Speed</div>
+                            <div class="chart-tooltip-item">
+                              <span class="chart-tooltip-indicator chart-tooltip-indicator-line" style="--chart-indicator: var(--chart-1)"></span>
+                              <span class="chart-tooltip-name">Your plan</span>
+                              <span class="chart-tooltip-value">82</span>
+                            </div>
+                            <div class="chart-tooltip-item">
+                              <span class="chart-tooltip-indicator chart-tooltip-indicator-line" style="--chart-indicator: var(--chart-2)"></span>
+                              <span class="chart-tooltip-name">Peer avg</span>
+                              <span class="chart-tooltip-value">70</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="chart-point" role="listitem" tabindex="0">
+                        <span class="chart-tick">Reliability</span>
+                        <div class="chart-tooltip">
+                          <div class="chart-tooltip-content">
+                            <div class="chart-tooltip-label">Reliability</div>
+                            <div class="chart-tooltip-item">
+                              <span class="chart-tooltip-indicator chart-tooltip-indicator-line" style="--chart-indicator: var(--chart-1)"></span>
+                              <span class="chart-tooltip-name">Your plan</span>
+                              <span class="chart-tooltip-value">90</span>
+                            </div>
+                            <div class="chart-tooltip-item">
+                              <span class="chart-tooltip-indicator chart-tooltip-indicator-line" style="--chart-indicator: var(--chart-2)"></span>
+                              <span class="chart-tooltip-name">Peer avg</span>
+                              <span class="chart-tooltip-value">88</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="chart-point" role="listitem" tabindex="0">
+                        <span class="chart-tick">Support</span>
+                        <div class="chart-tooltip">
+                          <div class="chart-tooltip-content">
+                            <div class="chart-tooltip-label">Support</div>
+                            <div class="chart-tooltip-item">
+                              <span class="chart-tooltip-indicator chart-tooltip-indicator-line" style="--chart-indicator: var(--chart-1)"></span>
+                              <span class="chart-tooltip-name">Your plan</span>
+                              <span class="chart-tooltip-value">74</span>
+                            </div>
+                            <div class="chart-tooltip-item">
+                              <span class="chart-tooltip-indicator chart-tooltip-indicator-line" style="--chart-indicator: var(--chart-2)"></span>
+                              <span class="chart-tooltip-name">Peer avg</span>
+                              <span class="chart-tooltip-value">80</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="chart-point" role="listitem" tabindex="0">
+                        <span class="chart-tick">Price</span>
+                        <div class="chart-tooltip">
+                          <div class="chart-tooltip-content">
+                            <div class="chart-tooltip-label">Price</div>
+                            <div class="chart-tooltip-item">
+                              <span class="chart-tooltip-indicator chart-tooltip-indicator-line" style="--chart-indicator: var(--chart-1)"></span>
+                              <span class="chart-tooltip-name">Your plan</span>
+                              <span class="chart-tooltip-value">68</span>
+                            </div>
+                            <div class="chart-tooltip-item">
+                              <span class="chart-tooltip-indicator chart-tooltip-indicator-line" style="--chart-indicator: var(--chart-2)"></span>
+                              <span class="chart-tooltip-name">Peer avg</span>
+                              <span class="chart-tooltip-value">75</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="chart-point" role="listitem" tabindex="0">
+                        <span class="chart-tick">Features</span>
+                        <div class="chart-tooltip">
+                          <div class="chart-tooltip-content">
+                            <div class="chart-tooltip-label">Features</div>
+                            <div class="chart-tooltip-item">
+                              <span class="chart-tooltip-indicator chart-tooltip-indicator-line" style="--chart-indicator: var(--chart-1)"></span>
+                              <span class="chart-tooltip-name">Your plan</span>
+                              <span class="chart-tooltip-value">88</span>
+                            </div>
+                            <div class="chart-tooltip-item">
+                              <span class="chart-tooltip-indicator chart-tooltip-indicator-line" style="--chart-indicator: var(--chart-2)"></span>
+                              <span class="chart-tooltip-name">Peer avg</span>
+                              <span class="chart-tooltip-value">72</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="chart-point" role="listitem" tabindex="0">
+                        <span class="chart-tick">Ease</span>
+                        <div class="chart-tooltip">
+                          <div class="chart-tooltip-content">
+                            <div class="chart-tooltip-label">Ease</div>
+                            <div class="chart-tooltip-item">
+                              <span class="chart-tooltip-indicator chart-tooltip-indicator-line" style="--chart-indicator: var(--chart-1)"></span>
+                              <span class="chart-tooltip-name">Your plan</span>
+                              <span class="chart-tooltip-value">79</span>
+                            </div>
+                            <div class="chart-tooltip-item">
+                              <span class="chart-tooltip-indicator chart-tooltip-indicator-line" style="--chart-indicator: var(--chart-2)"></span>
+                              <span class="chart-tooltip-name">Peer avg</span>
+                              <span class="chart-tooltip-value">84</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <div class="chart-legend-content">
+                  <div class="chart-legend-item">
+                    <span class="chart-legend-swatch" style="background-color: var(--chart-1)"></span>
+                    Your plan
+                  </div>
+                  <div class="chart-legend-item">
+                    <span class="chart-legend-swatch" style="background-color: var(--chart-2)"></span>
+                    Peer avg
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

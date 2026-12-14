@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team members</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto d-flex flex-column gap-5" style="max-width: 56rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3 border-bottom pb-4">
+      <div>
+        <p class="fg-3 small mb-1">Settings</p>
+        <h1 class="h2 mb-1" style="letter-spacing: -0.04em">Team members</h1>
+        <p class="fg-3 mb-0">5 people in this workspace.</p>
+      </div>
+      <button type="button" class="btn btn-solid theme-primary">Invite member</button>
+    </header>
+    <div class="border" style="border-radius: var(--radius)">
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Member</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th class="text-end"> </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="avatar"><span class="avatar-fallback">AO</span></span>
+                    <div>
+                      <span class="fw-medium small d-block">Amara Osei</span>
+                      <span class="fg-3 small">amara@northwind.com</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="small">Owner</td>
+                <td><span class="badge badge-outline">Active</span></td>
+                <td class="text-end"><span class="fg-3 small"> </span></td>
+              </tr>
+            <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="avatar"><span class="avatar-fallback">NK</span></span>
+                    <div>
+                      <span class="fw-medium small d-block">Noah Kim</span>
+                      <span class="fg-3 small">noah@northwind.com</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="small">Admin</td>
+                <td><span class="badge badge-outline">Active</span></td>
+                <td class="text-end"><div class="dropdown-menu">
+                      <button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="menu" data-bs-placement="bottom-end" data-bs-strategy="fixed" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for Noah Kim"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                      <div class="menu" role="menu">
+                        <button type="button" class="menu-item" role="menuitem">Change role</button>
+                        <button type="button" class="menu-item" role="menuitem">Resend invite</button>
+                        <hr class="menu-divider">
+                        <button type="button" class="menu-item theme-danger" role="menuitem">Remove</button>
+                      </div>
+                    </div></td>
+              </tr>
+            <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="avatar"><span class="avatar-fallback">PN</span></span>
+                    <div>
+                      <span class="fw-medium small d-block">Priya Nair</span>
+                      <span class="fg-3 small">priya@northwind.com</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="small">Editor</td>
+                <td><span class="badge badge-outline">Active</span></td>
+                <td class="text-end"><div class="dropdown-menu">
+                      <button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="menu" data-bs-placement="bottom-end" data-bs-strategy="fixed" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for Priya Nair"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                      <div class="menu" role="menu">
+                        <button type="button" class="menu-item" role="menuitem">Change role</button>
+                        <button type="button" class="menu-item" role="menuitem">Resend invite</button>
+                        <hr class="menu-divider">
+                        <button type="button" class="menu-item theme-danger" role="menuitem">Remove</button>
+                      </div>
+                    </div></td>
+              </tr>
+            <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="avatar"><span class="avatar-fallback">CD</span></span>
+                    <div>
+                      <span class="fw-medium small d-block">Claire Dubois</span>
+                      <span class="fg-3 small">claire@northwind.com</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="small">Editor</td>
+                <td><span class="badge badge-outline">Active</span></td>
+                <td class="text-end"><div class="dropdown-menu">
+                      <button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="menu" data-bs-placement="bottom-end" data-bs-strategy="fixed" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for Claire Dubois"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                      <div class="menu" role="menu">
+                        <button type="button" class="menu-item" role="menuitem">Change role</button>
+                        <button type="button" class="menu-item" role="menuitem">Resend invite</button>
+                        <hr class="menu-divider">
+                        <button type="button" class="menu-item theme-danger" role="menuitem">Remove</button>
+                      </div>
+                    </div></td>
+              </tr>
+            <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="avatar"><span class="avatar-fallback">TK</span></span>
+                    <div>
+                      <span class="fw-medium small d-block">Tomasz Kowalski</span>
+                      <span class="fg-3 small">tomasz@northwind.com</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="small">Viewer</td>
+                <td><span class="badge theme-secondary">Invited</span></td>
+                <td class="text-end"><div class="dropdown-menu">
+                      <button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="menu" data-bs-placement="bottom-end" data-bs-strategy="fixed" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for Tomasz Kowalski"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                      <div class="menu" role="menu">
+                        <button type="button" class="menu-item" role="menuitem">Change role</button>
+                        <button type="button" class="menu-item" role="menuitem">Resend invite</button>
+                        <hr class="menu-divider">
+                        <button type="button" class="menu-item theme-danger" role="menuitem">Remove</button>
+                      </div>
+                    </div></td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

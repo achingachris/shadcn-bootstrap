@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task detail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 72rem">
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" class="btn btn-text btn-icon" aria-label="Back to tasks"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button>
+      <p class="fg-3 small mb-0">Tasks / T-248</p>
+    </div>
+    <div class="row g-5">
+      <div class="lg:col-8 d-flex flex-column gap-4">
+        <input class="form-control border-0 shadow-none px-0 fw-semibold" aria-label="Task title" value="Ship registry manifests for blocks" style="font-size: clamp(1.5rem, 3vw, 1.875rem); letter-spacing: -0.04em">
+        <div class="form-field" role="group">
+          <label class="form-label" for="task-description">Description</label>
+          <textarea class="form-control" id="task-description" rows="4">Finish the productivity category so every catalog entry has a React page and a valid block manifest.</textarea>
+        </div>
+        <section class="d-flex flex-column gap-3">
+          <div class="d-flex align-items-center justify-content-between"><h2 class="h6 mb-0">Subtasks</h2><span class="fg-3 small">1/3</span></div>
+          <ul class="list-unstyled mb-0 border" style="border-radius: var(--radius)">
+            <li class="d-flex align-items-center gap-3 p-3"><input class="check" type="checkbox" checked aria-label="Write task list block"><span class="small fg-3 text-decoration-line-through">Write task list block</span></li>
+            <li class="d-flex align-items-center gap-3 p-3 border-top"><input class="check" type="checkbox" aria-label="Write task detail properties"><span class="small">Write task detail properties</span></li>
+            <li class="d-flex align-items-center gap-3 p-3 border-top"><input class="check" type="checkbox" aria-label="Typecheck React pages"><span class="small">Typecheck React pages</span></li>
+          </ul>
+          <form class="d-flex gap-2">
+            <input class="form-control" placeholder="Add a subtask..." aria-label="New subtask">
+            <button type="submit" class="btn btn-outline btn-sm"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Add</button>
+          </form>
+        </section>
+        <section class="d-flex flex-column gap-3">
+          <h2 class="h6 mb-0">Activity</h2>
+          <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
+            <li class="d-flex gap-3"><span class="avatar avatar-sm"><span class="avatar-fallback">AO</span></span><div class="flex-grow-1"><p class="small mb-0"><span class="fw-medium">Amara Osei</span> <span class="fg-3">Moved priority to High</span></p><p class="fg-3 mb-0" style="font-size: 0.75rem">2h ago</p></div></li>
+            <li class="d-flex gap-3"><span class="avatar avatar-sm"><span class="avatar-fallback">NK</span></span><div class="flex-grow-1"><p class="small mb-0"><span class="fw-medium">Noah Kim</span> <span class="fg-3">Added subtask for RTL audit</span></p><p class="fg-3 mb-0" style="font-size: 0.75rem">Yesterday</p></div></li>
+            <li class="d-flex gap-3"><span class="avatar avatar-sm"><span class="avatar-fallback">PN</span></span><div class="flex-grow-1"><p class="small mb-0"><span class="fw-medium">Priya Nair</span> <span class="fg-3">Assigned to Design systems</span></p><p class="fg-3 mb-0" style="font-size: 0.75rem">Mon</p></div></li>
+          </ul>
+        </section>
+      </div>
+      <div class="lg:col-4">
+        <aside class="border p-4 d-flex flex-column gap-4" style="border-radius: var(--radius)">
+          <h2 class="h6 mb-0">Properties</h2>
+          <div class="form-field" role="group"><label class="form-label" for="task-status">Status</label><select id="task-status" class="form-control"><option>Backlog</option><option selected>In progress</option><option>Review</option><option>Done</option></select></div>
+          <div class="form-field" role="group"><label class="form-label" for="task-priority">Priority</label><select id="task-priority" class="form-control"><option selected>High</option><option>Medium</option><option>Low</option></select></div>
+          <div class="form-field" role="group"><label class="form-label" for="task-assignee">Assignee</label><input class="form-control" id="task-assignee" value="Amara Osei"></div>
+          <div class="separator" role="none"></div>
+          <div class="d-flex flex-wrap gap-2"><span class="badge badge-outline">Design systems</span><span class="badge badge-outline">Blocks</span></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

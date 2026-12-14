@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store locator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 72rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <p class="fg-3 small mb-1">Locations</p>
+        <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Store locator</h1>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        <div class="input-group" style="width: 16rem">
+          <span class="input-group-text"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <input class="form-control" placeholder="Filter neighborhood..." aria-label="Filter stores">
+        </div>
+        <label class="d-inline-flex align-items-center gap-2 small" style="cursor: pointer">
+          <span class="switch"><input type="checkbox" role="switch"></span>
+          Open now
+        </label>
+      </div>
+    </header>
+    <div class="row g-4">
+      <div class="lg:col-5">
+        <ul class="list-unstyled mb-0 border" style="border-radius: var(--radius)">
+          <li>
+            <button type="button" class="w-100 text-start border-0 p-3 d-flex flex-column gap-1 bg-1" style="cursor: pointer">
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <span class="fw-medium small">Westlands Flagship</span>
+                <span class="badge theme-secondary">Open</span>
+              </div>
+              <span class="fg-3 small">14 Muthithi Rd, Nairobi</span>
+              <span class="fg-3 font-monospace" style="font-size: 0.75rem">1.2 km · 08:00 to 20:00</span>
+            </button>
+          </li>
+          <li class="border-top">
+            <button type="button" class="w-100 text-start border-0 p-3 d-flex flex-column gap-1 bg-transparent" style="cursor: pointer">
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <span class="fw-medium small">Kilimani Pickup Hub</span>
+                <span class="badge theme-secondary">Open</span>
+              </div>
+              <span class="fg-3 small">88 Argwings Kodhek Rd</span>
+              <span class="fg-3 font-monospace" style="font-size: 0.75rem">3.4 km · 09:00 to 19:00</span>
+            </button>
+          </li>
+          <li class="border-top">
+            <button type="button" class="w-100 text-start border-0 p-3 d-flex flex-column gap-1 bg-transparent" style="cursor: pointer">
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <span class="fw-medium small">CBD Service Desk</span>
+                <span class="badge badge-outline">Closed</span>
+              </div>
+              <span class="fg-3 small">Kenyatta Ave, Suite 4</span>
+              <span class="fg-3 font-monospace" style="font-size: 0.75rem">4.8 km · 08:00 to 17:00</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+      <div class="lg:col-7">
+        <div class="border bg-1 position-relative overflow-hidden" style="height: 20rem; border-radius: var(--radius)">
+          <svg width="100%" height="100%" viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,120 L600,105 M0,235 L600,220 M190,0 L215,320 M420,0 L405,320" stroke="var(--border)" stroke-width="2"/>
+            <path d="M0,60 L600,60 M0,175 L600,175 M100,0 L100,320 M310,0 L310,320 M510,0 L510,320" stroke="var(--border)" stroke-dasharray="3 3"/>
+          </svg>
+          <button type="button" class="position-absolute border d-inline-flex align-items-center gap-1 px-2 py-1 small" style="left: 34%; top: 42%; transform: translate(-50%, -50%); border-radius: 9999px; cursor: pointer; background: var(--foreground); color: var(--background)"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Westlands</span></button>
+          <button type="button" class="position-absolute border d-inline-flex align-items-center gap-1 px-2 py-1 small" style="left: 56%; top: 60%; transform: translate(-50%, -50%); border-radius: 9999px; cursor: pointer; background: var(--background); color: var(--foreground)"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Kilimani</span></button>
+          <button type="button" class="position-absolute border d-inline-flex align-items-center gap-1 px-2 py-1 small" style="left: 68%; top: 36%; transform: translate(-50%, -50%); border-radius: 9999px; cursor: pointer; background: var(--background); color: var(--foreground)"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>CBD</span></button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

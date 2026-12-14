@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/settings/notifications/page.tsx"
+    },
+    {
+      "path": "html/settings-04.html",
+      "type": "page",
+      "framework": "html",
+      "target": "settings-notifications.html"
     }
   ]
 }

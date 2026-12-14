@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign the agreement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    @layer custom {
+      .pad {
+        width: 100%;
+        height: 12rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--background);
+        touch-action: none;
+        cursor: crosshair;
+      }
+
+      .typed {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 2rem;
+        min-height: 12rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        letter-spacing: 0.02em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width:32rem">
+    <header>
+      <h1 class="h3 mb-1" style="letter-spacing:-0.03em">Sign the agreement</h1>
+      <p class="fg-3 mb-0">Draw with a pointer, or type your name instead.</p>
+    </header>
+    <div class="tabs">
+      <div role="tablist" aria-orientation="horizontal" class="nav tabs-list">
+        <button type="button" id="tabs-1-draw-trigger" data-bs-toggle="tab" data-bs-target="#tabs-1-draw-content" role="tab" aria-controls="tabs-1-draw-content" aria-selected="true" class="nav-link active">Draw</button>
+        <button type="button" id="tabs-1-type-trigger" data-bs-toggle="tab" data-bs-target="#tabs-1-type-content" role="tab" aria-controls="tabs-1-type-content" aria-selected="false" tabindex="-1" class="nav-link">Type</button>
+      </div>
+      <div id="tabs-1-draw-content" role="tabpanel" aria-labelledby="tabs-1-draw-trigger" tabindex="0" class="tab-pane active d-flex flex-column gap-3 pt-3">
+        <canvas class="pad" aria-label="Signature pad"></canvas>
+        <button class="btn btn-outline align-self-start" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eraser" aria-hidden="true"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"></path><path d="m5.082 11.09 8.828 8.828"></path></svg>Clear</button>
+      </div>
+      <div id="tabs-1-type-content" role="tabpanel" aria-labelledby="tabs-1-type-trigger" tabindex="0" class="tab-pane d-flex flex-column gap-3 pt-3">
+        <div role="group" class="form-field">
+          <label class="form-label" for="typed-name">Full legal name</label>
+          <input class="form-control" id="typed-name" autoComplete="name" value="">
+        </div>
+        <div class="typed" aria-hidden="true">Your name</div>
+      </div>
+    </div>
+    <button class="btn btn-solid theme-primary align-self-start" type="button" disabled>Apply signature</button>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

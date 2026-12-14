@@ -26,6 +26,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/verify-email/page.tsx"
+    },
+    {
+      "path": "html/auth-03.html",
+      "type": "page",
+      "framework": "html",
+      "target": "auth.html"
     }
   ]
 }

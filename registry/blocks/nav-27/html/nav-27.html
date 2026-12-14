@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skip link</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <div class="d-flex min-vh-100 flex-column">
+    <a class="visually-hidden-focusable btn btn-solid theme-primary position-absolute top-0 start-0 m-3 z-3" href="#content">Skip to content</a>
+    <header class="border-bottom">
+      <nav class="d-flex flex-wrap gap-3 px-4 py-3" aria-label="Main">
+        <a class="fw-medium text-decoration-none" href="#">Acme</a>
+        <a class="text-decoration-none" href="#">Product</a>
+        <a class="text-decoration-none" href="#">Pricing</a>
+        <a class="text-decoration-none" href="#">Docs</a>
+        <a class="text-decoration-none" href="#">Blog</a>
+        <a class="text-decoration-none" href="#">Changelog</a>
+        <a class="text-decoration-none" href="#">Careers</a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1" class="p-7">
+      <h1 class="h3">Product</h1>
+      <p class="fg-3 mb-0" style="max-width: 36rem">Press Tab once. The skip link is the first stop, and it moves focus to this heading's section, past the navigation.</p>
+    </main>
+  </div>
+</body>
+</html>

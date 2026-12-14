@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transactions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 36rem">
+    <header>
+      <p class="fg-3 small mb-1">Activity</p>
+      <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Transactions</h1>
+    </header>
+
+    <div class="input-group">
+      <span class="input-group-text"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+      <input class="form-control" id="tx-search" type="search" placeholder="Search merchants or notes" aria-label="Search transactions">
+    </div>
+
+    <div class="d-flex flex-wrap gap-2" role="group" aria-label="Transaction filters">
+      <button type="button" class="chip chip-outline" aria-pressed="true">All</button>
+      <button type="button" class="chip chip-outline" aria-pressed="false">Money in</button>
+      <button type="button" class="chip chip-outline" aria-pressed="false">Money out</button>
+    </div>
+
+    <div class="d-flex flex-column gap-5">
+      <section aria-labelledby="day-Today">
+        <h2 id="day-Today" class="h6 fg-3 mb-2 text-uppercase" style="letter-spacing: 0.06em">Today</h2>
+        <ul class="list-unstyled mb-0">
+          <li class="border-top">
+            <a href="#" class="py-3 d-flex align-items-center gap-3 text-decoration-none fg-body">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 2.25rem; height: 2.25rem; background: color-mix(in oklch, var(--foreground) 6%, transparent)" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+              <span class="flex-grow-1 min-w-0">
+                <span class="fw-medium d-block text-truncate">Harbor Coffee</span>
+                <span class="fg-3 small">Card ···9021</span>
+              </span>
+              <span class="fw-semibold flex-shrink-0" style="font-variant-numeric: tabular-nums">-$6.40</span>
+            </a>
+          </li>
+          <li class="border-top">
+            <a href="#" class="py-3 d-flex align-items-center gap-3 text-decoration-none fg-body">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 2.25rem; height: 2.25rem; background: color-mix(in oklch, var(--foreground) 6%, transparent)" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg></span>
+              <span class="flex-grow-1 min-w-0">
+                <span class="fw-medium d-block text-truncate">Payroll</span>
+                <span class="fg-3 small">Direct deposit</span>
+              </span>
+              <span class="fw-semibold flex-shrink-0 fg-success" style="font-variant-numeric: tabular-nums">+$2,480.00</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section aria-labelledby="day-Yesterday">
+        <h2 id="day-Yesterday" class="h6 fg-3 mb-2 text-uppercase" style="letter-spacing: 0.06em">Yesterday</h2>
+        <ul class="list-unstyled mb-0">
+          <li class="border-top">
+            <a href="#" class="py-3 d-flex align-items-center gap-3 text-decoration-none fg-body">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 2.25rem; height: 2.25rem; background: color-mix(in oklch, var(--foreground) 6%, transparent)" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+              <span class="flex-grow-1 min-w-0">
+                <span class="fw-medium d-block text-truncate">Acme Cloud</span>
+                <span class="fg-3 small">Subscription</span>
+              </span>
+              <span class="fw-semibold flex-shrink-0" style="font-variant-numeric: tabular-nums">-$49.00</span>
+            </a>
+          </li>
+          <li class="border-top">
+            <a href="#" class="py-3 d-flex align-items-center gap-3 text-decoration-none fg-body">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 2.25rem; height: 2.25rem; background: color-mix(in oklch, var(--foreground) 6%, transparent)" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg></span>
+              <span class="flex-grow-1 min-w-0">
+                <span class="fw-medium d-block text-truncate">Refund · Northwind</span>
+                <span class="fg-3 small">Transfer</span>
+              </span>
+              <span class="fw-semibold flex-shrink-0 fg-success" style="font-variant-numeric: tabular-nums">+$120.00</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section aria-labelledby="day-Mon-Mar-3">
+        <h2 id="day-Mon-Mar-3" class="h6 fg-3 mb-2 text-uppercase" style="letter-spacing: 0.06em">Mon, Mar 3</h2>
+        <ul class="list-unstyled mb-0">
+          <li class="border-top">
+            <a href="#" class="py-3 d-flex align-items-center gap-3 text-decoration-none fg-body">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 2.25rem; height: 2.25rem; background: color-mix(in oklch, var(--foreground) 6%, transparent)" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+              <span class="flex-grow-1 min-w-0">
+                <span class="fw-medium d-block text-truncate">City Transit</span>
+                <span class="fg-3 small">Wallet</span>
+              </span>
+              <span class="fw-semibold flex-shrink-0" style="font-variant-numeric: tabular-nums">-$2.75</span>
+            </a>
+          </li>
+          <li class="border-top">
+            <a href="#" class="py-3 d-flex align-items-center gap-3 text-decoration-none fg-body">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 2.25rem; height: 2.25rem; background: color-mix(in oklch, var(--foreground) 6%, transparent)" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+              <span class="flex-grow-1 min-w-0">
+                <span class="fw-medium d-block text-truncate">Ada Okonkwo</span>
+                <span class="fg-3 small">P2P send</span>
+              </span>
+              <span class="fw-semibold flex-shrink-0" style="font-variant-numeric: tabular-nums">-$85.00</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section aria-labelledby="day-Sun-Mar-2">
+        <h2 id="day-Sun-Mar-2" class="h6 fg-3 mb-2 text-uppercase" style="letter-spacing: 0.06em">Sun, Mar 2</h2>
+        <ul class="list-unstyled mb-0">
+          <li class="border-top">
+            <a href="#" class="py-3 d-flex align-items-center gap-3 text-decoration-none fg-body">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 2.25rem; height: 2.25rem; background: color-mix(in oklch, var(--foreground) 6%, transparent)" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg></span>
+              <span class="flex-grow-1 min-w-0">
+                <span class="fw-medium d-block text-truncate">Interest</span>
+                <span class="fg-3 small">Savings</span>
+              </span>
+              <span class="fw-semibold flex-shrink-0 fg-success" style="font-variant-numeric: tabular-nums">+$4.12</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <span class="badge badge-outline">Showing last 7 days</span>
+    </div>
+  </main>
+</body>
+</html>

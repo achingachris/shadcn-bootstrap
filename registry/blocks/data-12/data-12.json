@@ -22,6 +22,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/tree-view/page.tsx"
+    },
+    {
+      "path": "html/data-12.html",
+      "type": "page",
+      "framework": "html",
+      "target": "tree-view.html"
     }
   ]
 }

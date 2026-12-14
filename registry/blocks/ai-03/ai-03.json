@@ -31,6 +31,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/ai/history/page.module.css"
+    },
+    {
+      "path": "html/ai-03.html",
+      "type": "page",
+      "framework": "html",
+      "target": "history.html"
     }
   ]
 }

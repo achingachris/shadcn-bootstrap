@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <div class="d-flex min-vh-100 flex-column gap-4 p-7">
+    <div>
+      <h1 class="h3 mb-2">Settings</h1>
+      <p class="fg-3 mb-0">The tabs run down the side. The panel sits next to them.</p>
+    </div>
+    <div class="tabs tabs-vertical align-items-start gap-6">
+      <div class="nav tabs-list tabs-list-line" role="tablist" aria-label="Settings" aria-orientation="vertical">
+        <button type="button" class="nav-link active" data-value="account" id="tabs-account-tab" data-bs-toggle="tab" data-bs-target="#tabs-account" role="tab" aria-controls="tabs-account" aria-selected="true">Account</button>
+        <button type="button" class="nav-link" data-value="security" id="tabs-security-tab" data-bs-toggle="tab" data-bs-target="#tabs-security" role="tab" aria-controls="tabs-security" aria-selected="false" tabindex="-1">Security</button>
+        <button type="button" class="nav-link" data-value="billing" id="tabs-billing-tab" data-bs-toggle="tab" data-bs-target="#tabs-billing" role="tab" aria-controls="tabs-billing" aria-selected="false" tabindex="-1">Billing</button>
+        <button type="button" class="nav-link" data-value="notifications" id="tabs-notifications-tab" data-bs-toggle="tab" data-bs-target="#tabs-notifications" role="tab" aria-controls="tabs-notifications" aria-selected="false" tabindex="-1">Notifications</button>
+      </div>
+      <div class="tab-pane active show" id="tabs-account" role="tabpanel" aria-labelledby="tabs-account-tab"><h2 class="h5">Account</h2><p class="mb-0" style="max-width: 28rem">Your name, email, and the photo people see next to comments.</p></div>
+      <div class="tab-pane" id="tabs-security" role="tabpanel" aria-labelledby="tabs-security-tab" hidden><h2 class="h5">Security</h2><p class="mb-0" style="max-width: 28rem">Password, sessions, and the keys this workspace trusts.</p></div>
+      <div class="tab-pane" id="tabs-billing" role="tabpanel" aria-labelledby="tabs-billing-tab" hidden><h2 class="h5">Billing</h2><p class="mb-0" style="max-width: 28rem">The plan, the card on file, and last month's invoice.</p></div>
+      <div class="tab-pane" id="tabs-notifications" role="tabpanel" aria-labelledby="tabs-notifications-tab" hidden><h2 class="h5">Notifications</h2><p class="mb-0" style="max-width: 28rem">Which events reach your inbox, and which stay in the app.</p></div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

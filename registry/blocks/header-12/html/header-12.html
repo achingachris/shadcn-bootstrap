@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Header</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <div class="d-flex min-vh-100 flex-column px-7 py-6 gap-4">
+    <header class="d-flex flex-column gap-4">
+      <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+        <div>
+          <h1 class="h3 mb-1">Website redesign</h1>
+          <p class="fg-3 mb-0">Tabs sit in the header, under the title, and the page below follows the one you pick.</p>
+        </div>
+        <a class="btn btn-solid theme-primary gap-2" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> New task</a>
+      </div>
+      <div class="tabs">
+        <div class="nav tabs-list tabs-list-line" role="tablist" aria-label="Project">
+          <button type="button" class="nav-link active" data-value="overview" id="tabs-overview-tab" data-bs-toggle="tab" data-bs-target="#tabs-overview" role="tab" aria-controls="tabs-overview" aria-selected="true">Overview</button>
+          <button type="button" class="nav-link" data-value="activity" id="tabs-activity-tab" data-bs-toggle="tab" data-bs-target="#tabs-activity" role="tab" aria-controls="tabs-activity" aria-selected="false" tabindex="-1">Activity</button>
+          <button type="button" class="nav-link" data-value="files" id="tabs-files-tab" data-bs-toggle="tab" data-bs-target="#tabs-files" role="tab" aria-controls="tabs-files" aria-selected="false" tabindex="-1">Files</button>
+        </div>
+        <div class="tab-pane active pt-4" id="tabs-overview" data-value="overview" role="tabpanel" aria-labelledby="tabs-overview-tab" tabindex="0">
+          <p class="mb-0" style="max-width: 36rem">Launch is Thursday. The homepage and the pricing page are the two pages still open.</p>
+        </div>
+        <div class="tab-pane pt-4" id="tabs-activity" data-value="activity" role="tabpanel" aria-labelledby="tabs-activity-tab" tabindex="0">
+          <p class="mb-0" style="max-width: 36rem">Amina commented on the hero. Jordan moved the review to this afternoon.</p>
+        </div>
+        <div class="tab-pane pt-4" id="tabs-files" data-value="files" role="tabpanel" aria-labelledby="tabs-files-tab" tabindex="0">
+          <p class="mb-0" style="max-width: 36rem">Three files: the brief, the type ramp, and the exported frames.</p>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

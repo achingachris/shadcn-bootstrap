@@ -259,6 +259,17 @@ function applyBlockViewer(viewer: HTMLElement) {
   else frame.setAttribute("data-narrow", "");
 }
 
+// "Download <block>.html": the page's source is already on the page, in its code block's copy button.
+document.addEventListener("click", (event) => {
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-block-download]");
+  const source = button?.closest(".block-viewer-framework")?.querySelector<HTMLElement>(".docs-code [data-copy]")?.dataset.copy;
+  if (!button || source === undefined) return;
+  const url = URL.createObjectURL(new Blob([source], { type: "text/html" }));
+  const link = Object.assign(document.createElement("a"), { href: url, download: button.dataset.blockDownload });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+});
+
 document.addEventListener("change", (event) => {
   const input = event.target as HTMLInputElement;
   const viewer = input.closest<HTMLElement>("[data-block-viewer]");

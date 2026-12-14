@@ -26,6 +26,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/posts/page.tsx"
+    },
+    {
+      "path": "html/communication-20.html",
+      "type": "page",
+      "framework": "html",
+      "target": "posts.html"
     }
   ]
 }

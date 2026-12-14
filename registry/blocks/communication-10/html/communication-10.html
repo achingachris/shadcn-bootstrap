@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forum threads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 48rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <p class="fg-3 small mb-1">Community</p>
+        <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Forum</h1>
+      </div>
+      <button type="button" class="btn btn-solid theme-primary">New thread</button>
+    </header>
+    <div class="d-flex flex-column gap-3">
+      <input class="form-control" placeholder="Search threads" aria-label="Search threads">
+      <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter by tag">
+        <button type="button" class="chip" aria-pressed="true">All</button>
+        <button type="button" class="chip" aria-pressed="false">Bootstrap</button>
+        <button type="button" class="chip" aria-pressed="false">Charts</button>
+        <button type="button" class="chip" aria-pressed="false">A11y</button>
+        <button type="button" class="chip" aria-pressed="false">CLI</button>
+        <button type="button" class="chip" aria-pressed="false">UX</button>
+      </div>
+    </div>
+    <ul class="list-unstyled mb-0 border-top">
+      <li class="border-bottom py-3">
+        <a href="#" class="text-decoration-none fg-body d-flex flex-column gap-2">
+          <div class="d-flex align-items-start justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-2 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fg-3 flex-shrink-0"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg><span class="fw-medium text-truncate">Alpha.2 class rename checklist</span></div>
+            <span class="fg-3 small flex-shrink-0 d-flex align-items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 18</span>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2"><span class="badge badge-outline">Bootstrap</span><span class="badge badge-outline">Docs</span><span class="fg-3 small ms-auto">Jon · 12m</span></div>
+        </a>
+      </li>
+      <li class="border-bottom py-3">
+        <a href="#" class="text-decoration-none fg-body d-flex flex-column gap-2">
+          <div class="d-flex align-items-start justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-2 min-w-0"><span class="fw-medium text-truncate">Should charts keep Recharts out forever?</span></div>
+            <span class="fg-3 small flex-shrink-0 d-flex align-items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 42</span>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2"><span class="badge badge-outline">Charts</span><span class="badge badge-outline">RFC</span><span class="fg-3 small ms-auto">Mei · 1h</span></div>
+        </a>
+      </li>
+      <li class="border-bottom py-3">
+        <a href="#" class="text-decoration-none fg-body d-flex flex-column gap-2">
+          <div class="d-flex align-items-start justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-2 min-w-0"><span class="fw-medium text-truncate">RTL audit for sidebar menus</span></div>
+            <span class="fg-3 small flex-shrink-0 d-flex align-items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 9</span>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2"><span class="badge badge-outline">A11y</span><span class="badge badge-outline">CSS</span><span class="fg-3 small ms-auto">Elena · 3h</span></div>
+        </a>
+      </li>
+      <li class="border-bottom py-3">
+        <a href="#" class="text-decoration-none fg-body d-flex flex-column gap-2">
+          <div class="d-flex align-items-start justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-2 min-w-0"><span class="fw-medium text-truncate">CLI install targets for Vue SFCs</span></div>
+            <span class="fg-3 small flex-shrink-0 d-flex align-items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 6</span>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2"><span class="badge badge-outline">CLI</span><span class="badge badge-outline">Vue</span><span class="fg-3 small ms-auto">Samir · Yesterday</span></div>
+        </a>
+      </li>
+      <li class="border-bottom py-3">
+        <a href="#" class="text-decoration-none fg-body d-flex flex-column gap-2">
+          <div class="d-flex align-items-start justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-2 min-w-0"><span class="fw-medium text-truncate">Empty state copy for notification center</span></div>
+            <span class="fg-3 small flex-shrink-0 d-flex align-items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 3</span>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2"><span class="badge badge-outline">UX</span><span class="badge badge-outline">Copy</span><span class="fg-3 small ms-auto">Amina · 2d</span></div>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+</body>
+</html>

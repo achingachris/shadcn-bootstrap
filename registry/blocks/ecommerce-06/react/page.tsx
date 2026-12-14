@@ -39,7 +39,7 @@ export default function Page() {
       <Row gutter={6}>
         <Col span={12} lg={7}>
           <div className="d-flex flex-column gap-3">
-            <div className="ratio-1x1 position-relative overflow-hidden d-block border bg-body-secondary">
+            <div className="ratio-1x1 position-relative overflow-hidden d-block border bg-2">
               <Image src={images[activeImage]} alt="" className="object-fit-cover position-absolute top-0 start-0 w-100 h-100" />
             </div>
             <div className="d-flex gap-2" role="list">
@@ -72,7 +72,7 @@ export default function Page() {
               <h1 className="h2 mb-2" style={{ letterSpacing: "-0.04em" }}>
                 Boxy linen shirt
               </h1>
-              <p className="mb-0 fs-5" style={{ fontVariantNumeric: "tabular-nums" }}>
+              <p className="mb-0 fs-lg" style={{ fontVariantNumeric: "tabular-nums" }}>
                 $128
               </p>
             </div>

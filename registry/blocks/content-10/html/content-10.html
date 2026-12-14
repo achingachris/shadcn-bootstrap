@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Before and after slider</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .frame {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 10;
+      background: var(--background);
+      user-select: none;
+      --reveal: 50%;
+    }
+    .layer { position: absolute; inset: 0; }
+    .layer img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .after { clip-path: inset(0 0 0 var(--reveal, 50%)); }
+    .handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--reveal, 50%);
+      width: 2px;
+      background: var(--foreground);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .handle::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 2px solid var(--foreground);
+      border-radius: 999px;
+      background: var(--background);
+      transform: translate(-50%, -50%);
+    }
+    .label {
+      position: absolute;
+      top: 0.75rem;
+      z-index: 1;
+      padding: 0.25rem 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--background);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .label-before { left: 0.75rem; }
+    .label-after { right: 0.75rem; }
+    .range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+    }
+  </style>
+</head>
+<body>
+  <section class="px-7 py-11">
+    <div class="mx-auto d-flex flex-column gap-4" style="max-width: 48rem">
+      <header>
+        <h1 class="h2 mb-2" style="letter-spacing: -0.03em">Before and after</h1>
+        <p class="fg-3 mb-0">Drag the handle to compare the two frames. Labels stay fixed so the cut never hides which side is which.</p>
+      </header>
+      <div class="frame" style="--reveal: 50%">
+        <div class="layer">
+          <img class="img-fluid" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="Before: the storefront with the old signage">
+        </div>
+        <div class="layer after">
+          <img class="img-fluid" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="After: the storefront with the new facade">
+        </div>
+        <span class="label label-before">Before</span>
+        <span class="label label-after">After</span>
+        <div class="handle" aria-hidden="true"></div>
+        <input class="range" type="range" min="0" max="100" value="50" aria-label="Compare before and after" aria-valuetext="50% after revealed" oninput="this.parentElement.style.setProperty('--reveal', this.value + '%'); this.setAttribute('aria-valuetext', this.value + '% after revealed')">
+      </div>
+    </div>
+  </section>
+</body>
+</html>

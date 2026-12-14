@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model and agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto" style="max-width: 64rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-5">
+      <div>
+        <p class="small fg-3 mb-1">Routing</p>
+        <h1 class="h2 mb-1" style="letter-spacing: -0.04em">Model and agent</h1>
+        <p class="fg-3 mb-0">Pick a profile by capability, not by marketing name.</p>
+      </div>
+      <span class="badge badge-outline">Model</span>
+    </header>
+
+    <div class="row g-3 mb-5">
+      <div class="col-12 md:col-4">
+        <button type="button" class="w-100 text-start border bg-body p-0 h-100" style="border-radius: var(--radius); border-color: var(--foreground); outline: 1px solid var(--foreground);" aria-pressed="true">
+          <div class="card border-0 h-100">
+            <div class="card-header">
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <div class="card-title d-flex align-items-center gap-2 mb-0"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>Flash 4</div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div class="card-description">Fast drafts and short answers inside the editor.</div>
+            </div>
+            <div class="card-body d-flex flex-wrap gap-2">
+              <span class="chip chip-outline">Chat</span>
+              <span class="chip chip-outline">Rewrite</span>
+              <span class="chip chip-outline">Summarize</span>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div class="col-12 md:col-4">
+        <button type="button" class="w-100 text-start border bg-body p-0 h-100" style="border-radius: var(--radius);" aria-pressed="false">
+          <div class="card border-0 h-100">
+            <div class="card-header">
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <div class="card-title d-flex align-items-center gap-2 mb-0"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>Scholar</div>
+                
+              </div>
+              <div class="card-description">Multi-step research with citations and tool traces.</div>
+            </div>
+            <div class="card-body d-flex flex-wrap gap-2">
+              <span class="chip chip-outline">Web search</span>
+              <span class="chip chip-outline">Citations</span>
+              <span class="chip chip-outline">Long context</span>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div class="col-12 md:col-4">
+        <button type="button" class="w-100 text-start border bg-body p-0 h-100" style="border-radius: var(--radius);" aria-pressed="false">
+          <div class="card border-0 h-100">
+            <div class="card-header">
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <div class="card-title d-flex align-items-center gap-2 mb-0"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>Coder</div>
+                
+              </div>
+              <div class="card-description">Reads the workspace, proposes patches, runs light checks.</div>
+            </div>
+            <div class="card-body d-flex flex-wrap gap-2">
+              <span class="chip chip-outline">Code edit</span>
+              <span class="chip chip-outline">Diff preview</span>
+              <span class="chip chip-outline">Tests</span>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <section class="border p-4" style="border-radius: var(--radius)">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div>
+          <h2 class="h5 mb-1">Flash 4</h2>
+          <p class="fg-3 small mb-0">Default for new chats in this workspace</p>
+        </div>
+        <button type="button" class="btn btn-solid theme-primary btn-sm">Use Flash 4</button>
+      </div>
+      <hr class="mb-3">
+      <div class="d-flex flex-wrap gap-4">
+        <div class="d-flex align-items-center gap-2">
+          <span class="fg-3"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+          <div>
+            <p class="small fg-3 mb-0">Latency</p>
+            <p class="mb-0 fw-medium" style="font-variant-numeric: tabular-nums">~1.2s</p>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="fg-3"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <div>
+            <p class="small fg-3 mb-0">Context window</p>
+            <p class="mb-0 fw-medium" style="font-variant-numeric: tabular-nums">128k tokens</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

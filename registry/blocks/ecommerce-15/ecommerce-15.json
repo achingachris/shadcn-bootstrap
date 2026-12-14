@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/checkout/coupon/page.tsx"
+    },
+    {
+      "path": "html/ecommerce-15.html",
+      "type": "page",
+      "framework": "html",
+      "target": "coupon.html"
     }
   ]
 }

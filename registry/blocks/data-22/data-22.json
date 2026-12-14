@@ -26,6 +26,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/store-locator/page.tsx"
+    },
+    {
+      "path": "html/data-22.html",
+      "type": "page",
+      "framework": "html",
+      "target": "store-locator.html"
     }
   ]
 }

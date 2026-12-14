@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Update available</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto d-flex flex-column gap-4" style="max-width: 42rem">
+    <header>
+      <p class="fg-3 small mb-1">Releases</p>
+      <h1 class="h2 mb-1" style="letter-spacing: -0.04em">Update available</h1>
+      <p class="fg-3 mb-0">Offer a reload path and a short list of what changed.</p>
+    </header>
+    <div class="alert" role="alert">
+      <div class="alert-title d-flex align-items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+        Version 0.0.6 is ready
+      </div>
+      <div class="alert-description">Reload to pick up performance fixes and the new print styles. Unsaved drafts stay in local storage.</div>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <button type="button" class="btn btn-solid theme-primary btn-sm">Reload now</button>
+        <button type="button" class="btn btn-outline btn-sm" data-bs-toggle="dialog" data-bs-target="#release-notes" aria-haspopup="dialog" aria-controls="release-notes">Release notes</button>
+        <button type="button" class="btn btn-text btn-sm">Later</button>
+      </div>
+    </div>
+    <dialog class="dialog" id="release-notes" aria-labelledby="release-notes-title" aria-describedby="release-notes-description" style="width: 425px">
+      <div class="dialog-header">
+        <h2 class="dialog-title" id="release-notes-title">0.0.6 release notes</h2>
+        <p class="dialog-description" id="release-notes-description">Shipped to all workspaces on this channel.</p>
+      </div>
+      <ul class="mb-0 ps-4">
+        <li>Faster first paint on dashboard shells</li>
+        <li>Print styles for document views</li>
+        <li>Accessibility contrast presets</li>
+      </ul>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-outline" data-bs-dismiss="dialog">Close</button>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </dialog>
+    <section class="border rounded-4 p-4">
+      <h2 class="h5 mb-2">Workspace</h2>
+      <p class="fg-3 small mb-0" role="status">You are still on the previous build.</p>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>
