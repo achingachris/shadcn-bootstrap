@@ -1,12 +1,12 @@
 ---
 name: shadcn-bootstrap-from-bootstrap5
-description: Move a Bootstrap 5 project to Bootstrap 6 plus shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6. Covers the Bootstrap 6 alpha renames (btn-primary to btn-solid theme-primary, alert-danger to alert theme-danger, form-check to check, form-switch to switch, form-select to select.form-control, modal to a native dialog, offcanvas to drawer, dropdown to menu, text-muted to fg-3, fs-1 to fs-6 to the fs-xs to fs-6xl scale), responsive prefixes (col-md-6 to md:col-6, d-md-flex to md:d-flex), the ESM-only JavaScript with Floating UI instead of Popper, renamed plugins and events (Modal to Dialog, show.bs.modal to show.bs.dialog), Sass @use instead of @import, and replacing Sass color variables with shadcn tokens. Use when upgrading from Bootstrap 5 to Bootstrap 6, giving a Bootstrap 5 site the shadcn look, or when Bootstrap 5 classes stop working after installing shadcn-bootstrap.
+description: Move a Bootstrap 5 project to Bootstrap 6 plus shadcn-bootstrap. Covers the Bootstrap 6 alpha renames (btn-primary to btn-solid theme-primary, alert-danger to alert theme-danger, form-check to check, form-switch to switch, form-select to select.form-control, modal to a native dialog, offcanvas to drawer, dropdown to menu, text-muted to fg-3, fs-1 to fs-6 to the fs-xs to fs-6xl scale), responsive prefixes (col-md-6 to md:col-6, d-md-flex to md:d-flex), the ESM-only JavaScript with Floating UI instead of Popper, renamed plugins and events (Modal to Dialog, show.bs.modal to show.bs.dialog), Sass @use instead of @import, and replacing Sass color variables with shadcn tokens. Use when upgrading from Bootstrap 5 to Bootstrap 6, giving a Bootstrap 5 site the shadcn look, or when Bootstrap 5 classes stop working after installing shadcn-bootstrap.
 guide: /docs/installation/
 ---
 
 # Move a Bootstrap 5 project to Bootstrap 6 and shadcn-bootstrap
 
-shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6. It does not support Bootstrap 5: its CSS styles Bootstrap 6 class names, and Bootstrap 6 (`6.0.0-alpha.2`) renamed much of Bootstrap 5. So the work is mostly a Bootstrap 5 to 6 upgrade; the shadcn look then comes from loading one more stylesheet.
+shadcn-bootstrap targets Bootstrap 6. It does not support Bootstrap 5: its CSS styles Bootstrap 6 class names, and Bootstrap 6 (`6.0.0-alpha.2`) renamed much of Bootstrap 5. So the work is mostly a Bootstrap 5 to 6 upgrade; the shadcn look then comes from loading one more stylesheet.
 
 Bootstrap 6 is alpha. Every rename below was checked against `6.0.0-alpha.2`; for anything not listed, check the installed CSS before keeping a class (Step 7).
 

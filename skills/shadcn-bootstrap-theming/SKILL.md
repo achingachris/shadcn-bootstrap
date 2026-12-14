@@ -1,12 +1,12 @@
 ---
 name: shadcn-bootstrap-theming
-description: Customize the look of shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6. Covers shadcn's tokens in tokens.css (light-dark() color pairs, --radius, --font-sans and --font-mono), the bridge that maps them onto Bootstrap's --bs-* variables, the five base color theme files, accent colors, radius, fonts and custom colors from the theme generator, the success, warning and info status colors, adding a theme color such as a brand color, scoped themes with [data-sb-theme], and dark mode with data-bs-theme plus a toggle that respects the OS preference. Use when changing the primary color, brand colors, radius, the font, base color (zinc, slate, stone, neutral, gray), adding a color, theming part of a page, adding dark mode or a light/dark toggle, fixing a flash of the wrong mode, or when Bootstrap's own variables don't follow the shadcn tokens.
+description: Customize the look of shadcn-bootstrap. Covers shadcn's tokens in tokens.css (light-dark() color pairs, --radius, --font-sans and --font-mono), the bridge that maps them onto Bootstrap's --bs-* variables, the five base color theme files, accent colors, radius, fonts and custom colors from the theme generator, the success, warning and info status colors, adding a theme color such as a brand color, scoped themes with [data-sb-theme], and dark mode with data-bs-theme plus a toggle that respects the OS preference. Use when changing the primary color, brand colors, radius, the font, base color (zinc, slate, stone, neutral, gray), adding a color, theming part of a page, adding dark mode or a light/dark toggle, fixing a flash of the wrong mode, or when Bootstrap's own variables don't follow the shadcn tokens.
 guide: /docs/theming/
 ---
 
 # Theme shadcn-bootstrap
 
-shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6. Theming works in three layers:
+shadcn-bootstrap targets Bootstrap 6. Theming works in three layers:
 
 1. **Tokens** (`tokens.css`): shadcn's variable names, `--background`, `--foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--muted`, `--muted-foreground`, `--accent`, `--destructive`, `--border`, `--input`, `--ring`, `--radius`, `--font-sans`, `--font-mono`, `--chart-1` to `--chart-5` and the `--sidebar-*` set. Each color is `light-dark(<light>, <dark>)`.
 2. **Bridge** (`bridge.css`): maps the tokens onto Bootstrap 6's `--bs-*` variables (`--bs-bg-body`, `--bs-fg-3`, `--bs-border-color`, `--bs-radius-1` to `-9`, `--bs-body-font-family`, `--bs-font-mono`, `--bs-focus-ring-*`, `--bs-primary-*`, `--bs-danger-*`…), so even Bootstrap components you haven't added CSS for follow.

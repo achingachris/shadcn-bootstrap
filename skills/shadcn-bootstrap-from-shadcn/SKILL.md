@@ -1,12 +1,12 @@
 ---
 name: shadcn-bootstrap-from-shadcn
-description: Convert shadcn/ui code (Radix UI plus Tailwind CSS) or examples copied from ui.shadcn.com into shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6. Covers mapping each component (all 66 shadcn/ui components are built; check catalog release vs installed version), API differences from the Radix versions (no open or onOpenChange, data-bs-* behavior, ComboboxControl for multiple values, placement on the trigger), and translating Tailwind utilities to Bootstrap 6 utilities (spacing steps, the md:d-flex style responsive prefix, fg-3 for muted text). Use when porting a shadcn/ui page, block or component to Bootstrap, replacing Tailwind classes with Bootstrap 6 classes, migrating from shadcn/ui or shadcn-vue to shadcn-bootstrap, or asking what the Bootstrap version of a shadcn component or Tailwind class is.
+description: Convert shadcn/ui code (Radix UI plus Tailwind CSS) or examples copied from ui.shadcn.com into shadcn-bootstrap. Covers mapping each component (all 66 shadcn/ui components are built; check catalog release vs installed version), API differences from the Radix versions (no open or onOpenChange, data-bs-* behavior, ComboboxControl for multiple values, placement on the trigger), and translating Tailwind utilities to Bootstrap 6 utilities (spacing steps, the md:d-flex style responsive prefix, fg-3 for muted text). Use when porting a shadcn/ui page, block or component to Bootstrap, replacing Tailwind classes with Bootstrap 6 classes, migrating from shadcn/ui or shadcn-vue to shadcn-bootstrap, or asking what the Bootstrap version of a shadcn component or Tailwind class is.
 guide: /docs/migration/
 ---
 
 # Convert shadcn/ui code to shadcn-bootstrap
 
-shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6. Components keep shadcn's names, parts and most props, so imports and JSX usually survive. What changes: Radix behavior becomes Bootstrap's JavaScript (`data-bs-*`), and Tailwind classes become Bootstrap 6 utilities. Bootstrap 6 (`6.0.0-alpha.2`) renamed many Bootstrap 5 classes, so check every class name against Bootstrap's installed CSS and shadcn-bootstrap's own.
+shadcn-bootstrap targets Bootstrap 6. Components keep shadcn's names, parts and most props, so imports and JSX usually survive. What changes: Radix behavior becomes Bootstrap's JavaScript (`data-bs-*`), and Tailwind classes become Bootstrap 6 utilities. Bootstrap 6 (`6.0.0-alpha.2`) renamed many Bootstrap 5 classes, so check every class name against Bootstrap's installed CSS and shadcn-bootstrap's own.
 
 Set up the project first with the framework skill (`shadcn-bootstrap-react`, `-next`, `-vue`, `-angular`), then copy components with `shadcn-bootstrap-components`.
 

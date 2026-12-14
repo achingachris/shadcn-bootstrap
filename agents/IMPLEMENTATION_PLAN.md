@@ -742,14 +742,14 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 | Bootstrap 6 is alpha; tokens, classes and layering can change (alpha.2 still emits `:root` tokens outside its declared `root` layer) | Exact pin, CI on each prerelease, all mappings in `_bridge.scss`, a name-diff script |
 | Browser floor Chrome/Edge 138+, Firefox 147+, Safari 26+ (Alpha 2) | Same floor, stated in docs; no fallbacks needed for `oklch()`, `color-mix()`, `light-dark()` |
 | Tier 3 needed JS Bootstrap doesn't ship | Built with CSS, markup and Bootstrap's plugins where they exist; JS-driven components still need checking in real framework apps (#22) |
-| Using the "shadcn" name | No shadcn logo, no implied endorsement or affiliation, shadcn's MIT notice kept in LICENSE; "unofficial community port" stays in the npm description and docs where the project describes itself, but the README carries no separate disclaimer. Rename if asked |
+| Using the "shadcn" name | No shadcn logo, no implied endorsement or affiliation, shadcn's MIT notice kept in LICENSE; do not repeat "unofficial community port" in prompts, skills, or docs leads (npm description may keep one short note; README has no separate disclaimer). Rename if asked |
 | Bootstrap 6 JS touching `document` during server rendering (Next.js, Nuxt, Angular SSR) | Guides load it client-only; CLI prints the client-only pattern for SSR frameworks |
 | Three component implementations per component to maintain | Keep components thin (props → classes, no behavior), generate docs usage from one HTML source, type-check all three in CI |
 | Overlap with Shadstrap / Bootwind | Lead with Bootstrap 6 support, first-class React/Next.js/Vue/Angular guides, and the registry + CLI ownership model |
 
 ## v1 launch checklist
 - [x] Name reserved (npm package, GitHub repo)
-- [x] npm description and docs say "unofficial community port" (the README intentionally has no separate notice)
+- [x] Naming: no shadcn logo or implied endorsement; do not repeat "unofficial community port" in prompts/skills/docs leads (README has no separate notice)
 - [x] LICENSE includes shadcn's MIT notice
 - [ ] All 77 components render correctly in light and dark mode
 - [ ] Keyboard navigation and visible focus on every interactive component

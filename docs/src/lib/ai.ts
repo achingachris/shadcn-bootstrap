@@ -25,7 +25,7 @@ export const AI_PROVIDERS: AiProvider[] = [
 
 /** What "Open in …" asks about a docs page. */
 export const pagePrompt = (url: string) =>
-  `I'm reading the shadcn-bootstrap documentation (an unofficial community port of shadcn/ui for Bootstrap 6): ${url}\n\nRead that page, then help me with it: explain how it works, show examples for my framework (React, Next.js, Vue, Angular or plain HTML) and help me debug my code against it.`;
+  `I'm reading the shadcn-bootstrap documentation: ${url}\n\nRead that page, then help me with it: explain how it works, show examples for my framework (React, Next.js, Vue, Angular or plain HTML) and help me debug my code against it.`;
 
 interface ComponentPromptInput {
   /** Catalog name, e.g. "alert-dialog". */
@@ -75,7 +75,7 @@ export function componentPrompt(c: ComponentPromptInput): string {
     "Use it once on a page, following the examples in the docs, and check it in light and dark mode.",
   ];
   return [
-    `Add the ${c.title} component from shadcn-bootstrap (an unofficial community port of shadcn/ui for Bootstrap 6) to my project. Docs: ${c.url}`,
+    `Add the ${c.title} component from shadcn-bootstrap to my project. Docs: ${c.url}`,
     "",
     ...steps.map((step, i) => `${i + 1}. ${step}`),
     "",
@@ -104,7 +104,7 @@ export interface ThemePromptInput {
 export function themePrompt(t: ThemePromptInput): string {
   const fence = "```";
   return [
-    `Apply this theme to my project. It uses shadcn-bootstrap (an unofficial community port of shadcn/ui for Bootstrap 6), and the theme comes from its theme generator: ${t.generatorUrl}`,
+    `Apply this theme to my project. It uses shadcn-bootstrap, and the theme comes from its theme generator: ${t.generatorUrl}`,
     "",
     `Theme: ${t.summary}.`,
     "",
@@ -136,7 +136,7 @@ export function themePrompt(t: ThemePromptInput): string {
  */
 export const projectAgentsMd = `## UI: shadcn-bootstrap
 
-This project uses shadcn-bootstrap (an unofficial community port of shadcn/ui) on Bootstrap 6, which is in alpha. It does not use Tailwind CSS or Radix UI.
+This project uses shadcn-bootstrap on Bootstrap 6, which is in alpha. It does not use Tailwind CSS or Radix UI.
 
 - Components live in \`<components folder>\` and are ours to edit. Use them like shadcn/ui: \`<Button variant="outline">\`, \`<Card>\`, \`<DialogTrigger>\`. Add a new one from \`node_modules/shadcn-bootstrap/dist/registry/<name>/\`, never from ui.shadcn.com.
 - Styling is Bootstrap 6 classes plus shadcn-bootstrap's CSS. Never write Tailwind classes (\`flex\`, \`space-y-4\`, \`text-muted-foreground\`).

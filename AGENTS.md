@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository. Humans should start with 
 
 ## What this project is
 
-shadcn-bootstrap is an **unofficial community port** of shadcn/ui for **Bootstrap 6** (`6.0.0-alpha.2`). It ships:
+shadcn-bootstrap brings shadcn/ui-style components to **Bootstrap 6** (`6.0.0-alpha.2`). It ships:
 
 1. **CSS**: shadcn tokens, a bridge onto Bootstrap's `--bs-*` variables, and one CSS file per component.
 2. **Components**: shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) for React/Next.js, Vue and Angular. They render Bootstrap classes; the CSS does the styling and Bootstrap's own JavaScript (`data-bs-*`) does the behavior. Besides shadcn/ui's 66, Bootstrap 6 components shadcn/ui has no counterpart for (Chip, List Group, Navbar, Stepper…) are built the same way (`origin: "bootstrap"` in the catalog).
@@ -117,7 +117,7 @@ dist/                              Build output (gitignored, published to npm)
 
 ### Naming
 
-Don't use the shadcn logo or imply endorsement by or affiliation with shadcn. Keep shadcn's MIT notice in `LICENSE`. The README carries no separate disclaimer notice, and "unofficial community port" is not required wherever the project describes itself.
+Don't use the shadcn logo or imply endorsement by or affiliation with shadcn. Keep shadcn's MIT notice in `LICENSE`. Do **not** write "unofficial community port" (or "an unofficial community port of shadcn/ui for Bootstrap 6") in AI prompts, skill openers, docs leads, block/component copy, examples, or repeated boilerplate. Name the project `shadcn-bootstrap` and say it targets Bootstrap 6 when that matters. The npm `description` may keep a single short note; the README carries no separate disclaimer.
 
 ### Writing (docs, README, skills, comments, examples)
 
