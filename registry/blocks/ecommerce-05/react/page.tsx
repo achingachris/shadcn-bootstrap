@@ -72,7 +72,7 @@ export default function Page() {
             { label: "sec", value: time.seconds },
           ].map((part) => (
             <div key={part.label} className="text-center" style={{ minWidth: "3rem" }}>
-              <div className="fs-4 fw-semibold" style={{ color: "inherit" }}>
+              <div className="fs-xl fw-semibold" style={{ color: "inherit" }}>
                 {pad(part.value)}
               </div>
               <div className="small text-uppercase" style={{ color: "inherit", opacity: 0.65 }}>

@@ -52,7 +52,7 @@ export default function Page() {
           </div>
         </CardHeader>
         <CardContent>
-          <a href="#" className="text-decoration-none text-body border d-block overflow-hidden" style={{ borderRadius: "var(--radius)" }}>
+          <a href="#" className="text-decoration-none fg-body border d-block overflow-hidden" style={{ borderRadius: "var(--radius)" }}>
             <Image fluid src="/placeholder.svg" alt="" className="w-100" style={{ height: "7rem", objectFit: "cover" }} />
             <div className="p-3">
               <p className="small fg-3 mb-1 d-flex align-items-center gap-1">docs.example.com <ExternalLink size={12} aria-hidden="true" /></p>

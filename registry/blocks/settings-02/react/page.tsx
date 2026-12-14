@@ -35,7 +35,7 @@ export default function Page() {
             <div className="d-flex flex-column align-items-start gap-3">
               <Avatar style={{ width: "5.5rem", height: "5.5rem" }}>
                 <AvatarImage src="/placeholder.svg" alt="" />
-                <AvatarFallback className="fs-4">AO</AvatarFallback>
+                <AvatarFallback className="fs-xl">AO</AvatarFallback>
               </Avatar>
               <div>
                 <p className="fw-medium mb-1">Avatar</p>

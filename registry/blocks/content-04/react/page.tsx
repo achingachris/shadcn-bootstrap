@@ -63,7 +63,7 @@ export default function Page() {
                   </p>
                 </Col>
                 <Col span={12} md={6}>
-                  <AspectRatio ratio={16 / 9} className="border overflow-hidden bg-body-secondary">
+                  <AspectRatio ratio={16 / 9} className="border overflow-hidden bg-2">
                     <Image
                       fluid
                       src="/placeholder.svg"

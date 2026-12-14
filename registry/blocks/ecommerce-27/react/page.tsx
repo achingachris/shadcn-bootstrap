@@ -73,7 +73,7 @@ export default function Page() {
             </div>
           ))}
           {selected.length === 0 ? (
-            <FieldDescription className="text-danger">Select at least one item.</FieldDescription>
+            <FieldDescription className="fg-danger">Select at least one item.</FieldDescription>
           ) : null}
         </fieldset>
 

@@ -96,7 +96,7 @@ export default function Page() {
         <Col span={12} md={4}>
           <div className="d-flex flex-column gap-3">
             <div>
-              <p className="display-6 mb-1" style={{ letterSpacing: "-0.04em", fontVariantNumeric: "tabular-nums" }}>
+              <p className="fs-3xl mb-1" style={{ letterSpacing: "-0.04em", fontVariantNumeric: "tabular-nums" }}>
                 {average.toFixed(1)}
               </p>
               <Stars value={Math.round(average)} />

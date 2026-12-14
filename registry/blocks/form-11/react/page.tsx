@@ -19,7 +19,7 @@ function highlight(text: string, query: string) {
   return (
     <>
       {text.slice(0, index)}
-      <mark className="bg-warning-subtle px-0">{text.slice(index, index + query.length)}</mark>
+      <mark className="bg-subtle-warning px-0">{text.slice(index, index + query.length)}</mark>
       {text.slice(index + query.length)}
     </>
   );

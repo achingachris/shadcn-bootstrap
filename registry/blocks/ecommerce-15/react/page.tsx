@@ -92,10 +92,10 @@ export default function Page() {
             </Button>
           </div>
           {status === "invalid" ? (
-            <FieldDescription className="text-danger">That code is not valid.</FieldDescription>
+            <FieldDescription className="fg-danger">That code is not valid.</FieldDescription>
           ) : null}
           {status === "expired" ? (
-            <FieldDescription className="text-danger">That code has expired.</FieldDescription>
+            <FieldDescription className="fg-danger">That code has expired.</FieldDescription>
           ) : null}
         </Field>
       )}
