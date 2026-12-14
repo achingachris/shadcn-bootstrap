@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/checkout/payment/page.tsx"
+    },
+    {
+      "path": "html/ecommerce-22.html",
+      "type": "page",
+      "framework": "html",
+      "target": "payment.html"
     }
   ]
 }

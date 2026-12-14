@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/content/quotes/page.module.css"
+    },
+    {
+      "path": "html/content-02.html",
+      "type": "page",
+      "framework": "html",
+      "target": "quotes.html"
     }
   ]
 }

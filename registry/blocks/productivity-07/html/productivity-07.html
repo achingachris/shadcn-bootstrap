@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whiteboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .canvas {
+      position: relative;
+      min-height: 28rem;
+      background-color: var(--background);
+      background-image:
+        linear-gradient(color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .note {
+      position: absolute;
+      width: 10.5rem;
+      min-height: 7.5rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) * 0.75);
+      box-shadow: none;
+      resize: none;
+      font: inherit;
+      font-size: 0.875rem;
+      line-height: 1.4;
+      color: var(--foreground);
+    }
+    .note:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .note { transition: transform 160ms ease, box-shadow 160ms ease; }
+    }
+  </style>
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-3" style="max-width: 72rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div><p class="fg-3 small mb-1">Workshop</p><h1 class="h2 mb-0" style="letter-spacing: -0.04em">Whiteboard</h1></div>
+      <div class="d-flex flex-wrap gap-2">
+        <div class="btn-group" role="group" aria-label="Tools">
+          <button type="button" class="btn btn-solid theme-secondary btn-sm" aria-pressed="true"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z"></path></svg> Select</button>
+          <button type="button" class="btn btn-outline btn-sm" aria-pressed="false"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"></path><path d="M15 3v5a1 1 0 0 0 1 1h5"></path></svg> Sticky</button>
+          <button type="button" class="btn btn-outline btn-sm" aria-pressed="false" disabled title="Text tool is a placeholder in this demo"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"></path><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"></path><path d="M9 20h6"></path></svg> Text</button>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Delete</button>
+      </div>
+    </header>
+    <div class="border canvas" role="application" aria-label="Whiteboard canvas. Choose Sticky then click to add a note.">
+      <textarea class="note bg-1" style="left: 8%; top: 12%; outline: 2px solid var(--foreground); outline-offset: 2px" aria-label="Sticky note">Ship productivity blocks before overlays</textarea>
+      <textarea class="note bg-body" style="left: 36%; top: 28%" aria-label="Sticky note">Keep compositions varied across the set</textarea>
+      <textarea class="note bg-1" style="left: 62%; top: 16%" aria-label="Sticky note">Inverted surface for the timer only</textarea>
+    </div>
+    <p class="fg-3 small mb-0">3 notes on the board.</p>
+  </main>
+</body>
+</html>

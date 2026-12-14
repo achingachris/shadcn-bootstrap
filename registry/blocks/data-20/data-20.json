@@ -23,6 +23,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/org-chart/page.tsx"
+    },
+    {
+      "path": "html/data-20.html",
+      "type": "page",
+      "framework": "html",
+      "target": "org-chart.html"
     }
   ]
 }

@@ -22,6 +22,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/avatar-group/page.tsx"
+    },
+    {
+      "path": "html/data-30.html",
+      "type": "page",
+      "framework": "html",
+      "target": "avatar-group.html"
     }
   ]
 }

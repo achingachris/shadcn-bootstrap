@@ -19,6 +19,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/ai/search/page.tsx"
+    },
+    {
+      "path": "html/ai-15.html",
+      "type": "page",
+      "framework": "html",
+      "target": "search.html"
     }
   ]
 }

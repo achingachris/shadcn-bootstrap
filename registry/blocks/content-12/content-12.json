@@ -27,6 +27,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/content/podcast/page.tsx"
+    },
+    {
+      "path": "html/content-12.html",
+      "type": "page",
+      "framework": "html",
+      "target": "podcast.html"
     }
   ]
 }

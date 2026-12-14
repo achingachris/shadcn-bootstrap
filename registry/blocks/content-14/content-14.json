@@ -31,6 +31,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/content/embeds/page.module.css"
+    },
+    {
+      "path": "html/content-14.html",
+      "type": "page",
+      "framework": "html",
+      "target": "embeds.html"
     }
   ]
 }

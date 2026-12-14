@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passkey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 d-flex align-items-center justify-content-center p-7 md:p-11">
+    <section class="w-100 border overflow-hidden" style="max-width: 30rem; border-radius: calc(var(--radius) + 6px)">
+      <div class="p-6 md:p-7 d-flex flex-column gap-4" style="background: var(--foreground); color: var(--background)">
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <span class="fw-semibold">Acme</span>
+          <div role="tablist" aria-label="Passkey flow" class="d-flex gap-1">
+            <button type="button" role="tab" aria-selected="true" class="btn btn-sm" style="background: var(--background); color: var(--foreground); border-color: var(--background); cursor: pointer">
+              Sign in
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="btn btn-sm" style="background: transparent; color: var(--background); border-color: color-mix(in oklch, var(--background) 30%, transparent); cursor: pointer">
+              Add key
+            </button>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column gap-2 pt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+          <h1 class="h2 mb-0" style="color: inherit; letter-spacing: -0.04em; line-height: 1.05">Use your passkey</h1>
+          <p class="mb-0 small" style="opacity: 0.78; line-height: 1.55">
+            Confirm with Touch ID or your security key. Your biometric never leaves this device.
+          </p>
+        </div>
+
+        <div>
+          <button type="button" class="btn w-100" style="--bs-btn-color: var(--foreground); --bs-btn-bg: var(--background); --bs-btn-border-color: var(--background); --bs-btn-hover-color: var(--foreground); --bs-btn-hover-bg: var(--background); --bs-btn-hover-border-color: var(--background)">
+            Continue with passkey
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 md:p-7 bg-body d-flex flex-column gap-4">
+        <dl class="d-flex flex-column gap-3 mb-0 small">
+          <div class="d-flex align-items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-1 flex-shrink-0 fg-3" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>
+            <div>
+              <dt class="fw-medium">This device</dt>
+              <dd class="fg-3 mb-0">MacBook Pro · Touch ID ready</dd>
+            </div>
+          </div>
+          <div class="d-flex align-items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-1 flex-shrink-0 fg-3" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+            <div>
+              <dt class="fw-medium">Another device</dt>
+              <dd class="fg-3 mb-0">Scan a QR code with your phone or insert a USB security key.</dd>
+            </div>
+          </div>
+        </dl>
+
+        <div class="border-top pt-3 d-flex flex-wrap align-items-center justify-content-between gap-2 small">
+          <a href="#">Sign in with email instead</a>
+          <span class="fg-3">WebAuthn / FIDO2</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

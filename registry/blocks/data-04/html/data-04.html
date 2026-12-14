@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spreadsheet grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 66rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-2">
+      <div>
+        <p class="fg-3 small mb-1">Infrastructure forecast</p>
+        <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Spreadsheet grid</h1>
+      </div>
+      <div class="d-flex align-items-center gap-2 border px-3 py-1 small font-monospace" style="border-radius: var(--radius)">
+        <span class="fg-3">B1</span>
+        <span class="border-start ps-2">14200</span>
+      </div>
+    </header>
+
+    <div class="border overflow-x-auto" style="border-radius: var(--radius)">
+      <table class="table table-bordered mb-0">
+        <thead>
+          <tr class="bg-1 small fg-3">
+            <th scope="col" style="width: 2.5rem" class="text-center font-monospace">#</th>
+            <th scope="col"><span class="font-monospace me-2">A</span>Item</th>
+            <th scope="col"><span class="font-monospace me-2">B</span>Q1 ($)</th>
+            <th scope="col"><span class="font-monospace me-2">C</span>Q2 ($)</th>
+            <th scope="col"><span class="font-monospace me-2">D</span>Q3 ($)</th>
+            <th scope="col" class="text-end font-monospace">E · Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="text-center font-monospace small fg-3 bg-1 align-middle">1</th>
+            <td class="p-1"><input class="form-control border-0 shadow-none fw-medium" value="Compute" aria-label="Cell A1"></td>
+            <td class="p-1"><input class="form-control border-0 shadow-none text-end font-monospace" value="14200" aria-label="Cell B1"></td>
+            <td class="p-1"><input class="form-control border-0 shadow-none text-end font-monospace" value="15800" aria-label="Cell C1"></td>
+            <td class="p-1"><input class="form-control border-0 shadow-none text-end font-monospace" value="16400" aria-label="Cell D1"></td>
+            <td class="text-end font-monospace align-middle fw-medium bg-1">$46,400</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-center font-monospace small fg-3 bg-1 align-middle">2</th>
+            <td class="p-1"><input class="form-control border-0 shadow-none fw-medium" value="Storage" aria-label="Cell A2"></td>
+            <td class="p-1"><input class="form-control border-0 shadow-none text-end font-monospace" value="4800" aria-label="Cell B2"></td>
+            <td class="p-1"><input class="form-control border-0 shadow-none text-end font-monospace" value="5100" aria-label="Cell C2"></td>
+            <td class="p-1"><input class="form-control border-0 shadow-none text-end font-monospace" value="5600" aria-label="Cell D2"></td>
+            <td class="text-end font-monospace align-middle fw-medium bg-1">$15,500</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-center font-monospace small fg-3 bg-1 align-middle">3</th>
+            <td class="p-1"><input class="form-control border-0 shadow-none fw-medium" value="Bandwidth" aria-label="Cell A3"></td>
+            <td class="p-1"><input class="form-control border-0 shadow-none text-end font-monospace" value="3100" aria-label="Cell B3"></td>
+            <td class="p-1"><input class="form-control border-0 shadow-none text-end font-monospace" value="3450" aria-label="Cell C3"></td>
+            <td class="p-1"><input class="form-control border-0 shadow-none text-end font-monospace" value="3900" aria-label="Cell D3"></td>
+            <td class="text-end font-monospace align-middle fw-medium bg-1">$10,450</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-center font-monospace small fg-3 bg-1 align-middle">4</th>
+            <td class="p-1"><input class="form-control border-0 shadow-none fw-medium" value="Observability" aria-label="Cell A4"></td>
+            <td class="p-1"><input class="form-control border-0 shadow-none text-end font-monospace" value="2400" aria-label="Cell B4"></td>
+            <td class="p-1"><input class="form-control border-0 shadow-none text-end font-monospace" value="2400" aria-label="Cell C4"></td>
+            <td class="p-1"><input class="form-control border-0 shadow-none text-end font-monospace" value="2750" aria-label="Cell D4"></td>
+            <td class="text-end font-monospace align-middle fw-medium bg-1">$7,550</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="bg-1 fw-semibold">
+            <td class="text-center font-monospace small fg-3">Σ</td>
+            <td>Subtotal</td>
+            <td class="text-end font-monospace">$24,500</td>
+            <td class="text-end font-monospace">$26,750</td>
+            <td class="text-end font-monospace">$28,650</td>
+            <td class="text-end font-monospace">$79,900</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

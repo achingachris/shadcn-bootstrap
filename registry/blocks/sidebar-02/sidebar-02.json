@@ -13,6 +13,7 @@
     { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" },
     { "path": "react/components/app-sidebar.module.css", "type": "component", "framework": "react" },
     { "path": "react/components/search-form.tsx", "type": "component", "framework": "react" },
-    { "path": "react/components/version-switcher.tsx", "type": "component", "framework": "react" }
+    { "path": "react/components/version-switcher.tsx", "type": "component", "framework": "react" },
+    { "path": "html/sidebar-02.html", "type": "page", "framework": "html", "target": "dashboard.html" }
   ]
 }

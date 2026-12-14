@@ -27,6 +27,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/onboarding/checklist/page.tsx"
+    },
+    {
+      "path": "html/onboarding-03.html",
+      "type": "page",
+      "framework": "html",
+      "target": "onboarding.html"
     }
   ]
 }

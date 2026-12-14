@@ -21,7 +21,7 @@ export default function Page() {
             <p className="small mb-0 text-uppercase" style={{ letterSpacing: "0.08em", color: "inherit", opacity: 0.7 }}>
               Spring 2026
             </p>
-            <h1 className="display-6 mb-0" style={{ letterSpacing: "-0.04em", color: "inherit" }}>
+            <h1 className="fs-3xl mb-0" style={{ letterSpacing: "-0.04em", color: "inherit" }}>
               Soft layers
             </h1>
             <p className="mb-0" style={{ maxWidth: "28rem", color: "inherit", opacity: 0.85 }}>

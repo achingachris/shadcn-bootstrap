@@ -28,6 +28,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/compose/page.tsx"
+    },
+    {
+      "path": "html/communication-06.html",
+      "type": "page",
+      "framework": "html",
+      "target": "compose.html"
     }
   ]
 }

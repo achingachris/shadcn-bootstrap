@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image lightbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .thumb {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 2px);
+      background: color-mix(in oklch, var(--foreground) 6%, transparent);
+      padding: 0;
+      overflow: hidden;
+    }
+    .thumb:focus-visible {
+      outline: 2px solid var(--foreground);
+      outline-offset: 2px;
+    }
+    .stage {
+      display: grid;
+      place-items: center;
+      min-height: 16rem;
+      background: color-mix(in oklch, var(--foreground) 4%, transparent);
+      border-radius: calc(var(--radius) + 2px);
+    }
+    .stage-img {
+      max-width: 100%;
+      max-height: min(50vh, 22rem);
+      object-fit: contain;
+    }
+    .thumbs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-block: 0.25rem;
+    }
+    .thumb-mini {
+      width: 3.5rem;
+      height: 2.75rem;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0;
+      opacity: 0.65;
+      background: transparent;
+    }
+    .thumb-mini[aria-current="true"] {
+      opacity: 1;
+      outline: 2px solid var(--foreground);
+      outline-offset: 1px;
+    }
+  </style>
+</head>
+<body>
+  <main class="min-vh-100 px-7 py-9">
+    <div class="mx-auto" style="max-width: 52rem">
+      <p class="fg-3 small mb-2">Gallery · Spring shoot</p>
+      <h1 class="h3 mb-2" style="letter-spacing: -0.03em">Campaign stills</h1>
+      <p class="fg-3 mb-5">Open any image. Use arrow keys inside the lightbox.</p>
+
+      <div class="row g-3">
+        <div class="col-6 md:col-3">
+          <button type="button" class="thumb" data-bs-toggle="dialog" data-bs-target="#overlay-23-lightbox" aria-haspopup="dialog" aria-controls="overlay-23-lightbox">
+            <img class="img-fluid w-100 h-100" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="Studio desk with morning light" style="object-fit: cover">
+          </button>
+          <p class="small fg-3 mt-2 mb-0">Desk · morning</p>
+        </div>
+        <div class="col-6 md:col-3">
+          <button type="button" class="thumb" data-bs-toggle="dialog" data-bs-target="#overlay-23-lightbox" aria-haspopup="dialog" aria-controls="overlay-23-lightbox">
+            <img class="img-fluid w-100 h-100" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="Shelf of sample packaging" style="object-fit: cover">
+          </button>
+          <p class="small fg-3 mt-2 mb-0">Packaging wall</p>
+        </div>
+        <div class="col-6 md:col-3">
+          <button type="button" class="thumb" data-bs-toggle="dialog" data-bs-target="#overlay-23-lightbox" aria-haspopup="dialog" aria-controls="overlay-23-lightbox">
+            <img class="img-fluid w-100 h-100" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="Team reviewing print proofs" style="object-fit: cover">
+          </button>
+          <p class="small fg-3 mt-2 mb-0">Proof review</p>
+        </div>
+        <div class="col-6 md:col-3">
+          <button type="button" class="thumb" data-bs-toggle="dialog" data-bs-target="#overlay-23-lightbox" aria-haspopup="dialog" aria-controls="overlay-23-lightbox">
+            <img class="img-fluid w-100 h-100" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="Storefront window display" style="object-fit: cover">
+          </button>
+          <p class="small fg-3 mt-2 mb-0">Window display</p>
+        </div>
+      </div>
+
+      <dialog class="dialog dialog-lg" id="overlay-23-lightbox" aria-labelledby="overlay-23-title" aria-describedby="overlay-23-desc" style="width: min(100%, 40rem)">
+        <div class="dialog-header">
+          <h2 class="dialog-title" id="overlay-23-title">Desk · morning</h2>
+          <p class="dialog-description" id="overlay-23-desc">Image 1 of 4. Arrow keys move between stills.</p>
+        </div>
+        <div class="stage">
+          <img class="img-fluid stage-img" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="Studio desk with morning light">
+        </div>
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <button type="button" class="btn btn-outline btn-sm" aria-label="Previous image">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            Prev
+          </button>
+          <div class="thumbs" role="tablist" aria-label="Thumbnails">
+            <button type="button" class="thumb-mini" aria-label="Desk · morning" aria-current="true">
+              <img class="img-fluid w-100 h-100" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" style="object-fit: cover">
+            </button>
+            <button type="button" class="thumb-mini" aria-label="Packaging wall">
+              <img class="img-fluid w-100 h-100" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" style="object-fit: cover">
+            </button>
+            <button type="button" class="thumb-mini" aria-label="Proof review">
+              <img class="img-fluid w-100 h-100" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" style="object-fit: cover">
+            </button>
+            <button type="button" class="thumb-mini" aria-label="Window display">
+              <img class="img-fluid w-100 h-100" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" style="object-fit: cover">
+            </button>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" aria-label="Next image">
+            Next
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="d-flex justify-content-end">
+          <button type="button" class="btn btn-text btn-sm" data-bs-dismiss="dialog">Close</button>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </dialog>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

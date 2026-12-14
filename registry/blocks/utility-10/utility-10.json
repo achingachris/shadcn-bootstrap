@@ -32,6 +32,12 @@
       "type": "file",
       "target": "app/utility/report-problem/page.module.css",
       "framework": "react"
+    },
+    {
+      "path": "html/utility-10.html",
+      "type": "page",
+      "framework": "html",
+      "target": "report-problem.html"
     }
   ]
 }

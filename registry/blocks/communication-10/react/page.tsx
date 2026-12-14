@@ -57,7 +57,7 @@ export default function Page() {
         ) : (
           list.map((t) => (
             <li key={t.id} className="border-bottom py-3">
-              <a href="#" className="text-decoration-none text-body d-flex flex-column gap-2">
+              <a href="#" className="text-decoration-none fg-body d-flex flex-column gap-2">
                 <div className="d-flex align-items-start justify-content-between gap-3">
                   <div className="d-flex align-items-center gap-2 min-w-0">
                     {t.pinned ? <Pin size={14} className="fg-3 flex-shrink-0" aria-label="Pinned" /> : null}

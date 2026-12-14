@@ -29,6 +29,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/shop/recent/page.module.css"
+    },
+    {
+      "path": "html/ecommerce-30.html",
+      "type": "page",
+      "framework": "html",
+      "target": "recently-viewed.html"
     }
   ]
 }

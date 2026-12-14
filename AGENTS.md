@@ -4,12 +4,12 @@ Guidance for coding agents working in this repository. Humans should start with 
 
 ## What this project is
 
-shadcn-bootstrap is an **unofficial community port** of shadcn/ui for **Bootstrap 6** (`6.0.0-alpha.2`). It ships:
+shadcn-bootstrap brings shadcn/ui-style components to **Bootstrap 6** (`6.0.0-alpha.2`). It ships:
 
 1. **CSS**: shadcn tokens, a bridge onto Bootstrap's `--bs-*` variables, and one CSS file per component.
 2. **Components**: shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) for React/Next.js, Vue and Angular. They render Bootstrap classes; the CSS does the styling and Bootstrap's own JavaScript (`data-bs-*`) does the behavior. Besides shadcn/ui's 66, Bootstrap 6 components shadcn/ui has no counterpart for (Chip, List Group, Navbar, Stepper…) are built the same way (`origin: "bootstrap"` in the catalog).
 3. **A registry** (on npm/jsDelivr) that a future CLI copies into users' projects, shadcn-style. Users own the copied files.
-4. **Blocks**: page layouts and page sections built from the components (navbars, auth pages, sidebars, dashboards, marketing, settings, ecommerce, AI and more, one category per page under `/docs/blocks/`), modeled on shadcn/ui's blocks. React and Next.js (App Router) first; Vue, Angular and plain HTML versions come later.
+4. **Blocks**: page layouts and page sections built from the components (navbars, auth pages, sidebars, dashboards, marketing, settings, ecommerce, AI and more, one category per page under `/docs/blocks/`), modeled on shadcn/ui's blocks. React and Next.js (App Router) first, with a plain HTML page for each; Vue and Angular versions come later.
 
 Plain HTML projects skip the components and write Bootstrap markup directly. The primary audience is React, Next.js, Vue and Angular.
 
@@ -117,7 +117,7 @@ dist/                              Build output (gitignored, published to npm)
 
 ### Naming
 
-Don't use the shadcn logo or imply endorsement by or affiliation with shadcn. Keep shadcn's MIT notice in `LICENSE`. The README carries no separate disclaimer notice, and "unofficial community port" is not required wherever the project describes itself.
+Don't use the shadcn logo or imply endorsement by or affiliation with shadcn. Keep shadcn's MIT notice in `LICENSE`. Do **not** write "unofficial community port" (or "an unofficial community port of shadcn/ui for Bootstrap 6") in AI prompts, skill openers, docs leads, block/component copy, examples, or repeated boilerplate. Name the project `shadcn-bootstrap` and say it targets Bootstrap 6 when that matters. The npm `description` may keep a single short note; the README carries no separate disclaimer.
 
 ### Writing (docs, README, skills, comments, examples)
 
@@ -153,6 +153,7 @@ Blocks are listed in `blocks` in `registry/catalog.json` (a status per framework
 2. No `next/*` imports (plain `<a>`, `<img>`): the docs preview renders the same file outside Next.js. `"use client"` only where state lives.
 3. Layout with `<Row>` and `<Col>` (Grid, listed in `registryDependencies`) for columns, and Bootstrap 6 utilities for the rest (check each name in `node_modules/bootstrap/dist/css/bootstrap.css`; the spacing scale differs from Tailwind's: `p-7` is 1.5rem, `p-11` is 2.5rem). A grid on a component (`<Field className="d-grid grid-cols-2">`, `<CardContent>`) stays on that component. Use the components for everything else, and `lucide-react` for icons (listed in `dependencies`). When no utility exists (a dark-mode filter, a breakpoint-dependent max width), add a CSS module next to the file that uses it (`page.module.css`, `components/<part>.module.css`), with its rules in `@layer custom`; images point at `/placeholder.svg` (`docs/public/placeholder.svg` in the docs). Charts are our CSS charts, not Recharts; toasts are `toast`, not sonner. A dropdown menu inside a sidebar takes Bootstrap options on its trigger instead of shadcn's `isMobile` switch: a responsive placement (`data-bs-placement="bottom-start md:end-start"`) and `data-bs-strategy="fixed"`, so the sidebar's scroll area doesn't clip it. A Select in a scroll area (a table cell) takes `data-bs-strategy="fixed"` on its trigger and `--bs-menu-min-width` on its content, since the list can't size itself to the trigger there. Bootstrap's responsive prefixes are media queries; shadcn's `@container` variants (`@container/main`, `@[540px]/card`) become `@container` rules in a CSS module, with `container-type` set in the same module.
 4. Add `<name>.json` (`$defs/block` in `registry/schema.json`): every file with its `framework`, the components in `registryDependencies`, npm packages in `dependencies`, `meta.iframeHeight` for the preview. Set the framework to `"built"` in the catalog entry.
+   The plain HTML page, `html/<name>.html` (`framework: "html"`, `type: "page"`), is a full document that links Bootstrap 6, shadcn-bootstrap's bundle and, when the block uses `data-bs-*` behavior, Bootstrap's JavaScript from the CDN; CSS-module rules go in a `<style>`. Its markup must match what the React page renders (same classes, same `data-*` attributes the CSS reads, Bootstrap 6 names such as `lg:col-4`): compare it with `/view/<name>/`. Select and Calendar add `data-bs-toggle` (and Select `data-bs-placeholder`) only once mounted, so write those on the HTML page. Images point at `https://shadcn-bootstrap.vercel.app/placeholder.svg`, not `/placeholder.svg`: a downloaded page has no placeholder of its own.
 5. Run `npm run build`, `npm run typecheck react` (each block is checked on its own, staged at its install paths) and `npm run docs:build`, then check `/docs/blocks/<category>/` and `/view/<name>/`: light, dark, `dir="rtl"`, the phone width and keyboard focus.
 
 ## Verifying changes

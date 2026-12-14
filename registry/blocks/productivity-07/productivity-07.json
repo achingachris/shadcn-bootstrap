@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/productivity/whiteboard/page.module.css"
+    },
+    {
+      "path": "html/productivity-07.html",
+      "type": "page",
+      "framework": "html",
+      "target": "whiteboard.html"
     }
   ]
 }

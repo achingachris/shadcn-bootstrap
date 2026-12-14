@@ -24,6 +24,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/ai/inline-suggest/page.module.css"
+    },
+    {
+      "path": "html/ai-08.html",
+      "type": "page",
+      "framework": "html",
+      "target": "inline-suggest.html"
     }
   ]
 }

@@ -26,6 +26,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/productivity/media/page.tsx"
+    },
+    {
+      "path": "html/productivity-11.html",
+      "type": "page",
+      "framework": "html",
+      "target": "media.html"
     }
   ]
 }

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shipping method</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 32rem">
+    <header class="border-bottom pb-4">
+      <p class="fg-3 small mb-1">Checkout</p>
+      <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Shipping method</h1>
+    </header>
+
+    <div class="radio-group d-flex flex-column gap-2" role="radiogroup" aria-label="Shipping method">
+      <label for="ship-standard" class="border p-3 d-flex align-items-start gap-3" style="outline: 2px solid var(--foreground); outline-offset: -2px">
+        <div class="radio-group-item pt-1">
+          <input type="radio" class="radio" name="shipping-method" value="standard" id="ship-standard" checked>
+        </div>
+        <div class="flex-grow-1 min-w-0">
+          <span class="form-label fw-medium">Standard</span>
+          <p class="fg-3 small mb-0">Arrives Mar 18 to Mar 21</p>
+        </div>
+        <span class="fw-medium" style="font-variant-numeric: tabular-nums">$12</span>
+      </label>
+      <label for="ship-express" class="border p-3 d-flex align-items-start gap-3">
+        <div class="radio-group-item pt-1">
+          <input type="radio" class="radio" name="shipping-method" value="express" id="ship-express">
+        </div>
+        <div class="flex-grow-1 min-w-0">
+          <span class="form-label fw-medium">Express</span>
+          <p class="fg-3 small mb-0">Arrives Mar 14</p>
+        </div>
+        <span class="fw-medium" style="font-variant-numeric: tabular-nums">$24</span>
+      </label>
+      <label for="ship-overnight" class="border p-3 d-flex align-items-start gap-3">
+        <div class="radio-group-item pt-1">
+          <input type="radio" class="radio" name="shipping-method" value="overnight" id="ship-overnight">
+        </div>
+        <div class="flex-grow-1 min-w-0">
+          <span class="form-label fw-medium">Overnight</span>
+          <p class="fg-3 small mb-0">Arrives Mar 12 by 8pm</p>
+        </div>
+        <span class="fw-medium" style="font-variant-numeric: tabular-nums">$42</span>
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-solid theme-primary align-self-start">Continue to payment</button>
+  </main>
+</body>
+</html>

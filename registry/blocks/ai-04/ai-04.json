@@ -31,6 +31,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/ai/copilot/page.module.css"
+    },
+    {
+      "path": "html/ai-04.html",
+      "type": "page",
+      "framework": "html",
+      "target": "copilot.html"
     }
   ]
 }

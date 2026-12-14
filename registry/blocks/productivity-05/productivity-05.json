@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/productivity/timesheet/page.tsx"
+    },
+    {
+      "path": "html/productivity-05.html",
+      "type": "page",
+      "framework": "html",
+      "target": "timesheet.html"
     }
   ]
 }

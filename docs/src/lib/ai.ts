@@ -25,7 +25,7 @@ export const AI_PROVIDERS: AiProvider[] = [
 
 /** What "Open in …" asks about a docs page. */
 export const pagePrompt = (url: string) =>
-  `I'm reading the shadcn-bootstrap documentation (an unofficial community port of shadcn/ui for Bootstrap 6): ${url}\n\nRead that page, then help me with it: explain how it works, show examples for my framework (React, Next.js, Vue, Angular or plain HTML) and help me debug my code against it.`;
+  `I'm reading the shadcn-bootstrap documentation: ${url}\n\nRead that page, then help me with it: explain how it works, show examples for my framework (React, Next.js, Vue, Angular or plain HTML) and help me debug my code against it.`;
 
 interface ComponentPromptInput {
   /** Catalog name, e.g. "alert-dialog". */
@@ -75,7 +75,7 @@ export function componentPrompt(c: ComponentPromptInput): string {
     "Use it once on a page, following the examples in the docs, and check it in light and dark mode.",
   ];
   return [
-    `Add the ${c.title} component from shadcn-bootstrap (an unofficial community port of shadcn/ui for Bootstrap 6) to my project. Docs: ${c.url}`,
+    `Add the ${c.title} component from shadcn-bootstrap to my project. Docs: ${c.url}`,
     "",
     ...steps.map((step, i) => `${i + 1}. ${step}`),
     "",
@@ -100,11 +100,91 @@ export interface ThemePromptInput {
   repo: string;
 }
 
+interface BlockPromptInput {
+  /** Catalog name, e.g. "login-01". */
+  name: string;
+  title: string;
+  description: string;
+  /** Absolute URL of the block on its category docs page (with hash). */
+  url: string;
+  /** Absolute URL of the installation guide. */
+  installUrl: string;
+  /** Absolute URL of the blocks index. */
+  blocksUrl: string;
+  /** First npm version that ships the block. */
+  release: string;
+  /** Registry component dependencies, transitively, dependencies first. */
+  deps: string[];
+  /** Among deps, those that ship a CSS file. */
+  cssFiles: string[];
+  /** npm packages the React block imports (e.g. lucide-react). */
+  npmDependencies: string[];
+  /** Install paths for the React / Next.js files (page first). */
+  reactFiles: string[];
+  /** Install path for the plain HTML file, when one exists. */
+  htmlFile?: string;
+  /** Whether any copied component uses Bootstrap's JavaScript. */
+  usesJs: boolean;
+  /** Release the CLI is planned for. */
+  cliVersion: string;
+  /** GitHub "owner/repo" for the agent skills. */
+  repo: string;
+}
+
+/** The "AI prompt" tab on a UI block: everything an agent needs to add the block. */
+export function blockPrompt(b: BlockPromptInput): string {
+  const list = (names: string[]) => names.map((n) => `\`${n}\``).join(", ");
+  const hasHtml = Boolean(b.htmlFile);
+  const steps = [
+    `Work out my framework (React, Next.js, Vue, Angular or plain HTML). If shadcn-bootstrap and Bootstrap 6 are not set up yet, follow ${b.installUrl} first. Vue and Angular block sources are not shipped yet: for those frameworks, use the plain HTML file as the markup reference, or build the page from the React structure with the Vue/Angular components.`,
+    `The React files of ${b.title} (\`${b.name}\`) ship in shadcn-bootstrap ${b.release}. If node_modules/shadcn-bootstrap/dist/registry/blocks/${b.name} is missing from my installed version, upgrade the package, or copy the files from the Code panel on the docs page.`,
+    ...(hasHtml
+      ? [
+          `If my project is plain HTML, save the page from the HTML tab of the Code panel on the docs page (or Download ${b.name}.html there) as \`${b.htmlFile}\`, or copy dist/registry/blocks/${b.name}/html/${b.name}.html if my installed version has it. The page links Bootstrap 6, shadcn-bootstrap's full CSS and, where the block needs it, Bootstrap's JavaScript from the CDN, so it needs no component files: skip the remaining steps except the last.`,
+        ]
+      : []),
+    b.deps.length
+      ? `Copy the block's components first, dependencies before dependents: ${list(b.deps)}. From node_modules/shadcn-bootstrap/dist/registry/<name>/, put the source for my framework into my UI components folder (components/ui in Next.js, src/components/ui in a Vite React project, src/components/ui/<name> in Vue, src/app/ui in Angular; under src/ if my Next.js project has one)${
+          b.cssFiles.length ? ` and ${list(b.cssFiles.map((n) => `${n}.css`))} into my component styles.` : `.`
+        } React and Vue components import \`cn\` from \`@/lib/utils\`; copy dist/registry/lib/utils.ts there if it is missing.`
+      : "This block has no registry component dependencies.",
+    `Copy the block files from dist/registry/blocks/${b.name}/react/ into these paths:\n${b.reactFiles.map((f) => `   - \`${f}\``).join("\n")}`,
+    ...(b.npmDependencies.length
+      ? [`Install the npm packages the block imports: \`npm install ${b.npmDependencies.join(" ")}\`.`]
+      : []),
+    ...(b.cssFiles.length || b.usesJs
+      ? [
+          [
+            b.cssFiles.length ? `Load ${b.cssFiles.length > 1 ? "each component CSS file" : "the component CSS file"} after Bootstrap 6, tokens.css and bridge.css.` : "",
+            b.usesJs ? "Make sure Bootstrap's JavaScript loads on the client (it drives the data-bs-* behavior)." : "",
+          ]
+            .filter(Boolean)
+            .join(" "),
+        ]
+      : []),
+    "Wire the page into the app (route or link), follow the preview on the docs page, and check it in light and dark mode.",
+  ];
+  return [
+    `Add the ${b.title} UI block (\`${b.name}\`) from shadcn-bootstrap to my project.`,
+    "",
+    b.description.replace(/\.$/, "") + ".",
+    "",
+    `Docs: ${b.url}`,
+    `All blocks: ${b.blocksUrl}`,
+    "",
+    ...steps.map((step, i) => `${i + 1}. ${step}`),
+    "",
+    `The \`npx shadcn-bootstrap add ${b.name}\` CLI (planned for ${b.cliVersion}) will copy the block and its components for you; until it ships, copy by hand. If you support agent skills, \`npx skills add ${b.repo}\` installs the shadcn-bootstrap skills (the Next.js skill covers blocks).`,
+    "",
+    "Do not invent a new layout: match the registry sources. Use Bootstrap 6 class names (confirm in bootstrap.css), not Tailwind. Behavior is data-bs-* only.",
+  ].join("\n");
+}
+
 /** The theme generator's "Copy this AI prompt": everything an agent needs to apply the theme. */
 export function themePrompt(t: ThemePromptInput): string {
   const fence = "```";
   return [
-    `Apply this theme to my project. It uses shadcn-bootstrap (an unofficial community port of shadcn/ui for Bootstrap 6), and the theme comes from its theme generator: ${t.generatorUrl}`,
+    `Apply this theme to my project. It uses shadcn-bootstrap, and the theme comes from its theme generator: ${t.generatorUrl}`,
     "",
     `Theme: ${t.summary}.`,
     "",
@@ -136,7 +216,7 @@ export function themePrompt(t: ThemePromptInput): string {
  */
 export const projectAgentsMd = `## UI: shadcn-bootstrap
 
-This project uses shadcn-bootstrap (an unofficial community port of shadcn/ui) on Bootstrap 6, which is in alpha. It does not use Tailwind CSS or Radix UI.
+This project uses shadcn-bootstrap on Bootstrap 6, which is in alpha. It does not use Tailwind CSS or Radix UI.
 
 - Components live in \`<components folder>\` and are ours to edit. Use them like shadcn/ui: \`<Button variant="outline">\`, \`<Card>\`, \`<DialogTrigger>\`. Add a new one from \`node_modules/shadcn-bootstrap/dist/registry/<name>/\`, never from ui.shadcn.com.
 - Styling is Bootstrap 6 classes plus shadcn-bootstrap's CSS. Never write Tailwind classes (\`flex\`, \`space-y-4\`, \`text-muted-foreground\`).

@@ -22,6 +22,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/ai/trace/page.tsx"
+    },
+    {
+      "path": "html/ai-09.html",
+      "type": "page",
+      "framework": "html",
+      "target": "trace.html"
     }
   ]
 }

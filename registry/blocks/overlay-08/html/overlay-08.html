@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tooltips toolbar shortcuts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+
+  <main class="min-vh-100 px-7 py-9">
+    <div class="mx-auto" style="max-width: 40rem">
+      <p class="fg-3 small mb-2">Editor · Spec</p>
+      <h1 class="h3 mb-4" style="letter-spacing: -0.03em">Product brief</h1>
+      <div class="border rounded-3 mb-4">
+        <div class="d-flex flex-wrap align-items-center gap-2 border-bottom px-3 py-2">
+          <div class="btn-group" role="group"><button type="button" class="btn btn-text btn-icon btn-sm" aria-label="Undo" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Undo ⌘Z"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6.7 2.9L3 13"/></svg></button><button type="button" class="btn btn-text btn-icon btn-sm" aria-label="Redo" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Redo ⇧⌘Z"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6.7 2.9L21 13"/></svg></button><button type="button" class="btn btn-text btn-icon btn-sm" aria-label="Bold" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Bold ⌘B"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/></svg></button><button type="button" class="btn btn-text btn-icon btn-sm" aria-label="Italic" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Italic ⌘I"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/></svg></button><button type="button" class="btn btn-text btn-icon btn-sm" aria-label="Link" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Link ⌘K"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button><button type="button" class="btn btn-text btn-icon btn-sm" aria-label="List" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="List ⇧⌘8"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg></button></div>
+          <span class="fg-3 small ms-auto d-none md:d-inline">Hover or focus a control for its shortcut</span>
+        </div>
+        <div class="p-5" style="min-height: 14rem">
+          <p class="mb-3">Customers need a clearer path from trial to paid Team plan.</p>
+          <p class="fg-3 mb-0">Keep the toolbar quiet. Shortcuts live in tooltips so the canvas stays readable.</p>
+        </div>
+      </div>
+      <p class="small fg-3 mb-0">Example shortcut chip:
+        <kbd class="kbd-group">
+          <kbd class="kbd">⌘</kbd>
+          <kbd class="kbd">B</kbd>
+        </kbd>
+      </p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

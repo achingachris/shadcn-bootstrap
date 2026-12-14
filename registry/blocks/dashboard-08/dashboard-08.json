@@ -23,6 +23,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/dashboard/notifications/page.tsx"
+    },
+    {
+      "path": "html/dashboard-08.html",
+      "type": "page",
+      "framework": "html",
+      "target": "notifications.html"
     }
   ]
 }

@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/utility/update-banner/page.tsx"
+    },
+    {
+      "path": "html/utility-02.html",
+      "type": "page",
+      "framework": "html",
+      "target": "update-banner.html"
     }
   ]
 }

@@ -26,6 +26,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/composer/page.tsx"
+    },
+    {
+      "path": "html/communication-04.html",
+      "type": "page",
+      "framework": "html",
+      "target": "composer.html"
     }
   ]
 }

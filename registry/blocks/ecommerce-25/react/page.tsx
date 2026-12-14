@@ -77,7 +77,7 @@ export default function Page() {
 
       <Separator />
 
-      <div className="d-flex flex-column gap-2 ms-md-auto" style={{ maxInlineSize: "16rem", fontVariantNumeric: "tabular-nums" }}>
+      <div className="d-flex flex-column gap-2 md:ms-auto" style={{ maxInlineSize: "16rem", fontVariantNumeric: "tabular-nums" }}>
         <div className="d-flex justify-content-between">
           <span className="fg-3">Subtotal</span>
           <span>$170.00</span>

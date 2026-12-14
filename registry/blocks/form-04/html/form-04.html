@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto" style="max-width:36rem">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Billing details</div>
+        <div class="card-description">Shown on invoices and tax receipts.</div>
+      </div>
+      <div class="card-body">
+        <form class="d-flex flex-column gap-4">
+          <div role="group" class="form-field form-field-horizontal align-items-center justify-content-between">
+            <div>
+              <label class="form-label mb-0" for="is-company">Company purchase</label>
+              <p class="form-text mb-0">Adds tax ID and company name.</p>
+            </div>
+            <div class="switch"><input type="checkbox" role="switch" id="is-company" checked></div>
+          </div>
+          <div class="field-group">
+            <div role="group" class="form-field">
+              <label class="form-label" for="company-name">Company name</label>
+              <input class="form-control" id="company-name" autoComplete="organization" required>
+            </div>
+            <div class="row g-3">
+              <div class="col-12 md:col-6">
+                <div role="group" class="form-field">
+                  <label class="form-label">Tax region</label>
+                  <div class="select">
+                    <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="form-04-1" class="form-control combobox-toggle select-trigger" aria-label="Tax region" data-bs-toggle="combobox" data-bs-placeholder="Region"><span class="combobox-value combobox-placeholder">Region</span><svg class="combobox-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+                    <div id="form-04-1" role="listbox" class="menu select-content">
+                      <button type="button" role="option" aria-selected="true" data-bs-value="ke" class="menu-item selected">Kenya (VAT)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                      <button type="button" role="option" aria-selected="false" data-bs-value="eu" class="menu-item">European Union (VAT)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                      <button type="button" role="option" aria-selected="false" data-bs-value="us" class="menu-item">United States<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 md:col-6">
+                <div role="group" class="form-field">
+                  <label class="form-label" for="tax-id">Tax ID / VAT</label>
+                  <input class="form-control" id="tax-id" placeholder="P051234567A">
+                </div>
+              </div>
+            </div>
+            <div role="group" class="form-field">
+              <label class="form-label" for="billing-name">Billing name</label>
+              <input class="form-control" id="billing-name" autoComplete="name" required>
+            </div>
+            <div role="group" class="form-field">
+              <label class="form-label" for="invoice-email">Invoice email</label>
+              <input type="email" class="form-control" id="invoice-email" autoComplete="email" required>
+              <p class="form-text">PDF invoices go here each month.</p>
+            </div>
+            <div role="group" class="form-field">
+              <label class="form-label" for="billing-address">Billing address</label>
+              <input class="form-control" id="billing-address" autoComplete="street-address" required>
+            </div>
+          </div>
+          <button class="btn btn-solid theme-primary align-self-start" type="submit">Save details</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

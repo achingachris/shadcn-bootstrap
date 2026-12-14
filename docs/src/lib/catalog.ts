@@ -116,7 +116,7 @@ export const blockParts = components.filter(isBlockPart);
 export const componentHref = (c: CatalogEntry) => `/docs/${isBlockPart(c) ? "blocks" : "components"}/${c.name}/`;
 
 /** a <= b for plain x.y.z versions ("1.x" and the like never count as reached). */
-function versionAtMost(a: string, b: string): boolean {
+export function versionAtMost(a: string, b: string): boolean {
   const pa = a.split(".").map(Number), pb = b.split(".").map(Number);
   if (pa.length !== 3 || pa.some(Number.isNaN)) return false;
   for (let i = 0; i < 3; i++) if (pa[i] !== pb[i]) return pa[i] < pb[i];

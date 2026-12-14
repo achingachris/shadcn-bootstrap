@@ -36,6 +36,12 @@
       "path": "react/components/login-form.tsx",
       "type": "component",
       "framework": "react"
+    },
+    {
+      "path": "html/login-04.html",
+      "type": "page",
+      "framework": "html",
+      "target": "login.html"
     }
   ]
 }

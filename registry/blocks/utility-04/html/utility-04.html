@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Region, language, currency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto" style="max-width: 36rem">
+    <header class="mb-5 border-bottom pb-4">
+      <p class="fg-3 small mb-1 d-inline-flex align-items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/><path d="M11 21.95V18a2 2 0 0 0-2-2 2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/></svg>
+        Locale
+      </p>
+      <h1 class="h2 mb-1" style="letter-spacing: -0.04em">Region, language, currency</h1>
+      <p class="fg-3 mb-0">Prices, formats, and copy follow these three choices.</p>
+    </header>
+    <form class="d-flex flex-column gap-4">
+      <div class="field-group">
+        <div class="form-field" role="group">
+          <label class="form-label" for="locale-region">Region</label>
+          <select class="form-control" id="locale-region">
+            <option value="ke" selected>Kenya</option>
+            <option value="ng">Nigeria</option>
+            <option value="za">South Africa</option>
+            <option value="gb">United Kingdom</option>
+            <option value="us">United States</option>
+          </select>
+          <p class="form-text">Controls tax rules and shipping defaults.</p>
+        </div>
+        <div class="form-field" role="group">
+          <label class="form-label" for="locale-language">Language</label>
+          <select class="form-control" id="locale-language">
+            <option value="en" selected>English</option>
+            <option value="sw">Swahili</option>
+            <option value="fr">French</option>
+            <option value="pt">Portuguese</option>
+          </select>
+        </div>
+        <div class="form-field" role="group">
+          <label class="form-label" for="locale-currency">Currency</label>
+          <select class="form-control" id="locale-currency">
+            <option value="kes" selected>KES · Kenyan shilling</option>
+            <option value="ngn">NGN · Nigerian naira</option>
+            <option value="zar">ZAR · South African rand</option>
+            <option value="gbp">GBP · Pound sterling</option>
+            <option value="usd">USD · US dollar</option>
+          </select>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <button type="submit" class="btn btn-solid theme-primary">Save preferences</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

@@ -97,7 +97,7 @@ export default function Page() {
               <p className="small mb-1 text-uppercase" style={{ letterSpacing: "0.08em", color: "inherit", opacity: 0.7 }}>
                 Acme gift card
               </p>
-              <p className="display-6 mb-0" style={{ letterSpacing: "-0.04em", color: "inherit", fontVariantNumeric: "tabular-nums" }}>
+              <p className="fs-3xl mb-0" style={{ letterSpacing: "-0.04em", color: "inherit", fontVariantNumeric: "tabular-nums" }}>
                 {formatPrice(amount)}
               </p>
             </div>

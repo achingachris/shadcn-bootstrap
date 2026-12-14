@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto" style="max-width: 48rem">
+    <div class="border rounded-3 p-4 md:p-7 bg-body" style="box-shadow: 0 1px 0 color-mix(in oklch, var(--foreground) 6%, transparent)">
+      <header class="d-flex flex-wrap align-items-start justify-content-between gap-4 mb-5">
+        <div>
+          <p class="fw-semibold mb-1" style="letter-spacing: -0.03em">Acme Studio</p>
+          <p class="fg-3 small mb-0">14 Moi Avenue · Nairobi</p>
+        </div>
+        <div class="text-end">
+          <span class="badge badge-outline">Due</span>
+          <p class="h4 mb-0 mt-2" style="letter-spacing: -0.03em">INV-2048</p>
+          <p class="fg-3 small mb-0">Issued Mar 1 · Due Mar 15</p>
+        </div>
+      </header>
+
+      <div class="d-flex flex-wrap justify-content-between gap-4 mb-5">
+        <div>
+          <p class="fg-3 small mb-1">Bill to</p>
+          <p class="fw-medium mb-0">Northwind Health</p>
+          <p class="fg-3 small mb-0">Accounts Payable</p>
+          <p class="fg-3 small mb-0">billing@northwind.test</p>
+        </div>
+        <div class="text-end">
+          <p class="fg-3 small mb-1">Amount due</p>
+          <p class="mb-0 fw-semibold" style="font-size: 1.75rem; letter-spacing: -0.04em; font-variant-numeric: tabular-nums">$2,570.40</p>
+        </div>
+      </div>
+
+      <div class="border rounded-3 overflow-hidden mb-4">
+        <div class="table-container">
+          <table class="table mb-0">
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th class="text-end">Qty</th>
+                <th class="text-end">Rate</th>
+                <th class="text-end">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Brand workshop (half day)</td>
+                <td class="text-end" style="font-variant-numeric: tabular-nums">1</td>
+                <td class="text-end" style="font-variant-numeric: tabular-nums">$1,200.00</td>
+                <td class="text-end" style="font-variant-numeric: tabular-nums">$1,200.00</td>
+              </tr>
+              <tr>
+                <td>UI kit deliverable</td>
+                <td class="text-end" style="font-variant-numeric: tabular-nums">1</td>
+                <td class="text-end" style="font-variant-numeric: tabular-nums">$800.00</td>
+                <td class="text-end" style="font-variant-numeric: tabular-nums">$800.00</td>
+              </tr>
+              <tr>
+                <td>Rush revision hours</td>
+                <td class="text-end" style="font-variant-numeric: tabular-nums">4</td>
+                <td class="text-end" style="font-variant-numeric: tabular-nums">$95.00</td>
+                <td class="text-end" style="font-variant-numeric: tabular-nums">$380.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="ms-auto d-flex flex-column gap-2" style="max-width: 16rem">
+        <div class="d-flex justify-content-between gap-3">
+          <span class="fg-3">Subtotal</span>
+          <span style="font-variant-numeric: tabular-nums">$2,380.00</span>
+        </div>
+        <div class="d-flex justify-content-between gap-3">
+          <span class="fg-3">Tax (8%)</span>
+          <span style="font-variant-numeric: tabular-nums">$190.40</span>
+        </div>
+        <hr>
+        <div class="d-flex justify-content-between gap-3 fw-semibold">
+          <span>Total</span>
+          <span style="font-variant-numeric: tabular-nums">$2,570.40</span>
+        </div>
+      </div>
+
+      <hr class="my-5">
+
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-solid theme-primary">Pay invoice</button>
+        <button type="button" class="btn btn-outline"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download PDF</button>
+        <button type="button" class="btn btn-text"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>Print</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

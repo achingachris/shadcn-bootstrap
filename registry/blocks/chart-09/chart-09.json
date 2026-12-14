@@ -29,6 +29,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/charts/chart-09/page.module.css"
+    },
+    {
+      "path": "html/chart-09.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart.html"
     }
   ]
 }

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sidebar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .sidebar-group-label.label {
+      color: var(--sidebar-foreground);
+    }
+
+    .sidebar-group-label.label:hover {
+      color: var(--sidebar-accent-foreground);
+      background-color: var(--sidebar-accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar-wrapper">
+    <dialog class="sidebar md:drawer drawer-start" id="sidebar-02" aria-label="Sidebar" data-state="expanded" data-collapsible="offcanvas" data-variant="sidebar" data-side="left" data-bs-attribute="data-state" data-bs-value="collapsed">
+      <div class="sidebar-inner">
+        <div class="sidebar-header">
+          <ul class="sidebar-menu">
+          <li class="sidebar-menu-item">
+            <div class="dropdown-menu w-100">
+              <button type="button" class="sidebar-menu-button sidebar-menu-button-lg" data-bs-toggle="menu" data-bs-placement="bottom-start" data-bs-strategy="fixed" aria-haspopup="menu" aria-expanded="false">
+                <span class="d-flex flex-shrink-0 align-items-center justify-content-center rounded-6" style="width: 2rem; height: 2rem; color: var(--sidebar-primary-foreground); background-color: var(--sidebar-primary)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M7 2h10"/><path d="M5 6h14"/><rect width="18" height="12" x="3" y="10" rx="2"/></svg></span>
+                <span class="d-flex flex-column lh-1" style="gap: 0.125rem">
+                  <span class="fw-medium">Documentation</span>
+                  <span>v1.0.1</span>
+                </span>
+                <svg class="ms-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+              </button>
+              <div class="menu" role="menu" style="min-width: 14rem">
+                <button type="button" class="menu-item" role="menuitem">v1.0.1 <svg class="ms-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                <button type="button" class="menu-item" role="menuitem">v1.1.0-alpha</button>
+                <button type="button" class="menu-item" role="menuitem">v2.0.0-beta1</button>
+              </div>
+            </div>
+          </li>
+        </ul>
+          <form>
+          <div class="sidebar-group py-0">
+            <div class="sidebar-group-content position-relative">
+              <label class="visually-hidden" for="search-02">Search</label>
+              <input class="form-control sidebar-input ps-9" id="search-02" type="search" placeholder="Search the docs...">
+              <svg class="pe-none position-absolute top-50 translate-middle-y opacity-50 user-select-none" style="inset-inline-start: 0.5rem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+          </div>
+        </form>
+        </div>
+        <div class="sidebar-content gap-0">
+        <div class="collapsible">
+          <div class="sidebar-group">
+            <button type="button" class="sidebar-group-label fs-sm label" data-bs-toggle="collapse" data-bs-target="#collapse-02-0" aria-expanded="true" aria-controls="collapse-02-0">
+              Getting Started
+              <svg class="collapsible-icon ms-auto" style="--sb-collapsible-icon-rotate: 90deg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <div class="collapse show" id="collapse-02-0">
+              <div class="sidebar-group-content">
+                <ul class="sidebar-menu">
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Installation</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Project Structure</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="collapsible">
+          <div class="sidebar-group">
+            <button type="button" class="sidebar-group-label fs-sm label" data-bs-toggle="collapse" data-bs-target="#collapse-02-1" aria-expanded="true" aria-controls="collapse-02-1">
+              Build Your Application
+              <svg class="collapsible-icon ms-auto" style="--sb-collapsible-icon-rotate: 90deg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <div class="collapse show" id="collapse-02-1">
+              <div class="sidebar-group-content">
+                <ul class="sidebar-menu">
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Routing</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button active" aria-current="page">Data Fetching</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Rendering</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Caching</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Styling</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Optimizing</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Configuring</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Testing</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Authentication</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Deploying</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Upgrading</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Examples</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="collapsible">
+          <div class="sidebar-group">
+            <button type="button" class="sidebar-group-label fs-sm label" data-bs-toggle="collapse" data-bs-target="#collapse-02-2" aria-expanded="true" aria-controls="collapse-02-2">
+              API Reference
+              <svg class="collapsible-icon ms-auto" style="--sb-collapsible-icon-rotate: 90deg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <div class="collapse show" id="collapse-02-2">
+              <div class="sidebar-group-content">
+                <ul class="sidebar-menu">
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Components</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">File Conventions</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Functions</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">next.config.js Options</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">CLI</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Edge Runtime</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="collapsible">
+          <div class="sidebar-group">
+            <button type="button" class="sidebar-group-label fs-sm label" data-bs-toggle="collapse" data-bs-target="#collapse-02-3" aria-expanded="true" aria-controls="collapse-02-3">
+              Architecture
+              <svg class="collapsible-icon ms-auto" style="--sb-collapsible-icon-rotate: 90deg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <div class="collapse show" id="collapse-02-3">
+              <div class="sidebar-group-content">
+                <ul class="sidebar-menu">
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Accessibility</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Fast Refresh</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Next.js Compiler</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Supported Browsers</a></li>
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Turbopack</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="collapsible">
+          <div class="sidebar-group">
+            <button type="button" class="sidebar-group-label fs-sm label" data-bs-toggle="collapse" data-bs-target="#collapse-02-4" aria-expanded="true" aria-controls="collapse-02-4">
+              Community
+              <svg class="collapsible-icon ms-auto" style="--sb-collapsible-icon-rotate: 90deg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <div class="collapse show" id="collapse-02-4">
+              <div class="sidebar-group-content">
+                <ul class="sidebar-menu">
+                  <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button">Contribution Guide</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <button type="button" class="sidebar-rail" data-bs-toggle="toggler" data-bs-target="#sidebar-02" aria-label="Toggle Sidebar" tabindex="-1"></button>
+      </div>
+    </dialog>
+    <main class="sidebar-inset">
+      <header class="position-sticky top-0 d-flex flex-shrink-0 align-items-center gap-3 border-bottom bg-body px-5" style="height: 4rem">
+        <span class="sidebar-trigger">
+        <button type="button" class="btn btn-text btn-icon btn-sm sidebar-trigger-mobile" data-bs-toggle="drawer" data-bs-target="#sidebar-02" aria-controls="sidebar-02" aria-label="Toggle Sidebar" style="margin-inline-start: -0.25rem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
+        <button type="button" class="btn btn-text btn-icon btn-sm sidebar-trigger-desktop" data-bs-toggle="toggler" data-bs-target="#sidebar-02" aria-controls="sidebar-02" aria-expanded="true" aria-label="Toggle Sidebar" style="margin-inline-start: -0.25rem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
+      </span>
+        <div class="vr me-3 align-self-center" style="height: 1rem"></div>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item d-none md:d-block"><a class="breadcrumb-link" href="#">Build Your Application</a></li>
+            <li class="breadcrumb-divider d-none md:d-block" role="presentation" aria-hidden="true"></li>
+            <li class="breadcrumb-item"><span class="breadcrumb-link active" role="link" aria-disabled="true" aria-current="page">Data Fetching</span></li>
+          </ol>
+        </nav>
+      </header>
+      <div class="d-flex flex-grow-1 flex-column gap-5 p-5">
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+        <div class="w-100 bg-1 rounded-6" style="height: 3rem"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

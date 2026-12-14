@@ -12,6 +12,7 @@
     { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
     { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" },
     { "path": "react/components/nav-main.tsx", "type": "component", "framework": "react" },
-    { "path": "react/components/sidebar-opt-in-form.tsx", "type": "component", "framework": "react" }
+    { "path": "react/components/sidebar-opt-in-form.tsx", "type": "component", "framework": "react" },
+    { "path": "html/sidebar-06.html", "type": "page", "framework": "html", "target": "dashboard.html" }
   ]
 }

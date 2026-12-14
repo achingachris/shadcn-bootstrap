@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/account/phone/page.tsx"
+    },
+    {
+      "path": "html/form-27.html",
+      "type": "page",
+      "framework": "html",
+      "target": "phone.html"
     }
   ]
 }

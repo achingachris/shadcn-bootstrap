@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabbed content panels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <section class="px-7 py-11">
+    <div class="mx-auto d-flex flex-column gap-5" style="max-width: 56rem">
+      <header class="d-flex flex-column gap-2">
+        <span class="badge badge-outline align-self-start">Content</span>
+        <h1 class="h2 mb-0" style="letter-spacing: -0.03em">One topic, three panels</h1>
+        <p class="text-muted mb-0">Tabs keep related text and media on the same page without stacking three articles.</p>
+      </header>
+      <div class="tabs">
+        <div class="nav tabs-list tabs-list-line" role="tablist" aria-label="Content panels">
+          <button type="button" class="nav-link active" data-value="overview" id="content-tabs-overview-tab" data-bs-toggle="tab" data-bs-target="#content-tabs-overview" role="tab" aria-controls="content-tabs-overview" aria-selected="true">Overview</button>
+          <button type="button" class="nav-link" data-value="media" id="content-tabs-media-tab" data-bs-toggle="tab" data-bs-target="#content-tabs-media" role="tab" aria-controls="content-tabs-media" aria-selected="false" tabindex="-1">Media</button>
+          <button type="button" class="nav-link" data-value="authors" id="content-tabs-authors-tab" data-bs-toggle="tab" data-bs-target="#content-tabs-authors" role="tab" aria-controls="content-tabs-authors" aria-selected="false" tabindex="-1">Authors</button>
+        </div>
+        <div class="tab-pane active pt-5" id="content-tabs-overview" data-value="overview" role="tabpanel" aria-labelledby="content-tabs-overview-tab" tabindex="0">
+          <div class="row g-5 align-items-start">
+            <div class="col-12 md:col-6">
+              <h2 class="h4 mb-3">What ships in the kit</h2>
+              <p class="mb-0" style="max-width: 28rem">A reading layout, a figure pattern, and the callouts you saw on the previous page. Nothing here needs a second stylesheet.</p>
+            </div>
+            <div class="col-12 md:col-6">
+              <div class="aspect-ratio ratio-16x9 border overflow-hidden bg-2">
+                <img class="img-fluid w-100 h-100 object-fit-cover" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="Overview diagram of the content kit">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane pt-5" id="content-tabs-media" data-value="media" role="tabpanel" aria-labelledby="content-tabs-media-tab" tabindex="0">
+          <div class="row g-5 align-items-start">
+            <div class="col-12 md:col-6">
+              <h2 class="h4 mb-3">How images sit beside copy</h2>
+              <p class="mb-0" style="max-width: 28rem">The media panel keeps a 16:9 frame so the tab height stays stable when you switch. Captions stay under the image, not over it.</p>
+            </div>
+            <div class="col-12 md:col-6">
+              <div class="aspect-ratio ratio-16x9 border overflow-hidden bg-2">
+                <img class="img-fluid w-100 h-100 object-fit-cover" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="Sample media frame for the content kit">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane pt-5" id="content-tabs-authors" data-value="authors" role="tabpanel" aria-labelledby="content-tabs-authors-tab" tabindex="0">
+          <div class="row g-5 align-items-start">
+            <div class="col-12 md:col-6">
+              <h2 class="h4 mb-3">Who edits the pages</h2>
+              <p class="mb-0" style="max-width: 28rem">Two editors share the queue. One owns structure; the other owns the final read for tone and spelling.</p>
+            </div>
+            <div class="col-12 md:col-6">
+              <div class="aspect-ratio ratio-16x9 border overflow-hidden bg-2">
+                <img class="img-fluid w-100 h-100 object-fit-cover" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="Editorial desk for the content kit">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

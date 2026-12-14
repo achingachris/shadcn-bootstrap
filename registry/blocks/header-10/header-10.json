@@ -26,6 +26,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/page.module.css"
+    },
+    {
+      "path": "html/header-10.html",
+      "type": "page",
+      "framework": "html",
+      "target": "header.html"
     }
   ]
 }

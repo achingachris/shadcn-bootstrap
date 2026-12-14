@@ -22,7 +22,7 @@ export default function Page() {
 
   return (
     <main className="min-vh-100 d-flex align-items-center justify-content-center p-4 bg-1">
-      <section className="w-100 border rounded-4 p-4 p-md-5 bg-body" style={{ maxWidth: "28rem" }}>
+      <section className="w-100 border rounded-4 p-4 md:p-12 bg-body" style={{ maxWidth: "28rem" }}>
         {result === "allowed" ? (
           <div>
             <h1 className="h3 mb-2" style={{ letterSpacing: "-0.03em" }}>

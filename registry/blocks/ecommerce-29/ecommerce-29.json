@@ -24,6 +24,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/wishlist/page.tsx"
+    },
+    {
+      "path": "html/ecommerce-29.html",
+      "type": "page",
+      "framework": "html",
+      "target": "wishlist.html"
     }
   ]
 }

@@ -29,6 +29,12 @@
       "type": "file",
       "target": "app/mobile/map-sheet/page.module.css",
       "framework": "react"
+    },
+    {
+      "path": "html/mobile-01.html",
+      "type": "page",
+      "framework": "html",
+      "target": "map-sheet.html"
     }
   ]
 }

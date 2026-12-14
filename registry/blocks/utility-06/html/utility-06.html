@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keyboard shortcuts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto" style="max-width: 40rem">
+    <header class="mb-5">
+      <p class="fg-3 small mb-1">Productivity</p>
+      <h1 class="h2 mb-1" style="letter-spacing: -0.04em">Keyboard shortcuts</h1>
+      <p class="fg-3 mb-0">Search the catalog from a dialog you can open anywhere.</p>
+    </header>
+    <button type="button" class="btn btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#shortcuts-dialog" aria-haspopup="dialog" aria-controls="shortcuts-dialog">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" ry="2"/><path d="M6 8h.001"/><path d="M10 8h.001"/><path d="M14 8h.001"/><path d="M18 8h.001"/><path d="M8 12h.001"/><path d="M12 12h.001"/><path d="M16 12h.001"/><path d="M7 16h10"/></svg>
+      View shortcuts
+    </button>
+    <dialog class="dialog p-0 overflow-hidden" id="shortcuts-dialog" aria-labelledby="shortcuts-title" aria-describedby="shortcuts-description" style="width: min(100%, 32rem)">
+      <div class="dialog-header px-4 pt-4 pb-0">
+        <h2 class="dialog-title" id="shortcuts-title">Keyboard shortcuts</h2>
+        <p class="dialog-description" id="shortcuts-description">Filter by action, group, or key.</p>
+      </div>
+      <div class="px-4 py-3">
+        <label class="visually-hidden" for="shortcut-search">Search shortcuts</label>
+        <div class="position-relative">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="position-absolute top-50 translate-middle-y ms-3 fg-3" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input class="form-control" id="shortcut-search" type="search" placeholder="Search shortcuts" style="padding-inline-start: 2.25rem">
+        </div>
+      </div>
+      <div class="separator" role="none"></div>
+      <div class="px-4 py-3 overflow-auto" style="max-height: 20rem">
+        <div class="mb-4">
+          <p class="fg-3 small text-uppercase mb-2" style="letter-spacing: 0.06em">General</p>
+          <ul class="list-unstyled mb-0">
+            <li class="d-flex align-items-center justify-content-between gap-3 py-2 border-bottom">
+              <span class="small">Open command palette</span>
+              <kbd class="kbd-group"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></kbd>
+            </li>
+            <li class="d-flex align-items-center justify-content-between gap-3 py-2 border-bottom">
+              <span class="small">Save draft</span>
+              <kbd class="kbd-group"><kbd class="kbd">⌘</kbd><kbd class="kbd">S</kbd></kbd>
+            </li>
+            <li class="d-flex align-items-center justify-content-between gap-3 py-2 border-bottom">
+              <span class="small">Search workspace</span>
+              <kbd class="kbd-group"><kbd class="kbd">/</kbd></kbd>
+            </li>
+          </ul>
+        </div>
+        <div class="mb-4">
+          <p class="fg-3 small text-uppercase mb-2" style="letter-spacing: 0.06em">Editing</p>
+          <ul class="list-unstyled mb-0">
+            <li class="d-flex align-items-center justify-content-between gap-3 py-2 border-bottom">
+              <span class="small">New document</span>
+              <kbd class="kbd-group"><kbd class="kbd">⌘</kbd><kbd class="kbd">N</kbd></kbd>
+            </li>
+            <li class="d-flex align-items-center justify-content-between gap-3 py-2 border-bottom">
+              <span class="small">Bold selection</span>
+              <kbd class="kbd-group"><kbd class="kbd">⌘</kbd><kbd class="kbd">B</kbd></kbd>
+            </li>
+          </ul>
+        </div>
+        <div class="mb-0">
+          <p class="fg-3 small text-uppercase mb-2" style="letter-spacing: 0.06em">Navigation</p>
+          <ul class="list-unstyled mb-0">
+            <li class="d-flex align-items-center justify-content-between gap-3 py-2 border-bottom">
+              <span class="small">Toggle sidebar</span>
+              <kbd class="kbd-group"><kbd class="kbd">⌘</kbd><kbd class="kbd">\</kbd></kbd>
+            </li>
+            <li class="d-flex align-items-center justify-content-between gap-3 py-2 border-bottom">
+              <span class="small">Go to inbox</span>
+              <kbd class="kbd-group"><kbd class="kbd">G</kbd><kbd class="kbd">I</kbd></kbd>
+            </li>
+            <li class="d-flex align-items-center justify-content-between gap-3 py-2 border-bottom">
+              <span class="small">Go to settings</span>
+              <kbd class="kbd-group"><kbd class="kbd">G</kbd><kbd class="kbd">,</kbd></kbd>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </dialog>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

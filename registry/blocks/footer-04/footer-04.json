@@ -28,6 +28,12 @@
       "path": "react/components/site-footer.tsx",
       "type": "component",
       "framework": "react"
+    },
+    {
+      "path": "html/footer-04.html",
+      "type": "page",
+      "framework": "html",
+      "target": "index.html"
     }
   ]
 }

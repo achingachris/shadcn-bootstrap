@@ -22,6 +22,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/ai/versions/page.tsx"
+    },
+    {
+      "path": "html/ai-14.html",
+      "type": "page",
+      "framework": "html",
+      "target": "versions.html"
     }
   ]
 }

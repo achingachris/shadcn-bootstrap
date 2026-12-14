@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recently viewed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .scroller {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      padding-block-end: 0.5rem;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .scroller > .card {
+      flex: 0 0 10.5rem;
+      scroll-snap-align: start;
+      height: auto;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroller {
+        scroll-snap-type: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 72rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-2">
+      <div>
+        <p class="fg-3 small mb-1">Browsing</p>
+        <h1 class="h4 mb-0" style="letter-spacing: -0.03em">Recently viewed</h1>
+      </div>
+      <a href="#" class="btn btn-link btn-sm px-0">Clear history</a>
+    </header>
+
+    <div class="scroller" role="list">
+      <article class="card" role="listitem">
+        <a href="#" class="text-decoration-none d-flex flex-column gap-2" style="color: inherit">
+          <div class="ratio-1x1 position-relative overflow-hidden d-block border">
+            <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+          </div>
+          <div>
+            <p class="mb-0 small fw-medium text-truncate">Merino crew</p>
+            <p class="mb-0 small" style="font-variant-numeric: tabular-nums">$86</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" role="listitem">
+        <a href="#" class="text-decoration-none d-flex flex-column gap-2" style="color: inherit">
+          <div class="ratio-1x1 position-relative overflow-hidden d-block border">
+            <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+          </div>
+          <div>
+            <p class="mb-0 small fw-medium text-truncate">Wide canvas pant</p>
+            <p class="mb-0 small" style="font-variant-numeric: tabular-nums">$98</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" role="listitem">
+        <a href="#" class="text-decoration-none d-flex flex-column gap-2" style="color: inherit">
+          <div class="ratio-1x1 position-relative overflow-hidden d-block border">
+            <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+          </div>
+          <div>
+            <p class="mb-0 small fw-medium text-truncate">Boxy linen shirt</p>
+            <p class="mb-0 small" style="font-variant-numeric: tabular-nums">$128</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" role="listitem">
+        <a href="#" class="text-decoration-none d-flex flex-column gap-2" style="color: inherit">
+          <div class="ratio-1x1 position-relative overflow-hidden d-block border">
+            <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+          </div>
+          <div>
+            <p class="mb-0 small fw-medium text-truncate">Wool scarf</p>
+            <p class="mb-0 small" style="font-variant-numeric: tabular-nums">$64</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" role="listitem">
+        <a href="#" class="text-decoration-none d-flex flex-column gap-2" style="color: inherit">
+          <div class="ratio-1x1 position-relative overflow-hidden d-block border">
+            <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+          </div>
+          <div>
+            <p class="mb-0 small fw-medium text-truncate">Canvas tote</p>
+            <p class="mb-0 small" style="font-variant-numeric: tabular-nums">$42</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" role="listitem">
+        <a href="#" class="text-decoration-none d-flex flex-column gap-2" style="color: inherit">
+          <div class="ratio-1x1 position-relative overflow-hidden d-block border">
+            <img src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+          </div>
+          <div>
+            <p class="mb-0 small fw-medium text-truncate">Cap toe oxford</p>
+            <p class="mb-0 small" style="font-variant-numeric: tabular-nums">$210</p>
+          </div>
+        </a>
+      </article>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expandable rows and inline edit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 68rem">
+    <header>
+      <p class="fg-3 small mb-1">Feature flags</p>
+      <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Expandable rows and inline edit</h1>
+    </header>
+
+    <div class="border" style="border-radius: var(--radius)">
+      <div class="table-container">
+        <table class="table mb-0">
+          <thead>
+            <tr>
+              <th style="width: 2.5rem"></th>
+              <th>Flag key</th>
+              <th>Owner</th>
+              <th class="text-end">Rollout</th>
+              <th>Updated</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="true" aria-label="Expand checkout.express_ach">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </td>
+              <td class="font-monospace small fw-medium">checkout.express_ach</td>
+              <td><span class="badge badge-outline">Billing</span></td>
+              <td class="text-end font-monospace">100%</td>
+              <td class="fg-3 small">2h ago</td>
+              <td class="text-end">
+                <button type="button" class="btn btn-text btn-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>
+                  Edit
+                </button>
+              </td>
+            </tr>
+            <tr class="bg-1">
+              <td colspan="6" class="small fg-3"><strong class="fg-body">Release note:</strong> Enabled for all US accounts after latency check.</td>
+            </tr>
+            <tr>
+              <td>
+                <button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Expand editor.realtime_cursors">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </td>
+              <td class="font-monospace small fw-medium">editor.realtime_cursors</td>
+              <td><span class="badge badge-outline">Workspace</span></td>
+              <td class="text-end font-monospace">45%</td>
+              <td class="fg-3 small">Yesterday</td>
+              <td class="text-end">
+                <button type="button" class="btn btn-text btn-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>
+                  Edit
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Expand webhooks.batch_v2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </td>
+              <td class="font-monospace small fw-medium">webhooks.batch_v2</td>
+              <td><span class="badge badge-outline">Platform</span></td>
+              <td class="text-end font-monospace">15%</td>
+              <td class="fg-3 small">3d ago</td>
+              <td class="text-end">
+                <button type="button" class="btn btn-text btn-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>
+                  Edit
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Expand search.semantic_rank">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </td>
+              <td class="font-monospace small fw-medium">search.semantic_rank</td>
+              <td><span class="badge badge-outline">Core</span></td>
+              <td class="text-end font-monospace">0%</td>
+              <td class="fg-3 small">1w ago</td>
+              <td class="text-end">
+                <button type="button" class="btn btn-text btn-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>
+                  Edit
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

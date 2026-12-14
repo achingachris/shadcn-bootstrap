@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cited reply</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .shell { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem); }
+    .sources { border-inline-start: 1px solid var(--border); min-height: 0; }
+    .cite { font-variant-numeric: tabular-nums; font-size: 0.7em; vertical-align: super; margin-inline-start: 0.1em; text-decoration: none; }
+    .cite:hover, .cite:focus-visible { text-decoration: underline; }
+    @media (max-width: 991.98px) {
+      .shell { grid-template-columns: 1fr; }
+      .sources { border-inline-start: 0; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="d-flex flex-column min-vh-100">
+      <header class="px-4 py-3 border-bottom d-flex align-items-center justify-content-between gap-3">
+        <div>
+          <p class="small fg-3 mb-0">Answer</p>
+          <h1 class="h5 mb-0" style="letter-spacing: -0.03em">Cited reply</h1>
+        </div>
+        <span class="badge badge-outline">3 sources</span>
+      </header>
+      <div class="message-scroller scroll-area flex-grow-1" style="min-height: 0" tabindex="0" role="region" aria-label="Messages">
+        <div class="message-scroller-content px-4 py-5 mx-auto w-100 d-flex flex-column gap-5" style="max-width: 40rem" role="log">
+          <div class="message message-end">
+            <div class="message-avatar">
+              <span class="avatar avatar-sm"><span class="avatar-fallback">You</span></span>
+            </div>
+            <div class="message-content">
+              
+              <div class="bubble"><div class="bubble-content">How should we wire shadcn tokens onto Bootstrap 6?</div></div>
+              
+            </div>
+          </div>
+          <div class="message">
+            <div class="message-avatar">
+              <span class="avatar avatar-sm"><span class="avatar-fallback">AI</span></span>
+            </div>
+            <div class="message-content">
+              <div class="message-header">Assistant</div>
+              <div class="bubble bubble-secondary"><div class="bubble-content">Keep the bridge unlayered and load it after Bootstrap<a href="#source-1" class="cite" aria-label="Source 1">[1]</a>. Map shadcn color tokens onto <code>--bs-*</code> variables, and leave fonts out of the unlayered block<a href="#source-2" class="cite" aria-label="Source 2">[2]</a>. Finish with a light, dark, and rtl pass before release<a href="#source-3" class="cite" aria-label="Source 3">[3]</a>.</div></div>
+              <div class="message-footer"><span class="fg-3">AI generated · numbered citations</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sources d-flex flex-column bg-1">
+      <div class="px-3 py-3">
+        <h2 class="h6 mb-0">Sources</h2>
+        <p class="small fg-3 mb-0">Jump from a number in the answer</p>
+      </div>
+      <hr>
+      <div class="scroll-area flex-grow-1" role="region" aria-label="Citation list" style="min-height: 0">
+        <ol class="list-unstyled p-3 d-flex flex-column gap-3 mb-0">
+          <li id="source-1" class="border p-3" style="border-radius: var(--radius)">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+              <p class="mb-0 fw-medium"><span class="fg-3 me-2" style="font-variant-numeric: tabular-nums">[1]</span>Bootstrap 6 theming guide</p>
+              <a href="https://blog.getbootstrap.com/" class="btn btn-text btn-icon btn-sm" aria-label="Open Bootstrap 6 theming guide"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+            <p class="small fg-3 mb-0">Cascade layers and unprefixed Sass tokens in alpha.2.</p>
+          </li>
+          <li id="source-2" class="border p-3" style="border-radius: var(--radius)">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+              <p class="mb-0 fw-medium"><span class="fg-3 me-2" style="font-variant-numeric: tabular-nums">[2]</span>shadcn-bootstrap bridge notes</p>
+              <a href="#" class="btn btn-text btn-icon btn-sm" aria-label="Open shadcn-bootstrap bridge notes"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+            <p class="small fg-3 mb-0">Map --primary onto --bs-primary after Bootstrap loads.</p>
+          </li>
+          <li id="source-3" class="border p-3" style="border-radius: var(--radius)">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+              <p class="mb-0 fw-medium"><span class="fg-3 me-2" style="font-variant-numeric: tabular-nums">[3]</span>Release checklist</p>
+              <a href="#" class="btn btn-text btn-icon btn-sm" aria-label="Open Release checklist"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+            <p class="small fg-3 mb-0">Verify light, dark, and rtl before tagging.</p>
+          </li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

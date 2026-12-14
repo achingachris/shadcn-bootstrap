@@ -24,6 +24,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/empty/no-results/page.tsx"
+    },
+    {
+      "path": "html/app-shell-11.html",
+      "type": "page",
+      "framework": "html",
+      "target": "no-results.html"
     }
   ]
 }

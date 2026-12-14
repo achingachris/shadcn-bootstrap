@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/editor/rich/page.module.css"
+    },
+    {
+      "path": "html/form-16.html",
+      "type": "page",
+      "framework": "html",
+      "target": "rich.html"
     }
   ]
 }

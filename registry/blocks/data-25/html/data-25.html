@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logs viewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 70rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <p class="fg-3 small mb-1">Production stream</p>
+        <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Logs viewer</h1>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <div class="input-group" style="width: 15rem">
+          <span class="input-group-text"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <input class="form-control" placeholder="Filter logs..." aria-label="Filter logs">
+        </div>
+        <button type="button" class="chip chip-outline" aria-pressed="true">All</button>
+        <button type="button" class="chip chip-outline" aria-pressed="false">INFO</button>
+        <button type="button" class="chip chip-outline" aria-pressed="false">WARN</button>
+        <button type="button" class="chip chip-outline" aria-pressed="false">ERROR</button>
+      </div>
+    </header>
+    <div class="border font-monospace small" style="border-radius: var(--radius)">
+      <div>
+        <button type="button" aria-expanded="false" class="w-100 text-start border-0 bg-transparent px-3 py-2 d-flex flex-wrap align-items-center gap-3" style="cursor: pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          <span class="fg-3">12:41:02.114</span>
+          <span class="badge badge-outline">INFO</span>
+          <span class="fg-3">edge-proxy</span>
+          <span class="fg-body">TLS handshake completed</span>
+        </button>
+
+      </div>
+      <div class="border-top">
+        <button type="button" aria-expanded="false" class="w-100 text-start border-0 bg-transparent px-3 py-2 d-flex flex-wrap align-items-center gap-3" style="cursor: pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          <span class="fg-3">12:41:03.890</span>
+          <span class="badge ">WARN</span>
+          <span class="fg-3">webhook-worker</span>
+          <span class="fg-body">Retry scheduled after 429 from target</span>
+        </button>
+
+      </div>
+      <div class="border-top">
+        <button type="button" aria-expanded="true" class="w-100 text-start border-0 bg-transparent px-3 py-2 d-flex flex-wrap align-items-center gap-3" style="cursor: pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <span class="fg-3">12:41:05.004</span>
+          <span class="badge theme-danger">ERROR</span>
+          <span class="fg-3">billing-sync</span>
+          <span class="fg-body">Stripe webhook signature mismatch</span>
+        </button>
+        <pre class="m-0 px-4 py-3 bg-1 border-top overflow-x-auto" style="font-size: 0.78rem">{
+  "eventId": "evt_91x8a",
+  "status": 400,
+  "secretVersion": "v3"
+}</pre>
+      </div>
+      <div class="border-top">
+        <button type="button" aria-expanded="false" class="w-100 text-start border-0 bg-transparent px-3 py-2 d-flex flex-wrap align-items-center gap-3" style="cursor: pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          <span class="fg-3">12:41:06.422</span>
+          <span class="badge badge-outline">INFO</span>
+          <span class="fg-3">auth-gateway</span>
+          <span class="fg-body">SCIM directory delta synced</span>
+        </button>
+
+      </div>
+    </div>
+  </main>
+</body>
+</html>

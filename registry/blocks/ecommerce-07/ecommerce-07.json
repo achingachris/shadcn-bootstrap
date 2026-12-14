@@ -24,6 +24,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/shop/quick-view/page.tsx"
+    },
+    {
+      "path": "html/ecommerce-07.html",
+      "type": "page",
+      "framework": "html",
+      "target": "quick-view.html"
     }
   ]
 }

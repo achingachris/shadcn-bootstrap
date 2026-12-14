@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signup funnel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .funnel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--bs-border-radius, 0.5rem);
+      background: var(--chart-1);
+      color: var(--background);
+      min-height: 3rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      width: min(100%, 28rem);
+      margin-block: 0.15rem 0.35rem;
+      font-size: 0.8125rem;
+    }
+
+    .drop {
+      color: var(--bs-secondary-color, var(--muted-foreground));
+    }
+  </style>
+</head>
+<body>
+
+  <section class="px-7 py-11">
+    <div class="row">
+      <div class="col-12 lg:col-8" style="margin-inline: auto">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Signup funnel</div>
+            <div class="card-description">Step-to-step conversion for the last 30 days</div>
+          </div>
+          <div class="card-body">
+            <div class="funnel" role="list" aria-label="Conversion funnel">
+                  <div class="w-100 d-flex flex-column align-items-center" role="listitem">
+                    <div class="step" style="width: 100%" tabindex="0">
+                      <span class="fw-medium">Visited</span>
+                      <span class="font-monospace">12,400</span>
+                    </div>
+                  </div>
+                  <div class="w-100 d-flex flex-column align-items-center" role="listitem">
+                    <div class="meta">
+                      <span class="drop">Drop-off 67% · kept 33%</span>
+                    </div>
+                    <div class="step" style="width: 33.064516129032256%" tabindex="0">
+                      <span class="fw-medium">Signed up</span>
+                      <span class="font-monospace">4,100</span>
+                    </div>
+                  </div>
+                  <div class="w-100 d-flex flex-column align-items-center" role="listitem">
+                    <div class="meta">
+                      <span class="drop">Drop-off 35% · kept 65%</span>
+                    </div>
+                    <div class="step" style="width: 28%" tabindex="0">
+                      <span class="fw-medium">Activated</span>
+                      <span class="font-monospace">2,650</span>
+                    </div>
+                  </div>
+                  <div class="w-100 d-flex flex-column align-items-center" role="listitem">
+                    <div class="meta">
+                      <span class="drop">Drop-off 44% · kept 56%</span>
+                    </div>
+                    <div class="step" style="width: 28%" tabindex="0">
+                      <span class="fw-medium">Trial started</span>
+                      <span class="font-monospace">1,480</span>
+                    </div>
+                  </div>
+                  <div class="w-100 d-flex flex-column align-items-center" role="listitem">
+                    <div class="meta">
+                      <span class="drop">Drop-off 58% · kept 42%</span>
+                    </div>
+                    <div class="step" style="width: 28%" tabindex="0">
+                      <span class="fw-medium">Paid</span>
+                      <span class="font-monospace">620</span>
+                    </div>
+                  </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

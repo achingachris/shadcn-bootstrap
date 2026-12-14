@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/productivity/workflow/page.module.css"
+    },
+    {
+      "path": "html/productivity-08.html",
+      "type": "page",
+      "framework": "html",
+      "target": "workflow.html"
     }
   ]
 }

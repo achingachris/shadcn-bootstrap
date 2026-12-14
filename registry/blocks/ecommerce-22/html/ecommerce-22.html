@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 32rem">
+    <header class="border-bottom pb-4">
+      <p class="fg-3 small mb-1">Checkout</p>
+      <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Payment</h1>
+    </header>
+
+    <div class="radio-group d-flex flex-column gap-2" role="radiogroup" aria-label="Payment method">
+      <label for="pay-card" class="border p-3 d-flex align-items-start gap-3" style="outline: 2px solid var(--foreground); outline-offset: -2px">
+        <div class="radio-group-item pt-1">
+          <input type="radio" class="radio" name="payment-method" value="card" id="pay-card" checked>
+        </div>
+        <div>
+          <span class="form-label fw-medium">Card</span>
+          <p class="fg-3 small mb-0">Visa, Mastercard, Amex</p>
+        </div>
+      </label>
+      <label for="pay-paypal" class="border p-3 d-flex align-items-start gap-3">
+        <div class="radio-group-item pt-1">
+          <input type="radio" class="radio" name="payment-method" value="paypal" id="pay-paypal">
+        </div>
+        <div>
+          <span class="form-label fw-medium">PayPal</span>
+          <p class="fg-3 small mb-0">Pay with your PayPal balance</p>
+        </div>
+      </label>
+      <label for="pay-mpesa" class="border p-3 d-flex align-items-start gap-3">
+        <div class="radio-group-item pt-1">
+          <input type="radio" class="radio" name="payment-method" value="mpesa" id="pay-mpesa">
+        </div>
+        <div>
+          <span class="form-label fw-medium">M-Pesa</span>
+          <p class="fg-3 small mb-0">Mobile money in Kenya</p>
+        </div>
+      </label>
+    </div>
+
+    <div class="field-group">
+      <div class="form-field" role="group">
+        <label class="form-label" for="pay-card-number">Card number</label>
+        <input class="form-control" id="pay-card-number" inputmode="numeric" autocomplete="cc-number" required>
+      </div>
+      <div class="d-flex gap-3">
+        <div class="form-field flex-grow-1" role="group">
+          <label class="form-label" for="pay-exp">Expiry</label>
+          <input class="form-control" id="pay-exp" autocomplete="cc-exp" required>
+        </div>
+        <div class="form-field flex-grow-1" role="group">
+          <label class="form-label" for="pay-cvc">CVC</label>
+          <input class="form-control" id="pay-cvc" autocomplete="cc-csc" required>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-solid theme-primary align-self-start">Pay now</button>
+  </main>
+</body>
+</html>

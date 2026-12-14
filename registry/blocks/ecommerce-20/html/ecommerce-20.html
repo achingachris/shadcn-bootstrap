@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 28rem">
+    <header class="border-bottom pb-4">
+      <h1 class="h3 mb-1" style="letter-spacing: -0.03em">Checkout</h1>
+      <p class="fg-3 mb-0">No account required.</p>
+    </header>
+
+    <div class="d-flex flex-column gap-2">
+      <p class="small fg-3 mb-0 text-uppercase" style="letter-spacing: 0.06em">Express pay</p>
+      <div class="d-grid gap-2">
+        <button type="button" class="btn btn-outline">Pay with Apple Pay</button>
+        <button type="button" class="btn btn-outline">Pay with Google Pay</button>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+      <div class="separator w-auto flex-grow-1" role="none"></div>
+      <span class="fg-3 small text-nowrap">or continue as guest</span>
+      <div class="separator w-auto flex-grow-1" role="none"></div>
+    </div>
+
+    <form class="d-flex flex-column gap-3">
+      <div class="form-field" role="group">
+        <label class="form-label" for="guest-email">Email</label>
+        <input class="form-control" id="guest-email" type="email" required autocomplete="email">
+        <p class="form-text">Order updates go here. You can create an account later.</p>
+      </div>
+      <button type="submit" class="btn btn-solid theme-primary">Continue as guest</button>
+    </form>
+
+    <p class="small mb-0">
+      Already shopping with us?
+      <a href="#">Sign in</a>
+    </p>
+  </main>
+</body>
+</html>

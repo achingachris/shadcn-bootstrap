@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scrollspy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .doc-section {
+      min-height: 70vh;
+      scroll-margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="d-flex" data-bs-spy="scroll" data-bs-target="#scrollspy-toc" data-bs-smooth-scroll="true" data-bs-root-margin="0px 0px -40%" tabindex="0">
+    <article class="flex-grow-1 px-7 py-6" style="max-width: 42rem">
+      <h1 class="h3 mb-4">Getting started</h1>
+      <section id="overview" class="doc-section">
+        <h2 class="h4">Overview</h2>
+        <p class="fg-3" style="max-width: 36rem">What the guide covers, and who it is for.</p>
+      </section>
+      <section id="install" class="doc-section">
+        <h2 class="h4">Install</h2>
+        <p class="fg-3" style="max-width: 36rem">Add the package, then the stylesheet, then Bootstrap's JavaScript on the client.</p>
+      </section>
+      <section id="tokens" class="doc-section">
+        <h2 class="h5">Tokens</h2>
+        <p class="fg-3" style="max-width: 36rem">Colors, radius, and type come from one theme file.</p>
+      </section>
+      <section id="components" class="doc-section">
+        <h2 class="h4">Components</h2>
+        <p class="fg-3" style="max-width: 36rem">Each component is markup you own. The CSS is shared.</p>
+      </section>
+      <section id="blocks" class="doc-section">
+        <h2 class="h4">Blocks</h2>
+        <p class="fg-3" style="max-width: 36rem">Page layouts built from those components. Copy one and change it.</p>
+      </section>
+    </article>
+    <aside class="d-none lg:d-block position-sticky top-0 align-self-start p-6" style="width: 16rem">
+      <nav class="nav scrollspy" id="scrollspy-toc" aria-label="On this page">
+        <p class="scrollspy-title">On this page</p>
+        <a class="nav-link scrollspy-link" href="#overview">Overview</a>
+        <a class="nav-link scrollspy-link" href="#install">Install</a>
+        <a class="nav-link scrollspy-link" href="#tokens" data-depth="2">Tokens</a>
+        <a class="nav-link scrollspy-link" href="#components">Components</a>
+        <a class="nav-link scrollspy-link" href="#blocks">Blocks</a>
+      </nav>
+    </aside>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

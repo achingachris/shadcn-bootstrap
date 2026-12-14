@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width:64rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <h1 class="h3 mb-1" style="letter-spacing:-0.03em">Form builder</h1>
+        <p class="fg-3 mb-0">Drag fields from the palette, then tune settings.</p>
+      </div>
+      <span class="badge badge-outline">2 fields</span>
+    </header>
+    <div class="row g-4">
+      <div class="col-12 lg:col-3">
+        <aside class="d-flex flex-column gap-2">
+          <p class="small fg-3 text-uppercase mb-1" style="letter-spacing:0.06em">Palette</p>
+          <button class="btn btn-outline justify-content-start" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-type" aria-hidden="true"><path d="M12 4v16"></path><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"></path><path d="M9 20h6"></path></svg>Short text<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus ms-auto" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
+          <button class="btn btn-outline justify-content-start" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list" aria-hidden="true"><path d="M3 5h.01"></path><path d="M3 12h.01"></path><path d="M3 19h.01"></path><path d="M8 5h13"></path><path d="M8 12h13"></path><path d="M8 19h13"></path></svg>Dropdown<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus ms-auto" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
+          <button class="btn btn-outline justify-content-start" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-check-big lucide-check-square" aria-hidden="true"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"></path><path d="m9 11 3 3L22 4"></path></svg>Checkbox<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus ms-auto" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
+        </aside>
+      </div>
+      <div class="col-12 lg:col-5">
+        <section class="border p-3 d-flex flex-column gap-2" style="border-radius:var(--radius);min-height:20rem">
+          <p class="small fg-3 text-uppercase mb-1" style="letter-spacing:0.06em">Canvas</p>
+          <button type="button" class="d-flex align-items-center gap-2 text-start border-0 w-100 py-3 px-3 bg-1" style="border-radius:var(--radius);cursor:pointer"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grip-vertical fg-3" aria-hidden="true"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg><span class="flex-grow-1"><span class="d-block fw-medium">Full name</span><span class="small fg-3 text-capitalize">text</span></span><span class="badge">Required</span></button>
+          <button type="button" class="d-flex align-items-center gap-2 text-start border-0 w-100 py-3 px-3 bg-transparent" style="border-radius:var(--radius);cursor:pointer"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grip-vertical fg-3" aria-hidden="true"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg><span class="flex-grow-1"><span class="d-block fw-medium">Role</span><span class="small fg-3 text-capitalize">select</span></span></button>
+        </section>
+      </div>
+      <div class="col-12 lg:col-4">
+        <section class="border p-3 d-flex flex-column gap-3" style="border-radius:var(--radius)">
+          <p class="small fg-3 text-uppercase mb-0" style="letter-spacing:0.06em">Field settings</p>
+          <div role="group" class="form-field">
+            <label class="form-label" for="field-label">Label</label>
+            <input class="form-control" id="field-label" value="Full name">
+          </div>
+          <div role="group" class="form-field">
+            <label class="form-label">Type</label>
+            <div class="select">
+              <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="form-08-1" class="form-control combobox-toggle select-trigger" aria-label="Field type" data-bs-toggle="combobox"><span class="combobox-value combobox-placeholder"></span><svg class="combobox-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+              <div id="form-08-1" role="listbox" class="menu select-content">
+                <button type="button" role="option" aria-selected="true" data-bs-value="text" class="menu-item selected">Short text<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                <button type="button" role="option" aria-selected="false" data-bs-value="select" class="menu-item">Dropdown<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                <button type="button" role="option" aria-selected="false" data-bs-value="checkbox" class="menu-item">Checkbox<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+              </div>
+            </div>
+          </div>
+          <div role="group" class="form-field form-field-horizontal align-items-center justify-content-between">
+            <label class="form-label mb-0" for="field-required">Required</label>
+            <div class="switch"><input type="checkbox" role="switch" id="field-required" checked></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

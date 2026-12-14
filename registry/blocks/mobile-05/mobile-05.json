@@ -30,6 +30,12 @@
       "type": "file",
       "target": "app/mobile/pull-refresh/page.module.css",
       "framework": "react"
+    },
+    {
+      "path": "html/mobile-05.html",
+      "type": "page",
+      "framework": "html",
+      "target": "pull-refresh.html"
     }
   ]
 }

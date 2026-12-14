@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Permissions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto d-flex flex-column gap-5" style="max-width: 48rem">
+    <header class="border-bottom pb-4">
+      <p class="fg-3 small mb-1">Settings</p>
+      <h1 class="h2 mb-1" style="letter-spacing: -0.04em">Permissions</h1>
+      <p class="fg-3 mb-0">Capabilities granted to each role. Owner always has full access.</p>
+    </header>
+    <div class="border overflow-auto" style="border-radius: var(--radius)">
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="min-width: 14rem">Capability</th>
+              <th class="text-center" style="width: 6rem">Admin</th>
+              <th class="text-center" style="width: 6rem">Editor</th>
+              <th class="text-center" style="width: 6rem">Viewer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="small fw-medium">Manage billing</td>
+              <td class="text-center"><input class="check" type="checkbox" aria-label="Manage billing for Admin" checked></td><td class="text-center"><input class="check" type="checkbox" aria-label="Manage billing for Editor"></td><td class="text-center"><input class="check" type="checkbox" aria-label="Manage billing for Viewer"></td>
+            </tr>
+<tr>
+              <td class="small fw-medium">Invite and remove members</td>
+              <td class="text-center"><input class="check" type="checkbox" aria-label="Invite and remove members for Admin" checked></td><td class="text-center"><input class="check" type="checkbox" aria-label="Invite and remove members for Editor"></td><td class="text-center"><input class="check" type="checkbox" aria-label="Invite and remove members for Viewer"></td>
+            </tr>
+<tr>
+              <td class="small fw-medium">Publish content</td>
+              <td class="text-center"><input class="check" type="checkbox" aria-label="Publish content for Admin" checked></td><td class="text-center"><input class="check" type="checkbox" aria-label="Publish content for Editor" checked></td><td class="text-center"><input class="check" type="checkbox" aria-label="Publish content for Viewer"></td>
+            </tr>
+<tr>
+              <td class="small fw-medium">Edit drafts</td>
+              <td class="text-center"><input class="check" type="checkbox" aria-label="Edit drafts for Admin" checked></td><td class="text-center"><input class="check" type="checkbox" aria-label="Edit drafts for Editor" checked></td><td class="text-center"><input class="check" type="checkbox" aria-label="Edit drafts for Viewer"></td>
+            </tr>
+<tr>
+              <td class="small fw-medium">Comment</td>
+              <td class="text-center"><input class="check" type="checkbox" aria-label="Comment for Admin" checked></td><td class="text-center"><input class="check" type="checkbox" aria-label="Comment for Editor" checked></td><td class="text-center"><input class="check" type="checkbox" aria-label="Comment for Viewer" checked></td>
+            </tr>
+<tr>
+              <td class="small fw-medium">Export data</td>
+              <td class="text-center"><input class="check" type="checkbox" aria-label="Export data for Admin" checked></td><td class="text-center"><input class="check" type="checkbox" aria-label="Export data for Editor" checked></td><td class="text-center"><input class="check" type="checkbox" aria-label="Export data for Viewer"></td>
+            </tr>
+<tr>
+              <td class="small fw-medium">Manage API keys</td>
+              <td class="text-center"><input class="check" type="checkbox" aria-label="Manage API keys for Admin" checked></td><td class="text-center"><input class="check" type="checkbox" aria-label="Manage API keys for Editor"></td><td class="text-center"><input class="check" type="checkbox" aria-label="Manage API keys for Viewer"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <button type="button" class="btn btn-solid theme-primary">Save permissions</button>
+    </div>
+  </main>
+
+</body>
+</html>

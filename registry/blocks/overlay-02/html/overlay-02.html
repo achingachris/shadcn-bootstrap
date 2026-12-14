@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form dialog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+
+  <main class="min-vh-100 px-7 py-9">
+    <div class="mx-auto" style="max-width: 48rem">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-6">
+        <div>
+          <p class="fg-3 small mb-2">Board · Sprint 14</p>
+          <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Tasks</h1>
+        </div>
+        <button type="button" class="btn btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#overlay-02-task" aria-haspopup="dialog" aria-controls="overlay-02-task">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          New task
+        </button>
+      </div>
+      <dialog class="dialog" id="overlay-02-task" aria-labelledby="overlay-02-task-title" aria-describedby="overlay-02-task-desc" style="width: min(100%, 28rem)">
+        <div class="dialog-header">
+          <h2 class="dialog-title" id="overlay-02-task-title">New task</h2>
+          <p class="dialog-description" id="overlay-02-task-desc">Required fields must be filled before this dialog closes.</p>
+        </div>
+        <form class="d-flex flex-column gap-4" novalidate>
+          <div class="field-group">
+            <div class="form-field" role="group">
+              <label class="form-label" for="task-title">Title</label>
+              <input class="form-control" id="task-title" type="text" placeholder="What needs doing" required>
+            </div>
+            <div class="form-field" role="group">
+              <label class="form-label" for="task-owner">Owner</label>
+              <input class="form-control" id="task-owner" type="text" placeholder="Teammate name" required>
+            </div>
+            <div class="form-field" role="group">
+              <label class="form-label" for="task-notes">Notes</label>
+              <textarea class="form-control" id="task-notes" rows="3"></textarea>
+            </div>
+          </div>
+          <div class="dialog-footer">
+            <button type="button" class="btn btn-outline" data-bs-dismiss="dialog">Cancel</button>
+            <button type="submit" class="btn btn-solid theme-primary">Create task</button>
+          </div>
+        </form>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </dialog>
+      <ul class="list-unstyled mb-0 border-top">
+        <li class="border-bottom py-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 md:col-6"><p class="mb-0 fw-medium">Ship invoice export</p></div>
+            <div class="col-6 md:col-3"><p class="fg-3 small mb-0">Amina O.</p></div>
+            <div class="col-6 md:col-3"><p class="small mb-0 md:text-end">In review</p></div>
+          </div>
+        </li>
+        <li class="border-bottom py-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 md:col-6"><p class="mb-0 fw-medium">Fix timezone on reports</p></div>
+            <div class="col-6 md:col-3"><p class="fg-3 small mb-0">Samir R.</p></div>
+            <div class="col-6 md:col-3"><p class="small mb-0 md:text-end">Todo</p></div>
+          </div>
+        </li>
+        <li class="border-bottom py-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 md:col-6"><p class="mb-0 fw-medium">Update onboarding copy</p></div>
+            <div class="col-6 md:col-3"><p class="fg-3 small mb-0">Leila K.</p></div>
+            <div class="col-6 md:col-3"><p class="small mb-0 md:text-end">Done</p></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

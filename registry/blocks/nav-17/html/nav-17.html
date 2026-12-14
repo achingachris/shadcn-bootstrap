@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pagination</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <div class="d-flex min-vh-100 flex-column gap-4 p-7">
+    <div>
+      <h1 class="h3 mb-2">Invoices</h1>
+      <p class="fg-3 mb-0">Page 1 of 6. The current page is in the middle of the list when it can be.</p>
+    </div>
+    <ul class="list-unstyled d-grid gap-2 mb-0">
+      <li class="d-flex align-items-center gap-3 rounded-6 border px-4 py-3">
+        <span class="fw-medium">INV-1040</span>
+        <span class="fg-3">Northwind</span>
+        <span class="badge theme-secondary ms-auto">Open</span>
+        <span class="fw-medium" style="width: 5rem; text-align: end">$840</span>
+      </li>
+      <li class="d-flex align-items-center gap-3 rounded-6 border px-4 py-3">
+        <span class="fw-medium">INV-1041</span>
+        <span class="fg-3">Globex</span>
+        <span class="badge badge-outline ms-auto">Paid</span>
+        <span class="fw-medium" style="width: 5rem; text-align: end">$915</span>
+      </li>
+      <li class="d-flex align-items-center gap-3 rounded-6 border px-4 py-3">
+        <span class="fw-medium">INV-1042</span>
+        <span class="fg-3">Initech</span>
+        <span class="badge badge-outline ms-auto">Paid</span>
+        <span class="fw-medium" style="width: 5rem; text-align: end">$990</span>
+      </li>
+      <li class="d-flex align-items-center gap-3 rounded-6 border px-4 py-3">
+        <span class="fw-medium">INV-1043</span>
+        <span class="fg-3">Umbrella</span>
+        <span class="badge badge-outline ms-auto">Paid</span>
+        <span class="fw-medium" style="width: 5rem; text-align: end">$1,065</span>
+      </li>
+    </ul>
+    <nav class="pagination-nav" role="navigation" aria-label="pagination">
+      <ul class="pagination">
+        <li class="page-item">
+          <a class="btn btn-text pagination-previous" href="#" aria-label="Go to previous page" aria-disabled="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span class="d-none sm:d-block">Previous</span>
+          </a>
+        </li>
+        <li class="page-item"><a class="btn btn-outline btn-icon" href="#" aria-current="page">1</a></li>
+        <li class="page-item"><a class="btn btn-text btn-icon" href="#">2</a></li>
+        <li class="page-item"><a class="btn btn-text btn-icon" href="#">3</a></li>
+        <li class="page-item">
+          <span class="pagination-ellipsis"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg><span class="visually-hidden">More pages</span></span>
+        </li>
+        <li class="page-item"><a class="btn btn-text btn-icon" href="#">6</a></li>
+        <li class="page-item">
+          <a class="btn btn-text pagination-next" href="#" aria-label="Go to next page">
+            <span class="d-none sm:d-block">Next</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</body>
+</html>

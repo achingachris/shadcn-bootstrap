@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notification center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 44rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <p class="fg-3 small mb-1">Inbox</p>
+        <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Notification center</h1>
+      </div>
+      <span class="badge badge-outline">3 unread</span>
+    </header>
+    <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter notifications">
+      <button type="button" class="chip text-capitalize" aria-pressed="true">all</button>
+      <button type="button" class="chip text-capitalize" aria-pressed="false">unread</button>
+      <button type="button" class="chip text-capitalize" aria-pressed="false">mention</button>
+      <button type="button" class="chip text-capitalize" aria-pressed="false">message</button>
+      <button type="button" class="chip text-capitalize" aria-pressed="false">system</button>
+    </div>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 border p-2" style="border-radius: var(--radius)">
+      <label class="d-flex align-items-center gap-2 mb-0 px-1"><input class="check" type="checkbox" aria-label="Select all visible"><span class="small">Select all</span></label>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-outline btn-sm" disabled>Mark read</button>
+        <button type="button" class="btn btn-outline btn-sm" disabled>Delete</button>
+      </div>
+    </div>
+    <section aria-labelledby="group-Today">
+      <h2 id="group-Today" class="h6 fg-3 mb-2">Today</h2>
+      <ul class="list-unstyled mb-0 border-top">
+        <li class="border-bottom py-3 d-flex align-items-start gap-3">
+          <input class="check mt-2" type="checkbox" aria-label="Select notification from Mei Lin">
+          <span class="avatar"><span class="avatar-fallback">ML</span></span>
+          <button type="button" class="border-0 bg-transparent text-start flex-grow-1 p-0" style="color: var(--foreground); cursor: pointer">
+            <span class="d-flex align-items-center gap-2 mb-1"><span class="fw-medium">Mei Lin</span><span class="badge">New</span><span class="badge badge-outline text-capitalize">mention</span></span>
+            <span class="d-block">mentioned you in Pricing copy</span>
+          </button>
+        </li>
+        <li class="border-bottom py-3 d-flex align-items-start gap-3">
+          <input class="check mt-2" type="checkbox" aria-label="Select notification from Design critique">
+          <span class="avatar"><span class="avatar-fallback">DC</span></span>
+          <button type="button" class="border-0 bg-transparent text-start flex-grow-1 p-0" style="color: var(--foreground); cursor: pointer">
+            <span class="d-flex align-items-center gap-2 mb-1"><span class="fw-medium">Design critique</span><span class="badge">New</span><span class="badge badge-outline text-capitalize">message</span></span>
+            <span class="d-block">sent a new message</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="group-Yesterday">
+      <h2 id="group-Yesterday" class="h6 fg-3 mb-2">Yesterday</h2>
+      <ul class="list-unstyled mb-0 border-top">
+        <li class="border-bottom py-3 d-flex align-items-start gap-3">
+          <input class="check mt-2" type="checkbox" aria-label="Select notification from System">
+          <span class="avatar"><span class="avatar-fallback">SY</span></span>
+          <button type="button" class="border-0 bg-transparent text-start flex-grow-1 p-0" style="color: var(--foreground); cursor: pointer">
+            <span class="d-flex align-items-center gap-2 mb-1"><span class="fw-medium">System</span><span class="badge badge-outline text-capitalize">system</span></span>
+            <span class="d-block">Weekly digest is ready</span>
+          </button>
+        </li>
+        <li class="border-bottom py-3 d-flex align-items-start gap-3">
+          <input class="check mt-2" type="checkbox" aria-label="Select notification from Elena Voss">
+          <span class="avatar"><span class="avatar-fallback">EV</span></span>
+          <button type="button" class="border-0 bg-transparent text-start flex-grow-1 p-0" style="color: var(--foreground); cursor: pointer">
+            <span class="d-flex align-items-center gap-2 mb-1"><span class="fw-medium">Elena Voss</span><span class="badge">New</span><span class="badge badge-outline text-capitalize">mention</span></span>
+            <span class="d-block">mentioned you in Cover review</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="group-Earlier">
+      <h2 id="group-Earlier" class="h6 fg-3 mb-2">Earlier</h2>
+      <ul class="list-unstyled mb-0 border-top">
+        <li class="border-bottom py-3 d-flex align-items-start gap-3">
+          <input class="check mt-2" type="checkbox" aria-label="Select notification from Samir Rahman">
+          <span class="avatar"><span class="avatar-fallback">SR</span></span>
+          <button type="button" class="border-0 bg-transparent text-start flex-grow-1 p-0" style="color: var(--foreground); cursor: pointer">
+            <span class="d-flex align-items-center gap-2 mb-1"><span class="fw-medium">Samir Rahman</span><span class="badge badge-outline text-capitalize">message</span></span>
+            <span class="d-block">accepted your invite</span>
+          </button>
+        </li>
+        <li class="border-bottom py-3 d-flex align-items-start gap-3">
+          <input class="check mt-2" type="checkbox" aria-label="Select notification from System">
+          <span class="avatar"><span class="avatar-fallback">SY</span></span>
+          <button type="button" class="border-0 bg-transparent text-start flex-grow-1 p-0" style="color: var(--foreground); cursor: pointer">
+            <span class="d-flex align-items-center gap-2 mb-1"><span class="fw-medium">System</span><span class="badge badge-outline text-capitalize">system</span></span>
+            <span class="d-block">Security alert: new login</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+</body>
+</html>

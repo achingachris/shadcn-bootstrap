@@ -36,6 +36,12 @@
       "path": "react/components/signup-form.tsx",
       "type": "component",
       "framework": "react"
+    },
+    {
+      "path": "html/signup-04.html",
+      "type": "page",
+      "framework": "html",
+      "target": "signup.html"
     }
   ]
 }

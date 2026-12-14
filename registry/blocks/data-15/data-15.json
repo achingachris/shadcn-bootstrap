@@ -24,6 +24,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/activity-feed/page.tsx"
+    },
+    {
+      "path": "html/data-15.html",
+      "type": "page",
+      "framework": "html",
+      "target": "activity-feed.html"
     }
   ]
 }

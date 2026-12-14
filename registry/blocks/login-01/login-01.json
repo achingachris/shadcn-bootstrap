@@ -10,6 +10,7 @@
   "meta": { "iframeHeight": "760px", "shadcn": "login-01" },
   "files": [
     { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/login/page.tsx" },
-    { "path": "react/components/login-form.tsx", "type": "component", "framework": "react" }
+    { "path": "react/components/login-form.tsx", "type": "component", "framework": "react" },
+    { "path": "html/login-01.html", "type": "page", "framework": "html", "target": "login.html" }
   ]
 }

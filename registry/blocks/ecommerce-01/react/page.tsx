@@ -75,7 +75,7 @@ export default function Page() {
         {sorted.map((product) => (
           <Col key={product.id}>
             <article className="d-flex flex-column gap-3 h-100">
-              <a href="#" className="ratio-1x1 position-relative overflow-hidden d-block border bg-body-secondary text-decoration-none position-relative">
+              <a href="#" className="ratio-1x1 position-relative overflow-hidden d-block border bg-2 text-decoration-none position-relative">
                 <Image src="/placeholder.svg" alt="" className="object-fit-cover position-absolute top-0 start-0 w-100 h-100" />
                 {product.badge ? (
                   <Badge className="position-absolute top-0 start-0 m-2">{product.badge}</Badge>

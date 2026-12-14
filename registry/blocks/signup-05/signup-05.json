@@ -10,6 +10,7 @@
   "meta": { "iframeHeight": "800px", "shadcn": "signup-05" },
   "files": [
     { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/signup/page.tsx" },
-    { "path": "react/components/signup-form.tsx", "type": "component", "framework": "react" }
+    { "path": "react/components/signup-form.tsx", "type": "component", "framework": "react" },
+    { "path": "html/signup-05.html", "type": "page", "framework": "html", "target": "signup.html" }
   ]
 }

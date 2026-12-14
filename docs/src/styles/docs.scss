@@ -1109,6 +1109,20 @@
     list-style: none;
   }
 
+  .block-viewer-framework {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .block-viewer-html-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   .blocks-planned {
     font-size: 0.875rem;
     color: var(--muted-foreground);

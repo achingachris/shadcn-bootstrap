@@ -24,6 +24,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/invite/page.tsx"
+    },
+    {
+      "path": "html/auth-08.html",
+      "type": "page",
+      "framework": "html",
+      "target": "auth.html"
     }
   ]
 }

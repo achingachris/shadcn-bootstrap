@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gantt roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width:74rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <p class="fg-3 small mb-1">2026 Delivery plan</p>
+        <h1 class="h2 mb-0" style="letter-spacing:-0.04em">Gantt roadmap</h1>
+      </div>
+      <div class="d-inline-flex border p-1 gap-1" style="border-radius:var(--radius)" role="group" aria-label="Timeframe zoom">
+        <button class="btn btn-solid theme-primary btn-sm" type="button">Full year</button>
+        <button class="btn btn-text btn-sm" type="button">H1</button>
+        <button class="btn btn-text btn-sm" type="button">H2</button>
+      </div>
+    </header>
+    <div class="border overflow-x-auto" style="border-radius:var(--radius)">
+      <div style="min-width:46rem">
+        <div class="d-flex border-bottom bg-1 small fg-3 fw-medium">
+          <div class="p-3 border-end" style="width:16rem;flex-shrink:0">Initiative</div>
+          <div class="flex-fill" style="display:grid;grid-template-columns:repeat(12, 1fr)">
+            <div class="p-3 text-center border-end font-monospace">Jan</div>
+            <div class="p-3 text-center border-end font-monospace">Feb</div>
+            <div class="p-3 text-center border-end font-monospace">Mar</div>
+            <div class="p-3 text-center border-end font-monospace">Apr</div>
+            <div class="p-3 text-center border-end font-monospace">May</div>
+            <div class="p-3 text-center border-end font-monospace">Jun</div>
+            <div class="p-3 text-center border-end font-monospace">Jul</div>
+            <div class="p-3 text-center border-end font-monospace">Aug</div>
+            <div class="p-3 text-center border-end font-monospace">Sep</div>
+            <div class="p-3 text-center border-end font-monospace">Oct</div>
+            <div class="p-3 text-center border-end font-monospace">Nov</div>
+            <div class="p-3 text-center border-end font-monospace">Dec</div>
+          </div>
+        </div>
+        <div class="d-flex border-bottom align-items-center">
+          <div class="p-3 border-end" style="width:16rem;flex-shrink:0"><span class="fw-medium small d-block">Bootstrap 6 token bridge</span><span class="fg-3" style="font-size:0.75rem">Design Systems</span></div>
+          <div class="flex-fill position-relative px-2" style="height:3.25rem">
+            <div class="position-absolute d-flex align-items-center justify-content-between px-2 small" style="top:0.75rem;height:1.75rem;inset-inline-start:0%;width:25%;border-radius:var(--radius);background:var(--chart-2);color:var(--background)"><span class="text-truncate fw-medium" style="font-size:0.75rem">Done</span></div>
+          </div>
+        </div>
+        <div class="d-flex border-bottom align-items-center">
+          <div class="p-3 border-end" style="width:16rem;flex-shrink:0"><span class="fw-medium small d-block">App Shell &amp; Dashboard blocks</span><span class="fg-3" style="font-size:0.75rem">Core UI</span></div>
+          <div class="flex-fill position-relative px-2" style="height:3.25rem">
+            <div class="position-absolute d-flex align-items-center justify-content-between px-2 small" style="top:0.75rem;height:1.75rem;inset-inline-start:16.666666666666664%;width:33.33333333333333%;border-radius:var(--radius);background:var(--foreground);color:var(--background)"><span class="text-truncate fw-medium" style="font-size:0.75rem">In progress</span></div>
+          </div>
+        </div>
+        <div class="d-flex border-bottom align-items-center">
+          <div class="p-3 border-end" style="width:16rem;flex-shrink:0"><span class="fw-medium small d-block">Vue 3 &amp; Angular 20 CLI</span><span class="fg-3" style="font-size:0.75rem">Tooling</span></div>
+          <div class="flex-fill position-relative px-2" style="height:3.25rem">
+            <div class="position-absolute d-flex align-items-center justify-content-between px-2 small" style="top:0.75rem;height:1.75rem;inset-inline-start:33.33333333333333%;width:33.33333333333333%;border-radius:var(--radius);background:var(--foreground);color:var(--background)"><span class="text-truncate fw-medium" style="font-size:0.75rem">In progress</span></div>
+          </div>
+        </div>
+        <div class="d-flex border-bottom align-items-center">
+          <div class="p-3 border-end" style="width:16rem;flex-shrink:0"><span class="fw-medium small d-block">Enterprise audit exports</span><span class="fg-3" style="font-size:0.75rem">Security</span></div>
+          <div class="flex-fill position-relative px-2" style="height:3.25rem">
+            <div class="position-absolute d-flex align-items-center justify-content-between px-2 small" style="top:0.75rem;height:1.75rem;inset-inline-start:50%;width:25%;border-radius:var(--radius);background:var(--muted);color:var(--foreground)"><span class="text-truncate fw-medium" style="font-size:0.75rem">Planned</span></div>
+          </div>
+        </div>
+        <div class="d-flex border-bottom align-items-center">
+          <div class="p-3 border-end" style="width:16rem;flex-shrink:0"><span class="fw-medium small d-block">v1.0 stable release</span><span class="fg-3" style="font-size:0.75rem">Release</span></div>
+          <div class="flex-fill position-relative px-2" style="height:3.25rem">
+            <div class="position-absolute d-flex align-items-center justify-content-between px-2 small" style="top:0.75rem;height:1.75rem;inset-inline-start:75%;width:25%;border-radius:var(--radius);background:var(--muted);color:var(--foreground)"><span class="text-truncate fw-medium" style="font-size:0.75rem">Planned</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="d-flex flex-wrap gap-2 small"><span class="badge theme-secondary">Done</span><span class="badge">In progress</span><span class="badge badge-outline">Planned</span></footer>
+  </main>
+</body>
+</html>

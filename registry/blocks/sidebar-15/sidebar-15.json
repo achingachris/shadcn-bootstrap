@@ -22,6 +22,7 @@
     { "path": "react/components/sidebar-left.tsx", "type": "component", "framework": "react" },
     { "path": "react/components/sidebar-left.module.css", "type": "component", "framework": "react" },
     { "path": "react/components/sidebar-right.tsx", "type": "component", "framework": "react" },
-    { "path": "react/components/team-switcher.tsx", "type": "component", "framework": "react" }
+    { "path": "react/components/team-switcher.tsx", "type": "component", "framework": "react" },
+    { "path": "html/sidebar-15.html", "type": "page", "framework": "html", "target": "dashboard.html" }
   ]
 }

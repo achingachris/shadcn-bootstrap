@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-3" style="max-width:56rem">
+    <header>
+      <h1 class="h3 mb-1" style="letter-spacing:-0.03em">Markdown</h1>
+      <p class="fg-3 mb-0">Write on the left. Preview updates on the right.</p>
+    </header>
+    <div class="row g-4">
+      <div class="col-12 md:col-6">
+        <label for="md-source" class="form-label">Source</label>
+        <textarea class="form-control font-monospace" id="md-source" rows="16"># Release notes
+
+Ship **form blocks** with labels, not placeholders alone.
+
+## Included
+
+- Password strength
+- Faceted filters
+- Date range presets
+</textarea>
+      </div>
+      <div class="col-12 md:col-6">
+        <p class="form-label mb-2">Preview</p>
+        <div class="border p-3" style="border-radius:var(--radius);min-height:20rem">
+          <h2 class="h4 mb-2">Release notes</h2>
+          <div class="mb-2"></div>
+          <p class="mb-2">Ship <strong>form blocks</strong> with labels, not placeholders alone.</p>
+          <div class="mb-2"></div>
+          <h3 class="h5 mb-2">Included</h3>
+          <div class="mb-2"></div>
+          <ul class="mb-3">
+            <li>Password strength</li>
+            <li>Faceted filters</li>
+            <li>Date range presets</li>
+          </ul>
+          <div class="mb-2"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -25,6 +25,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/product/recommendations/page.tsx"
+    },
+    {
+      "path": "html/ecommerce-31.html",
+      "type": "page",
+      "framework": "html",
+      "target": "recommendations.html"
     }
   ]
 }

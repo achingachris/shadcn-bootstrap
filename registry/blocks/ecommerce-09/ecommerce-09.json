@@ -23,6 +23,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/shop/stock/page.tsx"
+    },
+    {
+      "path": "html/ecommerce-09.html",
+      "type": "page",
+      "framework": "html",
+      "target": "stock.html"
     }
   ]
 }

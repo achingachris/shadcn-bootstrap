@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>General settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto" style="max-width: 42rem">
+    <header class="border-bottom pb-4 mb-5">
+      <p class="fg-3 small mb-1">Settings</p>
+      <h1 class="h2 mb-1" style="letter-spacing: -0.04em">General</h1>
+      <p class="fg-3 mb-0">Workspace identity, public URL, language, and time zone.</p>
+    </header>
+    <form class="d-flex flex-column gap-5">
+      <div class="field-group">
+        <div class="form-field" role="group">
+          <label class="form-label" for="ws-name">Workspace name</label>
+          <input class="form-control" id="ws-name" value="Northwind" required autocomplete="organization">
+        </div>
+        <div class="form-field" role="group">
+          <label class="form-label" for="ws-url">Workspace URL</label>
+          <div class="d-flex align-items-center gap-2">
+            <span class="fg-3 small font-monospace flex-shrink-0">app.northwind.com/</span>
+            <input class="form-control font-monospace" id="ws-url" value="northwind" required>
+          </div>
+          <p class="form-text">Used on invites and shared links. Letters, numbers, and hyphens only.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 md:col-6">
+          <div class="form-field" role="group">
+            <label class="form-label" id="ws-lang-label">Language</label>
+            <div class="select">
+  <button type="button" class="form-control combobox-toggle select-trigger" data-bs-toggle="combobox" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ws-lang-label" style="width: 100%">
+    <span class="combobox-value">English</span>
+    <svg class="combobox-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="menu select-content" role="listbox"><button type="button" class="menu-item selected" role="option" aria-selected="true" data-bs-value="en">English<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="fr">French<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="de">German<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="es">Spanish<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="pt">Portuguese<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div>
+</div>
+          </div>
+        </div>
+        <div class="col-12 md:col-6">
+          <div class="form-field" role="group">
+            <label class="form-label" id="ws-tz-label">Time zone</label>
+            <div class="select">
+  <button type="button" class="form-control combobox-toggle select-trigger" data-bs-toggle="combobox" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ws-tz-label" style="width: 100%">
+    <span class="combobox-value">Africa/Nairobi (EAT)</span>
+    <svg class="combobox-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="menu select-content" role="listbox"><button type="button" class="menu-item selected" role="option" aria-selected="true" data-bs-value="africa-nairobi">Africa/Nairobi (EAT)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="utc">UTC<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="america-new-york">America/New_York (ET)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="europe-london">Europe/London (GMT)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="asia-tokyo">Asia/Tokyo (JST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div>
+</div>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-3 border-top pt-4">
+        <button class="btn btn-solid theme-primary" type="submit">Save changes</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

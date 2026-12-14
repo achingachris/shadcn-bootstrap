@@ -25,6 +25,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/shell/editor/page.tsx"
+    },
+    {
+      "path": "html/app-shell-08.html",
+      "type": "page",
+      "framework": "html",
+      "target": "editor.html"
     }
   ]
 }

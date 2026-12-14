@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/overlays/bottom-drawer/page.tsx"
+    },
+    {
+      "path": "html/overlay-06.html",
+      "type": "page",
+      "framework": "html",
+      "target": "overlay.html"
     }
   ]
 }

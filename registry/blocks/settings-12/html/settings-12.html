@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API keys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto d-flex flex-column gap-5" style="max-width: 48rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3 border-bottom pb-4">
+      <div>
+        <p class="fg-3 small mb-1">Settings</p>
+        <h1 class="h2 mb-1" style="letter-spacing: -0.04em">API keys</h1>
+        <p class="fg-3 mb-0">Create keys for integrations. Secrets are shown once.</p>
+      </div>
+      <button type="button" class="btn btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#create-key" aria-haspopup="dialog" aria-controls="create-key"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg> Create key</button>
+      <dialog class="dialog" id="create-key" aria-labelledby="create-key-title" aria-describedby="create-key-description">
+        <div class="dialog-header">
+          <h2 class="dialog-title" id="create-key-title">Create API key</h2>
+          <p class="dialog-description" id="create-key-description">Give the key a name so you can revoke it later.</p>
+        </div>
+        <div class="form-field" role="group">
+          <label class="form-label" for="key-name">Name</label>
+          <input class="form-control" id="key-name" placeholder="Staging webhook">
+        </div>
+        <div class="dialog-footer">
+          <button type="button" class="btn btn-outline" data-bs-dismiss="dialog">Cancel</button>
+          <button type="button" class="btn btn-solid theme-primary" data-bs-dismiss="dialog">Generate</button>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </dialog>
+    </header>
+    <div class="border" style="border-radius: var(--radius)">
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Key</th>
+              <th>Created</th>
+              <th>Last used</th>
+              <th class="text-end"> </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="small fw-medium">Production</td>
+              <td><span class="badge badge-outline font-monospace">sb_live_8f3a…</span></td>
+              <td class="small fg-3">Jan 12, 2026</td>
+              <td class="small fg-3">2 hours ago</td>
+              <td class="text-end"><button type="button" class="btn btn-text btn-sm">Revoke</button></td>
+            </tr>
+            <tr>
+              <td class="small fw-medium">CI pipeline</td>
+              <td><span class="badge badge-outline font-monospace">sb_live_2c91…</span></td>
+              <td class="small fg-3">Feb 3, 2026</td>
+              <td class="small fg-3">Yesterday</td>
+              <td class="text-end"><button type="button" class="btn btn-text btn-sm">Revoke</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

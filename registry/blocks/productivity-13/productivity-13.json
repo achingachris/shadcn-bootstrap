@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/productivity/sql/page.tsx"
+    },
+    {
+      "path": "html/productivity-13.html",
+      "type": "page",
+      "framework": "html",
+      "target": "sql.html"
     }
   ]
 }

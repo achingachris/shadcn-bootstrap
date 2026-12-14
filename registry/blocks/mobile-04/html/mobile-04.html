@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile segmented control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .frame {
+      width: 100%;
+      max-width: 375px;
+      height: 720px;
+      margin-inline: auto;
+      border: 1px solid var(--border);
+      border-radius: 1.75rem;
+      overflow: hidden;
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+    }
+    .list-pane {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+  </style>
+</head>
+<body>
+  <main class="min-vh-100 d-flex align-items-center justify-content-center p-4 bg-1">
+    <div class="frame" aria-label="Phone preview">
+      <header class="px-3 pt-3 pb-2 border-bottom">
+        <p class="fg-3 small mb-1">Transit</p>
+        <h1 class="h5 mb-3" style="letter-spacing: -0.03em">Line 4 arrivals</h1>
+        <div class="btn-group toggle-group w-100" role="radiogroup" aria-label="View mode">
+          <label class="btn toggle toggle-outline btn-check flex-fill"><input type="radio" name="view-mode" value="list" checked>List</label>
+          <label class="btn toggle toggle-outline btn-check flex-fill"><input type="radio" name="view-mode" value="map">Map</label>
+        </div>
+      </header>
+      <div class="list-pane">
+        <ul class="list-unstyled mb-0 px-3">
+          <li class="py-3 d-flex align-items-center justify-content-between gap-3">
+            <div>
+              <p class="mb-0 fw-medium">Central Depot</p>
+              <p class="fg-3 small mb-0">3 min</p>
+            </div>
+            <span class="badge theme-secondary">On time</span>
+          </li>
+          <li class="py-3 d-flex align-items-center justify-content-between gap-3 border-top">
+            <div>
+              <p class="mb-0 fw-medium">Harbor Bridge</p>
+              <p class="fg-3 small mb-0">11 min</p>
+            </div>
+            <span class="badge theme-secondary">Boarding</span>
+          </li>
+          <li class="py-3 d-flex align-items-center justify-content-between gap-3 border-top">
+            <div>
+              <p class="mb-0 fw-medium">Museum Row</p>
+              <p class="fg-3 small mb-0">18 min</p>
+            </div>
+            <span class="badge theme-secondary">On time</span>
+          </li>
+          <li class="py-3 d-flex align-items-center justify-content-between gap-3 border-top">
+            <div>
+              <p class="mb-0 fw-medium">West Gate</p>
+              <p class="fg-3 small mb-0">26 min</p>
+            </div>
+            <span class="badge theme-danger">Delayed</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

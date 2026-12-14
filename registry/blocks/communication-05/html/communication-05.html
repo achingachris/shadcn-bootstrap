@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email reader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 44rem">
+    <header class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-2"><span class="badge badge-outline">Review</span><span class="fg-3 small">3 messages</span></div>
+        <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Sign-off on Q3 pricing copy</h1>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg> Reply all</button>
+    </header>
+    <div class="d-flex flex-column gap-4">
+      <article>
+        <div class="d-flex gap-3">
+          <span class="avatar"><span class="avatar-fallback">ML</span></span>
+          <div class="min-w-0 flex-grow-1">
+            <div class="d-flex flex-wrap justify-content-between gap-2 mb-2"><p class="mb-0 fw-medium">Mei Lin</p><p class="mb-0 fg-3 small">Mon 09:12</p></div>
+            <p class="mb-0" style="line-height: 1.6">Sharing the Q3 pricing copy for sign-off. Annual discount line is updated and the footnote is gone.</p>
+          </div>
+        </div>
+      </article>
+      <article>
+        <div class="separator mb-4" role="none"></div>
+        <div class="d-flex gap-3">
+          <span class="avatar"><span class="avatar-fallback">YA</span></span>
+          <div class="min-w-0 flex-grow-1">
+            <div class="d-flex flex-wrap justify-content-between gap-2 mb-2"><p class="mb-0 fw-medium">You</p><p class="mb-0 fg-3 small">Mon 10:04</p></div>
+            <p class="mb-0" style="line-height: 1.6">Looks good. Can we keep the EU tax note as a tooltip instead of body copy?</p>
+          </div>
+        </div>
+      </article>
+      <article>
+        <div class="separator mb-4" role="none"></div>
+        <div class="d-flex gap-3">
+          <span class="avatar"><span class="avatar-fallback">ML</span></span>
+          <div class="min-w-0 flex-grow-1">
+            <div class="d-flex flex-wrap justify-content-between gap-2 mb-2"><p class="mb-0 fw-medium">Mei Lin</p><p class="mb-0 fg-3 small">Mon 10:22</p></div>
+            <p class="mb-0" style="line-height: 1.6">Done. Attached the revised PDF and the source doc.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="d-flex flex-column gap-2" aria-label="Attachments">
+      <div class="border p-3 d-flex align-items-center gap-3" style="border-radius: var(--radius)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.379a6 6 0 1 0 8.485 8.485l8.379-8.379"/></svg>
+        <div class="flex-grow-1"><p class="mb-0">Q3-pricing-final.pdf</p><p class="fg-3 small mb-0">318 KB</p></div>
+        <button type="button" class="btn btn-outline btn-sm">Download</button>
+      </div>
+      <div class="border p-3 d-flex align-items-center gap-3" style="border-radius: var(--radius)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.379a6 6 0 1 0 8.485 8.485l8.379-8.379"/></svg>
+        <div class="flex-grow-1"><p class="mb-0">pricing-copy.docx</p><p class="fg-3 small mb-0">86 KB</p></div>
+        <button type="button" class="btn btn-outline btn-sm">Download</button>
+      </div>
+    </div>
+    <section class="border-top pt-4" aria-label="Quick reply">
+      <form class="d-flex flex-column gap-3">
+        <label for="quick-reply" class="fw-medium small">Quick reply</label>
+        <textarea class="form-control" id="quick-reply" rows="3" placeholder="Thanks, approved."></textarea>
+        <div class="d-flex gap-2">
+          <button class="btn btn-solid theme-primary" type="submit">Send reply</button>
+          <button type="button" class="btn btn-outline">Clear</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+</body>
+</html>

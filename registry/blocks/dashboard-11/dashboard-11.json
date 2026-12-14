@@ -26,6 +26,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/dashboard/team/page.tsx"
+    },
+    {
+      "path": "html/dashboard-11.html",
+      "type": "page",
+      "framework": "html",
+      "target": "team.html"
     }
   ]
 }

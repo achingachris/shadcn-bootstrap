@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/settings/profile/page.tsx"
+    },
+    {
+      "path": "html/settings-02.html",
+      "type": "page",
+      "framework": "html",
+      "target": "settings-profile.html"
     }
   ]
 }

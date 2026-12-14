@@ -23,6 +23,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/content/article/page.tsx"
+    },
+    {
+      "path": "html/content-01.html",
+      "type": "page",
+      "framework": "html",
+      "target": "article.html"
     }
   ]
 }

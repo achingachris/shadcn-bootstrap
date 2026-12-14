@@ -30,6 +30,12 @@
       "type": "file",
       "target": "app/utility/print-view/page.module.css",
       "framework": "react"
+    },
+    {
+      "path": "html/utility-11.html",
+      "type": "page",
+      "framework": "html",
+      "target": "print-view.html"
     }
   ]
 }

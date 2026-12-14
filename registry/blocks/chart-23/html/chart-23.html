@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adoption by state</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .map {
+      display: grid;
+      grid-template-columns: repeat(11, minmax(0, 1fr));
+      gap: 0.25rem;
+      max-width: 36rem;
+      margin-inline: auto;
+    }
+
+    .tile {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      font-size: clamp(0.5rem, 1.6vw, 0.75rem);
+      font-weight: 600;
+      border: 0;
+      border-radius: 0.3rem;
+    }
+
+    .tile:hover {
+      outline: 2px solid var(--foreground);
+      outline-offset: 1px;
+    }
+
+    .tile:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    .scale {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem 1rem;
+      padding: 0;
+      margin: 1.5rem 0 0;
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      list-style: none;
+    }
+
+    .scale li {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .swatch {
+      width: 0.875rem;
+      height: 0.875rem;
+      border-radius: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="px-7 py-11">
+    <div class="row">
+      <div class="col-12 lg:col-9" style="margin-inline: auto">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Adoption by state</div>
+            <div class="card-description">Percent of accounts active in the last 30 days</div>
+          </div>
+          <div class="card-body">
+            <div class="map" role="group" aria-label="Tile map of adoption by state">
+                <button type="button" class="tile" style="grid-column: 1; grid-row: 1; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="AK: 22 percent" title="AK: 22%">AK</button>
+                <button type="button" class="tile" style="grid-column: 11; grid-row: 1; background: color-mix(in oklab, var(--chart-1) 84%, var(--muted)); color: light-dark(oklch(0.145 0 0), oklch(1 0 0))" aria-label="ME: 82 percent" title="ME: 82%">ME</button>
+                <button type="button" class="tile" style="grid-column: 6; grid-row: 2; background: color-mix(in oklab, var(--chart-1) 38%, var(--muted)); color: var(--foreground)" aria-label="WI: 40 percent" title="WI: 40%">WI</button>
+                <button type="button" class="tile" style="grid-column: 10; grid-row: 2; background: color-mix(in oklab, var(--chart-1) 62%, var(--muted)); color: var(--foreground)" aria-label="VT: 56 percent" title="VT: 56%">VT</button>
+                <button type="button" class="tile" style="grid-column: 11; grid-row: 2; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="NH: 24 percent" title="NH: 24%">NH</button>
+                <button type="button" class="tile" style="grid-column: 1; grid-row: 3; background: color-mix(in oklab, var(--chart-1) 38%, var(--muted)); color: var(--foreground)" aria-label="WA: 44 percent" title="WA: 44%">WA</button>
+                <button type="button" class="tile" style="grid-column: 2; grid-row: 3; background: color-mix(in oklab, var(--chart-1) 84%, var(--muted)); color: light-dark(oklch(0.145 0 0), oklch(1 0 0))" aria-label="ID: 81 percent" title="ID: 81%">ID</button>
+                <button type="button" class="tile" style="grid-column: 3; grid-row: 3; background: color-mix(in oklab, var(--chart-1) 62%, var(--muted)); color: var(--foreground)" aria-label="MT: 57 percent" title="MT: 57%">MT</button>
+                <button type="button" class="tile" style="grid-column: 4; grid-row: 3; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="ND: 26 percent" title="ND: 26%">ND</button>
+                <button type="button" class="tile" style="grid-column: 5; grid-row: 3; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="MN: 25 percent" title="MN: 25%">MN</button>
+                <button type="button" class="tile" style="grid-column: 6; grid-row: 3; background: color-mix(in oklab, var(--chart-1) 84%, var(--muted)); color: light-dark(oklch(0.145 0 0), oklch(1 0 0))" aria-label="IL: 77 percent" title="IL: 77%">IL</button>
+                <button type="button" class="tile" style="grid-column: 7; grid-row: 3; background: color-mix(in oklab, var(--chart-1) 84%, var(--muted)); color: light-dark(oklch(0.145 0 0), oklch(1 0 0))" aria-label="MI: 80 percent" title="MI: 80%">MI</button>
+                <button type="button" class="tile" style="grid-column: 9; grid-row: 3; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="NY: 33 percent" title="NY: 33%">NY</button>
+                <button type="button" class="tile" style="grid-column: 10; grid-row: 3; background: color-mix(in oklab, var(--chart-1) 84%, var(--muted)); color: light-dark(oklch(0.145 0 0), oklch(1 0 0))" aria-label="MA: 84 percent" title="MA: 84%">MA</button>
+                <button type="button" class="tile" style="grid-column: 1; grid-row: 4; background: var(--chart-1); color: light-dark(oklch(0.145 0 0), oklch(1 0 0))" aria-label="OR: 85 percent" title="OR: 85%">OR</button>
+                <button type="button" class="tile" style="grid-column: 2; grid-row: 4; background: color-mix(in oklab, var(--chart-1) 38%, var(--muted)); color: var(--foreground)" aria-label="NV: 52 percent" title="NV: 52%">NV</button>
+                <button type="button" class="tile" style="grid-column: 3; grid-row: 4; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="WY: 32 percent" title="WY: 32%">WY</button>
+                <button type="button" class="tile" style="grid-column: 4; grid-row: 4; background: color-mix(in oklab, var(--chart-1) 38%, var(--muted)); color: var(--foreground)" aria-label="SD: 41 percent" title="SD: 41%">SD</button>
+                <button type="button" class="tile" style="grid-column: 5; grid-row: 4; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="IA: 30 percent" title="IA: 30%">IA</button>
+                <button type="button" class="tile" style="grid-column: 6; grid-row: 4; background: color-mix(in oklab, var(--chart-1) 38%, var(--muted)); color: var(--foreground)" aria-label="IN: 41 percent" title="IN: 41%">IN</button>
+                <button type="button" class="tile" style="grid-column: 7; grid-row: 4; background: color-mix(in oklab, var(--chart-1) 62%, var(--muted)); color: var(--foreground)" aria-label="OH: 55 percent" title="OH: 55%">OH</button>
+                <button type="button" class="tile" style="grid-column: 8; grid-row: 4; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="PA: 37 percent" title="PA: 37%">PA</button>
+                <button type="button" class="tile" style="grid-column: 9; grid-row: 4; background: color-mix(in oklab, var(--chart-1) 62%, var(--muted)); color: var(--foreground)" aria-label="NJ: 58 percent" title="NJ: 58%">NJ</button>
+                <button type="button" class="tile" style="grid-column: 10; grid-row: 4; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="CT: 27 percent" title="CT: 27%">CT</button>
+                <button type="button" class="tile" style="grid-column: 11; grid-row: 4; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="RI: 25 percent" title="RI: 25%">RI</button>
+                <button type="button" class="tile" style="grid-column: 1; grid-row: 5; background: color-mix(in oklab, var(--chart-1) 38%, var(--muted)); color: var(--foreground)" aria-label="CA: 54 percent" title="CA: 54%">CA</button>
+                <button type="button" class="tile" style="grid-column: 2; grid-row: 5; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="UT: 25 percent" title="UT: 25%">UT</button>
+                <button type="button" class="tile" style="grid-column: 3; grid-row: 5; background: color-mix(in oklab, var(--chart-1) 84%, var(--muted)); color: light-dark(oklch(0.145 0 0), oklch(1 0 0))" aria-label="CO: 82 percent" title="CO: 82%">CO</button>
+                <button type="button" class="tile" style="grid-column: 4; grid-row: 5; background: color-mix(in oklab, var(--chart-1) 38%, var(--muted)); color: var(--foreground)" aria-label="NE: 43 percent" title="NE: 43%">NE</button>
+                <button type="button" class="tile" style="grid-column: 5; grid-row: 5; background: color-mix(in oklab, var(--chart-1) 38%, var(--muted)); color: var(--foreground)" aria-label="MO: 42 percent" title="MO: 42%">MO</button>
+                <button type="button" class="tile" style="grid-column: 6; grid-row: 5; background: color-mix(in oklab, var(--chart-1) 84%, var(--muted)); color: light-dark(oklch(0.145 0 0), oklch(1 0 0))" aria-label="KY: 80 percent" title="KY: 80%">KY</button>
+                <button type="button" class="tile" style="grid-column: 7; grid-row: 5; background: color-mix(in oklab, var(--chart-1) 38%, var(--muted)); color: var(--foreground)" aria-label="WV: 51 percent" title="WV: 51%">WV</button>
+                <button type="button" class="tile" style="grid-column: 8; grid-row: 5; background: color-mix(in oklab, var(--chart-1) 84%, var(--muted)); color: light-dark(oklch(0.145 0 0), oklch(1 0 0))" aria-label="VA: 83 percent" title="VA: 83%">VA</button>
+                <button type="button" class="tile" style="grid-column: 9; grid-row: 5; background: color-mix(in oklab, var(--chart-1) 62%, var(--muted)); color: var(--foreground)" aria-label="MD: 65 percent" title="MD: 65%">MD</button>
+                <button type="button" class="tile" style="grid-column: 10; grid-row: 5; background: color-mix(in oklab, var(--chart-1) 84%, var(--muted)); color: light-dark(oklch(0.145 0 0), oklch(1 0 0))" aria-label="DE: 83 percent" title="DE: 83%">DE</button>
+                <button type="button" class="tile" style="grid-column: 2; grid-row: 6; background: color-mix(in oklab, var(--chart-1) 62%, var(--muted)); color: var(--foreground)" aria-label="AZ: 67 percent" title="AZ: 67%">AZ</button>
+                <button type="button" class="tile" style="grid-column: 3; grid-row: 6; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="NM: 39 percent" title="NM: 39%">NM</button>
+                <button type="button" class="tile" style="grid-column: 4; grid-row: 6; background: color-mix(in oklab, var(--chart-1) 38%, var(--muted)); color: var(--foreground)" aria-label="KS: 48 percent" title="KS: 48%">KS</button>
+                <button type="button" class="tile" style="grid-column: 5; grid-row: 6; background: color-mix(in oklab, var(--chart-1) 84%, var(--muted)); color: light-dark(oklch(0.145 0 0), oklch(1 0 0))" aria-label="AR: 71 percent" title="AR: 71%">AR</button>
+                <button type="button" class="tile" style="grid-column: 6; grid-row: 6; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="TN: 32 percent" title="TN: 32%">TN</button>
+                <button type="button" class="tile" style="grid-column: 7; grid-row: 6; background: color-mix(in oklab, var(--chart-1) 84%, var(--muted)); color: light-dark(oklch(0.145 0 0), oklch(1 0 0))" aria-label="NC: 79 percent" title="NC: 79%">NC</button>
+                <button type="button" class="tile" style="grid-column: 8; grid-row: 6; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="SC: 24 percent" title="SC: 24%">SC</button>
+                <button type="button" class="tile" style="grid-column: 9; grid-row: 6; background: color-mix(in oklab, var(--chart-1) 38%, var(--muted)); color: var(--foreground)" aria-label="DC: 49 percent" title="DC: 49%">DC</button>
+                <button type="button" class="tile" style="grid-column: 4; grid-row: 7; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="OK: 36 percent" title="OK: 36%">OK</button>
+                <button type="button" class="tile" style="grid-column: 5; grid-row: 7; background: color-mix(in oklab, var(--chart-1) 38%, var(--muted)); color: var(--foreground)" aria-label="LA: 53 percent" title="LA: 53%">LA</button>
+                <button type="button" class="tile" style="grid-column: 6; grid-row: 7; background: color-mix(in oklab, var(--chart-1) 38%, var(--muted)); color: var(--foreground)" aria-label="MS: 40 percent" title="MS: 40%">MS</button>
+                <button type="button" class="tile" style="grid-column: 7; grid-row: 7; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="AL: 39 percent" title="AL: 39%">AL</button>
+                <button type="button" class="tile" style="grid-column: 8; grid-row: 7; background: color-mix(in oklab, var(--chart-1) 18%, var(--muted)); color: var(--foreground)" aria-label="GA: 38 percent" title="GA: 38%">GA</button>
+                <button type="button" class="tile" style="grid-column: 1; grid-row: 8; background: color-mix(in oklab, var(--chart-1) 62%, var(--muted)); color: var(--foreground)" aria-label="HI: 65 percent" title="HI: 65%">HI</button>
+                <button type="button" class="tile" style="grid-column: 4; grid-row: 8; background: color-mix(in oklab, var(--chart-1) 62%, var(--muted)); color: var(--foreground)" aria-label="TX: 62 percent" title="TX: 62%">TX</button>
+                <button type="button" class="tile" style="grid-column: 9; grid-row: 8; background: color-mix(in oklab, var(--chart-1) 38%, var(--muted)); color: var(--foreground)" aria-label="FL: 54 percent" title="FL: 54%">FL</button>
+            </div>
+            <ul class="scale" aria-label="Color scale">
+                <li>
+                  <span class="swatch" style="background: color-mix(in oklab, var(--chart-1) 18%, var(--muted))"></span>
+                  Under 40%
+                </li>
+                <li>
+                  <span class="swatch" style="background: color-mix(in oklab, var(--chart-1) 38%, var(--muted))"></span>
+                  40 to 54%
+                </li>
+                <li>
+                  <span class="swatch" style="background: color-mix(in oklab, var(--chart-1) 62%, var(--muted))"></span>
+                  55 to 69%
+                </li>
+                <li>
+                  <span class="swatch" style="background: color-mix(in oklab, var(--chart-1) 84%, var(--muted))"></span>
+                  70 to 84%
+                </li>
+                <li>
+                  <span class="swatch" style="background: var(--chart-1)"></span>
+                  85% and over
+                </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

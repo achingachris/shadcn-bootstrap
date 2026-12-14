@@ -27,6 +27,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/ai/streaming/page.module.css"
+    },
+    {
+      "path": "html/ai-02.html",
+      "type": "page",
+      "framework": "html",
+      "target": "streaming.html"
     }
   ]
 }
