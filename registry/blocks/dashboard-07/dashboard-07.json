@@ -23,6 +23,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/dashboard/goals/page.tsx"
+    },
+    {
+      "path": "html/dashboard-07.html",
+      "type": "page",
+      "framework": "html",
+      "target": "goals.html"
     }
   ]
 }

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product tour coachmarks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .spotlight {
+      position: relative;
+      z-index: 2;
+      outline: 2px solid var(--foreground);
+      outline-offset: 4px;
+      border-radius: calc(var(--radius) + 2px);
+      background: var(--background);
+    }
+    .veil {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: color-mix(in oklch, var(--foreground) 28%, transparent);
+    }
+    .coach {
+      position: absolute;
+      z-index: 3;
+      width: min(100%, 18rem);
+      margin-top: 0.75rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spotlight {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="min-vh-100 px-7 py-9 position-relative">
+    <div class="veil" aria-hidden="true"></div>
+
+    <div class="mx-auto position-relative" style="max-width: 56rem; z-index: 2">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-5">
+        <div>
+          <p class="fg-3 small mb-2">Home</p>
+          <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Northwind</h1>
+        </div>
+        <div id="tour-actions" class="d-flex gap-2">
+          <button type="button" class="btn btn-outline">Invite</button>
+          <button type="button" class="btn btn-solid theme-primary">New project</button>
+        </div>
+      </div>
+
+      <div class="mb-5 position-relative">
+        <label class="visually-hidden" for="tour-search">Search</label>
+        <input id="tour-search" class="form-control spotlight" placeholder="Search projects, people, settings" readonly>
+        <div class="card coach">
+          <div class="card-header">
+            <div class="card-title">Step 1 of 3</div>
+            <div class="card-description">Search anything</div>
+          </div>
+          <div class="card-body">
+            <p class="small mb-0">Jump to projects, people, and settings from one field.</p>
+          </div>
+          <div class="card-footer d-flex justify-content-between gap-2">
+            <button type="button" class="btn btn-text btn-sm">Skip</button>
+            <button type="button" class="btn btn-solid theme-primary btn-sm">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4" id="tour-metrics">
+        <div class="col-12 md:col-4">
+          <div class="border-top pt-3">
+            <p class="fg-3 small mb-1">Open tasks</p>
+            <p class="h4 mb-0" style="letter-spacing: -0.03em">18</p>
+          </div>
+        </div>
+        <div class="col-12 md:col-4">
+          <div class="border-top pt-3">
+            <p class="fg-3 small mb-1">Seats used</p>
+            <p class="h4 mb-0" style="letter-spacing: -0.03em">38</p>
+          </div>
+        </div>
+        <div class="col-12 md:col-4">
+          <div class="border-top pt-3">
+            <p class="fg-3 small mb-1">NPS</p>
+            <p class="h4 mb-0" style="letter-spacing: -0.03em">64</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

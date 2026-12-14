@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cash bridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .plot {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      align-items: end;
+      height: 16rem;
+      gap: 0.5rem;
+      padding-block-end: 0;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .col {
+      position: relative;
+      height: 100%;
+    }
+
+    .bar {
+      position: absolute;
+      inset-inline: 15%;
+      border-radius: 0.25rem 0.25rem 0 0;
+    }
+
+    .open,
+    .close {
+      background: var(--chart-2);
+    }
+
+    .up {
+      background: var(--chart-1);
+    }
+
+    .down {
+      background: var(--chart-5);
+    }
+
+    .connector {
+      position: absolute;
+      inset-inline: 50% 0;
+      height: 1px;
+      background: color-mix(in oklab, var(--foreground) 35%, transparent);
+    }
+
+    .ticks {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 0.5rem;
+      margin-block-start: 0.5rem;
+      font-size: 0.75rem;
+      text-align: center;
+      color: var(--bs-secondary-color, var(--muted-foreground));
+    }
+
+    .values {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 0.5rem;
+      margin-block-start: 0.25rem;
+      font-size: 0.75rem;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <section class="px-7 py-11">
+    <div class="row">
+      <div class="col-12 lg:col-10" style="margin-inline: auto">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Cash bridge</div>
+            <div class="card-description">Opening balance to close for March</div>
+          </div>
+          <div class="card-body">
+            <div class="plot" role="img" aria-label="Waterfall from opening to closing balance">
+                <div class="col">
+                  <span class="connector" style="bottom: 66.66666666666666%; width: calc(100% + 0.5rem)"></span>
+                  <span class="bar open" style="bottom: 0%; height: 66.66666666666666%"></span>
+                </div>
+                <div class="col">
+                  <span class="connector" style="bottom: 95.23809523809523%; width: calc(100% + 0.5rem)"></span>
+                  <span class="bar up" style="bottom: 66.66666666666666%; height: 28.57142857142857%"></span>
+                </div>
+                <div class="col">
+                  <span class="connector" style="bottom: 95.23809523809523%; width: calc(100% + 0.5rem)"></span>
+                  <span class="bar down" style="bottom: 88.09523809523809%; height: 7.142857142857139%"></span>
+                </div>
+                <div class="col">
+                  <span class="connector" style="bottom: 88.09523809523809%; width: calc(100% + 0.5rem)"></span>
+                  <span class="bar down" style="bottom: 83.65079365079366%; height: 4.444444444444429%"></span>
+                </div>
+                <div class="col">
+                  <span class="connector" style="bottom: 87.14285714285714%; width: calc(100% + 0.5rem)"></span>
+                  <span class="bar up" style="bottom: 83.65079365079366%; height: 3.4920634920634797%"></span>
+                </div>
+                <div class="col">
+                  <span class="bar close" style="bottom: 0%; height: 87.14285714285714%"></span>
+                </div>
+            </div>
+            <div class="ticks">
+              <span>Open</span>
+              <span>Sales</span>
+              <span>Refunds</span>
+              <span>Fees</span>
+              <span>Other</span>
+              <span>Close</span>
+            </div>
+            <div class="values">
+              <span>420</span>
+              <span>+180</span>
+              <span>-45</span>
+              <span>-28</span>
+              <span>+22</span>
+              <span>549</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

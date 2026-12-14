@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recent transactions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 70rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <p class="fg-3 small mb-1">Billing</p>
+        <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Recent transactions</h1>
+      </div>
+      <div class="input-group" style="max-width: 18rem">
+        <span class="input-group-text"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <input class="form-control" type="search" placeholder="Filter by ID or customer..." aria-label="Filter transactions">
+      </div>
+    </header>
+    <div class="border" style="border-radius: var(--radius)">
+      <div class="table-container">
+        <table class="table mb-0">
+          <thead><tr><th style="width: 2.5rem"></th><th>Order</th><th>Customer</th><th>Plan</th><th>Status</th><th class="text-end">Amount</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="true" aria-label="Toggle details for ORD-8841"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></td>
+              <td class="font-monospace small fw-medium">ORD-8841</td>
+              <td><span class="fw-medium d-block">Northwind Health</span><span class="fg-3 small">billing@northwind.io</span></td>
+              <td class="fg-3 small">Enterprise Annual</td>
+              <td><span class="badge theme-secondary">Paid</span></td>
+              <td class="text-end font-monospace fw-medium">$4,800.00</td>
+            </tr>
+            <tr class="bg-1">
+              <td colspan="6">
+                <div class="d-flex flex-wrap justify-content-between gap-3 py-1 px-2 small">
+                  <span><span class="fg-3">Date:</span> May 2, 2026</span>
+                  <span><span class="fg-3">Payment method:</span> ACH ending 4102</span>
+                  <a href="#" class="fw-medium text-decoration-underline fg-body">Download receipt PDF</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Toggle details for ORD-8840"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></td>
+              <td class="font-monospace small fw-medium">ORD-8840</td>
+              <td><span class="fw-medium d-block">Kestrel Labs</span><span class="fg-3 small">ap@kestrel.dev</span></td>
+              <td class="fg-3 small">Team Monthly</td>
+              <td><span class="badge theme-secondary">Paid</span></td>
+              <td class="text-end font-monospace fw-medium">$420.00</td>
+            </tr>
+            <tr>
+              <td><button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Toggle details for ORD-8839"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></td>
+              <td class="font-monospace small fw-medium">ORD-8839</td>
+              <td><span class="fw-medium d-block">Solstice Freight</span><span class="fg-3 small">finance@solstice.co</span></td>
+              <td class="fg-3 small">Team Annual</td>
+              <td><span class="badge ">Pending</span></td>
+              <td class="text-end font-monospace fw-medium">$2,880.00</td>
+            </tr>
+            <tr>
+              <td><button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Toggle details for ORD-8838"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></td>
+              <td class="font-monospace small fw-medium">ORD-8838</td>
+              <td><span class="fw-medium d-block">Veridian Media</span><span class="fg-3 small">ops@veridian.tv</span></td>
+              <td class="fg-3 small">Pro Monthly</td>
+              <td><span class="badge badge-outline">Refunded</span></td>
+              <td class="text-end font-monospace fw-medium">$96.00</td>
+            </tr>
+            <tr>
+              <td><button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Toggle details for ORD-8837"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></td>
+              <td class="font-monospace small fw-medium">ORD-8837</td>
+              <td><span class="fw-medium d-block">Alder & Pine</span><span class="fg-3 small">accounts@alderpine.com</span></td>
+              <td class="fg-3 small">Enterprise Monthly</td>
+              <td><span class="badge theme-secondary">Paid</span></td>
+              <td class="text-end font-monospace fw-medium">$1,250.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

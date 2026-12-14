@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <div class="d-flex min-vh-100 flex-column align-items-center justify-content-center gap-7 bg-2 p-7 md:p-11">
+    <div class="d-flex w-100 flex-column gap-7" style="max-width: 24rem">
+      <a href="#" class="d-flex align-items-center gap-3 align-self-center fw-medium fg-body text-decoration-none">
+        <div class="d-flex align-items-center justify-content-center rounded-5 bg-primary fg-contrast-primary" style="width: 1.5rem; height: 1.5rem">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10"/><path d="M5 6h14"/><rect width="18" height="12" x="3" y="10" rx="2"/></svg>
+        </div>
+        Acme Inc.
+      </a>
+      <div class="d-flex flex-column gap-7">
+        <div class="card">
+          <div class="card-header text-center">
+            <div class="card-title text-lg">Create your account</div>
+            <div class="card-description">Enter your email below to create your account</div>
+          </div>
+          <div class="card-body">
+            <form>
+              <div class="field-group">
+                <div class="form-field" role="group">
+                  <label class="form-label" for="name">Full Name</label>
+                  <input class="form-control" id="name" type="text" placeholder="John Doe" required>
+                </div>
+                <div class="form-field" role="group">
+                  <label class="form-label" for="email">Email</label>
+                  <input class="form-control" id="email" type="email" placeholder="m@example.com" required>
+                </div>
+                <div class="form-field" role="group">
+                  <div class="form-field d-grid grid-cols-2 gap-5" role="group">
+                    <div class="form-field" role="group">
+                      <label class="form-label" for="password">Password</label>
+                      <input class="form-control" id="password" type="password" required>
+                    </div>
+                    <div class="form-field" role="group">
+                      <label class="form-label" for="confirm-password">Confirm Password</label>
+                      <input class="form-control" id="confirm-password" type="password" required>
+                    </div>
+                  </div>
+                  <p class="form-text">Must be at least 8 characters long.</p>
+                </div>
+                <div class="form-field" role="group">
+                  <button class="btn btn-solid theme-primary" type="submit">Create Account</button>
+                  <p class="form-text text-center">Already have an account? <a href="#">Sign in</a></p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+        <p class="form-text px-7 text-center">
+          By clicking continue, you agree to our <a href="#">Terms of Service</a>
+          and <a href="#">Privacy Policy</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

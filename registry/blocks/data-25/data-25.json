@@ -25,6 +25,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/logs/page.tsx"
+    },
+    {
+      "path": "html/data-25.html",
+      "type": "page",
+      "framework": "html",
+      "target": "logs.html"
     }
   ]
 }

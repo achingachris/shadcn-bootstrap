@@ -60,11 +60,24 @@ export function addOutput(names: string[], framework: CliFramework = "react"): s
 }
 
 /** Designed output of `add <block>`: its components first, then the block's own files. */
-export function addBlockOutput(block: { name: string; registryDependencies: string[]; dependencies: string[]; files: { type: string; framework: string; path: string; target?: string }[] }): string {
+export function addBlockOutput(
+  block: { name: string; registryDependencies: string[]; dependencies: string[]; files: { type: string; framework: string; path: string; target?: string }[] },
+  framework: CliFramework = "react",
+): string {
+  if (framework === "html") {
+    // The page links Bootstrap and shadcn-bootstrap's whole bundle from the CDN: no component files to copy.
+    const lines = [`✔ Resolved ${block.name}`];
+    for (const f of block.files.filter((f) => f.framework === "html")) {
+      lines.push(`✔ Created ${f.target ?? f.path.split("/").at(-1)}`);
+    }
+    lines.push("");
+    lines.push("Open the page in a browser. It links Bootstrap and shadcn-bootstrap from the CDN, so it needs no other files.");
+    return lines.join("\n");
+  }
   const components = resolve(block.registryDependencies);
   const lines = [`✔ Resolved ${block.name} (+ ${components.join(", ")})`];
-  for (const n of components) for (const f of addedFiles(n, "react")) lines.push(`✔ Created ${f}`);
-  for (const f of block.files.filter((f) => f.framework === "react")) {
+  for (const n of components) for (const f of addedFiles(n, framework)) lines.push(`✔ Created ${f}`);
+  for (const f of block.files.filter((f) => f.framework === framework)) {
     lines.push(`✔ Created ${f.target ?? `components/${f.path.split("/").at(-1)}`}`);
   }
   lines.push("");
@@ -72,7 +85,7 @@ export function addBlockOutput(block: { name: string; registryDependencies: stri
     lines.push("The block imports these packages. Install them with:");
     lines.push(`  npm install ${block.dependencies.join(" ")}`);
   } else {
-    lines.push(`This CSS reaches the page through ${CSS_DIR.react}/index.css. Import that file once in your entry file, as init printed.`);
+    lines.push(`This CSS reaches the page through ${CSS_DIR[framework]}/index.css. Import that file once in your entry file, as init printed.`);
   }
   return lines.join("\n");
 }

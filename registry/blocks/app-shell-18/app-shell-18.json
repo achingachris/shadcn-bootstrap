@@ -22,6 +22,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/status/page.tsx"
+    },
+    {
+      "path": "html/app-shell-18.html",
+      "type": "page",
+      "framework": "html",
+      "target": "status.html"
     }
   ]
 }

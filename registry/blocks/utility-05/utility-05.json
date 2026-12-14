@@ -29,6 +29,12 @@
       "type": "file",
       "target": "app/utility/a11y-settings/page.module.css",
       "framework": "react"
+    },
+    {
+      "path": "html/utility-05.html",
+      "type": "page",
+      "framework": "html",
+      "target": "a11y-settings.html"
     }
   ]
 }

@@ -18,6 +18,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/page.tsx"
+    },
+    {
+      "path": "html/marketing-48.html",
+      "type": "page",
+      "framework": "html",
+      "target": "roadmap.html"
     }
   ]
 }

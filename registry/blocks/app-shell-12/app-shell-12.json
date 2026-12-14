@@ -22,6 +22,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/empty/error/page.tsx"
+    },
+    {
+      "path": "html/app-shell-12.html",
+      "type": "page",
+      "framework": "html",
+      "target": "error.html"
     }
   ]
 }

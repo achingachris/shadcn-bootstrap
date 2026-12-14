@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accent color</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    @layer custom {
+      .swatch {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 9999px;
+        border: 2px solid transparent;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .swatch[aria-pressed="true"] {
+        border-color: var(--foreground);
+        outline: 2px solid var(--background);
+        outline-offset: -4px;
+      }
+
+      .preview {
+        border-radius: var(--radius);
+        padding: 1.25rem 1.5rem;
+        border: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width:28rem">
+    <header>
+      <h1 class="h3 mb-1" style="letter-spacing:-0.03em">Accent color</h1>
+      <p class="fg-3 mb-0">Pick a swatch or enter a hex value.</p>
+    </header>
+    <div class="d-flex flex-wrap gap-2" role="group" aria-label="Swatches">
+      <button type="button" class="swatch" style="background:#0a0a0a" aria-label="#0a0a0a" aria-pressed="false"></button>
+      <button type="button" class="swatch" style="background:#2563eb" aria-label="#2563eb" aria-pressed="true"></button>
+      <button type="button" class="swatch" style="background:#16a34a" aria-label="#16a34a" aria-pressed="false"></button>
+      <button type="button" class="swatch" style="background:#dc2626" aria-label="#dc2626" aria-pressed="false"></button>
+      <button type="button" class="swatch" style="background:#ca8a04" aria-label="#ca8a04" aria-pressed="false"></button>
+      <button type="button" class="swatch" style="background:#7c3aed" aria-label="#7c3aed" aria-pressed="false"></button>
+    </div>
+    <div role="group" class="form-field">
+      <label class="form-label" for="hex">Hex</label>
+      <div class="d-flex gap-2"><input class="form-control" id="hex" spellCheck="false" value="#2563eb"><input type="color" aria-label="Color picker" style="width:3rem;height:2.5rem;padding:0;border:1px solid var(--border);border-radius:var(--radius);background:transparent" value="#2563eb"></div>
+    </div>
+    <div class="preview" style="background:#2563eb;color:#fff">
+      <p class="mb-1 fw-medium" style="color:inherit">Sample label</p>
+      <p class="small mb-0" style="color:inherit;opacity:0.85">Contrast vs white: 5.17 · vs black: 4.06</p>
+    </div>
+    <p class="small fg-3 mb-0">Aim for 4.5:1 against the surface you place text on. This color clears AA on at least one.</p>
+    <button class="btn btn-solid theme-primary align-self-start" type="button">Apply accent</button>
+  </main>
+</body>
+</html>

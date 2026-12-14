@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guest Review Links</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .shell { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem); }
+    .panel { border-inline-start: 1px solid var(--border); min-height: 0; }
+    @media (max-width: 991.98px) {
+      .shell { grid-template-columns: 1fr; }
+      .panel { border-inline-start: 0; border-top: 1px solid var(--border); min-height: 22rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="d-flex flex-column min-vh-100">
+      <header class="px-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <p class="small fg-3 mb-0">Briefs / Q3 Launch</p>
+          <h1 class="h4 mb-0" style="letter-spacing: -0.04em">Guest Review Links</h1>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge badge-outline">Draft</span>
+          <button type="button" class="btn btn-outline btn-sm" aria-pressed="true" aria-label="Hide copilot"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>Copilot</button>
+        </div>
+      </header>
+      <div class="scroll-area flex-grow-1" role="region" aria-label="Document" style="min-height: 0">
+        <article class="px-4 md:px-7 py-7 mx-auto w-100" style="max-width: 40rem">
+          <label for="ai-04-doc" class="visually-hidden">Document body</label>
+          <textarea class="form-control border-0 shadow-none px-0" id="ai-04-doc" rows="14" style="font-size: 1.0625rem; line-height: 1.7">Guest Review Links let external clients comment on a single brief without a full workspace seat. Links expire in 14 days and can be revoked instantly.</textarea>
+        </article>
+      </div>
+    </section>
+
+    <aside class="panel d-flex flex-column bg-1">
+      <div class="px-3 py-3 d-flex align-items-center justify-content-between gap-2">
+        <div>
+          <p class="small fg-3 mb-0">AI assistant</p>
+          <h2 class="h6 mb-0">Copilot</h2>
+        </div>
+        <button type="button" class="btn btn-text btn-icon" aria-label="Close copilot"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg></button>
+      </div>
+      <hr>
+      <div class="px-3 py-3 d-flex flex-wrap gap-2">
+        <button type="button" class="chip chip-outline">Tighten the lead</button>
+        <button type="button" class="chip chip-outline">Add risks section</button>
+        <button type="button" class="chip chip-outline">Rewrite for execs</button>
+      </div>
+      <div class="message-scroller scroll-area flex-grow-1" style="min-height: 0" tabindex="0" role="region" aria-label="Copilot messages">
+        <div class="message-scroller-content px-3 pb-3 d-flex flex-column gap-4" role="log">
+          <div class="message">
+            <div class="message-avatar">
+              <span class="avatar avatar-sm"><span class="avatar-fallback">AI</span></span>
+            </div>
+            <div class="message-content">
+              <div class="message-header">Copilot</div>
+              <div class="bubble bubble-secondary">
+                <div class="bubble-content">I can refine this brief in place. Select a section or ask for a rewrite.</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="border-top p-3">
+        <form class="d-flex flex-column gap-2">
+          <label for="ai-04-prompt" class="visually-hidden">Ask copilot</label>
+          <textarea class="form-control" id="ai-04-prompt" rows="2" placeholder="Ask about this document..."></textarea>
+          <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-solid theme-primary btn-sm" disabled><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>Ask</button>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

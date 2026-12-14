@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout stepper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <div class="d-flex min-vh-100 flex-column gap-5 p-7">
+    <div style="max-width: 40rem">
+      <h1 class="h3 mb-4">Checkout</h1>
+      <ol class="stepper stepper-horizontal w-100">
+        <li class="stepper-item active" data-state="active" aria-current="step">
+          <span class="stepper-indicator" aria-hidden="true">1</span>
+          <div class="stepper-title">Account</div>
+        </li>
+        <li class="stepper-item" data-state="inactive">
+          <span class="stepper-indicator" aria-hidden="true">2</span>
+          <div class="stepper-title">Shipping</div>
+        </li>
+        <li class="stepper-item" data-state="inactive">
+          <span class="stepper-indicator" aria-hidden="true">3</span>
+          <div class="stepper-title">Payment</div>
+        </li>
+        <li class="stepper-item" data-state="inactive">
+          <span class="stepper-indicator" aria-hidden="true">4</span>
+          <div class="stepper-title">Review</div>
+        </li>
+      </ol>
+    </div>
+    <form class="d-grid gap-3" style="max-width: 24rem" action="#">
+      <div class="d-grid gap-2">
+        <label class="form-label mb-0" for="checkout-email">Email</label>
+        <input class="form-control" id="checkout-email" type="email" placeholder="amina@acme.com">
+      </div>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-outline" disabled>Back</button>
+        <button type="submit" class="btn btn-solid theme-primary">Continue</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/charts/chart-03/page.module.css"
+    },
+    {
+      "path": "html/chart-03.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart.html"
     }
   ]
 }

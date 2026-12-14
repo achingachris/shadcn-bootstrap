@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/productivity/incident/page.tsx"
+    },
+    {
+      "path": "html/productivity-17.html",
+      "type": "page",
+      "framework": "html",
+      "target": "incident.html"
     }
   ]
 }

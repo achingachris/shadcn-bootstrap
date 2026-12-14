@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destructive type-the-name dialog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+
+  <main class="min-vh-100 px-7 py-9">
+    <div class="mx-auto" style="max-width: 40rem">
+      <p class="fg-3 small mb-2">Settings · Danger zone</p>
+      <h1 class="h3 mb-2" style="letter-spacing: -0.03em">Delete workspace</h1>
+      <p class="fg-3 mb-6">This removes every project, member invite, and audit log for this workspace.</p>
+      <div class="card border-danger">
+        <div class="card-header">
+          <div class="card-title">acme-prod</div>
+          <div class="card-description">14 projects · 38 members · created Jan 2024</div>
+        </div>
+        <div class="card-body">
+          <button type="button" class="btn btn-solid theme-danger" data-bs-toggle="dialog" data-bs-target="#overlay-03-delete" aria-haspopup="dialog" aria-controls="overlay-03-delete">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            Delete workspace
+          </button>
+          <dialog class="dialog" id="overlay-03-delete" aria-labelledby="overlay-03-delete-title" aria-describedby="overlay-03-delete-desc" style="width: min(100%, 26rem)">
+            <div class="dialog-header">
+              <h2 class="dialog-title" id="overlay-03-delete-title">Type the workspace name</h2>
+              <p class="dialog-description" id="overlay-03-delete-desc">Deleting <span class="fw-medium">acme-prod</span> cannot be undone. Type the name to enable Delete.</p>
+            </div>
+            <div class="form-field" role="group">
+              <label class="form-label" for="confirm-name">Workspace name</label>
+              <input class="form-control" id="confirm-name" type="text" autocomplete="off" spellcheck="false" placeholder="acme-prod">
+              <p class="form-text">Must match exactly, including hyphens.</p>
+            </div>
+            <div class="dialog-footer">
+              <button type="button" class="btn btn-outline" data-bs-dismiss="dialog">Cancel</button>
+              <button type="button" class="btn btn-solid theme-danger" data-bs-dismiss="dialog">Delete forever</button>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+          </dialog>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

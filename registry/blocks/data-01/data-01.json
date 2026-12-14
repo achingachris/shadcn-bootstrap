@@ -28,6 +28,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/table/page.tsx"
+    },
+    {
+      "path": "html/data-01.html",
+      "type": "page",
+      "framework": "html",
+      "target": "table.html"
     }
   ]
 }

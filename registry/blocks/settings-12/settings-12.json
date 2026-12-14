@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/settings/api-keys/page.tsx"
+    },
+    {
+      "path": "html/settings-12.html",
+      "type": "page",
+      "framework": "html",
+      "target": "settings-api-keys.html"
     }
   ]
 }

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 72rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <p class="fg-3 small mb-1">Templates</p>
+        <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Card grid</h1>
+      </div>
+      <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter templates">
+        <button type="button" class="chip chip-outline" aria-pressed="true">All</button>
+        <button type="button" class="chip chip-outline" aria-pressed="false">SaaS</button>
+        <button type="button" class="chip chip-outline" aria-pressed="false">Ops</button>
+        <button type="button" class="chip chip-outline" aria-pressed="false">Commerce</button>
+        <button type="button" class="chip chip-outline" aria-pressed="false">Docs</button>
+      </div>
+    </header>
+
+    <div class="row g-4">
+      <div class="sm:col-6 lg:col-4">
+        <article class="border p-4 h-100 d-flex flex-column justify-content-between gap-4" style="border-radius: var(--radius)">
+          <div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+              <span class="badge badge-outline">Commerce</span>
+              <span class="badge theme-secondary">Stable</span>
+            </div>
+            <h2 class="h5 mb-2">Checkout Flow</h2>
+            <p class="fg-3 small mb-0">Multi-step cart, address, and invoice receipts.</p>
+          </div>
+          <div class="d-flex align-items-center justify-content-between border-top pt-3 small">
+            <span class="fg-3 font-monospace">4.2k installs</span>
+            <a href="#" class="fw-medium text-decoration-none fg-body d-inline-flex align-items-center gap-1">Open<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </article>
+      </div>
+      <div class="sm:col-6 lg:col-4">
+        <article class="border p-4 h-100 d-flex flex-column justify-content-between gap-4" style="border-radius: var(--radius)">
+          <div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+              <span class="badge badge-outline">Ops</span>
+              <span class="badge theme-secondary">Stable</span>
+            </div>
+            <h2 class="h5 mb-2">Incident Runbook</h2>
+            <p class="fg-3 small mb-0">Escalation tiers, on-call notes, and timeline.</p>
+          </div>
+          <div class="d-flex align-items-center justify-content-between border-top pt-3 small">
+            <span class="fg-3 font-monospace">2.9k installs</span>
+            <a href="#" class="fw-medium text-decoration-none fg-body d-inline-flex align-items-center gap-1">Open<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </article>
+      </div>
+      <div class="sm:col-6 lg:col-4">
+        <article class="border p-4 h-100 d-flex flex-column justify-content-between gap-4" style="border-radius: var(--radius)">
+          <div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+              <span class="badge badge-outline">SaaS</span>
+              <span class="badge">Beta</span>
+            </div>
+            <h2 class="h5 mb-2">Customer Portal</h2>
+            <p class="fg-3 small mb-0">Self-serve seats, API keys, and billing usage.</p>
+          </div>
+          <div class="d-flex align-items-center justify-content-between border-top pt-3 small">
+            <span class="fg-3 font-monospace">1.8k installs</span>
+            <a href="#" class="fw-medium text-decoration-none fg-body d-inline-flex align-items-center gap-1">Open<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </article>
+      </div>
+      <div class="sm:col-6 lg:col-4">
+        <article class="border p-4 h-100 d-flex flex-column justify-content-between gap-4" style="border-radius: var(--radius)">
+          <div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+              <span class="badge badge-outline">Docs</span>
+              <span class="badge theme-secondary">Stable</span>
+            </div>
+            <h2 class="h5 mb-2">Design Spec</h2>
+            <p class="fg-3 small mb-0">Token tables, live previews, and sign-off.</p>
+          </div>
+          <div class="d-flex align-items-center justify-content-between border-top pt-3 small">
+            <span class="fg-3 font-monospace">3.5k installs</span>
+            <a href="#" class="fw-medium text-decoration-none fg-body d-inline-flex align-items-center gap-1">Open<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </article>
+      </div>
+      <div class="sm:col-6 lg:col-4">
+        <article class="border p-4 h-100 d-flex flex-column justify-content-between gap-4" style="border-radius: var(--radius)">
+          <div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+              <span class="badge badge-outline">Ops</span>
+              <span class="badge theme-secondary">Stable</span>
+            </div>
+            <h2 class="h5 mb-2">Webhook Inspector</h2>
+            <p class="fg-3 small mb-0">Retry queue, signature check, and payloads.</p>
+          </div>
+          <div class="d-flex align-items-center justify-content-between border-top pt-3 small">
+            <span class="fg-3 font-monospace">2.1k installs</span>
+            <a href="#" class="fw-medium text-decoration-none fg-body d-inline-flex align-items-center gap-1">Open<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </article>
+      </div>
+      <div class="sm:col-6 lg:col-4">
+        <article class="border p-4 h-100 d-flex flex-column justify-content-between gap-4" style="border-radius: var(--radius)">
+          <div>
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+              <span class="badge badge-outline">SaaS</span>
+              <span class="badge">Beta</span>
+            </div>
+            <h2 class="h5 mb-2">Enterprise Onboarding</h2>
+            <p class="fg-3 small mb-0">SSO setup, domain check, and team import.</p>
+          </div>
+          <div class="d-flex align-items-center justify-content-between border-top pt-3 small">
+            <span class="fg-3 font-monospace">1.4k installs</span>
+            <a href="#" class="fw-medium text-decoration-none fg-body d-inline-flex align-items-center gap-1">Open<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

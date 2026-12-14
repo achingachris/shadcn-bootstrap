@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/reviews/rating/page.module.css"
+    },
+    {
+      "path": "html/form-26.html",
+      "type": "page",
+      "framework": "html",
+      "target": "rating.html"
     }
   ]
 }

@@ -23,6 +23,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/empty/no-permissions/page.tsx"
+    },
+    {
+      "path": "html/app-shell-13.html",
+      "type": "page",
+      "framework": "html",
+      "target": "no-permissions.html"
     }
   ]
 }

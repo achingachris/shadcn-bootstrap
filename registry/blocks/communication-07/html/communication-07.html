@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comments thread</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 40rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <p class="fg-3 small mb-1">3 comments</p>
+        <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Discussion</h1>
+      </div>
+      <div class="d-flex gap-2" role="group" aria-label="Sort comments">
+        <button type="button" class="btn btn-solid theme-primary btn-sm">Newest</button>
+        <button type="button" class="btn btn-outline btn-sm">Oldest</button>
+      </div>
+    </header>
+    <form class="d-flex flex-column gap-2">
+      <label for="new-comment" class="small fw-medium">Add a comment</label>
+      <textarea class="form-control" id="new-comment" rows="3"></textarea>
+      <button class="btn btn-solid theme-primary align-self-start" type="submit">Post</button>
+    </form>
+    <div class="separator" role="none"></div>
+    <ul class="list-unstyled d-flex flex-column gap-4 mb-0">
+      <li>
+        <div class="d-flex gap-3">
+          <span class="avatar"><span class="avatar-fallback">EV</span></span>
+          <div class="min-w-0 flex-grow-1">
+            <div class="d-flex gap-2 align-items-baseline mb-1"><span class="fw-medium">Elena Voss</span><span class="fg-3 small">2h</span></div>
+            <p class="mb-2" style="line-height: 1.55">The hierarchy on the first viewport is clearer after dropping the stat strip.</p>
+            <button type="button" class="btn btn-text btn-sm">Reply</button>
+            <ul class="list-unstyled mt-3 ms-3 ps-3 border-start d-flex flex-column gap-3 mb-0">
+              <li class="d-flex gap-3">
+                <span class="avatar"><span class="avatar-fallback">JP</span></span>
+                <div>
+                  <div class="d-flex gap-2 align-items-baseline mb-1"><span class="fw-medium">Jon Park</span><span class="fg-3 small">1h</span></div>
+                  <p class="mb-0" style="line-height: 1.55">Agreed. Should we keep the motion on the CTA only?</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="d-flex gap-3">
+          <span class="avatar"><span class="avatar-fallback">ML</span></span>
+          <div class="min-w-0 flex-grow-1">
+            <div class="d-flex gap-2 align-items-baseline mb-1"><span class="fw-medium">Mei Lin</span><span class="fg-3 small">45m</span></div>
+            <p class="mb-2" style="line-height: 1.55">Dark mode contrast on the inverted band needs a pass.</p>
+            <button type="button" class="btn btn-text btn-sm">Reply</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </main>
+
+</body>
+</html>

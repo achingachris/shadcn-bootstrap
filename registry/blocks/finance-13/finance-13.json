@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/finance/upgrade/page.module.css"
+    },
+    {
+      "path": "html/finance-13.html",
+      "type": "page",
+      "framework": "html",
+      "target": "upgrade.html"
     }
   ]
 }

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile collapsing title</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .frame {
+      width: 100%;
+      max-width: 375px;
+      height: 720px;
+      margin-inline: auto;
+      border: 1px solid var(--border);
+      border-radius: 1.75rem;
+      overflow: hidden;
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+    }
+    .scroll {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    .compact-bar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid transparent;
+      background: color-mix(in oklab, var(--background) 92%, transparent);
+      backdrop-filter: blur(8px);
+    }
+    .compact-title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    .large-title {
+      padding: 0.25rem 1rem 1rem;
+      font-size: 2rem;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      font-weight: 650;
+    }
+  </style>
+</head>
+<body>
+  <main class="min-vh-100 d-flex align-items-center justify-content-center p-4 bg-1">
+    <div class="frame" aria-label="Phone preview">
+      <div class="scroll">
+        <header class="compact-bar">
+          <span class="compact-title">Inbox</span>
+          <button type="button" class="btn btn-text btn-icon btn-sm" aria-label="Search inbox">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+        </header>
+        <h1 class="large-title">Inbox</h1>
+        <p class="px-3 fg-3 small mb-3">Scroll to collapse the large title into the compact bar.</p>
+        <ul class="list-unstyled mb-0 px-3 pb-4">
+          <li class="py-3 d-flex align-items-start justify-content-between gap-3">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="fw-medium">Legal</span>
+                <span class="badge theme-secondary">New</span>
+              </div>
+              <p class="mb-0 small">EU residency sign-off</p>
+            </div>
+            <span class="fg-3 small flex-shrink-0">10:14</span>
+          </li>
+          <li class="py-3 d-flex align-items-start justify-content-between gap-3 border-top">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="fw-medium">Ops</span>
+                <span class="badge theme-secondary">New</span>
+              </div>
+              <p class="mb-0 small">Staging webhook rotation</p>
+            </div>
+            <span class="fg-3 small flex-shrink-0">09:41</span>
+          </li>
+          <li class="py-3 d-flex align-items-start justify-content-between gap-3 border-top">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1"><span class="fw-medium">Billing</span></div>
+              <p class="mb-0 small">Q2 usage summary draft</p>
+            </div>
+            <span class="fg-3 small flex-shrink-0">Yesterday</span>
+          </li>
+          <li class="py-3 d-flex align-items-start justify-content-between gap-3 border-top">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1"><span class="fw-medium">Design</span></div>
+              <p class="mb-0 small">Mobile shell review notes</p>
+            </div>
+            <span class="fg-3 small flex-shrink-0">Yesterday</span>
+          </li>
+          <li class="py-3 d-flex align-items-start justify-content-between gap-3 border-top">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1"><span class="fw-medium">Support</span></div>
+              <p class="mb-0 small">Escalation queue digest</p>
+            </div>
+            <span class="fg-3 small flex-shrink-0">Mon</span>
+          </li>
+          <li class="py-3 d-flex align-items-start justify-content-between gap-3 border-top">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1"><span class="fw-medium">Security</span></div>
+              <p class="mb-0 small">SSO policy reminder</p>
+            </div>
+            <span class="fg-3 small flex-shrink-0">Mon</span>
+          </li>
+          <li class="py-3 d-flex align-items-start justify-content-between gap-3 border-top">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1"><span class="fw-medium">Research</span></div>
+              <p class="mb-0 small">Interview synthesis pack</p>
+            </div>
+            <span class="fg-3 small flex-shrink-0">Sun</span>
+          </li>
+          <li class="py-3 d-flex align-items-start justify-content-between gap-3 border-top">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1"><span class="fw-medium">Finance</span></div>
+              <p class="mb-0 small">Receipt export ready</p>
+            </div>
+            <span class="fg-3 small flex-shrink-0">Sun</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

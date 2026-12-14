@@ -23,6 +23,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/voice/page.tsx"
+    },
+    {
+      "path": "html/communication-15.html",
+      "type": "page",
+      "framework": "html",
+      "target": "voice.html"
     }
   ]
 }

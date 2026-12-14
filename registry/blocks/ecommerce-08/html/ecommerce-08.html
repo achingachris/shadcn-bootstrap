@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Straight jean</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 28rem">
+    <header>
+      <p class="fg-3 small mb-1">Variants</p>
+      <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Straight jean</h1>
+    </header>
+
+    <div>
+      <label class="form-label mb-2 d-block">Color</label>
+      <div class="d-flex flex-wrap gap-2" role="radiogroup" aria-label="Color">
+        <button type="button" role="radio" aria-checked="true" class="btn btn-solid">Navy</button>
+        <button type="button" role="radio" aria-checked="false" class="btn btn-outline">Stone</button>
+        <button type="button" role="radio" aria-checked="false" class="btn btn-outline">Rust</button>
+      </div>
+    </div>
+
+    <div>
+      <label class="form-label mb-2 d-block">Waist</label>
+      <div class="d-flex flex-wrap gap-2" role="radiogroup" aria-label="Waist size">
+        <button type="button" role="radio" aria-checked="false" class="btn btn-outline">28</button>
+        <button type="button" role="radio" aria-checked="false" class="btn btn-outline">30</button>
+        <button type="button" role="radio" aria-checked="true" class="btn btn-solid">32</button>
+        <button type="button" role="radio" aria-checked="false" class="btn btn-outline">34</button>
+        <button type="button" role="radio" aria-checked="false" aria-disabled="true" disabled class="btn btn-outline" style="text-decoration: line-through; opacity: 0.45">36</button>
+      </div>
+    </div>
+
+    <p class="fg-3 small mb-0">In stock for this combination.</p>
+
+    <button type="button" class="btn btn-solid theme-primary">Add to cart</button>
+  </main>
+</body>
+</html>

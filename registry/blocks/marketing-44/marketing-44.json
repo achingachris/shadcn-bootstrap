@@ -26,6 +26,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/page.module.css"
+    },
+    {
+      "path": "html/marketing-44.html",
+      "type": "page",
+      "framework": "html",
+      "target": "gallery.html"
     }
   ]
 }

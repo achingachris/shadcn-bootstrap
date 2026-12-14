@@ -32,6 +32,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/session-expired/page.module.css"
+    },
+    {
+      "path": "html/auth-07.html",
+      "type": "page",
+      "framework": "html",
+      "target": "auth.html"
     }
   ]
 }

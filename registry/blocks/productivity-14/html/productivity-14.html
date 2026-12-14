@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 74rem">
+    <header>
+      <p class="fg-3 small mb-1">Developer tools</p>
+      <h1 class="h2 mb-0" style="letter-spacing: -0.04em">API playground</h1>
+    </header>
+    <div class="d-flex flex-wrap gap-2">
+      <select class="form-control" aria-label="HTTP method" style="width: 7rem"><option selected>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select>
+      <input class="form-control flex-grow-1" aria-label="Request URL" value="https://api.example.com/v1/deployments/dep_1842" style="min-width: 16rem">
+      <button type="button" class="btn btn-solid theme-primary btn-sm"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"></path><path d="M20.7 3.3 9.34 14.66"></path></svg> Send</button>
+    </div>
+    <div class="row g-4">
+      <div class="lg:col-6">
+        <div class="tabs" data-orientation="horizontal">
+          <div class="nav tabs-list" role="tablist">
+            <button type="button" class="nav-link active" id="api-headers-tab" data-bs-toggle="tab" data-bs-target="#api-headers" role="tab" aria-controls="api-headers" aria-selected="true">Headers</button>
+            <button type="button" class="nav-link" id="api-body-tab" data-bs-toggle="tab" data-bs-target="#api-body-pane" role="tab" aria-controls="api-body-pane" aria-selected="false" tabindex="-1">Body</button>
+          </div>
+          <div class="tab-pane active pt-3" id="api-headers" role="tabpanel" aria-labelledby="api-headers-tab" tabindex="0">
+            <div class="form-field" role="group"><label class="form-label" for="api-headers-input">Request headers</label><textarea class="form-control font-monospace" id="api-headers-input" rows="12" style="font-size: 0.8125rem">{
+  "Authorization": "Bearer ••••••••"
+}</textarea></div>
+          </div>
+          <div class="tab-pane pt-3" id="api-body-pane" role="tabpanel" aria-labelledby="api-body-tab" tabindex="0">
+            <div class="form-field" role="group"><label class="form-label" for="api-body-input">Request body</label><textarea class="form-control font-monospace" id="api-body-input" rows="12" style="font-size: 0.8125rem" disabled>{
+  "force": false
+}</textarea></div>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-6">
+        <section class="border h-100 d-flex flex-column" style="border-radius: var(--radius)">
+          <div class="px-4 py-3 border-bottom d-flex align-items-center justify-content-between"><h2 class="h6 mb-0">Response</h2><span class="fg-3 small">Waiting</span></div>
+          <pre class="flex-grow-1 mb-0 p-4 font-monospace small overflow-auto" style="white-space: pre-wrap; min-height: 16rem">Send a request to inspect the response body.</pre>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

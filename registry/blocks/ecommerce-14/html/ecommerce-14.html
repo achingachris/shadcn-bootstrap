@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <header class="border-bottom px-4 py-3 md:px-7 d-flex align-items-center justify-content-between">
+    <a href="#" class="fw-semibold text-decoration-none" style="color: inherit">Acme</a>
+    <nav class="d-none md:d-flex gap-4 small">
+      <a href="#" class="text-decoration-none" style="color: inherit">New</a>
+      <a href="#" class="text-decoration-none" style="color: inherit">Women</a>
+      <a href="#" class="text-decoration-none" style="color: inherit">Men</a>
+    </nav>
+    <button type="button" class="btn btn-outline btn-sm" aria-label="Open mini cart, 2 items" popovertarget="mini-cart">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg>
+      2
+    </button>
+    <div class="popover p-0" role="dialog" id="mini-cart" popover data-align="end" style="min-inline-size: 18rem; max-inline-size: 22rem">
+      <div class="popover-header px-3 pt-3 pb-2">
+        <div class="popover-title">Cart</div>
+      </div>
+      <div class="d-flex flex-column gap-3 px-3 pb-3">
+        <div class="d-flex gap-2">
+          <div class="ratio-1x1 position-relative overflow-hidden d-block border flex-shrink-0" style="inline-size: 3.25rem">
+            <img src="/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+          </div>
+          <div class="min-w-0 flex-grow-1">
+            <p class="mb-0 small fw-medium text-truncate">Ribbed tank</p>
+            <p class="fg-3 small mb-0">White · S</p>
+          </div>
+          <p class="small mb-0" style="font-variant-numeric: tabular-nums">$36</p>
+        </div>
+        <div class="d-flex gap-2">
+          <div class="ratio-1x1 position-relative overflow-hidden d-block border flex-shrink-0" style="inline-size: 3.25rem">
+            <img src="/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+          </div>
+          <div class="min-w-0 flex-grow-1">
+            <p class="mb-0 small fw-medium text-truncate">Wool scarf</p>
+            <p class="fg-3 small mb-0">Charcoal</p>
+          </div>
+          <p class="small mb-0" style="font-variant-numeric: tabular-nums">$64</p>
+        </div>
+        <div class="separator" role="none" data-orientation="horizontal"></div>
+        <div class="d-flex justify-content-between small" style="font-variant-numeric: tabular-nums">
+          <span>Subtotal</span>
+          <span class="fw-medium">$100</span>
+        </div>
+        <div class="d-grid gap-2">
+          <a href="#" class="btn btn-solid theme-primary btn-sm">Checkout</a>
+          <a href="#" class="btn btn-outline btn-sm">View cart</a>
+        </div>
+      </div>
+    </div>
+  </header>
+</body>
+</html>

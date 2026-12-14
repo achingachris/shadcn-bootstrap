@@ -29,6 +29,12 @@
       "type": "file",
       "target": "app/mobile/splash/page.module.css",
       "framework": "react"
+    },
+    {
+      "path": "html/mobile-06.html",
+      "type": "page",
+      "framework": "html",
+      "target": "splash.html"
     }
   ]
 }

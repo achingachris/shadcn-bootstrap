@@ -29,6 +29,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/content/carousel/page.module.css"
+    },
+    {
+      "path": "html/content-09.html",
+      "type": "page",
+      "framework": "html",
+      "target": "carousel.html"
     }
   ]
 }

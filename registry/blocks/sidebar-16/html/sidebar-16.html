@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sidebar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    /* The column sits below the sticky site header (--header-height, set on the page), like shadcn's
+       top-(--header-height) h-[calc(100svh-var(--header-height))]. */
+    @layer custom {
+      @media (width >= 768px) {
+        .root > .sidebar-inner {
+          top: var(--header-height);
+          max-height: calc(100svh - var(--header-height));
+        }
+      }
+    }
+
+    /* shadcn's w-full sm:w-auto on the search form (Bootstrap has no responsive width utilities). */
+    @layer custom {
+      .search {
+        width: 100%;
+
+        @media (width >= 576px) {
+          width: auto;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <link rel="preload" as="image" href="/placeholder.svg">
+  <div style="--header-height:3.5rem">
+    <div class="sidebar-wrapper flex-column">
+      <header class="position-sticky top-0 d-flex w-100 align-items-center border-bottom bg-body" style="z-index:50">
+        <div class="d-flex w-100 align-items-center gap-3 px-5" style="height:var(--header-height)">
+          <span class="sidebar-trigger">
+            <button type="button" data-bs-toggle="drawer" data-bs-target="#sidebar-1" aria-controls="sidebar-1" aria-label="Toggle Sidebar" class="btn btn-text btn-icon btn-sm sidebar-trigger-mobile" style="width:2rem;height:2rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg></button>
+            <button type="button" aria-controls="sidebar-1" aria-expanded="true" aria-label="Toggle Sidebar" class="btn btn-text btn-icon btn-sm sidebar-trigger-desktop" style="width:2rem;height:2rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg></button>
+          </span>
+          <div role="none" class="vr me-3 align-self-center" style="height:1rem"></div>
+          <nav aria-label="breadcrumb" class="d-none sm:d-block">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Build Your Application</a></li>
+              <li role="presentation" aria-hidden="true" class="breadcrumb-divider"></li>
+              <li class="breadcrumb-item"><span role="link" aria-disabled="true" aria-current="page" class="breadcrumb-link active">Data Fetching</span></li>
+            </ol>
+          </nav>
+          <form class="search sm:ms-auto">
+            <div class="position-relative">
+              <label class="form-label visually-hidden" for="search">Search</label>
+              <input class="form-control sidebar-input ps-8" id="search" placeholder="Type to search..." style="height:2rem">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search pe-none position-absolute top-50 translate-middle-y opacity-50 user-select-none" aria-hidden="true" style="inset-inline-start:0.5rem"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </div>
+          </form>
+        </div>
+      </header>
+      <div class="d-flex flex-grow-1">
+        <dialog data-state="expanded" data-collapsible="offcanvas" data-variant="sidebar" data-side="left" aria-label="Sidebar" class="sidebar md:drawer drawer-start root" id="sidebar-1">
+          <div class="sidebar-inner">
+            <div class="sidebar-header">
+              <ul class="sidebar-menu">
+                <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button sidebar-menu-button-lg"><span class="d-flex flex-shrink-0 align-items-center justify-content-center rounded-6" style="width:2rem;height:2rem;color:var(--sidebar-primary-foreground);background-color:var(--sidebar-primary)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-command" aria-hidden="true"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"></path></svg></span><span class="d-grid flex-grow-1 text-start fs-sm lh-sm" style="min-width:0"><span class="text-truncate fw-medium">Acme Inc</span><span class="text-truncate fs-xs">Enterprise</span></span></a></li>
+              </ul>
+            </div>
+            <div class="sidebar-content">
+              <div class="sidebar-group">
+                <div class="sidebar-group-label">Platform</div>
+                <ul class="sidebar-menu">
+                  <li class="sidebar-menu-item">
+                    <div class="collapsible">
+                      <a href="#" data-bs-toggle="tooltip" data-bs-title="Playground" data-bs-placement="right" data-bs-custom-class="sidebar-tooltip" class="sidebar-menu-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-terminal lucide-terminal-square" aria-hidden="true"><path d="m7 11 2-2-2-2"></path><path d="M11 13h4"></path><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect></svg><span>Playground</span></a>
+                      <button class="sidebar-menu-action" type="button" data-bs-toggle="collapse" data-bs-target="#collapsible-2" aria-controls="collapsible-2" aria-expanded="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right collapsible-icon" aria-hidden="true" style="--sb-collapsible-icon-rotate:90deg"><path d="m9 18 6-6-6-6"></path></svg><span class="visually-hidden">Toggle</span></button>
+                      <div id="collapsible-2" class="collapse show">
+                        <ul class="sidebar-menu-sub">
+                          <li class="sidebar-menu-sub-item"><a class="sidebar-menu-sub-button" href="#"><span>History</span></a></li>
+                          <li class="sidebar-menu-sub-item"><a class="sidebar-menu-sub-button" href="#"><span>Starred</span></a></li>
+                          <li class="sidebar-menu-sub-item"><a class="sidebar-menu-sub-button" href="#"><span>Settings</span></a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="sidebar-menu-item">
+                    <div class="collapsible">
+                      <a href="#" data-bs-toggle="tooltip" data-bs-title="Models" data-bs-placement="right" data-bs-custom-class="sidebar-tooltip" class="sidebar-menu-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bot" aria-hidden="true"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg><span>Models</span></a>
+                      <button class="sidebar-menu-action" type="button" data-bs-toggle="collapse" data-bs-target="#collapsible-3" aria-controls="collapsible-3" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right collapsible-icon" aria-hidden="true" style="--sb-collapsible-icon-rotate:90deg"><path d="m9 18 6-6-6-6"></path></svg><span class="visually-hidden">Toggle</span></button>
+                      <div id="collapsible-3" class="collapse">
+                        <ul class="sidebar-menu-sub">
+                          <li class="sidebar-menu-sub-item"><a class="sidebar-menu-sub-button" href="#"><span>Genesis</span></a></li>
+                          <li class="sidebar-menu-sub-item"><a class="sidebar-menu-sub-button" href="#"><span>Explorer</span></a></li>
+                          <li class="sidebar-menu-sub-item"><a class="sidebar-menu-sub-button" href="#"><span>Quantum</span></a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="sidebar-menu-item">
+                    <div class="collapsible">
+                      <a href="#" data-bs-toggle="tooltip" data-bs-title="Documentation" data-bs-placement="right" data-bs-custom-class="sidebar-tooltip" class="sidebar-menu-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path></svg><span>Documentation</span></a>
+                      <button class="sidebar-menu-action" type="button" data-bs-toggle="collapse" data-bs-target="#collapsible-4" aria-controls="collapsible-4" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right collapsible-icon" aria-hidden="true" style="--sb-collapsible-icon-rotate:90deg"><path d="m9 18 6-6-6-6"></path></svg><span class="visually-hidden">Toggle</span></button>
+                      <div id="collapsible-4" class="collapse">
+                        <ul class="sidebar-menu-sub">
+                          <li class="sidebar-menu-sub-item"><a class="sidebar-menu-sub-button" href="#"><span>Introduction</span></a></li>
+                          <li class="sidebar-menu-sub-item"><a class="sidebar-menu-sub-button" href="#"><span>Get Started</span></a></li>
+                          <li class="sidebar-menu-sub-item"><a class="sidebar-menu-sub-button" href="#"><span>Tutorials</span></a></li>
+                          <li class="sidebar-menu-sub-item"><a class="sidebar-menu-sub-button" href="#"><span>Changelog</span></a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="sidebar-menu-item">
+                    <div class="collapsible">
+                      <a href="#" data-bs-toggle="tooltip" data-bs-title="Settings" data-bs-placement="right" data-bs-custom-class="sidebar-tooltip" class="sidebar-menu-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings-2" aria-hidden="true"><path d="M14 17H5"></path><path d="M19 7h-9"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg><span>Settings</span></a>
+                      <button class="sidebar-menu-action" type="button" data-bs-toggle="collapse" data-bs-target="#collapsible-5" aria-controls="collapsible-5" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right collapsible-icon" aria-hidden="true" style="--sb-collapsible-icon-rotate:90deg"><path d="m9 18 6-6-6-6"></path></svg><span class="visually-hidden">Toggle</span></button>
+                      <div id="collapsible-5" class="collapse">
+                        <ul class="sidebar-menu-sub">
+                          <li class="sidebar-menu-sub-item"><a class="sidebar-menu-sub-button" href="#"><span>General</span></a></li>
+                          <li class="sidebar-menu-sub-item"><a class="sidebar-menu-sub-button" href="#"><span>Team</span></a></li>
+                          <li class="sidebar-menu-sub-item"><a class="sidebar-menu-sub-button" href="#"><span>Billing</span></a></li>
+                          <li class="sidebar-menu-sub-item"><a class="sidebar-menu-sub-button" href="#"><span>Limits</span></a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div class="sidebar-group sidebar-icon-hidden">
+                <div class="sidebar-group-label">Projects</div>
+                <ul class="sidebar-menu">
+                  <li class="sidebar-menu-item">
+                    <a href="#" class="sidebar-menu-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-frame" aria-hidden="true"><line x1="22" x2="2" y1="6" y2="6"></line><line x1="22" x2="2" y1="18" y2="18"></line><line x1="6" x2="6" y1="2" y2="22"></line><line x1="18" x2="18" y1="2" y2="22"></line></svg><span>Design Engineering</span></a>
+                    <div class="dropdown-menu">
+                      <button class="sidebar-menu-action sidebar-menu-action-hover" type="button" data-bs-toggle="menu" aria-haspopup="menu" aria-expanded="false" data-bs-placement="bottom-end md:end-start" data-bs-strategy="fixed"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis lucide-more-horizontal" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg><span class="visually-hidden">More</span></button>
+                      <div role="menu" class="menu" style="width:12rem">
+                        <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder fg-3" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg><span>View Project</span></button>
+                        <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share fg-3" aria-hidden="true"><path d="M12 2v13"></path><path d="m16 6-4-4-4 4"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path></svg><span>Share Project</span></button>
+                        <hr class="menu-divider">
+                        <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash lucide-trash-2 fg-3" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg><span>Delete Project</span></button>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="sidebar-menu-item">
+                    <a href="#" class="sidebar-menu-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-pie lucide-pie-chart" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"></path><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path></svg><span>Sales &amp; Marketing</span></a>
+                    <div class="dropdown-menu">
+                      <button class="sidebar-menu-action sidebar-menu-action-hover" type="button" data-bs-toggle="menu" aria-haspopup="menu" aria-expanded="false" data-bs-placement="bottom-end md:end-start" data-bs-strategy="fixed"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis lucide-more-horizontal" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg><span class="visually-hidden">More</span></button>
+                      <div role="menu" class="menu" style="width:12rem">
+                        <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder fg-3" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg><span>View Project</span></button>
+                        <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share fg-3" aria-hidden="true"><path d="M12 2v13"></path><path d="m16 6-4-4-4 4"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path></svg><span>Share Project</span></button>
+                        <hr class="menu-divider">
+                        <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash lucide-trash-2 fg-3" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg><span>Delete Project</span></button>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="sidebar-menu-item">
+                    <a href="#" class="sidebar-menu-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg><span>Travel</span></a>
+                    <div class="dropdown-menu">
+                      <button class="sidebar-menu-action sidebar-menu-action-hover" type="button" data-bs-toggle="menu" aria-haspopup="menu" aria-expanded="false" data-bs-placement="bottom-end md:end-start" data-bs-strategy="fixed"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis lucide-more-horizontal" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg><span class="visually-hidden">More</span></button>
+                      <div role="menu" class="menu" style="width:12rem">
+                        <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder fg-3" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg><span>View Project</span></button>
+                        <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share fg-3" aria-hidden="true"><path d="M12 2v13"></path><path d="m16 6-4-4-4 4"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path></svg><span>Share Project</span></button>
+                        <hr class="menu-divider">
+                        <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash lucide-trash-2 fg-3" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg><span>Delete Project</span></button>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="sidebar-menu-item">
+                    <button class="sidebar-menu-button" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis lucide-more-horizontal" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg><span>More</span></button>
+                  </li>
+                </ul>
+              </div>
+              <div class="sidebar-group mt-auto">
+                <div class="sidebar-group-content">
+                  <ul class="sidebar-menu">
+                    <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button sidebar-menu-button-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-life-buoy" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path><circle cx="12" cy="12" r="4"></circle></svg><span>Support</span></a></li>
+                    <li class="sidebar-menu-item"><a href="#" class="sidebar-menu-button sidebar-menu-button-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"></path><path d="M20.7 3.3 9.34 14.66"></path></svg><span>Feedback</span></a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="sidebar-footer">
+              <ul class="sidebar-menu">
+                <li class="sidebar-menu-item">
+                  <div class="dropdown-menu">
+                    <button class="sidebar-menu-button sidebar-menu-button-lg" type="button" data-bs-toggle="menu" aria-haspopup="menu" aria-expanded="false" data-bs-placement="bottom-end md:end-end" data-bs-offset="0,4" data-bs-strategy="fixed"><span class="avatar rounded-6"><img class="avatar-img" src="/placeholder.svg" alt="shadcn"><span class="avatar-fallback rounded-6">CN</span></span><span class="d-grid flex-grow-1 text-start fs-sm lh-sm" style="min-width:0"><span class="text-truncate fw-medium">shadcn</span><span class="text-truncate fs-xs">m@example.com</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down ms-auto" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg></button>
+                    <div role="menu" class="menu rounded-6" style="min-width:14rem">
+                      <div class="menu-header p-0 fw-normal">
+                        <div class="d-flex align-items-center gap-3 px-1 py-2 text-start fs-sm">
+                          <span class="avatar rounded-6"><img class="avatar-img" src="/placeholder.svg" alt="shadcn"><span class="avatar-fallback rounded-6">CN</span></span>
+                          <div class="d-grid flex-grow-1 text-start fs-sm lh-sm" style="min-width:0"><span class="text-truncate fw-medium">shadcn</span><span class="text-truncate fs-xs">m@example.com</span></div>
+                        </div>
+                      </div>
+                      <hr class="menu-divider">
+                      <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles lucide-stars" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>Upgrade to Pro</button>
+                      <hr class="menu-divider">
+                      <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-badge-check lucide-verified" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"></path><path d="m16 9-5.5 5.5L8 12"></path></svg>Account</button>
+                      <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-credit-card" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line><path d="M6 14h2"></path></svg>Billing</button>
+                      <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg>Notifications</button>
+                      <hr class="menu-divider">
+                      <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out" aria-hidden="true"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg>Log out</button>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </dialog>
+        <main class="sidebar-inset">
+          <div class="d-flex flex-grow-1 flex-column gap-5 p-5">
+            <div class="row row-cols-1 md:row-cols-3 g-5">
+              <div class="col">
+                <div class="bg-1 rounded-7" style="aspect-ratio:16 / 9"></div>
+              </div>
+              <div class="col">
+                <div class="bg-1 rounded-7" style="aspect-ratio:16 / 9"></div>
+              </div>
+              <div class="col">
+                <div class="bg-1 rounded-7" style="aspect-ratio:16 / 9"></div>
+              </div>
+            </div>
+            <div class="flex-grow-1 bg-1 rounded-7"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

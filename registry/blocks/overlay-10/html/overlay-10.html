@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dropdown menu groups</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+
+  <main class="min-vh-100 px-7 py-9">
+    <div class="mx-auto" style="max-width: 44rem">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-5">
+        <div>
+          <p class="fg-3 small mb-2">Docs · Spec</p>
+          <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Checkout redesign</h1>
+        </div>
+        <div class="dropdown-menu">
+          <button type="button" class="btn btn-outline" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-haspopup="menu" aria-expanded="false">
+            File <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="menu" role="menu" style="width: 14rem">
+            <div class="menu-header">Document</div>
+            <button type="button" class="menu-item" role="menuitem">New<span class="menu-shortcut">⌘N</span></button>
+            <button type="button" class="menu-item" role="menuitem">Open…<span class="menu-shortcut">⌘O</span></button>
+            <button type="button" class="menu-item" role="menuitem">Save<span class="menu-shortcut">⌘S</span></button>
+            <hr class="menu-divider">
+            <div class="menu-header">View</div>
+            <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="true"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Preview pane</button>
+            <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="true"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Comments</button>
+            <hr class="menu-divider">
+            <div class="submenu">
+              <button type="button" class="menu-item" role="menuitem">Share</button>
+              <div class="menu" role="menu">
+                <button type="button" class="menu-item" role="menuitem">Copy link</button>
+                <button type="button" class="menu-item" role="menuitem">Invite people</button>
+                <hr class="menu-divider">
+                <button type="button" class="menu-item" role="menuitem">Export PDF</button>
+              </div>
+            </div>
+            <hr class="menu-divider">
+            <button type="button" class="menu-item theme-danger" role="menuitem">Move to trash</button>
+          </div>
+        </div>
+      </div>
+      <article class="border rounded-3 p-5">
+        <p class="mb-3">Reduce friction between cart and paid plan without hiding tax or renewal terms.</p>
+        <p class="fg-3 mb-0">Preview pane: on · Comments: on</p>
+      </article>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

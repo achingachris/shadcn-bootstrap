@@ -25,6 +25,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/login/social/page.tsx"
+    },
+    {
+      "path": "html/auth-01.html",
+      "type": "page",
+      "framework": "html",
+      "target": "auth.html"
     }
   ]
 }

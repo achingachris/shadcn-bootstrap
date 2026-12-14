@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Click-to-load embeds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .embed {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--background);
+      aspect-ratio: 16 / 9;
+    }
+    .embed img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .curtain {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      padding: 1.25rem;
+      background: color-mix(in oklab, var(--foreground) 45%, transparent);
+      color: var(--background);
+    }
+    .curtain p {
+      margin: 0;
+      max-width: 28rem;
+    }
+    .curtain :is(button) {
+      --bs-btn-color: var(--foreground);
+      --bs-btn-bg: var(--background);
+      --bs-btn-border-color: var(--background);
+      --bs-btn-hover-color: var(--foreground);
+      --bs-btn-hover-bg: color-mix(in oklab, var(--background) 90%, var(--foreground));
+      --bs-btn-hover-border-color: var(--background);
+    }
+  </style>
+</head>
+<body>
+  <section class="px-7 py-11">
+    <div class="mx-auto d-flex flex-column gap-5" style="max-width: 64rem">
+      <header style="max-width: 40rem">
+        <span class="badge badge-outline mb-2">Privacy</span>
+        <h1 class="h2 mb-2" style="letter-spacing: -0.03em">Embeds on click</h1>
+        <p class="fg-3 mb-0">Video, map, and post previews stay local until the reader chooses to load the remote frame.</p>
+      </header>
+      <div class="row g-4">
+        <div class="col-12 lg:col-4">
+          <article class="d-flex flex-column gap-3 h-100">
+            <h2 class="h5 mb-0">Conference talk</h2>
+            <div class="embed">
+              <img class="img-fluid" src="/placeholder.svg" alt="">
+              <div class="curtain">
+                <p>Loads a third-party player only after you ask. Saves data and avoids tracking until then.</p>
+                <button type="button" class="btn btn-solid theme-primary">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  Load video
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 lg:col-4">
+          <article class="d-flex flex-column gap-3 h-100">
+            <h2 class="h5 mb-0">Studio location</h2>
+            <div class="embed">
+              <img class="img-fluid" src="/placeholder.svg" alt="">
+              <div class="curtain">
+                <p>The map tile set stays unloaded until you need directions.</p>
+                <button type="button" class="btn btn-solid theme-primary">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                  Load map
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 lg:col-4">
+          <article class="d-flex flex-column gap-3 h-100">
+            <h2 class="h5 mb-0">Linked post</h2>
+            <div class="embed">
+              <img class="img-fluid" src="/placeholder.svg" alt="">
+              <div class="curtain">
+                <p>Social embeds pull scripts. A static preview keeps the page quiet until you opt in.</p>
+                <button type="button" class="btn btn-solid theme-primary">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>
+                  Load post
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

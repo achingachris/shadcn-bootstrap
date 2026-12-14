@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat threads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .sb-layout { display: grid; grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr); min-height: 36rem; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .sb-list { border-inline-end: 1px solid var(--border); background: var(--muted); }
+    .sb-thread-btn[data-active="true"] { background: var(--background); }
+    @media (max-width: 767.98px) { .sb-layout { grid-template-columns: 1fr; min-height: auto; } .sb-list { border-inline-end: 0; border-bottom: 1px solid var(--border); max-height: 14rem; } }
+  </style>
+</head>
+<body>
+  <main class="p-4 md:p-7">
+    <div class="sb-layout">
+      <aside class="sb-list" aria-label="Conversations">
+        <div class="p-3 d-flex flex-column gap-3">
+          <div class="d-flex align-items-center justify-content-between">
+            <h1 class="h6 mb-0">Messages</h1>
+            <span class="badge badge-outline">3 new</span>
+          </div>
+          <div class="position-relative">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="position-absolute top-50 translate-middle-y ms-3 fg-3"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="form-control" placeholder="Search threads" aria-label="Search threads" style="padding-inline-start: 2.25rem">
+          </div>
+        </div>
+        <div class="scroll-area" style="height: 24rem" tabindex="0" role="region" aria-label="Thread list">
+          <ul class="list-unstyled mb-0">
+            <li><button type="button" data-active="true" class="w-100 text-start border-0 p-3 d-flex gap-3 sb-thread-btn" style="background: transparent; color: var(--foreground); cursor: pointer"><span class="avatar"><span class="avatar-fallback">DC</span></span><span class="min-w-0 flex-grow-1"><span class="d-flex justify-content-between gap-2"><span class="fw-medium small text-truncate">Design critique</span><span class="fg-3" style="font-size: 0.75rem">2m</span></span><span class="d-flex justify-content-between gap-2 mt-1"><span class="fg-3 text-truncate" style="font-size: 0.8rem">Ship the cover variants before Friday.</span><span class="badge">2</span></span></span></button></li>
+            <li><button type="button" data-active="false" class="w-100 text-start border-0 p-3 d-flex gap-3 sb-thread-btn" style="background: transparent; color: var(--foreground); cursor: pointer"><span class="avatar"><span class="avatar-fallback">ML</span></span><span class="min-w-0 flex-grow-1"><span class="d-flex justify-content-between gap-2"><span class="fw-medium small text-truncate">Mei Lin</span><span class="fg-3" style="font-size: 0.75rem">18m</span></span><span class="d-flex justify-content-between gap-2 mt-1"><span class="fg-3 text-truncate" style="font-size: 0.8rem">Attached the pricing sheet.</span></span></span></button></li>
+            <li><button type="button" data-active="false" class="w-100 text-start border-0 p-3 d-flex gap-3 sb-thread-btn" style="background: transparent; color: var(--foreground); cursor: pointer"><span class="avatar"><span class="avatar-fallback">RN</span></span><span class="min-w-0 flex-grow-1"><span class="d-flex justify-content-between gap-2"><span class="fw-medium small text-truncate">Release notes</span><span class="fg-3" style="font-size: 0.75rem">1h</span></span><span class="d-flex justify-content-between gap-2 mt-1"><span class="fg-3 text-truncate" style="font-size: 0.8rem">Can we keep the changelog short?</span></span></span></button></li>
+            <li><button type="button" data-active="false" class="w-100 text-start border-0 p-3 d-flex gap-3 sb-thread-btn" style="background: transparent; color: var(--foreground); cursor: pointer"><span class="avatar"><span class="avatar-fallback">SR</span></span><span class="min-w-0 flex-grow-1"><span class="d-flex justify-content-between gap-2"><span class="fw-medium small text-truncate">Samir Rahman</span><span class="fg-3" style="font-size: 0.75rem">Yesterday</span></span><span class="d-flex justify-content-between gap-2 mt-1"><span class="fg-3 text-truncate" style="font-size: 0.8rem">Staging is green on EU.</span><span class="badge">1</span></span></span></button></li>
+          </ul>
+        </div>
+      </aside>
+      <section class="d-flex flex-column min-w-0" aria-label="Conversation with Design critique">
+        <header class="px-4 py-3 d-flex align-items-center justify-content-between border-bottom">
+          <div class="d-flex align-items-center gap-3">
+            <span class="avatar"><span class="avatar-fallback">DC</span></span>
+            <div>
+              <p class="mb-0 fw-medium">Design critique</p>
+              <p class="mb-0 fg-3 small">Online</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm">Details</button>
+        </header>
+        <div class="flex-grow-1 p-4 d-flex flex-column gap-3">
+          <div class="d-flex justify-content-start"><div class="px-3 py-2" style="max-width: 28rem; border-radius: var(--radius); background: var(--muted); color: var(--foreground)"><p class="mb-1 small" style="color: inherit; line-height: 1.5">Cover A reads cleaner in dark mode. Can we keep that?</p><p class="mb-0" style="font-size: 0.7rem; opacity: 0.7; color: inherit">10:02</p></div></div>
+          <div class="d-flex justify-content-end"><div class="px-3 py-2" style="max-width: 28rem; border-radius: var(--radius); background: var(--foreground); color: var(--background)"><p class="mb-1 small" style="color: inherit; line-height: 1.5">Yes. I will drop B and keep the monochrome lockup.</p><p class="mb-0" style="font-size: 0.7rem; opacity: 0.7; color: inherit">10:04</p></div></div>
+          <div class="d-flex justify-content-start"><div class="px-3 py-2" style="max-width: 28rem; border-radius: var(--radius); background: var(--muted); color: var(--foreground)"><p class="mb-1 small" style="color: inherit; line-height: 1.5">Ship the cover variants before Friday.</p><p class="mb-0" style="font-size: 0.7rem; opacity: 0.7; color: inherit">10:05</p></div></div>
+        </div>
+        <div class="separator" role="none"></div>
+        <form class="p-3 d-flex gap-2">
+          <input class="form-control flex-grow-1" aria-label="Message" placeholder="Write a message">
+          <button class="btn btn-solid theme-primary" type="submit">Send</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+</body>
+</html>

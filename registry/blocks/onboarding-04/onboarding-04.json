@@ -31,6 +31,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/onboarding/profile/page.tsx"
+    },
+    {
+      "path": "html/onboarding-04.html",
+      "type": "page",
+      "framework": "html",
+      "target": "onboarding.html"
     }
   ]
 }

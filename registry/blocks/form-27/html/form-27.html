@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phone number</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width:28rem">
+    <header>
+      <h1 class="h3 mb-1" style="letter-spacing:-0.03em">Phone number</h1>
+      <p class="fg-3 mb-0">Country code first, then a formatted national number.</p>
+    </header>
+    <form class="d-flex flex-column gap-4">
+      <div role="group" class="form-field">
+        <label class="form-label" for="phone">Mobile</label>
+        <div role="group" class="input-group">
+          <div class="input-group-text p-0 border-0">
+            <div class="select">
+              <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="form-27-1" class="form-control combobox-toggle select-trigger border-0 rounded-0" aria-label="Country code" data-bs-toggle="combobox"><span class="combobox-value combobox-placeholder"></span><svg class="combobox-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+              <div id="form-27-1" role="listbox" class="menu select-content">
+                <button type="button" role="option" aria-selected="true" data-bs-value="KE" class="menu-item selected">KE +254<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                <button type="button" role="option" aria-selected="false" data-bs-value="US" class="menu-item">US +1<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                <button type="button" role="option" aria-selected="false" data-bs-value="GB" class="menu-item">GB +44<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                <button type="button" role="option" aria-selected="false" data-bs-value="NG" class="menu-item">NG +234<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+              </div>
+            </div>
+          </div>
+          <input class="form-control" id="phone" inputMode="tel" autoComplete="tel-national" placeholder="712 345 678" required value="">
+        </div>
+        <p class="form-text">Stored as E.164: not set yet</p>
+      </div>
+      <button class="btn btn-solid theme-primary align-self-start" type="submit" disabled>Save phone</button>
+    </form>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

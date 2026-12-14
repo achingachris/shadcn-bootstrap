@@ -25,6 +25,7 @@
     { "path": "react/components/nav-user.tsx", "type": "component", "framework": "react" },
     { "path": "react/components/section-cards.tsx", "type": "component", "framework": "react" },
     { "path": "react/components/section-cards.module.css", "type": "component", "framework": "react" },
-    { "path": "react/components/site-header.tsx", "type": "component", "framework": "react" }
+    { "path": "react/components/site-header.tsx", "type": "component", "framework": "react" },
+    { "path": "html/dashboard-01.html", "type": "page", "framework": "html", "target": "dashboard.html" }
   ]
 }

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meeting time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 28rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <h1 class="h3 mb-1" style="letter-spacing: -0.03em">Meeting time</h1>
+        <p class="fg-3 mb-0">Pick a half-hour slot.</p>
+      </div>
+      <div class="form-field d-flex align-items-center gap-2 mb-0" role="group">
+        <label class="form-label mb-0 small" for="hour-format">24h</label>
+        <div class="switch"><input type="checkbox" role="switch" id="hour-format"></div>
+      </div>
+    </header>
+    <div class="d-grid gap-2" style="grid-template-columns: repeat(3, minmax(0, 1fr))" role="listbox" aria-label="Available times">
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">8:00 AM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">8:30 AM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">9:00 AM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">9:30 AM</button>
+      <button type="button" class="btn btn-solid theme-primary btn-sm" role="option" aria-selected="true">10:00 AM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">10:30 AM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">11:00 AM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">11:30 AM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">12:00 PM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">12:30 PM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">1:00 PM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">1:30 PM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">2:00 PM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">2:30 PM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">3:00 PM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">3:30 PM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">4:00 PM</button>
+      <button type="button" class="btn btn-outline btn-sm" role="option" aria-selected="false">4:30 PM</button>
+    </div>
+    <p class="small mb-0" role="status">Selected: <span class="fw-medium">10:00 AM</span></p>
+  </main>
+</body>
+</html>

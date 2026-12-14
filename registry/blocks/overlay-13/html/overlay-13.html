@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page banners</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .banner {
+      border-inline-start-width: 3px;
+      border-inline-start-style: solid;
+    }
+    .banner.info {
+      border-inline-start-color: var(--chart-2);
+    }
+    .banner.success {
+      border-inline-start-color: var(--chart-1);
+    }
+    .banner.warning {
+      border-inline-start-color: var(--chart-4);
+    }
+    .banner.error {
+      border-inline-start-color: var(--destructive);
+    }
+  </style>
+</head>
+<body>
+  <main class="min-vh-100">
+    <div class="d-flex flex-column gap-2 px-7 pt-4">
+      <div class="alert banner info position-relative pe-11" role="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <div class="alert-title">Scheduled maintenance</div>
+        <div class="alert-description">Exports pause Saturday 02:00 to 04:00 UTC. Reads stay available.</div>
+        <button type="button" class="btn btn-text btn-icon btn-sm position-absolute top-50 end-0 translate-middle-y me-2" aria-label="Dismiss Scheduled maintenance">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="alert banner success position-relative pe-11" role="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        <div class="alert-title">Workspace verified</div>
+        <div class="alert-description">Billing email confirmed. Invoices now go to finance@northwind.co.</div>
+        <button type="button" class="btn btn-text btn-icon btn-sm position-absolute top-50 end-0 translate-middle-y me-2" aria-label="Dismiss Workspace verified">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="alert banner warning position-relative pe-11" role="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <div class="alert-title">Storage nearing the plan limit</div>
+        <div class="alert-description">You are using 46 GB of 50 GB. Free space or upgrade before uploads fail.</div>
+        <button type="button" class="btn btn-text btn-icon btn-sm position-absolute top-50 end-0 translate-middle-y me-2" aria-label="Dismiss Storage nearing the plan limit">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="alert theme-danger banner error position-relative pe-11" role="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+        <div class="alert-title">Payment failed</div>
+        <div class="alert-description">We could not charge the card on file. Update payment to keep Team seats active.</div>
+        <button type="button" class="btn btn-text btn-icon btn-sm position-absolute top-50 end-0 translate-middle-y me-2" aria-label="Dismiss Payment failed">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="px-7 py-8">
+      <div class="mx-auto" style="max-width: 56rem">
+        <p class="fg-3 small mb-2">Dashboard</p>
+        <h1 class="h3 mb-5" style="letter-spacing: -0.03em">Northwind overview</h1>
+        <div class="row g-4">
+          <div class="col-12 md:col-4">
+            <div class="border-top pt-3">
+              <p class="fg-3 small mb-1">Active seats</p>
+              <p class="h4 mb-0" style="letter-spacing: -0.03em">38</p>
+            </div>
+          </div>
+          <div class="col-12 md:col-4">
+            <div class="border-top pt-3">
+              <p class="fg-3 small mb-1">Open invoices</p>
+              <p class="h4 mb-0" style="letter-spacing: -0.03em">4</p>
+            </div>
+          </div>
+          <div class="col-12 md:col-4">
+            <div class="border-top pt-3">
+              <p class="fg-3 small mb-1">Avg. response</p>
+              <p class="h4 mb-0" style="letter-spacing: -0.03em">2h</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

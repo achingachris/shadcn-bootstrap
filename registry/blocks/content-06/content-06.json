@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/legal/terms/page.tsx"
+    },
+    {
+      "path": "html/content-06.html",
+      "type": "page",
+      "framework": "html",
+      "target": "terms.html"
     }
   ]
 }

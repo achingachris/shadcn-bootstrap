@@ -23,6 +23,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/diff-viewer/page.tsx"
+    },
+    {
+      "path": "html/data-23.html",
+      "type": "page",
+      "framework": "html",
+      "target": "diff-viewer.html"
     }
   ]
 }

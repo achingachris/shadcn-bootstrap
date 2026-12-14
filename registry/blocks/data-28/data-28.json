@@ -21,6 +21,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/code-block/page.tsx"
+    },
+    {
+      "path": "html/data-28.html",
+      "type": "page",
+      "framework": "html",
+      "target": "code-block.html"
     }
   ]
 }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bottom drawer stepper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+
+  <main class="min-vh-100 px-7 py-9">
+    <div class="mx-auto" style="max-width: 40rem">
+      <p class="fg-3 small mb-2">Team · Members</p>
+      <h1 class="h3 mb-2" style="letter-spacing: -0.03em">People in Northwind</h1>
+      <p class="fg-3 mb-5">Invite someone with a short drawer flow: details, role, then review.</p>
+      <ul class="list-unstyled border-top mb-6">
+        <li class="border-bottom py-3">Amina Otieno · Admin</li>
+        <li class="border-bottom py-3">Samir Rahman · Editor</li>
+        <li class="border-bottom py-3">Leila Kamau · Viewer</li>
+      </ul>
+      <button type="button" class="btn btn-solid theme-primary" data-bs-toggle="drawer" data-bs-target="#overlay-06-invite" aria-haspopup="dialog" aria-controls="overlay-06-invite">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg> Invite member
+      </button>
+      <dialog class="drawer drawer-bottom" id="overlay-06-invite" aria-labelledby="overlay-06-title" aria-describedby="overlay-06-desc">
+        <div class="drawer-handle" aria-hidden="true"></div>
+        <div class="drawer-header">
+          <h2 class="drawer-title" id="overlay-06-title">Invite a member</h2>
+          <p class="drawer-description" id="overlay-06-desc">Drag the handle or use Cancel to dismiss.</p>
+        </div>
+        <div class="px-4 pb-2">
+          <ol class="stepper stepper-horizontal w-100 mb-5">
+            <li class="stepper-item active" data-state="active" aria-current="step">
+              <span class="stepper-indicator" aria-hidden="true">1</span>
+              <div>
+                <div class="stepper-title">Details</div>
+                <p class="stepper-description">Name and email</p>
+              </div>
+            </li>
+            <li class="stepper-item" data-state="inactive">
+              <span class="stepper-indicator" aria-hidden="true">2</span>
+              <div>
+                <div class="stepper-title">Role</div>
+                <p class="stepper-description">Access level</p>
+              </div>
+            </li>
+            <li class="stepper-item" data-state="inactive">
+              <span class="stepper-indicator" aria-hidden="true">3</span>
+              <div>
+                <div class="stepper-title">Review</div>
+                <p class="stepper-description">Send invite</p>
+              </div>
+            </li>
+          </ol>
+          <div class="d-flex flex-column gap-4">
+            <div class="form-field" role="group">
+              <label class="form-label" for="invite-name">Full name</label>
+              <input class="form-control" id="invite-name" placeholder="Jordan Lee">
+            </div>
+            <div class="form-field" role="group">
+              <label class="form-label" for="invite-email">Work email</label>
+              <input class="form-control" id="invite-email" type="email" placeholder="jordan@company.com">
+            </div>
+          </div>
+        </div>
+        <div class="drawer-footer">
+          <button type="button" class="btn btn-outline" data-bs-dismiss="drawer">Cancel</button>
+          <button type="button" class="btn btn-solid theme-primary">Continue</button>
+        </div>
+      </dialog>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

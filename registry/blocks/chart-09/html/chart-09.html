@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Response time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .wrap {
+      position: relative;
+    }
+
+    .median {
+      position: absolute;
+      inset-block: 0 1.75rem;
+      z-index: 2;
+      width: 0;
+      border-inline-start: 1.5px solid var(--chart-3);
+      pointer-events: none;
+    }
+
+    .median-label {
+      position: absolute;
+      inset-block-start: 0;
+      translate: -50% -100%;
+      font-size: 0.75rem;
+      white-space: nowrap;
+      color: var(--chart-3);
+    }
+  </style>
+</head>
+<body>
+  <section class="px-7 py-11">
+    <div class="row">
+      <div class="col-12 lg:col-10" style="margin-inline: auto">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Response time</div>
+            <div class="card-description">Distribution of first-reply minutes</div>
+            <div class="card-action">
+              <div class="btn-group toggle-group" role="radiogroup" aria-label="Bin size">
+                <label class="btn toggle toggle-outline btn-check"><input type="radio" name="chart-09-bin" value="5" checked>5m</label>
+                <label class="btn toggle toggle-outline btn-check"><input type="radio" name="chart-09-bin" value="10">10m</label>
+                <label class="btn toggle toggle-outline btn-check"><input type="radio" name="chart-09-bin" value="15">15m</label>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="wrap">
+              <div class="median" style="inset-inline-start: 31.818181818181817%">
+                <span class="median-label">Median 28m</span>
+              </div>
+              <div class="chart" style="--bs-chart-aspect-ratio: auto; --bs-chart-min-height: 16rem">
+                <div class="chart-plot" role="group" aria-label="Histogram of response times">
+                  <div class="chart-bars" style="--chart-max: 7; --bs-chart-bar-radius: 2px; --bs-chart-bar-category-gap: 0.05">
+                    <div class="chart-grid"></div>
+                    <div class="chart-points" role="list">
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar" style="--chart-value: 2; --chart-color: var(--chart-1)"></span>
+                          <span class="chart-tick" aria-hidden="true">10</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">10-14 min</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Count</span>
+                                <span class="chart-tooltip-value">2</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar" style="--chart-value: 4; --chart-color: var(--chart-1)"></span>
+                          <span class="chart-tick" aria-hidden="true">15</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">15-19 min</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Count</span>
+                                <span class="chart-tooltip-value">4</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar" style="--chart-value: 6; --chart-color: var(--chart-1)"></span>
+                          <span class="chart-tick" aria-hidden="true">20</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">20-24 min</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Count</span>
+                                <span class="chart-tooltip-value">6</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar" style="--chart-value: 7; --chart-color: var(--chart-1)"></span>
+                          <span class="chart-tick" aria-hidden="true">25</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">25-29 min</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Count</span>
+                                <span class="chart-tooltip-value">7</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar" style="--chart-value: 5; --chart-color: var(--chart-1)"></span>
+                          <span class="chart-tick" aria-hidden="true">30</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">30-34 min</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Count</span>
+                                <span class="chart-tooltip-value">5</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar" style="--chart-value: 3; --chart-color: var(--chart-1)"></span>
+                          <span class="chart-tick" aria-hidden="true">35</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">35-39 min</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Count</span>
+                                <span class="chart-tooltip-value">3</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar" style="--chart-value: 2; --chart-color: var(--chart-1)"></span>
+                          <span class="chart-tick" aria-hidden="true">40</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">40-44 min</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Count</span>
+                                <span class="chart-tooltip-value">2</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar" style="--chart-value: 2; --chart-color: var(--chart-1)"></span>
+                          <span class="chart-tick" aria-hidden="true">45</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">45-49 min</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Count</span>
+                                <span class="chart-tooltip-value">2</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar" style="--chart-value: 1; --chart-color: var(--chart-1)"></span>
+                          <span class="chart-tick" aria-hidden="true">50</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">50-54 min</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Count</span>
+                                <span class="chart-tooltip-value">1</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar" style="--chart-value: 2; --chart-color: var(--chart-1)"></span>
+                          <span class="chart-tick" aria-hidden="true">55</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">55-59 min</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Count</span>
+                                <span class="chart-tooltip-value">2</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar" style="--chart-value: 1; --chart-color: var(--chart-1)"></span>
+                          <span class="chart-tick" aria-hidden="true">60</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">60-64 min</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Count</span>
+                                <span class="chart-tooltip-value">1</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

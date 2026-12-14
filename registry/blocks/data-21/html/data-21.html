@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map with markers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 72rem">
+    <header>
+      <p class="fg-3 small mb-1">Edge PoPs</p>
+      <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Map with markers</h1>
+    </header>
+    <div class="row g-4">
+      <div class="lg:col-8">
+        <div class="border bg-1 position-relative overflow-hidden" style="height: 22rem; border-radius: var(--radius)" role="region" aria-label="Global edge node map">
+          <svg width="100%" height="100%" viewBox="0 0 800 360" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="72" x2="800" y2="72" stroke="var(--border)" stroke-dasharray="4 4"/>
+            <line x1="0" y1="144" x2="800" y2="144" stroke="var(--border)" stroke-dasharray="4 4"/>
+            <line x1="0" y1="216" x2="800" y2="216" stroke="var(--border)" stroke-dasharray="4 4"/>
+            <line x1="0" y1="288" x2="800" y2="288" stroke="var(--border)" stroke-dasharray="4 4"/>
+            <line x1="160" y1="0" x2="160" y2="360" stroke="var(--border)" stroke-dasharray="4 4"/>
+            <line x1="320" y1="0" x2="320" y2="360" stroke="var(--border)" stroke-dasharray="4 4"/>
+            <line x1="480" y1="0" x2="480" y2="360" stroke="var(--border)" stroke-dasharray="4 4"/>
+            <line x1="640" y1="0" x2="640" y2="360" stroke="var(--border)" stroke-dasharray="4 4"/>
+            <path d="M110,95 L235,88 L260,150 L210,195 L145,165 Z M375,78 L495,72 L525,135 L435,145 L390,115 Z M415,160 L495,165 L510,255 L445,270 L405,215 Z M560,115 L705,120 L710,225 L600,235 L555,175 Z" fill="color-mix(in oklch, var(--foreground) 8%, transparent)" stroke="var(--border)"/>
+          </svg>
+          <button type="button" aria-pressed="false" aria-label="New York (us-east-1)" class="position-absolute border d-inline-flex align-items-center gap-1 px-2 py-1 small" style="left: 26%; top: 38%; transform: translate(-50%, -50%); border-radius: 9999px; cursor: pointer; background: var(--background); color: var(--foreground)"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span class="fw-medium">New York</span></button>
+          <button type="button" aria-pressed="true" aria-label="Frankfurt (eu-west-1)" class="position-absolute border d-inline-flex align-items-center gap-1 px-2 py-1 small" style="left: 52%; top: 31%; transform: translate(-50%, -50%); border-radius: 9999px; cursor: pointer; background: var(--foreground); color: var(--background)"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span class="fw-medium">Frankfurt</span></button>
+          <button type="button" aria-pressed="false" aria-label="Nairobi (af-east-1)" class="position-absolute border d-inline-flex align-items-center gap-1 px-2 py-1 small" style="left: 58%; top: 63%; transform: translate(-50%, -50%); border-radius: 9999px; cursor: pointer; background: var(--background); color: var(--foreground)"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span class="fw-medium">Nairobi</span></button>
+          <button type="button" aria-pressed="false" aria-label="Singapore (ap-south-1)" class="position-absolute border d-inline-flex align-items-center gap-1 px-2 py-1 small" style="left: 78%; top: 58%; transform: translate(-50%, -50%); border-radius: 9999px; cursor: pointer; background: var(--background); color: var(--foreground)"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span class="fw-medium">Singapore</span></button>
+        </div>
+      </div>
+      <div class="lg:col-4">
+        <aside class="border p-4 h-100 d-flex flex-column justify-content-between gap-4" style="border-radius: var(--radius)">
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="font-monospace small fg-3">eu-west-1</span>
+              <span class="badge theme-danger">Elevated</span>
+            </div>
+            <h2 class="h4 mb-3">Frankfurt</h2>
+            <dl class="mb-0 small d-flex flex-column gap-2 border-top pt-3">
+              <div class="d-flex justify-content-between"><dt class="fg-3 fw-normal">Median latency</dt><dd class="mb-0 font-monospace">34 ms</dd></div>
+              <div class="d-flex justify-content-between"><dt class="fg-3 fw-normal">Active nodes</dt><dd class="mb-0 font-monospace">12</dd></div>
+            </dl>
+          </div>
+          <p class="fg-3 small mb-0">Select any marker on the map to inspect edge cluster telemetry.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

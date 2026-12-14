@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/overlays/product-tour/page.module.css"
+    },
+    {
+      "path": "html/overlay-21.html",
+      "type": "page",
+      "framework": "html",
+      "target": "overlay.html"
     }
   ]
 }

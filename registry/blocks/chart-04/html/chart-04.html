@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .plot {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .candles {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      align-items: end;
+      height: 14rem;
+      gap: 0.35rem;
+      padding-block: 0.25rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .candle {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .wick {
+      position: absolute;
+      width: 1px;
+      background: var(--foreground);
+      opacity: 0.45;
+    }
+
+    .body {
+      width: 70%;
+      max-width: 1.25rem;
+      border-radius: 0.125rem;
+      background: var(--chart-1);
+    }
+
+    .body.down {
+      background: var(--chart-5);
+    }
+
+    .volume {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      align-items: end;
+      height: 3.5rem;
+      gap: 0.35rem;
+    }
+
+    .vol-bar {
+      width: 70%;
+      max-width: 1.25rem;
+      margin-inline: auto;
+      border-radius: 0.125rem 0.125rem 0 0;
+      background: color-mix(in oklab, var(--chart-2) 55%, transparent);
+    }
+
+    .ticks {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      color: var(--bs-secondary-color, var(--muted-foreground));
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <section class="px-7 py-11">
+    <div class="row">
+      <div class="col-12 lg:col-10" style="margin-inline: auto">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">ACME</div>
+            <div class="card-description">Last price 189.00 · volume under each candle</div>
+          </div>
+          <div class="card-body">
+            <div class="tabs">
+              <div class="nav tabs-list tabs-list-line mb-4" role="tablist" aria-label="Interval">
+                <button type="button" class="nav-link active" data-value="1D" id="chart-04-1D-tab" data-bs-toggle="tab" data-bs-target="#chart-04-1D" role="tab" aria-controls="chart-04-1D" aria-selected="true">1D</button>
+                <button type="button" class="nav-link" data-value="1W" id="chart-04-1W-tab" data-bs-toggle="tab" data-bs-target="#chart-04-1W" role="tab" aria-controls="chart-04-1W" aria-selected="false" tabindex="-1">1W</button>
+                <button type="button" class="nav-link" data-value="1M" id="chart-04-1M-tab" data-bs-toggle="tab" data-bs-target="#chart-04-1M" role="tab" aria-controls="chart-04-1M" aria-selected="false" tabindex="-1">1M</button>
+              </div>
+                <div class="tab-pane active" id="chart-04-1D" data-value="1D" role="tabpanel" aria-labelledby="chart-04-1D-tab" tabindex="0">
+        <div class="plot">
+      <div class="candles" role="img" aria-label="Price candlesticks">
+          <div class="candle" title="09:30: O 182 H 188 L 180 C 186">
+            <span class="wick" style="bottom: 13.333333333333334%; height: 53.33333333333332%"></span>
+            <span class="body" style="position: absolute; bottom: 26.666666666666668%; height: 26.666666666666668%"></span>
+          </div>
+          <div class="candle" title="10:00: O 186 H 190 L 184 C 185">
+            <span class="wick" style="bottom: 40%; height: 40%"></span>
+            <span class="body down" style="position: absolute; bottom: 46.666666666666664%; height: 6.666666666666671%"></span>
+          </div>
+          <div class="candle" title="10:30: O 185 H 187 L 179 C 181">
+            <span class="wick" style="bottom: 6.666666666666667%; height: 53.333333333333336%"></span>
+            <span class="body down" style="position: absolute; bottom: 20%; height: 26.666666666666664%"></span>
+          </div>
+          <div class="candle" title="11:00: O 181 H 184 L 178 C 183">
+            <span class="wick" style="bottom: 0%; height: 40%"></span>
+            <span class="body" style="position: absolute; bottom: 20%; height: 13.333333333333329%"></span>
+          </div>
+          <div class="candle" title="11:30: O 183 H 189 L 182 C 188">
+            <span class="wick" style="bottom: 26.666666666666668%; height: 46.66666666666666%"></span>
+            <span class="body" style="position: absolute; bottom: 33.33333333333333%; height: 33.33333333333333%"></span>
+          </div>
+          <div class="candle" title="12:00: O 188 H 191 L 186 C 187">
+            <span class="wick" style="bottom: 53.333333333333336%; height: 33.333333333333336%"></span>
+            <span class="body down" style="position: absolute; bottom: 60%; height: 6.666666666666657%"></span>
+          </div>
+          <div class="candle" title="12:30: O 187 H 192 L 185 C 191">
+            <span class="wick" style="bottom: 46.666666666666664%; height: 46.666666666666664%"></span>
+            <span class="body" style="position: absolute; bottom: 60%; height: 26.66666666666667%"></span>
+          </div>
+          <div class="candle" title="13:00: O 191 H 193 L 188 C 189">
+            <span class="wick" style="bottom: 66.66666666666666%; height: 33.33333333333334%"></span>
+            <span class="body down" style="position: absolute; bottom: 73.33333333333333%; height: 13.333333333333343%"></span>
+          </div>
+      </div>
+      <div class="volume" aria-hidden="true">
+          <div class="vol-bar" style="height: 82.35294117647058%"></div>
+          <div class="vol-bar" style="height: 74.50980392156863%"></div>
+          <div class="vol-bar" style="height: 100%"></div>
+          <div class="vol-bar" style="height: 64.70588235294117%"></div>
+          <div class="vol-bar" style="height: 92.15686274509804%"></div>
+          <div class="vol-bar" style="height: 56.86274509803921%"></div>
+          <div class="vol-bar" style="height: 86.27450980392157%"></div>
+          <div class="vol-bar" style="height: 70.58823529411765%"></div>
+      </div>
+      <div class="ticks">
+          <span>09:30</span>
+          <span>10:00</span>
+          <span>10:30</span>
+          <span>11:00</span>
+          <span>11:30</span>
+          <span>12:00</span>
+          <span>12:30</span>
+          <span>13:00</span>
+      </div>
+    </div>
+                </div>
+                <div class="tab-pane" id="chart-04-1W" data-value="1W" role="tabpanel" aria-labelledby="chart-04-1W-tab" tabindex="0">
+        <div class="plot">
+      <div class="candles" role="img" aria-label="Price candlesticks">
+          <div class="candle" title="Mon: O 176 H 182 L 174 C 180">
+            <span class="wick" style="bottom: 0%; height: 44.44444444444444%"></span>
+            <span class="body" style="position: absolute; bottom: 11.11111111111111%; height: 22.222222222222218%"></span>
+          </div>
+          <div class="candle" title="Tue: O 180 H 186 L 178 C 184">
+            <span class="wick" style="bottom: 22.22222222222222%; height: 44.444444444444436%"></span>
+            <span class="body" style="position: absolute; bottom: 33.33333333333333%; height: 22.22222222222223%"></span>
+          </div>
+          <div class="candle" title="Wed: O 184 H 185 L 176 C 178">
+            <span class="wick" style="bottom: 11.11111111111111%; height: 50%"></span>
+            <span class="body down" style="position: absolute; bottom: 22.22222222222222%; height: 33.333333333333336%"></span>
+          </div>
+          <div class="candle" title="Thu: O 178 H 188 L 177 C 186">
+            <span class="wick" style="bottom: 16.666666666666664%; height: 61.11111111111112%"></span>
+            <span class="body" style="position: absolute; bottom: 22.22222222222222%; height: 44.444444444444436%"></span>
+          </div>
+          <div class="candle" title="Fri: O 186 H 192 L 184 C 190">
+            <span class="wick" style="bottom: 55.55555555555556%; height: 44.44444444444444%"></span>
+            <span class="body" style="position: absolute; bottom: 66.66666666666666%; height: 22.22222222222223%"></span>
+          </div>
+      </div>
+      <div class="volume" aria-hidden="true">
+          <div class="vol-bar" style="height: 68.57142857142857%"></div>
+          <div class="vol-bar" style="height: 80%"></div>
+          <div class="vol-bar" style="height: 91.42857142857143%"></div>
+          <div class="vol-bar" style="height: 85.71428571428571%"></div>
+          <div class="vol-bar" style="height: 100%"></div>
+      </div>
+      <div class="ticks">
+          <span>Mon</span>
+          <span>Tue</span>
+          <span>Wed</span>
+          <span>Thu</span>
+          <span>Fri</span>
+      </div>
+    </div>
+                </div>
+                <div class="tab-pane" id="chart-04-1M" data-value="1M" role="tabpanel" aria-labelledby="chart-04-1M-tab" tabindex="0">
+        <div class="plot">
+      <div class="candles" role="img" aria-label="Price candlesticks">
+          <div class="candle" title="W1: O 168 H 175 L 165 C 172">
+            <span class="wick" style="bottom: 0%; height: 40%"></span>
+            <span class="body" style="position: absolute; bottom: 12%; height: 16.000000000000004%"></span>
+          </div>
+          <div class="candle" title="W2: O 172 H 180 L 170 C 178">
+            <span class="wick" style="bottom: 20%; height: 40%"></span>
+            <span class="body" style="position: absolute; bottom: 28.000000000000004%; height: 23.999999999999996%"></span>
+          </div>
+          <div class="candle" title="W3: O 178 H 182 L 171 C 174">
+            <span class="wick" style="bottom: 24%; height: 44%"></span>
+            <span class="body down" style="position: absolute; bottom: 36%; height: 16%"></span>
+          </div>
+          <div class="candle" title="W4: O 174 H 190 L 173 C 188">
+            <span class="wick" style="bottom: 32%; height: 68%"></span>
+            <span class="body" style="position: absolute; bottom: 36%; height: 56%"></span>
+          </div>
+      </div>
+      <div class="volume" aria-hidden="true">
+          <div class="vol-bar" style="height: 82.35294117647058%"></div>
+          <div class="vol-bar" style="height: 94.11764705882352%"></div>
+          <div class="vol-bar" style="height: 76.47058823529412%"></div>
+          <div class="vol-bar" style="height: 100%"></div>
+      </div>
+      <div class="ticks">
+          <span>W1</span>
+          <span>W2</span>
+          <span>W3</span>
+          <span>W4</span>
+      </div>
+    </div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

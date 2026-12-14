@@ -30,6 +30,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/shell/multi-column/page.module.css"
+    },
+    {
+      "path": "html/app-shell-04.html",
+      "type": "page",
+      "framework": "html",
+      "target": "inbox.html"
     }
   ]
 }

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tickets closed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .wrap {
+      position: relative;
+    }
+
+    .avg {
+      position: absolute;
+      inset-inline: 0;
+      z-index: 2;
+      height: 0;
+      border-block-start: 1.5px dashed var(--chart-3);
+      pointer-events: none;
+    }
+
+    .avg-label {
+      position: absolute;
+      inset-inline-end: 0;
+      translate: 0 -120%;
+      font-size: 0.75rem;
+      color: var(--chart-3);
+    }
+
+    .muted {
+      opacity: 0.45;
+    }
+  </style>
+</head>
+<body>
+  <section class="px-7 py-11">
+    <div class="row">
+      <div class="col-12 lg:col-10" style="margin-inline: auto">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Tickets closed</div>
+            <div class="card-description">Wednesday is highlighted against the weekly average</div>
+          </div>
+          <div class="card-body">
+            <div class="wrap">
+              <div class="avg" style="bottom: calc(64.58333333333334% + 1.25rem)">
+                <span class="avg-label">Avg 155</span>
+              </div>
+              <div class="chart" style="--bs-chart-aspect-ratio: auto; --bs-chart-min-height: 16rem">
+                <div class="chart-plot" role="group" aria-label="Tickets closed per weekday with average line">
+                  <div class="chart-bars" style="--chart-max: 240; --bs-chart-bar-radius: 4px">
+                    <div class="chart-grid"></div>
+                    <div class="chart-points" role="list">
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar muted" style="--chart-value: 142; --chart-color: var(--chart-2)"></span>
+                          <span class="chart-tick" aria-hidden="true">Mon</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">Monday</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Closed</span>
+                                <span class="chart-tooltip-value">142</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar muted" style="--chart-value: 168; --chart-color: var(--chart-2)"></span>
+                          <span class="chart-tick" aria-hidden="true">Tue</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">Tuesday</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Closed</span>
+                                <span class="chart-tooltip-value">168</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar" style="--chart-value: 210; --chart-color: var(--chart-1)"></span>
+                          <span class="chart-tick" aria-hidden="true">Wed</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">Wednesday</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Closed</span>
+                                <span class="chart-tooltip-value">210</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar muted" style="--chart-value: 156; --chart-color: var(--chart-2)"></span>
+                          <span class="chart-tick" aria-hidden="true">Thu</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">Thursday</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Closed</span>
+                                <span class="chart-tooltip-value">156</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar muted" style="--chart-value: 188; --chart-color: var(--chart-2)"></span>
+                          <span class="chart-tick" aria-hidden="true">Fri</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">Friday</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Closed</span>
+                                <span class="chart-tooltip-value">188</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar muted" style="--chart-value: 124; --chart-color: var(--chart-2)"></span>
+                          <span class="chart-tick" aria-hidden="true">Sat</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">Saturday</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Closed</span>
+                                <span class="chart-tooltip-value">124</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="chart-point" role="listitem" tabindex="0">
+                          <span class="chart-bar muted" style="--chart-value: 98; --chart-color: var(--chart-2)"></span>
+                          <span class="chart-tick" aria-hidden="true">Sun</span>
+                          <div class="chart-tooltip">
+                            <div class="chart-tooltip-content">
+                              <div class="chart-tooltip-label">Sunday</div>
+                              <div class="chart-tooltip-item">
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-name">Closed</span>
+                                <span class="chart-tooltip-value">98</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer small fg-3">Peak day is 37% above the weekly average</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

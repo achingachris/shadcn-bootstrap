@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Header</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .window {
+      overflow: hidden;
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: 0 24px 48px oklch(0 0 0 / 8%);
+    }
+
+    .chrome {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      height: 2.5rem;
+      padding-inline: 0.875rem;
+      background: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dots {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .dots i {
+      width: 0.55rem;
+      height: 0.55rem;
+      background: var(--border);
+      border-radius: 999px;
+    }
+
+    .url {
+      flex: 1;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      text-align: center;
+      background: var(--background);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <section class="d-flex min-vh-100 flex-column align-items-center justify-content-center gap-5 px-7 py-11 text-center">
+    <div class="d-flex flex-column align-items-center gap-4" style="max-width: 40rem">
+      <span class="badge badge-outline">The product, first</span>
+      <h1 class="mb-0" style="font-size: clamp(2.25rem, 5vw, 3.75rem); letter-spacing: -0.04em; line-height: 1.05; font-weight: 600">Show the app before you explain it</h1>
+      <p class="fg-3 mb-0" style="font-size: 1.0625rem; line-height: 1.6">A framed screenshot under the claim. Replace the frame with a real capture when you have one.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a class="btn btn-solid theme-primary btn-lg gap-2" href="#">Open the app <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn-outline btn-lg" href="#">Watch a tour</a>
+      </div>
+    </div>
+    <div class="window" style="width: min(100%, 44rem); text-align: start">
+      <div class="chrome">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">app.acme.com/overview</span>
+      </div>
+      <div class="d-flex flex-column gap-4 p-4">
+        <div class="d-flex align-items-center justify-content-between gap-3">
+          <div>
+            <p class="fw-medium mb-0">Website redesign</p>
+            <p class="fg-3 small mb-0">Updated this morning by Amina</p>
+          </div>
+          <span class="badge theme-secondary">On track</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-4">
+            <div class="rounded-6 border p-3">
+              <p class="fg-3 small mb-1">Open</p>
+              <p class="h4 mb-0">12</p>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="rounded-6 border p-3">
+              <p class="fg-3 small mb-1">In review</p>
+              <p class="h4 mb-0">4</p>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="rounded-6 border p-3">
+              <p class="fg-3 small mb-1">Shipped</p>
+              <p class="h4 mb-0">28</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-1 rounded-6" style="height: 7rem"></div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

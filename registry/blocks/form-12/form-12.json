@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/catalog/page.tsx"
+    },
+    {
+      "path": "html/form-12.html",
+      "type": "page",
+      "framework": "html",
+      "target": "catalog.html"
     }
   ]
 }

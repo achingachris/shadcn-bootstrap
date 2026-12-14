@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autocomplete</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-3" style="max-width: 32rem">
+    <header>
+      <h1 class="h3 mb-1" style="letter-spacing: -0.03em">Autocomplete</h1>
+      <p class="fg-3 mb-0">Suggestions group by type and highlight the match.</p>
+    </header>
+    <div class="position-relative">
+      <div class="input-group">
+        <span class="input-group-text"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <input class="form-control" aria-label="Search catalog" aria-autocomplete="list" aria-controls="suggest-list" placeholder="Search components, blocks, docs" value="cal">
+      </div>
+      <div id="suggest-list" role="listbox" class="border mt-2 p-2" style="border-radius: var(--radius)">
+        <div class="mb-2">
+          <p class="small fg-3 text-uppercase px-2 mb-1" style="letter-spacing: 0.06em">Components</p>
+          <ul class="list-unstyled mb-0">
+            <li><button type="button" role="option" aria-selected="false" class="w-100 text-start border-0 py-2 px-2 bg-transparent" style="border-radius: var(--radius); cursor: pointer"><mark class="bg-subtle-warning px-0">Cal</mark>endar</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

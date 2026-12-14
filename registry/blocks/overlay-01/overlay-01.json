@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/overlays/confirm/page.tsx"
+    },
+    {
+      "path": "html/overlay-01.html",
+      "type": "page",
+      "framework": "html",
+      "target": "overlay.html"
     }
   ]
 }

@@ -25,6 +25,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/cart/page.tsx"
+    },
+    {
+      "path": "html/ecommerce-13.html",
+      "type": "page",
+      "framework": "html",
+      "target": "cart.html"
     }
   ]
 }

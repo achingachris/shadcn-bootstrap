@@ -32,6 +32,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/sso/page.module.css"
+    },
+    {
+      "path": "html/auth-06.html",
+      "type": "page",
+      "framework": "html",
+      "target": "auth.html"
     }
   ]
 }

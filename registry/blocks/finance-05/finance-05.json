@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/finance/requests/page.tsx"
+    },
+    {
+      "path": "html/finance-05.html",
+      "type": "page",
+      "framework": "html",
+      "target": "request.html"
     }
   ]
 }

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streaming chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .caret {
+      display: inline-block; width: 0.45ch; height: 1.1em; margin-inline-start: 0.1ch;
+      vertical-align: text-bottom; background: currentColor; animation: ai02-blink 1s steps(1, end) infinite;
+    }
+    @media (prefers-reduced-motion: reduce) { .caret { animation: none; opacity: 0.7; } }
+    @keyframes ai02-blink { 50% { opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="min-vh-100 d-flex flex-column bg-body">
+    <header class="px-4 py-3 border-bottom d-flex align-items-center justify-content-between gap-3">
+      <div>
+        <p class="fg-3 small mb-0">Live reply</p>
+        <h1 class="h5 mb-0" style="letter-spacing: -0.03em">Streaming chat</h1>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>Stop</button>
+    </header>
+
+    <div class="message-scroller scroll-area flex-grow-1" style="min-height: 0" tabindex="0" role="region" aria-label="Messages" aria-busy="true">
+      <div class="message-scroller-content px-4 py-5 mx-auto w-100 d-flex flex-column gap-5" style="max-width: 42rem" role="log" aria-relevant="additions">
+          <div class="message message-end">
+            <div class="message-avatar">
+              <span class="avatar avatar-sm"><span class="avatar-fallback">You</span></span>
+            </div>
+            <div class="message-content">
+              
+              <div class="bubble bubble-end">
+                <div class="bubble-content">Why stream replies instead of waiting for the full answer?</div>
+              </div>
+              
+            </div>
+          </div>
+          <div class="message">
+            <div class="message-avatar">
+              <span class="avatar avatar-sm"><span class="avatar-fallback">AI</span></span>
+            </div>
+            <div class="message-content">
+              <div class="message-header">Assistant</div>
+              <div class="bubble bubble-secondary">
+                <div class="bubble-content">Streaming keeps the wait short. Tokens arrive in order so you can read while the model finishes, then stop any time.<span class="caret" aria-hidden="true"></span></div>
+              </div>
+              <div class="message-footer"><span class="fg-3">Generating...</span></div>
+            </div>
+          </div>
+      </div>
+    </div>
+
+    <div class="border-top px-4 py-3">
+      <form class="mx-auto w-100" style="max-width: 42rem">
+        <label for="ai-02-prompt" class="visually-hidden">Message</label>
+        <div class="border bg-1 p-2 d-flex flex-column gap-2" style="border-radius: var(--radius)">
+          <textarea class="form-control border-0 shadow-none bg-transparent" id="ai-02-prompt" rows="2" placeholder="Ask a follow-up..." disabled></textarea>
+          <div class="d-flex justify-content-between align-items-center gap-2">
+            <span class="small fg-3">Press Stop to cancel</span>
+            <button type="button" class="btn btn-outline btn-sm" aria-label="Stop generating"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>Stop</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

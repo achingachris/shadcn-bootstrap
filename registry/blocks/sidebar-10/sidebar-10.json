@@ -18,6 +18,7 @@
     { "path": "react/components/nav-main.tsx", "type": "component", "framework": "react" },
     { "path": "react/components/nav-secondary.tsx", "type": "component", "framework": "react" },
     { "path": "react/components/nav-workspaces.tsx", "type": "component", "framework": "react" },
-    { "path": "react/components/team-switcher.tsx", "type": "component", "framework": "react" }
+    { "path": "react/components/team-switcher.tsx", "type": "component", "framework": "react" },
+    { "path": "html/sidebar-10.html", "type": "page", "framework": "html", "target": "dashboard.html" }
   ]
 }

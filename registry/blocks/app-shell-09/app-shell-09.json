@@ -30,6 +30,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/shell/master-detail/page.module.css"
+    },
+    {
+      "path": "html/app-shell-09.html",
+      "type": "page",
+      "framework": "html",
+      "target": "master-detail.html"
     }
   ]
 }

@@ -29,6 +29,12 @@
       "type": "file",
       "target": "app/mobile/collapsing-title/page.module.css",
       "framework": "react"
+    },
+    {
+      "path": "html/mobile-03.html",
+      "type": "page",
+      "framework": "html",
+      "target": "collapsing-title.html"
     }
   ]
 }

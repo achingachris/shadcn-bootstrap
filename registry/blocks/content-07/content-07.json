@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/content/downloads/page.tsx"
+    },
+    {
+      "path": "html/content-07.html",
+      "type": "page",
+      "framework": "html",
+      "target": "downloads.html"
     }
   ]
 }

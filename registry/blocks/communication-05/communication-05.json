@@ -27,6 +27,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/email/page.tsx"
+    },
+    {
+      "path": "html/communication-05.html",
+      "type": "page",
+      "framework": "html",
+      "target": "email.html"
     }
   ]
 }

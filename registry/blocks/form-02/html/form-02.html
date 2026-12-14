@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shipping address</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 40rem">
+    <header>
+      <h1 class="h3 mb-1" style="letter-spacing: -0.03em">Shipping address</h1>
+      <p class="fg-3 mb-0">Use a saved address or enter a new one.</p>
+    </header>
+    <div class="radio-group d-flex flex-column gap-2" role="radiogroup" aria-label="Address mode">
+      <label class="d-flex align-items-start gap-3 border p-3 mb-0" style="border-radius: var(--radius); cursor: pointer">
+        <input type="radio" class="radio mt-1" name="addr-mode" value="saved" id="addr-saved" checked>
+        <span>
+          <span class="d-block fw-medium">Saved addresses</span>
+          <span class="small fg-3">Pick one you have used before.</span>
+        </span>
+      </label>
+      <label class="d-flex align-items-start gap-3 border p-3 mb-0" style="border-radius: var(--radius); cursor: pointer">
+        <input type="radio" class="radio mt-1" name="addr-mode" value="new" id="addr-new">
+        <span>
+          <span class="d-block fw-medium">New address</span>
+          <span class="small fg-3">Fields adjust to the country you pick.</span>
+        </span>
+      </label>
+    </div>
+    <div class="d-flex flex-column gap-2">
+      <button type="button" class="text-start border p-3 bg-transparent border-2" style="border-radius: var(--radius); cursor: pointer" aria-pressed="true">
+        <span class="d-flex align-items-center gap-2 fw-medium mb-1"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Home</span>
+        <span class="small fg-3">14 Moi Avenue, Mombasa 80100, Kenya</span>
+      </button>
+      <button type="button" class="text-start border p-3 bg-transparent" style="border-radius: var(--radius); cursor: pointer" aria-pressed="false">
+        <span class="d-flex align-items-center gap-2 fw-medium mb-1"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Office</span>
+        <span class="small fg-3">2nd Floor, Westlands Square, Nairobi 00100, Kenya</span>
+      </button>
+      <button type="button" class="btn btn-solid theme-primary align-self-start">Deliver here</button>
+    </div>
+  </main>
+</body>
+</html>

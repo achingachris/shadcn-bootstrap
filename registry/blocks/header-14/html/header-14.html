@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Header</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <div class="d-flex min-vh-100 flex-column">
+    <header class="d-flex flex-column gap-5 border-bottom px-7 py-6">
+      <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+        <div>
+          <h1 class="h3 mb-1">Acme Cloud</h1>
+          <p class="fg-3 mb-0">Usage for the workspace this month.</p>
+        </div>
+        <a class="btn btn-outline gap-2" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Export</a>
+      </div>
+      <div class="row g-4">
+        <div class="col-6 lg:col-3">
+          <p class="fg-3 small mb-1">Requests</p>
+          <p class="h3 mb-2">1.2M</p>
+          <span class="badge badge-outline">+8.4%</span>
+        </div>
+        <div class="col-6 lg:col-3">
+          <p class="fg-3 small mb-1">Active teams</p>
+          <p class="h3 mb-2">248</p>
+          <span class="badge badge-outline">+12</span>
+        </div>
+        <div class="col-6 lg:col-3">
+          <p class="fg-3 small mb-1">Uptime</p>
+          <p class="h3 mb-2">99.98%</p>
+          <span class="badge badge-outline">30 days</span>
+        </div>
+        <div class="col-6 lg:col-3">
+          <p class="fg-3 small mb-1">Deploys</p>
+          <p class="h3 mb-2">36</p>
+          <span class="badge badge-outline">This week</span>
+        </div>
+      </div>
+    </header>
+    <main class="p-7 flex-grow-1">
+      <div class="bg-1 rounded-7 h-100" style="min-height: 12rem"></div>
+    </main>
+  </div>
+
+</body>
+</html>

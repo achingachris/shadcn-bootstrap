@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boxy linen shirt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto" style="max-width: 72rem">
+    <div class="row g-6">
+      <div class="col-12 lg:col-7">
+        <div class="d-flex flex-column gap-3">
+          <div class="ratio-1x1 position-relative overflow-hidden d-block border bg-2">
+            <img src="/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
+          </div>
+          <div class="d-flex gap-2" role="list">
+            <button type="button" role="listitem" class="border p-0 overflow-hidden" style="inline-size: 4.5rem; block-size: 4.5rem; outline: 2px solid var(--foreground); outline-offset: 2px" aria-label="Show image 1" aria-current="true">
+              <img src="/placeholder.svg" alt="" class="img-fluid w-100 h-100 object-fit-cover">
+            </button>
+            <button type="button" role="listitem" class="border p-0 overflow-hidden" style="inline-size: 4.5rem; block-size: 4.5rem" aria-label="Show image 2" aria-current="false">
+              <img src="/placeholder.svg" alt="" class="img-fluid w-100 h-100 object-fit-cover">
+            </button>
+            <button type="button" role="listitem" class="border p-0 overflow-hidden" style="inline-size: 4.5rem; block-size: 4.5rem" aria-label="Show image 3" aria-current="false">
+              <img src="/placeholder.svg" alt="" class="img-fluid w-100 h-100 object-fit-cover">
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 lg:col-5">
+        <div class="d-flex flex-column gap-4">
+          <div>
+            <p class="fg-3 small mb-1">Essentials</p>
+            <h1 class="h2 mb-2" style="letter-spacing: -0.04em">Boxy linen shirt</h1>
+            <p class="mb-0 fs-lg" style="font-variant-numeric: tabular-nums">$128</p>
+          </div>
+
+          <p class="mb-0">A relaxed shirt in washed linen with a clean collar and soft structure.</p>
+
+          <div>
+            <label class="form-label mb-2 d-block">Color: Sand</label>
+            <div class="d-flex flex-wrap gap-2" role="radiogroup" aria-label="Color">
+              <button type="button" role="radio" aria-checked="true" class="btn btn-outline">Sand</button>
+              <button type="button" role="radio" aria-checked="false" class="btn btn-outline">Ink</button>
+              <button type="button" role="radio" aria-checked="false" class="btn btn-outline">Clay</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <label class="form-label mb-0">Size</label>
+              <button type="button" class="btn btn-link btn-sm px-0" data-bs-toggle="dialog" data-bs-target="#size-guide" aria-haspopup="dialog" aria-controls="size-guide">Size guide</button>
+            </div>
+            <div class="d-flex flex-wrap gap-2" role="radiogroup" aria-label="Size">
+              <button type="button" role="radio" aria-checked="false" class="btn btn-outline">XS</button>
+              <button type="button" role="radio" aria-checked="false" class="btn btn-outline">S</button>
+              <button type="button" role="radio" aria-checked="true" class="btn btn-solid">M</button>
+              <button type="button" role="radio" aria-checked="false" class="btn btn-outline">L</button>
+              <button type="button" role="radio" aria-checked="false" class="btn btn-outline">XL</button>
+            </div>
+          </div>
+
+          <div class="separator" role="none" data-orientation="horizontal"></div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-solid theme-primary flex-grow-1">Add to cart</button>
+            <button type="button" class="btn btn-outline" aria-label="Save to wishlist">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="dialog" id="size-guide" aria-labelledby="size-guide-title" aria-describedby="size-guide-description">
+      <div class="dialog-header">
+        <h2 class="dialog-title" id="size-guide-title">Size guide</h2>
+        <p class="dialog-description" id="size-guide-description">Body measurements in inches. Pick the closest chest size.</p>
+      </div>
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Size</th>
+              <th>Chest</th>
+              <th>Length</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>XS</td>
+              <td>34</td>
+              <td>27</td>
+            </tr>
+            <tr>
+              <td>S</td>
+              <td>36</td>
+              <td>28</td>
+            </tr>
+            <tr>
+              <td>M</td>
+              <td>38</td>
+              <td>29</td>
+            </tr>
+            <tr>
+              <td>L</td>
+              <td>41</td>
+              <td>30</td>
+            </tr>
+            <tr>
+              <td>XL</td>
+              <td>44</td>
+              <td>31</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-outline" data-bs-dismiss="dialog">Close</button>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </dialog>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

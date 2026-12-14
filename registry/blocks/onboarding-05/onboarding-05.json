@@ -30,6 +30,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/onboarding/workspace/page.tsx"
+    },
+    {
+      "path": "html/onboarding-05.html",
+      "type": "page",
+      "framework": "html",
+      "target": "onboarding.html"
     }
   ]
 }

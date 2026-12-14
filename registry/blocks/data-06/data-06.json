@@ -23,6 +23,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/comparison/page.tsx"
+    },
+    {
+      "path": "html/data-06.html",
+      "type": "page",
+      "framework": "html",
+      "target": "comparison.html"
     }
   ]
 }

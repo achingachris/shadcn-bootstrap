@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in with SSO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .aside {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 992px) {
+      .aside {
+        padding-top: 0;
+        padding-inline-start: 2rem;
+        border-top: 0;
+        border-inline-start: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="min-vh-100 d-flex align-items-center justify-content-center p-7 md:p-11">
+    <div class="w-100" style="max-width: 58rem">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom pb-3 mb-5">
+        <span class="fw-semibold">Acme</span>
+        <span class="d-inline-flex align-items-center gap-2 fg-3 small">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Enterprise single sign-on
+        </span>
+      </div>
+
+      <div class="row g-6 align-items-start">
+        <div class="col-12 lg:col-7">
+          <div class="d-flex flex-column gap-4">
+            <div>
+              <h1 class="mb-2" style="font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.045em; line-height: 1.02">
+                Sign in with SSO
+              </h1>
+              <p class="fg-3 mb-0">
+                Enter your work email or company domain to route to your identity provider.
+              </p>
+            </div>
+
+            <form>
+              <div class="field-group">
+                <div class="form-field" role="group">
+                  <label class="form-label" for="sso-domain">Work email or company domain</label>
+                  <input class="form-control" id="sso-domain" type="text" autocomplete="email" required value="amina@northwind.com" placeholder="you@company.com">
+                  <p class="form-text">
+                    Try
+                    <button type="button" class="btn btn-link btn-sm p-0 align-baseline">northwind.com</button>,
+                    <button type="button" class="btn btn-link btn-sm p-0 align-baseline">lumen.io</button>,
+                    <button type="button" class="btn btn-link btn-sm p-0 align-baseline">harbor.org</button>.
+                  </p>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 bg-1 p-3" style="border-radius: var(--radius)">
+                  <div class="d-flex align-items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                    <span class="small fw-medium">Northwind Corp</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="badge badge-outline">Okta</span>
+                    <span class="badge theme-secondary">SAML 2.0</span>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-solid theme-primary w-100">
+                  Continue with Okta
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </form>
+
+            <p class="fg-3 small mb-0">
+              Not using SSO? <a href="#">Sign in with email and password</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12 lg:col-5">
+          <aside class="aside">
+            <p class="fg-3 small fw-medium mb-3">Directory support</p>
+            <dl class="d-flex flex-column gap-4 mb-0">
+              <div class="border-top pt-3">
+                <dt class="fw-medium mb-1">SAML 2.0 &amp; OIDC</dt>
+                <dd class="fg-3 small mb-0">Connect Okta, Entra ID, Google Workspace, or OneLogin.</dd>
+              </div>
+              <div class="border-top pt-3">
+                <dt class="fw-medium mb-1">Domain enforcement</dt>
+                <dd class="fg-3 small mb-0">Require SSO for every member on verified company domains.</dd>
+              </div>
+              <div class="border-top pt-3">
+                <dt class="fw-medium mb-1">SCIM provisioning</dt>
+                <dd class="fg-3 small mb-0">Sync roles and deprovision seats automatically from your directory.</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -24,6 +24,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/ai/feedback/page.tsx"
+    },
+    {
+      "path": "html/ai-13.html",
+      "type": "page",
+      "framework": "html",
+      "target": "feedback.html"
     }
   ]
 }

@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/settings/danger/page.tsx"
+    },
+    {
+      "path": "html/settings-21.html",
+      "type": "page",
+      "framework": "html",
+      "target": "settings-danger.html"
     }
   ]
 }

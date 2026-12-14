@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline banner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto d-flex flex-column gap-4" style="max-width: 42rem">
+    <header>
+      <p class="fg-3 small mb-1">Connectivity</p>
+      <h1 class="h2 mb-1" style="letter-spacing: -0.04em">Offline banner</h1>
+      <p class="fg-3 mb-0">Surface lost connectivity, then confirm when the session returns.</p>
+    </header>
+    <div class="alert theme-danger" role="alert">
+      <div class="alert-title d-flex align-items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></svg>
+        You are offline
+      </div>
+      <div class="alert-description">Changes stay on this device until a connection returns. Cached pages remain readable.</div>
+    </div>
+    <div class="border-top pt-4 d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-outline">Simulate offline</button>
+      <button type="button" class="btn btn-solid theme-primary">Reconnect</button>
+      <button type="button" class="btn btn-text">Reset</button>
+    </div>
+    <section class="border rounded-4 p-4">
+      <h2 class="h5 mb-2">Draft brief</h2>
+      <p class="fg-3 small mb-0">Local content stays available while offline so the page does not feel empty.</p>
+    </section>
+  </main>
+</body>
+</html>

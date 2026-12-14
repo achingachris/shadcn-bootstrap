@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Header</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .banner {
+      background:
+        radial-gradient(circle at 100% 0%, oklch(0.55 0.14 250 / 28%), transparent 42%),
+        linear-gradient(180deg, var(--muted), transparent);
+    }
+  </style>
+</head>
+<body>
+  <div class="d-flex min-vh-100 flex-column">
+    <header class="banner border-bottom">
+      <div class="d-flex flex-column align-items-start gap-3 px-7 py-7" style="max-width: 44rem">
+        <span class="badge badge-outline">Spring release</span>
+        <h1 class="h2 mb-0">The spring release is ready</h1>
+        <p class="fg-3 mb-0">A banner is shorter than a hero. It announces the page, then gets out of the way so the catalog can start.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-solid theme-primary gap-2" href="#">See what changed <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a class="btn btn-outline" href="#">Remind me later</a>
+        </div>
+      </div>
+    </header>
+    <main class="d-flex flex-column gap-3 p-7">
+      <h2 class="h4 mb-0">Catalog</h2>
+      <p class="fg-3 mb-0" style="max-width: 36rem">The rest of the page is the thing the banner was introducing.</p>
+      <div class="bg-1 rounded-7" style="min-height: 14rem"></div>
+    </main>
+  </div>
+
+</body>
+</html>

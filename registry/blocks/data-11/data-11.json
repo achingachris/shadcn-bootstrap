@@ -25,6 +25,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/card-list/page.tsx"
+    },
+    {
+      "path": "html/data-11.html",
+      "type": "page",
+      "framework": "html",
+      "target": "card-list.html"
     }
   ]
 }

@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/overlays/side-sheet/page.tsx"
+    },
+    {
+      "path": "html/overlay-05.html",
+      "type": "page",
+      "framework": "html",
+      "target": "overlay.html"
     }
   ]
 }
