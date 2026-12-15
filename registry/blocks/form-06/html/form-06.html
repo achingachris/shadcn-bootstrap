@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create a project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-5" style="max-width: 40rem">
+    <header>
+      <h1 class="h3 mb-1" style="letter-spacing: -0.03em">Create a project</h1>
+      <p class="fg-3 mb-0">Four short steps, then a review.</p>
+    </header>
+    <ol class="stepper stepper-horizontal contains-inline w-100">
+      <li class="stepper-item active" data-state="active" aria-current="step">
+        <span class="stepper-indicator" aria-hidden="true">1</span>
+        <div>
+          <div class="stepper-title">Basics</div>
+          <p class="stepper-description">Name and slug</p>
+        </div>
+      </li>
+      <li class="stepper-item" data-state="inactive">
+        <span class="stepper-indicator" aria-hidden="true">2</span>
+        <div>
+          <div class="stepper-title">Plan</div>
+          <p class="stepper-description">Billing tier</p>
+        </div>
+      </li>
+      <li class="stepper-item" data-state="inactive">
+        <span class="stepper-indicator" aria-hidden="true">3</span>
+        <div>
+          <div class="stepper-title">Details</div>
+          <p class="stepper-description">Short summary</p>
+        </div>
+      </li>
+      <li class="stepper-item" data-state="inactive">
+        <span class="stepper-indicator" aria-hidden="true">4</span>
+        <div>
+          <div class="stepper-title">Review</div>
+          <p class="stepper-description">Confirm</p>
+        </div>
+      </li>
+    </ol>
+    <div class="field-group">
+      <div class="form-field" role="group">
+        <label class="form-label" for="project-name">Project name</label>
+        <input class="form-control" id="project-name">
+      </div>
+      <div class="form-field" role="group">
+        <label class="form-label" for="project-slug">Slug</label>
+        <input class="form-control" id="project-slug" placeholder="my-project">
+        <p class="form-text">Lowercase letters, numbers, and hyphens.</p>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between gap-2">
+      <button type="button" class="btn btn-outline" disabled>Back</button>
+      <button type="button" class="btn btn-solid theme-primary">Continue</button>
+    </div>
+  </main>
+</body>
+</html>

@@ -31,6 +31,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/shell/sidebar/page.module.css"
+    },
+    {
+      "path": "html/app-shell-01.html",
+      "type": "page",
+      "framework": "html",
+      "target": "sidebar.html"
     }
   ]
 }

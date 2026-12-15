@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live polls</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .sb-bar { height: 0.5rem; border-radius: 999px; background: var(--muted); overflow: hidden; }
+    .sb-fill { height: 100%; background: var(--foreground); }
+    @media (prefers-reduced-motion: reduce) { .sb-fill { transition: none; } }
+  </style>
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto" style="max-width: 32rem">
+    <header class="mb-4">
+      <p class="fg-3 small mb-1">Team poll · 100 votes</p>
+      <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Which look should the next block set lean into?</h1>
+    </header>
+    <form class="d-flex flex-column gap-3">
+      <div role="radiogroup" aria-label="Poll options" class="d-flex flex-column gap-2">
+        <label class="border px-3 py-3 d-flex align-items-center gap-3" style="border-radius: var(--radius); cursor: pointer">
+          <input type="radio" class="radio" name="poll" value="swiss"><span class="fw-medium">Swiss / minimal</span>
+        </label>
+        <label class="border px-3 py-3 d-flex align-items-center gap-3" style="border-radius: var(--radius); cursor: pointer">
+          <input type="radio" class="radio" name="poll" value="bento"><span class="fw-medium">Bento cards</span>
+        </label>
+        <label class="border px-3 py-3 d-flex align-items-center gap-3" style="border-radius: var(--radius); cursor: pointer">
+          <input type="radio" class="radio" name="poll" value="editorial"><span class="fw-medium">Editorial type</span>
+        </label>
+        <label class="border px-3 py-3 d-flex align-items-center gap-3" style="border-radius: var(--radius); cursor: pointer">
+          <input type="radio" class="radio" name="poll" value="dense"><span class="fw-medium">Dense dashboard</span>
+        </label>
+      </div>
+      <button class="btn btn-solid theme-primary align-self-start" type="submit">Submit vote</button>
+    </form>
+  </main>
+
+</body>
+</html>

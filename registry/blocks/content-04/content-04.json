@@ -25,6 +25,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/content/tabs/page.tsx"
+    },
+    {
+      "path": "html/content-04.html",
+      "type": "page",
+      "framework": "html",
+      "target": "tabs.html"
     }
   ]
 }

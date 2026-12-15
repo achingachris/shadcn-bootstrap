@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inline alerts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-7 py-9">
+    <div class="mx-auto" style="max-width: 52rem">
+      <p class="fg-3 small mb-2">Settings · Profile</p>
+      <h1 class="h3 mb-6" style="letter-spacing: -0.03em">Account details</h1>
+
+      <div class="row g-5">
+        <div class="col-12 lg:col-7">
+          <form class="d-flex flex-column gap-4 border-top pt-4">
+            <div class="alert theme-danger" role="alert">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+              <div class="alert-title">Username is already taken</div>
+              <div class="alert-description">Try another handle. Display name can stay the same.</div>
+            </div>
+
+            <div class="field-group">
+              <div class="form-field" role="group">
+                <label class="form-label" for="display-name">Display name</label>
+                <input class="form-control" id="display-name" value="Amina Otieno">
+              </div>
+              <div class="form-field" role="group">
+                <label class="form-label" for="username">Username</label>
+                <input class="form-control" id="username" value="amina" aria-invalid="true">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-solid theme-primary align-self-start">Save profile</button>
+          </form>
+        </div>
+        <div class="col-12 lg:col-5">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Billing contact</div>
+              <div class="card-description">Used on invoices and dunning email.</div>
+            </div>
+            <div class="card-body d-flex flex-column gap-3">
+              <div class="alert" role="alert">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <div class="alert-title">Finance owns this address</div>
+                <div class="alert-description">Changing it notifies finance@northwind.co and updates the next invoice PDF.</div>
+              </div>
+              <p class="small mb-0">Current contact: <span class="fw-medium">finance@northwind.co</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

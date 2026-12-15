@@ -22,6 +22,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/passkey/page.tsx"
+    },
+    {
+      "path": "html/auth-05.html",
+      "type": "page",
+      "framework": "html",
+      "target": "auth.html"
     }
   ]
 }

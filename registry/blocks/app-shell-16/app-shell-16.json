@@ -23,6 +23,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/maintenance/page.tsx"
+    },
+    {
+      "path": "html/app-shell-16.html",
+      "type": "page",
+      "framework": "html",
+      "target": "maintenance.html"
     }
   ]
 }

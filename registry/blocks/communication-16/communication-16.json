@@ -33,6 +33,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/communication/profile/page.module.css"
+    },
+    {
+      "path": "html/communication-16.html",
+      "type": "page",
+      "framework": "html",
+      "target": "profile.html"
     }
   ]
 }

@@ -39,7 +39,7 @@ The CSS comes in three layers on top of stock Bootstrap:
 
 Tokens and components sit in Bootstrap 6's `custom` cascade layer, so Bootstrap utilities still win. The bridge's `:root` block is unlayered, because Bootstrap 6 alpha.2 emits its own `:root` tokens unlayered; load shadcn-bootstrap after Bootstrap. The same CSS also works in plain HTML and server templates.
 
-**Status:** early release, `0.0.6` on npm and jsDelivr. <!-- x-release-please-version -->
+**Status:** early release, `0.0.7` on npm and jsDelivr. <!-- x-release-please-version -->
 
 Targets Bootstrap `6.0.0-alpha.2` (pin exact versions; Alpha 2 includes XSS fixes over Alpha 1). Tokens, bridge and all 66 shadcn/ui components are released, each as CSS plus React, Vue and Angular components. See the [docs changelog](https://shadcn-bootstrap.vercel.app/docs/changelog/) for Alpha 2 notes.
 
@@ -61,7 +61,7 @@ Import Bootstrap's CSS first, then shadcn-bootstrap, once at the app root. Boots
 
 Then add components with the CLI (`npx shadcn-bootstrap add button card`, planned) and use them like shadcn/ui. Until the CLI ships, the component files are in the package under `node_modules/shadcn-bootstrap/dist/registry/<name>/` (`react/`, `vue/`, `angular/` and the CSS) to copy by hand. The [docs](https://shadcn-bootstrap.vercel.app/docs/) have a full guide per framework, and every example has React, Vue, Angular and HTML tabs.
 
-**UI Blocks** are whole pages and page sections built from the components, modeled on shadcn/ui's blocks: more than 400 of them, from navbars, login pages and sidebar layouts to dashboards, marketing sections, settings, ecommerce and AI chat screens. They come to React and Next.js first. The package has them under `dist/registry/blocks/<name>/`: the dashboard, login, signup and sidebar blocks since 0.0.5, the rest since 0.0.6. The Footer, a page section for every framework, is listed with them. Browse them on [/docs/blocks/](https://shadcn-bootstrap.vercel.app/docs/blocks/). Vue, Angular and plain HTML versions follow.
+**UI Blocks** are whole pages and page sections built from the components, modeled on shadcn/ui's blocks: more than 400 of them, from navbars, login pages and sidebar layouts to dashboards, marketing sections, settings, ecommerce and AI chat screens. They come to React and Next.js first. The package has them under `dist/registry/blocks/<name>/`: the dashboard, login, signup and sidebar blocks since 0.0.5, the rest since 0.0.6. The Footer, a page section for every framework, is listed with them. Browse them on [/docs/blocks/](https://shadcn-bootstrap.vercel.app/docs/blocks/). Each block also has a plain HTML page that links everything it needs from the CDN: in the HTML tab of its code panel on the docs (with a download), and in the package under `dist/registry/blocks/<name>/html/` from 0.0.7. Vue and Angular versions follow.
 
 **Everything else in Bootstrap 6** comes along, presented the shadcn/ui way. Bootstrap components that shadcn/ui doesn't have (Chip, Close Button, List Group, Floating Label, Password Strength, Stepper, Navbar, Nav Overflow, Scrollspy, Image) are built like the others, in shadcn's style, for every framework, and are in the package since 0.0.5 (Image since 0.0.6). The docs also cover Bootstrap's layout grid, utilities and helpers under shadcn's tokens, each with its Tailwind equivalent, and [/docs/bootstrap/](https://shadcn-bootstrap.vercel.app/docs/bootstrap/) maps every page of Bootstrap's docs to where it's covered.
 
@@ -69,7 +69,7 @@ Then add components with the CLI (`npx shadcn-bootstrap add button card`, planne
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css"> <!-- x-release-please-version -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css"> <!-- x-release-please-version -->
 <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
 ```
 
@@ -81,7 +81,7 @@ Switch base color by loading a theme file after the bundle, or paste a block fro
 
 <!-- x-release-please-start-version -->
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/themes/slate.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/themes/slate.css">
 ```
 <!-- x-release-please-end -->
 

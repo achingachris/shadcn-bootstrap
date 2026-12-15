@@ -1,15 +1,27 @@
 ---
 // One block on /docs/blocks/: a one-line caption with the screen-size, code and
-// full-page icons, then the preview flush against the frame.
+// full-page icons, then the preview flush against the frame. Code panel shows
+// React / Next.js, plain HTML when built, and an AI prompt to implement the block.
 import CodeBlock from "./CodeBlock.astro";
+import FrameworkTabs from "./FrameworkTabs.astro";
 import Terminal from "./Terminal.astro";
+import { AI_PROVIDERS, blockPrompt } from "../lib/ai";
+import { CLI_VERSION, VERSION } from "../lib/build-info";
 import { addBlockOutput } from "../lib/cli-output";
 import { blockFiles, type Block } from "../lib/blocks";
+import { getManifest, hasCss, versionAtMost } from "../lib/catalog";
+import { REPO } from "../lib/skills";
 
 interface Props { block: Block }
 const { block } = Astro.props;
 const { name, manifest } = block;
-const files = blockFiles(block, "react");
+const reactFiles = blockFiles(block, "react");
+// HTML pages pin shadcn-bootstrap on the CDN; show the published version once it is at least that pin.
+const pinCurrent = (source: string) =>
+  source.replace(/shadcn-bootstrap@(\d+\.\d+\.\d+)/g, (pin, v) => (versionAtMost(v, VERSION) ? `shadcn-bootstrap@${VERSION}` : pin));
+const htmlFiles = blockFiles(block, "html").map((f) => ({ ...f, source: pinCurrent(f.source) }));
+const hasHtml = block.frameworks.html === "built" && htmlFiles.length > 0;
+const htmlPage = htmlFiles.find((f) => f.type === "page") ?? htmlFiles[0];
 const height = manifest.meta?.iframeHeight ?? "800px";
 const widths = [
   { value: "100%", landscape: "", label: "Desktop", icon: "monitor" },
@@ -21,6 +33,44 @@ const icon = {
   tablet: `<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M12 18h.01"/>`,
   phone: `<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>`,
 };
+
+const depsOf = (comp: string, seen: string[] = []): string[] => {
+  for (const dep of getManifest(comp)?.registryDependencies ?? []) {
+    if (seen.includes(dep)) continue;
+    depsOf(dep, seen);
+    seen.push(dep);
+  }
+  return seen;
+};
+// Block manifests list direct deps; expand transitively like components do.
+const allDeps = (() => {
+  const seen: string[] = [];
+  for (const d of manifest.registryDependencies) {
+    depsOf(d, seen);
+    if (!seen.includes(d)) seen.push(d);
+  }
+  return seen;
+})();
+const cssFiles = allDeps.filter(hasCss);
+const usesJs = allDeps.some((n) => getManifest(n)?.bootstrap.js);
+const blockUrl = new URL(`/docs/blocks/${block.category}/#${name}`, Astro.site).href;
+const aiPrompt = blockPrompt({
+  name,
+  title: manifest.title,
+  description: manifest.description,
+  url: blockUrl,
+  installUrl: new URL("/docs/installation/", Astro.site).href,
+  blocksUrl: new URL("/docs/blocks/", Astro.site).href,
+  release: block.release,
+  deps: allDeps,
+  cssFiles,
+  npmDependencies: manifest.dependencies,
+  reactFiles: reactFiles.map((f) => f.install),
+  htmlFile: htmlPage?.install,
+  usesJs: Boolean(usesJs),
+  cliVersion: CLI_VERSION,
+  repo: REPO,
+});
 ---
 <section class="block-viewer" id={name} data-block-viewer>
   <div class="block-viewer-bar">
@@ -58,11 +108,38 @@ const icon = {
   </div>
 
   <div class="block-viewer-code" data-block-panel="code" hidden>
-    <Terminal title="React / Next.js project" command={`npx shadcn-bootstrap add ${name}`} output={addBlockOutput(manifest)} planned />
-    <ul class="block-viewer-files" aria-label="Files">
-      {files.map((f) => <li><code>{f.install}</code></li>)}
-    </ul>
-    {files.map((f) => <CodeBlock code={f.source} lang={f.lang} label={f.install} />)}
+    <FrameworkTabs label={`${name} code`}>
+      <div slot="react" class="block-viewer-framework">
+        <Terminal title="React / Next.js project" command={`npx shadcn-bootstrap add ${name}`} output={addBlockOutput(manifest, "react")} planned />
+        <ul class="block-viewer-files" aria-label="Files">
+          {reactFiles.map((f) => <li><code>{f.install}</code></li>)}
+        </ul>
+        {reactFiles.map((f) => <CodeBlock code={f.source} lang={f.lang} label={f.install} />)}
+      </div>
+      {hasHtml && (
+        <div slot="html" class="block-viewer-framework">
+          <Terminal title="Plain HTML project" command={`npx shadcn-bootstrap add ${name}`} output={addBlockOutput(manifest, "html")} planned />
+          <div class="block-viewer-html-actions">
+            <ul class="block-viewer-files" aria-label="Files">
+              {htmlFiles.map((f) => <li><code>{f.install}</code></li>)}
+            </ul>
+            {htmlPage && (
+              <button type="button" class="btn btn-outline btn-sm" data-block-download={`${name}.html`}>Download {name}.html</button>
+            )}
+          </div>
+          {htmlFiles.map((f) => <CodeBlock code={f.source} lang="html" label={f.install} />)}
+        </div>
+      )}
+      <div slot="ai" class="block-viewer-framework">
+        <p class="docs-ai-note">Paste this into your coding agent (Claude Code, Cursor, GitHub Copilot, Codex…) or open it in an assistant. It covers React / Next.js and plain HTML.</p>
+        <CodeBlock code={aiPrompt} lang="md" label="Prompt" class="docs-code-wrap" />
+        <div class="docs-ai-open">
+          {AI_PROVIDERS.filter((ai) => !ai.copiesPrompt).map((ai) => (
+            <a class="btn btn-outline btn-sm" href={ai.href(aiPrompt)} target="_blank" rel="noopener">Open in {ai.name}</a>
+          ))}
+        </div>
+      </div>
+    </FrameworkTabs>
   </div>
   </div>
 </section>

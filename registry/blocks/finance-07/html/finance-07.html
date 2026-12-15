@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payouts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-5" style="max-width: 56rem">
+    <header>
+      <p class="fg-3 small mb-1">Seller</p>
+      <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Payouts</h1>
+    </header>
+
+    <div class="row g-4">
+      <div class="col-12 md:col-5">
+        <div class="card h-100">
+          <div class="card-header">
+            <div class="card-title d-flex align-items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>Available</div>
+            <div class="card-description">Ready to send to Harbor Bank ···4412</div>
+          </div>
+          <div class="card-body d-flex flex-column gap-3">
+            <p class="mb-0 fw-semibold" style="font-size: 2rem; letter-spacing: -0.04em; font-variant-numeric: tabular-nums">$2,480.00</p>
+            <button type="button" class="btn btn-solid theme-primary">Pay out now</button>
+            <p class="fg-3 small mb-0">Instant payouts take about one business day.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 md:col-7">
+        <div class="card h-100">
+          <div class="card-header">
+            <div class="card-title d-flex align-items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg>Schedule</div>
+            <div class="card-description">Automatic transfers keep your balance low.</div>
+          </div>
+          <div class="card-body d-flex flex-column gap-4">
+            <div class="d-flex align-items-center justify-content-between gap-3">
+              <div>
+                <label for="auto-payout" class="mb-0 fw-medium">Automatic payouts</label>
+                <p class="fg-3 small mb-0">Send on a fixed cadence</p>
+              </div>
+              <div class="switch"><input type="checkbox" role="switch" id="auto-payout" checked></div>
+            </div>
+            <div>
+              <label for="payout-cadence" class="form-label mb-2">Cadence</label>
+              <select class="form-control" id="payout-cadence">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly" selected>Monthly on the 1st</option>
+              </select>
+            </div>
+            <p class="fg-3 small mb-0">Next run: Tue, Apr 1</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section aria-labelledby="payout-history">
+      <h2 id="payout-history" class="h5 mb-3">History</h2>
+      <div class="border rounded-3 overflow-hidden">
+        <div class="table-container">
+          <table class="table mb-0">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Reference</th>
+                <th>Status</th>
+                <th class="text-end">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mar 1</td>
+                <td class="font-monospace small">po-19</td>
+                <td><span class="badge badge-outline">Paid</span></td>
+                <td class="text-end" style="font-variant-numeric: tabular-nums">$1,840.50</td>
+              </tr>
+              <tr>
+                <td>Feb 1</td>
+                <td class="font-monospace small">po-18</td>
+                <td><span class="badge badge-outline">Paid</span></td>
+                <td class="text-end" style="font-variant-numeric: tabular-nums">$1,620.00</td>
+              </tr>
+              <tr>
+                <td>Jan 1</td>
+                <td class="font-monospace small">po-17</td>
+                <td><span class="badge badge-outline">Paid</span></td>
+                <td class="text-end" style="font-variant-numeric: tabular-nums">$2,104.25</td>
+              </tr>
+              <tr>
+                <td>Dec 1</td>
+                <td class="font-monospace small">po-16</td>
+                <td><span class="badge theme-danger">Failed</span></td>
+                <td class="text-end" style="font-variant-numeric: tabular-nums">$980.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

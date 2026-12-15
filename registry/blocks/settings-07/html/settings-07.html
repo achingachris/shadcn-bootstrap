@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subscription settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto d-flex flex-column gap-5" style="max-width: 58rem">
+    <header class="border-bottom pb-4">
+      <p class="fg-3 small mb-1">Settings</p>
+      <h1 class="h2 mb-1" style="letter-spacing: -0.04em">Subscription</h1>
+      <p class="fg-3 mb-0">Change your plan or cancel at the end of the billing period.</p>
+    </header>
+    <div class="alert" role="alert">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+      <div class="alert-title">Current plan: Team</div>
+      <div class="alert-description">Renews Apr 1, 2026 · $79 / month · 14 of 25 seats used.</div>
+    </div>
+    <div class="row g-3">
+      <div class="col-12 md:col-4">
+        <article class="border h-100 p-4 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+          <div>
+            <h2 class="h5 mb-1">Starter</h2>
+            <p class="fg-3 small mb-0">For small teams getting started.</p>
+          </div>
+          <p class="mb-0"><span class="h3" style="letter-spacing: -0.03em">$29</span><span class="fg-3 small"> / month</span></p>
+          <ul class="list-unstyled small mb-0 d-flex flex-column gap-1 flex-grow-1">
+            <li>5 seats</li>
+            <li>10 GB storage</li>
+            <li>Email support</li>
+          </ul>
+          <button type="button" class="btn btn-solid theme-primary">Switch to Starter</button>
+        </article>
+      </div>
+      <div class="col-12 md:col-4">
+        <article class="border border-2 h-100 p-4 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <div>
+              <h2 class="h5 mb-1">Team</h2>
+              <p class="fg-3 small mb-0">Collaboration tools for growing orgs.</p>
+            </div>
+            <span class="badge">Current</span>
+          </div>
+          <p class="mb-0"><span class="h3" style="letter-spacing: -0.03em">$79</span><span class="fg-3 small"> / month</span></p>
+          <ul class="list-unstyled small mb-0 d-flex flex-column gap-1 flex-grow-1">
+            <li>25 seats</li>
+            <li>100 GB storage</li>
+            <li>Priority support</li>
+            <li>SSO</li>
+          </ul>
+          <button type="button" class="btn btn-outline" disabled>Selected</button>
+        </article>
+      </div>
+      <div class="col-12 md:col-4">
+        <article class="border h-100 p-4 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+          <div>
+            <h2 class="h5 mb-1">Business</h2>
+            <p class="fg-3 small mb-0">Controls and limits for larger workspaces.</p>
+          </div>
+          <p class="mb-0"><span class="h3" style="letter-spacing: -0.03em">$199</span><span class="fg-3 small"> / month</span></p>
+          <ul class="list-unstyled small mb-0 d-flex flex-column gap-1 flex-grow-1">
+            <li>Unlimited seats</li>
+            <li>1 TB storage</li>
+            <li>Dedicated CSM</li>
+            <li>Audit log</li>
+          </ul>
+          <button type="button" class="btn btn-solid theme-primary">Switch to Business</button>
+        </article>
+      </div>
+    </div>
+    <div class="border-top pt-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div>
+        <p class="fw-medium mb-1">Cancel subscription</p>
+        <p class="fg-3 small mb-0">Access continues until the period ends. Exports stay available for 30 days.</p>
+      </div>
+      <button type="button" class="btn btn-solid theme-danger" data-bs-toggle="dialog" data-bs-target="#cancel-plan" aria-haspopup="dialog" aria-controls="cancel-plan">Cancel plan</button>
+      <dialog class="dialog" id="cancel-plan" aria-labelledby="cancel-plan-title" aria-describedby="cancel-plan-description">
+        <div class="dialog-header">
+          <h2 class="dialog-title" id="cancel-plan-title">Cancel Team plan?</h2>
+          <p class="dialog-description" id="cancel-plan-description">Your workspace keeps Team features through Apr 1, 2026. After that it moves to a read-only Starter view.</p>
+        </div>
+        <div class="dialog-footer">
+          <button type="button" class="btn btn-outline" data-bs-dismiss="dialog">Keep plan</button>
+          <button type="button" class="btn btn-solid theme-danger" data-bs-dismiss="dialog">Confirm cancellation</button>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </dialog>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

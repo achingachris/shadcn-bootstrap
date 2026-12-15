@@ -24,6 +24,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/version-history/page.tsx"
+    },
+    {
+      "path": "html/data-24.html",
+      "type": "page",
+      "framework": "html",
+      "target": "version-history.html"
     }
   ]
 }

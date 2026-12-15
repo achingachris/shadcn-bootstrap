@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Webhooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto d-flex flex-column gap-5" style="max-width: 48rem">
+    <header class="border-bottom pb-4">
+      <p class="fg-3 small mb-1">Settings</p>
+      <h1 class="h2 mb-1" style="letter-spacing: -0.04em">Webhooks</h1>
+      <p class="fg-3 mb-0">Endpoint URL, subscribed events, and recent delivery attempts.</p>
+    </header>
+    <section class="d-flex flex-column gap-4">
+      <div class="form-field" role="group">
+        <label class="form-label" for="hook-url">Endpoint URL</label>
+        <input class="form-control font-monospace" id="hook-url" type="url" value="https://hooks.northwind.com/sb">
+      </div>
+      <div>
+        <p class="fw-medium small mb-3">Events</p>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+          <li class="d-flex align-items-center gap-3"><input class="check" type="checkbox" id="evt-member.invited" checked><label for="evt-member.invited" class="font-monospace small mb-0">member.invited</label></li>
+          <li class="d-flex align-items-center gap-3"><input class="check" type="checkbox" id="evt-member.removed"><label for="evt-member.removed" class="font-monospace small mb-0">member.removed</label></li>
+          <li class="d-flex align-items-center gap-3"><input class="check" type="checkbox" id="evt-invoice.paid" checked><label for="evt-invoice.paid" class="font-monospace small mb-0">invoice.paid</label></li>
+          <li class="d-flex align-items-center gap-3"><input class="check" type="checkbox" id="evt-invoice.failed" checked><label for="evt-invoice.failed" class="font-monospace small mb-0">invoice.failed</label></li>
+          <li class="d-flex align-items-center gap-3"><input class="check" type="checkbox" id="evt-flag.updated"><label for="evt-flag.updated" class="font-monospace small mb-0">flag.updated</label></li>
+        </ul>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="btn btn-solid theme-primary">Save endpoint</button>
+        <button type="button" class="btn btn-outline">Send test event</button>
+      </div>
+    </section>
+    <section class="d-flex flex-column gap-3">
+      <h2 class="h4 mb-0">Delivery log</h2>
+      <div class="border" style="border-radius: var(--radius)">
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Status</th>
+                <th>Time</th>
+                <th class="text-end">Latency</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-monospace small">invoice.paid</td>
+                <td><span class="badge badge-outline">200</span></td>
+                <td class="small fg-3">Mar 18, 14:02</td>
+                <td class="text-end small font-monospace">182 ms</td>
+              </tr>
+              <tr>
+                <td class="font-monospace small">member.invited</td>
+                <td><span class="badge badge-outline">200</span></td>
+                <td class="small fg-3">Mar 18, 11:40</td>
+                <td class="text-end small font-monospace">96 ms</td>
+              </tr>
+              <tr>
+                <td class="font-monospace small">flag.updated</td>
+                <td><span class="badge theme-danger">500</span></td>
+                <td class="small fg-3">Mar 17, 22:11</td>
+                <td class="text-end small font-monospace">2.1 s</td>
+              </tr>
+              <tr>
+                <td class="font-monospace small">invoice.failed</td>
+                <td><span class="badge badge-outline">200</span></td>
+                <td class="small fg-3">Mar 17, 09:04</td>
+                <td class="text-end small font-monospace">140 ms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

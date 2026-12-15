@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 d-flex flex-column justify-content-between p-7 md:p-11">
+    <header class="d-flex flex-column gap-3 mx-auto w-100" style="max-width: 56rem">
+      <div class="d-flex align-items-center justify-content-between gap-3">
+        <span class="fw-semibold">Acme</span>
+        <div class="d-flex align-items-center gap-3">
+          <span class="fg-3 small" style="font-variant-numeric: tabular-nums">01 / 04</span>
+          <button type="button" class="btn btn-text btn-sm">Skip tour</button>
+        </div>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Onboarding tour progress" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar" style="width: 25%"></div>
+      </div>
+    </header>
+
+    <section class="mx-auto w-100 my-5" style="max-width: 56rem">
+      <div class="row g-6 align-items-center">
+        <div class="col-12 lg:col-6">
+          <div class="bg-1 border p-6 md:p-7 d-flex flex-column justify-content-between" style="min-height: 19rem; border-radius: calc(var(--radius) + 6px)">
+            <div class="d-flex align-items-center justify-content-between">
+              <span class="d-inline-flex align-items-center justify-content-center border bg-body" style="width: 2.75rem; height: 2.75rem; border-radius: var(--radius)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+              </span>
+              <span class="fg-3 small font-monospace">01</span>
+            </div>
+            <div class="border-top pt-4">
+              <p class="fw-semibold mb-1" style="font-size: 1.5rem; letter-spacing: -0.03em">1 brief per project</p>
+              <p class="fg-3 small mb-0">No required fields to open a draft.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 lg:col-6">
+          <div class="d-flex flex-column gap-3">
+            <p class="fg-3 small mb-0">Drafts</p>
+            <h1 class="mb-0" style="font-size: clamp(1.85rem, 3.5vw, 2.75rem); letter-spacing: -0.04em; line-height: 1.04">
+              Start with a plain note, not a ticket maze.
+            </h1>
+            <p class="fg-3 mb-0" style="font-size: 1.0625rem; line-height: 1.55">
+              Every project begins as one shared brief. Anyone on the team can read the context without hunting through chat.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mx-auto w-100 border-top pt-4 d-flex flex-wrap align-items-center justify-content-between gap-3" style="max-width: 56rem">
+      <button type="button" class="btn btn-outline" disabled>
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Back
+      </button>
+
+      <div class="d-flex align-items-center gap-2" role="group" aria-label="Tour slides">
+        <button type="button" aria-label="Slide 1: Drafts" aria-current="step" style="width: 1.75rem; height: 0.5rem; padding: 0; border: 0; border-radius: 999px; background: var(--foreground); cursor: pointer"></button>
+        <button type="button" aria-label="Slide 2: Reviews" style="width: 0.5rem; height: 0.5rem; padding: 0; border: 0; border-radius: 999px; background: var(--border); cursor: pointer"></button>
+        <button type="button" aria-label="Slide 3: Friday note" style="width: 0.5rem; height: 0.5rem; padding: 0; border: 0; border-radius: 999px; background: var(--border); cursor: pointer"></button>
+        <button type="button" aria-label="Slide 4: Guests" style="width: 0.5rem; height: 0.5rem; padding: 0; border: 0; border-radius: 999px; background: var(--border); cursor: pointer"></button>
+      </div>
+
+      <button type="button" class="btn btn-solid theme-primary">
+        Next
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </footer>
+  </main>
+</body>
+</html>

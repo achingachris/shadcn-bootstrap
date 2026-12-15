@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/overlays/fullscreen-dialog/page.module.css"
+    },
+    {
+      "path": "html/overlay-04.html",
+      "type": "page",
+      "framework": "html",
+      "target": "overlay.html"
     }
   ]
 }

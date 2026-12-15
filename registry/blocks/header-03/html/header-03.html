@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Header</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-height: 100vh;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero::after {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background: linear-gradient(to top, oklch(0.15 0.02 270 / 94%) 0%, oklch(0.15 0.02 270 / 78%) 42%, oklch(0.15 0.02 270 / 18%) 100%);
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <img class="img-fluid" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="">
+    <div class="d-flex flex-column align-items-start gap-4 p-7" style="max-width: 40rem">
+      <p class="mb-0 small" style="color: rgb(255 255 255 / 75%)">Field notes, issue 12</p>
+      <h1 class="mb-0" style="color: white; font-size: clamp(2.5rem, 6vw, 4.25rem); letter-spacing: -0.04em; line-height: 1.02; font-weight: 600">A photograph, and the words on top of it</h1>
+      <p class="mb-0" style="color: rgb(255 255 255 / 82%); max-width: 32rem; font-size: 1.0625rem; line-height: 1.6">Swap the image for your own. The type stays at the bottom, over a gradient, so it reads on a light or a dark picture.</p>
+      <a class="btn btn-solid theme-primary btn-lg gap-2" href="#">Read the story <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+  </section>
+
+</body>
+</html>

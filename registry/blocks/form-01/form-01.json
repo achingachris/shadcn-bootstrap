@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/account/password/page.tsx"
+    },
+    {
+      "path": "html/form-01.html",
+      "type": "page",
+      "framework": "html",
+      "target": "password.html"
     }
   ]
 }

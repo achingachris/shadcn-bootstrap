@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choose a plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 d-flex align-items-center justify-content-center p-7 md:p-11">
+    <div class="w-100 d-flex flex-column gap-5" style="max-width: 62rem">
+      <header class="d-flex flex-wrap align-items-end justify-content-between gap-4 border-bottom pb-4">
+        <div>
+          <p class="fg-3 small mb-1">Step 3 of 3 · Plan</p>
+          <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Choose how Northwind starts</h1>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span id="onboarding-billing-toggle" class="small">Bill yearly (2 months free)</span>
+          <div class="switch">
+            <input type="checkbox" role="switch" aria-labelledby="onboarding-billing-toggle" checked>
+          </div>
+        </div>
+      </header>
+
+      <div role="radiogroup" aria-label="Workspace plan">
+        <div class="row g-4">
+          <div class="col-12 lg:col-4">
+            <button type="button" role="radio" aria-checked="false" class="w-100 h-100 text-start p-5 d-flex flex-column gap-4" style="background: var(--background); color: var(--foreground); border: 1px solid var(--border); border-radius: calc(var(--radius) + 6px); cursor: pointer">
+              <div class="d-flex align-items-center justify-content-between gap-2 w-100">
+                <span class="fw-semibold">Starter</span>
+              </div>
+              <div>
+                <p class="mb-1">
+                  <span class="fw-semibold" style="font-size: 2.25rem; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums">$0</span>
+                </p>
+                <p class="small mb-0" style="opacity: 0.72">Free forever</p>
+              </div>
+              <p class="small mb-0" style="opacity: 0.8">For solo work or testing a first project.</p>
+              <ul class="list-unstyled d-flex flex-column gap-2 mb-0 small mt-auto">
+                <li class="d-flex align-items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Up to 3 members</span>
+                </li>
+                <li class="d-flex align-items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>2 active projects</span>
+                </li>
+                <li class="d-flex align-items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Weekly summary email</span>
+                </li>
+              </ul>
+            </button>
+          </div>
+
+          <div class="col-12 lg:col-4">
+            <button type="button" role="radio" aria-checked="true" class="w-100 h-100 text-start p-5 d-flex flex-column gap-4" style="background: var(--foreground); color: var(--background); border: 1px solid var(--foreground); border-radius: calc(var(--radius) + 6px); cursor: pointer">
+              <div class="d-flex align-items-center justify-content-between gap-2 w-100">
+                <span class="fw-semibold">Team</span>
+                <span class="badge badge-outline" style="background: var(--background); color: var(--foreground); border-color: var(--background)">Most popular</span>
+              </div>
+              <div>
+                <p class="mb-1">
+                  <span class="text-decoration-line-through me-2 small" style="opacity: 0.6; font-variant-numeric: tabular-nums">$144</span>
+                  <span class="fw-semibold" style="font-size: 2.25rem; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums">$120</span>
+                </p>
+                <p class="small mb-0" style="opacity: 0.72">per seat, per year</p>
+              </div>
+              <p class="small mb-0" style="opacity: 0.8">For product and engineering teams shipping weekly.</p>
+              <ul class="list-unstyled d-flex flex-column gap-2 mb-0 small mt-auto">
+                <li class="d-flex align-items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Unlimited projects</span>
+                </li>
+                <li class="d-flex align-items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Guest review links</span>
+                </li>
+                <li class="d-flex align-items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>SSO &amp; passkey policy</span>
+                </li>
+                <li class="d-flex align-items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Audit log (1 year)</span>
+                </li>
+              </ul>
+            </button>
+          </div>
+
+          <div class="col-12 lg:col-4">
+            <button type="button" role="radio" aria-checked="false" class="w-100 h-100 text-start p-5 d-flex flex-column gap-4" style="background: var(--background); color: var(--foreground); border: 1px solid var(--border); border-radius: calc(var(--radius) + 6px); cursor: pointer">
+              <div class="d-flex align-items-center justify-content-between gap-2 w-100">
+                <span class="fw-semibold">Company</span>
+              </div>
+              <div>
+                <p class="mb-1">
+                  <span class="text-decoration-line-through me-2 small" style="opacity: 0.6; font-variant-numeric: tabular-nums">$348</span>
+                  <span class="fw-semibold" style="font-size: 2.25rem; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums">$290</span>
+                </p>
+                <p class="small mb-0" style="opacity: 0.72">per seat, per year</p>
+              </div>
+              <p class="small mb-0" style="opacity: 0.8">For multiple teams with residency and compliance needs.</p>
+              <ul class="list-unstyled d-flex flex-column gap-2 mb-0 small mt-auto">
+                <li class="d-flex align-items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Data residency choice</span>
+                </li>
+                <li class="d-flex align-items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>SCIM provisioning</span>
+                </li>
+                <li class="d-flex align-items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Dedicated support</span>
+                </li>
+                <li class="d-flex align-items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Custom invoicing</span>
+                </li>
+              </ul>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="border-top pt-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <p class="fg-3 small mb-0">
+          Selected: <strong class="fg-body">Team</strong> · $120 per seat per year after 14-day trial
+        </p>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="btn btn-text">Start on Free</button>
+          <button type="button" class="btn btn-solid theme-primary">
+            Start 14-day Team trial
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -31,6 +31,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/overlays/lightbox/page.module.css"
+    },
+    {
+      "path": "html/overlay-23.html",
+      "type": "page",
+      "framework": "html",
+      "target": "overlay.html"
     }
   ]
 }

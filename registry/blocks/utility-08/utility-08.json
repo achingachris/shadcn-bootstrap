@@ -31,6 +31,12 @@
       "type": "file",
       "target": "app/utility/support-widget/page.module.css",
       "framework": "react"
+    },
+    {
+      "path": "html/utility-08.html",
+      "type": "page",
+      "framework": "html",
+      "target": "support-widget.html"
     }
   ]
 }

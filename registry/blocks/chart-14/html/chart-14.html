@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spend by category</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .tree {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 1.4fr 1fr 0.8fr;
+      gap: 0.35rem;
+      min-height: 18rem;
+    }
+
+    .cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 0.15rem;
+      padding: 0.75rem;
+      border-radius: var(--bs-border-radius, 0.5rem);
+      color: light-dark(oklch(0.145 0 0), oklch(0.145 0 0));
+      min-height: 4rem;
+    }
+
+    .cell:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    .name {
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    .value {
+      font-size: 0.75rem;
+      opacity: 0.9;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .a {
+      color: light-dark(oklch(0.145 0 0), oklch(1 0 0));
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      background: var(--chart-1);
+    }
+
+    .b {
+      color: light-dark(oklch(0.145 0 0), oklch(0.145 0 0));
+      grid-column: 2 / span 2;
+      grid-row: 1;
+      background: var(--chart-2);
+    }
+
+    .c {
+      color: light-dark(oklch(1 0 0), oklch(0.145 0 0));
+      grid-column: 2;
+      grid-row: 2;
+      background: var(--chart-3);
+    }
+
+    .d {
+      color: light-dark(oklch(0.145 0 0), oklch(1 0 0));
+      grid-column: 3;
+      grid-row: 2;
+      background: var(--chart-4);
+    }
+
+    .e {
+      color: light-dark(oklch(0.145 0 0), oklch(0.145 0 0));
+      grid-column: 1 / span 3;
+      grid-row: 3;
+      background: var(--chart-5);
+    }
+  </style>
+</head>
+<body>
+
+  <section class="px-7 py-11">
+    <div class="row">
+      <div class="col-12 lg:col-10" style="margin-inline: auto">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Spend by category</div>
+            <div class="card-description">Operating budget for the current quarter</div>
+          </div>
+          <div class="card-body">
+            <div class="tree" role="list" aria-label="Treemap of spend by category">
+              <div class="cell a" role="listitem" tabindex="0" aria-label="Engineering: $420k, 38%">
+                <span class="name">Engineering</span>
+                <span class="value">$420k · 38%</span>
+              </div>
+              <div class="cell b" role="listitem" tabindex="0" aria-label="Marketing: $210k, 19%">
+                <span class="name">Marketing</span>
+                <span class="value">$210k · 19%</span>
+              </div>
+              <div class="cell c" role="listitem" tabindex="0" aria-label="Sales: $165k, 15%">
+                <span class="name">Sales</span>
+                <span class="value">$165k · 15%</span>
+              </div>
+              <div class="cell d" role="listitem" tabindex="0" aria-label="Support: $120k, 11%">
+                <span class="name">Support</span>
+                <span class="value">$120k · 11%</span>
+              </div>
+              <div class="cell e" role="listitem" tabindex="0" aria-label="Operations: $185k, 17%">
+                <span class="name">Operations</span>
+                <span class="value">$185k · 17%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

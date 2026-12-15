@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Top nav shell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <div class="min-vh-100 d-flex flex-column bg-body">
+    <header class="border-bottom px-4 md:px-7 py-3">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="fw-semibold">Acme</span>
+          <span class="fg-3">/</span>
+          <span class="small fw-medium">northwind-web</span>
+          <span class="badge badge-outline">Production</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <div class="d-none sm:d-flex align-items-center gap-2 border px-2" style="border-radius: var(--radius)">
+            <svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            <input class="form-control border-0 shadow-none form-control-sm" aria-label="Search deployments" placeholder="Jump to..." style="width: 11rem">
+          </div>
+          <button type="button" class="btn btn-text btn-icon" aria-label="Notifications"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg></button>
+          <span class="avatar avatar-sm"><span class="avatar-fallback">AO</span></span>
+        </div>
+      </div>
+      <nav aria-label="Project sections" class="d-flex flex-wrap gap-1 mt-3">
+        <button type="button" class="btn btn-text btn-sm" style="border-bottom: 2px solid transparent; border-radius: 0">Overview</button>
+        <button type="button" class="btn btn-text btn-sm" aria-current="page" style="border-bottom: 2px solid var(--foreground); border-radius: 0; font-weight: 600">Deployments</button>
+        <button type="button" class="btn btn-text btn-sm" style="border-bottom: 2px solid transparent; border-radius: 0">Analytics</button>
+        <button type="button" class="btn btn-text btn-sm" style="border-bottom: 2px solid transparent; border-radius: 0">Logs</button>
+        <button type="button" class="btn btn-text btn-sm" style="border-bottom: 2px solid transparent; border-radius: 0">Settings</button>
+      </nav>
+    </header>
+    <main class="px-4 md:px-7 py-6 flex-grow-1 mx-auto w-100" style="max-width: 70rem">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-5">
+        <div>
+          <p class="fg-3 small mb-1">northwind-web</p>
+          <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Deployments</h1>
+        </div>
+        <button type="button" class="btn btn-solid theme-primary btn-sm"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Trigger deploy</button>
+      </div>
+      <div class="row g-4 mb-5">
+        <div class="col-12 md:col-4"><div class="border-top pt-3"><p class="fg-3 small mb-1">Success rate</p><p class="h3 mb-1" style="font-variant-numeric: tabular-nums; letter-spacing: -0.04em">99.4%</p><p class="fg-3 small mb-0">Last 30 days</p></div></div>
+        <div class="col-12 md:col-4"><div class="border-top pt-3"><p class="fg-3 small mb-1">Median build</p><p class="h3 mb-1" style="font-variant-numeric: tabular-nums; letter-spacing: -0.04em">41s</p><p class="fg-3 small mb-0">Down 6s this week</p></div></div>
+        <div class="col-12 md:col-4"><div class="border-top pt-3"><p class="fg-3 small mb-1">Active previews</p><p class="h3 mb-1" style="font-variant-numeric: tabular-nums; letter-spacing: -0.04em">08</p><p class="fg-3 small mb-0">3 awaiting review</p></div></div>
+      </div>
+      <ul class="list-unstyled mb-0">
+        <li class="border-top py-3 d-flex flex-wrap align-items-center justify-content-between gap-3"><div><p class="mb-0 fw-medium">feat(billing): annual invoice export</p><p class="fg-3 small mb-0 font-monospace">dpl_84a1 · main</p></div><div class="d-flex align-items-center gap-3"><span class="badge">Ready</span><span class="fg-3 small font-monospace">42s</span></div></li>
+        <li class="border-top py-3 d-flex flex-wrap align-items-center justify-content-between gap-3"><div><p class="mb-0 fw-medium">fix(auth): extend passkey timeout</p><p class="fg-3 small mb-0 font-monospace">dpl_84a0 · feat/guests</p></div><div class="d-flex align-items-center gap-3"><span class="badge theme-secondary">Building</span><span class="fg-3 small font-monospace">19s</span></div></li>
+        <li class="border-top py-3 d-flex flex-wrap align-items-center justify-content-between gap-3"><div><p class="mb-0 fw-medium">chore(docs): update API rate table</p><p class="fg-3 small mb-0 font-monospace">dpl_849f · main</p></div><div class="d-flex align-items-center gap-3"><span class="badge">Ready</span><span class="fg-3 small font-monospace">38s</span></div></li>
+      </ul>
+    </main>
+  </div>
+</body>
+</html>

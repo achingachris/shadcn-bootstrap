@@ -23,6 +23,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/offline/page.tsx"
+    },
+    {
+      "path": "html/app-shell-17.html",
+      "type": "page",
+      "framework": "html",
+      "target": "offline.html"
     }
   ]
 }

@@ -61,7 +61,7 @@ export default function Page() {
                 </div>
               </Col>
               <Col span={12} md={6}>
-                <p className="fs-5 mb-3" style={{ fontVariantNumeric: "tabular-nums" }}>
+                <p className="fs-lg mb-3" style={{ fontVariantNumeric: "tabular-nums" }}>
                   $110
                 </p>
                 <Label className="mb-2 d-block">Size</Label>

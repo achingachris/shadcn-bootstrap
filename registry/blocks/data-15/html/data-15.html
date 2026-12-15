@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity feed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 46rem">
+    <header class="border-bottom pb-3">
+      <p class="fg-3 small mb-1">PR #482 · Token bridge</p>
+      <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Activity feed</h1>
+    </header>
+    <ol class="list-unstyled mb-0 d-flex flex-column gap-4">
+      <li class="d-flex gap-3">
+        <span class="avatar"><span class="avatar-fallback">AO</span></span>
+        <div class="flex-fill border p-3" style="border-radius: var(--radius)">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1 small">
+            <span class="fw-medium">Amara Osei</span>
+            <span class="fg-3">12m ago</span>
+          </div>
+          <p class="small mb-0" style="line-height: 1.55">Verified contrast on both light and dark themes. Ready to merge after CI passes.</p>
+        </div>
+      </li>
+      <li class="d-flex gap-3">
+        <span class="avatar"><span class="avatar-fallback">NK</span></span>
+        <div class="flex-fill border p-3" style="border-radius: var(--radius)">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1 small">
+            <span class="fw-medium">Noah Kim</span>
+            <span class="fg-3">5m ago</span>
+          </div>
+          <p class="small mb-0" style="line-height: 1.55">Trimmed 2px off the compact table row height so 12 rows fit without scrolling on 1440px.</p>
+        </div>
+      </li>
+    </ol>
+    <form class="border-top pt-4 d-flex flex-column gap-2">
+      <textarea class="form-control" rows="3" placeholder="Add a comment to this review..." aria-label="Add a comment"></textarea>
+      <div class="d-flex justify-content-end">
+        <button type="submit" class="btn btn-solid theme-primary btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.248-.606.496.496 0 0 0-.606-.248l-19 6.5a.5.5 0 0 0-.024.937l8.8 3.63 3.636 8.8z"/><path d="m21.854 2.147-10.94 10.939"/></svg> Post comment</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

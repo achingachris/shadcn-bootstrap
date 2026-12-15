@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goals and progress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-5" style="max-width: 62rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3 border-bottom pb-4">
+      <div>
+        <p class="fg-3 small mb-1">Company OKRs</p>
+        <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Goals and progress</h1>
+      </div>
+      <div class="d-inline-flex border p-1 gap-1" style="border-radius: var(--radius)" role="group" aria-label="Quarter">
+        <button type="button" class="btn btn-solid theme-primary btn-sm">Q2 2026</button>
+        <button type="button" class="btn btn-text btn-sm">Q1 2026</button>
+      </div>
+    </header>
+    <ul class="list-unstyled mb-0">
+      <li class="border-bottom py-4 d-flex flex-column gap-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div class="d-flex align-items-center gap-3">
+            <span class="avatar"><span class="avatar-fallback">AO</span></span>
+            <div>
+              <h2 class="h6 mb-0">Cut p95 checkout latency under 180ms</h2>
+              <span class="fg-3 small font-monospace">Actual 194 ms · Target 180 ms</span>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="font-monospace small fw-medium">82%</span>
+            <span class="badge badge-outline">On track</span>
+          </div>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Cut p95 checkout latency under 180ms: 82%" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 82%"></div></div>
+      </li>
+      <li class="border-bottom py-4 d-flex flex-column gap-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div class="d-flex align-items-center gap-3">
+            <span class="avatar"><span class="avatar-fallback">PN</span></span>
+            <div>
+              <h2 class="h6 mb-0">Migrate 100% of enterprise tenants to SSO v2</h2>
+              <span class="fg-3 small font-monospace">Actual 41 / 50 · Target 50 tenants</span>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="font-monospace small fw-medium">82%</span>
+            <span class="badge badge-outline">On track</span>
+          </div>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Migrate 100% of enterprise tenants to SSO v2: 82%" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 82%"></div></div>
+      </li>
+      <li class="border-bottom py-4 d-flex flex-column gap-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div class="d-flex align-items-center gap-3">
+            <span class="avatar"><span class="avatar-fallback">NK</span></span>
+            <div>
+              <h2 class="h6 mb-0">Raise weekly active retention to 68%</h2>
+              <span class="fg-3 small font-monospace">Actual 61.4% · Target 68.0%</span>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="font-monospace small fw-medium">58%</span>
+            <span class="badge theme-danger">At risk</span>
+          </div>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Raise weekly active retention to 68%: 58%" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 58%"></div></div>
+      </li>
+      <li class="border-bottom py-4 d-flex flex-column gap-3">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div class="d-flex align-items-center gap-3">
+            <span class="avatar"><span class="avatar-fallback">CD</span></span>
+            <div>
+              <h2 class="h6 mb-0">Publish Vue and Angular block parity</h2>
+              <span class="fg-3 small font-monospace">Actual 14 / 15 · Target 15 blocks</span>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="font-monospace small fw-medium">93%</span>
+            <span class="badge badge-outline">Ahead</span>
+          </div>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Publish Vue and Angular block parity: 93%" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 93%"></div></div>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

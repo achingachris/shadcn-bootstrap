@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/billing/card/page.module.css"
+    },
+    {
+      "path": "html/form-03.html",
+      "type": "page",
+      "framework": "html",
+      "target": "card.html"
     }
   ]
 }

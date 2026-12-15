@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full-screen dialog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .shell { display: flex; flex-direction: column; height: 100%; max-height: 100%; padding: 0; overflow: hidden; }
+    .header, .footer { flex-shrink: 0; background: var(--background); }
+    .header { position: sticky; top: 0; z-index: 1; border-block-end: 1px solid var(--border); }
+    .body { flex: 1 1 auto; overflow-y: auto; padding: 1.5rem 1.75rem; }
+    .footer { position: sticky; bottom: 0; z-index: 1; border-block-start: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; padding: 1rem 1.75rem; }
+  </style>
+</head>
+<body>
+
+  <main class="min-vh-100 px-7 py-9">
+    <div class="mx-auto" style="max-width: 44rem">
+      <p class="fg-3 small mb-2">Docs · Releases</p>
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-5">
+        <div>
+          <h1 class="h3 mb-2" style="letter-spacing: -0.03em">Release notes draft</h1>
+          <p class="fg-3 mb-0">Open the editor for a full-screen pass with a sticky save bar.</p>
+        </div>
+        <button type="button" class="btn btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#overlay-04-fullscreen" aria-haspopup="dialog" aria-controls="overlay-04-fullscreen">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v9.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M13.378 15.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg> Open editor
+        </button>
+      </div>
+      <dialog class="dialog dialog-fullscreen shell" id="overlay-04-fullscreen" aria-labelledby="overlay-04-title" aria-describedby="overlay-04-desc">
+        <div class="header px-7 py-4">
+          <div class="dialog-header mb-0 p-0 border-0">
+            <h2 class="dialog-title" id="overlay-04-title">Edit release notes</h2>
+            <p class="dialog-description" id="overlay-04-desc">Header and footer stay put while the body scrolls.</p>
+          </div>
+        </div>
+        <div class="body">
+          <div class="row g-5">
+            <div class="col-12 lg:col-8">
+              <div class="field-group">
+                <div class="form-field" role="group">
+                  <label class="form-label" for="release-title">Title</label>
+                  <input class="form-control" id="release-title" value="March reliability refresh">
+                </div>
+                <div class="form-field" role="group">
+                  <label class="form-label" for="release-lede">Lede</label>
+                  <textarea class="form-control" id="release-lede" rows="4">Faster exports, clearer audit trails, and a quieter notification inbox.</textarea>
+                </div>
+                <div class="form-field" role="group">
+                  <label class="form-label" for="section-Summary">Summary</label>
+                  <textarea class="form-control" id="section-Summary" rows="5" placeholder="What changed and why it matters to customers."></textarea>
+                </div>
+                <div class="form-field" role="group">
+                  <label class="form-label" for="section-Audience">Audience</label>
+                  <textarea class="form-control" id="section-Audience" rows="5" placeholder="Who should see this release note first."></textarea>
+                </div>
+                <div class="form-field" role="group">
+                  <label class="form-label" for="section-Rollout">Rollout</label>
+                  <textarea class="form-control" id="section-Rollout" rows="5" placeholder="Channels, dates, and owners for the announcement."></textarea>
+                </div>
+                <div class="form-field" role="group">
+                  <label class="form-label" for="section-Risks">Risks</label>
+                  <textarea class="form-control" id="section-Risks" rows="5" placeholder="Known gaps, workarounds, and support macros."></textarea>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 lg:col-4">
+              <div class="border rounded-3 p-4 sticky-top" style="top: 1rem">
+                <p class="small fw-medium mb-2">Checklist</p>
+                <ul class="small fg-3 mb-0 ps-3">
+                  <li class="mb-2">Link related changelog entries</li>
+                  <li class="mb-2">Confirm support macros</li>
+                  <li class="mb-0">Schedule customer email</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <button type="button" class="btn btn-outline" data-bs-dismiss="dialog">Discard</button>
+          <button type="button" class="btn btn-solid theme-primary" data-bs-dismiss="dialog">Save draft</button>
+        </div>
+      </dialog>
+      <article class="border-top pt-5">
+        <h2 class="h5 mb-2">March reliability refresh</h2>
+        <p class="fg-3 mb-0">Draft status. Open the full-screen editor to revise sections without losing the page context behind the dialog.</p>
+      </article>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

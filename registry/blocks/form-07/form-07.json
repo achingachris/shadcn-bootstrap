@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/forms/profile/page.tsx"
+    },
+    {
+      "path": "html/form-07.html",
+      "type": "page",
+      "framework": "html",
+      "target": "profile.html"
     }
   ]
 }

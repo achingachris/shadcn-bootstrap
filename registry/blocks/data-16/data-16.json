@@ -25,6 +25,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/kanban/page.tsx"
+    },
+    {
+      "path": "html/data-16.html",
+      "type": "page",
+      "framework": "html",
+      "target": "kanban.html"
     }
   ]
 }

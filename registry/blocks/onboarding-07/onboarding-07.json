@@ -24,6 +24,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/onboarding/permissions/page.tsx"
+    },
+    {
+      "path": "html/onboarding-07.html",
+      "type": "page",
+      "framework": "html",
+      "target": "onboarding.html"
     }
   ]
 }

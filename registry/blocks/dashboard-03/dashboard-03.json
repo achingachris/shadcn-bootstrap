@@ -24,6 +24,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/dashboard/kpis/page.tsx"
+    },
+    {
+      "path": "html/dashboard-03.html",
+      "type": "page",
+      "framework": "html",
+      "target": "kpis.html"
     }
   ]
 }

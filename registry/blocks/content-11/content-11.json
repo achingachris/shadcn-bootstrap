@@ -31,6 +31,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/content/video/page.module.css"
+    },
+    {
+      "path": "html/content-11.html",
+      "type": "page",
+      "framework": "html",
+      "target": "video.html"
     }
   ]
 }

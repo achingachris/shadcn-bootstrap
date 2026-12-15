@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/contracts/sign/page.module.css"
+    },
+    {
+      "path": "html/form-18.html",
+      "type": "page",
+      "framework": "html",
+      "target": "sign.html"
     }
   ]
 }

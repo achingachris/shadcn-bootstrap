@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Public profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 36rem">
+    <header>
+      <h1 class="h3 mb-1" style="letter-spacing: -0.03em">Public profile</h1>
+      <p class="fg-3 mb-0">Fix every item in the summary before saving.</p>
+    </header>
+    <form class="d-flex flex-column gap-4" novalidate>
+      <div class="field-group">
+        <div class="form-field" role="group">
+          <label class="form-label" for="field-name">Full name</label>
+          <input class="form-control" id="field-name" required>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 md:col-6">
+            <div class="form-field" role="group">
+              <label class="form-label" for="field-email">Email</label>
+              <input class="form-control" id="field-email" type="email" required>
+            </div>
+          </div>
+          <div class="col-12 md:col-6">
+            <div class="form-field" role="group">
+              <label class="form-label" for="field-url">Website</label>
+              <input class="form-control" id="field-url" type="url" placeholder="https://">
+            </div>
+          </div>
+        </div>
+        <div class="form-field" role="group">
+          <label class="form-label" for="field-bio">Bio</label>
+          <textarea class="form-control" id="field-bio" rows="4"></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-solid theme-primary align-self-start">Save profile</button>
+    </form>
+  </main>
+</body>
+</html>

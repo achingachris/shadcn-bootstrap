@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appearance settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto" style="max-width: 58rem">
+    <header class="border-bottom pb-4 mb-5">
+      <p class="fg-3 small mb-1">Settings</p>
+      <h1 class="h2 mb-1" style="letter-spacing: -0.04em">Appearance</h1>
+      <p class="fg-3 mb-0">Theme, accent color, and density. Preview updates as you choose.</p>
+    </header>
+    <div class="row g-5">
+      <div class="col-12 lg:col-5 d-flex flex-column gap-5">
+        <div class="form-field" role="group">
+          <label class="form-label mb-3">Theme</label>
+          <div class="radio-group d-flex flex-column gap-2" role="radiogroup" aria-label="Theme">
+            <div class="radio-group-item d-flex align-items-start gap-3 border p-3" style="border-radius: var(--radius)">
+              <input type="radio" class="radio mt-1" name="theme" value="light" id="theme-light">
+              <div>
+                <label class="form-label fw-medium" for="theme-light">Light</label>
+                <p class="fg-3 small mb-0">Always use the light palette</p>
+              </div>
+            </div>
+            <div class="radio-group-item d-flex align-items-start gap-3 border p-3" style="border-radius: var(--radius)">
+              <input type="radio" class="radio mt-1" name="theme" value="dark" id="theme-dark">
+              <div>
+                <label class="form-label fw-medium" for="theme-dark">Dark</label>
+                <p class="fg-3 small mb-0">Always use the dark palette</p>
+              </div>
+            </div>
+            <div class="radio-group-item d-flex align-items-start gap-3 border p-3" style="border-radius: var(--radius)">
+              <input type="radio" class="radio mt-1" name="theme" value="system" id="theme-system" checked>
+              <div>
+                <label class="form-label fw-medium" for="theme-system">System</label>
+                <p class="fg-3 small mb-0">Follow the OS preference</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-field" role="group">
+          <label class="form-label mb-3">Accent</label>
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Accent color">
+            <button type="button" class="btn btn-solid theme-primary btn-sm" aria-pressed="true">Neutral</button>
+            <button type="button" class="btn btn-outline btn-sm" aria-pressed="false">Blue</button>
+            <button type="button" class="btn btn-outline btn-sm" aria-pressed="false">Green</button>
+            <button type="button" class="btn btn-outline btn-sm" aria-pressed="false">Orange</button>
+          </div>
+        </div>
+        <div class="form-field" role="group">
+          <label class="form-label mb-3">Density</label>
+          <div class="radio-group d-flex flex-wrap gap-2" role="radiogroup" aria-label="Density">
+            <div class="radio-group-item d-flex align-items-center gap-2">
+              <input type="radio" class="radio" name="density" value="compact" id="density-compact">
+              <label class="form-label" for="density-compact">Compact</label>
+            </div>
+            <div class="radio-group-item d-flex align-items-center gap-2">
+              <input type="radio" class="radio" name="density" value="comfortable" id="density-comfortable" checked>
+              <label class="form-label" for="density-comfortable">Comfortable</label>
+            </div>
+            <div class="radio-group-item d-flex align-items-center gap-2">
+              <input type="radio" class="radio" name="density" value="spacious" id="density-spacious">
+              <label class="form-label" for="density-spacious">Spacious</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 lg:col-7">
+        <div class="border h-100 d-flex flex-column gap-3" style="border-radius: var(--radius); background: var(--background); color: inherit">
+          <div class="border-bottom p-4">
+            <p class="small mb-1" style="opacity: 0.7">Live preview</p>
+            <h2 class="h4 mb-0" style="letter-spacing: -0.03em; color: inherit">Northwind workspace</h2>
+          </div>
+          <div class="p-4 d-flex flex-column gap-3">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span class="badge badge-outline">Accent: neutral</span>
+              <span class="badge theme-secondary">system theme</span>
+              <span class="badge badge-outline">comfortable</span>
+            </div>
+            <p class="mb-0 small" style="opacity: 0.8">Buttons, tables, and sidebars use this density. Accent paints primary actions and focus rings.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-solid theme-primary">Primary action</button>
+              <button type="button" class="btn btn-outline">Secondary</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

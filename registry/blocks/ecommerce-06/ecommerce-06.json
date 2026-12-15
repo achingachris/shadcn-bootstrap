@@ -29,6 +29,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/product/[slug]/page.tsx"
+    },
+    {
+      "path": "html/ecommerce-06.html",
+      "type": "page",
+      "framework": "html",
+      "target": "product.html"
     }
   ]
 }

@@ -22,6 +22,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/not-found.tsx"
+    },
+    {
+      "path": "html/app-shell-14.html",
+      "type": "page",
+      "framework": "html",
+      "target": "not-found.html"
     }
   ]
 }

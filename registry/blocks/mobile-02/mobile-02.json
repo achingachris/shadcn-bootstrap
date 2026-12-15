@@ -28,6 +28,12 @@
       "type": "file",
       "target": "app/mobile/action-sheet/page.module.css",
       "framework": "react"
+    },
+    {
+      "path": "html/mobile-02.html",
+      "type": "page",
+      "framework": "html",
+      "target": "action-sheet.html"
     }
   ]
 }

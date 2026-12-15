@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/finance/paywall/page.module.css"
+    },
+    {
+      "path": "html/finance-12.html",
+      "type": "page",
+      "framework": "html",
+      "target": "paywall.html"
     }
   ]
 }

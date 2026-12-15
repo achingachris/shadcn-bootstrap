@@ -25,6 +25,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/referral/page.tsx"
+    },
+    {
+      "path": "html/communication-23.html",
+      "type": "page",
+      "framework": "html",
+      "target": "referral.html"
     }
   ]
 }

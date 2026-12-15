@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/overlays/feedback-widget/page.module.css"
+    },
+    {
+      "path": "html/overlay-19.html",
+      "type": "page",
+      "framework": "html",
+      "target": "overlay.html"
     }
   ]
 }

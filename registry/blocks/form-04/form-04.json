@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/billing/details/page.tsx"
+    },
+    {
+      "path": "html/form-04.html",
+      "type": "page",
+      "framework": "html",
+      "target": "details.html"
     }
   ]
 }

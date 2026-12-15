@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Domains</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto d-flex flex-column gap-5" style="max-width: 52rem">
+    <header class="border-bottom pb-4">
+      <p class="fg-3 small mb-1">Settings</p>
+      <h1 class="h2 mb-1" style="letter-spacing: -0.04em">Domains</h1>
+      <p class="fg-3 mb-0">Add a custom domain and prove ownership with DNS records.</p>
+    </header>
+    <form class="d-flex flex-wrap align-items-end gap-3">
+      <div class="form-field flex-grow-1" role="group" style="min-width: 16rem">
+        <label class="form-label" for="domain-name">Domain</label>
+        <input class="form-control font-monospace" id="domain-name" value="northwind.com" required>
+      </div>
+      <button class="btn btn-solid theme-primary" type="submit">Add domain</button>
+    </form>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-2">
+        <span class="fw-medium font-monospace">northwind.com</span>
+        <span class="badge badge-outline">Pending verification</span>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm">Check DNS</button>
+    </div>
+    <div class="alert" role="alert">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+      <div class="alert-title">Add these DNS records</div>
+      <div class="alert-description">Propagation can take up to 48 hours. Recheck once the TXT record is live.</div>
+    </div>
+    <div class="border" style="border-radius: var(--radius)">
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Host</th>
+              <th>Value</th>
+              <th>Purpose</th>
+              <th class="text-end"> </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-outline">TXT</span></td>
+              <td class="font-monospace small">_sb-verify</td>
+              <td class="font-monospace small" style="max-width: 14rem"><span class="text-truncate d-inline-block w-100" title="sb-site-verify=9f2c1a88e0">sb-site-verify=9f2c1a88e0</span></td>
+              <td class="small fg-3">Domain verification</td>
+              <td class="text-end"><button type="button" class="btn btn-text btn-sm" aria-label="Copy TXT value"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy</button></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-outline">CNAME</span></td>
+              <td class="font-monospace small">app</td>
+              <td class="font-monospace small" style="max-width: 14rem"><span class="text-truncate d-inline-block w-100" title="cname.northwind-edge.com">cname.northwind-edge.com</span></td>
+              <td class="small fg-3">Custom app hostname</td>
+              <td class="text-end"><button type="button" class="btn btn-text btn-sm" aria-label="Copy CNAME value"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy</button></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-outline">TXT</span></td>
+              <td class="font-monospace small">@</td>
+              <td class="font-monospace small" style="max-width: 14rem"><span class="text-truncate d-inline-block w-100" title="v=spf1 include:_spf.northwind.com ~all">v=spf1 include:_spf.northwind.com ~all</span></td>
+              <td class="small fg-3">Email SPF</td>
+              <td class="text-end"><button type="button" class="btn btn-text btn-sm" aria-label="Copy TXT value"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

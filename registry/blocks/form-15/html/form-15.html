@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile photo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 18rem;
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+  }
+  .stage-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center;
+    transform: scale(1.1);
+  }
+  .frame {
+    pointer-events: none;
+    position: absolute;
+    inset: 12%;
+    border-radius: 9999px;
+    box-shadow: 0 0 0 9999px color-mix(in oklab, var(--background) 55%, transparent);
+    border: 2px solid var(--background);
+  }
+
+  </style>
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 28rem">
+    <header>
+      <h1 class="h3 mb-1" style="letter-spacing: -0.03em">Profile photo</h1>
+      <p class="fg-3 mb-0">Crop with the circle, then zoom before saving.</p>
+    </header>
+    <div class="stage">
+      <img class="stage-image img-fluid" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="">
+      <div class="frame" aria-hidden="true"></div>
+    </div>
+    <div class="form-field" role="group">
+      <label class="form-label" for="zoom">Zoom (1.1x)</label>
+      <div class="form-range">
+        <input type="range" class="form-range-input" id="zoom" min="1" max="2" step="0.05" value="1.1">
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <span class="avatar" style="width: 3rem; height: 3rem">
+        <img class="avatar-img" src="https://shadcn-bootstrap.vercel.app/placeholder.svg" alt="Preview" style="transform: scale(1.1)">
+        <span class="avatar-fallback">AC</span>
+      </span>
+      <p class="small fg-3 mb-0">Live preview at avatar size.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-outline"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg> Choose image</button>
+      <button type="button" class="btn btn-solid theme-primary">Save photo</button>
+      <input type="file" accept="image/*" class="d-none">
+    </div>
+  </main>
+</body>
+</html>

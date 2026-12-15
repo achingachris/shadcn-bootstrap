@@ -1,12 +1,12 @@
 ---
 name: shadcn-bootstrap-vue
-description: Set up shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6, in a Vue 3 app built with Vite or in Nuxt. Covers installing Bootstrap 6 and shadcn-bootstrap, importing the CSS in order, loading Bootstrap's JavaScript (a client-only plugin in Nuxt), copying single-file components into src/components/ui/<name>/, using them like shadcn-vue with v-model and as, and a dark mode toggle. Use when adding shadcn-bootstrap or Bootstrap 6 to a Vue, Vite or Nuxt project, using <Button variant="outline"> or <Switch v-model> on Bootstrap 6, wiring Bootstrap's JS into Vue or Nuxt, or when data-bs-toggle does nothing in a Vue app.
+description: Set up shadcn-bootstrap in a Vue 3 app built with Vite or in Nuxt. Covers installing Bootstrap 6 and shadcn-bootstrap, importing the CSS in order, loading Bootstrap's JavaScript (a client-only plugin in Nuxt), copying single-file components into src/components/ui/<name>/, using them like shadcn-vue with v-model and as, and a dark mode toggle. Use when adding shadcn-bootstrap or Bootstrap 6 to a Vue, Vite or Nuxt project, using <Button variant="outline"> or <Switch v-model> on Bootstrap 6, wiring Bootstrap's JS into Vue or Nuxt, or when data-bs-toggle does nothing in a Vue app.
 guide: /docs/frameworks/vue/
 ---
 
 # shadcn-bootstrap with Vue (Vite) and Nuxt
 
-shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6. Its Vue components are `<script setup>` single-file components used like shadcn-vue: `<Button variant="outline">`, `<Card>`, `v-model` on `<Input>`, `<Checkbox>` and `<Switch>`. They render Bootstrap 6 classes, shadcn-bootstrap's CSS supplies the look, and Bootstrap's JavaScript supplies behavior through `data-bs-*` attributes.
+shadcn-bootstrap targets Bootstrap 6. Its Vue components are `<script setup>` single-file components used like shadcn-vue: `<Button variant="outline">`, `<Card>`, `v-model` on `<Input>`, `<Checkbox>` and `<Switch>`. They render Bootstrap 6 classes, shadcn-bootstrap's CSS supplies the look, and Bootstrap's JavaScript supplies behavior through `data-bs-*` attributes.
 
 The components use `defineModel` and `useId`, so they need **Vue 3.5+**.
 

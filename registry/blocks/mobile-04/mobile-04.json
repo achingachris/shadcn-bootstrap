@@ -30,6 +30,12 @@
       "type": "file",
       "target": "app/mobile/segmented/page.module.css",
       "framework": "react"
+    },
+    {
+      "path": "html/mobile-04.html",
+      "type": "page",
+      "framework": "html",
+      "target": "segmented.html"
     }
   ]
 }

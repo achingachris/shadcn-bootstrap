@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Return or refund</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 32rem">
+    <header class="border-bottom pb-4">
+      <p class="fg-3 small mb-1">Order ACM-48291</p>
+      <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Return or refund</h1>
+    </header>
+
+    <form class="d-flex flex-column gap-4">
+      <fieldset class="border-0 p-0 m-0 d-flex flex-column gap-2">
+        <legend class="h6 mb-2">Items to return</legend>
+        <div class="d-flex align-items-center gap-2 border p-3">
+          <input class="check" type="checkbox" id="return-1" checked>
+          <label class="form-label flex-grow-1" for="return-1">
+            <span class="d-block fw-medium">Linen overshirt</span>
+            <span class="fg-3 small">Sand · M</span>
+          </label>
+        </div>
+        <div class="d-flex align-items-center gap-2 border p-3">
+          <input class="check" type="checkbox" id="return-2">
+          <label class="form-label flex-grow-1" for="return-2">
+            <span class="d-block fw-medium">Canvas tote</span>
+            <span class="fg-3 small">Natural</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="form-field" role="group">
+        <label class="form-label" for="return-reason">Reason</label>
+        <select class="form-control" id="return-reason" required>
+          <option value="fit" selected>Does not fit</option>
+          <option value="quality">Quality issue</option>
+          <option value="wrong">Wrong item sent</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-field" role="group">
+        <label class="form-label" for="return-notes">Notes</label>
+        <textarea class="form-control" id="return-notes" rows="3" placeholder="Optional details for the warehouse team"></textarea>
+      </div>
+
+      <div>
+        <p class="h6 mb-2">Resolution</p>
+        <div class="radio-group d-flex flex-column gap-2" role="radiogroup">
+          <div class="radio-group-item">
+            <input type="radio" class="radio" name="resolution" value="refund" id="method-refund" checked>
+            <label class="form-label" for="method-refund">Refund to original payment</label>
+          </div>
+          <div class="radio-group-item">
+            <input type="radio" class="radio" name="resolution" value="exchange" id="method-exchange">
+            <label class="form-label" for="method-exchange">Exchange for another size</label>
+          </div>
+          <div class="radio-group-item">
+            <input type="radio" class="radio" name="resolution" value="store" id="method-store">
+            <label class="form-label" for="method-store">Store credit</label>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-solid theme-primary align-self-start">Submit return</button>
+    </form>
+  </main>
+</body>
+</html>

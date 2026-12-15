@@ -26,6 +26,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/notifications-menu/page.tsx"
+    },
+    {
+      "path": "html/communication-13.html",
+      "type": "page",
+      "framework": "html",
+      "target": "notifications-menu.html"
     }
   ]
 }

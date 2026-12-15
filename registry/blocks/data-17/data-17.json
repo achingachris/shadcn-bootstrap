@@ -21,6 +21,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/calendar/page.tsx"
+    },
+    {
+      "path": "html/data-17.html",
+      "type": "page",
+      "framework": "html",
+      "target": "calendar.html"
     }
   ]
 }

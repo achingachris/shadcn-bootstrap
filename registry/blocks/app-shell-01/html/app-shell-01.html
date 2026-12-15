@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sidebar shell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .shell {
+      display: grid;
+      grid-template-columns: 15rem 1fr;
+      min-height: 100vh;
+      background: var(--background);
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      background: var(--muted);
+      border-inline-end: 1px solid var(--border);
+    }
+    @media (max-width: 767.98px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { border-inline-end: 0; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <div class="d-flex align-items-center justify-content-between gap-2 px-3 py-3 border-bottom">
+        <span class="fw-semibold">Northwind</span>
+        <button type="button" class="btn btn-text btn-icon" aria-label="Collapse sidebar"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button>
+      </div>
+      <nav class="p-2 flex-grow-1 d-flex flex-column gap-1">
+        <button type="button" class="btn btn-text w-100 justify-content-between px-2"><span class="d-flex align-items-center gap-2 text-truncate"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Overview</span></span></button>
+        <button type="button" class="btn btn-text w-100 justify-content-between px-2" aria-current="page" style="background: var(--foreground); color: var(--background)"><span class="d-flex align-items-center gap-2 text-truncate"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg><span>Projects</span></span><span class="small" style="opacity: 0.72; font-variant-numeric: tabular-nums">12</span></button>
+        <button type="button" class="btn btn-text w-100 justify-content-between px-2"><span class="d-flex align-items-center gap-2 text-truncate"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><span>Reviews</span></span><span class="small" style="opacity: 0.72; font-variant-numeric: tabular-nums">4</span></button>
+        <button type="button" class="btn btn-text w-100 justify-content-between px-2"><span class="d-flex align-items-center gap-2 text-truncate"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg><span>Activity</span></span></button>
+        <button type="button" class="btn btn-text w-100 justify-content-between px-2"><span class="d-flex align-items-center gap-2 text-truncate"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg><span>Members</span></span><span class="small" style="opacity: 0.72; font-variant-numeric: tabular-nums">14</span></button>
+        <button type="button" class="btn btn-text w-100 justify-content-between px-2"><span class="d-flex align-items-center gap-2 text-truncate"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg><span>Settings</span></span></button>
+      </nav>
+      <div class="p-3 border-top d-flex align-items-center gap-2">
+        <span class="avatar avatar-sm"><span class="avatar-fallback">AO</span></span>
+        <div class="min-w-0">
+          <p class="mb-0 small fw-medium text-truncate">Amina Okonkwo</p>
+          <p class="mb-0 fg-3 text-truncate" style="font-size: 0.75rem">Editor</p>
+        </div>
+      </div>
+    </aside>
+    <div class="d-flex flex-column min-w-0 flex-grow-1">
+      <header class="d-flex flex-wrap align-items-center justify-content-between gap-3 px-4 py-3 border-bottom bg-body">
+        <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 22rem">
+          <svg width="15" height="15" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          <input class="form-control border-0 shadow-none px-1" aria-label="Search workspace" placeholder="Search projects, notes, people">
+        </div>
+        <button type="button" class="btn btn-solid theme-primary btn-sm"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> New project</button>
+      </header>
+      <main class="p-5 flex-grow-1">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4">
+          <div>
+            <p class="fg-3 small mb-1">Workspace</p>
+            <h1 class="h3 mb-0 text-capitalize" style="letter-spacing: -0.03em">projects</h1>
+          </div>
+          <span class="fg-3 small" style="font-variant-numeric: tabular-nums">4 active briefs</span>
+        </div>
+        <ul class="list-unstyled mb-0">
+          <li class="border-top py-3 d-flex flex-wrap align-items-center justify-content-between gap-3"><div><p class="mb-0 fw-medium">Q3 Launch Brief</p><p class="fg-3 small mb-0">Amina Okonkwo</p></div><div class="d-flex align-items-center gap-3"><span class="badge badge-outline">In review</span><span class="fg-3 small" style="font-variant-numeric: tabular-nums">12m ago</span></div></li>
+          <li class="border-top py-3 d-flex flex-wrap align-items-center justify-content-between gap-3"><div><p class="mb-0 fw-medium">Billing Portal Refresh</p><p class="fg-3 small mb-0">Samir Rahman</p></div><div class="d-flex align-items-center gap-3"><span class="badge">Approved</span><span class="fg-3 small" style="font-variant-numeric: tabular-nums">2h ago</span></div></li>
+          <li class="border-top py-3 d-flex flex-wrap align-items-center justify-content-between gap-3"><div><p class="mb-0 fw-medium">Guest Link Expiry</p><p class="fg-3 small mb-0">Mei Lin</p></div><div class="d-flex align-items-center gap-3"><span class="badge badge-outline">Draft</span><span class="fg-3 small" style="font-variant-numeric: tabular-nums">Yesterday</span></div></li>
+          <li class="border-top py-3 d-flex flex-wrap align-items-center justify-content-between gap-3"><div><p class="mb-0 fw-medium">API Rate Policy</p><p class="fg-3 small mb-0">Jordan Kim</p></div><div class="d-flex align-items-center gap-3"><span class="badge badge-outline">In review</span><span class="fg-3 small" style="font-variant-numeric: tabular-nums">2d ago</span></div></li>
+        </ul>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

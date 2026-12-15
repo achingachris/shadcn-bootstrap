@@ -26,6 +26,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/two-factor/page.tsx"
+    },
+    {
+      "path": "html/auth-04.html",
+      "type": "page",
+      "framework": "html",
+      "target": "auth.html"
     }
   ]
 }

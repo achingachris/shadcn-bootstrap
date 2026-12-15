@@ -25,6 +25,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/onboarding/tour/page.tsx"
+    },
+    {
+      "path": "html/onboarding-02.html",
+      "type": "page",
+      "framework": "html",
+      "target": "onboarding.html"
     }
   ]
 }

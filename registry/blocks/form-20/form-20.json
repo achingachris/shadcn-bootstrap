@@ -14,6 +14,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/reports/range/page.tsx"
+    },
+    {
+      "path": "html/form-20.html",
+      "type": "page",
+      "framework": "html",
+      "target": "range.html"
     }
   ]
 }

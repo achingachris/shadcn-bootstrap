@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan usage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto d-flex flex-column gap-5" style="max-width: 48rem">
+    <header class="border-bottom pb-4">
+      <p class="fg-3 small mb-1">Settings</p>
+      <h1 class="h2 mb-1" style="letter-spacing: -0.04em">Plan usage</h1>
+      <p class="fg-3 mb-0">How Team plan limits are tracking this billing period.</p>
+    </header>
+    <div class="alert" role="alert">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+      <div class="alert-title">Approaching plan limits</div>
+      <div class="alert-description">API calls and automations are over 90%. Upgrade to Business for higher ceilings, or prune unused seats.</div>
+      <div class="mt-3"><button type="button" class="btn btn-solid theme-primary btn-sm">Upgrade to Business</button></div>
+    </div>
+    <div class="row g-3">
+      <div class="col-12 md:col-6">
+        <article class="border p-4 h-100 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+          <div class="d-flex align-items-baseline justify-content-between gap-2">
+            <h2 class="h6 mb-0">Seats</h2>
+            <span class="fg-3 small font-monospace">56%</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="Seats 56% of limit" aria-valuenow="56" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 56%"></div></div>
+          <p class="small mb-0"><span class="fw-medium font-monospace">14 / 25</span> <span class="fg-3">members</span></p>
+        </article>
+      </div>
+      <div class="col-12 md:col-6">
+        <article class="border p-4 h-100 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+          <div class="d-flex align-items-baseline justify-content-between gap-2">
+            <h2 class="h6 mb-0">Storage</h2>
+            <span class="fg-3 small font-monospace">78%</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="Storage 78% of limit" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 78%"></div></div>
+          <p class="small mb-0"><span class="fw-medium font-monospace">78 / 100</span> <span class="fg-3">GB</span></p>
+        </article>
+      </div>
+      <div class="col-12 md:col-6">
+        <article class="border p-4 h-100 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+          <div class="d-flex align-items-baseline justify-content-between gap-2">
+            <h2 class="h6 mb-0">API calls</h2>
+            <span class="fg-3 small font-monospace">92%</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="API calls 92% of limit" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 92%"></div></div>
+          <p class="small mb-0"><span class="fw-medium font-monospace">920,000 / 1,000,000</span> <span class="fg-3">this month</span></p>
+        </article>
+      </div>
+      <div class="col-12 md:col-6">
+        <article class="border p-4 h-100 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+          <div class="d-flex align-items-baseline justify-content-between gap-2">
+            <h2 class="h6 mb-0">Automations</h2>
+            <span class="fg-3 small font-monospace">96%</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="Automations 96% of limit" aria-valuenow="96" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 96%"></div></div>
+          <p class="small mb-0"><span class="fw-medium font-monospace">48 / 50</span> <span class="fg-3">active</span></p>
+        </article>
+      </div>
+    </div>
+    <div class="p-4 d-flex flex-wrap align-items-center justify-content-between gap-3" style="background: var(--foreground); color: var(--background); border-radius: var(--radius)">
+      <div>
+        <p class="fw-medium mb-1" style="color: inherit">Need more room?</p>
+        <p class="small mb-0" style="opacity: 0.8; color: inherit">Business unlocks unlimited seats, 1 TB storage, and 10M API calls.</p>
+      </div>
+      <button type="button" class="btn btn-solid theme-primary" style="--bs-btn-color: var(--foreground); --bs-btn-bg: var(--background); --bs-btn-border-color: var(--background); --bs-btn-hover-color: var(--foreground); --bs-btn-hover-bg: var(--background); --bs-btn-hover-border-color: var(--background)">Compare plans</button>
+    </div>
+  </main>
+
+</body>
+</html>

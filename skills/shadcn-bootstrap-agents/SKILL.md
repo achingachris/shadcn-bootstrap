@@ -1,12 +1,12 @@
 ---
 name: shadcn-bootstrap-agents
-description: Configure the AI coding agents in a project that uses shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6, so they write correct code for it. Covers finding the project's framework and file paths, installing the shadcn-bootstrap and Bootstrap agent skills, writing a shadcn-bootstrap section in AGENTS.md (Bootstrap 6 class names instead of Tailwind, components in components/ui, data-bs-* behavior instead of Radix state, tokens and light-dark(), data-bs-theme dark mode, pinned versions), pointing Claude Code (CLAUDE.md), Cursor (.cursor/rules), GitHub Copilot (.github/copilot-instructions.md) and Codex at it, and checking the agents follow it. Use when setting up AGENTS.md, CLAUDE.md, Cursor rules or Copilot instructions for a shadcn-bootstrap project, when an agent keeps writing Tailwind classes, Radix imports or Bootstrap 5 classes, or when onboarding a team's agents to shadcn-bootstrap.
+description: Configure the AI coding agents in a project that uses shadcn-bootstrap so they write correct code for it. Covers finding the project's framework and file paths, installing the shadcn-bootstrap and Bootstrap agent skills, writing a shadcn-bootstrap section in AGENTS.md (Bootstrap 6 class names instead of Tailwind, components in components/ui, data-bs-* behavior instead of Radix state, tokens and light-dark(), data-bs-theme dark mode, pinned versions), pointing Claude Code (CLAUDE.md), Cursor (.cursor/rules), GitHub Copilot (.github/copilot-instructions.md) and Codex at it, and checking the agents follow it. Use when setting up AGENTS.md, CLAUDE.md, Cursor rules or Copilot instructions for a shadcn-bootstrap project, when an agent keeps writing Tailwind classes, Radix imports or Bootstrap 5 classes, or when onboarding a team's agents to shadcn-bootstrap.
 guide: /docs/ai/
 ---
 
 # Configure a project's AI agents for shadcn-bootstrap
 
-shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6. Coding agents know shadcn/ui (Tailwind and Radix) and Bootstrap 5 far better than either, so left alone they write `className="flex gap-2"`, `import * as Dialog from "@radix-ui/react-dialog"` or `class="btn btn-primary"`, none of which work here. This skill gives them the project's rules once, in a file every agent reads.
+shadcn-bootstrap targets Bootstrap 6. Coding agents know shadcn/ui (Tailwind and Radix) and Bootstrap 5 far better than either, so left alone they write `className="flex gap-2"`, `import * as Dialog from "@radix-ui/react-dialog"` or `class="btn btn-primary"`, none of which work here. This skill gives them the project's rules once, in a file every agent reads.
 
 Set up shadcn-bootstrap itself first (`shadcn-bootstrap-install` or the framework skill). This skill only configures agents.
 
@@ -59,7 +59,7 @@ If `AGENTS.md` exists, add this as a new section and leave the rest alone. Other
 ```md
 ## UI: shadcn-bootstrap
 
-This project uses shadcn-bootstrap (an unofficial community port of shadcn/ui) on Bootstrap 6, which is in alpha. It does not use Tailwind CSS or Radix UI.
+This project uses shadcn-bootstrap on Bootstrap 6, which is in alpha. It does not use Tailwind CSS or Radix UI.
 
 - Components live in `<components folder>` and are ours to edit. Use them like shadcn/ui: `<Button variant="outline">`, `<Card>`, `<DialogTrigger>`. Add a new one from `node_modules/shadcn-bootstrap/dist/registry/<name>/`, never from ui.shadcn.com.
 - Styling is Bootstrap 6 classes plus shadcn-bootstrap's CSS. Never write Tailwind classes (`flex`, `space-y-4`, `text-muted-foreground`).

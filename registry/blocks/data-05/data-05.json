@@ -21,6 +21,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/pivot-table/page.tsx"
+    },
+    {
+      "path": "html/data-05.html",
+      "type": "page",
+      "framework": "html",
+      "target": "pivot-table.html"
     }
   ]
 }

@@ -29,6 +29,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/communication/polls/page.module.css"
+    },
+    {
+      "path": "html/communication-12.html",
+      "type": "page",
+      "framework": "html",
+      "target": "polls.html"
     }
   ]
 }

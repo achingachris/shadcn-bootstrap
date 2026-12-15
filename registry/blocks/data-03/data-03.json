@@ -20,6 +20,12 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/virtualized-table/page.tsx"
+    },
+    {
+      "path": "html/data-03.html",
+      "type": "page",
+      "framework": "html",
+      "target": "virtualized-table.html"
     }
   ]
 }

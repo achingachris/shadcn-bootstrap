@@ -35,8 +35,8 @@ export default function Page() {
       <dl className="mb-0">
         {rows.map((row) => (
           <div key={row.key} className="border-bottom py-3 row g-2 align-items-center m-0">
-            <dt className="col-sm-4 px-0 fg-3 small fw-normal">{row.key}</dt>
-            <dd className="col-sm-8 px-0 mb-0 d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <dt className="sm:col-4 px-0 fg-3 small fw-normal">{row.key}</dt>
+            <dd className="sm:col-8 px-0 mb-0 d-flex flex-wrap align-items-center justify-content-between gap-2">
               <div className="d-flex align-items-center gap-2">
                 <span className={row.mono ? "font-monospace small" : "small fw-medium"}>{row.value}</span>
                 {row.badge ? <Badge variant="secondary">{row.badge}</Badge> : null}

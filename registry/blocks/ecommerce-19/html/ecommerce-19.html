@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto" style="max-width: 52rem">
+    <header class="d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom pb-3 mb-5">
+      <span class="fw-semibold">Acme</span>
+      <span class="fg-3 small" style="font-variant-numeric: tabular-nums">Step 1 of 3</span>
+    </header>
+
+    <div class="row g-6">
+      <div class="col-12 md:col-4">
+        <ol class="stepper" data-orientation="vertical">
+          <li class="stepper-item active" data-state="active" aria-current="step">
+            <span class="stepper-indicator" aria-hidden="true">1</span>
+            <div>
+              <div class="stepper-title">Information</div>
+              <p class="stepper-description">Contact and shipping</p>
+            </div>
+          </li>
+          <li class="stepper-item" data-state="inactive">
+            <span class="stepper-indicator" aria-hidden="true">2</span>
+            <div>
+              <div class="stepper-title">Shipping</div>
+              <p class="stepper-description">Delivery method</p>
+            </div>
+          </li>
+          <li class="stepper-item" data-state="inactive">
+            <span class="stepper-indicator" aria-hidden="true">3</span>
+            <div>
+              <div class="stepper-title">Payment</div>
+              <p class="stepper-description">Card details</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="col-12 md:col-8">
+        <form class="border-top pt-4 d-flex flex-column gap-4">
+          <div>
+            <p class="fg-3 small mb-1">Information</p>
+            <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Where should we send it?</h1>
+          </div>
+
+          <div class="field-group">
+            <div class="form-field" role="group">
+              <label class="form-label" for="ms-email">Email</label>
+              <input class="form-control" id="ms-email" type="email" required autocomplete="email">
+            </div>
+            <div class="form-field" role="group">
+              <label class="form-label" for="ms-address">Address</label>
+              <input class="form-control" id="ms-address" required autocomplete="street-address">
+            </div>
+            <div class="form-field" role="group">
+              <label class="form-label" for="ms-city">City</label>
+              <input class="form-control" id="ms-city" required autocomplete="address-level2">
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-solid theme-primary">
+              Continue
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

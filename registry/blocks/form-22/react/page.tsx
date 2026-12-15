@@ -74,7 +74,7 @@ export default function Page() {
             style={{ width: "3rem", height: "2.5rem", padding: 0, border: "1px solid var(--border)", borderRadius: "var(--radius)", background: "transparent" }}
           />
         </div>
-        {!valid ? <FieldDescription className="text-danger">Use a 6-digit hex like #2563eb.</FieldDescription> : null}
+        {!valid ? <FieldDescription className="fg-danger">Use a 6-digit hex like #2563eb.</FieldDescription> : null}
       </Field>
 
       <div className={styles.preview} style={{ background: valid ? color : "var(--bg-1)", color: ratioOnWhite >= 4.5 ? "#fff" : "#000" }}>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick actions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 66rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-2">
+      <div>
+        <p class="fg-3 small mb-1">Workspace shortcuts</p>
+        <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Quick actions</h1>
+      </div>
+    </header>
+    <div class="row g-3">
+      <div class="col-12 sm:col-6 lg:col-4">
+        <button type="button" class="w-100 h-100 text-start border bg-body p-4 d-flex flex-column justify-content-between gap-4" style="border-radius: var(--radius); cursor: pointer">
+          <div class="d-flex align-items-center justify-content-between gap-2 w-100">
+            <span class="d-inline-flex align-items-center justify-content-center border bg-1" style="width: 2rem; height: 2rem; border-radius: var(--radius)"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+            <kbd class="kbd-group"><kbd class="kbd">N</kbd><kbd class="kbd">P</kbd></kbd>
+          </div>
+          <div>
+            <span class="fw-medium d-block mb-1">New project</span>
+            <span class="fg-3 small d-block">Scaffold a blank workspace brief</span>
+          </div>
+        </button>
+      </div>
+      <div class="col-12 sm:col-6 lg:col-4">
+        <button type="button" class="w-100 h-100 text-start border bg-body p-4 d-flex flex-column justify-content-between gap-4" style="border-radius: var(--radius); cursor: pointer">
+          <div class="d-flex align-items-center justify-content-between gap-2 w-100">
+            <span class="d-inline-flex align-items-center justify-content-center border bg-1" style="width: 2rem; height: 2rem; border-radius: var(--radius)"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <kbd class="kbd-group"><kbd class="kbd">I</kbd></kbd>
+          </div>
+          <div>
+            <span class="fw-medium d-block mb-1">Invite member</span>
+            <span class="fg-3 small d-block">Send role-scoped email invites</span>
+          </div>
+        </button>
+      </div>
+      <div class="col-12 sm:col-6 lg:col-4">
+        <button type="button" class="w-100 h-100 text-start border bg-body p-4 d-flex flex-column justify-content-between gap-4" style="border-radius: var(--radius); cursor: pointer">
+          <div class="d-flex align-items-center justify-content-between gap-2 w-100">
+            <span class="d-inline-flex align-items-center justify-content-center border bg-1" style="width: 2rem; height: 2rem; border-radius: var(--radius)"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>
+            <kbd class="kbd-group"><kbd class="kbd">G</kbd><kbd class="kbd">K</kbd></kbd>
+          </div>
+          <div>
+            <span class="fw-medium d-block mb-1">Generate API key</span>
+            <span class="fg-3 small d-block">Mint a short-lived token</span>
+          </div>
+        </button>
+      </div>
+      <div class="col-12 sm:col-6 lg:col-4">
+        <button type="button" class="w-100 h-100 text-start border bg-body p-4 d-flex flex-column justify-content-between gap-4" style="border-radius: var(--radius); cursor: pointer">
+          <div class="d-flex align-items-center justify-content-between gap-2 w-100">
+            <span class="d-inline-flex align-items-center justify-content-center border bg-1" style="width: 2rem; height: 2rem; border-radius: var(--radius)"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></span>
+            <kbd class="kbd-group"><kbd class="kbd">E</kbd></kbd>
+          </div>
+          <div>
+            <span class="fw-medium d-block mb-1">Export weekly report</span>
+            <span class="fg-3 small d-block">Download CSV or PDF summary</span>
+          </div>
+        </button>
+      </div>
+      <div class="col-12 sm:col-6 lg:col-4">
+        <button type="button" class="w-100 h-100 text-start border bg-body p-4 d-flex flex-column justify-content-between gap-4" style="border-radius: var(--radius); cursor: pointer">
+          <div class="d-flex align-items-center justify-content-between gap-2 w-100">
+            <span class="d-inline-flex align-items-center justify-content-center border bg-1" style="width: 2rem; height: 2rem; border-radius: var(--radius)"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <kbd class="kbd-group"><kbd class="kbd">A</kbd></kbd>
+          </div>
+          <div>
+            <span class="fw-medium d-block mb-1">Audit permissions</span>
+            <span class="fg-3 small d-block">Review active SSO and SCIM roles</span>
+          </div>
+        </button>
+      </div>
+      <div class="col-12 sm:col-6 lg:col-4">
+        <button type="button" class="w-100 h-100 text-start border bg-body p-4 d-flex flex-column justify-content-between gap-4" style="border-radius: var(--radius); cursor: pointer">
+          <div class="d-flex align-items-center justify-content-between gap-2 w-100">
+            <span class="d-inline-flex align-items-center justify-content-center border bg-1" style="width: 2rem; height: 2rem; border-radius: var(--radius)"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span>
+            <kbd class="kbd-group"><kbd class="kbd">R</kbd></kbd>
+          </div>
+          <div>
+            <span class="fw-medium d-block mb-1">Draft release notes</span>
+            <span class="fg-3 small d-block">Open the markdown changelog editor</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

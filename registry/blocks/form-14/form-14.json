@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/uploads/page.module.css"
+    },
+    {
+      "path": "html/form-14.html",
+      "type": "page",
+      "framework": "html",
+      "target": "uploads.html"
     }
   ]
 }

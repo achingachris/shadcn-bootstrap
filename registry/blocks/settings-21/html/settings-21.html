@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danger zone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-4 md:px-7 py-7 mx-auto d-flex flex-column gap-5" style="max-width: 42rem">
+    <header class="border-bottom pb-4">
+      <p class="fg-3 small mb-1">Settings</p>
+      <h1 class="h2 mb-1" style="letter-spacing: -0.04em">Danger zone</h1>
+      <p class="fg-3 mb-0">Transfer ownership or permanently delete this workspace.</p>
+    </header>
+    <section class="border p-4 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+      <div>
+        <h2 class="h5 mb-1">Transfer ownership</h2>
+        <p class="fg-3 small mb-0">Move the Owner role to another active admin. You will become an Admin afterward.</p>
+      </div>
+      <button type="button" class="btn btn-outline align-self-start" data-bs-toggle="dialog" data-bs-target="#transfer-ws" aria-haspopup="dialog" aria-controls="transfer-ws">Transfer workspace</button>
+      <dialog class="dialog" id="transfer-ws" aria-labelledby="transfer-ws-title" aria-describedby="transfer-ws-description">
+        <div class="dialog-header">
+          <h2 class="dialog-title" id="transfer-ws-title">Transfer Northwind</h2>
+          <p class="dialog-description" id="transfer-ws-description">Enter the email of an existing Admin who should become Owner.</p>
+        </div>
+        <div class="form-field" role="group">
+          <label class="form-label" for="transfer-email">New owner email</label>
+          <input class="form-control" id="transfer-email" type="email" placeholder="admin@northwind.com" autocomplete="email">
+        </div>
+        <div class="dialog-footer">
+          <button type="button" class="btn btn-outline" data-bs-dismiss="dialog">Cancel</button>
+          <button type="button" class="btn btn-solid theme-primary" data-bs-dismiss="dialog">Send transfer invite</button>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </dialog>
+    </section>
+    <section class="border border-danger p-4 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+      <div>
+        <h2 class="h5 mb-1">Delete workspace</h2>
+        <p class="fg-3 small mb-0">Deletes projects, members, invoices, and audit history after a 14-day grace period. This cannot be undone after that window.</p>
+      </div>
+      <button type="button" class="btn btn-solid theme-danger align-self-start" data-bs-toggle="dialog" data-bs-target="#delete-ws" aria-haspopup="dialog" aria-controls="delete-ws">Delete workspace</button>
+      <dialog class="dialog" id="delete-ws" aria-labelledby="delete-ws-title" aria-describedby="delete-ws-description">
+        <div class="dialog-header">
+          <h2 class="dialog-title" id="delete-ws-title">Delete Northwind?</h2>
+          <p class="dialog-description" id="delete-ws-description">Type the workspace name to confirm. Billing stops at the end of the current period.</p>
+        </div>
+        <div class="form-field" role="group">
+          <label class="form-label" for="confirm-name">Workspace name</label>
+          <input class="form-control" id="confirm-name" placeholder="Northwind" autocomplete="off">
+          <p class="form-text">Enter Northwind exactly.</p>
+        </div>
+        <div class="dialog-footer">
+          <button type="button" class="btn btn-outline" data-bs-dismiss="dialog">Keep workspace</button>
+          <button type="button" class="btn btn-solid theme-danger" data-bs-dismiss="dialog">Delete permanently</button>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </dialog>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

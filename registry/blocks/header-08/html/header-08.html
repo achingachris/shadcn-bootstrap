@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Header</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .window {
+      overflow: hidden;
+      color: oklch(92% 0 0deg);
+      background: oklch(0.18 0.01 270);
+      border: 1px solid oklch(1 0 0 / 10%);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: 0 24px 48px oklch(0 0 0 / 16%);
+    }
+
+    .bar {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      height: 2.25rem;
+      padding-inline: 0.875rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: oklch(75% 0 0deg);
+      border-bottom: 1px solid oklch(1 0 0 / 8%);
+    }
+
+    .dots {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .dots i {
+      width: 0.5rem;
+      height: 0.5rem;
+      background: oklch(1 0 0 / 22%);
+      border-radius: 999px;
+    }
+
+    .code {
+      padding: 1.25rem 1.5rem;
+      margin: 0;
+      overflow: auto;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.7;
+      color: oklch(92% 0 0deg);
+    }
+  </style>
+</head>
+<body>
+  <section class="d-flex min-vh-100 align-items-center px-7 py-11">
+    <div class="row g-7 align-items-center w-100">
+      <div class="col-12 lg:col-6">
+        <div class="d-flex flex-column align-items-start gap-4">
+          <h1 class="mb-0" style="font-size: clamp(2.25rem, 4vw, 3.5rem); letter-spacing: -0.035em; line-height: 1.08; font-weight: 600">The promise, then the code</h1>
+          <p class="fg-3 mb-0" style="max-width: 32rem; font-size: 1.0625rem; line-height: 1.6">A short sample beside the headline. Useful when the reader came to see how little they have to write.</p>
+          <a class="btn btn-solid theme-primary btn-lg gap-2" href="#">Copy the starter <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="col-12 lg:col-6">
+        <div class="window">
+          <div class="bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            hero.tsx
+          </div>
+          <pre class="code"><code>import { Button } from "@/components/ui/button"
+
+export function Start() {
+  return (
+    &lt;Button size="lg"&gt;
+      Get started
+    &lt;/Button&gt;
+  )
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

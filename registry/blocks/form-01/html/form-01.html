@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Change password</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto" style="max-width: 28rem">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Change password</div>
+        <div class="card-description">Pick a new password you do not use anywhere else.</div>
+      </div>
+      <div class="card-body">
+        <form class="d-flex flex-column gap-4">
+          <div class="field-group">
+            <div class="form-field" role="group">
+              <label class="form-label" for="current-password">Current password</label>
+              <input class="form-control" id="current-password" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="form-field" role="group">
+              <label class="form-label" for="new-password">New password</label>
+              <input class="form-control" id="new-password" type="password" autocomplete="new-password" required>
+              <div class="strength" data-bs-strength data-bs-min-length="12">
+                <div class="strength-segment"></div>
+                <div class="strength-segment"></div>
+                <div class="strength-segment"></div>
+                <div class="strength-segment"></div>
+              </div>
+              <p class="strength-text" aria-live="polite"></p>
+            </div>
+            <div class="form-field" role="group">
+              <label class="form-label" for="confirm-password">Confirm password</label>
+              <input class="form-control" id="confirm-password" type="password" autocomplete="new-password" required>
+            </div>
+          </div>
+          <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+            <li class="d-flex align-items-center gap-2 small"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fg-3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="fg-3">At least 12 characters</span></li>
+            <li class="d-flex align-items-center gap-2 small"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fg-3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="fg-3">One uppercase letter</span></li>
+            <li class="d-flex align-items-center gap-2 small"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fg-3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="fg-3">One lowercase letter</span></li>
+            <li class="d-flex align-items-center gap-2 small"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fg-3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="fg-3">One number</span></li>
+            <li class="d-flex align-items-center gap-2 small"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fg-3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="fg-3">One symbol</span></li>
+          </ul>
+          <button type="submit" class="btn btn-solid theme-primary" disabled>Update password</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+</body>
+</html>

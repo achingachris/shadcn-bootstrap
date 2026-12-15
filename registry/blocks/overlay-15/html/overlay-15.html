@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loading skeletons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 px-7 py-9">
+    <div class="mx-auto" style="max-width: 56rem">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-6">
+        <div>
+          <p class="fg-3 small mb-2">Reports · Loading</p>
+          <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Weekly snapshot</h1>
+        </div>
+        <button type="button" class="btn btn-outline">Show content</button>
+      </div>
+
+      <div class="row g-4 mb-5">
+        <div class="col-12 md:col-4">
+          <div class="card">
+            <div class="card-header">
+              <div class="skeleton rounded-2" style="height: 1.25rem; width: 60%"></div>
+            </div>
+            <div class="card-body">
+              <div class="d-flex flex-column gap-3">
+                <div class="skeleton rounded-2" style="height: 2rem; width: 40%"></div>
+                <div class="skeleton rounded-2" style="height: 0.75rem; width: 80%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 md:col-8">
+          <div class="border rounded-3 p-4 h-100">
+            <p class="small fw-medium mb-3">Mentions</p>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
+              <li class="d-flex align-items-center gap-3">
+                <div class="skeleton rounded-circle flex-shrink-0" style="width: 2rem; height: 2rem"></div>
+                <div class="skeleton rounded-2 flex-grow-1" style="height: 0.85rem"></div>
+              </li>
+              <li class="d-flex align-items-center gap-3">
+                <div class="skeleton rounded-circle flex-shrink-0" style="width: 2rem; height: 2rem"></div>
+                <div class="skeleton rounded-2 flex-grow-1" style="height: 0.85rem"></div>
+              </li>
+              <li class="d-flex align-items-center gap-3">
+                <div class="skeleton rounded-circle flex-shrink-0" style="width: 2rem; height: 2rem"></div>
+                <div class="skeleton rounded-2 flex-grow-1" style="height: 0.85rem"></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Plan</th>
+              <th class="text-end">MRR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="skeleton rounded-2 d-inline-block" style="height: 0.85rem; width: 70%"></div></td>
+              <td><div class="skeleton rounded-2 d-inline-block" style="height: 0.85rem; width: 70%"></div></td>
+              <td class="text-end"><div class="skeleton rounded-2 d-inline-block" style="height: 0.85rem; width: 70%"></div></td>
+            </tr>
+            <tr>
+              <td><div class="skeleton rounded-2 d-inline-block" style="height: 0.85rem; width: 70%"></div></td>
+              <td><div class="skeleton rounded-2 d-inline-block" style="height: 0.85rem; width: 70%"></div></td>
+              <td class="text-end"><div class="skeleton rounded-2 d-inline-block" style="height: 0.85rem; width: 70%"></div></td>
+            </tr>
+            <tr>
+              <td><div class="skeleton rounded-2 d-inline-block" style="height: 0.85rem; width: 70%"></div></td>
+              <td><div class="skeleton rounded-2 d-inline-block" style="height: 0.85rem; width: 70%"></div></td>
+              <td class="text-end"><div class="skeleton rounded-2 d-inline-block" style="height: 0.85rem; width: 70%"></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

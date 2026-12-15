@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanban board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 78rem">
+    <header class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <p class="fg-3 small mb-1">Sprint 14</p>
+        <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Kanban board</h1>
+      </div>
+      <form class="d-flex gap-2">
+        <input class="form-control" placeholder="Add card to Backlog..." aria-label="New card title" style="width: 14rem">
+        <button type="submit" class="btn btn-solid theme-primary btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Add</button>
+      </form>
+    </header>
+    <div class="row g-3">
+      <div class="sm:col-6 lg:col-3">
+        <section class="bg-1 border p-3 h-100 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+          <div class="d-flex align-items-center justify-content-between">
+            <h2 class="h6 mb-0">Backlog</h2>
+            <span class="badge badge-outline">1</span>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <article class="bg-body border p-3 d-flex flex-column gap-2" style="border-radius: var(--radius)">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="fg-3 font-monospace" style="font-size: 0.75rem">K-101</span>
+                <span class="badge badge-outline">CSS</span>
+              </div>
+              <p class="small fw-medium mb-0">Audit RTL padding on sidebar</p>
+              <div class="d-flex justify-content-between pt-1">
+                <button type="button" class="btn btn-text btn-icon btn-sm" disabled aria-label="Move Audit RTL padding on sidebar left"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+                <button type="button" class="btn btn-text btn-icon btn-sm"  aria-label="Move Audit RTL padding on sidebar right"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+      <div class="sm:col-6 lg:col-3">
+        <section class="bg-1 border p-3 h-100 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+          <div class="d-flex align-items-center justify-content-between">
+            <h2 class="h6 mb-0">In Progress</h2>
+            <span class="badge badge-outline">2</span>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <article class="bg-body border p-3 d-flex flex-column gap-2" style="border-radius: var(--radius)">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="fg-3 font-monospace" style="font-size: 0.75rem">K-102</span>
+                <span class="badge badge-outline">Auth</span>
+              </div>
+              <p class="small fw-medium mb-0">Add SCIM group mapping</p>
+              <div class="d-flex justify-content-between pt-1">
+                <button type="button" class="btn btn-text btn-icon btn-sm"  aria-label="Move Add SCIM group mapping left"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+                <button type="button" class="btn btn-text btn-icon btn-sm"  aria-label="Move Add SCIM group mapping right"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+              </div>
+            </article>
+            <article class="bg-body border p-3 d-flex flex-column gap-2" style="border-radius: var(--radius)">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="fg-3 font-monospace" style="font-size: 0.75rem">K-103</span>
+                <span class="badge badge-outline">Perf</span>
+              </div>
+              <p class="small fw-medium mb-0">Benchmark 1k-row virtual table</p>
+              <div class="d-flex justify-content-between pt-1">
+                <button type="button" class="btn btn-text btn-icon btn-sm"  aria-label="Move Benchmark 1k-row virtual table left"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+                <button type="button" class="btn btn-text btn-icon btn-sm"  aria-label="Move Benchmark 1k-row virtual table right"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+      <div class="sm:col-6 lg:col-3">
+        <section class="bg-1 border p-3 h-100 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+          <div class="d-flex align-items-center justify-content-between">
+            <h2 class="h6 mb-0">Review</h2>
+            <span class="badge badge-outline">1</span>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <article class="bg-body border p-3 d-flex flex-column gap-2" style="border-radius: var(--radius)">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="fg-3 font-monospace" style="font-size: 0.75rem">K-104</span>
+                <span class="badge badge-outline">Docs</span>
+              </div>
+              <p class="small fw-medium mb-0">Publish v0.0.6 changelog</p>
+              <div class="d-flex justify-content-between pt-1">
+                <button type="button" class="btn btn-text btn-icon btn-sm"  aria-label="Move Publish v0.0.6 changelog left"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+                <button type="button" class="btn btn-text btn-icon btn-sm"  aria-label="Move Publish v0.0.6 changelog right"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+      <div class="sm:col-6 lg:col-3">
+        <section class="bg-1 border p-3 h-100 d-flex flex-column gap-3" style="border-radius: var(--radius)">
+          <div class="d-flex align-items-center justify-content-between">
+            <h2 class="h6 mb-0">Done</h2>
+            <span class="badge badge-outline">1</span>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <article class="bg-body border p-3 d-flex flex-column gap-2" style="border-radius: var(--radius)">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="fg-3 font-monospace" style="font-size: 0.75rem">K-105</span>
+                <span class="badge badge-outline">Tokens</span>
+              </div>
+              <p class="small fw-medium mb-0">Migrate dark theme tokens</p>
+              <div class="d-flex justify-content-between pt-1">
+                <button type="button" class="btn btn-text btn-icon btn-sm"  aria-label="Move Migrate dark theme tokens left"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+                <button type="button" class="btn btn-text btn-icon btn-sm" disabled aria-label="Move Migrate dark theme tokens right"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

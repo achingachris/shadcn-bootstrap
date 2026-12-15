@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Session length</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+  <style>
+    .plot {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      align-items: end;
+      height: 16rem;
+      gap: 1rem;
+      padding-block: 0.5rem 0;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .col {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+    }
+
+    .whisker {
+      position: absolute;
+      width: 1px;
+      background: var(--foreground);
+      opacity: 0.5;
+    }
+
+    .cap {
+      position: absolute;
+      width: 1rem;
+      height: 1px;
+      background: var(--foreground);
+      opacity: 0.5;
+    }
+
+    .box {
+      position: absolute;
+      width: 2.25rem;
+      border: 1px solid var(--border);
+      border-radius: 0.25rem;
+      background: color-mix(in oklab, var(--chart-1) 35%, transparent);
+    }
+
+    .median {
+      position: absolute;
+      inset-inline: 0;
+      height: 2px;
+      background: var(--chart-1);
+    }
+
+    .ticks {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 1rem;
+      margin-block-start: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--bs-secondary-color, var(--muted-foreground));
+      text-align: center;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin-block-start: 1rem;
+      font-size: 0.8125rem;
+    }
+  </style>
+</head>
+<body>
+  <section class="px-7 py-11">
+    <div class="row">
+      <div class="col-12 lg:col-10" style="margin-inline: auto">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Session length</div>
+            <div class="card-description">Minutes by device class (min, Q1, median, Q3, max)</div>
+          </div>
+          <div class="card-body">
+            <div class="plot" role="img" aria-label="Box plots of session length by device">
+                <div class="col" title="Mobile: median 78">
+                  <span class="whisker" style="bottom: 14.285714285714285%; height: 57.142857142857146%"></span>
+                  <span class="cap" style="bottom: 14.285714285714285%"></span>
+                  <span class="cap" style="bottom: 71.42857142857143%"></span>
+                  <span class="box" style="bottom: 30%; height: 23.57142857142857%">
+                    <span class="median" style="bottom: 48.484848484848484%"></span>
+                  </span>
+                </div>
+                <div class="col" title="Desktop: median 98">
+                  <span class="whisker" style="bottom: 25%; height: 64.28571428571429%"></span>
+                  <span class="cap" style="bottom: 25%"></span>
+                  <span class="cap" style="bottom: 89.28571428571429%"></span>
+                  <span class="box" style="bottom: 42.857142857142854%; height: 27.142857142857146%">
+                    <span class="median" style="bottom: 47.368421052631575%"></span>
+                  </span>
+                </div>
+                <div class="col" title="Tablet: median 86">
+                  <span class="whisker" style="bottom: 20%; height: 58.57142857142857%"></span>
+                  <span class="cap" style="bottom: 20%"></span>
+                  <span class="cap" style="bottom: 78.57142857142857%"></span>
+                  <span class="box" style="bottom: 35.714285714285715%; height: 24.285714285714285%">
+                    <span class="median" style="bottom: 47.05882352941176%"></span>
+                  </span>
+                </div>
+                <div class="col" title="TV: median 66">
+                  <span class="whisker" style="bottom: 7.142857142857142%; height: 57.14285714285715%"></span>
+                  <span class="cap" style="bottom: 7.142857142857142%"></span>
+                  <span class="cap" style="bottom: 64.28571428571429%"></span>
+                  <span class="box" style="bottom: 21.428571428571427%; height: 22.857142857142858%">
+                    <span class="median" style="bottom: 50%"></span>
+                  </span>
+                </div>
+            </div>
+            <div class="ticks">
+              <span>Mobile</span>
+              <span>Desktop</span>
+              <span>Tablet</span>
+              <span>TV</span>
+            </div>
+            <div class="legend" aria-hidden="true">
+              <span>Mobile: 40-120 (med 78)</span>
+              <span>Desktop: 55-145 (med 98)</span>
+              <span>Tablet: 48-130 (med 86)</span>
+              <span>TV: 30-110 (med 66)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

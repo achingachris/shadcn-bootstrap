@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/finance/invoices/new/page.module.css"
+    },
+    {
+      "path": "html/finance-08.html",
+      "type": "page",
+      "framework": "html",
+      "target": "invoice-new.html"
     }
   ]
 }

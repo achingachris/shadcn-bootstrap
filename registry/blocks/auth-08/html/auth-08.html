@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workspace invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.6/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="min-vh-100 d-flex align-items-center justify-content-center p-7 md:p-11">
+    <article class="w-100 d-flex flex-column gap-5" style="max-width: 38rem">
+      <header class="d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom pb-3">
+        <span class="d-inline-flex align-items-center gap-2 small fw-medium">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+          Workspace invitation
+        </span>
+        <span class="fg-3 small">Expires in 6 days</span>
+      </header>
+
+      <div class="d-flex flex-column gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="avatar">
+            <span class="avatar-fallback">JK</span>
+          </span>
+          <div class="small">
+            <span class="fw-medium">Jordan Kim</span>
+            <span class="fg-3"> invited you to join</span>
+          </div>
+        </div>
+
+        <h1 class="mb-0" style="font-size: clamp(2.25rem, 5vw, 3.5rem); letter-spacing: -0.045em; line-height: 0.98">
+          Northwind / Product
+        </h1>
+        <p class="fg-3 mb-0" style="max-width: 32rem; line-height: 1.55">
+          Review briefs, leave inline decisions, and publish the Friday summary with the core product team.
+        </p>
+      </div>
+
+      <dl class="d-grid grid-cols-1 sm:grid-cols-3 gap-4 border-top border-bottom py-4 mb-0">
+        <div>
+          <dt class="fg-3 small fw-normal mb-1">Your role</dt>
+          <dd class="mb-0"><span class="badge badge-outline">Editor</span></dd>
+        </div>
+        <div>
+          <dt class="fg-3 small fw-normal mb-1">Workspace</dt>
+          <dd class="mb-0 font-monospace small">northwind.acme.app</dd>
+        </div>
+        <div>
+          <dt class="fg-3 small fw-normal mb-1">Teammates</dt>
+          <dd class="mb-0">
+            <div class="avatar-stack">
+              <span class="avatar avatar-sm"><span class="avatar-fallback">AO</span></span>
+              <span class="avatar avatar-sm"><span class="avatar-fallback">ML</span></span>
+              <span class="avatar avatar-sm"><span class="avatar-fallback">SR</span></span>
+              <div class="avatar-group-count">+8</div>
+            </div>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-solid theme-primary">Accept invitation</button>
+          <button type="button" class="btn btn-outline">Decline</button>
+        </div>
+        <p class="fg-3 small mb-0">Signed in as amina@northwind.com</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

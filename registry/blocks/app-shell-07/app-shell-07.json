@@ -28,6 +28,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/shell/docs/page.module.css"
+    },
+    {
+      "path": "html/app-shell-07.html",
+      "type": "page",
+      "framework": "html",
+      "target": "docs.html"
     }
   ]
 }

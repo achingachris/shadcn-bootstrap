@@ -33,6 +33,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/communication/chat/page.module.css"
+    },
+    {
+      "path": "html/communication-01.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chat.html"
     }
   ]
 }

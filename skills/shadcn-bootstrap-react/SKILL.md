@@ -1,12 +1,12 @@
 ---
 name: shadcn-bootstrap-react
-description: Set up shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6, in a React app built with Vite. Covers installing Bootstrap 6 and shadcn-bootstrap from npm, the @/ path alias, importing the CSS in order in src/main.tsx, loading Bootstrap's JavaScript, copying components into src/components/ui/, using them like shadcn/ui, and a dark mode toggle. Use when adding shadcn-bootstrap to a React or Vite project, using <Button variant="outline"> or <Card> on Bootstrap 6 in React, wiring Bootstrap's JS into a React SPA, or when React components render unstyled or data-bs-toggle does nothing. For server rendering use the Next.js skill.
+description: Set up shadcn-bootstrap in a React app built with Vite. Covers installing Bootstrap 6 and shadcn-bootstrap from npm, the @/ path alias, importing the CSS in order in src/main.tsx, loading Bootstrap's JavaScript, copying components into src/components/ui/, using them like shadcn/ui, and a dark mode toggle. Use when adding shadcn-bootstrap to a React or Vite project, using <Button variant="outline"> or <Card> on Bootstrap 6 in React, wiring Bootstrap's JS into a React SPA, or when React components render unstyled or data-bs-toggle does nothing. For server rendering use the Next.js skill.
 guide: /docs/frameworks/react/
 ---
 
 # shadcn-bootstrap with React (Vite)
 
-shadcn-bootstrap is an unofficial community port of shadcn/ui for Bootstrap 6. Its React components keep shadcn's API (`variant`, `size`, `asChild`, `buttonVariants()`, `data-slot`) and render Bootstrap 6 classes; shadcn-bootstrap's CSS supplies the look and Bootstrap's JavaScript supplies behavior through `data-bs-*` attributes. This skill covers a client-rendered Vite app. For Next.js, use `shadcn-bootstrap-next`.
+shadcn-bootstrap targets Bootstrap 6. Its React components keep shadcn's API (`variant`, `size`, `asChild`, `buttonVariants()`, `data-slot`) and render Bootstrap 6 classes; shadcn-bootstrap's CSS supplies the look and Bootstrap's JavaScript supplies behavior through `data-bs-*` attributes. This skill covers a client-rendered Vite app. For Next.js, use `shadcn-bootstrap-next`.
 
 The components target **React 19** (ref as a prop, no `forwardRef`; `<Context value>`; `React.use`).
 

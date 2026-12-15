@@ -20,6 +20,12 @@
       "type": "file",
       "framework": "react",
       "target": "app/overlays/nps/page.module.css"
+    },
+    {
+      "path": "html/overlay-20.html",
+      "type": "page",
+      "framework": "html",
+      "target": "overlay.html"
     }
   ]
 }
