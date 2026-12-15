@@ -60,7 +60,7 @@ function registryAliases() {
 }
 
 export default defineConfig({
-  site: "https://shadcn-bootstrap.vercel.app",
+  site: "https://shadcn-bootstrap.pages.dev",
   integrations: [mdx(), react()],
   // Footer moved from Components to UI Blocks; keep its old address working.
   redirects: {

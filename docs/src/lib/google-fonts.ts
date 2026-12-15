@@ -1,7 +1,7 @@
 // The font list behind the theme generator's font picker. Build time only (Node).
 //
-// With GOOGLE_FONTS_API_KEY set (docs/.env locally, the project's environment variables on
-// Vercel), the list is every family in Google Fonts, most popular first, from the Google
+// With GOOGLE_FONTS_API_KEY set (docs/.env locally, the Cloudflare Pages project's
+// variables), the list is every family in Google Fonts, most popular first, from the Google
 // Fonts Developer API. The key stays on the build machine: pages get the list, never the key.
 // Without a key, or when the request fails, the build carries on with a short built-in list.
 import { FONT_CATEGORIES, fromTuple, type FontCategory, type FontEntry, type FontTuple } from "./fonts";
