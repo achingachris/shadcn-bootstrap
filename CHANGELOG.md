@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.0.7](https://github.com/achingachris/shadcn-bootstrap/compare/v0.0.6...v0.0.7) (2026-12-14)
+
+
+### Features
+
+* **registry:** add a plain HTML page for every block ([#81](https://github.com/achingachris/shadcn-bootstrap/issues/81)) ([73e559d](https://github.com/achingachris/shadcn-bootstrap/commit/73e559d54518dfacb31f9af444cf4ec8d7f83971))
+
+
+### Miscellaneous Chores
+
+* add @vercel/speed-insights package and integrate into documentation layout ([8a53398](https://github.com/achingachris/shadcn-bootstrap/commit/8a53398616fb6ff59b6a77a338d91d8cf1ca69a1))
+
 ## [0.0.6](https://github.com/achingachris/shadcn-bootstrap/compare/v0.1.0...v0.0.6) (2026-12-09)
 
 
