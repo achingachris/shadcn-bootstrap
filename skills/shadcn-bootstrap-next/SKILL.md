@@ -109,7 +109,7 @@ done
 
 Also copy every name in each component's `registryDependencies` (`dist/registry/<name>/<name>.json`). Only components in the version you installed are in the package. See `shadcn-bootstrap-components`.
 
-Whole pages and page sections (navbars, login and signup pages, sidebar layouts, dashboards, marketing sections and more) are blocks: see https://shadcn-bootstrap.vercel.app/docs/blocks/. A block is in `dist/registry/blocks/<name>/` from the version in its catalog `release` (the dashboard, login, signup and sidebar blocks ship in `0.0.5`, the rest in `0.0.6`, so earlier versions have none); its `<name>.json` gives each file's `target` (such as `app/login/page.tsx`; files without one go in `components/`), the components to copy first (`registryDependencies`) and the npm packages it imports (`dependencies`).
+Whole pages and page sections (navbars, login and signup pages, sidebar layouts, dashboards, marketing sections and more) are blocks: see https://shadcn-bootstrap.pages.dev/docs/blocks/. A block is in `dist/registry/blocks/<name>/` from the version in its catalog `release` (the dashboard, login, signup and sidebar blocks ship in `0.0.5`, the rest in `0.0.6`, so earlier versions have none); its `<name>.json` gives each file's `target` (such as `app/login/page.tsx`; files without one go in `components/`), the components to copy first (`registryDependencies`) and the npm packages it imports (`dependencies`).
 
 ---
 
