@@ -119,7 +119,9 @@ const blockIndex = [];
 for (const b of blocks) {
   const files = [];
   for (const f of b.files) {
-    const contents = await readFile(join(blocksDir, b.name, f.path), "utf8");
+    let contents = await readFile(join(blocksDir, b.name, f.path), "utf8");
+    // An HTML page links shadcn-bootstrap from the CDN: pin it to the version it ships in.
+    if (f.framework === "html") contents = contents.replace(/shadcn-bootstrap@\d+\.\d+\.\d+/g, `shadcn-bootstrap@${pkg.version}`);
     await write(join(out, "blocks", b.name, f.path), contents);
     files.push({ ...f, sha256: sha256(contents) });
   }
