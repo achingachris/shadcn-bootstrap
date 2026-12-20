@@ -9,7 +9,8 @@
       ".input-group",
       ".input-group-text",
       ".input-group-text-block-start",
-      ".input-group-text-block-end"
+      ".input-group-text-block-end",
+      ".input-group-label"
     ]
   },
   "files": [
@@ -34,6 +35,22 @@
       "type": "vue"
     },
     {
+      "path": "vue/InputGroupButton.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/InputGroupText.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/InputGroupInput.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/InputGroupTextarea.vue",
+      "type": "vue"
+    },
+    {
       "path": "vue/index.ts",
       "type": "vue"
     },
@@ -44,7 +61,8 @@
   ],
   "registryDependencies": [
     "input",
-    "button"
+    "button",
+    "textarea"
   ],
   "cssVars": [
     "--input",
