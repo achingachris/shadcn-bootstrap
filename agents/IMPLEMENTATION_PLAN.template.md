@@ -99,7 +99,7 @@ packages/cli/src/                 zero-dep CLI, copied to dist/bin/
 ### Phase 3: Components
 Build in batches (table below). For each component:
 1. Read the v6 source (`node_modules/bootstrap/scss/**/_<component>.scss`) and its token map.
-2. Write `packages/css/scss/components/_<name>.scss` in `@layer custom`, overriding `--bs-<component>-*` tokens first and properties second.
+2. Write `packages/css/scss/components/_<name>.scss` in `@layer custom`, overriding `--bs-<component>-*` tokens first and properties second. Tokens Bootstrap doesn't define are `--sb-<component>-*`.
 3. Write the components: `react/<name>.tsx`, `vue/*.vue` + `index.ts`, `angular/<name>.ts`, matching shadcn's component names and props. Type-check them.
 4. Add `registry/<name>/<name>.json` (listing every file) + `<name>.example.html`; set `status: "built"` in `catalog.json`. If the component introduces new markup, teach `docs/src/lib/frameworks.ts` to map it.
 5. Check light, dark, `dir="rtl"`, keyboard focus, disabled and invalid states on the docs page.

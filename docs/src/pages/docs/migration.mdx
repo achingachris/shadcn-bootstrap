@@ -139,7 +139,7 @@ The exceptions come from Bootstrap's JavaScript owning the behavior instead of R
 | Calendar, Date Picker | `Date` objects, `onSelect`, a Popover around a Calendar | ISO strings (`["2026-05-12"]`), a `change.bs.datepicker` event, and one Date Picker component |
 | Combobox | Popover + Command | Single select keeps a button trigger; multiple values and free text use `ComboboxControl` |
 | Command | `cmdk` filtering and keyboard navigation | A styled list; filtering and arrow keys are yours |
-| Resizable | `orientation`, draggable handles | `direction`, sizes from `--bs-resizable-panel-size`; handles don't drag yet |
+| Resizable | `orientation`, draggable handles | `direction`, sizes from `--sb-resizable-panel-size`; handles don't drag yet |
 | Chart | `ChartContainer config={…}` around Recharts | No `config`; container, tooltip and legend are styling. Point series at `var(--chart-1)` to `var(--chart-5)`. Area, bar, line, pie, radar and radial charts can be [drawn in CSS](/docs/charts/area/) with no library |
 
 Here is a Dialog after the swap. Run it: the trigger and the close buttons work through `data-bs-*` with no state in your component. The tabs show the same thing for each framework.

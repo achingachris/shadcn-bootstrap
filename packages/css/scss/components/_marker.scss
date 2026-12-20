@@ -8,18 +8,18 @@
 
 @layer custom {
   .marker {
-    --bs-marker-gap: 0.5rem;
-    --bs-marker-color: var(--muted-foreground);
-    --bs-marker-border-color: var(--border);
+    --sb-marker-gap: 0.5rem;
+    --sb-marker-color: var(--muted-foreground);
+    --sb-marker-border-color: var(--border);
 
     display: inline-flex;
-    gap: var(--bs-marker-gap);
+    gap: var(--sb-marker-gap);
     align-items: center;
     width: fit-content;
     max-width: 100%;
     font-size: 0.75rem;
     line-height: 1rem;
-    color: var(--bs-marker-color);
+    color: var(--sb-marker-color);
     text-decoration: none;
     outline: 0;
 
@@ -43,7 +43,7 @@
     width: 100%;
     padding-block-end: 0.75rem;
     margin-block-end: 0.25rem;
-    border-block-end: var(--bs-border-width) solid var(--bs-marker-border-color);
+    border-block-end: var(--bs-border-width) solid var(--sb-marker-border-color);
   }
 
   .marker-separator {
@@ -60,7 +60,7 @@
       flex: 1;
       height: 0;
       content: "";
-      border-block-start: var(--bs-border-width) solid var(--bs-marker-border-color);
+      border-block-start: var(--bs-border-width) solid var(--sb-marker-border-color);
     }
   }
 

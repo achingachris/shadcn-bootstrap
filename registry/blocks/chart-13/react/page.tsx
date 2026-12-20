@@ -51,14 +51,14 @@ export default function Page() {
               <CardDescription>Select a segment to focus the center total</CardDescription>
             </CardHeader>
             <CardContent>
-              <ChartContainer style={vars({ "--bs-chart-polar-size": "16rem" })}>
+              <ChartContainer style={vars({ "--sb-chart-polar-size": "16rem" })}>
                 <div className="chart-plot" role="group" aria-label="Donut chart of visitors by browser">
                   <div
                     className="chart-pie"
                     style={vars({
                       "--chart-max": total,
-                      "--bs-chart-sector-gap": "5px",
-                      "--bs-chart-active-offset": "0.04",
+                      "--sb-chart-sector-gap": "5px",
+                      "--sb-chart-active-offset": "0.04",
                     })}
                   >
                     <div className="chart-points" role="list">

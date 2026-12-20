@@ -9,7 +9,7 @@ type Direction = "horizontal" | "vertical";
 const ResizableDirectionContext = React.createContext<Direction | null>(null);
 
 /**
- * Resizable panel group. Layout and styling only: set `--bs-resizable-panel-size` on
+ * Resizable panel group. Layout and styling only: set `--sb-resizable-panel-size` on
  * each panel (or a style attribute). Drag behavior is a later small ESM helper; this
  * port does not use react-resizable-panels. shadcn's `orientation` prop is `direction` here.
  */

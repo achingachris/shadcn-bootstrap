@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 // Chart: theme tokens and chrome for charts. Bootstrap 6 has no chart base.
-// --chart-1…5 are defined in themes; .chart aliases them as --bs-chart-* for
+// --chart-1…5 are defined in themes; .chart aliases them as --sb-chart-* for
 // series colors.
 //
 // Unlike shadcn/ui, this port does NOT wrap Recharts (or any chart library).

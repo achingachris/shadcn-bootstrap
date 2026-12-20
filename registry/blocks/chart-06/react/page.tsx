@@ -39,15 +39,15 @@ export default function Page() {
               <CardDescription>Ranked by sessions this quarter</CardDescription>
             </CardHeader>
             <CardContent>
-              <ChartContainer style={vars({ "--bs-chart-aspect-ratio": "auto", "--bs-chart-min-height": "18rem" })}>
+              <ChartContainer style={vars({ "--sb-chart-aspect-ratio": "auto", "--sb-chart-min-height": "18rem" })}>
                 <div className="chart-plot" role="group" aria-label="Browser sessions ranked horizontally">
                   <div
                     className="chart-bars chart-bars-horizontal"
                     style={vars({
                       "--chart-max": max,
-                      "--bs-chart-bar-radius": "4px",
-                      "--bs-chart-axis-width": "4.5rem",
-                      "--bs-chart-label-offset": "0.5rem",
+                      "--sb-chart-bar-radius": "4px",
+                      "--sb-chart-axis-width": "4.5rem",
+                      "--sb-chart-label-offset": "0.5rem",
                       marginInlineEnd: "2.5rem",
                     })}
                   >

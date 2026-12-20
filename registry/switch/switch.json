@@ -44,6 +44,7 @@
     "--primary-foreground",
     "--background",
     "--foreground",
+    "--destructive",
     "--ring"
   ]
 }

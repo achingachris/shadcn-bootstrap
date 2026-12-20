@@ -92,6 +92,7 @@ dist/                              Build output (gitignored, published to npm)
 - Colors are `light-dark(light, dark)`. `light-dark()` only accepts colors, so never wrap lengths or percentages in it.
 - `--font-sans` and `--font-mono` are tokens too (`fonts` in `themes.mjs`). Don't declare them in the bridge: its `:root` block is unlayered and would beat every theme file. The bridge only maps them onto `--bs-body-font-family` and `--bs-font-mono`.
 - `[data-sb-theme]` re-applies the bridge inside a subtree, so scoped themes work. Keep that selector on the bridge.
+- Component variables: `--bs-*` only for names Bootstrap 6 defines (check `dist/css/bootstrap.css`); set them to restyle a Bootstrap component, never invent one. Every variable shadcn-bootstrap adds is `--sb-<component>-*`, whether on its own components (`--sb-chart-*`, `--sb-footer-*`) or on Bootstrap's (`--sb-card-spacing`, `--sb-popover-offset`), so a later Bootstrap alpha can't define the same name. shadcn's theme tokens (`--primary`, `--radius`, `--chart-1`) keep their own names. If an alpha ships a component we built (a chart, say), move our names onto its `--bs-*` ones in one PR.
 
 ### Components
 

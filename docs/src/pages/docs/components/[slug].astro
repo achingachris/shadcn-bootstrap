@@ -254,9 +254,11 @@ const headings = built
         title={deps.length || extras.length ? `${entry.title} with ${entry.name}.css and its dependencies` : `${entry.title} with only ${entry.name}.css`}
       />
 
+      {manifest.cssVars.length > 0 && (<>
       <h2 id="css-variables">CSS variables</h2>
       <p>Tokens this component reads. Change them in <code>tokens.css</code> or with the <a href="/themes/">theme generator</a>.</p>
       <p class="d-flex flex-wrap gap-2">{manifest.cssVars.map((v) => <code>{v}</code>)}</p>
+      </>)}
       </>)}
       {manifest.registryDependencies.length > 0 && (
         <p>Depends on: {manifest.registryDependencies.map((d, i) => <>{i > 0 && ", "}<a href={depHref(d)}>{catalog.components.find((c) => c.name === d)?.title ?? d}</a></>)}. <code>add</code> installs dependencies automatically.</p>

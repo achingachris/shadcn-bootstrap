@@ -44,9 +44,9 @@ export default function Page() {
               <CardDescription>2025 versus 2024 by quarter</CardDescription>
             </CardHeader>
             <CardContent>
-              <ChartContainer style={vars({ "--bs-chart-aspect-ratio": "auto", "--bs-chart-min-height": "16rem" })}>
+              <ChartContainer style={vars({ "--sb-chart-aspect-ratio": "auto", "--sb-chart-min-height": "16rem" })}>
                 <div className="chart-plot" role="group" aria-label="Bookings by quarter for 2024 and 2025">
-                  <div className="chart-bars" style={vars({ "--chart-max": max, "--bs-chart-bar-radius": "4px" })}>
+                  <div className="chart-bars" style={vars({ "--chart-max": max, "--sb-chart-bar-radius": "4px" })}>
                     <div className="chart-grid" />
                     <div className="chart-points" role="list">
                       {data.map((point) => (

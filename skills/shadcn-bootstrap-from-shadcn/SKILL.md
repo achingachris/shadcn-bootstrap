@@ -66,7 +66,7 @@ Different, because Bootstrap's JavaScript owns the behavior:
 - **Combobox**: single-select can keep a button trigger. Multiple selection, editable search and custom values use `ComboboxControl` + `ComboboxControlInput` (Bootstrap 6 Alpha 2 `.combobox-control`), not a chip input.
 - **Chart**: no `config` prop and no Recharts wrapper. `ChartContainer`, `ChartTooltip` and `ChartLegend` are presentational. Every chart type in shadcn's gallery has a CSS version (`.chart-area`, `.chart-bars`, `.chart-line`, `.chart-pie`, `.chart-radar`, `.chart-radial`, values in `style` custom properties, controls with no script); a chart that needs live data or animation can stay on the chart library.
 - **Command**: static list, no `cmdk`. Filtering, the empty state and keyboard navigation between items are yours.
-- **Resizable**: `direction` instead of `orientation`, panel sizes come from `--bs-resizable-panel-size`, and handles do not drag yet.
+- **Resizable**: `direction` instead of `orientation`, panel sizes come from `--sb-resizable-panel-size`, and handles do not drag yet.
 - **Data Table**: `DataTable`, `DataTableToolbar`, `DataTableColumnHeader` and `DataTablePagination` map props to classes. They hold no sorting, filtering or selection state.
 - **Vue** (from shadcn-vue): `as` instead of `as-child`; `v-model` on form controls, with `default-checked` (Checkbox, Switch) or `default-value` (Input, Textarea) for uncontrolled ones.
 - **Angular** (from spartan/ui or similar): `sb` prefix, directives on native elements (`<button sbButton>`, `<input sbInput>`), elements for composites (`<sb-card>`, `<sb-switch>`).
