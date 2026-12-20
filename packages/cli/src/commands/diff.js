@@ -1,0 +1,113 @@
+// diff [names…]: compares your copies with the registry. With names, prints a unified diff per
+// file; without, lists the installed components (and init's files) whose copies differ.
+// Exits 1 when anything differs, like `diff` and `git diff --exit-code`, so CI can check it.
+import { join } from "node:path";
+import { rewriteImports } from "../files.js";
+import { FRAMEWORKS, readConfig } from "../project.js";
+import { openRegistry } from "../registry.js";
+import { CliError, dim, info, ok, readText, sha256, unifiedDiff, warn } from "../util.js";
+import { plan, upstream } from "./add.js";
+
+/** The name `diff` uses for the files init copied: tokens.css, bridge.css, lib/utils.ts. */
+const INIT = "init";
+
+/**
+ * One file against the registry. `recorded` is the hash the CLI wrote: when your copy still
+ * has it, the difference is the registry's (a newer version); otherwise it's your edit.
+ */
+function compare(cwd, dest, theirs, label, recorded) {
+  const mine = readText(join(cwd, dest));
+  if (mine == null) return { dest, missing: true };
+  if (mine === theirs) return null;
+  const upstream = recorded != null && sha256(mine) === recorded;
+  return { dest, upstream, diff: unifiedDiff(theirs, mine, label, `${dest} (yours)`) };
+}
+
+const why = (f) => (f.missing ? "missing" : f.upstream ? "changed in the registry" : "your edits");
+
+async function changes(registry, config, cwd, name) {
+  const p = await plan(registry, config, cwd, name);
+  if (!p) return null;
+  const out = [];
+  // A file another block took over (--overwrite) is that block's to compare now.
+  const recorded = config.installed[name]?.files;
+  for (const f of p.files.filter((f) => !recorded || f.dest in recorded)) {
+    const theirs = await upstream(registry, config, cwd, f, name);
+    const c = compare(cwd, f.dest, theirs, `${f.path} (${registry.version})`, recorded?.[f.dest]);
+    if (c) out.push(c);
+  }
+  return out;
+}
+
+/** init's files that it recorded (a file it kept because it was already there isn't one). */
+async function initChanges(registry, config, cwd) {
+  const recorded = config.files ?? {};
+  const styles = config.paths.styles;
+  const out = [];
+  const check = async (dest, path, sha, transform = (t) => t) => {
+    if (!(dest in recorded) || !path) return;
+    const theirs = transform(await registry.read(path, sha));
+    const c = compare(cwd, dest, theirs, `${path} (${registry.version})`, recorded[dest]);
+    if (c) out.push(c);
+  };
+  await check(`${styles}/tokens.css`, registry.index.styles?.themes?.[config.theme]);
+  await check(`${styles}/bridge.css`, registry.index.styles?.bridge);
+  const source = FRAMEWORKS[config.framework].source;
+  const lib = (registry.index.lib ?? []).find((l) => l.frameworks.includes(source));
+  if (lib && config.paths.utils) {
+    const dest = `${config.paths.utils}.ts`;
+    await check(dest, lib.path, lib.sha256, (t) => rewriteImports(t, dest, cwd, config));
+  }
+  return out;
+}
+
+const hasInitFiles = (config) => Object.keys(config.files ?? {}).length > 0;
+
+export async function diff(cwd, names, flags) {
+  const config = readConfig(cwd);
+  const registry = await openRegistry(flags.registry ?? config.registry);
+  const installed = Object.keys(config.installed);
+  if (!installed.length && !hasInitFiles(config)) return info(`Nothing installed yet. Run "npx shadcn-bootstrap add button".`);
+
+  if (!names.length) {
+    let any = false;
+    const list = (name, c) => {
+      if (!c.length) return;
+      any = true;
+      info(`${name}`);
+      for (const f of c) info(`  ${f.dest} ${dim(`(${why(f)})`)}`);
+    };
+    if (hasInitFiles(config)) list(`${INIT} ${dim("(tokens, bridge, utils)")}`, await initChanges(registry, config, cwd));
+    for (const name of installed) {
+      const c = await changes(registry, config, cwd, name);
+      if (c === null) {
+        any = true;
+        warn(`${name}: no longer in the registry`);
+      } else list(name, c);
+    }
+    if (!any) return ok(`Every installed file matches the registry (${registry.version}).`);
+    info(dim(`\nRun "npx shadcn-bootstrap diff <name>" for the changes.`));
+    process.exitCode = 1;
+    return;
+  }
+
+  let any = false;
+  for (const name of names) {
+    let c;
+    if (name === INIT && !config.installed[INIT]) {
+      if (!hasInitFiles(config)) throw new CliError(`Nothing from init to compare. Run "npx shadcn-bootstrap init".`);
+      c = await initChanges(registry, config, cwd);
+    } else {
+      if (!config.installed[name]) throw new CliError(`${name} isn't installed. Run "npx shadcn-bootstrap add ${name}".`);
+      c = await changes(registry, config, cwd, name);
+      if (c === null) throw new CliError(`${name} is no longer in the registry.`);
+    }
+    if (!c.length) ok(`${name} matches the registry (${registry.version}).`);
+    else any = true;
+    for (const f of c) {
+      if (f.missing) warn(`${f.dest} is missing`);
+      else info(`${dim(`${f.dest}: ${why(f)}`)}\n${f.diff}\n`);
+    }
+  }
+  if (any) process.exitCode = 1;
+}

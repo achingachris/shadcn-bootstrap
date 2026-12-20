@@ -26,6 +26,9 @@
     "url": "https://github.com/achingachris/shadcn-bootstrap/issues"
   },
   "type": "module",
+  "bin": {
+    "shadcn-bootstrap": "dist/bin/cli.js"
+  },
   "files": [
     "dist"
   ],
@@ -67,8 +70,10 @@
   "scripts": {
     "build:css": "node scripts/build-css.mjs",
     "build:registry": "node scripts/build-registry.mjs",
-    "build": "npm run build:css && npm run build:registry && npm run build:plan",
+    "build:cli": "node scripts/build-cli.mjs",
+    "build": "npm run build:css && npm run build:registry && npm run build:cli && npm run build:plan",
     "lint": "stylelint \"packages/css/**/*.scss\"",
+    "test": "npm run build:css && npm run build:registry && npm run build:cli && vitest run",
     "typecheck": "node scripts/typecheck-registry.mjs",
     "docs:dev": "npm run dev -w docs",
     "docs:build": "npm run build && npm run build -w docs",
@@ -85,6 +90,7 @@
     "sass": "1.108.2",
     "sharp": "0.35.5",
     "stylelint": "18.1.0",
-    "stylelint-config-standard-scss": "18.0.0"
+    "stylelint-config-standard-scss": "18.0.0",
+    "vitest": "5.1.2"
   }
 }
