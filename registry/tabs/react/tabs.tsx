@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils";
 
 // Bootstrap's tab plugin switches panes on click (data-bs-toggle="tab" + data-bs-target). Its arrow,
 // Home and End keys are bound per Tab instance, so each trigger creates its instance on mount;
-// these components wire the ids and keep the value.
+// these components wire the ids and keep the value. With `value` set, React alone moves `.active`:
+// Bootstrap's switch is canceled and `onValueChange` reports the request.
 
 type TabsContextValue = { baseId: string; value: string | undefined; orientation: "horizontal" | "vertical" };
 
@@ -36,19 +37,33 @@ function Tabs({ className, value, defaultValue, onValueChange, orientation = "ho
     [ref],
   );
 
+  const controlled = value !== undefined;
   React.useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const onShown = (event: Event) => {
+    const ownValue = (event: Event) => {
       const trigger = event.target as HTMLElement;
       const next = trigger.dataset.value;
-      if (trigger.closest("[data-slot=tabs]") !== el || next === undefined) return;
+      return trigger.closest("[data-slot=tabs]") === el ? next : undefined;
+    };
+    // Controlled: cancel Bootstrap's switch and let `value` decide, so a parent that rejects a
+    // change never leaves Bootstrap's `.active` out of step with the prop. Arrow keys still move focus.
+    const onShow = (event: Event) => {
+      const next = ownValue(event);
+      if (next === undefined) return;
+      event.preventDefault();
+      if (next !== value) onValueChange?.(next);
+    };
+    const onShown = (event: Event) => {
+      const next = ownValue(event);
+      if (next === undefined) return;
       setUncontrolled(next);
       onValueChange?.(next);
     };
-    el.addEventListener("shown.bs.tab", onShown);
-    return () => el.removeEventListener("shown.bs.tab", onShown);
-  }, [onValueChange]);
+    const [type, listener] = controlled ? ["show.bs.tab", onShow] : ["shown.bs.tab", onShown];
+    el.addEventListener(type, listener);
+    return () => el.removeEventListener(type, listener);
+  }, [controlled, value, onValueChange]);
 
   return (
     <TabsContext value={{ baseId, value: value ?? uncontrolled, orientation }}>
