@@ -133,6 +133,6 @@ export const cspHeader = `Content-Security-Policy: default-src 'self'; img-src '
 
 <CodeBlock code={cspHeader} lang="http" label="Response header" />
 
-If your policy can't allow `data:`, host the icons as files instead. Nearly every one is a CSS variable (`--bs-btn-close-icon`, `--bs-check-icon-checked`, `--bs-breadcrumb-divider-icon`, `--sb-select-caret` and the like), so point it at your file in `@layer custom`, as in [Component tokens](/docs/customize/components/). Input OTP's separator is the one exception: override the `mask` on `.otp-separator::before`.
+If your policy can't allow `data:`, host the icons as files instead. Nearly every one is a CSS variable (`--bs-btn-close-icon`, `--bs-check-icon-checked`, `--bs-breadcrumb-divider-icon`, `--bs-control-select-bg` and the like), so point it at your file in `@layer custom`, as in [Component tokens](/docs/customize/components/). Input OTP's separator is the one exception: override the `mask` on `.otp-separator::before`.
 
 <BootstrapRef />
