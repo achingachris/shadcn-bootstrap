@@ -64,8 +64,7 @@ export class SbAccordionItem {
     "data-slot": "accordion-trigger",
     "[attr.aria-disabled]": "item?.disabled() || null",
     "[attr.tabindex]": "item?.disabled() ? -1 : null",
-    // A disabled item stays shut: cancel the click (keyboard activation also arrives as one).
-    "(click)": "item?.disabled() && $event.preventDefault()",
+    "(click)": "onClick($event)",
   },
   template: `<ng-content /><svg
       class="accordion-icon"
@@ -81,6 +80,12 @@ export class SbAccordionItem {
 })
 export class SbAccordionTrigger {
   protected readonly item = inject(SbAccordionItem, { optional: true });
+
+  // A disabled item stays shut: cancel the click (keyboard activation also arrives as one). A method,
+  // not an inline expression: Angular cancels the event whenever a listener's expression returns false.
+  protected onClick(event: Event) {
+    if (this.item?.disabled()) event.preventDefault();
+  }
 }
 
 @Directive({ selector: "div[sbAccordionContent]", host: { class: "accordion-body", "data-slot": "accordion-content" } })
