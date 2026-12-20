@@ -162,6 +162,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/sidebar.ts",
       "type": "angular"
     }

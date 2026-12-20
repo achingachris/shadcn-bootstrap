@@ -47,6 +47,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/accordion.ts",
       "type": "angular"
     }

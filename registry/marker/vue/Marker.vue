@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Component } from "vue";
-import { markerVariants, type MarkerVariant } from ".";
+import { markerVariants, type MarkerVariant } from "./utils";
 
 /** `as` renders another element or component (e.g. "a" or "button") with the marker classes. */
 const props = withDefaults(defineProps<{ variant?: MarkerVariant; as?: string | Component }>(), {

@@ -1,13 +1,17 @@
 // Input Group: shadcn's input group on Bootstrap 6's .input-group. The group draws
 // the input's border and ring; the input and its addons sit inside it.
 //
-//   <div class="input-group">
+//   <div class="input-group" role="group">
 //     <span class="input-group-text"><svg …/></span>       addon before the input
 //     <input class="form-control" placeholder="Search…">
 //     <span class="input-group-text">12 results</span>     addon after the input
 //   </div>
 //
 //   .input-group-text-block-start / -block-end   addon on its own row above / below
+//   data-align="inline-start|inline-end|…"        places the addon whatever its DOM order, as
+//                                                 shadcn's align does (the components set it)
+//   <span class="input-group-label">              text and icons inside an addon (InputGroupText)
+//   <button class="btn btn-text" data-size="sm">  in an addon: xs (default), sm, icon-xs, icon-sm
 @use "../mixins" as *;
 
 @layer custom {
@@ -28,10 +32,14 @@
     box-shadow: $shadow-xs;
     transition: border-color 0.15s ease, outline-color 0.15s ease;
 
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
     // Everything inside is borderless; the group is the box.
     > * {
-      margin: 0 !important; // stylelint-disable-line declaration-no-important
-      border-radius: 0 !important; // stylelint-disable-line declaration-no-important
+      margin: 0;
+      border-radius: 0;
     }
 
     > .form-control {
@@ -62,12 +70,37 @@
       padding-block: 0.75rem;
     }
 
-    // Inline addons sit tighter against the input (block addons keep their padding).
-    > .input-group-text:not(:last-child, .input-group-text-block-start, .input-group-text-block-end) {
+    // Placement by data-align (shadcn's order-first / order-last). Without it, addons stay
+    // in DOM order.
+    > :is([data-align="block-start"], .input-group-text-block-start) {
+      order: -2;
+    }
+
+    > [data-align="inline-start"] {
+      order: -1;
+    }
+
+    > [data-align="inline-end"] {
+      order: 1;
+    }
+
+    > :is([data-align="block-end"], .input-group-text-block-end) {
+      order: 2;
+    }
+
+    // Inline addons sit tighter against the input (block addons keep their padding): by
+    // data-align, or by DOM order for addons without it.
+    > .input-group-text:is(
+      [data-align="inline-start"],
+      :not([data-align], :last-child, .input-group-text-block-start, .input-group-text-block-end)
+    ) {
       padding-inline-end: 0;
     }
 
-    > .form-control + .input-group-text:not(.input-group-text-block-start, .input-group-text-block-end) {
+    > .input-group-text:is(
+      [data-align="inline-end"],
+      .form-control + :not([data-align], .input-group-text-block-start, .input-group-text-block-end)
+    ) {
       padding-inline-start: 0;
     }
 
@@ -123,12 +156,31 @@
 
         width: 1.5rem;
       }
+
+      // InputGroupButton's sizes: xs (above, the default), sm, icon-xs, icon-sm.
+      &[data-size="sm"] {
+        --bs-btn-min-height: 2rem;
+        --bs-btn-padding-x: 0.625rem;
+      }
+
+      &.btn-icon[data-size="icon-sm"] {
+        --bs-btn-min-height: 2rem;
+
+        width: 2rem;
+      }
     }
 
     // Inline addons holding a button sit closer to the edge; block addons line up with the text.
     &:has(.btn):not(.input-group-text-block-start, .input-group-text-block-end) {
       padding-inline: 0.375rem;
     }
+  }
+
+  // Text and icons inside an addon (shadcn's InputGroupText).
+  .input-group-label {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
   }
 
   .input-group-text-block-start,
@@ -138,12 +190,10 @@
   }
 
   .input-group-text-block-start {
-    order: -1;
-    padding-bottom: 0;
+    padding-block-end: 0;
   }
 
   .input-group-text-block-end {
-    order: 1;
-    padding-top: 0;
+    padding-block-start: 0;
   }
 }

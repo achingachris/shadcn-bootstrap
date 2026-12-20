@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { navigationMenuTriggerStyle } from ".";
+import { navigationMenuTriggerStyle } from "./utils";
 </script>
 
 <!-- Bootstrap's menu.js opens the panel 6px below on click; the chevron turns while open. -->

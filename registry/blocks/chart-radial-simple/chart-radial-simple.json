@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-radial-simple",
+  "type": "registry:block",
+  "title": "Radial chart: simple",
+  "description": "Radial Chart: Visitors by browser.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "radial/simple",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-radial-simple.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-radial-simple.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-radial-simple.html"
+    }
+  ]
+}

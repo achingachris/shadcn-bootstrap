@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { aspectRatioClass } from ".";
+import { aspectRatioClass } from "./utils";
 
 // ratio is width divided by height, e.g. :ratio="16 / 9".
 const props = withDefaults(defineProps<{ ratio?: number }>(), { ratio: 1 });

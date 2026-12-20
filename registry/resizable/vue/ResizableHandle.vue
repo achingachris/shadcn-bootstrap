@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject } from "vue";
-import { resizableDirectionKey } from ".";
+import { resizableDirectionKey } from "./utils";
 
 // `orientation` is the separator's aria-orientation; it defaults from the group (vertical bar
 // for a horizontal group, horizontal bar for a vertical group). `withHandle` shows the grip.

@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-line-dots-custom",
+  "type": "registry:block",
+  "title": "Line chart: custom dots",
+  "description": "Line Chart - Custom Dots: Desktop visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "line/custom-dots",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-line-dots-custom.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-line-dots-custom.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-line-dots-custom.html"
+    }
+  ]
+}

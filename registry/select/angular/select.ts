@@ -1,4 +1,15 @@
-import { Component, Directive, ElementRef, afterNextRender, booleanAttribute, inject, input, model } from "@angular/core";
+import {
+  Component,
+  Directive,
+  ElementRef,
+  afterEveryRender,
+  afterNextRender,
+  booleanAttribute,
+  inject,
+  input,
+  model,
+  signal,
+} from "@angular/core";
 
 let nextId = 0;
 
@@ -29,20 +40,22 @@ export class SbSelect {
   readonly name = input<string>();
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly contentId = `sb-select-${nextId++}`;
-  private readonly items: SbSelectItem[] = [];
+  // Signals, so the trigger's label follows items and their text with OnPush or zoneless
+  // change detection, including a value set before the items are projected.
+  private readonly items = signal<readonly SbSelectItem[]>([]);
 
   register(item: SbSelectItem) {
-    this.items.push(item);
+    this.items.update((items) => [...items, item]);
   }
 
   unregister(item: SbSelectItem) {
-    this.items.splice(this.items.indexOf(item), 1);
+    this.items.update((items) => items.filter((i) => i !== item));
   }
 
   /** The selected option's text, shown in the trigger. */
   label(): string | undefined {
     const value = this.value();
-    return this.items.find((item) => item.value() === value)?.text() || undefined;
+    return this.items().find((item) => item.value() === value)?.text() || undefined;
   }
 
   protected onChange(event: Event) {
@@ -156,8 +169,12 @@ export class SbSelectItem {
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly select = inject(SbSelect, { optional: true });
 
+  /** The item's text, read after each render: textContent isn't a signal. */
+  readonly text = signal<string | undefined>(undefined);
+
   constructor() {
     this.select?.register(this);
+    afterEveryRender({ read: () => this.text.set(this.el.nativeElement.textContent?.trim()) });
   }
 
   ngOnDestroy() {
@@ -166,10 +183,6 @@ export class SbSelectItem {
 
   selected() {
     return this.select?.value() === this.value();
-  }
-
-  text() {
-    return this.el.nativeElement.textContent?.trim();
   }
 }
 

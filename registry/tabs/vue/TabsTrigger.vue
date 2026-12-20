@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, onMounted, ref } from "vue";
 import type { Tab as BootstrapTab } from "bootstrap";
-import { idPart, tabsKey } from ".";
+import { idPart, tabsKey } from "./utils";
 
 const props = defineProps<{ value: string; disabled?: boolean }>();
 const tabs = inject(tabsKey, null);

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { responsive, type Gutter, type Responsive, type RowCols } from ".";
+import type { Component } from "vue";
+import { responsive, type Gutter, type Responsive, type RowCols } from "./utils";
 
 const props = withDefaults(
   defineProps<{
@@ -12,7 +13,7 @@ const props = withDefaults(
     /** Vertical space between wrapped columns only. */
     gutterY?: Responsive<Gutter>;
     /** The element to render. */
-    as?: string;
+    as?: string | Component;
   }>(),
   { as: "div" },
 );

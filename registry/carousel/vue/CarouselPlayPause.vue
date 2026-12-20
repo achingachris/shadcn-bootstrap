@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { inject } from "vue";
 import { Button, type ButtonSize, type ButtonVariant } from "@/components/ui/button";
-import { carouselKey } from ".";
+import { carouselKey } from "./utils";
 
 // Bootstrap's play/pause toggle for `autoplay` (WCAG 2.2.2). Place it inside <Carousel>: the plugin
 // toggles `.paused` on it and swaps aria-label between data-bs-play-label and data-bs-pause-label.

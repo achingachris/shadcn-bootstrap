@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from "vue";
-import { dialogKey } from ".";
+import { dialogKey } from "./utils";
 
 const props = withDefaults(defineProps<{ showCloseButton?: boolean }>(), { showCloseButton: true });
 const dialog = inject(dialogKey, null);

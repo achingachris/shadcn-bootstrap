@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useNavbar } from ".";
+import { useNavbar } from "./utils";
 
 const { id } = useNavbar();
 </script>

@@ -88,7 +88,7 @@ Keep them thin: map props to Bootstrap classes, add `data-slot`, wire ids and `d
 | Props | `variant`, `size`, `className`; `xVariants()` helper | same props, `class` | same inputs, `sb` prefix |
 | Polymorphism | `asChild` (clone the child) | `as` | directive on the native element (`button[sbButton], a[sbButton]`) |
 | Form values | `checked`/`onCheckedChange`, `value`/`onValueChange` | `v-model`, `default-checked` | `model()`, works with `ngModel` on directives |
-| Helpers | `import { cn } from "@/lib/utils"` | `cn` from `@/lib/utils`; `index.ts` exports the parts and shared helpers | no `cn`; import siblings from `./button` |
+| Helpers | `import { cn } from "@/lib/utils"` | `cn` from `@/lib/utils`; variant helpers, injection keys and types go in `utils.ts`, which the SFCs import (`from "./utils"`, never `from "."`: `index.ts` re-exports the SFCs, so that import is circular); `index.ts` exports the parts and `export * from "./utils"` | no `cn`; import siblings from `./button` |
 
 - Composite parts in Angular are elements (`sb-card-header`); native elements get directives (`<input sbInput>`). Export an `Sb<Name>Imports` array when there are several parts.
 - Start a React file with `"use client"` when it uses state, context or effects.
@@ -115,6 +115,7 @@ Keep them thin: map props to Bootstrap classes, add `data-slot`, wire ids and `d
     { "path": "react/widget.tsx", "type": "react" },
     { "path": "vue/Widget.vue", "type": "vue" },
     { "path": "vue/index.ts", "type": "vue" },
+    { "path": "vue/utils.ts", "type": "vue" },
     { "path": "angular/widget.ts", "type": "angular" }
   ],
   "registryDependencies": [],

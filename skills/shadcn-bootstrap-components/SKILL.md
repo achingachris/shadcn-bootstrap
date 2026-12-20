@@ -73,7 +73,7 @@ Copy every file of your framework's type from the manifest's `files`, for the co
 | Framework | Source in `dist/registry/<name>/` | Destination |
 | --- | --- | --- |
 | React, Next.js | `react/*.tsx` | `components/ui/` (`src/components/ui/` in Vite) |
-| Vue, Nuxt | `vue/*.vue` + `vue/index.ts` | `src/components/ui/<name>/` |
+| Vue, Nuxt | `vue/*.vue` + `vue/*.ts` (`index.ts`, and `utils.ts` where the component has one) | `src/components/ui/<name>/` |
 | Angular | `angular/*.ts` | `src/app/ui/` |
 | All | `<name>.css` | your styles folder, only if you don't load the bundle |
 

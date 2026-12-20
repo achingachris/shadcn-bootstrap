@@ -2,12 +2,12 @@
 @layer custom {
   .form-label {
     --bs-label-margin-bottom: 0.5rem;
+    --bs-label-font-size: 0.875rem;
+    --bs-label-font-weight: 500;
 
     display: flex;
     gap: 0.5rem;
     align-items: center;
-    font-size: 0.875rem;
-    font-weight: 500;
     line-height: 1;
     user-select: none;
   }

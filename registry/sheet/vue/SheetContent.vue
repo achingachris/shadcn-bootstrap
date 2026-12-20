@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from "vue";
-import { sheetKey, sheetSides, type SheetSide } from ".";
+import { sheetKey, sheetSides, type SheetSide } from "./utils";
 
 const props = withDefaults(defineProps<{ side?: SheetSide; showCloseButton?: boolean }>(), {
   side: "right",

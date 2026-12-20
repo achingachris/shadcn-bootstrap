@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { colClasses, responsive, type ColOffset, type ColSpan, type Responsive } from ".";
+import type { Component } from "vue";
+import { colClasses, responsive, type ColOffset, type ColSpan, type Responsive } from "./utils";
 
 // Vue casts an absent Boolean prop to false, so every width defaults to undefined: unset is not `false`.
 const props = withDefaults(
@@ -19,7 +20,7 @@ const props = withDefaults(
     /** Columns to skip before this one: `:offset="2"` or `:offset="{ md: 3 }"`. Bootstrap only has prefixed `md:offset-0` and the like, so an unprefixed 0 adds no class. */
     offset?: Responsive<ColOffset>;
     /** The element to render. */
-    as?: string;
+    as?: string | Component;
   }>(),
   { span: undefined, sm: undefined, md: undefined, lg: undefined, xl: undefined, xxl: undefined, as: "div" },
 );

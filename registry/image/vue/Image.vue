@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, useAttrs } from "vue";
-import { imageVariants } from ".";
+import { computed, useAttrs, type Component } from "vue";
+import { imageVariants } from "./utils";
 
 // `as` swaps the element (Nuxt Img, etc.). Next.js uses React's asChild instead.
 const props = withDefaults(
@@ -8,7 +8,7 @@ const props = withDefaults(
     fluid?: boolean;
     thumbnail?: boolean;
     class?: string;
-    as?: string;
+    as?: string | Component;
   }>(),
   { fluid: false, thumbnail: false, as: "img" },
 );
