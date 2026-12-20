@@ -23,6 +23,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartLineDotsColors.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-line-dots-colors.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-line-dots-colors.html",
       "type": "page",
       "framework": "html",

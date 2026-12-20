@@ -23,6 +23,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartTooltipIcons.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-tooltip-icons.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-tooltip-icons.html",
       "type": "page",
       "framework": "html",

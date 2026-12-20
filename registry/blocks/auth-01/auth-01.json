@@ -16,6 +16,14 @@
   "dependencies": [
     "lucide-react"
   ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
   "meta": {
     "iframeHeight": "720px"
   },
@@ -25,6 +33,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/login/social/page.tsx"
+    },
+    {
+      "path": "vue/pages/login/social/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/login/social/index.vue"
+    },
+    {
+      "path": "angular/app/login/social/social-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/login/social/social-page.ts"
     },
     {
       "path": "html/auth-01.html",

@@ -16,6 +16,14 @@
   "dependencies": [
     "lucide-react"
   ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
   "meta": {
     "iframeHeight": "480px"
   },
@@ -25,6 +33,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/logs/page.tsx"
+    },
+    {
+      "path": "vue/pages/data/logs/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/data/logs/index.vue"
+    },
+    {
+      "path": "angular/app/data/logs/logs-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/data/logs/logs-page.ts"
     },
     {
       "path": "html/data-25.html",

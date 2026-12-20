@@ -23,6 +23,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartRadialSimple.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-radial-simple.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-radial-simple.html",
       "type": "page",
       "framework": "html",

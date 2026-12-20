@@ -6,7 +6,7 @@
   "description": "Spinners in a button, a section, and a full overlay on a report page.",
   "categories": ["overlays"],
   "registryDependencies": ["button", "card", "grid", "spinner"],
-  "dependencies": ["lucide-react"],
+  "dependencies": [],
   "meta": { "iframeHeight": "640px" },
   "files": [
     {
@@ -20,6 +20,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/overlays/spinners/page.module.css"
+    },
+    {
+      "path": "vue/pages/overlays/spinners/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/overlays/spinners/index.vue"
+    },
+    {
+      "path": "angular/app/overlays/spinners/spinners-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/overlays/spinners/spinners-page.ts"
     },
     {
       "path": "html/overlay-16.html",

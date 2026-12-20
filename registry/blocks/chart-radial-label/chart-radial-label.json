@@ -23,6 +23,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartRadialLabel.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-radial-label.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-radial-label.html",
       "type": "page",
       "framework": "html",

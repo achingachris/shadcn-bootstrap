@@ -4,16 +4,39 @@
   "type": "registry:block",
   "title": "Settings 13",
   "description": "Webhooks with endpoints, events, and delivery log.",
-  "categories": ["settings"],
-  "registryDependencies": ["badge", "button", "checkbox", "field", "input", "table"],
+  "categories": [
+    "settings"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "checkbox",
+    "field",
+    "input",
+    "table"
+  ],
   "dependencies": [],
-  "meta": { "iframeHeight": "820px" },
+  "meta": {
+    "iframeHeight": "820px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/settings/webhooks/page.tsx"
+    },
+    {
+      "path": "vue/pages/settings/webhooks/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/settings/webhooks/index.vue"
+    },
+    {
+      "path": "angular/app/settings/webhooks/webhooks-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/settings/webhooks/webhooks-page.ts"
     },
     {
       "path": "html/settings-13.html",

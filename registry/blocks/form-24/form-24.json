@@ -7,6 +7,7 @@
   "categories": ["forms"],
   "registryDependencies": ["avatar", "button", "combobox", "field"],
   "dependencies": ["lucide-react"],
+  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "560px" },
   "files": [
     {
@@ -14,6 +15,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/assign/page.tsx"
+    },
+    {
+      "path": "vue/pages/assign/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/assign/index.vue"
+    },
+    {
+      "path": "angular/app/assign/assign-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/assign/assign-page.ts"
     },
     {
       "path": "html/form-24.html",

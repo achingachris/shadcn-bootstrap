@@ -16,6 +16,18 @@
       "target": "app/reports/range/page.tsx"
     },
     {
+      "path": "vue/pages/reports/range/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/reports/range/index.vue"
+    },
+    {
+      "path": "angular/app/reports/range/range-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/reports/range/range-page.ts"
+    },
+    {
       "path": "html/form-20.html",
       "type": "page",
       "framework": "html",

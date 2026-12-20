@@ -7,10 +7,15 @@
   "categories": ["nav"],
   "registryDependencies": ["button", "dropdown-menu"],
   "dependencies": ["lucide-react"],
+  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "420px" },
   "files": [
     { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" },
     { "path": "react/components/workspace-switcher.tsx", "type": "component", "framework": "react" },
+    { "path": "vue/pages/index.vue", "type": "page", "framework": "vue", "target": "pages/index.vue" },
+    { "path": "vue/components/WorkspaceSwitcher.vue", "type": "component", "framework": "vue" },
+    { "path": "angular/app/home/home-page.ts", "type": "page", "framework": "angular", "target": "app/home/home-page.ts" },
+    { "path": "angular/components/workspace-switcher.ts", "type": "component", "framework": "angular" },
     { "path": "html/nav-23.html", "type": "page", "framework": "html", "target": "nav.html" }
   ]
 }

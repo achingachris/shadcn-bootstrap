@@ -49,10 +49,10 @@
       "framework": "react"
     },
     {
-      "path": "vue/pages/login.vue",
+      "path": "vue/pages/login/index.vue",
       "type": "page",
       "framework": "vue",
-      "target": "pages/login.vue"
+      "target": "pages/login/index.vue"
     },
     {
       "path": "vue/components/LoginForm.vue",

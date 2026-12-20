@@ -16,9 +16,7 @@
     "label",
     "separator"
   ],
-  "dependencies": [
-    "lucide-react"
-  ],
+  "dependencies": [],
   "meta": {
     "iframeHeight": "1040px"
   },
@@ -28,6 +26,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/shop/category/page.tsx"
+    },
+    {
+      "path": "vue/pages/shop/category/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/shop/category/index.vue"
+    },
+    {
+      "path": "angular/app/shop/category/category-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/shop/category/category-page.ts"
     },
     {
       "path": "html/ecommerce-03.html",

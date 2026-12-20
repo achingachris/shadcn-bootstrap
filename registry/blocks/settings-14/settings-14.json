@@ -4,16 +4,46 @@
   "type": "registry:block",
   "title": "Settings 14",
   "description": "Integrations and connected apps with connect and manage.",
-  "categories": ["settings"],
-  "registryDependencies": ["badge", "button", "grid"],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "720px" },
+  "categories": [
+    "settings"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "grid"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "720px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/settings/integrations/page.tsx"
+    },
+    {
+      "path": "vue/pages/settings/integrations/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/settings/integrations/index.vue"
+    },
+    {
+      "path": "angular/app/settings/integrations/integrations-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/settings/integrations/integrations-page.ts"
     },
     {
       "path": "html/settings-14.html",

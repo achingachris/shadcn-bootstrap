@@ -4,16 +4,36 @@
   "type": "registry:block",
   "title": "Size and variant picker",
   "description": "Size and variant picker with unavailable options.",
-  "categories": ["ecommerce"],
-  "registryDependencies": ["alert", "button", "label"],
+  "categories": [
+    "ecommerce"
+  ],
+  "registryDependencies": [
+    "alert",
+    "button",
+    "label"
+  ],
   "dependencies": [],
-  "meta": { "iframeHeight": "520px" },
+  "meta": {
+    "iframeHeight": "520px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/product/variants/page.tsx"
+    },
+    {
+      "path": "vue/pages/product/variants/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/product/variants/index.vue"
+    },
+    {
+      "path": "angular/app/product/variants/variants-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/product/variants/variants-page.ts"
     },
     {
       "path": "html/ecommerce-08.html",

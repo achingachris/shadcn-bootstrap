@@ -15,6 +15,14 @@
   "dependencies": [
     "lucide-react"
   ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
   "meta": {
     "iframeHeight": "580px"
   },
@@ -24,6 +32,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/card-grid/page.tsx"
+    },
+    {
+      "path": "vue/pages/data/card-grid/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/data/card-grid/index.vue"
+    },
+    {
+      "path": "angular/app/data/card-grid/card-grid-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/data/card-grid/card-grid-page.ts"
     },
     {
       "path": "html/data-10.html",

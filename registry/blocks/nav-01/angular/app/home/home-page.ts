@@ -1,9 +1,10 @@
-import { Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from "@angular/core";
 import { SiteHeader } from "@/components/site-header";
 
 // d-contents: the host element adds no box, so the markup lays out as the React and HTML versions do.
 @Component({
   selector: "app-home-page",
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SiteHeader],
   host: { class: "d-contents" },
   template: `

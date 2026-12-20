@@ -7,11 +7,18 @@
   "categories": ["nav"],
   "registryDependencies": ["sidebar"],
   "dependencies": ["lucide-react"],
+  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "640px" },
   "files": [
     { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" },
     { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" },
     { "path": "react/components/sidebar-right.tsx", "type": "component", "framework": "react" },
+    { "path": "vue/pages/index.vue", "type": "page", "framework": "vue", "target": "pages/index.vue" },
+    { "path": "vue/components/AppSidebar.vue", "type": "component", "framework": "vue" },
+    { "path": "vue/components/SidebarRight.vue", "type": "component", "framework": "vue" },
+    { "path": "angular/app/home/home-page.ts", "type": "page", "framework": "angular", "target": "app/home/home-page.ts" },
+    { "path": "angular/components/app-sidebar.ts", "type": "component", "framework": "angular" },
+    { "path": "angular/components/sidebar-right.ts", "type": "component", "framework": "angular" },
     { "path": "html/nav-11.html", "type": "page", "framework": "html", "target": "nav.html" }
   ]
 }

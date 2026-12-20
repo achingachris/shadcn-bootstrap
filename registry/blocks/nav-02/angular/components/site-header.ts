@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from "@angular/core";
 import { SbButton } from "@/components/ui/button";
 import { SbNavbarImports } from "@/components/ui/navbar";
 
@@ -6,6 +6,7 @@ import { SbNavbarImports } from "@/components/ui/navbar";
 // d-contents: the host element adds no box, so the markup lays out as the React and HTML versions do.
 @Component({
   selector: "app-site-header",
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SbButton, SbNavbarImports],
   host: { class: "d-contents" },
   template: `

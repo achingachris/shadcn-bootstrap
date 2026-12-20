@@ -11,6 +11,10 @@
   "files": [
     { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" },
     { "path": "react/components/story-list.tsx", "type": "component", "framework": "react" },
+    { "path": "vue/pages/index.vue", "type": "page", "framework": "vue", "target": "pages/index.vue" },
+    { "path": "vue/components/StoryList.vue", "type": "component", "framework": "vue" },
+    { "path": "angular/app/home/home-page.ts", "type": "page", "framework": "angular", "target": "app/home/home-page.ts" },
+    { "path": "angular/components/story-list.ts", "type": "component", "framework": "angular" },
     { "path": "html/nav-18.html", "type": "page", "framework": "html", "target": "nav.html" }
   ]
 }

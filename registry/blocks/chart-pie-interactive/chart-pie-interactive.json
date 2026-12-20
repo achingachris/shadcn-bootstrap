@@ -24,6 +24,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartPieInteractive.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-pie-interactive.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-pie-interactive.html",
       "type": "page",
       "framework": "html",

@@ -4,16 +4,38 @@
   "type": "registry:block",
   "title": "Settings 21",
   "description": "Danger zone with transfer and delete account.",
-  "categories": ["settings"],
-  "registryDependencies": ["alert", "button", "dialog", "field", "input"],
+  "categories": [
+    "settings"
+  ],
+  "registryDependencies": [
+    "alert",
+    "button",
+    "dialog",
+    "field",
+    "input"
+  ],
   "dependencies": [],
-  "meta": { "iframeHeight": "680px" },
+  "meta": {
+    "iframeHeight": "680px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/settings/danger/page.tsx"
+    },
+    {
+      "path": "vue/pages/settings/danger/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/settings/danger/index.vue"
+    },
+    {
+      "path": "angular/app/settings/danger/danger-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/settings/danger/danger-page.ts"
     },
     {
       "path": "html/settings-21.html",

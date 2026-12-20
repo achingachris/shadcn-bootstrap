@@ -9,17 +9,9 @@
   "dependencies": [],
   "meta": { "iframeHeight": "780px" },
   "files": [
-    {
-      "path": "react/page.tsx",
-      "type": "page",
-      "framework": "react",
-      "target": "app/billing/details/page.tsx"
-    },
-    {
-      "path": "html/form-04.html",
-      "type": "page",
-      "framework": "html",
-      "target": "details.html"
-    }
+    { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/billing/details/page.tsx" },
+    { "path": "vue/pages/billing/details/index.vue", "type": "page", "framework": "vue", "target": "pages/billing/details/index.vue" },
+    { "path": "angular/app/billing/details/details-page.ts", "type": "page", "framework": "angular", "target": "app/billing/details/details-page.ts" },
+    { "path": "html/form-04.html", "type": "page", "framework": "html", "target": "details.html" }
   ]
 }

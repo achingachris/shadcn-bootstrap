@@ -16,6 +16,18 @@
       "target": "app/posts/tags/page.tsx"
     },
     {
+      "path": "vue/pages/posts/tags/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/posts/tags/index.vue"
+    },
+    {
+      "path": "angular/app/posts/tags/tags-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/posts/tags/tags-page.ts"
+    },
+    {
       "path": "html/form-23.html",
       "type": "page",
       "framework": "html",

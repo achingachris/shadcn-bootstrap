@@ -4,14 +4,28 @@
   "type": "registry:block",
   "title": "Inline Suggestion",
   "description": "Inline AI suggestion with accept and dismiss.",
-  "categories": ["ai"],
+  "categories": [
+    "ai"
+  ],
   "registryDependencies": [
     "badge",
     "button",
     "textarea"
   ],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "560px" },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "560px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
@@ -24,6 +38,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/ai/inline-suggest/page.module.css"
+    },
+    {
+      "path": "vue/pages/ai/inline-suggest/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/ai/inline-suggest/index.vue"
+    },
+    {
+      "path": "angular/app/ai/inline-suggest/inline-suggest-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/ai/inline-suggest/inline-suggest-page.ts"
     },
     {
       "path": "html/ai-08.html",

@@ -23,6 +23,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartPieStacked.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-pie-stacked.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-pie-stacked.html",
       "type": "page",
       "framework": "html",

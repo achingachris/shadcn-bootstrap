@@ -24,6 +24,18 @@
       "target": "app/content/gallery/page.tsx"
     },
     {
+      "path": "vue/pages/content/gallery/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/content/gallery/index.vue"
+    },
+    {
+      "path": "angular/app/content/gallery/gallery-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/content/gallery/gallery-page.ts"
+    },
+    {
       "path": "html/content-08.html",
       "type": "page",
       "framework": "html",

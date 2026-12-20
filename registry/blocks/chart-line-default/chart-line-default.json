@@ -23,6 +23,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartLineDefault.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-line-default.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-line-default.html",
       "type": "page",
       "framework": "html",

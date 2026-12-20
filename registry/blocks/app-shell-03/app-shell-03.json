@@ -14,6 +14,14 @@
   "dependencies": [
     "lucide-react"
   ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
   "meta": {
     "iframeHeight": "560px"
   },
@@ -23,6 +31,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/shell/stacked/page.tsx"
+    },
+    {
+      "path": "vue/pages/shell/stacked/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/shell/stacked/index.vue"
+    },
+    {
+      "path": "angular/app/shell/stacked/stacked-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/shell/stacked/stacked-page.ts"
     },
     {
       "path": "html/app-shell-03.html",

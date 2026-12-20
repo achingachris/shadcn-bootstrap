@@ -4,16 +4,50 @@
   "type": "registry:block",
   "title": "Notes app",
   "description": "A notes app with a list, an editor, and tags.",
-  "categories": ["productivity"],
-  "registryDependencies": ["badge", "button", "chip", "grid", "input", "input-group", "textarea"],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "540px" },
+  "categories": [
+    "productivity"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "chip",
+    "grid",
+    "input",
+    "input-group",
+    "textarea"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "540px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/productivity/notes/page.tsx"
+    },
+    {
+      "path": "vue/pages/productivity/notes/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/productivity/notes/index.vue"
+    },
+    {
+      "path": "angular/app/productivity/notes/notes-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/productivity/notes/notes-page.ts"
     },
     {
       "path": "html/productivity-10.html",

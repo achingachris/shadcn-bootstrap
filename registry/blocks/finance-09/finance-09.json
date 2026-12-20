@@ -7,6 +7,7 @@
   "categories": ["finance"],
   "registryDependencies": ["badge", "button", "separator", "table"],
   "dependencies": ["lucide-react"],
+  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "860px" },
   "files": [
     {
@@ -14,6 +15,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/finance/invoices/[id]/page.tsx"
+    },
+    {
+      "path": "vue/pages/finance/invoices/[id]/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/finance/invoices/[id]/index.vue"
+    },
+    {
+      "path": "angular/app/finance/invoices/invoice-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/finance/invoices/invoice-page.ts"
     },
     {
       "path": "html/finance-09.html",

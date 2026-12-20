@@ -4,7 +4,9 @@
   "type": "registry:block",
   "title": "Reasoning Trace",
   "description": "Tool call and reasoning trace with expandable steps.",
-  "categories": ["ai"],
+  "categories": [
+    "ai"
+  ],
   "registryDependencies": [
     "avatar",
     "badge",
@@ -14,14 +16,38 @@
     "message-scroller",
     "trace"
   ],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "720px" },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "720px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/ai/trace/page.tsx"
+    },
+    {
+      "path": "vue/pages/ai/trace/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/ai/trace/index.vue"
+    },
+    {
+      "path": "angular/app/ai/trace/trace-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/ai/trace/trace-page.ts"
     },
     {
       "path": "html/ai-09.html",

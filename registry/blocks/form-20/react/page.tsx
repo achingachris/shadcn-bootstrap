@@ -82,8 +82,11 @@ export default function Page() {
       </div>
 
       <Field>
-        <FieldLabel>Date range</FieldLabel>
+        <FieldLabel id="range-label">Date range</FieldLabel>
+        {/* Labeled by the label and its own text, so it reads "Date range" and then the dates. */}
         <DatePickerTrigger
+          id="range-trigger"
+          aria-labelledby="range-label range-trigger"
           key={`${range.from}-${range.to}`}
           ref={triggerRef}
           mode="range"

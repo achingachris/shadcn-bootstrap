@@ -7,6 +7,7 @@
   "categories": ["utility"],
   "registryDependencies": ["button", "dialog", "input", "kbd", "separator"],
   "dependencies": ["lucide-react"],
+  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "640px" },
   "files": [
     {
@@ -14,6 +15,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/utility/shortcuts/page.tsx"
+    },
+    {
+      "path": "vue/pages/utility/shortcuts/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/utility/shortcuts/index.vue"
+    },
+    {
+      "path": "angular/app/utility/shortcuts/shortcuts-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/utility/shortcuts/shortcuts-page.ts"
     },
     {
       "path": "html/utility-06.html",

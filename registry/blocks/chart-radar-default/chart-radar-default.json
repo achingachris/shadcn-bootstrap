@@ -23,6 +23,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartRadarDefault.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-radar-default.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-radar-default.html",
       "type": "page",
       "framework": "html",

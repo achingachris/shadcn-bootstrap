@@ -49,10 +49,10 @@
       "framework": "react"
     },
     {
-      "path": "vue/pages/signup.vue",
+      "path": "vue/pages/signup/index.vue",
       "type": "page",
       "framework": "vue",
-      "target": "pages/signup.vue"
+      "target": "pages/signup/index.vue"
     },
     {
       "path": "vue/components/SignupForm.vue",

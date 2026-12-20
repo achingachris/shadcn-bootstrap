@@ -15,6 +15,14 @@
   "dependencies": [
     "lucide-react"
   ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
   "meta": {
     "iframeHeight": "800px"
   },
@@ -30,6 +38,18 @@
       "type": "file",
       "target": "app/mobile/pull-refresh/page.module.css",
       "framework": "react"
+    },
+    {
+      "path": "vue/pages/mobile/pull-refresh/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/mobile/pull-refresh/index.vue"
+    },
+    {
+      "path": "angular/app/mobile/pull-refresh/pull-refresh-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/mobile/pull-refresh/pull-refresh-page.ts"
     },
     {
       "path": "html/mobile-05.html",

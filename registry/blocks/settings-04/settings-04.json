@@ -16,6 +16,18 @@
       "target": "app/settings/notifications/page.tsx"
     },
     {
+      "path": "vue/pages/settings/notifications/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/settings/notifications/index.vue"
+    },
+    {
+      "path": "angular/app/settings/notifications/notifications-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/settings/notifications/notifications-page.ts"
+    },
+    {
       "path": "html/settings-04.html",
       "type": "page",
       "framework": "html",

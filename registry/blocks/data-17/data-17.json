@@ -23,6 +23,18 @@
       "target": "app/data/calendar/page.tsx"
     },
     {
+      "path": "vue/pages/data/calendar/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/data/calendar/index.vue"
+    },
+    {
+      "path": "angular/app/data/calendar/calendar-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/data/calendar/calendar-page.ts"
+    },
+    {
       "path": "html/data-17.html",
       "type": "page",
       "framework": "html",

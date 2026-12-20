@@ -16,3 +16,19 @@ import { Directive, input } from "@angular/core";
 export class SbNativeSelect {
   readonly controlSize = input<"sm" | "default">("default");
 }
+
+/** <option sbNativeSelectOption value="…">: an option with its data-slot, as React's NativeSelectOption renders. */
+@Directive({
+  selector: "option[sbNativeSelectOption]",
+  host: { "data-slot": "native-select-option" },
+})
+export class SbNativeSelectOption {}
+
+/** <optgroup sbNativeSelectOptGroup label="…">: a group of options with its data-slot. */
+@Directive({
+  selector: "optgroup[sbNativeSelectOptGroup]",
+  host: { "data-slot": "native-select-optgroup" },
+})
+export class SbNativeSelectOptGroup {}
+
+export const SbNativeSelectImports = [SbNativeSelect, SbNativeSelectOption, SbNativeSelectOptGroup] as const;

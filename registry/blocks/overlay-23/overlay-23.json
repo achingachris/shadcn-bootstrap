@@ -13,9 +13,8 @@
     "grid",
     "image"
   ],
-  "dependencies": [
-    "lucide-react"
-  ],
+  "dependencies": ["bootstrap", "lucide-react"],
+  "frameworkDependencies": { "vue": ["@lucide/vue", "bootstrap"], "angular": ["@lucide/angular", "bootstrap"] },
   "meta": {
     "iframeHeight": "720px"
   },
@@ -31,6 +30,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/overlays/lightbox/page.module.css"
+    },
+    {
+      "path": "vue/pages/overlays/lightbox/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/overlays/lightbox/index.vue"
+    },
+    {
+      "path": "angular/app/overlays/lightbox/lightbox-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/overlays/lightbox/lightbox-page.ts"
     },
     {
       "path": "html/overlay-23.html",

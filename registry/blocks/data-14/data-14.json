@@ -23,6 +23,18 @@
       "target": "app/data/timeline/page.tsx"
     },
     {
+      "path": "vue/pages/data/timeline/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/data/timeline/index.vue"
+    },
+    {
+      "path": "angular/app/data/timeline/timeline-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/data/timeline/timeline-page.ts"
+    },
+    {
       "path": "html/data-14.html",
       "type": "page",
       "framework": "html",

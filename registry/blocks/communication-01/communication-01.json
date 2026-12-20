@@ -18,6 +18,14 @@
   "dependencies": [
     "lucide-react"
   ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
   "meta": {
     "iframeHeight": "720px"
   },
@@ -33,6 +41,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/communication/chat/page.module.css"
+    },
+    {
+      "path": "vue/pages/communication/chat/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/communication/chat/index.vue"
+    },
+    {
+      "path": "angular/app/communication/chat/chat-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/communication/chat/chat-page.ts"
     },
     {
       "path": "html/communication-01.html",

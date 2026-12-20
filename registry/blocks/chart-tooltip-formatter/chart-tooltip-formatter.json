@@ -23,6 +23,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartTooltipFormatter.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-tooltip-formatter.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-tooltip-formatter.html",
       "type": "page",
       "framework": "html",

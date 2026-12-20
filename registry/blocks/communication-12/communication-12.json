@@ -11,9 +11,7 @@
     "button",
     "progress"
   ],
-  "dependencies": [
-    "lucide-react"
-  ],
+  "dependencies": [],
   "meta": {
     "iframeHeight": "560px"
   },
@@ -29,6 +27,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/communication/polls/page.module.css"
+    },
+    {
+      "path": "vue/pages/communication/polls/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/communication/polls/index.vue"
+    },
+    {
+      "path": "angular/app/communication/polls/polls-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/communication/polls/polls-page.ts"
     },
     {
       "path": "html/communication-12.html",

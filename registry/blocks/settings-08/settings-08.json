@@ -16,6 +16,18 @@
       "target": "app/settings/usage/page.tsx"
     },
     {
+      "path": "vue/pages/settings/usage/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/settings/usage/index.vue"
+    },
+    {
+      "path": "angular/app/settings/usage/usage-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/settings/usage/usage-page.ts"
+    },
+    {
       "path": "html/settings-08.html",
       "type": "page",
       "framework": "html",

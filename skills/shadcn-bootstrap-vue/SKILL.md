@@ -110,7 +110,7 @@ done
 
 In Nuxt, use the directories your `@` alias resolves to (the source directory, `app/` in Nuxt 4). Copy each component's `registryDependencies` too (listed in `dist/registry/<name>/<name>.json`). See `shadcn-bootstrap-components`.
 
-Blocks (whole pages, https://shadcn-bootstrap.pages.dev/docs/blocks/) install the same way where they have a Vue version: the nav, footer, login, signup, forgot-password and reset-password blocks, from 0.0.9. `npx shadcn-bootstrap add login-01` copies its components, writes the page to `src/pages/login.vue` (`app/pages/` in Nuxt 4 and `pages/` in Nuxt 3, which route it) and its parts to `src/components/` (`LoginForm.vue`), and installs `@lucide/vue` for blocks with icons. In Vite, add the page to your vue-router routes. By hand, the block's `dist/registry/blocks/<name>/<name>.json` lists each file with `framework: "vue"` and its `target`; parts without one go in `components/`, and `frameworkDependencies.vue` names the npm packages. For a block with no Vue version, `add` says so: build it from the block's HTML tab on the docs.
+Blocks (whole pages, https://shadcn-bootstrap.pages.dev/docs/blocks/) install the same way: every block has a Vue version, from 0.0.9. `npx shadcn-bootstrap add login-01` copies its components, writes the page to `src/pages/login/index.vue` (`app/pages/` in Nuxt 4 and `pages/` in Nuxt 3, which route it) and its parts to `src/components/` (`LoginForm.vue`), and installs `@lucide/vue` for blocks with icons. In Vite, add the page to your vue-router routes. By hand, the block's `dist/registry/blocks/<name>/<name>.json` lists each file with `framework: "vue"` and its `target`; parts without one go in `components/`, and `frameworkDependencies.vue` names the npm packages.
 
 ---
 

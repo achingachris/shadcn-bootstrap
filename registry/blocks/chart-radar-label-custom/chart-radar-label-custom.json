@@ -23,6 +23,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartRadarLabelCustom.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-radar-label-custom.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-radar-label-custom.html",
       "type": "page",
       "framework": "html",

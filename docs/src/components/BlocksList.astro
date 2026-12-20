@@ -12,6 +12,6 @@ const { blocks, planned = [] } = Astro.props;
 {planned.length > 0 && (
   <p class="blocks-planned mt-9">
     Coming next for React and Next.js: {planned.map((b, i) => <>{i > 0 && ", "}<code>{b.name}</code></>)}.
-    Each comes with a plain HTML page; Vue and Angular versions follow.
+    Each comes with Vue, Angular and plain HTML versions.
   </p>
 )}

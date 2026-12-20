@@ -23,6 +23,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartLineStep.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-line-step.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-line-step.html",
       "type": "page",
       "framework": "html",

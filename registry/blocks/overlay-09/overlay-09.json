@@ -6,7 +6,7 @@
   "description": "Hover card previewing a person mentioned in activity text.",
   "categories": ["overlays"],
   "registryDependencies": ["avatar", "badge", "button", "hover-card"],
-  "dependencies": ["lucide-react"],
+  "dependencies": [],
   "meta": { "iframeHeight": "560px" },
   "files": [
     {
@@ -14,6 +14,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/overlays/hover-card/page.tsx"
+    },
+    {
+      "path": "vue/pages/overlays/hover-card/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/overlays/hover-card/index.vue"
+    },
+    {
+      "path": "angular/app/overlays/hover-card/hover-card-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/overlays/hover-card/hover-card-page.ts"
     },
     {
       "path": "html/overlay-09.html",
