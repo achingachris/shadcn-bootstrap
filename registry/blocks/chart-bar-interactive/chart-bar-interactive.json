@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-bar-interactive",
+  "type": "registry:block",
+  "title": "Bar chart: interactive",
+  "description": "Bar Chart - Interactive: Page views per day, April to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "bar/interactive",
+    "previewWidth": "72rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-bar-interactive.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-bar-interactive.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-bar-interactive.html"
+    }
+  ]
+}

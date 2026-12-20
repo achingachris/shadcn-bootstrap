@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tooltip - No Label</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.8/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="d-flex justify-content-center p-7">
+    <div class="w-100" style="max-width: 32rem">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Tooltip - No Label</h3>
+          <p class="card-description">Tooltip with no label.</p>
+        </div>
+        <div class="card-body">
+          <div class="chart">
+            <div class="chart-plot" role="group" aria-label="Running and swimming calories, July 15 to 20, 2024">
+              <div class="chart-bars chart-bars-stacked" style="--chart-max: 1000; --sb-chart-bar-radius: 4px">
+                <div class="chart-points" role="list">
+                  <div class="chart-point" role="listitem" tabindex="0">
+                    <span class="chart-bar" style="--chart-value: 450"></span>
+                    <span class="chart-bar" style="--chart-value: 300; --chart-color: var(--chart-2)"></span>
+                    <span class="chart-tick">Mon</span>
+                    <div class="chart-tooltip">
+                      <div class="chart-tooltip-content">
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-name">Running</span>
+                          <span class="chart-tooltip-value">450</span>
+                        </div>
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-name">Swimming</span>
+                          <span class="chart-tooltip-value">300</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chart-point active" role="listitem" tabindex="0">
+                    <span class="chart-bar" style="--chart-value: 380"></span>
+                    <span class="chart-bar" style="--chart-value: 420; --chart-color: var(--chart-2)"></span>
+                    <span class="chart-tick">Tue</span>
+                    <div class="chart-tooltip">
+                      <div class="chart-tooltip-content">
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-name">Running</span>
+                          <span class="chart-tooltip-value">380</span>
+                        </div>
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-name">Swimming</span>
+                          <span class="chart-tooltip-value">420</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chart-point" role="listitem" tabindex="0">
+                    <span class="chart-bar" style="--chart-value: 520"></span>
+                    <span class="chart-bar" style="--chart-value: 120; --chart-color: var(--chart-2)"></span>
+                    <span class="chart-tick">Wed</span>
+                    <div class="chart-tooltip">
+                      <div class="chart-tooltip-content">
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-name">Running</span>
+                          <span class="chart-tooltip-value">520</span>
+                        </div>
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-name">Swimming</span>
+                          <span class="chart-tooltip-value">120</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chart-point" role="listitem" tabindex="0">
+                    <span class="chart-bar" style="--chart-value: 140"></span>
+                    <span class="chart-bar" style="--chart-value: 550; --chart-color: var(--chart-2)"></span>
+                    <span class="chart-tick">Thu</span>
+                    <div class="chart-tooltip">
+                      <div class="chart-tooltip-content">
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-name">Running</span>
+                          <span class="chart-tooltip-value">140</span>
+                        </div>
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-name">Swimming</span>
+                          <span class="chart-tooltip-value">550</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chart-point" role="listitem" tabindex="0">
+                    <span class="chart-bar" style="--chart-value: 600"></span>
+                    <span class="chart-bar" style="--chart-value: 350; --chart-color: var(--chart-2)"></span>
+                    <span class="chart-tick">Fri</span>
+                    <div class="chart-tooltip">
+                      <div class="chart-tooltip-content">
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-name">Running</span>
+                          <span class="chart-tooltip-value">600</span>
+                        </div>
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-name">Swimming</span>
+                          <span class="chart-tooltip-value">350</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chart-point" role="listitem" tabindex="0">
+                    <span class="chart-bar" style="--chart-value: 480"></span>
+                    <span class="chart-bar" style="--chart-value: 400; --chart-color: var(--chart-2)"></span>
+                    <span class="chart-tick">Sat</span>
+                    <div class="chart-tooltip">
+                      <div class="chart-tooltip-content">
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-name">Running</span>
+                          <span class="chart-tooltip-value">480</span>
+                        </div>
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-name">Swimming</span>
+                          <span class="chart-tooltip-value">400</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

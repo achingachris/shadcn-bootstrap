@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject, provide, toRef } from "vue";
-import { accordionItemKey, accordionKey } from ".";
+import { accordionItemKey, accordionKey } from "./utils";
 
 const props = defineProps<{ value: string; disabled?: boolean }>();
 const accordion = inject(accordionKey, null);

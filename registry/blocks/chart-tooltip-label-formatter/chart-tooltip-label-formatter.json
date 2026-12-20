@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-tooltip-label-formatter",
+  "type": "registry:block",
+  "title": "Tooltip: label formatter",
+  "description": "Tooltip - Label Formatter: Running and swimming calories, July 15 to 20, 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "tooltip/label-formatter",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-tooltip-label-formatter.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-tooltip-label-formatter.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-tooltip-label-formatter.html"
+    }
+  ]
+}

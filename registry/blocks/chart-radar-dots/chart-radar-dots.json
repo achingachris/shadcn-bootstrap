@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-radar-dots",
+  "type": "registry:block",
+  "title": "Radar chart: dots",
+  "description": "Radar Chart - Dots: Desktop visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "radar/dots",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-radar-dots.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-radar-dots.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-radar-dots.html"
+    }
+  ]
+}

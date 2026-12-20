@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, provide } from "vue";
-import { resizableDirectionKey } from ".";
+import { resizableDirectionKey } from "./utils";
 
 // Layout and styling only. Drag behavior is a later small ESM helper; this port does not
 // use react-resizable-panels. shadcn's `orientation` prop is `direction` here.

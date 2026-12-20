@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-tooltip-indicator-dashed",
+  "type": "registry:block",
+  "title": "Tooltip: dashed indicator",
+  "description": "Tooltip - Dashed Indicator: Running and swimming calories, July 15 to 20, 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "tooltip/dashed-indicator",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-tooltip-indicator-dashed.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-tooltip-indicator-dashed.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-tooltip-indicator-dashed.html"
+    }
+  ]
+}

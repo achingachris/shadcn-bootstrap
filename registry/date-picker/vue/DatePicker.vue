@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { cn } from "@/lib/utils";
-import { selectionMode, type DatePickerMode } from ".";
+import { selectionMode, type DatePickerMode } from "./utils";
 
 // Text input trigger. Opens Bootstrap's Datepicker popup on focus.
 

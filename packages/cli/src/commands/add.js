@@ -2,7 +2,7 @@
 // sources for the project's framework plus its CSS, @imports the CSS from
 // <styles>/components/index.css, and records a hash per file in components.json.
 import { join } from "node:path";
-import { FRAMEWORKS, readConfig, writeConfig } from "../project.js";
+import { FRAMEWORKS, blockDirs, readConfig, writeConfig } from "../project.js";
 import { addCssImport, installPackages, report, rewriteImports } from "../files.js";
 import { openRegistry } from "../registry.js";
 import { CliError, dim, info, joinPath, ok, readText, registryName, registryPath, sha256, warn, writeText } from "../util.js";
@@ -15,16 +15,23 @@ export function componentTarget(config, name, file) {
   return `${config.paths.components}/${base}`;
 }
 
-/** Where a block's file goes: its target (app/login/page.tsx) or the components folder. */
+/**
+ * Where a block's file goes: its target (app/login/page.tsx, pages/login.vue,
+ * app/login/login-page.ts) under the project's source folder, or the folder for block parts
+ * (components/, app/components/ in Angular). See blockDirs.
+ */
 export function blockTarget(config, file) {
-  const ui = config.paths.components ?? "components/ui";
-  const root = ui.replace(/\/?components\/ui$/, "");
+  const { root, parts } = blockDirs(config);
   const base = registryPath(file.path, "a block file").split("/").at(-1);
   const target = file.target == null ? null : registryPath(file.target, "a block's target");
   if (file.framework === "html") return target ?? base;
   if (target) return joinPath(root, target);
-  return joinPath(ui.replace(/\/ui$/, ""), base);
+  return joinPath(parts, base);
 }
+
+/** The npm packages a block's files import in this framework: React's are `dependencies`. */
+export const blockPackages = (manifest, source) =>
+  source === "react" ? manifest.dependencies ?? [] : source === "html" ? [] : manifest.frameworkDependencies?.[source] ?? [];
 
 /** Whether a block ships for the project's framework. */
 const blockFits = (block, source) => (block.frameworks ?? []).includes(source);
@@ -198,8 +205,9 @@ export async function add(cwd, names, flags) {
       }
       if (f.type === "css" && status !== "foreign" && addCssImport(cwd, indexCss, f.dest)) imported.push(f.dest.split("/").at(-1));
     }
-    // A block's npm packages are its React page's (lucide-react…); its HTML page loads from the CDN.
-    if (!(p.kind === "block" && source === "html")) for (const dep of p.manifest.dependencies ?? []) packages.add(dep);
+    // A block's npm packages depend on the framework (lucide-react, @lucide/vue…); its HTML page loads from the CDN.
+    const deps = p.kind === "block" ? blockPackages(p.manifest, source) : p.manifest.dependencies ?? [];
+    for (const dep of deps) packages.add(dep);
     // A component whose files were already there from elsewhere (shadcn/ui's button.tsx) isn't ours to record.
     if (foreign && !previous) {
       warn(`${name} isn't recorded as installed. Run "npx shadcn-bootstrap add ${name} --overwrite" to replace the file you have.`);
@@ -224,9 +232,21 @@ export async function add(cwd, names, flags) {
     if (pinned.length) installPackages(cwd, pinned, { exact: true, skip: flags.install === false });
     if (packages.size) installPackages(cwd, [...packages], { skip: flags.install === false });
   }
-  const pages = order.flatMap((n) => (registry.block(n) ? [n] : []));
-  if (pages.length && config.framework === "react") {
+  const pages = work.flatMap((w) => (w.p.kind === "block" ? w.files.filter((f) => f.type === "page") : []));
+  if (!pages.length) return;
+  if (config.framework === "react") {
     info();
     info(dim("Blocks are written as Next.js App Router pages. In a Vite app, render the page's default export from your router."));
+  } else if (config.framework === "vue") {
+    info();
+    info(dim(`Block pages go in ${joinPath(blockDirs(config).root, "pages")}/ (Nuxt's layout). Add each to your vue-router routes, or let a file-based router such as unplugin-vue-router pick them up.`));
+  } else if (config.framework === "angular") {
+    // src/app/login/login-page.ts -> { path: "login", component: LoginPage } from "./login/login-page".
+    const dest = pages[0].dest;
+    const file = dest.split("/").at(-1).replace(/\.ts$/, "");
+    const folder = dest.split("/").at(-2);
+    const component = file.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
+    info();
+    info(dim(`Block pages are standalone components. Add each to your routes (app.routes.ts): { path: "${folder === "home" ? "" : folder}", component: ${component} }, imported from "./${folder}/${file}".`));
   }
 }

@@ -74,6 +74,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/select.ts",
       "type": "angular"
     }

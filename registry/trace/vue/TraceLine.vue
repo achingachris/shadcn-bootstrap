@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { traceLineVariants, type TraceLineStatus } from ".";
+import { traceLineVariants, type TraceLineStatus } from "./utils";
 
 defineProps<{ status?: TraceLineStatus }>();
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { BubbleReactionsAlign, BubbleReactionsSide } from ".";
+import type { BubbleReactionsAlign, BubbleReactionsSide } from "./utils";
 
 const props = withDefaults(defineProps<{ side?: BubbleReactionsSide; align?: BubbleReactionsAlign }>(), {
   side: "bottom",

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { EmptyMediaVariant } from ".";
+import type { EmptyMediaVariant } from "./utils";
 
 const props = withDefaults(defineProps<{ variant?: EmptyMediaVariant }>(), { variant: "default" });
 </script>

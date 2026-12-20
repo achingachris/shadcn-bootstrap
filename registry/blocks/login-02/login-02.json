@@ -18,6 +18,11 @@
   "dependencies": [
     "lucide-react"
   ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ]
+  },
   "meta": {
     "iframeHeight": "800px",
     "shadcn": "login-02"
@@ -39,6 +44,17 @@
       "path": "react/components/login-form.tsx",
       "type": "component",
       "framework": "react"
+    },
+    {
+      "path": "vue/pages/login.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/login.vue"
+    },
+    {
+      "path": "vue/components/LoginForm.vue",
+      "type": "component",
+      "framework": "vue"
     },
     {
       "path": "html/login-02.html",

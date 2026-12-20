@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-radar-grid-none",
+  "type": "registry:block",
+  "title": "Radar chart: grid none",
+  "description": "Radar Chart - Grid None: Desktop visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "radar/grid-none",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-radar-grid-none.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-radar-grid-none.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-radar-grid-none.html"
+    }
+  ]
+}

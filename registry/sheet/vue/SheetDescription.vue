@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from "vue";
-import { sheetKey } from ".";
+import { sheetKey } from "./utils";
 
 const sheet = inject(sheetKey, null);
 </script>

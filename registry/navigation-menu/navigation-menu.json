@@ -60,6 +60,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/navigation-menu.ts",
       "type": "angular"
     }

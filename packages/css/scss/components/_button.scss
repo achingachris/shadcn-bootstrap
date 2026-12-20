@@ -102,14 +102,15 @@
   // Link: primary text, underline on hover only.
   .btn-link:not([class*="theme-"]) {
     --bs-btn-font-weight: 500;
+    --bs-btn-color: var(--primary);
+    --bs-btn-hover-color: var(--primary);
+    --bs-btn-active-color: var(--primary);
 
-    color: var(--primary);
     text-decoration: none;
     text-underline-offset: 4px;
 
     &:hover,
     &:focus-visible {
-      color: var(--primary);
       text-decoration: underline;
     }
   }

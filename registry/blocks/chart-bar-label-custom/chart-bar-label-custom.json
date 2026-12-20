@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-bar-label-custom",
+  "type": "registry:block",
+  "title": "Bar chart: custom label",
+  "description": "Bar Chart - Custom Label: Desktop visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "bar/custom-label",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-bar-label-custom.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-bar-label-custom.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-bar-label-custom.html"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject } from "vue";
-import { selectKey } from ".";
+import { selectKey } from "./utils";
 
 const props = defineProps<{ value: string; disabled?: boolean }>();
 const select = inject(selectKey, null);

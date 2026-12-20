@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-line-label-custom",
+  "type": "registry:block",
+  "title": "Line chart: custom label",
+  "description": "Line Chart - Custom Label: Visitors by browser, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "line/custom-label",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-line-label-custom.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-line-label-custom.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-line-label-custom.html"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { messageVariants, type MessageAlign } from ".";
+import { messageVariants, type MessageAlign } from "./utils";
 
 const props = withDefaults(defineProps<{ align?: MessageAlign }>(), { align: "start" });
 </script>

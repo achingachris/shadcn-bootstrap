@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject, type Component } from "vue";
-import { dialogKey } from ".";
+import { dialogKey } from "./utils";
 
 // as="a", or :as="Button" variant="outline" to render a styled button.
 const props = withDefaults(defineProps<{ as?: string | Component }>(), { as: "button" });

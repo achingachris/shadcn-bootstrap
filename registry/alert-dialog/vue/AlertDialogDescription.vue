@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from "vue";
-import { alertDialogKey } from ".";
+import { alertDialogKey } from "./utils";
 
 const dialog = inject(alertDialogKey, null);
 </script>

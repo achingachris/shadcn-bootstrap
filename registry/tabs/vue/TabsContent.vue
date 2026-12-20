@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject } from "vue";
-import { idPart, tabsKey } from ".";
+import { idPart, tabsKey } from "./utils";
 
 const props = defineProps<{ value: string }>();
 const tabs = inject(tabsKey, null);

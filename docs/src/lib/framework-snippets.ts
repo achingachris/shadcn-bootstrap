@@ -2,7 +2,8 @@
 // MDX strips leading spaces from multi-line strings inside indented JSX attributes.
 // Each guide renders the HTML these produce, so every snippet shows its output.
 import { bootstrap, VERSION } from "./build-info";
-import { addOutput } from "./cli-output";
+import { addBlockOutput, addOutput } from "./cli-output";
+import login01 from "../../../registry/blocks/login-01/login-01.json";
 import { toFrameworks } from "./frameworks";
 
 const indent = (s: string, n: number) => s.split("\n").map((l) => (l.trim() ? " ".repeat(n) + l : l)).join("\n");
@@ -215,6 +216,12 @@ export const react = {
   ]),
   // A Vite project keeps everything under src/ (the shared output is Next.js's layout).
   add: addOutput(["button", "card", "input", "label"], "react").replaceAll("components/ui/", "src/components/ui/").replaceAll("styles/components/", "src/styles/components/"),
+  // A block's page and parts land under src/ too, and add says how to render the page without Next.js.
+  addBlock: [
+    addBlockOutput(login01, "react").replace(/^(✔ Created )/gm, "$1src/").replace(" from styles/", " from src/styles/"),
+    "",
+    "Blocks are written as Next.js App Router pages. In a Vite app, render the page's default export from your router.",
+  ].join("\n"),
   main: `import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "bootstrap/dist/css/bootstrap.min.css";

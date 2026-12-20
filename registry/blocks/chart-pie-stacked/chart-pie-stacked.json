@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-pie-stacked",
+  "type": "registry:block",
+  "title": "Pie chart: stacked",
+  "description": "Pie Chart - Stacked: Desktop and mobile visitors by month.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "pie/stacked",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-pie-stacked.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-pie-stacked.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-pie-stacked.html"
+    }
+  ]
+}

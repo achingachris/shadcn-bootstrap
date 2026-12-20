@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { bubbleVariants, type BubbleAlign, type BubbleVariant } from ".";
+import { bubbleVariants, type BubbleAlign, type BubbleVariant } from "./utils";
 
 const props = withDefaults(defineProps<{ variant?: BubbleVariant; align?: BubbleAlign }>(), {
   variant: "default",

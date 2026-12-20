@@ -6,9 +6,9 @@
   // stylelint-disable-next-line selector-no-qualifying-type
   textarea.form-control {
     --bs-control-padding-y: 0.5rem;
+    --bs-control-min-height: 4rem;
 
     display: block;
-    min-height: 4rem;
     field-sizing: content;
     resize: vertical;
   }

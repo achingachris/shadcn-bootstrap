@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { avatarSizes, type AvatarSize } from ".";
+import { avatarSizes, type AvatarSize } from "./utils";
 
 const props = withDefaults(defineProps<{ size?: AvatarSize }>(), { size: "default" });
 </script>

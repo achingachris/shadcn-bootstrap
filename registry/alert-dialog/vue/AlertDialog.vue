@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { provide, toRef, useId } from "vue";
-import { alertDialogKey } from ".";
+import { alertDialogKey } from "./utils";
 
 // Renders no element. Bootstrap's Dialog plugin opens and closes the content; pass `id` to
 // open it from script: bootstrap.Dialog.getOrCreateInstance("#id").show().

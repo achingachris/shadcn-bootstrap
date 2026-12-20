@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from "vue";
-import { radioGroupKey } from ".";
+import { radioGroupKey } from "./utils";
 
 const props = defineProps<{ value: string; disabled?: boolean }>();
 const group = inject(radioGroupKey, null);

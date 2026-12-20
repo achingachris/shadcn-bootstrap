@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, provide, ref, toRef, useId } from "vue";
-import { collapsibleKey } from ".";
+import { collapsibleKey } from "./utils";
 
 // Bootstrap's Collapse plugin opens and closes the content (data-bs-toggle="collapse" on the trigger).
 // This component only mirrors its show/hide events into v-model:open.

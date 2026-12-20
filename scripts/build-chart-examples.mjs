@@ -4,9 +4,15 @@
 // bars, sectors and tooltips, so the markup is generated from the small data sets below
 // (shadcn's own). The output is committed; run `npm run build:charts` after changing the data
 // or the options here.
-import { readFile } from "node:fs/promises";
+//
+// Each gallery chart is also a block, registry/blocks/chart-<type>-<variant>/: a React component
+// (components/chart-area-default.tsx, as shadcn/ui's chart blocks install) converted from the
+// same markup by the docs' own converter, and a plain HTML page. Their entries in
+// registry/catalog.json `blocks` are kept in step here too.
+import { readdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
-import { root, write } from "./lib.mjs";
+import { toFrameworks } from "../docs/src/lib/frameworks.ts";
+import { pkg, root, write } from "./lib.mjs";
 
 // ------------------------------------------------------------------------------------------
 // Data
@@ -736,3 +742,131 @@ const kept = (await readFile(own, "utf8"))
   .trim();
 await write(own, `${sections(minimal)}\n${kept}\n`);
 console.log(`✓ registry/chart/chart.example.html: ${minimal.length} small charts`);
+
+// ------------------------------------------------------------------------------------------
+// Chart blocks: one per gallery chart, chart-<type>-<variant>
+// ------------------------------------------------------------------------------------------
+
+// Section slugs as the docs make them (slugify() in docs/src/lib/catalog.ts): /docs/charts/area/#stacked-expanded.
+const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+// shadcn/ui's chart block names where the section slug differs from them.
+const BLOCK_VARIANTS = {
+  area: { "stacked-expanded": "stacked-expand" },
+  bar: { "stacked-legend": "stacked", "custom-label": "label-custom" },
+  line: { "custom-dots": "dots-custom", "custom-label": "label-custom" },
+  pie: { "custom-label": "label-custom", "donut-with-text": "donut-text" },
+  radar: { "custom-label": "label-custom", "grid-circle-filled": "grid-circle-fill", "grid-filled": "grid-fill", "radius-axis": "radius" },
+  radial: {},
+  tooltip: { "line-indicator": "indicator-line", "dashed-indicator": "indicator-dashed", "no-indicator": "indicator-none", "custom-label": "label-custom", "no-label": "label-none" },
+};
+const TYPE_TITLE = { area: "Area chart", bar: "Bar chart", line: "Line chart", pie: "Pie chart", radar: "Radar chart", radial: "Radial chart", tooltip: "Tooltip" };
+// The width the preview (/view/<name>/) and the HTML page give the card: the Interactive area,
+// bar and line charts span the page, as on their gallery.
+const previewWidth = (type, slug) => (slug === "interactive" && type !== "pie" ? "72rem" : "32rem");
+
+const pascal = (name) => name.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
+const decode = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
+
+// Blocks ship in the release they were added in (catalog `release`); a new one in the next patch.
+const catalogFile = join(root, "registry/catalog.json");
+let catalogText = await readFile(catalogFile, "utf8");
+const catalogBlocks = JSON.parse(catalogText).blocks ?? [];
+const [major, minor, patch] = pkg.version.split(".").map(Number);
+const nextRelease = `${major}.${minor}.${patch + 1}`;
+const releaseOf = (name) => catalogBlocks.find((b) => b.name === name)?.release ?? nextRelease;
+
+/** The plain HTML page: Bootstrap and shadcn-bootstrap from the CDN, the card centered. */
+const htmlPage = ({ title, code, width, release }) => `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@${release}/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="d-flex justify-content-center p-7">
+    <div class="w-100" style="max-width: ${width}">
+${pad(code, 6)}
+    </div>
+  </main>
+</body>
+</html>
+`;
+
+/** The React component: the docs' conversion of the same markup, in a named export. */
+function reactComponent(name, code) {
+  const { parts } = toFrameworks(code);
+  const markup = parts.reactMarkup;
+  const imports = [...(markup.includes("React.") ? ['import * as React from "react";', ""] : []), ...parts.reactImports];
+  const component = `export function ${pascal(name)}() {\n  return (\n${pad(markup, 4)}\n  );\n}\n`;
+  const deps = parts.reactImports.map((l) => l.match(/@\/components\/ui\/([\w-]+)"/)[1]);
+  return { source: `${imports.join("\n")}\n\n${component}`, deps };
+}
+
+const chartBlocks = [];
+for (const [type, examples] of Object.entries(galleries)) {
+  for (const [title, code] of examples) {
+    const slug = slugify(title);
+    const name = `chart-${type}-${BLOCK_VARIANTS[type][slug] ?? slug}`;
+    const cardTitle = decode(code.match(/<h3 class="card-title">(.*?)<\/h3>/)[1]);
+    const label = decode(code.match(/class="chart-plot" role="(?:group|img)" aria-label="([^"]*)"/)[1]);
+    const width = previewWidth(type, slug);
+    const release = releaseOf(name);
+    const react = reactComponent(name, code);
+    const manifest = {
+      $schema: "../../schema.json#/$defs/block",
+      name,
+      type: "registry:block",
+      title: `${TYPE_TITLE[type]}: ${title.toLowerCase()}`,
+      description: `${cardTitle}: ${label}.`,
+      categories: ["charts"],
+      registryDependencies: [...new Set(["chart", ...react.deps])].sort(),
+      dependencies: [],
+      meta: { chart: `${type}/${slug}`, previewWidth: width },
+      files: [
+        { path: `react/${name}.tsx`, type: "component", framework: "react" },
+        { path: `html/${name}.html`, type: "page", framework: "html", target: `${name}.html` },
+      ],
+    };
+    const dir = join(root, "registry/blocks", name);
+    await write(join(dir, `${name}.json`), `${JSON.stringify(manifest, null, 2)}\n`);
+    await write(join(dir, `react/${name}.tsx`), react.source);
+    await write(join(dir, `html/${name}.html`), htmlPage({ title: cardTitle, code, width, release }));
+    chartBlocks.push({ name, title: manifest.title, release });
+  }
+}
+
+// Folders of chart blocks no gallery makes any more.
+const made = new Set(chartBlocks.map((b) => b.name));
+const isChartBlock = (name) => new RegExp(`^chart-(${Object.keys(galleries).join("|")})-`).test(name);
+for (const d of await readdir(join(root, "registry/blocks"), { withFileTypes: true })) {
+  if (d.isDirectory() && isChartBlock(d.name) && !made.has(d.name)) {
+    await rm(join(root, "registry/blocks", d.name), { recursive: true });
+    console.log(`✓ removed registry/blocks/${d.name}`);
+  }
+}
+
+// registry/catalog.json: drop the chart blocks' entries, then write them after the last other
+// "charts" block, in gallery order. The rest of the file is left as it is.
+const ENTRY = /\n    \{\n      "name": "([a-z0-9-]+)",[\s\S]*?\n    \},?(?=\n)/g;
+catalogText = catalogText.replace(ENTRY, (entry, name) => (isChartBlock(name) ? "" : entry));
+const entryText = (b) => `    {
+      "name": "${b.name}",
+      "title": ${JSON.stringify(b.title)},
+      "category": "charts",
+      "release": "${b.release}",
+      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
+    }`;
+const lastChart = [...catalogText.matchAll(ENTRY)].filter((m) => /"category": "charts"/.test(m[0])).at(-1);
+if (!lastChart) throw new Error("registry/catalog.json: no \"charts\" block to put the chart blocks after");
+const at = lastChart.index + lastChart[0].length;
+const comma = catalogText[at - 1] === "," ? "" : ",";
+catalogText = `${catalogText.slice(0, at)}${comma}\n${chartBlocks.map(entryText).join(",\n")}${comma ? "" : ","}${catalogText.slice(at)}`;
+JSON.parse(catalogText);
+await write(catalogFile, catalogText);
+console.log(`✓ registry/blocks: ${chartBlocks.length} chart blocks, listed in registry/catalog.json`);

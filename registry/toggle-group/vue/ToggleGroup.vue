@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { provide, toRef, useId } from "vue";
 import type { ToggleSize, ToggleVariant } from "@/components/ui/toggle";
-import { toggleGroupKey } from ".";
+import { toggleGroupKey } from "./utils";
 
 // Items are radios (type="single") or checkboxes (type="multiple"), so the group works in forms.
 // v-model holds a string (single) or string[] (multiple); default-value for an uncontrolled group.

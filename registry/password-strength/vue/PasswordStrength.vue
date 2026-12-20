@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import type { Strength } from "bootstrap";
-import { strengthLevels, type StrengthLevel } from ".";
+import { strengthLevels, type StrengthLevel } from "./utils";
 
 // <PasswordStrength /> next to an <Input type="password">, in the same parent (a Field).
 // Bootstrap's Strength plugin finds the password input and <PasswordStrengthText> in the meter's

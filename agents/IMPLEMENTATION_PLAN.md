@@ -304,18 +304,18 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 | sidebar-14 | sidebar | A sidebar on the right | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
 | sidebar-15 | sidebar | A left and right sidebar | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
 | sidebar-16 | sidebar | A sidebar with a sticky site header | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| login-01 | auth | A simple login form | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| login-02 | auth | A two column login page with a cover image | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| login-03 ★ | auth | A login page with a muted background color | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| login-04 ★ | auth | A login page with form and image | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| login-05 | auth | A simple email-only login page | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| signup-01 | auth | A simple signup form | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| signup-02 | auth | A two column signup page with a cover image | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| signup-03 | auth | A signup page with a muted background color | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| signup-04 | auth | A signup page with form and image | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| signup-05 | auth | A simple signup form with social providers | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| nav-01 | nav | A simple navbar with links and actions | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
-| nav-02 | nav | A site header that floats inset from the page edges | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
+| login-01 | auth | A simple login form | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| login-02 | auth | A two column login page with a cover image | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| login-03 ★ | auth | A login page with a muted background color | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| login-04 ★ | auth | A login page with form and image | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| login-05 | auth | A simple email-only login page | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| signup-01 | auth | A simple signup form | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| signup-02 | auth | A two column signup page with a cover image | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| signup-03 | auth | A signup page with a muted background color | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| signup-04 | auth | A signup page with form and image | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| signup-05 | auth | A simple signup form with social providers | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| nav-01 | nav | A simple navbar with links and actions | ✅ | ✅ | ⬜ | ✅ | 0.0.6 |
+| nav-02 | nav | A site header that floats inset from the page edges | ✅ | ✅ | ⬜ | ✅ | 0.0.6 |
 | nav-03 | nav | A navbar with the brand centered | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | nav-04 | nav | A navbar with a search field | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | nav-05 ★ | nav | A navbar with a mega menu | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
@@ -418,14 +418,14 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 | marketing-55 | marketing | A contact map | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | marketing-56 | marketing | Contact details | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | marketing-57 | marketing | Office locations | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
-| footer-01 | footer | A site footer with a brand, columns of links, and a bottom row | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
-| footer-02 | footer | A site footer that floats inset from the page edges | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
+| footer-01 | footer | A site footer with a brand, columns of links, and a bottom row | ✅ | ✅ | ⬜ | ✅ | 0.0.6 |
+| footer-02 | footer | A site footer that floats inset from the page edges | ✅ | ✅ | ⬜ | ✅ | 0.0.6 |
 | footer-03 | footer | A simple footer | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | footer-04 | footer | A footer with a newsletter | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | footer-05 | footer | A sitemap footer | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | footer-06 | footer | A minimal footer | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
-| reset-password-01 | auth | A form for choosing a new password | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
-| forgot-password-01 | auth | A form that emails a password reset link | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
+| reset-password-01 | auth | A form for choosing a new password | ✅ | ✅ | ⬜ | ✅ | 0.0.6 |
+| forgot-password-01 | auth | A form that emails a password reset link | ✅ | ✅ | ⬜ | ✅ | 0.0.6 |
 | auth-01 | auth | Social login buttons with an email link fallback | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | auth-02 | auth | Magic link sent confirmation with resend timer | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | auth-03 | auth | Email verification with resend and inline address change | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
@@ -525,6 +525,77 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 | chart-21 | charts | Heatmap of activity by weekday and hour | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | chart-22 | charts | Contribution graph for a year of daily activity | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | chart-23 | charts | Choropleth tile map with a value scale | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
+| chart-area-interactive | charts | Area chart: interactive | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-area-default | charts | Area chart: default | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-area-linear | charts | Area chart: linear | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-area-step | charts | Area chart: step | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-area-legend | charts | Area chart: legend | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-area-stacked | charts | Area chart: stacked | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-area-stacked-expand | charts | Area chart: stacked expanded | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-area-icons | charts | Area chart: icons | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-area-gradient | charts | Area chart: gradient | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-area-axes | charts | Area chart: axes | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-bar-interactive | charts | Bar chart: interactive | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-bar-default | charts | Bar chart: default | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-bar-horizontal | charts | Bar chart: horizontal | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-bar-multiple | charts | Bar chart: multiple | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-bar-stacked | charts | Bar chart: stacked + legend | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-bar-label | charts | Bar chart: label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-bar-label-custom | charts | Bar chart: custom label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-bar-mixed | charts | Bar chart: mixed | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-bar-active | charts | Bar chart: active | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-bar-negative | charts | Bar chart: negative | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-line-interactive | charts | Line chart: interactive | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-line-default | charts | Line chart: default | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-line-linear | charts | Line chart: linear | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-line-step | charts | Line chart: step | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-line-multiple | charts | Line chart: multiple | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-line-dots | charts | Line chart: dots | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-line-dots-custom | charts | Line chart: custom dots | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-line-dots-colors | charts | Line chart: dots colors | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-line-label | charts | Line chart: label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-line-label-custom | charts | Line chart: custom label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-pie-simple | charts | Pie chart: simple | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-pie-separator-none | charts | Pie chart: separator none | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-pie-label | charts | Pie chart: label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-pie-label-custom | charts | Pie chart: custom label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-pie-label-list | charts | Pie chart: label list | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-pie-legend | charts | Pie chart: legend | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-pie-donut | charts | Pie chart: donut | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-pie-donut-active | charts | Pie chart: donut active | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-pie-donut-text | charts | Pie chart: donut with text | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-pie-stacked | charts | Pie chart: stacked | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-pie-interactive | charts | Pie chart: interactive | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radar-default | charts | Radar chart: default | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radar-dots | charts | Radar chart: dots | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radar-lines-only | charts | Radar chart: lines only | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radar-label-custom | charts | Radar chart: custom label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radar-grid-custom | charts | Radar chart: grid custom | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radar-grid-none | charts | Radar chart: grid none | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radar-grid-circle | charts | Radar chart: grid circle | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radar-grid-circle-no-lines | charts | Radar chart: grid circle no lines | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radar-grid-circle-fill | charts | Radar chart: grid circle filled | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radar-grid-fill | charts | Radar chart: grid filled | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radar-multiple | charts | Radar chart: multiple | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radar-legend | charts | Radar chart: legend | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radar-icons | charts | Radar chart: icons | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radar-radius | charts | Radar chart: radius axis | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radial-simple | charts | Radial chart: simple | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radial-label | charts | Radial chart: label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radial-grid | charts | Radial chart: grid | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radial-text | charts | Radial chart: text | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radial-shape | charts | Radial chart: shape | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-radial-stacked | charts | Radial chart: stacked | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-tooltip-default | charts | Tooltip: default | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-tooltip-indicator-line | charts | Tooltip: line indicator | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-tooltip-indicator-dashed | charts | Tooltip: dashed indicator | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-tooltip-indicator-none | charts | Tooltip: no indicator | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-tooltip-label-custom | charts | Tooltip: custom label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-tooltip-label-formatter | charts | Tooltip: label formatter | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-tooltip-label-none | charts | Tooltip: no label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-tooltip-formatter | charts | Tooltip: formatter | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-tooltip-icons | charts | Tooltip: icons | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-tooltip-advanced | charts | Tooltip: advanced | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
 | form-01 | forms | Password change form with strength meter and requirements | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | form-02 | forms | Address form with country-aware fields and saved addresses | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | form-03 | forms | Payment card form with a live card preview | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |

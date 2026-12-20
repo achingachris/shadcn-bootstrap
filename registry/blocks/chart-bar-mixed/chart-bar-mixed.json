@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-bar-mixed",
+  "type": "registry:block",
+  "title": "Bar chart: mixed",
+  "description": "Bar Chart - Mixed: Visitors by browser, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "bar/mixed",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-bar-mixed.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-bar-mixed.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-bar-mixed.html"
+    }
+  ]
+}
