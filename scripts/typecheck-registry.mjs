@@ -88,6 +88,12 @@ const blocks = existsSync(BLOCKS)
       .map((e) => ({ name: e.name, manifest: JSON.parse(readFileSync(join(BLOCKS, e.name, `${e.name}.json`), "utf8")) }))
       .sort((a, b) => a.name.localeCompare(b.name))
   : [];
+// A misspelled --block would otherwise check nothing and still exit 0.
+const unknownBlocks = onlyBlocks.filter((name) => !blocks.some((b) => b.name === name));
+if (argv.at(-1) === "--block" || unknownBlocks.length) {
+  console.error(unknownBlocks.length ? `No such block: ${unknownBlocks.join(", ")}` : "--block needs a block name");
+  process.exit(1);
+}
 
 const base = relative(RUN, join(WORKSPACE, "tsconfig.base.json")).split(sep).join("/");
 const CONFIGS = {

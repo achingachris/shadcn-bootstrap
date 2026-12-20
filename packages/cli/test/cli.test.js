@@ -328,14 +328,16 @@ describe("add", () => {
     expect(add.out).toContain("Could not reach http://127.0.0.1:9/registry/registry.json");
   });
 
-  it("says a block isn't available for Vue before resolving or writing anything", () => {
+  it("adds a block's Vue version: its page in src/pages/, its parts in src/components/", () => {
     const dir = project(VUE);
     run(dir, ["init", "-y", "--no-install"]);
-    const add = run(dir, ["add", "button", "sidebar-07"]);
-    expect(add.status).toBe(1);
-    expect(add.out).toContain("Not available for Vue (Vite) yet");
-    expect(add.out).not.toContain("Resolved");
-    expect(existsSync(join(dir, "src/components/ui/button"))).toBe(false);
+    const add = run(dir, ["add", "button", "sidebar-07", "--no-install"]);
+    expect(add.status).toBe(0);
+    expect(add.out).not.toContain("Not available for Vue (Vite) yet");
+    expect(existsSync(join(dir, "src/components/ui/button/Button.vue"))).toBe(true);
+    expect(existsSync(join(dir, "src/pages/dashboard/index.vue"))).toBe(true);
+    expect(existsSync(join(dir, "src/components/AppSidebar.vue"))).toBe(true);
+    expect(add.out).toContain("npm install @lucide/vue");
   });
 
   it("handles plain HTML: grid has nothing to copy, footers write footer.html, no npm packages", () => {
@@ -401,12 +403,13 @@ describe("diff", () => {
 });
 
 describe("list", () => {
-  it("lists the blocks a Vue project can use and sums up the rest in one line", () => {
+  it("lists every block in a Vue project, since each one ships for Vue", () => {
     const dir = project(VUE);
     run(dir, ["init", "-y", "--no-install"]);
     const list = run(dir, ["list"]).out;
     expect(list).toMatch(/^\s+login-01\b/m);
-    expect(list).toMatch(/\d+ more for Vue \(Vite\) yet: they ship for React and plain HTML\./);
+    expect(list).toMatch(/^\s+sidebar-07\b/m);
+    expect(list).not.toMatch(/for Vue \(Vite\) yet/);
     expect(list).not.toContain("not for Vue");
   });
 });
