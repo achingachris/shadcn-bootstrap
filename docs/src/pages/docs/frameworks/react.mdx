@@ -43,7 +43,9 @@ Prefer to copy by hand? Install both packages, then copy the files from the pack
 
 ## Add blocks
 
-`add` installs [UI Blocks](/docs/blocks/) too: `npx shadcn-bootstrap add login-01`. A block is written as a Next.js App Router page, so in a Vite app `add` writes the page to `src/app/login/page.tsx` and its parts to `src/components/`, installs the npm packages it imports (`lucide-react` for some), and reminds you to render the page from your router: import its default export into a route of React Router or whichever router you use. Blocks call no Next.js API, so they run unchanged. Their images point at `/placeholder.svg`; put one in `public/` or swap in your own. Blocks that write the same file (login-01 to login-05 all write `src/app/login/page.tsx`) don't replace each other unless you pass `--overwrite`.
+`add` installs [UI Blocks](/docs/blocks/) too. A block is written as a Next.js App Router page, so in a Vite app `add` writes the page to `src/app/login/page.tsx` and its parts to `src/components/`, installs the npm packages it imports (`lucide-react` for some), and reminds you to render the page from your router: import its default export into a route of React Router or whichever router you use. Blocks call no Next.js API, so they run unchanged. Their images point at `/placeholder.svg`; put one in `public/` or swap in your own. Blocks that write the same file (login-01 to login-05 all write `src/app/login/page.tsx`) don't replace each other unless you pass `--overwrite`.
+
+<Terminal command="npx shadcn-bootstrap add login-01" output={react.addBlock} planned />
 
 ## Import CSS and JavaScript
 
