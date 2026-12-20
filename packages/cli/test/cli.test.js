@@ -331,7 +331,7 @@ describe("add", () => {
   it("says a block isn't available for Vue before resolving or writing anything", () => {
     const dir = project(VUE);
     run(dir, ["init", "-y", "--no-install"]);
-    const add = run(dir, ["add", "button", "login-01"]);
+    const add = run(dir, ["add", "button", "sidebar-07"]);
     expect(add.status).toBe(1);
     expect(add.out).toContain("Not available for Vue (Vite) yet");
     expect(add.out).not.toContain("Resolved");
@@ -401,11 +401,12 @@ describe("diff", () => {
 });
 
 describe("list", () => {
-  it("sums up the blocks a Vue project can't use in one line", () => {
+  it("lists the blocks a Vue project can use and sums up the rest in one line", () => {
     const dir = project(VUE);
     run(dir, ["init", "-y", "--no-install"]);
     const list = run(dir, ["list"]).out;
-    expect(list).toContain("None for Vue (Vite) yet: they ship for React and plain HTML.");
+    expect(list).toMatch(/^\s+login-01\b/m);
+    expect(list).toMatch(/\d+ more for Vue \(Vite\) yet: they ship for React and plain HTML\./);
     expect(list).not.toContain("not for Vue");
   });
 });

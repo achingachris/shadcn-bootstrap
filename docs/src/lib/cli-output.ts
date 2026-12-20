@@ -1,4 +1,5 @@
 // What the CLI prints (packages/cli/src), for <Terminal planned>. Keep it in step with the CLI.
+import { blockPackages, installPath, type BlockManifest } from "./blocks";
 import { catalog, getManifest, hasCss } from "./catalog";
 
 export type CliFramework = "react" | "vue" | "angular" | "html";
@@ -75,29 +76,30 @@ export function listOutput(version: string, rows: { components: [string, string?
   return [`Components (shadcn-bootstrap ${version})`, ...rows.components.map(row), "    …", "", "Blocks", ...rows.blocks.map(row), "    …"].join("\n");
 }
 
-/** What `add <block>` prints: its components first, then the block's own files. */
-export function addBlockOutput(
-  block: { name: string; registryDependencies: string[]; dependencies: string[]; files: { type: string; framework: string; path: string; target?: string }[] },
-  framework: CliFramework = "react",
-): string {
+/** What `add <block>` prints: its components first, then the block's own files, packages and a note on routing. */
+export function addBlockOutput(block: BlockManifest, framework: CliFramework = "react"): string {
+  const own = block.files.filter((f) => f.framework === framework);
   if (framework === "html") {
     // The page links Bootstrap and shadcn-bootstrap's whole bundle from the CDN: no component files to copy.
-    const lines = [`✔ Resolved ${block.name}`];
-    for (const f of block.files.filter((f) => f.framework === "html")) {
-      lines.push(`✔ Created ${f.target ?? f.path.split("/").at(-1)}`);
-    }
-    return lines.join("\n");
+    return [`✔ Resolved ${block.name}`, ...own.map((f) => `✔ Created ${installPath(f)}`)].join("\n");
   }
   const components = resolve(block.registryDependencies);
   const lines = [`✔ Resolved ${block.name} (+ ${components.join(", ")})`, ...createdLines(components, framework)];
-  for (const f of block.files.filter((f) => f.framework === framework)) {
-    lines.push(`✔ Created ${f.target ?? `components/${f.path.split("/").at(-1)}`}`);
-  }
+  lines.push(...own.map((f) => `✔ Created ${installPath(f)}`));
   lines.push(...importedLine(components, framework));
-  if (block.dependencies.length) {
-    lines.push("");
-    lines.push(`$ npm install ${block.dependencies.join(" ")}`);
-    lines.push(`✔ Installed ${block.dependencies.join(", ")}`);
+  const packages = blockPackages(block, framework);
+  if (packages.length) {
+    lines.push("", `$ npm install ${packages.join(" ")}`, `✔ Installed ${packages.join(", ")}`);
+  }
+  if (framework === "vue") {
+    lines.push("", "Block pages go in src/pages/ (Nuxt's layout). Add each to your vue-router routes, or let a file-based router such as unplugin-vue-router pick them up.");
+  }
+  const page = own.find((f) => f.type === "page");
+  if (framework === "angular" && page) {
+    // src/app/login/login-page.ts -> { path: "login", component: LoginPage } from "./login/login-page".
+    const [folder, file] = installPath(page).replace(/\.ts$/, "").split("/").slice(-2);
+    const component = file.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase());
+    lines.push("", `Block pages are standalone components. Add each to your routes (app.routes.ts): { path: "${folder === "home" ? "" : folder}", component: ${component} }, imported from "./${folder}/${file}".`);
   }
   return lines.join("\n");
 }

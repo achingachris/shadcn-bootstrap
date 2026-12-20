@@ -72,6 +72,22 @@ export function defaultPaths(cwd, framework) {
   }
 }
 
+/**
+ * Where a block's files go, worked out from the components folder: `root` is what a file's
+ * target is relative to, `parts` the folder for files without a target. React and Vue:
+ * components/ui gives root "" and parts components (src/ in Vite, app/ in Nuxt 4), so
+ * app/login/page.tsx and pages/login.vue land beside components/. Angular: src/app/ui gives
+ * root src (targets read app/login/login-page.ts) and parts src/app/components, next to ui/.
+ */
+export function blockDirs(config) {
+  const ui = config.paths.components ?? "components/ui";
+  if (config.framework === "angular") {
+    const app = ui.replace(/\/?[^/]+$/, "");
+    return { root: app.replace(/\/?[^/]+$/, ""), parts: joinPath(app, "components") };
+  }
+  return { root: ui.replace(/\/?components\/ui$/, ""), parts: ui.replace(/\/ui$/, "") };
+}
+
 export const CONFIG = "components.json";
 /** Where the settings go when components.json is shadcn/ui's: its CLI rejects keys it doesn't know. */
 export const OWN_CONFIG = "shadcn-bootstrap.json";

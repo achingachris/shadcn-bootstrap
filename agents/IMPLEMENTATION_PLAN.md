@@ -304,18 +304,18 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 | sidebar-14 | sidebar | A sidebar on the right | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
 | sidebar-15 | sidebar | A left and right sidebar | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
 | sidebar-16 | sidebar | A sidebar with a sticky site header | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| login-01 | auth | A simple login form | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| login-02 | auth | A two column login page with a cover image | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| login-03 ★ | auth | A login page with a muted background color | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| login-04 ★ | auth | A login page with form and image | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| login-05 | auth | A simple email-only login page | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| signup-01 | auth | A simple signup form | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| signup-02 | auth | A two column signup page with a cover image | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| signup-03 | auth | A signup page with a muted background color | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| signup-04 | auth | A signup page with form and image | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| signup-05 | auth | A simple signup form with social providers | ✅ | ⬜ | ⬜ | ✅ | 0.0.5 |
-| nav-01 | nav | A simple navbar with links and actions | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
-| nav-02 | nav | A site header that floats inset from the page edges | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
+| login-01 | auth | A simple login form | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| login-02 | auth | A two column login page with a cover image | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| login-03 ★ | auth | A login page with a muted background color | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| login-04 ★ | auth | A login page with form and image | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| login-05 | auth | A simple email-only login page | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| signup-01 | auth | A simple signup form | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| signup-02 | auth | A two column signup page with a cover image | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| signup-03 | auth | A signup page with a muted background color | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| signup-04 | auth | A signup page with form and image | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| signup-05 | auth | A simple signup form with social providers | ✅ | ✅ | ⬜ | ✅ | 0.0.5 |
+| nav-01 | nav | A simple navbar with links and actions | ✅ | ✅ | ⬜ | ✅ | 0.0.6 |
+| nav-02 | nav | A site header that floats inset from the page edges | ✅ | ✅ | ⬜ | ✅ | 0.0.6 |
 | nav-03 | nav | A navbar with the brand centered | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | nav-04 | nav | A navbar with a search field | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | nav-05 ★ | nav | A navbar with a mega menu | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
@@ -418,14 +418,14 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 | marketing-55 | marketing | A contact map | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | marketing-56 | marketing | Contact details | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | marketing-57 | marketing | Office locations | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
-| footer-01 | footer | A site footer with a brand, columns of links, and a bottom row | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
-| footer-02 | footer | A site footer that floats inset from the page edges | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
+| footer-01 | footer | A site footer with a brand, columns of links, and a bottom row | ✅ | ✅ | ⬜ | ✅ | 0.0.6 |
+| footer-02 | footer | A site footer that floats inset from the page edges | ✅ | ✅ | ⬜ | ✅ | 0.0.6 |
 | footer-03 | footer | A simple footer | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | footer-04 | footer | A footer with a newsletter | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | footer-05 | footer | A sitemap footer | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | footer-06 | footer | A minimal footer | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
-| reset-password-01 | auth | A form for choosing a new password | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
-| forgot-password-01 | auth | A form that emails a password reset link | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
+| reset-password-01 | auth | A form for choosing a new password | ✅ | ✅ | ⬜ | ✅ | 0.0.6 |
+| forgot-password-01 | auth | A form that emails a password reset link | ✅ | ✅ | ⬜ | ✅ | 0.0.6 |
 | auth-01 | auth | Social login buttons with an email link fallback | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | auth-02 | auth | Magic link sent confirmation with resend timer | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | auth-03 | auth | Email verification with resend and inline address change | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |

@@ -121,6 +121,10 @@ interface BlockPromptInput {
   npmDependencies: string[];
   /** Install paths for the React / Next.js files (page first). */
   reactFiles: string[];
+  /** Install paths for the Vue and Angular files (page first), for the frameworks the block ships for. */
+  portFiles?: Partial<Record<"vue" | "angular", string[]>>;
+  /** npm packages the Vue or Angular files import. */
+  portPackages?: Partial<Record<"vue" | "angular", string[]>>;
   /** Install path for the plain HTML file, when one exists. */
   htmlFile?: string;
   /** Whether any copied component uses Bootstrap's JavaScript. */
@@ -135,9 +139,16 @@ interface BlockPromptInput {
 export function blockPrompt(b: BlockPromptInput): string {
   const list = (names: string[]) => names.map((n) => `\`${n}\``).join(", ");
   const hasHtml = Boolean(b.htmlFile);
+  const ports = (["vue", "angular"] as const).filter((fw) => b.portFiles?.[fw]?.length);
+  const portName = { vue: "Vue", angular: "Angular" } as const;
+  const missing = (["vue", "angular"] as const).filter((fw) => !ports.includes(fw)).map((fw) => portName[fw]);
   const steps = [
-    `Work out my framework (React, Next.js, Vue, Angular or plain HTML). If shadcn-bootstrap and Bootstrap 6 are not set up yet, follow ${b.installUrl} first. Vue and Angular block sources are not shipped yet: for those frameworks, use the plain HTML file as the markup reference, or build the page from the React structure with the Vue/Angular components.`,
-    `The React files of ${b.title} (\`${b.name}\`) ship in shadcn-bootstrap ${b.release}. If node_modules/shadcn-bootstrap/dist/registry/blocks/${b.name} is missing from my installed version, upgrade the package, or copy the files from the Code panel on the docs page.`,
+    `Work out my framework (React, Next.js, Vue, Angular or plain HTML). If shadcn-bootstrap and Bootstrap 6 are not set up yet, follow ${b.installUrl} first.${
+      missing.length
+        ? ` This block has no ${missing.join(" or ")} version yet: in ${missing.length > 1 ? "those frameworks" : "that framework"}, use the plain HTML file as the markup reference, or build the page from the React structure with the ${missing.join("/")} components.`
+        : ""
+    }`,
+    `The React files of ${b.title} (\`${b.name}\`) ship in shadcn-bootstrap ${b.release}${ports.length ? `, the ${ports.map((fw) => portName[fw]).join(" and ")} files in a later version` : ""}. If node_modules/shadcn-bootstrap/dist/registry/blocks/${b.name} (or its folder for my framework) is missing from my installed version, upgrade the package, or copy the files from the Code panel on the docs page.`,
     ...(hasHtml
       ? [
           `If my project is plain HTML, save the page from the HTML tab of the Code panel on the docs page (or Download ${b.name}.html there) as \`${b.htmlFile}\`, or copy dist/registry/blocks/${b.name}/html/${b.name}.html if my installed version has it. The page links Bootstrap 6, shadcn-bootstrap's full CSS and, where the block needs it, Bootstrap's JavaScript from the CDN, so it needs no component files: skip the remaining steps except the last.`,
@@ -148,10 +159,16 @@ export function blockPrompt(b: BlockPromptInput): string {
           b.cssFiles.length ? ` and ${list(b.cssFiles.map((n) => `${n}.css`))} into my component styles.` : `.`
         } React and Vue components import \`cn\` from \`@/lib/utils\`; copy dist/registry/lib/utils.ts there if it is missing.`
       : "This block has no registry component dependencies.",
-    `Copy the block files from dist/registry/blocks/${b.name}/react/ into these paths:\n${b.reactFiles.map((f) => `   - \`${f}\``).join("\n")}`,
+    `In React or Next.js, copy the block files from dist/registry/blocks/${b.name}/react/ into these paths:\n${b.reactFiles.map((f) => `   - \`${f}\``).join("\n")}`,
     ...(b.npmDependencies.length
-      ? [`Install the npm packages the block imports: \`npm install ${b.npmDependencies.join(" ")}\`.`]
+      ? [`In React or Next.js, install the npm packages the block imports: \`npm install ${b.npmDependencies.join(" ")}\`.`]
       : []),
+    ...ports.map((fw) => {
+      const packages = b.portPackages?.[fw] ?? [];
+      return `In ${portName[fw]}, copy the block files from dist/registry/blocks/${b.name}/${fw}/ into these paths${fw === "vue" ? " (in Nuxt, app/ instead of src/ in Nuxt 4 and the project root in Nuxt 3)" : ""}, pointing their \`@/components/…\` imports at my folders if my project has no \`@/\` alias:\n${b.portFiles![fw]!.map((f) => `   - \`${f}\``).join("\n")}${
+        packages.length ? `\n   Then install the npm packages they import: \`npm install ${packages.join(" ")}\`.` : ""
+      }`;
+    }),
     ...(b.cssFiles.length || b.usesJs
       ? [
           [

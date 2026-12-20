@@ -3,9 +3,12 @@
 //   Vue     registry/<name>/vue/*    -> components/ui/<name>/     (vue-tsc, Vue 3)
 //   Angular registry/*/angular/*.ts  -> one flat folder           (ngc, Angular 20, strictTemplates)
 // with registry/_lib/utils.ts at lib/utils.ts and `@/*` mapped to the project root.
-// React blocks (registry/blocks/<name>/react/*) are checked one block at a time, each staged at
-// its install targets (app/…/page.tsx, components/*) with `@/components/ui/*` and `@/lib/*` pointing
-// at the shared React stage, since two blocks may both ship components/login-form.tsx.
+// Blocks (registry/blocks/<name>/<framework>/*) are checked one block at a time, each staged at
+// its install targets with `@/components/ui/*` and `@/lib/*` pointing at that framework's shared
+// stage, since two blocks may both ship components/login-form.tsx:
+//   React   app/…/page.tsx, components/*          (tsc)
+//   Vue     pages/*.vue, components/*.vue          (vue-tsc)
+//   Angular app/…/*-page.ts, app/components/*.ts   (ngc, strictTemplates)
 //
 // Usage: node scripts/typecheck-registry.mjs [react] [vue] [angular]   (default: all three)
 // The compilers come from the `typecheck` workspace (typecheck/package.json).
@@ -79,7 +82,6 @@ const blocks = existsSync(BLOCKS)
   ? readdirSync(BLOCKS, { withFileTypes: true })
       .filter((e) => e.isDirectory() && existsSync(join(BLOCKS, e.name, `${e.name}.json`)))
       .map((e) => ({ name: e.name, manifest: JSON.parse(readFileSync(join(BLOCKS, e.name, `${e.name}.json`), "utf8")) }))
-      .filter((b) => b.manifest.files.some((f) => f.framework === "react"))
       .sort((a, b) => a.name.localeCompare(b.name))
   : [];
 
@@ -120,42 +122,73 @@ for (const fw of frameworks) {
   writeFileSync(join(RUN, `tsconfig.${fw}.json`), JSON.stringify(CONFIGS[fw], null, 2));
 }
 
-// One tsconfig per React block: its own files at their install paths, the shared ui and lib.
+// One tsconfig per block and framework: its own files at their install paths, the shared ui and lib.
+// Where a file without a target goes (blockDirs in packages/cli/src/project.js), and how each
+// framework's tsconfig reads the stage.
+const BLOCK_SETUP = {
+  react: {
+    parts: "components",
+    include: ["ts", "tsx"],
+    compilerOptions: (dir) => ({
+      jsx: "react-jsx",
+      resolveJsonModule: true,
+      paths: { "@/components/ui/*": ["./react/components/ui/*"], "@/lib/*": ["./react/lib/*"], "@/*": [`./${dir}/*`] },
+    }),
+  },
+  vue: {
+    parts: "components",
+    include: ["ts", "vue"],
+    compilerOptions: (dir) => ({
+      jsx: "preserve",
+      paths: { "@/components/ui/*": ["./vue/components/ui/*"], "@/lib/*": ["./vue/lib/*"], "@/*": [`./${dir}/*`] },
+    }),
+  },
+  angular: {
+    parts: "app/components",
+    include: ["ts"],
+    // The CLI rewrites `@/components/…` to relative imports in an Angular project; paths stand in for that here.
+    compilerOptions: (dir) => ({
+      ...CONFIGS.angular.compilerOptions,
+      paths: { "@/components/ui/*": ["./angular/*"], "@/components/*": [`./${dir}/app/components/*`] },
+    }),
+    extra: { angularCompilerOptions: CONFIGS.angular.angularCompilerOptions },
+  },
+};
+
 const blockRuns = [];
-if (frameworks.includes("react")) {
+for (const fw of frameworks) {
+  const setup = BLOCK_SETUP[fw];
   for (const { name, manifest } of blocks) {
-    const dir = join("react-blocks", name);
-    for (const f of manifest.files.filter((f) => f.framework === "react")) {
-      const to = f.target ?? join("components", f.path.split("/").at(-1));
+    const own = manifest.files.filter((f) => f.framework === fw);
+    if (!own.length) continue;
+    const dir = join(`${fw}-blocks`, name);
+    const posixDir = dir.split(sep).join("/");
+    for (const f of own) {
+      const to = f.target ?? join(setup.parts, f.path.split("/").at(-1));
       stage(join(BLOCKS, name, f.path), join(RUN, dir, to));
     }
     // Next.js declares CSS modules in next-env.d.ts; declare them the same way here.
-    writeFileSync(
-      join(RUN, dir, "css-modules.d.ts"),
-      'declare module "*.module.css" {\n  const classes: { readonly [key: string]: string };\n  export default classes;\n}\n',
-    );
-    const config = `tsconfig.block-${name}.json`;
+    if (fw === "react") {
+      writeFileSync(
+        join(RUN, dir, "css-modules.d.ts"),
+        'declare module "*.module.css" {\n  const classes: { readonly [key: string]: string };\n  export default classes;\n}\n',
+      );
+    }
+    const config = `tsconfig.${fw}-block-${name}.json`;
     writeFileSync(
       join(RUN, config),
       JSON.stringify(
         {
           extends: base,
-          compilerOptions: {
-            jsx: "react-jsx",
-            resolveJsonModule: true,
-            paths: {
-              "@/components/ui/*": ["./react/components/ui/*"],
-              "@/lib/*": ["./react/lib/*"],
-              "@/*": [`./${dir.split(sep).join("/")}/*`],
-            },
-          },
-          include: [`${dir.split(sep).join("/")}/**/*.ts`, `${dir.split(sep).join("/")}/**/*.tsx`],
+          compilerOptions: setup.compilerOptions(posixDir),
+          include: setup.include.map((ext) => `${posixDir}/**/*.${ext}`),
+          ...setup.extra,
         },
         null,
         2,
       ),
     );
-    blockRuns.push({ label: `react block ${name}`, compiler: COMPILERS.react, config, prefix: dir + sep });
+    blockRuns.push({ label: `${fw} block ${name}`, compiler: COMPILERS[fw], config, prefix: dir + sep });
   }
 }
 
