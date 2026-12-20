@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Component } from "vue";
-import { openContextMenu } from ".";
+import { openContextMenu } from "./utils";
 
 // The right-click (or long-press) area. `as` renders another element or component.
 const props = withDefaults(defineProps<{ as?: string | Component; disabled?: boolean }>(), { as: "div" });

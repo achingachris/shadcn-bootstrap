@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, provide, ref, toRef, useId, watch } from "vue";
-import { selectKey } from ".";
+import { selectKey } from "./utils";
 
 // Built on Bootstrap's single-select combobox: Bootstrap opens the list, handles the
 // keyboard and fires `change.bs.combobox`; v-model (or default-value) keeps the value.

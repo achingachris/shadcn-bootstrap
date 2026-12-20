@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useAttrs } from "vue";
-import { useSidebar } from ".";
+import { useSidebar } from "./utils";
 
 // Opens the drawer below md (Bootstrap) and collapses the column from md up.
 // Attributes and listeners go to both buttons (only one is shown at a time), except `id`,

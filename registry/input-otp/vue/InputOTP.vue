@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Fragment, onBeforeUnmount, onMounted, ref, watch, type VNode } from "vue";
 import type { OtpInput } from "bootstrap";
-import { otpTypes, type InputOTPPattern } from ".";
+import { otpTypes, type InputOTPPattern } from "./utils";
 import InputOTPGroup from "./InputOTPGroup.vue";
 import InputOTPSlot from "./InputOTPSlot.vue";
 

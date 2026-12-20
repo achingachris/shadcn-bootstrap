@@ -50,6 +50,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/tabs.ts",
       "type": "angular"
     }

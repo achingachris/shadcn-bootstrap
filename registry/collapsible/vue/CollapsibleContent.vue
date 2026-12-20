@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from "vue";
-import { collapsibleKey } from ".";
+import { collapsibleKey } from "./utils";
 
 const collapsible = inject(collapsibleKey, null);
 </script>

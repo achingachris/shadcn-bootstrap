@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, provide, useId } from "vue";
-import { sidebarKey } from ".";
+import { sidebarKey } from "./utils";
 
 // From md (768px) up the sidebar is a column that collapses (v-model:open); below md it is
 // Bootstrap's drawer, opened by SidebarTrigger's data-bs-toggle="drawer" button.

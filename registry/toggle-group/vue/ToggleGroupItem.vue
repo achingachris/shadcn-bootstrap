@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, inject } from "vue";
 import { toggleVariants, type ToggleSize, type ToggleVariant } from "@/components/ui/toggle";
-import { toggleGroupKey } from ".";
+import { toggleGroupKey } from "./utils";
 
 const props = defineProps<{
   value: string;

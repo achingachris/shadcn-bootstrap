@@ -81,6 +81,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/item.ts",
       "type": "angular"
     }

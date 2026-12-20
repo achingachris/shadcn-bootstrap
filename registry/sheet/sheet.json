@@ -70,6 +70,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/sheet.ts",
       "type": "angular"
     }

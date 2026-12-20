@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch, type Component } from "vue";
 import { cn } from "@/lib/utils";
-import { formatSelected, selectionMode, type DatePickerMode } from ".";
+import { formatSelected, selectionMode, type DatePickerMode } from "./utils";
 
 // Outline button trigger with a calendar icon and `[data-bs-datepicker-display]` label.
 
@@ -18,7 +18,7 @@ const props = withDefaults(
     placeholder?: string;
     disabled?: boolean;
     id?: string;
-    as?: string;
+    as?: string | Component;
   }>(),
   { mode: "single", numberOfMonths: 1, placeholder: "Pick a date", as: "button" },
 );

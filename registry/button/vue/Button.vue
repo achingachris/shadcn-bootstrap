@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { buttonVariants, type ButtonSize, type ButtonVariant } from ".";
+import type { Component } from "vue";
+import { buttonVariants, type ButtonSize, type ButtonVariant } from "./utils";
 
-const props = withDefaults(defineProps<{ variant?: ButtonVariant; size?: ButtonSize; as?: string }>(), {
+const props = withDefaults(defineProps<{ variant?: ButtonVariant; size?: ButtonSize; as?: string | Component }>(), {
   variant: "default",
   size: "default",
   as: "button",

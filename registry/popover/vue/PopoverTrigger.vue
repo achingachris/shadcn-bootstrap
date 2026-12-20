@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject, type Component } from "vue";
-import { popoverKey } from ".";
+import { popoverKey } from "./utils";
 
 // `as` renders another element or component as the trigger: <PopoverTrigger :as="Button" variant="outline">.
 const props = withDefaults(defineProps<{ as?: string | Component }>(), { as: "button" });

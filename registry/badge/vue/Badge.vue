@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { badgeVariants, type BadgeVariant } from ".";
+import type { Component } from "vue";
+import { badgeVariants, type BadgeVariant } from "./utils";
 
-const props = withDefaults(defineProps<{ variant?: BadgeVariant; as?: string }>(), { variant: "default", as: "span" });
+const props = withDefaults(defineProps<{ variant?: BadgeVariant; as?: string | Component }>(), { variant: "default", as: "span" });
 </script>
 
 <template>
