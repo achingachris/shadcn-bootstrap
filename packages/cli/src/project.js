@@ -134,6 +134,10 @@ export function readConfig(cwd) {
   if (!FRAMEWORKS[config.framework]) throw new CliError(`${file} has an unknown framework "${config.framework}".`);
   config.paths ??= defaultPaths(cwd, config.framework);
   config.installed ??= {};
+  // An entry with no files is a block whose files another one took over: not installed.
+  for (const [name, entry] of Object.entries(config.installed)) {
+    if (entry?.files && !Object.keys(entry.files).length) delete config.installed[name];
+  }
   return config;
 }
 
