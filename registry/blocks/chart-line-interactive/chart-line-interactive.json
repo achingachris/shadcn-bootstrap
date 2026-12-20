@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-line-interactive",
+  "type": "registry:block",
+  "title": "Line chart: interactive",
+  "description": "Line Chart - Interactive: Page views per day, April to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "line/interactive",
+    "previewWidth": "72rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-line-interactive.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-line-interactive.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-line-interactive.html"
+    }
+  ]
+}

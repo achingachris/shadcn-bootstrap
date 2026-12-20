@@ -1,0 +1,153 @@
+import * as React from "react";
+
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+
+export function ChartRadarRadius() {
+  return (
+    <Card>
+      <CardHeader className="text-center">
+        <CardTitle>Radar Chart - Radius Axis</CardTitle>
+        <CardDescription>Showing total visitors for the last 6 months</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <ChartContainer>
+          <div className="chart-plot" role="group" aria-label="Desktop and mobile visitors, January to June 2024">
+            <div className="chart-radar" style={{ "--chart-axes": "6", "--chart-max": "320" } as React.CSSProperties}>
+              <div className="chart-radar-grid">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div className="chart-series" style={{ "--chart-color": "var(--chart-1)", "--chart-v1": "186", "--chart-v2": "305", "--chart-v3": "237", "--chart-v4": "73", "--chart-v5": "209", "--chart-v6": "214" } as React.CSSProperties}></div>
+              <div className="chart-series" style={{ "--chart-color": "var(--chart-2)", "--sb-chart-fill-opacity": "1", "--chart-v1": "80", "--chart-v2": "200", "--chart-v3": "120", "--chart-v4": "190", "--chart-v5": "130", "--chart-v6": "140" } as React.CSSProperties}></div>
+              <div className="chart-axis-radius" style={{ "--chart-angle": "60" } as React.CSSProperties} aria-hidden="true">
+                <span style={{ "--chart-value": "0" } as React.CSSProperties}>0</span>
+                <span style={{ "--chart-value": "80" } as React.CSSProperties}>80</span>
+                <span style={{ "--chart-value": "160" } as React.CSSProperties}>160</span>
+                <span style={{ "--chart-value": "240" } as React.CSSProperties}>240</span>
+                <span style={{ "--chart-value": "320" } as React.CSSProperties}>320</span>
+              </div>
+              <div className="chart-points" role="list">
+                <div className="chart-point" role="listitem" tabIndex={0}>
+
+                  <ChartTooltip>
+                    <ChartTooltipContent>
+                      <div className="chart-tooltip-item">
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-name">Desktop</span>
+                        <span className="chart-tooltip-value">186</span>
+                      </div>
+                      <div className="chart-tooltip-item">
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-name">Mobile</span>
+                        <span className="chart-tooltip-value">80</span>
+                      </div>
+                    </ChartTooltipContent>
+                  </ChartTooltip>
+                </div>
+                <div className="chart-point" role="listitem" tabIndex={0}>
+
+                  <ChartTooltip>
+                    <ChartTooltipContent>
+                      <div className="chart-tooltip-item">
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-name">Desktop</span>
+                        <span className="chart-tooltip-value">305</span>
+                      </div>
+                      <div className="chart-tooltip-item">
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-name">Mobile</span>
+                        <span className="chart-tooltip-value">200</span>
+                      </div>
+                    </ChartTooltipContent>
+                  </ChartTooltip>
+                </div>
+                <div className="chart-point" role="listitem" tabIndex={0}>
+
+                  <ChartTooltip>
+                    <ChartTooltipContent>
+                      <div className="chart-tooltip-item">
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-name">Desktop</span>
+                        <span className="chart-tooltip-value">237</span>
+                      </div>
+                      <div className="chart-tooltip-item">
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-name">Mobile</span>
+                        <span className="chart-tooltip-value">120</span>
+                      </div>
+                    </ChartTooltipContent>
+                  </ChartTooltip>
+                </div>
+                <div className="chart-point" role="listitem" tabIndex={0}>
+
+                  <ChartTooltip>
+                    <ChartTooltipContent>
+                      <div className="chart-tooltip-item">
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-name">Desktop</span>
+                        <span className="chart-tooltip-value">73</span>
+                      </div>
+                      <div className="chart-tooltip-item">
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-name">Mobile</span>
+                        <span className="chart-tooltip-value">190</span>
+                      </div>
+                    </ChartTooltipContent>
+                  </ChartTooltip>
+                </div>
+                <div className="chart-point" role="listitem" tabIndex={0}>
+
+                  <ChartTooltip>
+                    <ChartTooltipContent>
+                      <div className="chart-tooltip-item">
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-name">Desktop</span>
+                        <span className="chart-tooltip-value">209</span>
+                      </div>
+                      <div className="chart-tooltip-item">
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-name">Mobile</span>
+                        <span className="chart-tooltip-value">130</span>
+                      </div>
+                    </ChartTooltipContent>
+                  </ChartTooltip>
+                </div>
+                <div className="chart-point" role="listitem" tabIndex={0}>
+
+                  <ChartTooltip>
+                    <ChartTooltipContent>
+                      <div className="chart-tooltip-item">
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-name">Desktop</span>
+                        <span className="chart-tooltip-value">214</span>
+                      </div>
+                      <div className="chart-tooltip-item">
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-name">Mobile</span>
+                        <span className="chart-tooltip-value">140</span>
+                      </div>
+                    </ChartTooltipContent>
+                  </ChartTooltip>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ChartContainer>
+      </CardContent>
+      <CardFooter>
+        <div className="d-flex flex-column align-items-center gap-2 small w-100">
+          <div className="d-flex align-items-center gap-2 lh-1 fw-medium">
+            Trending up by 5.2% this month
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+          </div>
+          <div className="lh-1 fg-3">January - June 2024</div>
+        </div>
+      </CardFooter>
+    </Card>
+  );
+}

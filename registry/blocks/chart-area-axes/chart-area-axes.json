@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-area-axes",
+  "type": "registry:block",
+  "title": "Area chart: axes",
+  "description": "Area Chart - Axes: Desktop and mobile visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "area/axes",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-area-axes.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-area-axes.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-area-axes.html"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-pie-interactive",
+  "type": "registry:block",
+  "title": "Pie chart: interactive",
+  "description": "Pie Chart - Interactive: Desktop visitors by month.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart",
+    "native-select"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "pie/interactive",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-pie-interactive.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-pie-interactive.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-pie-interactive.html"
+    }
+  ]
+}

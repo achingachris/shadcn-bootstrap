@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-area-icons",
+  "type": "registry:block",
+  "title": "Area chart: icons",
+  "description": "Area Chart - Icons: Desktop and mobile visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "area/icons",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-area-icons.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-area-icons.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-area-icons.html"
+    }
+  ]
+}

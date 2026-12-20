@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-bar-stacked",
+  "type": "registry:block",
+  "title": "Bar chart: stacked + legend",
+  "description": "Bar Chart - Stacked + Legend: Desktop and mobile visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "bar/stacked-legend",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-bar-stacked.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-bar-stacked.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-bar-stacked.html"
+    }
+  ]
+}

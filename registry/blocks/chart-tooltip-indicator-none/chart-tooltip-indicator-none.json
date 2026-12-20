@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-tooltip-indicator-none",
+  "type": "registry:block",
+  "title": "Tooltip: no indicator",
+  "description": "Tooltip - No Indicator: Running and swimming calories, July 15 to 20, 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "tooltip/no-indicator",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-tooltip-indicator-none.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-tooltip-indicator-none.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-tooltip-indicator-none.html"
+    }
+  ]
+}

@@ -27,7 +27,7 @@ const leads: Record<string, string> = {
 // The Interactive area, bar and line charts have too many points to tab through: their tooltips
 // open on hover only. Pie's sectors take focus.
 const hoverOnly = type !== "pie" && charts.some((c) => c.title === "Interactive");
-const description = `${leads[type]} The values sit in custom properties in the markup, and tooltips open on hover and, where the points take focus, on the keyboard. No chart library and no JavaScript: copy a chart and put in your own numbers.`;
+const description = `${leads[type]} The values sit in custom properties in the markup, and tooltips open on hover and, where the points take focus, on the keyboard. No chart library and no JavaScript: copy a chart, or install it as a block with the command under View code, and put in your own numbers.`;
 ---
 <DocsLayout title={title} description={description} eyebrow="Charts" wide>
   <nav slot="header" class="charts-nav" aria-label="Chart types">
