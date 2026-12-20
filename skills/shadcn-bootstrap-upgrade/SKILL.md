@@ -44,7 +44,7 @@ Upgrade one package at a time if you can. If the new shadcn-bootstrap needs a ne
 
 ## Step 2: Read what changed
 
-Read every release between the installed version and the target, not only the latest: the [changelog](https://shadcn-bootstrap.vercel.app/docs/changelog/) or the GitHub releases of `achingachris/shadcn-bootstrap`. Note anything under breaking changes and any component you use by name.
+Read every release between the installed version and the target, not only the latest: the [changelog](https://shadcn-bootstrap.pages.dev/docs/changelog/) or the GitHub releases of `achingachris/shadcn-bootstrap`. Note anything under breaking changes and any component you use by name.
 
 Check which Bootstrap the target needs:
 
