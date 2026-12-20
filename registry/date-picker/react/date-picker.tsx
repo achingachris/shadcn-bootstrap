@@ -142,6 +142,13 @@ function DatePickerTrigger({
   React.useImperativeHandle(ref, () => inner.current as HTMLButtonElement);
   // Bootstrap only rewrites the display's text after a pick, so track emptiness from its change event.
   const [empty, setEmpty] = React.useState(!defaultSelected?.length);
+  // Reset it when defaultSelected changes. Compare contents, so an inline array doesn't reset it on every render.
+  const selectedKey = defaultSelected?.join(",") ?? "";
+  const [syncedKey, setSyncedKey] = React.useState(selectedKey);
+  if (syncedKey !== selectedKey) {
+    setSyncedKey(selectedKey);
+    setEmpty(!defaultSelected?.length);
+  }
   React.useEffect(() => {
     const el = inner.current;
     if (!el) return;
