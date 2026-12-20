@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, type Component } from "vue";
-import { sidebarMenuButtonVariants } from ".";
+import { sidebarMenuButtonVariants } from "./utils";
 
 const props = withDefaults(
   defineProps<{

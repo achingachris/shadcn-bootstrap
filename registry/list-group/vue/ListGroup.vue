@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, type Component } from "vue";
-import { listGroupVariants, type ListGroupOrientation, type ListGroupVariant } from ".";
+import { listGroupVariants, type ListGroupOrientation, type ListGroupVariant } from "./utils";
 
 // A <ul> of ListGroupItems (<li>), an <ol> when numbered. For links or buttons, use as="div" (or "nav").
 const props = withDefaults(

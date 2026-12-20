@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-pie-donut-active",
+  "type": "registry:block",
+  "title": "Pie chart: donut active",
+  "description": "Pie Chart - Donut Active: Visitors by browser.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "pie/donut-active",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-pie-donut-active.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-pie-donut-active.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-pie-donut-active.html"
+    }
+  ]
+}

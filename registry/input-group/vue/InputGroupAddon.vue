@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Inline addons sit where you place them (before or after the input).
+// Where the addon sits, whatever its place in the markup: before or after the input, or on its own row above or below.
 const props = withDefaults(defineProps<{ align?: "inline-start" | "inline-end" | "block-start" | "block-end" }>(), {
   align: "inline-start",
 });

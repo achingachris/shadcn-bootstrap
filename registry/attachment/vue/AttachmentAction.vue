@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ButtonSize, ButtonVariant } from "@/components/ui/button";
-import { attachmentActionVariants } from ".";
+import { attachmentActionVariants } from "./utils";
 
 const props = withDefaults(defineProps<{ variant?: ButtonVariant; size?: ButtonSize }>(), {
   variant: "ghost",

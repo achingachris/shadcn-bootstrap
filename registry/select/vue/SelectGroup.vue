@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { provide, useId } from "vue";
-import { selectGroupKey } from ".";
+import { selectGroupKey } from "./utils";
 
 const id = useId();
 provide(selectGroupKey, id);

@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-pie-label-list",
+  "type": "registry:block",
+  "title": "Pie chart: label list",
+  "description": "Pie Chart - Label List: Visitors by browser.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "pie/label-list",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-pie-label-list.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-pie-label-list.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-pie-label-list.html"
+    }
+  ]
+}

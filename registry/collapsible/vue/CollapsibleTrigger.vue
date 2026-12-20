@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject, type Component } from "vue";
-import { collapsibleKey } from ".";
+import { collapsibleKey } from "./utils";
 
 // `as` renders the trigger as another element or component (e.g. :as="Button" variant="ghost");
 // other attributes fall through to it.

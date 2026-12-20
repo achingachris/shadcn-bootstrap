@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject, onMounted, ref } from "vue";
-import { selectKey } from ".";
+import { selectKey } from "./utils";
 
 const props = withDefaults(defineProps<{ size?: "sm" | "default"; disabled?: boolean }>(), { size: "default" });
 const select = inject(selectKey, null);

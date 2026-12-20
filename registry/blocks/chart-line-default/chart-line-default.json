@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-line-default",
+  "type": "registry:block",
+  "title": "Line chart: default",
+  "description": "Line Chart: Desktop visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "line/default",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-line-default.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-line-default.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-line-default.html"
+    }
+  ]
+}

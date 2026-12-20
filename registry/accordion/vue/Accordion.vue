@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { provide, toRef, useId } from "vue";
-import { accordionKey } from ".";
+import { accordionKey } from "./utils";
 
 // Items are native <details>: the browser opens and closes them. type="single" gives every item the
 // same `name`, which makes them exclusive. v-model holds a string (single) or string[] (multiple);

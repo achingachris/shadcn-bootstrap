@@ -36,6 +36,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/toggle.ts",
       "type": "angular"
     }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, provide, ref, useAttrs, useId } from "vue";
-import { carouselKey, type CarouselApi, type CarouselOptions } from ".";
+import { carouselKey, type CarouselApi, type CarouselOptions } from "./utils";
 
 // Bootstrap's scroll-snap carousel. Slides per view: class="carousel-items-2 lg:carousel-items-3".
 // Gap between slides: style="--bs-carousel-items-gap: 0.25rem". `autoplay`: true (every 5s) or ms.

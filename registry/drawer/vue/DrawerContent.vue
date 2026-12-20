@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject } from "vue";
-import { drawerKey, drawerPlacements } from ".";
+import { drawerKey, drawerPlacements } from "./utils";
 
 const drawer = inject(drawerKey, null);
 const direction = computed(() => drawer?.direction.value ?? "bottom");

@@ -2,7 +2,7 @@
 // Sets the reading direction for its subtree with the HTML dir attribute. Its wrapper has
 // display: contents, so it doesn't affect layout. Read the value with useDirection().
 import { computed, provide } from "vue";
-import { directionKey, type Direction } from ".";
+import { directionKey, type Direction } from "./utils";
 
 const props = defineProps<{ dir?: Direction; direction?: Direction }>();
 const value = computed<Direction>(() => props.direction ?? props.dir ?? "ltr");

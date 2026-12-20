@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from "vue";
-import { selectGroupKey } from ".";
+import { selectGroupKey } from "./utils";
 
 const id = inject(selectGroupKey, undefined);
 </script>

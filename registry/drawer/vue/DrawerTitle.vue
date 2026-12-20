@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from "vue";
-import { drawerKey } from ".";
+import { drawerKey } from "./utils";
 
 const drawer = inject(drawerKey, null);
 </script>

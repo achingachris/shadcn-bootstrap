@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-line-linear",
+  "type": "registry:block",
+  "title": "Line chart: linear",
+  "description": "Line Chart - Linear: Desktop visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "line/linear",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-line-linear.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-line-linear.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-line-linear.html"
+    }
+  ]
+}

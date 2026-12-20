@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { provide, toRef } from "vue";
-import { stepperKey } from ".";
+import { stepperKey } from "./utils";
 
 // value: the current step (1-based). Earlier steps are complete; past the last step, all are.
 // Display only: move `value` yourself. The separators are drawn between items by the CSS.

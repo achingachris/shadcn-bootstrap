@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { provide, useId } from "vue";
-import { navbarExpandClass, navbarKey, type NavbarExpand } from ".";
+import { navbarExpandClass, navbarKey, type NavbarExpand } from "./utils";
 
 // A site header on Bootstrap's .navbar. Below the `expand` breakpoint (a container query on the
 // navbar's own width) NavbarContent is a drawer that NavbarToggle opens (Bootstrap's Drawer plugin,

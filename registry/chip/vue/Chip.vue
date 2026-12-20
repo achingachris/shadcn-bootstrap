@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, type Component } from "vue";
-import { chipVariants, type ChipVariant } from ".";
+import { chipVariants, type ChipVariant } from "./utils";
 
 // A static chip is a <span> (`as` renders another element or component, e.g. "a" or RouterLink).
 // v-model:pressed or default-pressed makes it a toggle <button> (a filter chip).

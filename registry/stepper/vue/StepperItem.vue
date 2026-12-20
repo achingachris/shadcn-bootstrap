@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject, provide, toRef } from "vue";
-import { stepperItemKey, stepperKey, type StepperState } from ".";
+import { stepperItemKey, stepperKey, type StepperState } from "./utils";
 
 const props = defineProps<{ step: number }>();
 const stepper = inject(stepperKey, null);

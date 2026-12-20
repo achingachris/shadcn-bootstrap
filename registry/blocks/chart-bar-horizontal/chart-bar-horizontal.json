@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-bar-horizontal",
+  "type": "registry:block",
+  "title": "Bar chart: horizontal",
+  "description": "Bar Chart - Horizontal: Desktop visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "bar/horizontal",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-bar-horizontal.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-bar-horizontal.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-bar-horizontal.html"
+    }
+  ]
+}

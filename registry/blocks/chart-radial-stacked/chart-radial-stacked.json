@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-radial-stacked",
+  "type": "registry:block",
+  "title": "Radial chart: stacked",
+  "description": "Radial Chart - Stacked: Desktop and mobile visitors.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "radial/stacked",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-radial-stacked.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-radial-stacked.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-radial-stacked.html"
+    }
+  ]
+}

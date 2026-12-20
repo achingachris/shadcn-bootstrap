@@ -6,9 +6,9 @@ import DocsLayout from "../../../layouts/DocsLayout.astro";
 import BlocksNav from "../../../components/BlocksNav.astro";
 import BlocksList from "../../../components/BlocksList.astro";
 import ComponentPage from "../components/[slug].astro";
-import { blockCategories, blocksIn, plannedIn } from "../../../lib/blocks";
+import { blockCategories, blocksIn, chartBlocks, plannedIn } from "../../../lib/blocks";
 import { blockGroups, blockLeads } from "../../../lib/block-groups";
-import { blockParts, isReleased, type CatalogEntry } from "../../../lib/catalog";
+import { blockParts, chartTypes, isReleased, type CatalogEntry } from "../../../lib/catalog";
 import { VERSION } from "../../../lib/build-info";
 
 export function getStaticPaths() {
@@ -132,6 +132,10 @@ const listedGroups = blockGroups[category!]?.map((group) => ({
   id: group.id,
   blocks: group.names.flatMap((name) => inCategory.filter((block) => block.name === name)),
 }));
+// Charts: the gallery charts are blocks too (chart-area-default …), shown on /docs/charts/<type>/.
+const galleryBlocks = category === "charts"
+  ? chartTypes.map((type) => ({ type, count: [...chartBlocks.keys()].filter((key) => key.startsWith(`${type}/`)).length })).filter((t) => t.count)
+  : [];
 const groups = (appShellGroups ?? dashboardGroups ?? dataGroups ?? authGroups ?? navGroups ?? headerGroups ?? marketingGroups ?? listedGroups)
   ?.filter((group) => group.blocks.length > 0);
 ---
@@ -157,6 +161,21 @@ const groups = (appShellGroups ?? dashboardGroups ?? dataGroups ?? authGroups ??
       ))
     ) : (
       <BlocksList blocks={blocksIn(category)} planned={plannedIn(category)} />
+    )}
+    {galleryBlocks.length > 0 && (
+      <section class="blocks-group" id="gallery">
+        <h2>Chart gallery</h2>
+        <p>
+          Every chart in the chart galleries installs as a block of its own, a card with one chart, named as on
+          shadcn/ui: <code>npx shadcn-bootstrap add chart-area-default</code>. Open a chart's code on its gallery for the
+          command and the component it installs.
+        </p>
+        <ul class="blocks-gallery-links">
+          {galleryBlocks.map(({ type, count }) => (
+            <li><a href={`/docs/charts/${type}/`}>{type === "tooltip" ? "Tooltips" : `${type[0].toUpperCase()}${type.slice(1)} charts`}</a> <span class="fg-3">{count}</span></li>
+          ))}
+        </ul>
+      </section>
     )}
   </DocsLayout>
 )}

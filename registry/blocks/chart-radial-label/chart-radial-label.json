@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-radial-label",
+  "type": "registry:block",
+  "title": "Radial chart: label",
+  "description": "Radial Chart - Label: Visitors by browser.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "radial/label",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-radial-label.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-radial-label.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-radial-label.html"
+    }
+  ]
+}

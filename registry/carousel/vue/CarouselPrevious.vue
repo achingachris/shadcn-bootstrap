@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { inject } from "vue";
 import { Button, type ButtonSize, type ButtonVariant } from "@/components/ui/button";
-import { carouselKey } from ".";
+import { carouselKey } from "./utils";
 
 const props = withDefaults(defineProps<{ variant?: ButtonVariant; size?: ButtonSize }>(), {
   variant: "outline",

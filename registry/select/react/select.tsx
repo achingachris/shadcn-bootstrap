@@ -154,6 +154,20 @@ function SelectValue({
     if (placeholder) trigger?.setAttribute("data-bs-placeholder", asBootstrapString(placeholder));
     else trigger?.removeAttribute("data-bs-placeholder");
   }, [placeholder]);
+  // Bootstrap writes the selected item's text into this element on init and on every selection:
+  // put the children's text back.
+  React.useEffect(() => {
+    const el = node.current;
+    if (!el || children == null) return;
+    const keep = () => {
+      if (el.textContent !== children) el.textContent = children;
+      if (el.classList.contains("combobox-placeholder")) el.classList.remove("combobox-placeholder");
+    };
+    keep();
+    const observer = new MutationObserver(keep);
+    observer.observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, [children]);
   return (
     <span ref={setRef} data-slot="select-value" className={cn("combobox-value", !text && "combobox-placeholder", className)} {...props}>
       {text ?? placeholder}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-area-stacked-expand",
+  "type": "registry:block",
+  "title": "Area chart: stacked expanded",
+  "description": "Area Chart - Stacked Expanded: Desktop, mobile and other visitors as shares of the total, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "area/stacked-expanded",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-area-stacked-expand.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-area-stacked-expand.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-area-stacked-expand.html"
+    }
+  ]
+}

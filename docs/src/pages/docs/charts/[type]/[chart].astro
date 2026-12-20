@@ -2,26 +2,44 @@
 // The code of one chart in a gallery, as a page fragment: /docs/charts/area/stacked/.
 // The gallery page fetches it when that chart's "View code" dialog first opens
 // (lib/client.ts): inlined, ten charts in four syntaxes are megabytes of highlighted markup.
+// Every chart is a block too (chart-area-stacked, from scripts/build-chart-examples.mjs): the
+// React and HTML tabs open with its install command, and React shows the component it installs.
 import CodeBlock from "../../../../components/CodeBlock.astro";
 import FrameworkTabs from "../../../../components/FrameworkTabs.astro";
+import Terminal from "../../../../components/Terminal.astro";
+import { blockFiles, chartBlocks, type Block } from "../../../../lib/blocks";
 import { chartTypes, getChartExamples } from "../../../../lib/catalog";
+import { addBlockOutput } from "../../../../lib/cli-output";
 import { toFrameworks } from "../../../../lib/frameworks";
 
 export const partial = true;
 
 export function getStaticPaths() {
   return chartTypes.flatMap((type) =>
-    getChartExamples(type).map((chart) => ({ params: { type, chart: chart.slug }, props: { code: chart.code } })),
+    getChartExamples(type).map((chart) => ({
+      params: { type, chart: chart.slug },
+      props: { code: chart.code, block: chartBlocks.get(`${type}/${chart.slug}`) },
+    })),
   );
 }
 
-interface Props { code: string }
-const { code } = Astro.props;
+interface Props { code: string; block?: Block }
+const { code, block } = Astro.props;
 const fw = toFrameworks(code);
+const component = block && blockFiles(block, "react")[0];
+const command = block && `npx shadcn-bootstrap add ${block.name}`;
 ---
 <FrameworkTabs label="Code">
-  <CodeBlock slot="react" code={fw.react} lang="tsx" label="TSX" />
+  <div slot="react" class="charts-code-framework">
+    {block && <Terminal title="React / Next.js project" command={command!} output={addBlockOutput(block.manifest, "react")} planned />}
+    {component
+      ? <CodeBlock code={component.source} lang="tsx" label={component.install} />
+      : <CodeBlock code={fw.react} lang="tsx" label="TSX" />}
+  </div>
   <CodeBlock slot="vue" code={fw.vue} lang="vue" label="Vue" />
   <CodeBlock slot="angular" code={fw.angular} lang="html" label="Angular template" />
-  <CodeBlock slot="html" code={code} lang="html" label="HTML (no framework)" />
+  <div slot="html" class="charts-code-framework">
+    {block && <Terminal title="Plain HTML project" command={command!} output={addBlockOutput(block.manifest, "html")} planned />}
+    <CodeBlock code={code} lang="html" label="HTML (no framework)" />
+  </div>
 </FrameworkTabs>

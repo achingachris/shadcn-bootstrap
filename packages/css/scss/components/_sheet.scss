@@ -8,8 +8,8 @@
 //     button.btn-close[data-bs-dismiss="drawer"]                   close X (last, so focus starts on the content)
 //
 // shadcn's right/left are Bootstrap's logical end/start, so a "right" sheet opens from the
-// left under dir="rtl". Bootstrap's --bs-drawer-* tokens are unlayered (see drawer.css), so
-// this partial sets properties.
+// left under dir="rtl". Like drawer.css, this partial sets properties rather than the
+// --bs-drawer-* tokens, which alpha.1 left unlayered (alpha.2 moved them into @layer components).
 @use "../mixins" as *;
 
 // shadcn's `shadow-lg`.
