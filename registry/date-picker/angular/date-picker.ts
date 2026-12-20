@@ -1,4 +1,5 @@
-import { Component, Directive, booleanAttribute, computed, input, linkedSignal, numberAttribute } from "@angular/core";
+import { Component, Directive, ElementRef, booleanAttribute, computed, inject, input, linkedSignal, numberAttribute } from "@angular/core";
+import { DefaultValueAccessor } from "@angular/forms";
 
 export type DatePickerMode = "single" | "multiple" | "range";
 
@@ -25,7 +26,8 @@ const datePickerHost = {
 /**
  * <input sbDatePicker placeholder="Pick a date" />
  *
- * Text input trigger. Opens Bootstrap's Datepicker popup on focus.
+ * Text input trigger. Opens Bootstrap's Datepicker popup on focus. Works with ngModel and
+ * reactive forms like any native input; the control's value is the input's formatted text.
  */
 @Directive({
   selector: "input[sbDatePicker]",
@@ -36,9 +38,14 @@ const datePickerHost = {
     "data-slot": "date-picker",
     autocomplete: "off",
     "[attr.placeholder]": "placeholder()",
+    "(change.bs.datepicker)": "onPick()",
   },
 })
 export class SbDatePicker {
+  private readonly el = inject<ElementRef<HTMLInputElement>>(ElementRef);
+  // Angular's own accessor on this input (ngModel, formControl, formControlName), if any.
+  private readonly accessor = inject(DefaultValueAccessor, { self: true, optional: true });
+
   readonly mode = input<DatePickerMode>("single");
   readonly defaultSelected = input<string[]>();
   readonly dateMin = input<string>();
@@ -55,6 +62,11 @@ export class SbDatePicker {
     const dates = this.defaultSelected();
     return dates?.length ? JSON.stringify(dates) : null;
   };
+
+  // Bootstrap writes the picked date into the input without an input event, so pass it on from its change event.
+  protected onPick() {
+    this.accessor?.onChange(this.el.nativeElement.value);
+  }
 }
 
 /**
