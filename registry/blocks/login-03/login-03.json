@@ -7,13 +7,15 @@
   "categories": ["authentication", "login"],
   "registryDependencies": ["button", "card", "field", "input"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"] },
+  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "800px", "shadcn": "login-03" },
   "files": [
     { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/login/page.tsx" },
     { "path": "react/components/login-form.tsx", "type": "component", "framework": "react" },
     { "path": "vue/pages/login.vue", "type": "page", "framework": "vue", "target": "pages/login.vue" },
     { "path": "vue/components/LoginForm.vue", "type": "component", "framework": "vue" },
+    { "path": "angular/app/login/login-page.ts", "type": "page", "framework": "angular", "target": "app/login/login-page.ts" },
+    { "path": "angular/components/login-form.ts", "type": "component", "framework": "angular" },
     { "path": "html/login-03.html", "type": "page", "framework": "html", "target": "login.html" }
   ]
 }
