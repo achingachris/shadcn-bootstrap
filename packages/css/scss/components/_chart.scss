@@ -48,13 +48,7 @@ $chart-max-axes: 12;
 
 @layer custom {
   .chart {
-    // 1. Tokens first. Series colors (--chart-1…5) already live on :root from
-    // themes.mjs; --bs-chart-* aliases them for Bootstrap-style naming.
-    --bs-chart-1: var(--chart-1);
-    --bs-chart-2: var(--chart-2);
-    --bs-chart-3: var(--chart-3);
-    --bs-chart-4: var(--chart-4);
-    --bs-chart-5: var(--chart-5);
+    // 1. Tokens first. Series colors are the theme's --chart-1…5, on :root from themes.mjs.
     --bs-chart-aspect-ratio: 16 / 9;
     --bs-chart-min-height: 12rem;
     --bs-chart-font-size: 0.75rem;

@@ -89,6 +89,7 @@
     "--destructive",
     "--border",
     "--background",
+    "--card",
     "--primary"
   ]
 }

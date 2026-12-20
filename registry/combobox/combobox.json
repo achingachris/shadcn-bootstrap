@@ -106,6 +106,7 @@
     "--secondary",
     "--secondary-foreground",
     "--input",
+    "--destructive",
     "--border",
     "--ring",
     "--radius"
