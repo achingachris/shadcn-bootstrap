@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-area-step",
+  "type": "registry:block",
+  "title": "Area chart: step",
+  "description": "Area Chart - Step: Desktop visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "area/step",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-area-step.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-area-step.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-area-step.html"
+    }
+  ]
+}

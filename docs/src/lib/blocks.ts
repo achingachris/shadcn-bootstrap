@@ -30,7 +30,8 @@ export interface BlockManifest {
   categories: string[];
   registryDependencies: string[];
   dependencies: string[];
-  meta?: { iframeHeight?: string; shadcn?: string };
+  /** chart: the gallery chart a chart block installs (area/default); previewWidth: a one-component block's preview width. */
+  meta?: { iframeHeight?: string; shadcn?: string; chart?: string; previewWidth?: string };
   files: BlockFile[];
 }
 
@@ -79,7 +80,14 @@ export const blocks: Block[] = entries.flatMap((e) => {
 export const plannedBlocks = entries.filter((e) => !manifests.has(e.name));
 
 export const featuredBlocks = blocks.filter((b) => b.featured);
-export const blocksIn = (category: string) => blocks.filter((b) => b.category === category);
+/**
+ * The blocks of one category page. Chart blocks (chart-area-default …) are the charts of the
+ * galleries on /docs/charts/<type>/, which show them with their install command: not here too.
+ */
+export const blocksIn = (category: string) => blocks.filter((b) => b.category === category && !b.manifest.meta?.chart);
+
+/** Chart blocks, one per gallery chart, keyed <type>/<slug> (area/default). */
+export const chartBlocks = new Map(blocks.flatMap((b) => (b.manifest.meta?.chart ? [[b.manifest.meta.chart, b] as const] : [])));
 export const plannedIn = (category: string) => plannedBlocks.filter((b) => b.category === category);
 
 /** Where a block file lands in a project: its target, or components/<file> for block parts. */

@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-radial-grid",
+  "type": "registry:block",
+  "title": "Radial chart: grid",
+  "description": "Radial Chart - Grid: Visitors by browser.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "radial/grid",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-radial-grid.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-radial-grid.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-radial-grid.html"
+    }
+  ]
+}

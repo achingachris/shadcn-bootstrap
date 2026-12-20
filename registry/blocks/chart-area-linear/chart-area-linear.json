@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-area-linear",
+  "type": "registry:block",
+  "title": "Area chart: linear",
+  "description": "Area Chart - Linear: Desktop visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "area/linear",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-area-linear.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-area-linear.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-area-linear.html"
+    }
+  ]
+}

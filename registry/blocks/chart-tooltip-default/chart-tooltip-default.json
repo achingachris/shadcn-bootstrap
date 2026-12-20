@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-tooltip-default",
+  "type": "registry:block",
+  "title": "Tooltip: default",
+  "description": "Tooltip - Default: Running and swimming calories, July 15 to 20, 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "tooltip/default",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-tooltip-default.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-tooltip-default.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-tooltip-default.html"
+    }
+  ]
+}

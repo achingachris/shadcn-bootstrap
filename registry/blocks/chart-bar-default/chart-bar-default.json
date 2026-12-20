@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-bar-default",
+  "type": "registry:block",
+  "title": "Bar chart: default",
+  "description": "Bar Chart: Desktop visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "bar/default",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-bar-default.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-bar-default.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-bar-default.html"
+    }
+  ]
+}

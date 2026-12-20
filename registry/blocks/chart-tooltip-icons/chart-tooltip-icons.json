@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-tooltip-icons",
+  "type": "registry:block",
+  "title": "Tooltip: icons",
+  "description": "Tooltip - Icons: Running and swimming calories, July 15 to 20, 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "tooltip/icons",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-tooltip-icons.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-tooltip-icons.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-tooltip-icons.html"
+    }
+  ]
+}

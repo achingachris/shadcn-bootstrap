@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-radial-shape",
+  "type": "registry:block",
+  "title": "Radial chart: shape",
+  "description": "Radial Chart - Shape: Safari visitors.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "radial/shape",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-radial-shape.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-radial-shape.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-radial-shape.html"
+    }
+  ]
+}

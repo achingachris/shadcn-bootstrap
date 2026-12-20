@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-radar-icons",
+  "type": "registry:block",
+  "title": "Radar chart: icons",
+  "description": "Radar Chart - Icons: Desktop and mobile visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "radar/icons",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-radar-icons.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-radar-icons.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-radar-icons.html"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-radial-text",
+  "type": "registry:block",
+  "title": "Radial chart: text",
+  "description": "Radial Chart - Text: Safari visitors.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "radial/text",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-radial-text.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "html/chart-radial-text.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-radial-text.html"
+    }
+  ]
+}
