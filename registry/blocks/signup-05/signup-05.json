@@ -7,13 +7,15 @@
   "categories": ["authentication", "signup"],
   "registryDependencies": ["button", "field", "input"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"] },
+  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "800px", "shadcn": "signup-05" },
   "files": [
     { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/signup/page.tsx" },
     { "path": "react/components/signup-form.tsx", "type": "component", "framework": "react" },
     { "path": "vue/pages/signup.vue", "type": "page", "framework": "vue", "target": "pages/signup.vue" },
     { "path": "vue/components/SignupForm.vue", "type": "component", "framework": "vue" },
+    { "path": "angular/app/signup/signup-page.ts", "type": "page", "framework": "angular", "target": "app/signup/signup-page.ts" },
+    { "path": "angular/components/signup-form.ts", "type": "component", "framework": "angular" },
     { "path": "html/signup-05.html", "type": "page", "framework": "html", "target": "signup.html" }
   ]
 }

@@ -21,6 +21,9 @@
   "frameworkDependencies": {
     "vue": [
       "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
     ]
   },
   "meta": {
@@ -55,6 +58,17 @@
       "path": "vue/components/SignupForm.vue",
       "type": "component",
       "framework": "vue"
+    },
+    {
+      "path": "angular/app/signup/signup-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/signup/signup-page.ts"
+    },
+    {
+      "path": "angular/components/signup-form.ts",
+      "type": "component",
+      "framework": "angular"
     },
     {
       "path": "html/signup-02.html",
