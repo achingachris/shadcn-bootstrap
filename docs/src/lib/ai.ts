@@ -165,7 +165,7 @@ export function blockPrompt(b: BlockPromptInput): string {
       : []),
     ...ports.map((fw) => {
       const packages = b.portPackages?.[fw] ?? [];
-      return `In ${portName[fw]}, copy the block files from dist/registry/blocks/${b.name}/${fw}/ into these paths${fw === "vue" ? " (app/ instead of src/ in Nuxt 4)" : ""}, pointing their \`@/components/…\` imports at my folders if my project has no \`@/\` alias:\n${b.portFiles![fw]!.map((f) => `   - \`${f}\``).join("\n")}${
+      return `In ${portName[fw]}, copy the block files from dist/registry/blocks/${b.name}/${fw}/ into these paths${fw === "vue" ? " (in Nuxt, app/ instead of src/ in Nuxt 4 and the project root in Nuxt 3)" : ""}, pointing their \`@/components/…\` imports at my folders if my project has no \`@/\` alias:\n${b.portFiles![fw]!.map((f) => `   - \`${f}\``).join("\n")}${
         packages.length ? `\n   Then install the npm packages they import: \`npm install ${packages.join(" ")}\`.` : ""
       }`;
     }),
