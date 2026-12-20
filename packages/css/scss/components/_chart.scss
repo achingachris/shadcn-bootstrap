@@ -49,10 +49,10 @@ $chart-max-axes: 12;
 @layer custom {
   .chart {
     // 1. Tokens first. Series colors are the theme's --chart-1…5, on :root from themes.mjs.
-    --bs-chart-aspect-ratio: 16 / 9;
-    --bs-chart-min-height: 12rem;
-    --bs-chart-font-size: 0.75rem;
-    --bs-chart-color: var(--muted-foreground);
+    --sb-chart-aspect-ratio: 16 / 9;
+    --sb-chart-min-height: 12rem;
+    --sb-chart-font-size: 0.75rem;
+    --sb-chart-color: var(--muted-foreground);
 
     // 2. Properties second.
     display: flex;
@@ -61,8 +61,8 @@ $chart-max-axes: 12;
     justify-content: center;
     width: 100%;
     min-width: 0;
-    font-size: var(--bs-chart-font-size);
-    color: var(--bs-chart-color);
+    font-size: var(--sb-chart-font-size);
+    color: var(--sb-chart-color);
   }
 
   .chart-plot {
@@ -72,8 +72,8 @@ $chart-max-axes: 12;
     flex-direction: column;
     justify-content: flex-end;
     width: 100%;
-    min-height: var(--bs-chart-min-height);
-    aspect-ratio: var(--bs-chart-aspect-ratio);
+    min-height: var(--sb-chart-min-height);
+    aspect-ratio: var(--sb-chart-aspect-ratio);
 
     // Pie, radial and radar charts are square and size themselves.
     &:has(> :is(.chart-pie, .chart-radial, .chart-radar)) {
@@ -96,17 +96,17 @@ $chart-max-axes: 12;
   // --chart-min (0) to --chart-max (100), set on the chart.
   // ---------------------------------------------------------------------------------------
   :is(.chart-area, .chart-line, .chart-bars) {
-    --bs-chart-padding-x: 0.75rem;
-    --bs-chart-grid-lines: 4;
-    --bs-chart-grid-color: color-mix(in oklch, var(--border) 50%, transparent);
-    --bs-chart-cursor-color: var(--border);
-    --bs-chart-axis-width: 2.5rem;
-    --bs-chart-label-offset: 0.75rem;
+    --sb-chart-padding-x: 0.75rem;
+    --sb-chart-grid-lines: 4;
+    --sb-chart-grid-color: color-mix(in oklch, var(--border) 50%, transparent);
+    --sb-chart-cursor-color: var(--border);
+    --sb-chart-axis-width: 2.5rem;
+    --sb-chart-label-offset: 0.75rem;
 
     position: relative;
     flex: 1 1 auto;
     min-height: 0;
-    margin-inline: var(--bs-chart-padding-x);
+    margin-inline: var(--sb-chart-padding-x);
 
     // Room for the x-axis labels, which hang below the chart, and for the y-axis.
     &:has(.chart-tick) {
@@ -114,34 +114,34 @@ $chart-max-axes: 12;
     }
 
     &:has(.chart-axis-y) {
-      margin-inline-start: var(--bs-chart-axis-width);
+      margin-inline-start: var(--sb-chart-axis-width);
     }
   }
 
   :is(.chart-area, .chart-line) {
-    --bs-chart-stroke-width: 1.5px;
-    --bs-chart-fill-opacity: 0.4;
-    --bs-chart-dot-size: 6px;
-    --bs-chart-active-dot-size: 8px;
+    --sb-chart-stroke-width: 1.5px;
+    --sb-chart-fill-opacity: 0.4;
+    --sb-chart-dot-size: 6px;
+    --sb-chart-active-dot-size: 8px;
   }
 
   .chart-line {
-    --bs-chart-stroke-width: 2px;
+    --sb-chart-stroke-width: 2px;
   }
 
   .chart-bars {
-    --bs-chart-padding-x: 0;
-    --bs-chart-bar-radius: 0.5rem;
-    --bs-chart-bar-gap: 4px;
-    --bs-chart-bar-category-gap: 0.1;
+    --sb-chart-padding-x: 0;
+    --sb-chart-bar-radius: 0.5rem;
+    --sb-chart-bar-gap: 4px;
+    --sb-chart-bar-category-gap: 0.1;
   }
 
-  // Horizontal lines: --bs-chart-grid-lines intervals, so one more line than that.
+  // Horizontal lines: --sb-chart-grid-lines intervals, so one more line than that.
   .chart-grid {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(to bottom, var(--bs-chart-grid-color) 1px, transparent 1px) 0 0 / 100% calc((100% - 1px) / var(--bs-chart-grid-lines));
+    background: linear-gradient(to bottom, var(--sb-chart-grid-color) 1px, transparent 1px) 0 0 / 100% calc((100% - 1px) / var(--sb-chart-grid-lines));
   }
 
   // Labels from the bottom up, spread over the chart's height.
@@ -207,7 +207,7 @@ $chart-max-axes: 12;
     // width over the cosine of the slope (at most four times it), so steep and flat
     // stretches look equally thick. The segment is a size container: cqw and cqh are its
     // own width and height, which turn a rise in value into an angle.
-    --_w: calc(var(--bs-chart-stroke-width) / 2);
+    --_w: calc(var(--sb-chart-stroke-width) / 2);
     --_h: calc(var(--_w) * min(4, 1 / cos(atan2(calc((var(--_to) - var(--_from)) / var(--_span) * 100cqh), 100cqw))));
     // Against seams between neighbors: a fill's clip path runs this far past both sides of
     // its box (so the box's own edges, which the browser snaps to pixels, end the fill),
@@ -246,7 +246,7 @@ $chart-max-axes: 12;
       z-index: 0;
       inset-inline: 0;
       clip-path: polygon(var(--_l) var(--_y0), 0 var(--_y0), 100% var(--_y1), var(--_r) var(--_y1), var(--_r) var(--_b1), 100% var(--_b1), 0 var(--_b0), var(--_l) var(--_b0));
-      opacity: var(--bs-chart-fill-opacity);
+      opacity: var(--sb-chart-fill-opacity);
       mix-blend-mode: plus-lighter;
     }
 
@@ -418,7 +418,7 @@ $chart-max-axes: 12;
       width: 1px;
       pointer-events: none;
       content: "";
-      background-color: var(--bs-chart-cursor-color);
+      background-color: var(--sb-chart-cursor-color);
       opacity: 0;
     }
 
@@ -501,7 +501,7 @@ $chart-max-axes: 12;
   // active dot), or always with .chart-dots on the chart. A dot can hold an SVG icon
   // instead, or a .chart-label above it.
   .chart-dot {
-    --_size: var(--bs-chart-active-dot-size, 8px);
+    --_size: var(--sb-chart-active-dot-size, 8px);
 
     position: absolute;
     display: flex;
@@ -536,7 +536,7 @@ $chart-max-axes: 12;
     > .chart-label {
       position: absolute;
       inset-block-end: 0;
-      margin-block-end: var(--bs-chart-label-offset, 0.75rem);
+      margin-block-end: var(--sb-chart-label-offset, 0.75rem);
     }
   }
 
@@ -554,13 +554,13 @@ $chart-max-axes: 12;
   }
 
   .chart-dots .chart-dot {
-    --_size: var(--bs-chart-dot-size, 6px);
+    --_size: var(--sb-chart-dot-size, 6px);
 
     opacity: 1;
   }
 
   :is(.chart-area, .chart-line) .chart-point:is(:hover, :focus-visible) > .chart-dot {
-    --_size: var(--bs-chart-active-dot-size, 8px);
+    --_size: var(--sb-chart-active-dot-size, 8px);
 
     opacity: 1;
   }
@@ -571,7 +571,7 @@ $chart-max-axes: 12;
     align-items: flex-end;
     // The point is a size container, so its bars, margins and cursor can use its own size.
     container-type: size;
-    gap: var(--bs-chart-bar-gap);
+    gap: var(--sb-chart-bar-gap);
 
     &,
     &:first-child,
@@ -602,7 +602,7 @@ $chart-max-axes: 12;
     --_base: var(--chart-base, clamp(var(--_min), 0, var(--_max)));
     --_lo: min(var(--_base), var(--_base) + var(--_v));
     // Category gap: a share of the band on both sides of the group.
-    --_g: calc(var(--bs-chart-bar-category-gap) * 100cqi);
+    --_g: calc(var(--sb-chart-bar-category-gap) * 100cqi);
     --_ms: 0;
     --_me: 0;
 
@@ -613,7 +613,7 @@ $chart-max-axes: 12;
     height: calc(max(var(--_v), -1 * var(--_v)) / var(--_span) * 100%);
     margin-inline: var(--_ms) var(--_me);
     background-color: var(--chart-color, var(--chart-1));
-    border-radius: var(--bs-chart-bar-radius);
+    border-radius: var(--sb-chart-bar-radius);
 
     // A bar shown by a .chart-tabs choice stands alone in its band.
     &:nth-child(1 of .chart-bar),
@@ -642,13 +642,13 @@ $chart-max-axes: 12;
       inset-inline: 0;
       display: flex;
       justify-content: center;
-      margin-block-start: calc((2 * var(--_neg) - 1) * var(--bs-chart-label-offset));
+      margin-block-start: calc((2 * var(--_neg) - 1) * var(--sb-chart-label-offset));
       translate: 0 calc((var(--_neg) - 1) * 100%);
     }
 
     > .chart-label-inside {
       inset-block-start: 0;
-      margin-block-start: var(--bs-chart-label-offset);
+      margin-block-start: var(--sb-chart-label-offset);
       color: var(--background);
       translate: none;
     }
@@ -675,13 +675,13 @@ $chart-max-axes: 12;
       border-radius: 0;
 
       &:nth-child(1 of .chart-bar) {
-        border-end-start-radius: var(--bs-chart-bar-radius);
-        border-end-end-radius: var(--bs-chart-bar-radius);
+        border-end-start-radius: var(--sb-chart-bar-radius);
+        border-end-end-radius: var(--sb-chart-bar-radius);
       }
 
       &:nth-last-child(1 of .chart-bar) {
-        border-start-start-radius: var(--bs-chart-bar-radius);
-        border-start-end-radius: var(--bs-chart-bar-radius);
+        border-start-start-radius: var(--sb-chart-bar-radius);
+        border-start-end-radius: var(--sb-chart-bar-radius);
       }
     }
   }
@@ -691,11 +691,11 @@ $chart-max-axes: 12;
   .chart-bars-horizontal {
     &:has(.chart-tick) {
       margin-block-end: 0;
-      margin-inline-start: var(--bs-chart-axis-width);
+      margin-inline-start: var(--sb-chart-axis-width);
     }
 
     .chart-grid {
-      background: linear-gradient(to right, var(--bs-chart-grid-color) 1px, transparent 1px) 0 0 / calc((100% - 1px) / var(--bs-chart-grid-lines)) 100%;
+      background: linear-gradient(to right, var(--sb-chart-grid-color) 1px, transparent 1px) 0 0 / calc((100% - 1px) / var(--sb-chart-grid-lines)) 100%;
     }
 
     .chart-points,
@@ -720,7 +720,7 @@ $chart-max-axes: 12;
     }
 
     .chart-bar {
-      --_g: calc(var(--bs-chart-bar-category-gap) * 100cqb);
+      --_g: calc(var(--sb-chart-bar-category-gap) * 100cqb);
 
       inset-block-end: auto;
       inset-inline-start: calc((var(--_lo) - var(--_min)) / var(--_span) * 100%);
@@ -734,7 +734,7 @@ $chart-max-axes: 12;
         inset-inline: 100% auto;
         align-items: center;
         margin: 0;
-        margin-inline-start: var(--bs-chart-label-offset);
+        margin-inline-start: var(--sb-chart-label-offset);
         translate: none;
       }
 
@@ -755,16 +755,16 @@ $chart-max-axes: 12;
   }
 
   // ---------------------------------------------------------------------------------------
-  // Pie, radial and radar charts: a square, up to --bs-chart-polar-size wide. Radii are
+  // Pie, radial and radar charts: a square, up to --sb-chart-polar-size wide. Radii are
   // shares of half its width (0 to 1); angles follow Recharts: degrees counterclockwise
   // from three o'clock.
   // ---------------------------------------------------------------------------------------
   :is(.chart-pie, .chart-radial, .chart-radar) {
-    --bs-chart-polar-size: 15.625rem;
-    --bs-chart-label-offset: 0.75rem;
+    --sb-chart-polar-size: 15.625rem;
+    --sb-chart-label-offset: 0.75rem;
 
     position: relative;
-    width: min(100%, var(--bs-chart-polar-size));
+    width: min(100%, var(--sb-chart-polar-size));
     aspect-ratio: 1;
     margin-inline: auto;
     container-type: size;
@@ -790,15 +790,15 @@ $chart-max-axes: 12;
   //   --chart-inner, --chart-outer             its radii (0 and 0.8)
   //   --chart-corner                           corner radius (0)
   :is(.chart-pie, .chart-radial) {
-    --bs-chart-sector-gap: 0px;
-    --bs-chart-active-offset: 0.08;
-    --bs-chart-active-ring: 0;
+    --sb-chart-sector-gap: 0px;
+    --sb-chart-active-offset: 0.08;
+    --sb-chart-active-ring: 0;
     // Direction: 1 counterclockwise, -1 clockwise.
     --_dir: clamp(-1, (var(--chart-end-angle, 360) - var(--chart-start-angle, 0)) * 1000, 1);
   }
 
   .chart-pie {
-    --bs-chart-sector-gap: 1px;
+    --sb-chart-sector-gap: 1px;
   }
 
   :is(.chart-pie, .chart-radial) :is(.chart-point, .chart-track) {
@@ -828,13 +828,13 @@ $chart-max-axes: 12;
   :is(.chart-sector, .chart-track) {
     --_act: var(--_active, 0);
     // Outer edge, pushed out when active, and the ring drawn around an active sector.
-    --_out: calc(var(--_ro) + var(--_act) * var(--bs-chart-active-offset));
-    --_h1: calc(var(--_ro) + var(--_act) * 1.2 * var(--bs-chart-active-offset));
-    --_h2: calc(var(--_h1) + var(--_act) * var(--bs-chart-active-ring));
+    --_out: calc(var(--_ro) + var(--_act) * var(--sb-chart-active-offset));
+    --_h1: calc(var(--_ro) + var(--_act) * 1.2 * var(--sb-chart-active-offset));
+    --_h2: calc(var(--_h1) + var(--_act) * var(--sb-chart-active-ring));
     // The ring's opacity: none at all when it has no width.
-    --_ha: clamp(0, var(--_act) * var(--bs-chart-active-ring) * 100000, 1);
+    --_ha: clamp(0, var(--_act) * var(--sb-chart-active-ring) * 100000, 1);
     --_d: calc((var(--_b) - var(--_a)) / 8);
-    --_gd: calc(var(--bs-chart-sector-gap) / 2 * var(--_dir));
+    --_gd: calc(var(--sb-chart-sector-gap) / 2 * var(--_dir));
     --_rp: calc(max(var(--_out), var(--_h2)) * 54.2%);
     --_rq: calc(var(--_ri) * 50%);
     // Corners: radius (at most half the ring), the angle each takes, and the gradient's ends
@@ -918,7 +918,7 @@ $chart-max-axes: 12;
     pointer-events: auto;
     cursor: default;
 
-    // Pushed out by --bs-chart-active-offset (and ringed by --bs-chart-active-ring).
+    // Pushed out by --sb-chart-active-offset (and ringed by --sb-chart-active-ring).
     &.active {
       --_act: 1;
     }
@@ -1036,7 +1036,7 @@ $chart-max-axes: 12;
     line-height: 1;
     text-align: center;
     pointer-events: none;
-    translate: 0 var(--bs-chart-center-offset, 0);
+    translate: 0 var(--sb-chart-center-offset, 0);
   }
 
   .chart-center-value {
@@ -1056,15 +1056,15 @@ $chart-max-axes: 12;
   // Radar: --chart-axes axes (up to 12) clockwise from the top, on the scale 0 to
   // --chart-max out to --chart-radius (0.8). A series lists its values as --chart-v1…12.
   .chart-radar {
-    --bs-chart-grid-lines: 4;
-    --bs-chart-grid-size: 1;
-    --bs-chart-grid-color: var(--border);
-    --bs-chart-fill-opacity: 0.6;
-    --bs-chart-stroke-width: 2px;
-    --bs-chart-dot-size: 8px;
+    --sb-chart-grid-lines: 4;
+    --sb-chart-grid-size: 1;
+    --sb-chart-grid-color: var(--border);
+    --sb-chart-fill-opacity: 0.6;
+    --sb-chart-stroke-width: 2px;
+    --sb-chart-dot-size: 8px;
     --_n: var(--chart-axes, 6);
     --_r: var(--chart-radius, 0.8);
-    --_g: calc(var(--_r) * var(--bs-chart-grid-size));
+    --_g: calc(var(--_r) * var(--sb-chart-grid-size));
 
     // Each axis's direction. Past the last axis they repeat the first, so a polygon with
     // twelve corners has as many as the chart has axes.
@@ -1083,7 +1083,7 @@ $chart-max-axes: 12;
 
     > * {
       @for $j from 0 to 6 {
-        --_t#{$j}: min(#{$j} / var(--bs-chart-grid-lines), 1);
+        --_t#{$j}: min(#{$j} / var(--sb-chart-grid-lines), 1);
       }
 
       position: absolute;
@@ -1101,7 +1101,7 @@ $chart-max-axes: 12;
         bottom: 50%;
         left: 50%;
         content: "";
-        background-color: var(--bs-chart-grid-color);
+        background-color: var(--sb-chart-grid-color);
         transform-origin: 50% 100%;
       }
 
@@ -1144,7 +1144,7 @@ $chart-max-axes: 12;
 
   // Filled: the outer polygon tinted with the first series color, lines faint.
   .chart-radar-grid-fill {
-    --bs-chart-grid-color: color-mix(in oklch, var(--border) 20%, transparent);
+    --sb-chart-grid-color: color-mix(in oklch, var(--border) 20%, transparent);
 
     background-color: color-mix(in oklch, var(--chart-color, var(--chart-1)) 20%, transparent);
     clip-path: polygon(#{points($radar-outline)});
@@ -1156,9 +1156,9 @@ $chart-max-axes: 12;
 
   // Circles instead of polygons.
   .chart-radar-grid-circle {
-    --_step: calc(var(--_g) * 100% / var(--bs-chart-grid-lines));
+    --_step: calc(var(--_g) * 100% / var(--sb-chart-grid-lines));
 
-    background: repeating-radial-gradient(circle closest-side, #0000 0 calc(var(--_step) - 1.5px), var(--bs-chart-grid-color) calc(var(--_step) - 1px) calc(var(--_step) - 0.5px), #0000 var(--_step));
+    background: repeating-radial-gradient(circle closest-side, #0000 0 calc(var(--_step) - 1.5px), var(--sb-chart-grid-color) calc(var(--_step) - 1px) calc(var(--_step) - 0.5px), #0000 var(--_step));
     clip-path: none;
     mask: radial-gradient(circle closest-side, #000 calc(var(--_g) * 100%), #0000 calc(var(--_g) * 100% + 0.5px));
 
@@ -1176,7 +1176,7 @@ $chart-max-axes: 12;
     content: none;
   }
 
-  // A series: the polygon through its values, filled at --bs-chart-fill-opacity.
+  // A series: the polygon through its values, filled at --sb-chart-fill-opacity.
   $radar-shape: ();
   $radar-outer: ();
   $radar-inner: ();
@@ -1200,13 +1200,13 @@ $chart-max-axes: 12;
     }
 
     background-color: var(--chart-color);
-    opacity: var(--bs-chart-fill-opacity);
+    opacity: var(--sb-chart-fill-opacity);
     clip-path: polygon(#{points($radar-shape)});
   }
 
-  // Lines only: an outline of --bs-chart-stroke-width, no fill.
+  // Lines only: an outline of --sb-chart-stroke-width, no fill.
   .chart-radar-lines .chart-series {
-    --_w: calc(var(--bs-chart-stroke-width) / 2);
+    --_w: calc(var(--sb-chart-stroke-width) / 2);
 
     opacity: 1;
     clip-path: polygon(evenodd, #{points($radar-outer)}, #{list.nth($radar-outer, 1)}, #{points($radar-inner)});
@@ -1266,7 +1266,7 @@ $chart-max-axes: 12;
     text-align: center;
     white-space: nowrap;
     pointer-events: none;
-    translate: calc(-50% + 50% * var(--_ax) + var(--bs-chart-label-offset) * var(--_ax) * 0.5) calc(-50% - 50% * var(--_ay) - var(--bs-chart-label-offset) * var(--_ay) * 0.5);
+    translate: calc(-50% + 50% * var(--_ax) + var(--sb-chart-label-offset) * var(--_ax) * 0.5) calc(-50% - 50% * var(--_ay) - var(--sb-chart-label-offset) * var(--_ay) * 0.5);
 
     > * {
       display: block;
@@ -1437,7 +1437,7 @@ $chart-max-axes: 12;
   }
 
   .chart-legend-content {
-    --bs-chart-legend-item-basis: auto;
+    --sb-chart-legend-item-basis: auto;
 
     display: flex;
     flex-wrap: wrap;
@@ -1448,7 +1448,7 @@ $chart-max-axes: 12;
 
   .chart-legend-item {
     display: inline-flex;
-    flex-basis: var(--bs-chart-legend-item-basis);
+    flex-basis: var(--sb-chart-legend-item-basis);
     gap: 0.375rem;
     align-items: center;
     justify-content: center;
@@ -1478,31 +1478,31 @@ $chart-max-axes: 12;
   }
 
   .chart-tooltip-content {
-    --bs-chart-tooltip-bg: var(--background);
-    --bs-chart-tooltip-color: var(--foreground);
-    --bs-chart-tooltip-border: color-mix(in oklch, var(--border) 50%, transparent);
-    --bs-chart-tooltip-radius: var(--bs-radius-5);
-    --bs-chart-tooltip-padding-x: 0.625rem;
-    --bs-chart-tooltip-padding-y: 0.375rem;
+    --sb-chart-tooltip-bg: var(--background);
+    --sb-chart-tooltip-color: var(--foreground);
+    --sb-chart-tooltip-border: color-mix(in oklch, var(--border) 50%, transparent);
+    --sb-chart-tooltip-radius: var(--bs-radius-5);
+    --sb-chart-tooltip-padding-x: 0.625rem;
+    --sb-chart-tooltip-padding-y: 0.375rem;
 
     display: grid;
     gap: 0.375rem;
     align-items: start;
     min-width: 8rem;
-    padding: var(--bs-chart-tooltip-padding-y) var(--bs-chart-tooltip-padding-x);
+    padding: var(--sb-chart-tooltip-padding-y) var(--sb-chart-tooltip-padding-x);
     font-size: 0.75rem;
     line-height: 1;
-    color: var(--bs-chart-tooltip-color);
+    color: var(--sb-chart-tooltip-color);
     white-space: nowrap;
-    background-color: var(--bs-chart-tooltip-bg);
-    border: var(--bs-border-width) solid var(--bs-chart-tooltip-border);
-    border-radius: var(--bs-chart-tooltip-radius);
+    background-color: var(--sb-chart-tooltip-bg);
+    border: var(--bs-border-width) solid var(--sb-chart-tooltip-border);
+    border-radius: var(--sb-chart-tooltip-radius);
     box-shadow: var(--bs-box-shadow-lg);
   }
 
   .chart-tooltip-label {
     font-weight: 500;
-    color: var(--bs-chart-tooltip-color, var(--foreground));
+    color: var(--sb-chart-tooltip-color, var(--foreground));
   }
 
   // A row: indicator, name, value. A dot centers on the row; a line or dashed indicator

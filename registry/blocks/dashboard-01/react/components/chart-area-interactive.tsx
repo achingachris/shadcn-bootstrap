@@ -204,7 +204,7 @@ export function ChartAreaInteractive() {
           max={max}
           gradient
           label={`Desktop and mobile visitors per day, ${range.label.toLowerCase()}`}
-          style={{ "--bs-chart-aspect-ratio": "auto", "--bs-chart-min-height": "15.625rem" } as React.CSSProperties}
+          style={{ "--sb-chart-aspect-ratio": "auto", "--sb-chart-min-height": "15.625rem" } as React.CSSProperties}
         />
       </CardContent>
     </Card>

@@ -27,8 +27,8 @@
     --bs-table-color: currentcolor;
     --bs-table-bg: transparent;
     --bs-table-border-color: var(--border);
-    --bs-table-hover-bg: color-mix(in oklch, var(--muted) 50%, transparent);
-    --bs-table-active-bg: var(--muted);
+    --sb-table-hover-bg: color-mix(in oklch, var(--muted) 50%, transparent);
+    --sb-table-active-bg: var(--muted);
 
     width: 100%;
     margin-bottom: 0;
@@ -64,11 +64,11 @@
     }
 
     > :not(caption) > tr:hover > * {
-      --bs-table-bg-state: var(--bs-table-hover-bg);
+      --bs-table-bg-state: var(--sb-table-hover-bg);
     }
 
     > :not(caption) > tr[data-state="selected"] > * {
-      --bs-table-bg-state: var(--bs-table-active-bg);
+      --bs-table-bg-state: var(--sb-table-active-bg);
     }
 
     > tfoot {

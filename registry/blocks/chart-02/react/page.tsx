@@ -49,7 +49,7 @@ export default function Page() {
               <CardDescription>This week against the same days last week</CardDescription>
             </CardHeader>
             <CardContent>
-              <ChartContainer style={vars({ "--bs-chart-aspect-ratio": "auto", "--bs-chart-min-height": "16rem" })}>
+              <ChartContainer style={vars({ "--sb-chart-aspect-ratio": "auto", "--sb-chart-min-height": "16rem" })}>
                 <div className="chart-plot" role="group" aria-label="Revenue this week versus last week">
                   <div className="chart-area chart-smooth chart-gradient" style={vars({ "--chart-max": max })}>
                     <div className="chart-grid" />
@@ -57,7 +57,7 @@ export default function Page() {
                       <div
                         key={s.key}
                         className="chart-series"
-                        style={vars({ "--chart-color": s.color, "--bs-chart-fill-opacity": s.fillOpacity })}
+                        style={vars({ "--chart-color": s.color, "--sb-chart-fill-opacity": s.fillOpacity })}
                       >
                         {data.slice(1).map((_, i) => (
                           <span

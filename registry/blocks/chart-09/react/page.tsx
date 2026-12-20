@@ -77,11 +77,11 @@ export default function Page() {
                 <div className={styles.median} style={{ insetInlineStart: `${medianPct}%` }}>
                   <span className={styles.medianLabel}>Median {median}m</span>
                 </div>
-                <ChartContainer style={vars({ "--bs-chart-aspect-ratio": "auto", "--bs-chart-min-height": "16rem" })}>
+                <ChartContainer style={vars({ "--sb-chart-aspect-ratio": "auto", "--sb-chart-min-height": "16rem" })}>
                   <div className="chart-plot" role="group" aria-label="Histogram of response times">
                     <div
                       className="chart-bars"
-                      style={vars({ "--chart-max": maxCount, "--bs-chart-bar-radius": "2px", "--bs-chart-bar-category-gap": "0.05" })}
+                      style={vars({ "--chart-max": maxCount, "--sb-chart-bar-radius": "2px", "--sb-chart-bar-category-gap": "0.05" })}
                     >
                       <div className="chart-grid" />
                       <div className="chart-points" role="list">

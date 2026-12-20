@@ -70,7 +70,7 @@ Create `packages/css/scss/components/_<name>.scss`:
 ```
 
 - Every rule goes in `@layer custom` (above Bootstrap's `components` and `forms`, below `helpers` and `utilities`, so utilities still win). Don't add the layer-order statement: the build prepends `@use "layers"` to every output file.
-- Override Bootstrap's `--bs-<component>-*` tokens before writing properties. A custom class with no Bootstrap base still names its tokens `--bs-<name>-*` (see `_kbd.scss`).
+- Override Bootstrap's `--bs-<component>-*` tokens before writing properties. Use `--bs-` only for names Bootstrap defines (check `dist/css/bootstrap.css`). Every token shadcn-bootstrap adds is `--sb-<name>-*`: on a custom class with no Bootstrap base (see `_footer.scss`) and on a Bootstrap component alike (`--sb-card-spacing`).
 - Read shadcn's tokens (`--primary`, `--muted-foreground`, `--border`, `--ring`…) and Bootstrap's bridged scale (`--bs-radius-*`, `--bs-focus-ring-*`). Never hard-code colors. `light-dark()` only takes colors, never lengths or percentages.
 - Use logical properties so RTL works, and `color-mix(in oklch, …)` for tints.
 - Import the partial in `packages/css/scss/entries/shadcn-bootstrap.scss` (`@use "../components/<name>";`), next to its batch.

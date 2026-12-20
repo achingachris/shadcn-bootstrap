@@ -43,7 +43,7 @@ export default function Page() {
 
       <div className="flex-grow-1 border overflow-hidden" style={{ minHeight: "30rem", borderRadius: "calc(var(--radius) + 4px)" }}>
         <ResizablePanelGroup direction="horizontal" className="h-100">
-          <ResizablePanel style={{ "--bs-resizable-panel-size": `${preset.left}%` } as CSSProperties} className="p-4 d-flex flex-column gap-3">
+          <ResizablePanel style={{ "--sb-resizable-panel-size": `${preset.left}%` } as CSSProperties} className="p-4 d-flex flex-column gap-3">
             <div className="d-flex align-items-center justify-content-between border-bottom pb-2">
               <span className="font-monospace small fw-medium">schema.sql</span>
               <Button type="button" size="sm" variant="ghost">
@@ -64,9 +64,9 @@ order by 2 desc;`}
 
           <ResizableHandle withHandle />
 
-          <ResizablePanel style={{ "--bs-resizable-panel-size": `${100 - preset.left}%` } as CSSProperties}>
+          <ResizablePanel style={{ "--sb-resizable-panel-size": `${100 - preset.left}%` } as CSSProperties}>
             <ResizablePanelGroup direction="vertical" className="h-100">
-              <ResizablePanel style={{ "--bs-resizable-panel-size": `${preset.top}%` } as CSSProperties} className="p-4 d-flex flex-column gap-2">
+              <ResizablePanel style={{ "--sb-resizable-panel-size": `${preset.top}%` } as CSSProperties} className="p-4 d-flex flex-column gap-2">
                 <span className="fg-3 small fw-medium">Preview output</span>
                 <div className="d-flex flex-column gap-2 small font-monospace">
                   <div className="d-flex justify-content-between border-bottom pb-2">
@@ -86,7 +86,7 @@ order by 2 desc;`}
 
               <ResizableHandle withHandle />
 
-              <ResizablePanel style={{ "--bs-resizable-panel-size": `${100 - preset.top}%` } as CSSProperties} className="p-4 bg-1">
+              <ResizablePanel style={{ "--sb-resizable-panel-size": `${100 - preset.top}%` } as CSSProperties} className="p-4 bg-1">
                 <p className="fg-3 small mb-1 fw-medium">Console</p>
                 <p className="mb-0 small font-monospace">Query completed in 18ms · 3 rows returned.</p>
               </ResizablePanel>

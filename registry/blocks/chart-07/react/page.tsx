@@ -65,11 +65,11 @@ export default function Page() {
               <CardDescription>Click a legend item to filter the stack</CardDescription>
             </CardHeader>
             <CardContent>
-              <ChartContainer style={vars({ "--bs-chart-aspect-ratio": "auto", "--bs-chart-min-height": "16rem" })}>
+              <ChartContainer style={vars({ "--sb-chart-aspect-ratio": "auto", "--sb-chart-min-height": "16rem" })}>
                 <div className="chart-plot" role="group" aria-label="Stacked acquisition by month">
                   <div
                     className="chart-bars chart-bars-stacked"
-                    style={vars({ "--chart-max": max, "--bs-chart-bar-radius": "4px" })}
+                    style={vars({ "--chart-max": max, "--sb-chart-bar-radius": "4px" })}
                   >
                     <div className="chart-grid" />
                     <div className="chart-points" role="list">

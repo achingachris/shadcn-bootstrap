@@ -63,7 +63,7 @@ export default function Page() {
                     <div className="chart-series" style={vars({ "--chart-color": series[0].color, ...youVars })} />
                     <div
                       className="chart-series"
-                      style={vars({ "--chart-color": series[1].color, "--bs-chart-fill-opacity": 0.35, ...peerVars })}
+                      style={vars({ "--chart-color": series[1].color, "--sb-chart-fill-opacity": 0.35, ...peerVars })}
                     />
                     <div className="chart-points" role="list">
                       {axes.map((axis) => (

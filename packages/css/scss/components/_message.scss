@@ -16,11 +16,11 @@
   }
 
   .message {
-    --bs-message-gap: 0.75rem;
-    --bs-message-avatar-size: 2rem;
+    --sb-message-gap: 0.75rem;
+    --sb-message-avatar-size: 2rem;
 
     display: flex;
-    gap: var(--bs-message-gap);
+    gap: var(--sb-message-gap);
     align-items: flex-end;
     width: 100%;
     max-width: 100%;
@@ -43,8 +43,8 @@
     flex-shrink: 0;
     align-items: flex-end;
     justify-content: center;
-    width: var(--bs-message-avatar-size);
-    min-height: var(--bs-message-avatar-size);
+    width: var(--sb-message-avatar-size);
+    min-height: var(--sb-message-avatar-size);
 
     // Keep the avatar on the message surface when a footer is present.
     .message:has(.message-footer) > & {

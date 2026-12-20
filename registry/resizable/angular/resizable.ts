@@ -1,7 +1,7 @@
 import { Component, booleanAttribute, computed, inject, input } from "@angular/core";
 
 /**
- * Resizable panel group. Layout and styling only: set `--bs-resizable-panel-size` on
+ * Resizable panel group. Layout and styling only: set `--sb-resizable-panel-size` on
  * each panel. Drag behavior is a later small ESM helper; this port does not use
  * react-resizable-panels. shadcn's `orientation` prop is `direction` here.
  *
@@ -20,7 +20,7 @@ export class SbResizablePanelGroup {
   readonly direction = input<"horizontal" | "vertical">("horizontal");
 }
 
-/** <sb-resizable-panel style="--bs-resizable-panel-size: 50%"> */
+/** <sb-resizable-panel style="--sb-resizable-panel-size: 50%"> */
 @Component({
   selector: "sb-resizable-panel",
   host: { class: "resizable-panel", "data-slot": "resizable-panel" },
