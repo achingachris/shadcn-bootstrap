@@ -92,6 +92,9 @@ function InputOTP({
   handlers.current = { onChange, onComplete };
   const latest = React.useRef(value);
   latest.current = value;
+  // The input's first value only. A changing defaultValue would let React rewrite the input itself,
+  // and the plugin, which hears no event, would keep drawing the old slots: setValue does it instead.
+  const [initialValue] = React.useState(value ?? defaultValue);
   const { groups, invalid } = layoutOf(children);
 
   // Bootstrap's JS is ESM and reads `document`, so it loads on the client, after mount.
@@ -142,7 +145,7 @@ function InputOTP({
         className={cn("otp-input", className)}
         maxLength={maxLength}
         autoComplete="one-time-code"
-        defaultValue={value ?? defaultValue}
+        defaultValue={initialValue}
         aria-invalid={ariaInvalid ?? (invalid || undefined)}
         {...props}
       />
