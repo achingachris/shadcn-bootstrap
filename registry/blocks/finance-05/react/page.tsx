@@ -80,7 +80,7 @@ export default function Page() {
                 <Link2 size={15} aria-hidden="true" />
               </InputGroupAddon>
               <Input id="request-link" readOnly value={link} className="font-monospace small" />
-              <InputGroupAddon>
+              <InputGroupAddon align="inline-end">
                 <Button type="button" variant="ghost" size="sm" onClick={copy} aria-label="Copy link">
                   {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
                   {copied ? "Copied" : "Copy"}
