@@ -1,6 +1,6 @@
 ---
 name: shadcn-bootstrap-next
-description: Set up shadcn-bootstrap in a Next.js App Router project. Covers installing Bootstrap 6 and shadcn-bootstrap, importing the CSS in order in app/layout.tsx, loading Bootstrap's ESM JavaScript from a client component after hydration, copying components into components/ui/, server versus client components, and a dark mode toggle that avoids a flash. Use when adding shadcn-bootstrap or Bootstrap 6 to Next.js, using shadcn-style components with server rendering, fixing "document is not defined" from Bootstrap's JS, or when data-bs-toggle does nothing in a Next.js app.
+description: Set up shadcn-bootstrap in a Next.js App Router project. Covers npx shadcn-bootstrap init and add (0.0.8+), installing Bootstrap 6 and shadcn-bootstrap by hand, importing the CSS in order in app/layout.tsx, loading Bootstrap's ESM JavaScript from a client component after hydration, copying components into components/ui/, server versus client components, and a dark mode toggle that avoids a flash. Use when adding shadcn-bootstrap or Bootstrap 6 to Next.js, using shadcn-style components with server rendering, fixing "document is not defined" from Bootstrap's JS, or when data-bs-toggle does nothing in a Next.js app.
 guide: /docs/frameworks/next/
 ---
 
@@ -29,6 +29,14 @@ Skip the first command in an existing app. Tailwind is not needed.
 ```sh
 npx create-next-app@latest my-app --typescript --app --no-tailwind
 cd my-app
+npx shadcn-bootstrap init -y
+```
+
+`init` (shadcn-bootstrap 0.0.8+) does Steps 2 and 3 for you: it writes `components.json`, copies `tokens.css`, `bridge.css` and an empty `components/index.css` into `styles/` (`src/styles/` when `@/*` maps to `./src/*`), writes `lib/utils.ts`, installs Bootstrap, adds the CSS imports to `app/layout.tsx`, creates `components/bootstrap-client.tsx` and renders `<BootstrapClient />` before `</body>`. It's idempotent; `--base slate` picks another base color, `--no-install` prints the install command instead of running it. Where the by-hand steps below load the bundle (`shadcn-bootstrap`), `init` loads its own copies instead: `tokens.css`, `bridge.css` and `components/index.css`, which `add` fills with each component's CSS. Add the color-mode script and `suppressHydrationWarning` from Step 2 yourself, then go to Step 4.
+
+Without the CLI, install both packages and do Steps 2 and 3 by hand:
+
+```sh
 npm install --save-exact bootstrap@6.0.0-alpha.2 shadcn-bootstrap
 ```
 
@@ -46,7 +54,7 @@ Bootstrap first, then shadcn-bootstrap. Order matters: the bridge overrides Boot
 import type { Metadata } from "next";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "shadcn-bootstrap";
-import { BootstrapClient } from "./bootstrap-client";
+import { BootstrapClient } from "@/components/bootstrap-client";
 
 export const metadata: Metadata = { title: "My app" };
 
@@ -66,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 ```
 
 - `import "shadcn-bootstrap"` loads the bundle: tokens, bridge and the CSS of every component in the version you installed.
-- To own the CSS instead, copy `node_modules/shadcn-bootstrap/dist/css/tokens.css` and `bridge.css` into `styles/`, each component's `dist/registry/<name>/<name>.css` into `styles/components/` (with an `index.css` that `@import`s them), and replace the bundle import with `@/styles/tokens.css`, `@/styles/bridge.css`, `@/styles/components/index.css`, in that order. That is the layout the planned `npx shadcn-bootstrap init` will write.
+- To own the CSS instead, copy `node_modules/shadcn-bootstrap/dist/css/tokens.css` and `bridge.css` into `styles/`, each component's `dist/registry/<name>/<name>.css` into `styles/components/` (with an `index.css` that `@import`s them), and replace the bundle import with `@/styles/tokens.css`, `@/styles/bridge.css`, `@/styles/components/index.css`, in that order. That is the layout `npx shadcn-bootstrap init` writes.
 - The inline script applies a saved color mode before first paint; `suppressHydrationWarning` stops React warning that it changed `<html>`.
 - Remove `app/globals.css` rules from the template that set colors or fonts, or they will fight the tokens.
 
@@ -76,7 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 Import it from a client component after hydration. It handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes then work in every server and client component. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow, password strength, scrollspy) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Nav Overflow, Password Strength, Scrollspy, Carousel, Calendar) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
 
-`app/bootstrap-client.tsx`:
+`components/bootstrap-client.tsx`:
 
 ```tsx
 "use client";
@@ -97,7 +105,13 @@ Never `import "bootstrap"` at the top of a server component or the layout: it re
 
 ## Step 4: Add components
 
-The CLI (`npx shadcn-bootstrap add button card input label`) is planned, not available yet. Until it ships, copy from the package (prefix the targets with `src/` if your alias maps to `./src/*`):
+```sh
+npx shadcn-bootstrap add button card input label
+```
+
+`add` copies each component and its `registryDependencies` into `components/ui/`, their CSS into `styles/components/` (imported from `styles/components/index.css`), and won't overwrite a file you edited unless you pass `--overwrite`. `npx shadcn-bootstrap diff` lists your changes against the registry.
+
+Without the CLI, copy from the package (prefix the targets with `src/` if your alias maps to `./src/*`):
 
 ```sh
 mkdir -p components/ui lib
@@ -109,7 +123,7 @@ done
 
 Also copy every name in each component's `registryDependencies` (`dist/registry/<name>/<name>.json`). Only components in the version you installed are in the package. See `shadcn-bootstrap-components`.
 
-Whole pages and page sections (navbars, login and signup pages, sidebar layouts, dashboards, marketing sections and more) are blocks: see https://shadcn-bootstrap.vercel.app/docs/blocks/. A block is in `dist/registry/blocks/<name>/` from the version in its catalog `release` (the dashboard, login, signup and sidebar blocks ship in `0.0.5`, the rest in `0.0.6`, so earlier versions have none); its `<name>.json` gives each file's `target` (such as `app/login/page.tsx`; files without one go in `components/`), the components to copy first (`registryDependencies`) and the npm packages it imports (`dependencies`).
+Whole pages and page sections (navbars, login and signup pages, sidebar layouts, dashboards, marketing sections and more) are blocks: see https://shadcn-bootstrap.pages.dev/docs/blocks/. A block is in `dist/registry/blocks/<name>/` from the version in its catalog `release` (the dashboard, login, signup and sidebar blocks ship in `0.0.5`, the rest in `0.0.6`, so earlier versions have none); `npx shadcn-bootstrap add login-01` installs one: its components, then its files, then the npm packages it imports. By hand, its `<name>.json` gives each file's `target` (such as `app/login/page.tsx`; files without one go in `components/`), the components to copy first (`registryDependencies`) and the npm packages it imports (`dependencies`).
 
 ---
 

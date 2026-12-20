@@ -12,7 +12,7 @@ export const scssDir = join(root, "packages/css/scss");
 export const dist = join(root, "dist");
 export const pkg = JSON.parse(await (await import("node:fs/promises")).readFile(join(root, "package.json"), "utf8"));
 
-export const banner = `/*! shadcn-bootstrap v${pkg.version} | MIT | Unofficial community port of shadcn/ui for Bootstrap 6. Not affiliated with shadcn. */\n`;
+export const banner = `/*! shadcn-bootstrap v${pkg.version} | MIT | shadcn/ui-style CSS for Bootstrap 6 */\n`;
 
 /** Compile a Sass string with packages/css/scss on the load path. */
 export function compileScss(source, { sourceMap = false } = {}) {

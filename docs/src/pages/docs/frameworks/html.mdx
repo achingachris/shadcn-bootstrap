@@ -92,10 +92,10 @@ export const noFlash = `<script>${noFlashScript}</script>`;
 
 ## Only the CSS you use
 
-The bundle has every component. To load only the ones you use, the CLI (planned) will copy their CSS into your project:
+The bundle has every component. To load only the ones you use, run `npx shadcn-bootstrap init`, then `add` the components: the CLI copies their CSS into `css/components/` and imports it from `css/components/index.css`, which `init` linked from `index.html`.
 
 <Terminal command="npx shadcn-bootstrap add button card input label" output={addOutput(["button", "card", "input", "label"], "html")} planned />
 
-Until then, copy the files by hand from the npm package. See [Optimize](/docs/customize/optimize/) for what to load.
+Prefer to copy by hand? The files are in the npm package. See [Optimize](/docs/customize/optimize/) for what to load.
 
 <BootstrapRef />

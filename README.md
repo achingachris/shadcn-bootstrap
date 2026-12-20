@@ -10,7 +10,7 @@
 
 [![npm](https://img.shields.io/npm/v/shadcn-bootstrap)](https://www.npmjs.com/package/shadcn-bootstrap)
 
-**Docs:** [shadcn-bootstrap.vercel.app](https://shadcn-bootstrap.vercel.app)
+**Docs:** [shadcn-bootstrap.pages.dev](https://shadcn-bootstrap.pages.dev)
 
 The [shadcn/ui](https://ui.shadcn.com) look and "own your code" workflow for **Bootstrap 6**, in **React, Next.js, Vue and Angular**.
 
@@ -41,9 +41,31 @@ Tokens and components sit in Bootstrap 6's `custom` cascade layer, so Bootstrap 
 
 **Status:** early release, `0.0.7` on npm and jsDelivr. <!-- x-release-please-version -->
 
-Targets Bootstrap `6.0.0-alpha.2` (pin exact versions; Alpha 2 includes XSS fixes over Alpha 1). Tokens, bridge and all 66 shadcn/ui components are released, each as CSS plus React, Vue and Angular components. See the [docs changelog](https://shadcn-bootstrap.vercel.app/docs/changelog/) for Alpha 2 notes.
+Targets Bootstrap `6.0.0-alpha.2` (pin exact versions; Alpha 2 includes XSS fixes over Alpha 1). Tokens, bridge and all 66 shadcn/ui components are released, each as CSS plus React, Vue and Angular components. See the [docs changelog](https://shadcn-bootstrap.pages.dev/docs/changelog/) for Alpha 2 notes.
 
-## Use it in your framework
+## Install with the CLI
+
+From 0.0.8 the package is also a CLI. Run it in your project's folder:
+
+```bash
+npx shadcn-bootstrap init
+npx shadcn-bootstrap add button card
+```
+
+`init` detects the framework (React with Vite, Next.js, Vue with Vite, Nuxt, Angular, or plain HTML), asks for a base color, writes `components.json` (or `shadcn-bootstrap.json`, when `components.json` is shadcn/ui's), copies `tokens.css`, `bridge.css`, an empty `components/index.css` and (React, Vue) `lib/utils.ts`, installs Bootstrap (plain HTML links it from the CDN instead), and adds the imports to your entry file:
+
+| Framework | What `init` wires up |
+| --- | --- |
+| React (Vite) | CSS imports and `import "bootstrap";` in `src/main.tsx` |
+| Next.js (App Router) | CSS imports in `app/layout.tsx`, plus `components/bootstrap-client.tsx` rendered before `</body>` |
+| Vue (Vite) | CSS imports and `import "bootstrap";` in `src/main.ts` |
+| Nuxt | `css` and a `components` ignore for each component's `index.ts` in `nuxt.config.ts`, plus `plugins/bootstrap.client.ts` |
+| Angular | `styles` in `angular.json`, plus `afterNextRender(() => import("bootstrap"))` in the root component |
+| Plain HTML | Bootstrap's CDN files and the three stylesheets in `index.html` |
+
+Running it again changes nothing. `add` copies each component (and the ones it depends on) for your framework, with its CSS imported from `components/index.css`, and won't overwrite a file you've edited unless you pass `--overwrite`. `diff` compares your copies with the registry, `list` shows what's available. Blocks install the same way: `npx shadcn-bootstrap add login-01`. Pass `-y` to accept the defaults and `--no-install` to print install commands instead of running them. The [CLI docs](https://shadcn-bootstrap.pages.dev/docs/cli/) cover every option.
+
+## Or import the bundle
 
 ```bash
 npm install bootstrap@6.0.0-alpha.2 shadcn-bootstrap
@@ -59,11 +81,11 @@ Import Bootstrap's CSS first, then shadcn-bootstrap, once at the app root. Boots
 | Nuxt | `nuxt.config.ts`: `css: ["bootstrap/dist/css/bootstrap.min.css", "shadcn-bootstrap"]` | `plugins/bootstrap.client.ts`: `await import("bootstrap")` |
 | Angular | `angular.json` `styles`: Bootstrap's CSS, then `node_modules/shadcn-bootstrap/dist/css/shadcn-bootstrap.min.css` | `afterNextRender(() => import("bootstrap"))` in the root component |
 
-Then add components with the CLI (`npx shadcn-bootstrap add button card`, planned) and use them like shadcn/ui. Until the CLI ships, the component files are in the package under `node_modules/shadcn-bootstrap/dist/registry/<name>/` (`react/`, `vue/`, `angular/` and the CSS) to copy by hand. The [docs](https://shadcn-bootstrap.vercel.app/docs/) have a full guide per framework, and every example has React, Vue, Angular and HTML tabs.
+Then copy the components you use from the package: they are under `node_modules/shadcn-bootstrap/dist/registry/<name>/` (`react/`, `vue/`, `angular/` and the CSS), with `cn()` in `dist/registry/lib/utils.ts`. The [docs](https://shadcn-bootstrap.pages.dev/docs/) have a full guide per framework, and every example has React, Vue, Angular and HTML tabs.
 
-**UI Blocks** are whole pages and page sections built from the components, modeled on shadcn/ui's blocks: more than 400 of them, from navbars, login pages and sidebar layouts to dashboards, marketing sections, settings, ecommerce and AI chat screens. They come to React and Next.js first. The package has them under `dist/registry/blocks/<name>/`: the dashboard, login, signup and sidebar blocks since 0.0.5, the rest since 0.0.6. The Footer, a page section for every framework, is listed with them. Browse them on [/docs/blocks/](https://shadcn-bootstrap.vercel.app/docs/blocks/). Each block also has a plain HTML page that links everything it needs from the CDN: in the HTML tab of its code panel on the docs (with a download), and in the package under `dist/registry/blocks/<name>/html/` from 0.0.7. Vue and Angular versions follow.
+**UI Blocks** are whole pages and page sections built from the components, modeled on shadcn/ui's blocks: more than 400 of them, from navbars, login pages and sidebar layouts to dashboards, marketing sections, settings, ecommerce and AI chat screens. They come to React and Next.js first. The package has them under `dist/registry/blocks/<name>/`: the dashboard, login, signup and sidebar blocks since 0.0.5, the rest since 0.0.6. The Footer, a page section for every framework, is listed with them. Browse them on [/docs/blocks/](https://shadcn-bootstrap.pages.dev/docs/blocks/). Each block also has a plain HTML page that links everything it needs from the CDN: in the HTML tab of its code panel on the docs (with a download), and in the package under `dist/registry/blocks/<name>/html/` since 0.0.7. Vue and Angular versions follow.
 
-**Everything else in Bootstrap 6** comes along, presented the shadcn/ui way. Bootstrap components that shadcn/ui doesn't have (Chip, Close Button, List Group, Floating Label, Password Strength, Stepper, Navbar, Nav Overflow, Scrollspy, Image) are built like the others, in shadcn's style, for every framework, and are in the package since 0.0.5 (Image since 0.0.6). The docs also cover Bootstrap's layout grid, utilities and helpers under shadcn's tokens, each with its Tailwind equivalent, and [/docs/bootstrap/](https://shadcn-bootstrap.vercel.app/docs/bootstrap/) maps every page of Bootstrap's docs to where it's covered.
+**Everything else in Bootstrap 6** comes along, presented the shadcn/ui way. Bootstrap components that shadcn/ui doesn't have (Chip, Close Button, List Group, Floating Label, Password Strength, Stepper, Navbar, Nav Overflow, Scrollspy, Image) are built like the others, in shadcn's style, for every framework, and are in the package since 0.0.5 (Image since 0.0.6). The docs also cover Bootstrap's layout grid, utilities and helpers under shadcn's tokens, each with its Tailwind equivalent, and [/docs/bootstrap/](https://shadcn-bootstrap.pages.dev/docs/bootstrap/) maps every page of Bootstrap's docs to where it's covered.
 
 ## Install from the CDN (no build step)
 

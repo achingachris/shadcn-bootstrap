@@ -70,7 +70,7 @@ This project uses shadcn-bootstrap on Bootstrap 6, which is in alpha. It does no
 - Colors and radius are shadcn tokens (`--primary`, `--muted-foreground`, `--radius`) overridden in `<token file>`. Colors are `light-dark(light, dark)`. Don't hard-code colors; use a token or a Bootstrap utility (`fg-3`, `bg-2`).
 - Dark mode is `data-bs-theme="dark"` on `<html>`, not a `.dark` class.
 - `bootstrap` and `shadcn-bootstrap` are pinned to exact versions. Don't change them unless asked to upgrade.
-- Docs: https://shadcn-bootstrap.vercel.app/docs/ (every page has "Copy page" for Markdown).
+- Docs: https://shadcn-bootstrap.pages.dev/docs/ (every page has "Copy page" for Markdown).
 ```
 
 Keep it short: agents follow a dozen precise rules better than a long guide. Link to the docs and skills for the rest.

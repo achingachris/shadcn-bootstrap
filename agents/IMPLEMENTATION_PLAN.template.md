@@ -10,13 +10,13 @@ This is the working plan for building shadcn-bootstrap. It turns the Build & Rel
 
 ## Goal
 
-Give Bootstrap 6 projects the shadcn/ui look and the shadcn "own your code" workflow. shadcn-bootstrap adds design tokens, a bridge onto Bootstrap's `--bs-*` variables, per-component CSS, and shadcn-style components, copied into your project (by the planned CLI; until it ships, by hand from `node_modules/shadcn-bootstrap/dist/registry/`).
+Give Bootstrap 6 projects the shadcn/ui look and the shadcn "own your code" workflow. shadcn-bootstrap adds design tokens, a bridge onto Bootstrap's `--bs-*` variables, per-component CSS, and shadcn-style components, copied into your project (by the CLI from 0.0.8, or by hand from `node_modules/shadcn-bootstrap/dist/registry/`).
 
 **Primary audience: React, Next.js, Vue and Angular apps.** They get components with shadcn's structure and props (`<Button variant="outline" size="sm">`, `<Card>`, `<CardHeader>`, `<CardTitle>`…) that render Bootstrap 6 classes. Bootstrap's own JavaScript (`data-bs-*` attributes, delegated on `document`) supplies behavior in every framework. **Plain HTML projects** keep the Bootstrap markup and use the same CSS.
 
 **Shipped (0.0.5 on npm and jsDelivr):** tokens + bridge, all 66 of shadcn's components as CSS plus React, Vue and Angular components (0.0.4), the Bootstrap-only components and Footer (0.0.5), the first 27 React/Next.js blocks (dashboard, login, signup, sidebar; 0.0.5), the registry (`dist/registry`), a precompiled CSS bundle, per-framework setup guides, the docs site with a theme generator, a shadcn/ui migration guide and agent skills. Everything else in the catalog is built in the repository and ships in 0.0.6 (`release: "0.0.6"`): Image and the other 416 React/Next.js blocks.
 
-**Next (0.1.0):** the `init` / `add` / `diff` / `list` CLI with framework detection (#32). **v1.0 bar:** CLI, every component verified in real framework apps (#22) and the accessibility follow-ups (#27).
+**Next (0.0.8):** the `init` / `add` / `diff` / `list` CLI with framework detection (#32), built; ships with the release. **v1.0 bar:** CLI, every component verified in real framework apps (#22) and the accessibility follow-ups (#27).
 
 **Out of scope for v1:** components published as npm packages (they're copied, as in shadcn), Svelte/Solid components, forking or recompiling Bootstrap, Bootstrap 5 and earlier, chart libraries (charts are CSS only), server-framework templates (Django, Jinja and others).
 
@@ -40,7 +40,7 @@ Checked against `bootstrap@6.0.0-alpha.2` (npm `next` tag) on 5 Dec 2026.
 | Framework setup | CSS: Bootstrap first, then shadcn-bootstrap, imported once at the app root (Next.js `app/layout.tsx`, Vite `main.tsx`/`main.ts`, Nuxt `css`, Angular `angular.json` `styles`). JavaScript: Bootstrap 6 is ESM and reads `document`, so it loads client-only (Next.js client component `useEffect`, Nuxt `.client` plugin, Angular `afterNextRender`); in client-only Vite apps a top-level `import "bootstrap"` is fine. |
 | Docs syntax | Every component example has **React / Next.js**, **Vue**, **Angular** and **HTML** tabs. The framework versions are generated from the one HTML example at build time (`docs/src/lib/frameworks.ts` maps Bootstrap markup to components), so they can't drift. One choice applies site-wide. |
 | Docs stack | Astro (decided). MDX prose; every HTML/CSS snippet renders its output; commands show their output. |
-| Tests | Vitest + msw for the CLI, one end-to-end `init` + `add` test. Written when the CLI phase starts. |
+| Tests | Vitest for the CLI: unit tests for wiring and config, plus `init` + `add button` on fixture projects for each framework. |
 
 ## Repo layout
 
@@ -71,7 +71,7 @@ skills/<name>/SKILL.md            agent skills, documented at /docs/ai/
 .github/workflows/                ci.yml, publish.yml (release-please + npm publish), pr-target.yml (source-branch check)
 release-please-config.json        release-please settings (+ .release-please-manifest.json)
 docs/                             Astro docs site (deployed on Vercel from main)
-packages/cli/                     (phase 5, not started) zero-dep CLI
+packages/cli/src/                 zero-dep CLI, copied to dist/bin/
 ```
 
 ## Phases
@@ -127,16 +127,18 @@ Page layouts built from the components, modeled on shadcn/ui's blocks (dashboard
 - [x] sidebar-01…16 (sidebar CSS: menu actions inside a dropdown, open-menu highlight, `.sidebar-icon-hidden`)
 - [ ] Each phase: one block copied into a fresh `create-next-app` project builds and runs
 
-### Phase 5: CLI (`packages/cli`, zero runtime deps, Node 18+)
-- [ ] Framework detection: `next.config.*` → Next.js; `vite.config.*` + `react` → React; `vite.config.*` + `vue` or `nuxt.config.*` → Vue/Nuxt; `angular.json` → Angular; otherwise plain HTML. Store it as `framework` in `components.json`
-- [ ] `init`: write `components.json`, copy `tokens.css` + `bridge.css` to the framework's styles folder, print the imports for its entry file (`app/layout.tsx`, `src/main.tsx`, `src/main.ts`, `nuxt.config.ts`, `angular.json`) or, for plain HTML, the Bootstrap CDN `<link>`/`<script type="module">` with SRI. Never edit user source files
-- [ ] `init` also writes `lib/utils.ts` (React, Vue) and an empty `components/index.css` that the entry file imports once
-- [ ] `add <names…>`: resolve `registryDependencies`, copy the component for the detected framework plus its CSS, append an `@import` to `components/index.css`, store sha256 in `components.json`, refuse to overwrite edited files without `--overwrite`
-- [ ] `diff <name>`: unified diff of upstream vs local
-- [ ] `list`: available vs installed
-- [ ] Fetch from jsDelivr at the pinned version; cache in `~/.cache/shadcn-bootstrap/<version>/`; custom registry URL
-- [ ] Vitest + msw tests; e2e `init` + `add button` in fresh Next.js, Vite React, Vite Vue and Angular projects, and an empty folder
-- [ ] Add `"bin": { "shadcn-bootstrap": "dist/bin/cli.js" }` to `package.json`
+### Phase 5: CLI (`packages/cli/src`, zero runtime deps, Node 18+)
+- [x] Framework detection: `next.config.*` → Next.js; `nuxt.config.*` → Nuxt; `angular.json` → Angular; `react` → React; `vue` → Vue; otherwise plain HTML. Stored as `framework` in `components.json` (`--framework` overrides)
+- [x] `init`: write `components.json`, copy `tokens.css` (per base color) + `bridge.css` + an empty `components/index.css` to the styles folder, `lib/utils.ts` (React, Vue), install Bootstrap with the project's package manager, and wire the entry file (idempotent): Next.js `app/layout.tsx` + a `BootstrapClient`, Vite `src/main.*`, Nuxt `css` + a `.client` plugin, Angular `styles` in `angular.json`, plain HTML `index.html`
+- [x] `add <names…>`: resolve `registryDependencies`, copy the component for the framework plus its CSS, `@import` it from `components/index.css`, store sha256 in `components.json`, refuse to overwrite edited files without `--overwrite` (edited dependencies are kept). Without an `@/*` alias, `@/` imports are rewritten to relative paths
+- [x] `add <block>` (#47): components first, page targets and parts, npm `dependencies` installed (`--no-install` prints them); HTML blocks write the page only
+- [x] `diff [names…]`: unified diff of upstream vs local, or the list of changed components
+- [x] `list`: available vs installed, components and blocks
+- [x] Registry of the CLI's own version read from the package; other versions fetched from jsDelivr and cached in `~/.cache/shadcn-bootstrap/`; custom `registry` URL
+- [x] `"bin": { "shadcn-bootstrap": "dist/bin/cli.js" }` in `package.json`
+- [x] Fixture tests: `init` + `add button` for Next.js, Vite React, Vite Vue, Nuxt, Angular, and an empty folder
+- [x] Angular: wire `afterNextRender(() => import("bootstrap"))` into the root component
+- [ ] e2e `init` + `add button` in fresh Next.js, Vite React, Vite Vue, Nuxt and Angular projects that then build
 
 ### Phase 6: Publish
 Releases are automated with release-please (see AGENTS.md, "Git and releases"). There is no `release.yml` and no tag-triggered workflow.
@@ -148,7 +150,7 @@ Releases are automated with release-please (see AGENTS.md, "Git and releases"). 
 - [ ] Purge jsDelivr `@latest` after release (manual; not automated)
 - [ ] SRI hashes for shadcn-bootstrap's own CDN files in release notes
 - [ ] v0.0.6: Image and the remaining blocks (their catalog `release`; forced with `Release-As: 0.0.6` in #71)
-- [ ] v0.1.0: CLI
+- [ ] v0.0.8: CLI
 
 ### Phase 7: Docs + launch
 - [x] Astro site: landing, introduction, installation, theming, dark mode, CLI, components index (all 77), component pages, theme generator, charts, changelog, migration guide, AI page with agent skills (`/docs/ai/`), a header jump-to search

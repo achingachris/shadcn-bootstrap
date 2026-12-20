@@ -73,7 +73,7 @@ export const uninstallOutput = "removed 41 packages, and audited 212 packages in
 
 shadcn-bootstrap keeps shadcn/ui's component names, parts and most props, so most of your imports and JSX survive a migration. Two things change underneath: Bootstrap 6's JavaScript (`data-bs-*` attributes) replaces Radix UI for behavior, and Bootstrap 6 utilities replace Tailwind CSS classes. This guide walks through both, in an order that keeps your app running between steps.
 
-> **Unofficial community port.** shadcn-bootstrap is not affiliated with or endorsed by shadcn. It targets Bootstrap 6, which is still in alpha, so pin exact versions and check class names against the installed CSS.
+> shadcn-bootstrap targets Bootstrap 6, which is still in alpha, so pin exact versions and check class names against the installed CSS.
 
 Using a coding agent? The `shadcn-bootstrap-from-shadcn` [agent skill](/docs/ai/) follows the same steps.
 
@@ -100,7 +100,7 @@ Install both side by side with Tailwind for now. You remove Tailwind at the end,
 
 Then follow your framework's guide for where the CSS and JavaScript load: [React](/docs/frameworks/react/), [Next.js](/docs/frameworks/next/), [Vue](/docs/frameworks/vue/) or [Angular](/docs/frameworks/angular/). The parts that matter for a migration:
 
-- **CSS**: Bootstrap first, then shadcn-bootstrap. Until the CLI ships, import the bundle.
+- **CSS**: Bootstrap first, then shadcn-bootstrap. `npx shadcn-bootstrap init` adds both imports to your entry file, or import the bundle yourself.
 - **JavaScript**: import `bootstrap` on the client only (its JavaScript reads `document`). In Next.js that's a client component in the root layout. Without it, triggers render but nothing opens.
 
 <Example code={cssEntry} lang="css" label="src/index.css" title="Output: Bootstrap 6 + shadcn-bootstrap" preview={buttons} minHeight="8rem" />
@@ -123,7 +123,7 @@ Then switch dark mode from the class to the attribute. A toggle sets `data-bs-th
 
 ## 3. Replace the components
 
-Swap one component at a time and keep the import paths. Copy shadcn-bootstrap's version over the shadcn/ui file in `components/ui/` (by hand today: the files are in `node_modules/shadcn-bootstrap/dist/registry/<name>/`; with `npx shadcn-bootstrap add` once the CLI ships). Also replace `lib/utils.ts` with shadcn-bootstrap's `cn()`, from `dist/registry/lib/utils.ts`.
+Swap one component at a time and keep the import paths. Run `npx shadcn-bootstrap init` once first. Your `components.json` is shadcn/ui's, and shadcn/ui's CLI rejects keys it doesn't know, so `init` leaves it as it is and writes its own settings to `shadcn-bootstrap.json` beside it: both CLIs keep working. It keeps your `lib/utils.ts` too (`Kept lib/utils.ts: it was already there`), so replace it with shadcn-bootstrap's `cn()`: copy `dist/registry/lib/utils.ts` over it, or run `npx shadcn-bootstrap init --overwrite`, which also rewrites the `tokens.css` and `bridge.css` it just created. Then copy shadcn-bootstrap's version over the shadcn/ui file in `components/ui/` with `npx shadcn-bootstrap add <name> --overwrite` (`--overwrite`, because the file already exists and the CLI didn't write it), or by hand from `node_modules/shadcn-bootstrap/dist/registry/<name>/`. `--overwrite` also replaces the components it depends on (`add alert-dialog --overwrite` replaces `button.tsx` as well). Without it, `add` keeps shadcn/ui's copies of those and doesn't record them as installed.
 
 Most call sites need no change: `<Button variant="outline" size="sm">`, `<Card>`, `<Badge variant="secondary">`, `<Tabs defaultValue="account">`, `<Checkbox onCheckedChange={…}>` and `asChild` all work as before.
 

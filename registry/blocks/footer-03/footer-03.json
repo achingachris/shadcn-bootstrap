@@ -30,7 +30,7 @@
       "path": "html/footer-03.html",
       "type": "page",
       "framework": "html",
-      "target": "index.html"
+      "target": "footer.html"
     }
   ]
 }

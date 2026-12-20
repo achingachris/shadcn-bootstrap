@@ -44,7 +44,7 @@ Upgrade one package at a time if you can. If the new shadcn-bootstrap needs a ne
 
 ## Step 2: Read what changed
 
-Read every release between the installed version and the target, not only the latest: the [changelog](https://shadcn-bootstrap.vercel.app/docs/changelog/) or the GitHub releases of `achingachris/shadcn-bootstrap`. Note anything under breaking changes and any component you use by name.
+Read every release between the installed version and the target, not only the latest: the [changelog](https://shadcn-bootstrap.pages.dev/docs/changelog/) or the GitHub releases of `achingachris/shadcn-bootstrap`. Note anything under breaking changes and any component you use by name.
 
 Check which Bootstrap the target needs:
 
@@ -96,7 +96,7 @@ Change the version in every jsDelivr URL, for Bootstrap and for shadcn-bootstrap
 
 ## Step 6: Merge changes into copied components
 
-The files in `components/ui/` (or `src/app/ui/` in Angular) are yours, and may hold your edits. For each one, merge what changed upstream between the old and new registry into your copy:
+The files in `components/ui/` (or `src/app/ui/` in Angular) are yours, and may hold your edits. If you installed them with the CLI (`components.json`, or `shadcn-bootstrap.json` next to shadcn/ui's, has an `installed` list), `npx shadcn-bootstrap diff` lists the files that differ from the registry `components.json` pins, and `npx shadcn-bootstrap diff <name>` shows the changes, each file marked `your edits` or `changed in the registry`; pass `--registry <new version's URL>` to compare against it, then point `registry` in `components.json` at that URL. Unedited files can simply be re-added with `npx shadcn-bootstrap add <name>`: `add` updates the files you haven't changed and stops at the ones you have. Don't reach for `--overwrite` here: it also replaces the edited components that `<name>` depends on. For each edited one, merge what changed upstream between the old and new registry into your copy:
 
 ```sh
 # git merge-file <your file> <old upstream> <new upstream>: writes the merge into your file

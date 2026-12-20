@@ -140,32 +140,35 @@ ${chooseBody(4)}
 /** Inline <head> script that applies the saved mode before first paint. */
 export const noFlashScript = `try{const m=localStorage.getItem("color-mode");if(m)document.documentElement.setAttribute("data-bs-theme",m)}catch(e){}`;
 
-const initOutput = (framework: string, styles: string, entry: string, imports: string[]) => `✔ Detected ${framework}
-✔ Wrote components.json
-✔ Created lib/utils.ts
-✔ Created ${styles}/tokens.css
-✔ Created ${styles}/bridge.css
-✔ Created ${styles}/components/index.css
-
-Add to ${entry}, after Bootstrap's CSS:
-${imports.map((i) => `  ${i}`).join("\n")}`;
+/** What `init` prints: the files it copies, the Bootstrap install, then the entry-file edits. */
+const initOutput = (framework: string, styles: string, utils: string | null, edits: string[], after: string[] = []) =>
+  [
+    `✔ Detected: ${framework}`,
+    `? Base color: zinc`,
+    `✔ Created ${styles}/tokens.css`,
+    `✔ Created ${styles}/bridge.css`,
+    `✔ Created ${styles}/components/index.css`,
+    ...(utils ? [`✔ Created ${utils}`] : []),
+    `✔ Wrote components.json`,
+    `$ npm install --save-exact bootstrap@${bootstrap.version}`,
+    `✔ Installed bootstrap@${bootstrap.version}`,
+    ...edits,
+    ...after,
+    ``,
+    `Next: npx shadcn-bootstrap add button card`,
+  ].join("\n");
 
 // --- Next.js ----------------------------------------------------------------
 
 export const next = {
-  init: initOutput("Next.js (App Router)", "styles", "app/layout.tsx", [
-    `import "bootstrap/dist/css/bootstrap.min.css";`,
-    `import "@/styles/tokens.css";`,
-    `import "@/styles/bridge.css";`,
-    `import "@/styles/components/index.css";`,
-  ]),
+  init: initOutput("Next.js", "styles", "lib/utils.ts", ["✔ Created components/bootstrap-client.tsx", "✔ Updated app/layout.tsx"]),
   add: addOutput(["button", "card", "input", "label"], "react"),
   layout: `import type { Metadata } from "next";
+import { BootstrapClient } from "@/components/bootstrap-client";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@/styles/tokens.css";
 import "@/styles/bridge.css";
 import "@/styles/components/index.css";
-import { BootstrapClient } from "./bootstrap-client";
 
 export const metadata: Metadata = { title: "My app" };
 
@@ -205,12 +208,11 @@ ${indent(demo.reactMarkup, 4)}
 // --- React (Vite) -----------------------------------------------------------
 
 export const react = {
-  init: initOutput("React (Vite)", "src/styles", "src/main.tsx", [
-    `import "bootstrap/dist/css/bootstrap.min.css";`,
-    `import "./styles/tokens.css";`,
-    `import "./styles/bridge.css";`,
-    `import "./styles/components/index.css";`,
-  ]).replace("lib/utils.ts", "src/lib/utils.ts"),
+  // A stock Vite project has no "@/*" alias, so init says it writes relative imports.
+  init: initOutput("React (Vite)", "src/styles", "src/lib/utils.ts", ["✔ Updated src/main.tsx"], [
+    ``,
+    `No "@/*" path alias found in tsconfig.json, so components import each other through relative paths.`,
+  ]),
   // A Vite project keeps everything under src/ (the shared output is Next.js's layout).
   add: addOutput(["button", "card", "input", "label"], "react").replaceAll("components/ui/", "src/components/ui/").replaceAll("styles/components/", "src/styles/components/"),
   main: `import { StrictMode } from "react";
@@ -240,12 +242,7 @@ ${indent(demo.reactMarkup, 4)}
 // --- Vue --------------------------------------------------------------------
 
 export const vue = {
-  init: initOutput("Vue (Vite)", "src/styles", "src/main.ts", [
-    `import "bootstrap/dist/css/bootstrap.min.css";`,
-    `import "./styles/tokens.css";`,
-    `import "./styles/bridge.css";`,
-    `import "./styles/components/index.css";`,
-  ]).replace("lib/utils.ts", "src/lib/utils.ts"),
+  init: initOutput("Vue (Vite)", "src/styles", "src/lib/utils.ts", ["✔ Updated src/main.ts"]),
   add: addOutput(["button", "card", "input", "label"], "vue"),
   main: `import { createApp } from "vue";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -306,6 +303,8 @@ ${chooseBody(2)}
   </div>
 </template>`,
   nuxtConfig: `export default defineNuxtConfig({
+  // Each component's index.ts would otherwise register under the same name as its .vue file.
+  components: [{ path: "~/components", ignore: ["ui/**/index.ts"] }],
   css: [
     "bootstrap/dist/css/bootstrap.min.css",
     "~/assets/css/tokens.css",
@@ -321,13 +320,7 @@ ${chooseBody(2)}
 // --- Angular ----------------------------------------------------------------
 
 export const angular = {
-  init: initOutput("Angular (application builder)", "src/styles", 'the "styles" array in angular.json', [
-    `"node_modules/bootstrap/dist/css/bootstrap.min.css",`,
-    `"src/styles/tokens.css",`,
-    `"src/styles/bridge.css",`,
-    `"src/styles/components/index.css",`,
-    `"src/styles.css"`,
-  ]).replace("✔ Created lib/utils.ts\n", ""),
+  init: initOutput("Angular", "src/styles", null, ["✔ Updated angular.json (styles)", "✔ Updated src/app/app.ts"]),
   add: addOutput(["button", "card", "input", "label"], "angular"),
   styles: `"styles": [
   "node_modules/bootstrap/dist/css/bootstrap.min.css",
