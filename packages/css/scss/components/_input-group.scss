@@ -38,8 +38,8 @@
 
     // Everything inside is borderless; the group is the box.
     > * {
-      margin: 0 !important; // stylelint-disable-line declaration-no-important
-      border-radius: 0 !important; // stylelint-disable-line declaration-no-important
+      margin: 0;
+      border-radius: 0;
     }
 
     > .form-control {
