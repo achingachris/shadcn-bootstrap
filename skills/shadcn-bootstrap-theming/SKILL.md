@@ -37,7 +37,7 @@ So you change tokens, never `--bs-*` values one by one. All three are in the bun
 | A color Bootstrap uses but shadcn lacks | Map new tokens onto `--bs-<color>-*` (Step 5) |
 | Different theme in one region | `[data-sb-theme]` (Step 6) |
 
-If you copied `tokens.css` into your project (the planned `init` will do this), edit that file directly instead of overriding.
+If `tokens.css` is in your project (`npx shadcn-bootstrap init` copies it; `init --base slate` writes a base color other than zinc), edit that file directly instead of overriding.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: shadcn-bootstrap-vue
-description: Set up shadcn-bootstrap in a Vue 3 app built with Vite or in Nuxt. Covers installing Bootstrap 6 and shadcn-bootstrap, importing the CSS in order, loading Bootstrap's JavaScript (a client-only plugin in Nuxt), copying single-file components into src/components/ui/<name>/, using them like shadcn-vue with v-model and as, and a dark mode toggle. Use when adding shadcn-bootstrap or Bootstrap 6 to a Vue, Vite or Nuxt project, using <Button variant="outline"> or <Switch v-model> on Bootstrap 6, wiring Bootstrap's JS into Vue or Nuxt, or when data-bs-toggle does nothing in a Vue app.
+description: Set up shadcn-bootstrap in a Vue 3 app built with Vite or in Nuxt. Covers npx shadcn-bootstrap init and add (0.0.8+), installing Bootstrap 6 and shadcn-bootstrap by hand, importing the CSS in order, loading Bootstrap's JavaScript (a client-only plugin in Nuxt), copying single-file components into src/components/ui/<name>/, using them like shadcn-vue with v-model and as, and a dark mode toggle. Use when adding shadcn-bootstrap or Bootstrap 6 to a Vue, Vite or Nuxt project, using <Button variant="outline"> or <Switch v-model> on Bootstrap 6, wiring Bootstrap's JS into Vue or Nuxt, or when data-bs-toggle does nothing in a Vue app.
 guide: /docs/frameworks/vue/
 ---
 
@@ -30,6 +30,14 @@ Skip the first command in an existing app (choose TypeScript when asked).
 ```sh
 npm create vue@latest my-app
 cd my-app
+npx shadcn-bootstrap init -y
+```
+
+`init` (shadcn-bootstrap 0.0.8+) does Step 3 for you: it writes `components.json`, copies `tokens.css`, `bridge.css` and an empty `components/index.css` into `src/styles/`, writes `src/lib/utils.ts`, installs Bootstrap, and adds the CSS imports and `import "bootstrap";` to `src/main.ts`. In Nuxt it does Step 7 instead: the CSS goes to `assets/css/` (under `app/` in Nuxt 4), the files are added to `css` in `nuxt.config.ts`, and it creates `plugins/bootstrap.client.ts`. It's idempotent; `--base slate` picks another base color, `--no-install` prints the install command instead of running it. Where the by-hand steps below load the bundle (`shadcn-bootstrap`), `init` loads its own copies instead: `tokens.css`, `bridge.css` and `components/index.css`, which `add` fills with each component's CSS. Then check Step 2 and go to Step 4.
+
+Without the CLI, install both packages and do Step 3 (Nuxt: Step 7) by hand:
+
+```sh
 npm install --save-exact bootstrap@6.0.0-alpha.2 shadcn-bootstrap
 ```
 
@@ -77,13 +85,19 @@ createApp(App).mount("#app");
 
 Bootstrap's JavaScript handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes work in everything Vue renders later. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow, password strength, scrollspy) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Nav Overflow, Password Strength, Scrollspy, Carousel, Calendar) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders. Remove the template's `./assets/main.css` import if its colors fight the tokens.
 
-`import "shadcn-bootstrap"` is the bundle (tokens, bridge, and the CSS of every component in the version you installed). To own the CSS instead, copy `node_modules/shadcn-bootstrap/dist/css/tokens.css` and `bridge.css` to `src/styles/`, component CSS from `dist/registry/<name>/<name>.css` to `src/styles/components/` (with an `index.css` that `@import`s them), and import `./styles/tokens.css`, `./styles/bridge.css`, `./styles/components/index.css` in that order. That is what the planned `npx shadcn-bootstrap init` will set up.
+`import "shadcn-bootstrap"` is the bundle (tokens, bridge, and the CSS of every component in the version you installed). To own the CSS instead, copy `node_modules/shadcn-bootstrap/dist/css/tokens.css` and `bridge.css` to `src/styles/`, component CSS from `dist/registry/<name>/<name>.css` to `src/styles/components/` (with an `index.css` that `@import`s them), and import `./styles/tokens.css`, `./styles/bridge.css`, `./styles/components/index.css` in that order. That is what `npx shadcn-bootstrap init` sets up.
 
 ---
 
 ## Step 4: Add components
 
-The CLI (`npx shadcn-bootstrap add button card input label`) is planned, not available yet. Copy by hand meanwhile. Each Vue component is a folder with its `.vue` files and an `index.ts` that exports them:
+```sh
+npx shadcn-bootstrap add button card input label
+```
+
+`add` copies each component and its `registryDependencies` into `src/components/ui/<name>/` (`components/ui/<name>/` under Nuxt's source directory), their CSS into the styles folder (imported from its `components/index.css`), and won't overwrite a file you edited unless you pass `--overwrite`. `npx shadcn-bootstrap diff` lists your changes against the registry.
+
+Without the CLI, copy by hand. Each Vue component is a folder with its `.vue` files and an `index.ts` that exports them:
 
 ```sh
 mkdir -p src/components/ui src/lib
@@ -196,11 +210,14 @@ To restore the choice without a flash, add an inline script to `index.html`'s `<
 
 ## Step 7 (Nuxt only): Register CSS and a client plugin
 
-`nuxt.config.ts`, Bootstrap first:
+`npx shadcn-bootstrap init` writes this step for you, with your own copies of the CSS. By hand, `nuxt.config.ts`, Bootstrap first:
 
 ```ts
 export default defineNuxtConfig({
   css: ["bootstrap/dist/css/bootstrap.min.css", "shadcn-bootstrap"],
+  // Nuxt also auto-imports .ts files: without this, each component's index.ts registers
+  // under the same name as its .vue file (UiButton) and Nuxt warns about duplicates.
+  components: [{ path: "~/components", ignore: ["ui/**/index.ts"] }],
 });
 ```
 

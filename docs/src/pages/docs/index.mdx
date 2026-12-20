@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/DocsLayout.astro
 title: Introduction
-description: The shadcn/ui look and "own your code" workflow for Bootstrap 6. Unofficial community port.
+description: The shadcn/ui look and "own your code" workflow for Bootstrap 6.
 ---
 import Example from "../../components/Example.astro";
 import { catalog, isReleased } from "../../lib/catalog";
@@ -13,11 +13,9 @@ export const builtCount = catalog.components.filter((c) => c.status === "built")
 export const releasedCount = catalog.components.filter((c) => isReleased(c, VERSION)).length;
 export const releasedBlocks = blocks.filter((b) => isReleased({ status: "built", release: b.release }, VERSION)).length;
 
-shadcn-bootstrap gives Bootstrap 6 projects the [shadcn/ui](https://ui.shadcn.com) look. Bootstrap stays stock, loaded from its CDN or npm. shadcn-bootstrap adds CSS on top, and a CLI (planned) will copy that CSS into your project so you can edit it.
+shadcn-bootstrap gives Bootstrap 6 projects the [shadcn/ui](https://ui.shadcn.com) look. Bootstrap stays stock, loaded from its CDN or npm. shadcn-bootstrap adds CSS on top, and its [CLI](/docs/cli/) copies that CSS into your project so you can edit it.
 
-It's built for **React, Next.js, Vue and Angular**. Like shadcn/ui, you get components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that you copy into your project (by hand today, with the CLI once it ships), so you own and edit them. Underneath, each component renders Bootstrap 6 classes, so plain HTML projects can use the same CSS with Bootstrap markup.
-
-> **Unofficial community port.** shadcn-bootstrap is not affiliated with or endorsed by shadcn. shadcn/ui is MIT licensed; its notice ships in this project's LICENSE.
+It's built for **React, Next.js, Vue and Angular**. Like shadcn/ui, you get components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that the CLI (`npx shadcn-bootstrap add button`) copies into your project, so you own and edit them. Underneath, each component renders Bootstrap 6 classes, so plain HTML projects can use the same CSS with Bootstrap markup.
 
 ## Same markup, different look
 
@@ -34,7 +32,7 @@ export const sample = `<div class="d-flex flex-wrap gap-2 align-items-center">
 <Example code={sample} base="none" title="Stock Bootstrap 6" minHeight="8rem" />
 <Example code={sample} title="With shadcn-bootstrap" minHeight="8rem" frameworks />
 
-Component examples on this site have four tabs. **React / Next.js**, **Vue** and **Angular** show shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that you copy into your project (by hand today, with the CLI once it ships). **HTML** shows the plain Bootstrap markup for projects without a framework. Your choice applies to every example.
+Component examples on this site have four tabs. **React / Next.js**, **Vue** and **Angular** show shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that the CLI copies into your project. **HTML** shows the plain Bootstrap markup for projects without a framework. Your choice applies to every example.
 
 ## How it works
 

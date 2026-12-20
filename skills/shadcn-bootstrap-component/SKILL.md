@@ -126,7 +126,7 @@ Keep them thin: map props to Bootstrap classes, add `data-slot`, wire ids and `d
 - `widget.css` has no file in the folder: the build compiles it from `_widget.scss`.
 - Set `bootstrap.js: true` whenever the markup relies on a Bootstrap plugin (`data-bs-toggle`, `data-bs-slide`, `data-bs-type`…).
 - `registry/<name>/<name>.example.html` holds plain Bootstrap markup in sections headed `<!-- example: Title -->`. The first section is also the CSS preview on the docs page. Cover default, every variant and size, disabled and invalid states, and an RTL-sensitive layout where relevant.
-- In `registry/catalog.json`, keep `status` as `"built"` and set `release` to the version that will first publish the change (the next minor before 1.0, for example `0.1.0` while the package is still `0.0.x`). A new Bootstrap 6 component shadcn/ui doesn't have gets `origin: "bootstrap"`; a page section gets `section: "blocks"` and is linked with `componentHref()`. The build fails when a manifest exists for a component that isn't `built`, or the reverse.
+- In `registry/catalog.json`, keep `status` as `"built"` and set `release` to the version that will first publish the change (the next patch before 1.0, for example `0.0.9` after `0.0.8`). A new Bootstrap 6 component shadcn/ui doesn't have gets `origin: "bootstrap"`; a page section gets `section: "blocks"` and is linked with `componentHref()`. The build fails when a manifest exists for a component that isn't `built`, or the reverse.
 - If the manifest has `variants`, teach `variantHtml` in `docs/src/pages/docs/components/[slug].astro` how to render one, or the variants table shows empty outputs.
 
 ---

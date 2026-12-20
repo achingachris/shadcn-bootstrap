@@ -1,6 +1,6 @@
 ---
 name: shadcn-bootstrap-react
-description: Set up shadcn-bootstrap in a React app built with Vite. Covers installing Bootstrap 6 and shadcn-bootstrap from npm, the @/ path alias, importing the CSS in order in src/main.tsx, loading Bootstrap's JavaScript, copying components into src/components/ui/, using them like shadcn/ui, and a dark mode toggle. Use when adding shadcn-bootstrap to a React or Vite project, using <Button variant="outline"> or <Card> on Bootstrap 6 in React, wiring Bootstrap's JS into a React SPA, or when React components render unstyled or data-bs-toggle does nothing. For server rendering use the Next.js skill.
+description: Set up shadcn-bootstrap in a React app built with Vite. Covers npx shadcn-bootstrap init and add (0.0.8+), installing Bootstrap 6 and shadcn-bootstrap from npm by hand, the @/ path alias, importing the CSS in order in src/main.tsx, loading Bootstrap's JavaScript, copying components into src/components/ui/, using them like shadcn/ui, and a dark mode toggle. Use when adding shadcn-bootstrap to a React or Vite project, using <Button variant="outline"> or <Card> on Bootstrap 6 in React, wiring Bootstrap's JS into a React SPA, or when React components render unstyled or data-bs-toggle does nothing. For server rendering use the Next.js skill.
 guide: /docs/frameworks/react/
 ---
 
@@ -29,6 +29,14 @@ Skip the first command in an existing app.
 ```sh
 npm create vite@latest my-app -- --template react-ts
 cd my-app
+npx shadcn-bootstrap init -y
+```
+
+`init` (shadcn-bootstrap 0.0.8+) does Step 3 for you: it writes `components.json`, copies `tokens.css`, `bridge.css` and an empty `components/index.css` into `src/styles/`, writes `src/lib/utils.ts`, installs Bootstrap, and adds the CSS imports and `import "bootstrap";` to `src/main.tsx`, above the template's own CSS import. It's idempotent; `--base slate` picks another base color, `--no-install` prints the install command instead of running it. Where the by-hand steps below load the bundle (`shadcn-bootstrap`), `init` loads its own copies instead: `tokens.css`, `bridge.css` and `components/index.css`, which `add` fills with each component's CSS. Then do Step 2 and go to Step 4.
+
+Without the CLI, install both packages and do Steps 2 and 3 by hand:
+
+```sh
 npm install --save-exact bootstrap@6.0.0-alpha.2 shadcn-bootstrap
 ```
 
@@ -38,7 +46,7 @@ Both packages are pre-1.0, so keep exact versions. Bootstrap's peer dependencies
 
 ## Step 2: Add the `@/` alias
 
-The components import `cn` from `@/lib/utils` and each other from `@/components/ui/<name>`. Point `@` at `src`:
+The components import `cn` from `@/lib/utils` and each other from `@/components/ui/<name>`. Point `@` at `src`. (Without the alias, `npx shadcn-bootstrap add` rewrites those imports to relative paths in the files it copies; add the alias before `add` to keep `@/`.)
 
 `vite.config.ts`:
 
@@ -96,13 +104,19 @@ import "./styles/bridge.css";
 import "./styles/components/index.css"; // @import "./button.css"; and so on
 ```
 
-That is the layout the planned `npx shadcn-bootstrap init` will write. Remove the Vite template's `index.css` import if its styles fight the tokens.
+That is the layout `npx shadcn-bootstrap init` writes. Remove the Vite template's `index.css` import if its styles fight the tokens.
 
 ---
 
 ## Step 4: Add components
 
-The CLI (`npx shadcn-bootstrap add button card input label`) is planned, not available yet. Until it ships, copy by hand from the package:
+```sh
+npx shadcn-bootstrap add button card input label
+```
+
+`add` copies each component and its `registryDependencies` into `src/components/ui/`, their CSS into `src/styles/components/` (imported from `src/styles/components/index.css`), and won't overwrite a file you edited unless you pass `--overwrite`. `npx shadcn-bootstrap diff` lists your changes against the registry.
+
+Without the CLI, copy by hand from the package:
 
 ```sh
 mkdir -p src/components/ui src/lib

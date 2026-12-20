@@ -29,8 +29,22 @@ const bootstrapPkg = JSON.parse(readFileSync(join(bootstrapDir, "package.json"),
  * npm and CDN reference in the docs follows it without hand edits.
  */
 export const VERSION: string = pkg.version;
-/** The release the CLI is planned for. Pages with `planned` terminals use it. */
-export const CLI_VERSION = "0.1.0";
+/** The release the CLI ships in. */
+export const CLI_VERSION = "0.0.8";
+
+const versionParts = (v: string) => v.split("-")[0].split(".").map(Number);
+function atLeast(version: string, min: string): boolean {
+  const a = versionParts(version);
+  const b = versionParts(min);
+  for (let i = 0; i < 3; i++) if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) > (b[i] ?? 0);
+  return true;
+}
+
+/**
+ * Whether the published package has the CLI. Until it does, `<Terminal planned>` shows a
+ * "planned" badge; from CLI_VERSION on, the badge goes away with no edits.
+ */
+export const CLI_RELEASED = atLeast(VERSION, CLI_VERSION);
 
 function sri(file: string) {
   return `sha384-${createHash("sha384").update(readFileSync(file)).digest("base64")}`;

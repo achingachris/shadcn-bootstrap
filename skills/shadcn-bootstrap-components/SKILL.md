@@ -1,6 +1,6 @@
 ---
 name: shadcn-bootstrap-components
-description: Add shadcn-bootstrap components to an app and use them in React, Next.js, Vue or Angular. Covers checking a component's catalog release against the installed package (every catalog component is built; only those at or below your version ship on npm), copying files and registryDependencies from node_modules/shadcn-bootstrap/dist/registry until the planned CLI does it, how props map to Bootstrap 6 classes, behavior through Bootstrap's data-bs-* JavaScript loaded on the client, ComboboxControl for multiple values (Bootstrap 6 Alpha 2), and per-framework usage (React asChild, Vue as and v-model, Angular sb-prefixed directives and elements). Use when adding a component such as Button, Dialog, Select, Combobox, Tabs or Dropdown Menu, copying components by hand, a component renders unstyled or does nothing when clicked, opening a dialog from code, or asking what props or variants a component has.
+description: Add shadcn-bootstrap components to an app and use them in React, Next.js, Vue or Angular. Covers checking a component's catalog release against the installed package (every catalog component is built; only those at or below your version ship on npm), adding them with npx shadcn-bootstrap add (0.0.8+) or copying files and registryDependencies from node_modules/shadcn-bootstrap/dist/registry by hand, how props map to Bootstrap 6 classes, behavior through Bootstrap's data-bs-* JavaScript loaded on the client, ComboboxControl for multiple values (Bootstrap 6 Alpha 2), and per-framework usage (React asChild, Vue as and v-model, Angular sb-prefixed directives and elements). Use when adding a component such as Button, Dialog, Select, Combobox, Tabs or Dropdown Menu, copying components by hand, a component renders unstyled or does nothing when clicked, opening a dialog from code, or asking what props or variants a component has.
 guide: /docs/components/
 ---
 
@@ -12,6 +12,7 @@ Set up the framework first (`shadcn-bootstrap-react`, `-next`, `-vue`, `-angular
 
 ## Workflow
 
+- [ ] Fast path: `npx shadcn-bootstrap add <name>` (does Steps 1 to 4)
 - [ ] Step 1: Check the component is in your installed version
 - [ ] Step 2: Resolve its dependencies
 - [ ] Step 3: Copy the files
@@ -24,7 +25,16 @@ Set up the framework first (`shadcn-bootstrap-react`, `-next`, `-vue`, `-angular
 
 ## Step 1: Check the component is in your installed version
 
-The planned CLI (`npx shadcn-bootstrap add <name>`) will do Steps 1 to 3 for you; it is not available yet. Until then, everything is in the npm package:
+From shadcn-bootstrap 0.0.8 the CLI does Steps 1 to 4 for you. Run `init` once per project (it writes `components.json`, the tokens, the bridge and `lib/utils.ts`, installs Bootstrap and adds the imports to the entry file), then `add`:
+
+```sh
+npx shadcn-bootstrap init -y
+npx shadcn-bootstrap add alert-dialog
+```
+
+`add` resolves `registryDependencies`, copies the sources for the framework in `components.json` plus each CSS file, imports the CSS from `<styles>/components/index.css`, and records a hash per file. It refuses to overwrite a file you edited unless you pass `--overwrite`; `npx shadcn-bootstrap diff <name>` shows your changes against the registry. Then go to Step 5.
+
+Copying by hand instead (no CLI, or an older package), everything is in the npm package:
 
 ```sh
 ls node_modules/shadcn-bootstrap/dist/registry
@@ -58,7 +68,7 @@ node -p 'require("./node_modules/shadcn-bootstrap/dist/registry/alert-dialog/ale
 
 ## Step 3: Copy the files
 
-Copy every file of your framework's type from the manifest's `files`, for the component and each dependency. Paths match what the planned CLI will write:
+Copy every file of your framework's type from the manifest's `files`, for the component and each dependency. Paths match what the CLI writes:
 
 | Framework | Source in `dist/registry/<name>/` | Destination |
 | --- | --- | --- |
