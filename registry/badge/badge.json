@@ -33,6 +33,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/badge.ts",
       "type": "angular"
     }

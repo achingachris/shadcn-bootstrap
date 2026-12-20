@@ -35,6 +35,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/aspect-ratio.ts",
       "type": "angular"
     }

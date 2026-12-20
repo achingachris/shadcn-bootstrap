@@ -1,7 +1,3 @@
-import type { InjectionKey, Ref } from "vue";
-
-export const dropdownMenuRadioGroupKey: InjectionKey<{ model: Ref<string | undefined> }> = Symbol("dropdown-menu-radio-group");
-
 export { default as DropdownMenu } from "./DropdownMenu.vue";
 export { default as DropdownMenuPortal } from "./DropdownMenuPortal.vue";
 export { default as DropdownMenuTrigger } from "./DropdownMenuTrigger.vue";
@@ -17,3 +13,5 @@ export { default as DropdownMenuSeparator } from "./DropdownMenuSeparator.vue";
 export { default as DropdownMenuSub } from "./DropdownMenuSub.vue";
 export { default as DropdownMenuSubTrigger } from "./DropdownMenuSubTrigger.vue";
 export { default as DropdownMenuSubContent } from "./DropdownMenuSubContent.vue";
+
+export * from "./utils";

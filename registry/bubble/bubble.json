@@ -53,6 +53,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/bubble.ts",
       "type": "angular"
     }

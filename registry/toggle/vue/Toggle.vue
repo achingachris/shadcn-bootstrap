@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { toggleVariants, type ToggleSize, type ToggleVariant } from ".";
+import { toggleVariants, type ToggleSize, type ToggleVariant } from "./utils";
 
 // v-model:pressed for a controlled toggle, or default-pressed for an uncontrolled one.
 const props = withDefaults(defineProps<{ variant?: ToggleVariant; size?: ToggleSize; defaultPressed?: boolean }>(), {

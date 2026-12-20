@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, provide, ref, toRef, useId } from "vue";
-import { idPart, tabsKey } from ".";
+import { idPart, tabsKey } from "./utils";
 
 // Bootstrap's tab plugin switches panes on click; each TabsTrigger creates its Tab instance on
 // mount, which binds the arrow, Home and End keys. v-model follows it.

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { attachmentVariants, type AttachmentOrientation, type AttachmentSize, type AttachmentState } from ".";
+import { attachmentVariants, type AttachmentOrientation, type AttachmentSize, type AttachmentState } from "./utils";
 
 const props = withDefaults(
   defineProps<{ state?: AttachmentState; size?: AttachmentSize; orientation?: AttachmentOrientation }>(),

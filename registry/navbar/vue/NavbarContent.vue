@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useNavbar } from ".";
+import { useNavbar } from "./utils";
 
 // The links and anything else that moves into the drawer on small widths. `side`: the side the
 // drawer opens from (logical, so "left" flips under dir="rtl"). `heading`: the drawer's title

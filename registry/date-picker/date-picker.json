@@ -39,6 +39,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/date-picker.ts",
       "type": "angular"
     }

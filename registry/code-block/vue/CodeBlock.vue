@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CodeBlockSize, CodeBlockVariant } from ".";
+import type { CodeBlockSize, CodeBlockVariant } from "./utils";
 
 const props = withDefaults(defineProps<{ variant?: CodeBlockVariant; size?: CodeBlockSize }>(), {
   variant: "default",

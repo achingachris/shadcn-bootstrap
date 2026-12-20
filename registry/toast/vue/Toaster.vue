@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, shallowRef } from "vue";
-import { followModal, type ToasterPosition } from ".";
+import { followModal, type ToasterPosition } from "./utils";
 
 // Sonner's look on Bootstrap's .toast-container. Bootstrap's JS hides a toast from
 // data-bs-dismiss="toast" and shows one with Toast.getOrCreateInstance(element).show().

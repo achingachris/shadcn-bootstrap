@@ -1,8 +1,3 @@
-import type { InjectionKey, Ref } from "vue";
-
-// AlertDialog provides the id that links trigger, content, title and description.
-export const alertDialogKey: InjectionKey<{ id: Readonly<Ref<string>> }> = Symbol("alert-dialog");
-
 export { default as AlertDialog } from "./AlertDialog.vue";
 export { default as AlertDialogAction } from "./AlertDialogAction.vue";
 export { default as AlertDialogCancel } from "./AlertDialogCancel.vue";
@@ -13,3 +8,5 @@ export { default as AlertDialogHeader } from "./AlertDialogHeader.vue";
 export { default as AlertDialogMedia } from "./AlertDialogMedia.vue";
 export { default as AlertDialogTitle } from "./AlertDialogTitle.vue";
 export { default as AlertDialogTrigger } from "./AlertDialogTrigger.vue";
+
+export * from "./utils";

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CodeBlockLineVariant } from ".";
+import type { CodeBlockLineVariant } from "./utils";
 
 // An empty line holds a newline so copying a selection keeps blank lines.
 const props = withDefaults(defineProps<{ variant?: CodeBlockLineVariant }>(), { variant: "default" });

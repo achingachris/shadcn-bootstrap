@@ -8,10 +8,5 @@ export { default as ComboboxControl } from "./ComboboxControl.vue";
 export { default as ComboboxControlInput } from "./ComboboxControlInput.vue";
 export { default as ComboboxControlList } from "./ComboboxControlList.vue";
 export { default as ComboboxControlItem } from "./ComboboxControlItem.vue";
-export {
-  SelectValue as ComboboxValue,
-  SelectGroup as ComboboxGroup,
-  SelectLabel as ComboboxLabel,
-  SelectItem as ComboboxItem,
-  SelectSeparator as ComboboxSeparator,
-} from "@/components/ui/select";
+
+export * from "./utils";

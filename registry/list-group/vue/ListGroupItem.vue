@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, type Component } from "vue";
-import { listGroupItemVariants } from ".";
+import { listGroupItemVariants } from "./utils";
 
 // An <li>. `as` renders another element or component (e.g. "a", "button", "label" or RouterLink):
 // anything but an <li> or a <div> becomes an action (full width, hover and focus states).

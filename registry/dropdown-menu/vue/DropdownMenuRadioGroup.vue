@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { provide } from "vue";
-import { dropdownMenuRadioGroupKey } from ".";
+import { dropdownMenuRadioGroupKey } from "./utils";
 
 // v-model for a controlled group, or default-value for an uncontrolled one.
 // Renders no element: Bootstrap's keyboard navigation needs the items directly in the menu.

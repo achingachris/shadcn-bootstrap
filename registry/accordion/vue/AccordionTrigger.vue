@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from "vue";
-import { accordionItemKey } from ".";
+import { accordionItemKey } from "./utils";
 
 const item = inject(accordionItemKey, null);
 
