@@ -2661,497 +2661,497 @@
       "name": "chart-area-interactive",
       "title": "Area chart: interactive",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-area-default",
       "title": "Area chart: default",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-area-linear",
       "title": "Area chart: linear",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-area-step",
       "title": "Area chart: step",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-area-legend",
       "title": "Area chart: legend",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-area-stacked",
       "title": "Area chart: stacked",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-area-stacked-expand",
       "title": "Area chart: stacked expanded",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-area-icons",
       "title": "Area chart: icons",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-area-gradient",
       "title": "Area chart: gradient",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-area-axes",
       "title": "Area chart: axes",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-bar-interactive",
       "title": "Bar chart: interactive",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-bar-default",
       "title": "Bar chart: default",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-bar-horizontal",
       "title": "Bar chart: horizontal",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-bar-multiple",
       "title": "Bar chart: multiple",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-bar-stacked",
       "title": "Bar chart: stacked + legend",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-bar-label",
       "title": "Bar chart: label",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-bar-label-custom",
       "title": "Bar chart: custom label",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-bar-mixed",
       "title": "Bar chart: mixed",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-bar-active",
       "title": "Bar chart: active",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-bar-negative",
       "title": "Bar chart: negative",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-line-interactive",
       "title": "Line chart: interactive",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-line-default",
       "title": "Line chart: default",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-line-linear",
       "title": "Line chart: linear",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-line-step",
       "title": "Line chart: step",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-line-multiple",
       "title": "Line chart: multiple",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-line-dots",
       "title": "Line chart: dots",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-line-dots-custom",
       "title": "Line chart: custom dots",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-line-dots-colors",
       "title": "Line chart: dots colors",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-line-label",
       "title": "Line chart: label",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-line-label-custom",
       "title": "Line chart: custom label",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-pie-simple",
       "title": "Pie chart: simple",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-pie-separator-none",
       "title": "Pie chart: separator none",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-pie-label",
       "title": "Pie chart: label",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-pie-label-custom",
       "title": "Pie chart: custom label",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-pie-label-list",
       "title": "Pie chart: label list",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-pie-legend",
       "title": "Pie chart: legend",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-pie-donut",
       "title": "Pie chart: donut",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-pie-donut-active",
       "title": "Pie chart: donut active",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-pie-donut-text",
       "title": "Pie chart: donut with text",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-pie-stacked",
       "title": "Pie chart: stacked",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-pie-interactive",
       "title": "Pie chart: interactive",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radar-default",
       "title": "Radar chart: default",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radar-dots",
       "title": "Radar chart: dots",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radar-lines-only",
       "title": "Radar chart: lines only",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radar-label-custom",
       "title": "Radar chart: custom label",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radar-grid-custom",
       "title": "Radar chart: grid custom",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radar-grid-none",
       "title": "Radar chart: grid none",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radar-grid-circle",
       "title": "Radar chart: grid circle",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radar-grid-circle-no-lines",
       "title": "Radar chart: grid circle no lines",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radar-grid-circle-fill",
       "title": "Radar chart: grid circle filled",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radar-grid-fill",
       "title": "Radar chart: grid filled",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radar-multiple",
       "title": "Radar chart: multiple",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radar-legend",
       "title": "Radar chart: legend",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radar-icons",
       "title": "Radar chart: icons",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radar-radius",
       "title": "Radar chart: radius axis",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radial-simple",
       "title": "Radial chart: simple",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radial-label",
       "title": "Radial chart: label",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radial-grid",
       "title": "Radial chart: grid",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radial-text",
       "title": "Radial chart: text",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radial-shape",
       "title": "Radial chart: shape",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-radial-stacked",
       "title": "Radial chart: stacked",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-tooltip-default",
       "title": "Tooltip: default",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-tooltip-indicator-line",
       "title": "Tooltip: line indicator",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-tooltip-indicator-dashed",
       "title": "Tooltip: dashed indicator",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-tooltip-indicator-none",
       "title": "Tooltip: no indicator",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-tooltip-label-custom",
       "title": "Tooltip: custom label",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-tooltip-label-formatter",
       "title": "Tooltip: label formatter",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-tooltip-label-none",
       "title": "Tooltip: no label",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-tooltip-formatter",
       "title": "Tooltip: formatter",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-tooltip-icons",
       "title": "Tooltip: icons",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {
       "name": "chart-tooltip-advanced",
       "title": "Tooltip: advanced",
       "category": "charts",
-      "release": "0.0.8",
+      "release": "0.0.9",
       "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
     },
     {

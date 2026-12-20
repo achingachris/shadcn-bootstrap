@@ -16,7 +16,7 @@ Give Bootstrap 6 projects the shadcn/ui look and the shadcn "own your code" work
 
 **Shipped (0.0.5 on npm and jsDelivr):** tokens + bridge, all 66 of shadcn's components as CSS plus React, Vue and Angular components (0.0.4), the Bootstrap-only components and Footer (0.0.5), the first 27 React/Next.js blocks (dashboard, login, signup, sidebar; 0.0.5), the registry (`dist/registry`), a precompiled CSS bundle, per-framework setup guides, the docs site with a theme generator, a shadcn/ui migration guide and agent skills. Everything else in the catalog is built in the repository and ships in 0.0.6 (`release: "0.0.6"`): Image and the other 416 React/Next.js blocks.
 
-**Next (0.0.8):** the `init` / `add` / `diff` / `list` CLI with framework detection (#32), built; ships with the release. **v1.0 bar:** CLI, every component verified in real framework apps (#22) and the accessibility follow-ups (#27).
+**0.0.8** shipped the `init` / `add` / `diff` / `list` CLI with framework detection (#32). **Next (0.0.9):** chart blocks (#48), Vue and Angular versions of the nav, footer and auth blocks (#68, #69), and the fixes the framework example apps turned up (#22). **v1.0 bar:** CLI, every component verified in real framework apps (#22) and the accessibility follow-ups (#27).
 
 **Out of scope for v1:** components published as npm packages (they're copied, as in shadcn), Svelte/Solid components, forking or recompiling Bootstrap, Bootstrap 5 and earlier, chart libraries (charts are CSS only), server-framework templates (Django, Jinja and others).
 
@@ -149,8 +149,8 @@ Releases are automated with release-please (see AGENTS.md, "Git and releases"). 
 - [ ] Visual tests and a smoke test of `npx shadcn-bootstrap@<v> list` before publishing (the second needs the CLI)
 - [ ] Purge jsDelivr `@latest` after release (manual; not automated)
 - [ ] SRI hashes for shadcn-bootstrap's own CDN files in release notes
-- [ ] v0.0.6: Image and the remaining blocks (their catalog `release`; forced with `Release-As: 0.0.6` in #71)
-- [ ] v0.0.8: CLI
+- [x] v0.0.6: Image and the remaining blocks (their catalog `release`; forced with `Release-As: 0.0.6` in #71)
+- [x] v0.0.8: CLI
 
 ### Phase 7: Docs + launch
 - [x] Astro site: landing, introduction, installation, theming, dark mode, CLI, components index (all 77), component pages, theme generator, charts, changelog, migration guide, AI page with agent skills (`/docs/ai/`), a header jump-to search

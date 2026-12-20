@@ -16,7 +16,7 @@ Give Bootstrap 6 projects the shadcn/ui look and the shadcn "own your code" work
 
 **Shipped (0.0.5 on npm and jsDelivr):** tokens + bridge, all 66 of shadcn's components as CSS plus React, Vue and Angular components (0.0.4), the Bootstrap-only components and Footer (0.0.5), the first 27 React/Next.js blocks (dashboard, login, signup, sidebar; 0.0.5), the registry (`dist/registry`), a precompiled CSS bundle, per-framework setup guides, the docs site with a theme generator, a shadcn/ui migration guide and agent skills. Everything else in the catalog is built in the repository and ships in 0.0.6 (`release: "0.0.6"`): Image and the other 416 React/Next.js blocks.
 
-**Next (0.0.8):** the `init` / `add` / `diff` / `list` CLI with framework detection (#32), built; ships with the release. **v1.0 bar:** CLI, every component verified in real framework apps (#22) and the accessibility follow-ups (#27).
+**0.0.8** shipped the `init` / `add` / `diff` / `list` CLI with framework detection (#32). **Next (0.0.9):** chart blocks (#48), Vue and Angular versions of the nav, footer and auth blocks (#68, #69), and the fixes the framework example apps turned up (#22). **v1.0 bar:** CLI, every component verified in real framework apps (#22) and the accessibility follow-ups (#27).
 
 **Out of scope for v1:** components published as npm packages (they're copied, as in shadcn), Svelte/Solid components, forking or recompiling Bootstrap, Bootstrap 5 and earlier, chart libraries (charts are CSS only), server-framework templates (Django, Jinja and others).
 
@@ -149,8 +149,8 @@ Releases are automated with release-please (see AGENTS.md, "Git and releases"). 
 - [ ] Visual tests and a smoke test of `npx shadcn-bootstrap@<v> list` before publishing (the second needs the CLI)
 - [ ] Purge jsDelivr `@latest` after release (manual; not automated)
 - [ ] SRI hashes for shadcn-bootstrap's own CDN files in release notes
-- [ ] v0.0.6: Image and the remaining blocks (their catalog `release`; forced with `Release-As: 0.0.6` in #71)
-- [ ] v0.0.8: CLI
+- [x] v0.0.6: Image and the remaining blocks (their catalog `release`; forced with `Release-As: 0.0.6` in #71)
+- [x] v0.0.8: CLI
 
 ### Phase 7: Docs + launch
 - [x] Astro site: landing, introduction, installation, theming, dark mode, CLI, components index (all 77), component pages, theme generator, charts, changelog, migration guide, AI page with agent skills (`/docs/ai/`), a header jump-to search
@@ -525,77 +525,77 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 | chart-21 | charts | Heatmap of activity by weekday and hour | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | chart-22 | charts | Contribution graph for a year of daily activity | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | chart-23 | charts | Choropleth tile map with a value scale | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
-| chart-area-interactive | charts | Area chart: interactive | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-area-default | charts | Area chart: default | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-area-linear | charts | Area chart: linear | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-area-step | charts | Area chart: step | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-area-legend | charts | Area chart: legend | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-area-stacked | charts | Area chart: stacked | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-area-stacked-expand | charts | Area chart: stacked expanded | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-area-icons | charts | Area chart: icons | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-area-gradient | charts | Area chart: gradient | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-area-axes | charts | Area chart: axes | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-bar-interactive | charts | Bar chart: interactive | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-bar-default | charts | Bar chart: default | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-bar-horizontal | charts | Bar chart: horizontal | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-bar-multiple | charts | Bar chart: multiple | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-bar-stacked | charts | Bar chart: stacked + legend | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-bar-label | charts | Bar chart: label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-bar-label-custom | charts | Bar chart: custom label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-bar-mixed | charts | Bar chart: mixed | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-bar-active | charts | Bar chart: active | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-bar-negative | charts | Bar chart: negative | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-line-interactive | charts | Line chart: interactive | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-line-default | charts | Line chart: default | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-line-linear | charts | Line chart: linear | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-line-step | charts | Line chart: step | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-line-multiple | charts | Line chart: multiple | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-line-dots | charts | Line chart: dots | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-line-dots-custom | charts | Line chart: custom dots | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-line-dots-colors | charts | Line chart: dots colors | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-line-label | charts | Line chart: label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-line-label-custom | charts | Line chart: custom label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-pie-simple | charts | Pie chart: simple | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-pie-separator-none | charts | Pie chart: separator none | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-pie-label | charts | Pie chart: label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-pie-label-custom | charts | Pie chart: custom label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-pie-label-list | charts | Pie chart: label list | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-pie-legend | charts | Pie chart: legend | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-pie-donut | charts | Pie chart: donut | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-pie-donut-active | charts | Pie chart: donut active | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-pie-donut-text | charts | Pie chart: donut with text | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-pie-stacked | charts | Pie chart: stacked | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-pie-interactive | charts | Pie chart: interactive | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radar-default | charts | Radar chart: default | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radar-dots | charts | Radar chart: dots | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radar-lines-only | charts | Radar chart: lines only | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radar-label-custom | charts | Radar chart: custom label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radar-grid-custom | charts | Radar chart: grid custom | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radar-grid-none | charts | Radar chart: grid none | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radar-grid-circle | charts | Radar chart: grid circle | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radar-grid-circle-no-lines | charts | Radar chart: grid circle no lines | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radar-grid-circle-fill | charts | Radar chart: grid circle filled | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radar-grid-fill | charts | Radar chart: grid filled | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radar-multiple | charts | Radar chart: multiple | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radar-legend | charts | Radar chart: legend | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radar-icons | charts | Radar chart: icons | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radar-radius | charts | Radar chart: radius axis | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radial-simple | charts | Radial chart: simple | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radial-label | charts | Radial chart: label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radial-grid | charts | Radial chart: grid | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radial-text | charts | Radial chart: text | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radial-shape | charts | Radial chart: shape | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-radial-stacked | charts | Radial chart: stacked | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-tooltip-default | charts | Tooltip: default | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-tooltip-indicator-line | charts | Tooltip: line indicator | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-tooltip-indicator-dashed | charts | Tooltip: dashed indicator | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-tooltip-indicator-none | charts | Tooltip: no indicator | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-tooltip-label-custom | charts | Tooltip: custom label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-tooltip-label-formatter | charts | Tooltip: label formatter | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-tooltip-label-none | charts | Tooltip: no label | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-tooltip-formatter | charts | Tooltip: formatter | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-tooltip-icons | charts | Tooltip: icons | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
-| chart-tooltip-advanced | charts | Tooltip: advanced | ✅ | ⬜ | ⬜ | ✅ | 0.0.8 |
+| chart-area-interactive | charts | Area chart: interactive | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-area-default | charts | Area chart: default | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-area-linear | charts | Area chart: linear | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-area-step | charts | Area chart: step | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-area-legend | charts | Area chart: legend | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-area-stacked | charts | Area chart: stacked | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-area-stacked-expand | charts | Area chart: stacked expanded | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-area-icons | charts | Area chart: icons | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-area-gradient | charts | Area chart: gradient | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-area-axes | charts | Area chart: axes | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-bar-interactive | charts | Bar chart: interactive | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-bar-default | charts | Bar chart: default | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-bar-horizontal | charts | Bar chart: horizontal | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-bar-multiple | charts | Bar chart: multiple | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-bar-stacked | charts | Bar chart: stacked + legend | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-bar-label | charts | Bar chart: label | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-bar-label-custom | charts | Bar chart: custom label | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-bar-mixed | charts | Bar chart: mixed | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-bar-active | charts | Bar chart: active | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-bar-negative | charts | Bar chart: negative | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-line-interactive | charts | Line chart: interactive | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-line-default | charts | Line chart: default | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-line-linear | charts | Line chart: linear | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-line-step | charts | Line chart: step | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-line-multiple | charts | Line chart: multiple | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-line-dots | charts | Line chart: dots | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-line-dots-custom | charts | Line chart: custom dots | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-line-dots-colors | charts | Line chart: dots colors | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-line-label | charts | Line chart: label | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-line-label-custom | charts | Line chart: custom label | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-pie-simple | charts | Pie chart: simple | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-pie-separator-none | charts | Pie chart: separator none | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-pie-label | charts | Pie chart: label | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-pie-label-custom | charts | Pie chart: custom label | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-pie-label-list | charts | Pie chart: label list | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-pie-legend | charts | Pie chart: legend | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-pie-donut | charts | Pie chart: donut | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-pie-donut-active | charts | Pie chart: donut active | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-pie-donut-text | charts | Pie chart: donut with text | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-pie-stacked | charts | Pie chart: stacked | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-pie-interactive | charts | Pie chart: interactive | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radar-default | charts | Radar chart: default | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radar-dots | charts | Radar chart: dots | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radar-lines-only | charts | Radar chart: lines only | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radar-label-custom | charts | Radar chart: custom label | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radar-grid-custom | charts | Radar chart: grid custom | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radar-grid-none | charts | Radar chart: grid none | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radar-grid-circle | charts | Radar chart: grid circle | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radar-grid-circle-no-lines | charts | Radar chart: grid circle no lines | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radar-grid-circle-fill | charts | Radar chart: grid circle filled | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radar-grid-fill | charts | Radar chart: grid filled | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radar-multiple | charts | Radar chart: multiple | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radar-legend | charts | Radar chart: legend | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radar-icons | charts | Radar chart: icons | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radar-radius | charts | Radar chart: radius axis | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radial-simple | charts | Radial chart: simple | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radial-label | charts | Radial chart: label | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radial-grid | charts | Radial chart: grid | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radial-text | charts | Radial chart: text | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radial-shape | charts | Radial chart: shape | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-radial-stacked | charts | Radial chart: stacked | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-tooltip-default | charts | Tooltip: default | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-tooltip-indicator-line | charts | Tooltip: line indicator | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-tooltip-indicator-dashed | charts | Tooltip: dashed indicator | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-tooltip-indicator-none | charts | Tooltip: no indicator | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-tooltip-label-custom | charts | Tooltip: custom label | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-tooltip-label-formatter | charts | Tooltip: label formatter | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-tooltip-label-none | charts | Tooltip: no label | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-tooltip-formatter | charts | Tooltip: formatter | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-tooltip-icons | charts | Tooltip: icons | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
+| chart-tooltip-advanced | charts | Tooltip: advanced | ✅ | ⬜ | ⬜ | ✅ | 0.0.9 |
 | form-01 | forms | Password change form with strength meter and requirements | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | form-02 | forms | Address form with country-aware fields and saved addresses | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
 | form-03 | forms | Payment card form with a live card preview | ✅ | ⬜ | ⬜ | ✅ | 0.0.6 |
