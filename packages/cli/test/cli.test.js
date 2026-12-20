@@ -401,11 +401,12 @@ describe("diff", () => {
 });
 
 describe("list", () => {
-  it("sums up the blocks a Vue project can't use in one line", () => {
+  it("lists the blocks a Vue project can use and sums up the rest in one line", () => {
     const dir = project(VUE);
     run(dir, ["init", "-y", "--no-install"]);
     const list = run(dir, ["list"]).out;
-    expect(list).toContain("None for Vue (Vite) yet: they ship for React and plain HTML.");
+    expect(list).toMatch(/^\s+login-01\b/m);
+    expect(list).toMatch(/\d+ more for Vue \(Vite\) yet: they ship for React and plain HTML\./);
     expect(list).not.toContain("not for Vue");
   });
 });
