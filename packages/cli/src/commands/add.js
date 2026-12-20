@@ -62,7 +62,7 @@ export async function upstream(registry, config, cwd, file, name) {
  * Who wrote each file, from components.json. Blocks share files (app/dashboard/page.tsx,
  * components/app-sidebar.tsx…), so a file can belong to another installed block.
  */
-function owners(config) {
+export function owners(config) {
   const map = new Map();
   for (const [name, entry] of Object.entries(config.installed)) {
     for (const [dest, hash] of Object.entries(entry.files ?? {})) map.set(dest, { name, hash });

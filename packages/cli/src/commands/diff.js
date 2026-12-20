@@ -1,12 +1,13 @@
 // diff [names…]: compares your copies with the registry. With names, prints a unified diff per
 // file; without, lists the installed components (and init's files) whose copies differ.
 // Exits 1 when anything differs, like `diff` and `git diff --exit-code`, so CI can check it.
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { rewriteImports } from "../files.js";
 import { FRAMEWORKS, readConfig } from "../project.js";
 import { openRegistry } from "../registry.js";
 import { CliError, dim, info, ok, readText, sha256, unifiedDiff, warn } from "../util.js";
-import { plan, upstream } from "./add.js";
+import { owners, plan, upstream } from "./add.js";
 
 /** The name `diff` uses for the files init copied: tokens.css, bridge.css, lib/utils.ts. */
 const INIT = "init";
@@ -15,25 +16,35 @@ const INIT = "init";
  * One file against the registry. `recorded` is the hash the CLI wrote: when your copy still
  * has it, the difference is the registry's (a newer version); otherwise it's your edit.
  */
-function compare(cwd, dest, theirs, label, recorded) {
+function compare(cwd, dest, theirs, label, recorded, added = false) {
   const mine = readText(join(cwd, dest));
-  if (mine == null) return { dest, missing: true };
+  if (mine == null) return { dest, missing: true, added };
   if (mine === theirs) return null;
   const upstream = recorded != null && sha256(mine) === recorded;
-  return { dest, upstream, diff: unifiedDiff(theirs, mine, label, `${dest} (yours)`) };
+  return { dest, upstream, added, diff: unifiedDiff(theirs, mine, label, `${dest} (yours)`) };
 }
 
-const why = (f) => (f.missing ? "missing" : f.upstream ? "changed in the registry" : "your edits");
+function why(f) {
+  if (f.missing) return f.added ? "new in the registry" : "missing";
+  return f.upstream ? "changed in the registry" : "your edits";
+}
 
 async function changes(registry, config, cwd, name) {
   const p = await plan(registry, config, cwd, name);
   if (!p) return null;
   const out = [];
-  // A file another block took over (--overwrite) is that block's to compare now.
   const recorded = config.installed[name]?.files;
-  for (const f of p.files.filter((f) => !recorded || f.dest in recorded)) {
+  const owned = owners(config);
+  for (const f of p.files) {
+    // A file another block took over (--overwrite) is that block's to compare now.
+    const owner = owned.get(f.dest)?.name;
+    if (owner && owner !== name) continue;
+    // A file this entry never recorded is new in a later registry, which add would copy, or
+    // one of yours that add kept: report the first, leave yours alone.
+    const added = recorded != null && !(f.dest in recorded);
+    if (added && existsSync(join(cwd, f.dest))) continue;
     const theirs = await upstream(registry, config, cwd, f, name);
-    const c = compare(cwd, f.dest, theirs, `${f.path} (${registry.version})`, recorded?.[f.dest]);
+    const c = compare(cwd, f.dest, theirs, `${f.path} (${registry.version})`, recorded?.[f.dest], added);
     if (c) out.push(c);
   }
   return out;
@@ -105,7 +116,7 @@ export async function diff(cwd, names, flags) {
     if (!c.length) ok(`${name} matches the registry (${registry.version}).`);
     else any = true;
     for (const f of c) {
-      if (f.missing) warn(`${f.dest} is missing`);
+      if (f.missing) warn(f.added ? `${f.dest} is new in the registry: "npx shadcn-bootstrap add ${name}" copies it` : `${f.dest} is missing`);
       else info(`${dim(`${f.dest}: ${why(f)}`)}\n${f.diff}\n`);
     }
   }
