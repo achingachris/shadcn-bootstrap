@@ -29,7 +29,10 @@ export interface BlockManifest {
   description: string;
   categories: string[];
   registryDependencies: string[];
+  /** npm packages the React files import. */
   dependencies: string[];
+  /** npm packages the Vue or Angular files import, per framework. */
+  frameworkDependencies?: Partial<Record<"vue" | "angular", string[]>>;
   meta?: { iframeHeight?: string; shadcn?: string };
   files: BlockFile[];
 }
@@ -82,8 +85,22 @@ export const featuredBlocks = blocks.filter((b) => b.featured);
 export const blocksIn = (category: string) => blocks.filter((b) => b.category === category);
 export const plannedIn = (category: string) => plannedBlocks.filter((b) => b.category === category);
 
-/** Where a block file lands in a project: its target, or components/<file> for block parts. */
-export const installPath = (f: BlockFile) => f.target ?? `components/${f.path.split("/").at(-1)}`;
+/**
+ * Where `add` writes a block file (packages/cli/src/project.js, blockDirs): its target, or the
+ * folder for block parts. React paths are a Next.js project's (app/login/page.tsx,
+ * components/login-form.tsx); Vue's a Vite project's (src/pages/login.vue,
+ * src/components/LoginForm.vue); Angular's src/app/login/login-page.ts and src/app/components/.
+ */
+export function installPath(f: BlockFile) {
+  const base = f.path.split("/").at(-1)!;
+  if (f.framework === "html") return f.target ?? base;
+  const root = f.framework === "react" ? "" : "src/";
+  return root + (f.target ?? `${f.framework === "angular" ? "app/components" : "components"}/${base}`);
+}
+
+/** The npm packages a block's files import in one framework (none for plain HTML). */
+export const blockPackages = (m: BlockManifest, framework: BlockFramework) =>
+  framework === "react" ? m.dependencies : framework === "html" ? [] : m.frameworkDependencies?.[framework] ?? [];
 
 /** A block's files for one framework, page first, with their source and install path. */
 export function blockFiles(block: Block, framework: BlockFramework = "react") {

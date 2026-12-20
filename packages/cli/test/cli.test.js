@@ -331,7 +331,7 @@ describe("add", () => {
   it("says a block isn't available for Vue before resolving or writing anything", () => {
     const dir = project(VUE);
     run(dir, ["init", "-y", "--no-install"]);
-    const add = run(dir, ["add", "button", "login-01"]);
+    const add = run(dir, ["add", "button", "sidebar-07"]);
     expect(add.status).toBe(1);
     expect(add.out).toContain("Not available for Vue (Vite) yet");
     expect(add.out).not.toContain("Resolved");

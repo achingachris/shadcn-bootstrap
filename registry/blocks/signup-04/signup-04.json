@@ -38,6 +38,17 @@
       "framework": "react"
     },
     {
+      "path": "vue/pages/signup.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/signup.vue"
+    },
+    {
+      "path": "vue/components/SignupForm.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
       "path": "html/signup-04.html",
       "type": "page",
       "framework": "html",

@@ -1,18 +1,19 @@
 // Writing registry files into a project: import rewriting, edit detection, npm installs.
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
-import { aliasRoot, dependencies, installCommand, packageManager } from "./project.js";
+import { aliasRoot, blockDirs, dependencies, installCommand, packageManager } from "./project.js";
 import { CliError, dim, joinPath, ok, readText, relImport, sha256, warn, writeText } from "./util.js";
 
 /**
- * Registry sources import `@/components/ui/…`, `@/components/…` and `@/lib/utils`. Point those
- * at the folders components.json names, through `@/` when the project has that alias and the
- * folder sits under it, otherwise as a relative path from the file being written.
+ * Registry sources import `@/components/ui/…`, `@/components/…` (a block's parts) and
+ * `@/lib/utils`. Point those at the folders components.json names, through `@/` when the
+ * project has that alias and the folder sits under it, otherwise as a relative path from the
+ * file being written.
  */
 export function rewriteImports(source, dest, cwd, config) {
   const { base, alias } = aliasRoot(cwd, config.framework);
   const ui = config.paths.components;
-  const parts = ui ? ui.replace(/\/ui$/, "") : "";
+  const parts = ui ? blockDirs(config).parts : "";
   const targets = [
     ["@/components/ui/", `${ui}/`],
     ["@/components/", `${parts}/`],

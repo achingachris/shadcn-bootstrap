@@ -175,7 +175,16 @@
             "type": "string",
             "minLength": 1
           },
-          "description": "npm packages the block imports (the CLI prints them, it doesn't install them)."
+          "description": "npm packages the block's React files import (lucide-react…). `add` installs them in React and Next.js projects."
+        },
+        "frameworkDependencies": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "npm packages the block's Vue or Angular files import (@lucide/vue, @lucide/angular). `add` installs the list for the project's framework instead of `dependencies`.",
+          "properties": {
+            "vue": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "angular": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
         },
         "meta": {
           "type": "object",
@@ -213,7 +222,7 @@
                   "component",
                   "file"
                 ],
-                "description": "page: the route's page, needs a target. component: goes into components/. file: data or assets, needs a target."
+                "description": "page: the route's page, needs a target (app/login/page.tsx, pages/login.vue, app/login/login-page.ts). component: goes into components/ (app/components/ in Angular). file: data or assets, needs a target."
               },
               "framework": {
                 "enum": [
