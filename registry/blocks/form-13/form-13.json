@@ -4,16 +4,46 @@
   "type": "registry:block",
   "title": "Filter Bar",
   "description": "Filter bar with removable chips and saved views.",
-  "categories": ["forms"],
-  "registryDependencies": ["button", "chip", "select"],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "520px" },
+  "categories": [
+    "forms"
+  ],
+  "registryDependencies": [
+    "button",
+    "chip",
+    "select"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "520px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/issues/filters/page.tsx"
+    },
+    {
+      "path": "vue/pages/issues/filters/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/issues/filters/index.vue"
+    },
+    {
+      "path": "angular/app/issues/filters/filters-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/issues/filters/filters-page.ts"
     },
     {
       "path": "html/form-13.html",

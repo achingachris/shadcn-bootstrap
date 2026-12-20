@@ -1,9 +1,10 @@
-import { Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from "@angular/core";
 import { SignupForm } from "@/components/signup-form";
 
 // d-contents: the host element adds no box, so the markup lays out as the React and HTML versions do.
 @Component({
   selector: "app-signup-page",
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SignupForm],
   host: { class: "d-contents" },
   template: `

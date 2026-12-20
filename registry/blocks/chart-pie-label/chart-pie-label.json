@@ -23,6 +23,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartPieLabel.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-pie-label.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-pie-label.html",
       "type": "page",
       "framework": "html",

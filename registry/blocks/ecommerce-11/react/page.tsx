@@ -104,6 +104,9 @@ export default function Page() {
             accept="image/*"
             multiple
             className="visually-hidden"
+            // The Add photo button opens it, so it stays out of the tab order and the accessibility tree.
+            tabIndex={-1}
+            aria-hidden="true"
             onChange={(event) => {
               onFiles(event.target.files);
               event.target.value = "";

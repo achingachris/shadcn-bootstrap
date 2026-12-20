@@ -4,21 +4,47 @@
   "type": "registry:block",
   "title": "Artifact Preview",
   "description": "Generated artifact preview with code and preview tabs.",
-  "categories": ["ai"],
+  "categories": [
+    "ai"
+  ],
   "registryDependencies": [
     "badge",
     "button",
     "code-block",
     "tabs"
   ],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "720px" },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "720px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/ai/artifact/page.tsx"
+    },
+    {
+      "path": "vue/pages/ai/artifact/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/ai/artifact/index.vue"
+    },
+    {
+      "path": "angular/app/ai/artifact/artifact-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/ai/artifact/artifact-page.ts"
     },
     {
       "path": "html/ai-12.html",

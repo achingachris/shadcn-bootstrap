@@ -7,6 +7,7 @@
   "categories": ["forms"],
   "registryDependencies": ["button", "field", "input", "tabs"],
   "dependencies": ["lucide-react"],
+  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "740px" },
   "files": [
     {
@@ -20,6 +21,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/contracts/sign/page.module.css"
+    },
+    {
+      "path": "vue/pages/contracts/sign/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/contracts/sign/index.vue"
+    },
+    {
+      "path": "angular/app/contracts/sign/sign-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/contracts/sign/sign-page.ts"
     },
     {
       "path": "html/form-18.html",

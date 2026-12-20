@@ -23,6 +23,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartLineMultiple.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-line-multiple.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-line-multiple.html",
       "type": "page",
       "framework": "html",

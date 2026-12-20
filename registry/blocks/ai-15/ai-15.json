@@ -12,6 +12,7 @@
     "separator"
   ],
   "dependencies": ["lucide-react"],
+  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "720px" },
   "files": [
     {
@@ -19,6 +20,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/ai/search/page.tsx"
+    },
+    {
+      "path": "vue/pages/ai/search/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/ai/search/index.vue"
+    },
+    {
+      "path": "angular/app/ai/search/search-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/ai/search/search-page.ts"
     },
     {
       "path": "html/ai-15.html",

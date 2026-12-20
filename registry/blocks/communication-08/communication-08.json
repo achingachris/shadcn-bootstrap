@@ -13,9 +13,7 @@
     "field",
     "textarea"
   ],
-  "dependencies": [
-    "lucide-react"
-  ],
+  "dependencies": [],
   "meta": {
     "iframeHeight": "560px"
   },
@@ -25,6 +23,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/mentions/page.tsx"
+    },
+    {
+      "path": "vue/pages/communication/mentions/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/communication/mentions/index.vue"
+    },
+    {
+      "path": "angular/app/communication/mentions/mentions-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/communication/mentions/mentions-page.ts"
     },
     {
       "path": "html/communication-08.html",

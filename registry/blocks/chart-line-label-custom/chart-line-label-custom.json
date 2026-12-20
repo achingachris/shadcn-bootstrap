@@ -23,6 +23,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartLineLabelCustom.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-line-label-custom.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-line-label-custom.html",
       "type": "page",
       "framework": "html",

@@ -11,6 +11,7 @@
 //   Angular app/…/*-page.ts, app/components/*.ts   (ngc, strictTemplates)
 //
 // Usage: node scripts/typecheck-registry.mjs [react] [vue] [angular]   (default: all three)
+//        [--block <name>]…   only those blocks, and not the shared component runs
 // The compilers come from the `typecheck` workspace (typecheck/package.json).
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -24,7 +25,9 @@ const REGISTRY = join(ROOT, "registry");
 const WORKSPACE = join(ROOT, "typecheck");
 const FRAMEWORKS = ["react", "vue", "angular"];
 
-const wanted = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const onlyBlocks = argv.flatMap((a, i) => (argv[i - 1] === "--block" ? [a] : []));
+const wanted = argv.filter((a, i) => a !== "--block" && argv[i - 1] !== "--block");
 for (const fw of wanted) {
   if (!FRAMEWORKS.includes(fw)) {
     console.error(`Unknown framework "${fw}". Expected any of: ${FRAMEWORKS.join(", ")}.`);
@@ -81,6 +84,7 @@ const BLOCKS = join(REGISTRY, "blocks");
 const blocks = existsSync(BLOCKS)
   ? readdirSync(BLOCKS, { withFileTypes: true })
       .filter((e) => e.isDirectory() && existsSync(join(BLOCKS, e.name, `${e.name}.json`)))
+      .filter((e) => !onlyBlocks.length || onlyBlocks.includes(e.name))
       .map((e) => ({ name: e.name, manifest: JSON.parse(readFileSync(join(BLOCKS, e.name, `${e.name}.json`), "utf8")) }))
       .sort((a, b) => a.name.localeCompare(b.name))
   : [];
@@ -197,7 +201,9 @@ const staged = [...sources.keys()].sort((a, b) => b.length - a.length);
 const toSource = (text) => staged.reduce((out, key) => out.split(key).join(sources.get(key)), text);
 
 const runs = [
-  ...frameworks.map((fw) => ({ label: fw, compiler: COMPILERS[fw], config: `tsconfig.${fw}.json`, prefix: fw + sep })),
+  ...(onlyBlocks.length
+    ? []
+    : frameworks.map((fw) => ({ label: fw, compiler: COMPILERS[fw], config: `tsconfig.${fw}.json`, prefix: fw + sep }))),
   ...blockRuns,
 ];
 

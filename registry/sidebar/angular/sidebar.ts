@@ -1,4 +1,4 @@
-import { Component, Directive, ElementRef, booleanAttribute, computed, inject, input, model } from "@angular/core";
+import { Component, Directive, ElementRef, Renderer2, booleanAttribute, computed, effect, inject, input, model } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
 
 let nextId = 0;
@@ -53,13 +53,17 @@ export class SbSidebarProvider {
 @Component({
   selector: "sb-sidebar",
   imports: [NgTemplateOutlet],
-  // The <dialog> (or <div>) is the flex item; this host element stays out of the layout.
+  // The <dialog> (or <div>) is the flex item; this host element stays out of the layout, so a class
+  // or style for the sidebar (React's className and style) goes in sidebarClass and sidebarStyle:
+  // <sb-sidebar collapsible="none" sidebarClass="d-none lg:d-flex">.
   host: { style: "display: contents" },
   template: `<ng-template #inner><div data-slot="sidebar-inner" class="sidebar-inner"><ng-content /></div></ng-template>
     @if (collapsible() === "none") {
       <div
         data-slot="sidebar"
         class="sidebar"
+        [class]="sidebarClass()"
+        [style]="sidebarStyle()"
         data-state="expanded"
         data-collapsible="none"
         [attr.data-variant]="variant()"
@@ -69,6 +73,8 @@ export class SbSidebarProvider {
       <dialog
         data-slot="sidebar"
         class="sidebar md:drawer"
+        [class]="sidebarClass()"
+        [style]="sidebarStyle()"
         aria-label="Sidebar"
         [class.drawer-start]="side() !== 'right'"
         [class.drawer-end]="side() === 'right'"
@@ -84,16 +90,24 @@ export class SbSidebar {
   readonly side = input<"left" | "right">("left");
   readonly variant = input<"sidebar" | "floating" | "inset">("sidebar");
   readonly collapsible = input<"offcanvas" | "icon" | "none">("offcanvas");
+  readonly sidebarClass = input<string>("");
+  readonly sidebarStyle = input<string | Record<string, string>>();
   protected readonly provider = inject(SbSidebarProvider, { optional: true });
 }
 
-/** Opens the drawer below md (Bootstrap) and collapses the column from md up. */
+/**
+ * Opens the drawer below md (Bootstrap) and collapses the column from md up. It renders two buttons, one
+ * per breakpoint; buttonClass and buttonStyle go on both, as React's className and style do:
+ * <sb-sidebar-trigger buttonStyle="margin-inline-start: -0.25rem" />.
+ */
 @Component({
   selector: "sb-sidebar-trigger",
   host: { class: "sidebar-trigger", "data-slot": "sidebar-trigger" },
   template: `<button
       type="button"
       class="btn btn-text btn-icon btn-sm sidebar-trigger-mobile"
+      [class]="buttonClass()"
+      [style]="buttonStyle()"
       data-bs-toggle="drawer"
       [attr.data-bs-target]="'#' + provider?.id"
       [attr.aria-controls]="provider?.id"
@@ -104,6 +118,8 @@ export class SbSidebar {
     <button
       type="button"
       class="btn btn-text btn-icon btn-sm sidebar-trigger-desktop"
+      [class]="buttonClass()"
+      [style]="buttonStyle()"
       [attr.aria-controls]="provider?.id"
       [attr.aria-expanded]="provider?.isOpen() ?? true"
       aria-label="Toggle Sidebar"
@@ -113,6 +129,8 @@ export class SbSidebar {
     </button>`,
 })
 export class SbSidebarTrigger {
+  readonly buttonClass = input<string>("");
+  readonly buttonStyle = input<string | Record<string, string>>();
   protected readonly provider = inject(SbSidebarProvider, { optional: true });
 }
 
@@ -179,7 +197,11 @@ export class SbSidebarMenu {}
 @Directive({ selector: "li[sbSidebarMenuItem]", host: { class: "sidebar-menu-item", "data-slot": "sidebar-menu-item" } })
 export class SbSidebarMenuItem {}
 
-/** On <a> or <button>. `tooltip` is shown (by Bootstrap's tooltip) only while collapsed to icons. */
+/**
+ * On <a> or <button>. `tooltip` is shown (by Bootstrap's tooltip) only while collapsed to icons. Without one,
+ * the element keeps its own data-bs-* attributes, so it can be a menu trigger
+ * (<button sbDropdownMenuTrigger sbSidebarMenuButton size="lg">) or carry a tooltip of its own.
+ */
 @Directive({
   selector: "[sbSidebarMenuButton]",
   host: {
@@ -193,10 +215,6 @@ export class SbSidebarMenuItem {}
     "[class.sidebar-menu-button-outline]": "variant() === 'outline'",
     "[class.sidebar-menu-button-sm]": "size() === 'sm'",
     "[class.sidebar-menu-button-lg]": "size() === 'lg'",
-    "[attr.data-bs-toggle]": "tooltip() ? 'tooltip' : null",
-    "[attr.data-bs-title]": "tooltip() || null",
-    "[attr.data-bs-placement]": "tooltip() ? 'right' : null",
-    "[attr.data-bs-custom-class]": "tooltip() ? 'sidebar-tooltip' : null",
   },
 })
 export class SbSidebarMenuButton {
@@ -206,6 +224,25 @@ export class SbSidebarMenuButton {
   readonly tooltip = input<string>();
   readonly type = input<string>();
   protected readonly buttonType = defaultButtonType(this.type);
+
+  constructor() {
+    // Bootstrap's tooltip attributes, set only while `tooltip` has a value. Host bindings would always
+    // write them and wipe the element's own: a menu trigger's data-bs-toggle="menu", or a tooltip set
+    // by hand with data-bs-toggle and a bound data-bs-title.
+    const host: HTMLElement = inject(ElementRef).nativeElement;
+    const renderer = inject(Renderer2);
+    let applied = false;
+    effect(() => {
+      const tip = this.tooltip();
+      if (!tip && !applied) return;
+      applied = !!tip;
+      const attrs = { "data-bs-toggle": "tooltip", "data-bs-title": tip ?? "", "data-bs-placement": "right", "data-bs-custom-class": "sidebar-tooltip" };
+      for (const [name, value] of Object.entries(attrs)) {
+        if (tip) renderer.setAttribute(host, name, value);
+        else renderer.removeAttribute(host, name);
+      }
+    });
+  }
 }
 
 @Directive({

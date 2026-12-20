@@ -16,7 +16,7 @@ export function componentTarget(config, name, file) {
 }
 
 /**
- * Where a block's file goes: its target (app/login/page.tsx, pages/login.vue,
+ * Where a block's file goes: its target (app/login/page.tsx, pages/login/index.vue,
  * app/login/login-page.ts) under the project's source folder, or the folder for block parts
  * (components/, app/components/ in Angular). See blockDirs.
  */

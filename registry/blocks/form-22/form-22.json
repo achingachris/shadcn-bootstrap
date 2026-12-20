@@ -22,6 +22,18 @@
       "target": "app/theme/color/page.module.css"
     },
     {
+      "path": "vue/pages/theme/color/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/theme/color/index.vue"
+    },
+    {
+      "path": "angular/app/theme/color/color-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/theme/color/color-page.ts"
+    },
+    {
       "path": "html/form-22.html",
       "type": "page",
       "framework": "html",

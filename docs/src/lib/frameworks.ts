@@ -87,8 +87,8 @@ const COMPONENTS: Record<string, ComponentInfo> = {
   Switch: { module: "switch", angular: { element: "sb-switch" }, angularImport: "SbSwitch" },
   Textarea: { module: "textarea", angular: { directive: "sbTextarea" }, angularImport: "SbTextarea" },
   NativeSelect: { module: "native-select", angular: { directive: "sbNativeSelect" }, angularImport: "SbNativeSelect" },
-  NativeSelectOption: { module: "native-select", angular: { plain: true }, angularImport: "" },
-  NativeSelectOptGroup: { module: "native-select", angular: { plain: true }, angularImport: "" },
+  NativeSelectOption: { module: "native-select", angular: { directive: "sbNativeSelectOption" }, angularImport: "SbNativeSelectOption" },
+  NativeSelectOptGroup: { module: "native-select", angular: { directive: "sbNativeSelectOptGroup" }, angularImport: "SbNativeSelectOptGroup" },
   RadioGroup: { module: "radio-group", angular: { directive: "sbRadioGroup" }, angularImport: "SbRadioGroup" },
   RadioGroupItem: { module: "radio-group", angular: { directive: "sbRadioGroupItem" }, angularImport: "SbRadioGroupItem" },
   Slider: { module: "slider", angular: { element: "sb-slider" }, angularImport: "SbSlider" },
@@ -786,7 +786,7 @@ function map(el: El, parent: El | null = null): Mapped | null {
     });
   }
   // Chip: a <span>, a link (asChild / as="a"), an action <button> (asChild / as="button"), or a
-  // selectable <button aria-pressed> (defaultPressed; Angular [pressed]).
+  // selectable <button aria-pressed> (defaultPressed; Angular has [defaultPressed] too, where Toggle takes [pressed]).
   if ((el.tag === "span" || el.tag === "a" || el.tag === "button") && has("chip")) {
     reg("Chip", "chip", dir_("sbChip"));
     const pressed = attr(el, "aria-pressed");
@@ -797,7 +797,6 @@ function map(el: El, parent: El | null = null): Mapped | null {
       bools: selectable && pressed === "true" ? ["defaultPressed"] : [],
       exprProps: selectable && pressed === "false" ? [["defaultPressed", "false"]] : [],
       asChild: el.tag === "a" || (el.tag === "button" && !selectable),
-      ng: { exprProps: selectable && pressed === "false" ? [["pressed", "false"]] : [] },
     });
   }
   // aria-label="Remove" is ChipRemove's default; the X is built in.
@@ -2219,7 +2218,7 @@ function angularElement(m: Mapped, used: Set<string>, node: El): string {
   const info = COMPONENTS[m.comp];
   const props = (m.ng?.props ?? m.props).map(([k, v]) => ` ${k}="${v}"`).join("");
   const exprs = (m.ng?.exprProps ?? m.exprProps ?? []).map(([k, v]) => ` [${k === "defaultValue" ? "value" : k}]="${v.replace(/"/g, "'")}"`).join("");
-  const bools = (m.ng?.bools ?? m.bools ?? []).map((b) => ` [${b === "defaultPressed" ? "pressed" : b}]="true"`).join("");
+  const bools = (m.ng?.bools ?? m.bools ?? []).map((b) => ` [${b === "defaultPressed" && m.comp !== "Chip" ? "pressed" : b}]="true"`).join("");
   const attrs0 = m.ng?.attrs ?? m.attrs;
   const classes = m.ng?.classes ?? m.classes;
   const children = m.rawChildren ? m.rawChildren("angular", used)

@@ -7,6 +7,7 @@
   "categories": ["productivity"],
   "registryDependencies": ["badge", "button", "field", "grid", "input", "select", "separator", "textarea"],
   "dependencies": ["lucide-react"],
+  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "720px" },
   "files": [
     {
@@ -14,6 +15,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/productivity/cms/page.tsx"
+    },
+    {
+      "path": "vue/pages/productivity/cms/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/productivity/cms/index.vue"
+    },
+    {
+      "path": "angular/app/productivity/cms/cms-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/productivity/cms/cms-page.ts"
     },
     {
       "path": "html/productivity-12.html",

@@ -24,6 +24,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartAreaInteractive.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-area-interactive.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-area-interactive.html",
       "type": "page",
       "framework": "html",

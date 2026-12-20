@@ -26,6 +26,18 @@
       "target": "app/shell/settings/page.tsx"
     },
     {
+      "path": "vue/pages/shell/settings/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/shell/settings/index.vue"
+    },
+    {
+      "path": "angular/app/shell/settings/settings-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/shell/settings/settings-page.ts"
+    },
+    {
       "path": "html/app-shell-06.html",
       "type": "page",
       "framework": "html",

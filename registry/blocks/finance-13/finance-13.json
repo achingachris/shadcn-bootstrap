@@ -7,6 +7,10 @@
   "categories": ["finance"],
   "registryDependencies": ["badge", "button", "separator"],
   "dependencies": ["lucide-react"],
+  "frameworkDependencies": {
+    "vue": ["@lucide/vue"],
+    "angular": ["@lucide/angular"]
+  },
   "meta": { "iframeHeight": "720px" },
   "files": [
     {
@@ -20,6 +24,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/finance/upgrade/page.module.css"
+    },
+    {
+      "path": "vue/pages/finance/upgrade/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/finance/upgrade/index.vue"
+    },
+    {
+      "path": "angular/app/finance/upgrade/upgrade-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/finance/upgrade/upgrade-page.ts"
     },
     {
       "path": "html/finance-13.html",

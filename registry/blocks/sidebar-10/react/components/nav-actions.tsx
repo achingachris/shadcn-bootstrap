@@ -75,6 +75,7 @@ export function NavActions() {
       <div className="d-none fw-medium fg-3 md:d-inline-block">Edit Oct 08</div>
       <Button variant="ghost" size="icon" style={iconButton}>
         <Star />
+        <span className="visually-hidden">Add to favorites</span>
       </Button>
       <Popover>
         <PopoverTrigger asChild>
@@ -84,6 +85,7 @@ export function NavActions() {
             style={isOpen ? { ...iconButton, backgroundColor: "var(--accent)" } : iconButton}
           >
             <Ellipsis />
+            <span className="visually-hidden">More actions</span>
           </Button>
         </PopoverTrigger>
         <PopoverContent

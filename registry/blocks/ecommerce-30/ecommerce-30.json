@@ -11,9 +11,7 @@
     "button",
     "image"
   ],
-  "dependencies": [
-    "lucide-react"
-  ],
+  "dependencies": [],
   "meta": {
     "iframeHeight": "420px"
   },
@@ -29,6 +27,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/shop/recent/page.module.css"
+    },
+    {
+      "path": "vue/pages/shop/recent/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/shop/recent/index.vue"
+    },
+    {
+      "path": "angular/app/shop/recent/recent-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/shop/recent/recent-page.ts"
     },
     {
       "path": "html/ecommerce-30.html",

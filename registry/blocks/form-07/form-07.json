@@ -16,6 +16,18 @@
       "target": "app/forms/profile/page.tsx"
     },
     {
+      "path": "vue/pages/forms/profile/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/forms/profile/index.vue"
+    },
+    {
+      "path": "angular/app/forms/profile/profile-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/forms/profile/profile-page.ts"
+    },
+    {
       "path": "html/form-07.html",
       "type": "page",
       "framework": "html",

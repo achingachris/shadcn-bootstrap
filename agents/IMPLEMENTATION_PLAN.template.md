@@ -16,7 +16,7 @@ Give Bootstrap 6 projects the shadcn/ui look and the shadcn "own your code" work
 
 **Shipped (0.0.5 on npm and jsDelivr):** tokens + bridge, all 66 of shadcn's components as CSS plus React, Vue and Angular components (0.0.4), the Bootstrap-only components and Footer (0.0.5), the first 27 React/Next.js blocks (dashboard, login, signup, sidebar; 0.0.5), the registry (`dist/registry`), a precompiled CSS bundle, per-framework setup guides, the docs site with a theme generator, a shadcn/ui migration guide and agent skills. Everything else in the catalog is built in the repository and ships in 0.0.6 (`release: "0.0.6"`): Image and the other 416 React/Next.js blocks.
 
-**0.0.8** shipped the `init` / `add` / `diff` / `list` CLI with framework detection (#32). **Next (0.0.9):** chart blocks (#48), Vue and Angular versions of the nav, footer and auth blocks (#68, #69), and the fixes the framework example apps turned up (#22). **v1.0 bar:** CLI, every component verified in real framework apps (#22) and the accessibility follow-ups (#27).
+**0.0.8** shipped the `init` / `add` / `diff` / `list` CLI with framework detection (#32). **Next (0.0.9):** chart blocks (#48), Vue and Angular versions of every block (#44, #45, #68, #69), and the fixes the framework example apps turned up (#22). **v1.0 bar:** CLI, every component verified in real framework apps (#22) and the accessibility follow-ups (#27).
 
 **Out of scope for v1:** components published as npm packages (they're copied, as in shadcn), Svelte/Solid components, forking or recompiling Bootstrap, Bootstrap 5 and earlier, chart libraries (charts are CSS only), server-framework templates (Django, Jinja and others).
 

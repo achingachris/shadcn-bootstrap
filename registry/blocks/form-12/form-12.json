@@ -4,16 +4,38 @@
   "type": "registry:block",
   "title": "Faceted Filters",
   "description": "Sidebar facets with counts and a filtered results list.",
-  "categories": ["forms"],
-  "registryDependencies": ["badge", "button", "checkbox", "field", "grid"],
+  "categories": [
+    "forms"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "checkbox",
+    "field",
+    "grid"
+  ],
   "dependencies": [],
-  "meta": { "iframeHeight": "820px" },
+  "meta": {
+    "iframeHeight": "820px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/catalog/page.tsx"
+    },
+    {
+      "path": "vue/pages/catalog/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/catalog/index.vue"
+    },
+    {
+      "path": "angular/app/catalog/catalog-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/catalog/catalog-page.ts"
     },
     {
       "path": "html/form-12.html",

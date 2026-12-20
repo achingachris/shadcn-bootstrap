@@ -6,7 +6,7 @@
   "description": "Cookie consent banner with a preferences dialog on a marketing page backdrop.",
   "categories": ["overlays"],
   "registryDependencies": ["button", "checkbox", "dialog", "field", "grid", "label"],
-  "dependencies": ["lucide-react"],
+  "dependencies": [],
   "meta": { "iframeHeight": "700px" },
   "files": [
     {
@@ -20,6 +20,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/overlays/cookie-consent/page.module.css"
+    },
+    {
+      "path": "vue/pages/overlays/cookie-consent/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/overlays/cookie-consent/index.vue"
+    },
+    {
+      "path": "angular/app/overlays/cookie-consent/cookie-consent-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/overlays/cookie-consent/cookie-consent-page.ts"
     },
     {
       "path": "html/overlay-18.html",

@@ -4,16 +4,39 @@
   "type": "registry:block",
   "title": "Settings 15",
   "description": "Feature flags with environments and rollout percentage.",
-  "categories": ["settings"],
-  "registryDependencies": ["badge", "button", "field", "slider", "switch", "table"],
+  "categories": [
+    "settings"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "field",
+    "slider",
+    "switch",
+    "table"
+  ],
   "dependencies": [],
-  "meta": { "iframeHeight": "720px" },
+  "meta": {
+    "iframeHeight": "720px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/settings/flags/page.tsx"
+    },
+    {
+      "path": "vue/pages/settings/flags/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/settings/flags/index.vue"
+    },
+    {
+      "path": "angular/app/settings/flags/flags-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/settings/flags/flags-page.ts"
     },
     {
       "path": "html/settings-15.html",

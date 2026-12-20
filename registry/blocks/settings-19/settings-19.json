@@ -4,16 +4,50 @@
   "type": "registry:block",
   "title": "Settings 19",
   "description": "Data export and CSV import with column mapping.",
-  "categories": ["settings"],
-  "registryDependencies": ["alert", "badge", "button", "field", "grid", "select", "table"],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "820px" },
+  "categories": [
+    "settings"
+  ],
+  "registryDependencies": [
+    "alert",
+    "badge",
+    "button",
+    "field",
+    "grid",
+    "select",
+    "table"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "820px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/settings/data/page.tsx"
+    },
+    {
+      "path": "vue/pages/settings/data/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/settings/data/index.vue"
+    },
+    {
+      "path": "angular/app/settings/data/data-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/settings/data/data-page.ts"
     },
     {
       "path": "html/settings-19.html",

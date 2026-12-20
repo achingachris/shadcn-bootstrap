@@ -16,6 +16,18 @@
       "target": "app/account/orders/[id]/return/page.tsx"
     },
     {
+      "path": "vue/pages/account/orders/[id]/return/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/account/orders/[id]/return/index.vue"
+    },
+    {
+      "path": "angular/app/account/orders/return/return-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/account/orders/return/return-page.ts"
+    },
+    {
       "path": "html/ecommerce-27.html",
       "type": "page",
       "framework": "html",

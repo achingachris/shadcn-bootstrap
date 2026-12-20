@@ -17,6 +17,14 @@
   "dependencies": [
     "lucide-react"
   ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
   "meta": {
     "iframeHeight": "820px"
   },
@@ -26,6 +34,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/content/playlist/page.tsx"
+    },
+    {
+      "path": "vue/pages/content/playlist/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/content/playlist/index.vue"
+    },
+    {
+      "path": "angular/app/content/playlist/playlist-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/content/playlist/playlist-page.ts"
     },
     {
       "path": "html/content-13.html",

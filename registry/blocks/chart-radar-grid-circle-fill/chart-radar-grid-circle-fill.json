@@ -23,6 +23,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartRadarGridCircleFill.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-radar-grid-circle-fill.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-radar-grid-circle-fill.html",
       "type": "page",
       "framework": "html",

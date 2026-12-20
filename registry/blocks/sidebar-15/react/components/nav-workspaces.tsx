@@ -43,6 +43,7 @@ export function NavWorkspaces({
               </SidebarMenuButton>
               <SidebarMenuAction showOnHover>
                 <Plus />
+                <span className="visually-hidden">Add page</span>
               </SidebarMenuAction>
               <Collapsible>
                 <CollapsibleTrigger asChild>
@@ -58,6 +59,7 @@ export function NavWorkspaces({
                       className="collapsible-icon"
                       style={{ "--sb-collapsible-icon-rotate": "90deg" } as React.CSSProperties}
                     />
+                    <span className="visually-hidden">Toggle</span>
                   </SidebarMenuAction>
                 </CollapsibleTrigger>
                 <CollapsibleContent>

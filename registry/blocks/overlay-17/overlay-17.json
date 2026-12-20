@@ -6,7 +6,7 @@
   "description": "Progress as a bar, a circle, and steps on an upload and onboarding panel.",
   "categories": ["overlays"],
   "registryDependencies": ["button", "card", "grid", "progress", "stepper"],
-  "dependencies": ["lucide-react"],
+  "dependencies": [],
   "meta": { "iframeHeight": "700px" },
   "files": [
     {
@@ -20,6 +20,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/overlays/progress/page.module.css"
+    },
+    {
+      "path": "vue/pages/overlays/progress/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/overlays/progress/index.vue"
+    },
+    {
+      "path": "angular/app/overlays/progress/progress-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/overlays/progress/progress-page.ts"
     },
     {
       "path": "html/overlay-17.html",

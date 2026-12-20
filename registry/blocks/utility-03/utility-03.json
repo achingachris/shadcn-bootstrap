@@ -16,6 +16,18 @@
       "target": "app/utility/age-gate/page.tsx"
     },
     {
+      "path": "vue/pages/utility/age-gate/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/utility/age-gate/index.vue"
+    },
+    {
+      "path": "angular/app/utility/age-gate/age-gate-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/utility/age-gate/age-gate-page.ts"
+    },
+    {
       "path": "html/utility-03.html",
       "type": "page",
       "framework": "html",

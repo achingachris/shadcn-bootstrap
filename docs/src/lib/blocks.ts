@@ -96,7 +96,7 @@ export const plannedIn = (category: string) => plannedBlocks.filter((b) => b.cat
 /**
  * Where `add` writes a block file (packages/cli/src/project.js, blockDirs): its target, or the
  * folder for block parts. React paths are a Next.js project's (app/login/page.tsx,
- * components/login-form.tsx); Vue's a Vite project's (src/pages/login.vue,
+ * components/login-form.tsx); Vue's a Vite project's (src/pages/login/index.vue,
  * src/components/LoginForm.vue); Angular's src/app/login/login-page.ts and src/app/components/.
  */
 export function installPath(f: BlockFile) {

@@ -1,10 +1,11 @@
-import { Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from "@angular/core";
 import { LucideGalleryVerticalEnd } from "@lucide/angular";
 import { LoginForm } from "@/components/login-form";
 
 // d-contents: the host element adds no box, so the markup lays out as the React and HTML versions do.
 @Component({
   selector: "app-login-page",
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LucideGalleryVerticalEnd, LoginForm],
   host: { class: "d-contents" },
   template: `

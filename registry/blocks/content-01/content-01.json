@@ -25,6 +25,18 @@
       "target": "app/content/article/page.tsx"
     },
     {
+      "path": "vue/pages/content/article/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/content/article/index.vue"
+    },
+    {
+      "path": "angular/app/content/article/article-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/content/article/article-page.ts"
+    },
+    {
       "path": "html/content-01.html",
       "type": "page",
       "framework": "html",

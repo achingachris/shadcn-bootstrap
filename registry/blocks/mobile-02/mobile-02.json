@@ -13,6 +13,14 @@
   "dependencies": [
     "lucide-react"
   ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
   "meta": {
     "iframeHeight": "800px"
   },
@@ -28,6 +36,18 @@
       "type": "file",
       "target": "app/mobile/action-sheet/page.module.css",
       "framework": "react"
+    },
+    {
+      "path": "vue/pages/mobile/action-sheet/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/mobile/action-sheet/index.vue"
+    },
+    {
+      "path": "angular/app/mobile/action-sheet/action-sheet-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/mobile/action-sheet/action-sheet-page.ts"
     },
     {
       "path": "html/mobile-02.html",

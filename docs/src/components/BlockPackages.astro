@@ -1,0 +1,61 @@
+---
+// The npm packages the blocks import, read from their manifests (`dependencies` for React,
+// `frameworkDependencies` for Vue and Angular), with why each is there. `add` installs them.
+import { blockPackages, blocks, type BlockFramework } from "../lib/blocks";
+
+const FRAMEWORKS: { fw: BlockFramework; label: string }[] = [
+  { fw: "react", label: "React" },
+  { fw: "vue", label: "Vue" },
+  { fw: "angular", label: "Angular" },
+];
+
+/** Why a block imports the package. A package missing here gets a plain fallback. */
+const WHY: Record<string, string> = {
+  "lucide-react": "Icons. The Vue and Angular versions use the same Lucide set through @lucide/vue and @lucide/angular.",
+  "@lucide/vue": "Icons, as Vue components (it replaces the deprecated lucide-vue-next).",
+  "@lucide/angular":
+    "Icons, as standalone directives (it replaces the deprecated lucide-angular). A few names differ from lucide-react: Trash2 is LucideTrash, BarChart3 is LucideChartColumn, Link2 is LucideLinkHorizontal.",
+  bootstrap:
+    "Bootstrap's JavaScript, imported to close a dialog or drawer from code once its form is sent. The CLI's init command installs it already, and add pins it to the version the registry was built against.",
+  "@tanstack/react-table": "The data table in dashboard-01: row selection, column visibility and pagination.",
+  "@dnd-kit/core": "Drag to reorder the table rows in dashboard-01, with keyboard and screen reader support.",
+  "@dnd-kit/modifiers": "Keeps the dragged row on the vertical axis in dashboard-01.",
+  "@dnd-kit/sortable": "The sortable rows in dashboard-01.",
+  "@dnd-kit/utilities": "The dragged row's transform in dashboard-01.",
+  zod: "The row schema of dashboard-01's table.",
+};
+
+const used = new Map<string, { frameworks: Set<string>; blocks: Set<string> }>();
+for (const block of blocks) {
+  for (const { fw, label } of FRAMEWORKS) {
+    for (const pkg of blockPackages(block.manifest, fw)) {
+      const row = used.get(pkg) ?? { frameworks: new Set(), blocks: new Set() };
+      row.frameworks.add(label);
+      row.blocks.add(block.name);
+      used.set(pkg, row);
+    }
+  }
+}
+// Most used first; ties by name.
+const rows = [...used].sort((a, b) => b[1].blocks.size - a[1].blocks.size || a[0].localeCompare(b[0]));
+const LIST_UP_TO = 8;
+---
+<div class="docs-table-wrap">
+  <table class="docs-table">
+    <thead><tr><th>Package</th><th>Framework</th><th>Blocks</th><th>Why</th></tr></thead>
+    <tbody>
+      {rows.map(([pkg, { frameworks, blocks: names }]) => (
+        <tr>
+          <td><a href={`https://www.npmjs.com/package/${pkg}`} rel="noopener"><code>{pkg}</code></a></td>
+          <td>{[...frameworks].join(", ")}</td>
+          <td>
+            {names.size <= LIST_UP_TO
+              ? [...names].sort().map((n, i) => <>{i > 0 && ", "}<code>{n}</code></>)
+              : `${names.size} blocks`}
+          </td>
+          <td>{WHY[pkg] ?? "Imported by the block's files."}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

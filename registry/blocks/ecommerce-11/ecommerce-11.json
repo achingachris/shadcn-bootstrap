@@ -4,16 +4,47 @@
   "type": "registry:block",
   "title": "Review form",
   "description": "Review form with star rating and photo upload.",
-  "categories": ["ecommerce"],
-  "registryDependencies": ["button", "field", "input", "textarea"],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "780px" },
+  "categories": [
+    "ecommerce"
+  ],
+  "registryDependencies": [
+    "button",
+    "field",
+    "input",
+    "textarea"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "780px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/product/review/new/page.tsx"
+    },
+    {
+      "path": "vue/pages/product/review/new/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/product/review/new/index.vue"
+    },
+    {
+      "path": "angular/app/product/review/new/new-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/product/review/new/new-page.ts"
     },
     {
       "path": "html/ecommerce-11.html",

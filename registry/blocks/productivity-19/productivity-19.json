@@ -7,6 +7,7 @@
   "categories": ["productivity"],
   "registryDependencies": ["badge", "button", "field", "grid", "input"],
   "dependencies": ["lucide-react"],
+  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "560px" },
   "files": [
     {
@@ -14,6 +15,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/productivity/booking/page.tsx"
+    },
+    {
+      "path": "vue/pages/productivity/booking/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/productivity/booking/index.vue"
+    },
+    {
+      "path": "angular/app/productivity/booking/booking-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/productivity/booking/booking-page.ts"
     },
     {
       "path": "html/productivity-19.html",

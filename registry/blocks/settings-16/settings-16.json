@@ -4,16 +4,39 @@
   "type": "registry:block",
   "title": "Settings 16",
   "description": "Single sign-on configuration with SAML fields and test.",
-  "categories": ["settings"],
-  "registryDependencies": ["alert", "button", "field", "input", "switch", "textarea"],
+  "categories": [
+    "settings"
+  ],
+  "registryDependencies": [
+    "alert",
+    "button",
+    "field",
+    "input",
+    "switch",
+    "textarea"
+  ],
   "dependencies": [],
-  "meta": { "iframeHeight": "780px" },
+  "meta": {
+    "iframeHeight": "780px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/settings/sso/page.tsx"
+    },
+    {
+      "path": "vue/pages/settings/sso/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/settings/sso/index.vue"
+    },
+    {
+      "path": "angular/app/settings/sso/sso-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/settings/sso/sso-page.ts"
     },
     {
       "path": "html/settings-16.html",

@@ -4,16 +4,35 @@
   "type": "registry:block",
   "title": "Legal page with contents",
   "description": "A legal page with numbered sections and a contents list.",
-  "categories": ["content"],
-  "registryDependencies": ["grid", "separator"],
+  "categories": [
+    "content"
+  ],
+  "registryDependencies": [
+    "grid",
+    "separator"
+  ],
   "dependencies": [],
-  "meta": { "iframeHeight": "900px" },
+  "meta": {
+    "iframeHeight": "900px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/legal/terms/page.tsx"
+    },
+    {
+      "path": "vue/pages/legal/terms/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/legal/terms/index.vue"
+    },
+    {
+      "path": "angular/app/legal/terms/terms-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/legal/terms/terms-page.ts"
     },
     {
       "path": "html/content-06.html",

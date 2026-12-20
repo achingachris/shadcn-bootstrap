@@ -25,6 +25,18 @@
       "target": "app/shop/stock/page.tsx"
     },
     {
+      "path": "vue/pages/shop/stock/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/shop/stock/index.vue"
+    },
+    {
+      "path": "angular/app/shop/stock/stock-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/shop/stock/stock-page.ts"
+    },
+    {
       "path": "html/ecommerce-09.html",
       "type": "page",
       "framework": "html",

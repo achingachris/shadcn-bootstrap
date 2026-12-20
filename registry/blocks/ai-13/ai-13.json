@@ -4,7 +4,9 @@
   "type": "registry:block",
   "title": "Feedback Form",
   "description": "Feedback with thumbs up and down and a reason form.",
-  "categories": ["ai"],
+  "categories": [
+    "ai"
+  ],
   "registryDependencies": [
     "avatar",
     "badge",
@@ -16,14 +18,38 @@
     "radio-group",
     "textarea"
   ],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "720px" },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "720px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/ai/feedback/page.tsx"
+    },
+    {
+      "path": "vue/pages/ai/feedback/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/ai/feedback/index.vue"
+    },
+    {
+      "path": "angular/app/ai/feedback/feedback-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/ai/feedback/feedback-page.ts"
     },
     {
       "path": "html/ai-13.html",

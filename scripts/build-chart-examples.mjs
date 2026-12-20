@@ -808,6 +808,31 @@ function reactComponent(name, code) {
   return { source: `${imports.join("\n")}\n\n${component}`, deps };
 }
 
+/** The Vue component: the docs' conversion of the same markup, a <script setup> SFC. */
+const vueComponent = (code) => `${toFrameworks(code).vue}\n`;
+
+/** The Angular component: the same conversion, a standalone component with the Sb* imports. */
+function angularComponent(name, code) {
+  const { parts } = toFrameworks(code);
+  const imports = parts.angularImports.map((l) => l.replace('from "./ui/', 'from "@/components/ui/'));
+  const markup = parts.angularMarkup.replace(/[`\\]|\$\{/g, (m) => `\\${m}`);
+  return `import { ChangeDetectionStrategy, Component } from "@angular/core";
+${imports.join("\n")}
+
+// d-contents: the host element adds no box, so the card lays out as the React and HTML versions do.
+@Component({
+  selector: "app-${name}",
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [${parts.angularNames.join(", ")}],
+  host: { class: "d-contents" },
+  template: \`
+${pad(markup, 4)}
+  \`,
+})
+export class ${pascal(name)} {}
+`;
+}
+
 const chartBlocks = [];
 for (const [type, examples] of Object.entries(galleries)) {
   for (const [title, code] of examples) {
@@ -830,12 +855,16 @@ for (const [type, examples] of Object.entries(galleries)) {
       meta: { chart: `${type}/${slug}`, previewWidth: width },
       files: [
         { path: `react/${name}.tsx`, type: "component", framework: "react" },
+        { path: `vue/${pascal(name)}.vue`, type: "component", framework: "vue" },
+        { path: `angular/${name}.ts`, type: "component", framework: "angular" },
         { path: `html/${name}.html`, type: "page", framework: "html", target: `${name}.html` },
       ],
     };
     const dir = join(root, "registry/blocks", name);
     await write(join(dir, `${name}.json`), `${JSON.stringify(manifest, null, 2)}\n`);
     await write(join(dir, `react/${name}.tsx`), react.source);
+    await write(join(dir, `vue/${pascal(name)}.vue`), vueComponent(code));
+    await write(join(dir, `angular/${name}.ts`), angularComponent(name, code));
     await write(join(dir, `html/${name}.html`), htmlPage({ title: cardTitle, code, width, release }));
     chartBlocks.push({ name, title: manifest.title, release });
   }
@@ -860,7 +889,7 @@ const entryText = (b) => `    {
       "title": ${JSON.stringify(b.title)},
       "category": "charts",
       "release": "${b.release}",
-      "frameworks": { "react": "built", "vue": "planned", "angular": "planned", "html": "built" }
+      "frameworks": { "react": "built", "vue": "built", "angular": "built", "html": "built" }
     }`;
 const lastChart = [...catalogText.matchAll(ENTRY)].filter((m) => /"category": "charts"/.test(m[0])).at(-1);
 if (!lastChart) throw new Error("registry/catalog.json: no \"charts\" block to put the chart blocks after");

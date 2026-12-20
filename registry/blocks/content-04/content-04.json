@@ -27,6 +27,18 @@
       "target": "app/content/tabs/page.tsx"
     },
     {
+      "path": "vue/pages/content/tabs/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/content/tabs/index.vue"
+    },
+    {
+      "path": "angular/app/content/tabs/tabs-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/content/tabs/tabs-page.ts"
+    },
+    {
       "path": "html/content-04.html",
       "type": "page",
       "framework": "html",

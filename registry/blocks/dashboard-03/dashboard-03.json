@@ -15,6 +15,14 @@
   "dependencies": [
     "lucide-react"
   ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
   "meta": {
     "iframeHeight": "360px"
   },
@@ -24,6 +32,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/dashboard/kpis/page.tsx"
+    },
+    {
+      "path": "vue/pages/dashboard/kpis/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/dashboard/kpis/index.vue"
+    },
+    {
+      "path": "angular/app/dashboard/kpis/kpis-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/dashboard/kpis/kpis-page.ts"
     },
     {
       "path": "html/dashboard-03.html",

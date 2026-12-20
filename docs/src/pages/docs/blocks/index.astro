@@ -3,6 +3,7 @@
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import BlocksNav from "../../../components/BlocksNav.astro";
 import BlocksList from "../../../components/BlocksList.astro";
+import BlockPackages from "../../../components/BlockPackages.astro";
 import { blocks, featuredBlocks, plannedBlocks } from "../../../lib/blocks";
 import { isReleased } from "../../../lib/catalog";
 import { VERSION } from "../../../lib/build-info";
@@ -14,7 +15,7 @@ const unreleased = blocks.filter((b) => !isReleased({ status: "built", release: 
 const shown = featuredBlocks.length ? featuredBlocks : blocks;
 
 const description =
-  "Page layouts built from the components: copy one into your app, then change it. They ship for React and Next.js first. Each one is a page and its parts, at the paths they go in a Next.js App Router project.";
+  "Page layouts built from the components: copy one into your app, then change it. Each one ships for React and Next.js, Vue, Angular and plain HTML, as a page and its parts at the paths they go in your project.";
 ---
 <DocsLayout title="UI Blocks" description={description} eyebrow="UI Blocks" wide>
   <BlocksNav slot="header" current="featured" />
@@ -27,4 +28,22 @@ const description =
     </div>
   )}
   <BlocksList blocks={shown} planned={plannedBlocks.filter((b) => b.featured)} />
+  <section class="blocks-group" id="packages">
+    <h2>Packages the blocks use</h2>
+    <p>
+      Blocks are built from shadcn-bootstrap's components and Bootstrap's own JavaScript. Besides those, a block imports
+      only the npm packages below, and <code>npx shadcn-bootstrap add</code> installs the ones a block needs for your
+      framework. Each block's manifest lists them: <code>dependencies</code> for React and{" "}
+      <code>frameworkDependencies</code> for Vue and Angular, in{" "}
+      <code>dist/registry/blocks/&lt;name&gt;/&lt;name&gt;.json</code>.
+    </p>
+    <BlockPackages />
+    <p>
+      The Vue and Angular versions of <a href="/docs/blocks/dashboard/#dashboard-01"><code>dashboard-01</code></a> use
+      none of its React packages, so the block adds nothing to install. The table keeps row selection, column visibility
+      and pagination in plain component state, rows reorder with the browser's drag events and with the arrow keys on a
+      row's drag handle, and the row type is a TypeScript type instead of a zod schema. What that leaves out: the
+      announcements dnd-kit makes to screen readers while a row moves, and the return to the first page after a reorder.
+    </p>
+  </section>
 </DocsLayout>

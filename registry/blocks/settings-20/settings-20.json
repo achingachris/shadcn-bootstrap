@@ -4,16 +4,37 @@
   "type": "registry:block",
   "title": "Settings 20",
   "description": "Privacy and consent settings with data requests.",
-  "categories": ["settings"],
-  "registryDependencies": ["badge", "button", "switch", "table"],
+  "categories": [
+    "settings"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "switch",
+    "table"
+  ],
   "dependencies": [],
-  "meta": { "iframeHeight": "720px" },
+  "meta": {
+    "iframeHeight": "720px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/settings/privacy/page.tsx"
+    },
+    {
+      "path": "vue/pages/settings/privacy/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/settings/privacy/index.vue"
+    },
+    {
+      "path": "angular/app/settings/privacy/privacy-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/settings/privacy/privacy-page.ts"
     },
     {
       "path": "html/settings-20.html",

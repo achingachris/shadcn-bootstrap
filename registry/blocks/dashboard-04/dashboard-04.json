@@ -24,6 +24,18 @@
       "target": "app/dashboard/activity/page.tsx"
     },
     {
+      "path": "vue/pages/dashboard/activity/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/dashboard/activity/index.vue"
+    },
+    {
+      "path": "angular/app/dashboard/activity/activity-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/dashboard/activity/activity-page.ts"
+    },
+    {
       "path": "html/dashboard-04.html",
       "type": "page",
       "framework": "html",

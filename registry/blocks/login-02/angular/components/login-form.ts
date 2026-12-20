@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { ChangeDetectionStrategy, Component } from "@angular/core";
 import { SbButton } from "@/components/ui/button";
 import { SbFieldImports } from "@/components/ui/field";
 import { SbInput } from "@/components/ui/input";
@@ -7,6 +7,7 @@ import { SbInput } from "@/components/ui/input";
 // d-contents: the host element adds no box, so the markup lays out as the React and HTML versions do.
 @Component({
   selector: "app-login-form",
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SbButton, SbFieldImports, SbInput],
   host: { class: "d-contents" },
   template: `

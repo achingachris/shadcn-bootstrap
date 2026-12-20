@@ -23,6 +23,16 @@
       "framework": "react"
     },
     {
+      "path": "vue/ChartTooltipAdvanced.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-tooltip-advanced.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
       "path": "html/chart-tooltip-advanced.html",
       "type": "page",
       "framework": "html",

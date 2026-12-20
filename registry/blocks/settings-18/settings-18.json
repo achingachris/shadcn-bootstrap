@@ -4,16 +4,48 @@
   "type": "registry:block",
   "title": "Settings 18",
   "description": "Audit log with actor, action, and filters.",
-  "categories": ["settings"],
-  "registryDependencies": ["badge", "button", "input", "select", "table"],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "720px" },
+  "categories": [
+    "settings"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "input",
+    "select",
+    "table"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "720px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/settings/audit-log/page.tsx"
+    },
+    {
+      "path": "vue/pages/settings/audit-log/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/settings/audit-log/index.vue"
+    },
+    {
+      "path": "angular/app/settings/audit-log/audit-log-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/settings/audit-log/audit-log-page.ts"
     },
     {
       "path": "html/settings-18.html",

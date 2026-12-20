@@ -23,6 +23,18 @@
       "target": "app/dashboard/revenue/page.tsx"
     },
     {
+      "path": "vue/pages/dashboard/revenue/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/dashboard/revenue/index.vue"
+    },
+    {
+      "path": "angular/app/dashboard/revenue/revenue-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/dashboard/revenue/revenue-page.ts"
+    },
+    {
       "path": "html/dashboard-12.html",
       "type": "page",
       "framework": "html",
