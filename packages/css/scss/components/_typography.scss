@@ -99,7 +99,7 @@
       font-weight: 600;
       color: var(--foreground);
       background-color: var(--muted);
-      border-radius: 0.25rem;
+      border-radius: var(--bs-radius-3);
     }
 
     :where(table:not([class])):not(:where(.not-prose, .not-prose *)) {

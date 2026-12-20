@@ -6,24 +6,28 @@
 // stylelint-disable selector-no-qualifying-type
 @layer custom {
   select.form-control {
+    // Bootstrap draws the caret from these, and swaps in the -dark one under
+    // [data-bs-theme="dark"]. An SVG background can't read a CSS variable, so the two carets
+    // are shadcn's muted-foreground for light and dark (neutral; the other base colors differ
+    // by a hint of hue).
     --bs-control-padding-x: 0.75rem;
-    --sb-select-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --bs-control-select-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --bs-control-select-bg-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1a1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --bs-control-select-bg-position: right 0.75rem center;
+    --bs-control-select-bg-size: 1rem 1rem;
 
-    padding-inline-end: 2.25rem;
     cursor: pointer;
-    background-image: var(--sb-select-caret);
-    background-repeat: no-repeat;
-    background-position: right 0.75rem center;
-    background-size: 1rem 1rem;
 
     &:dir(rtl) {
-      background-position: left 0.75rem center;
+      --bs-control-select-bg-position: left 0.75rem center;
     }
 
     &[multiple],
     &[size]:not([size="1"]) {
+      --bs-control-select-bg: none;
+      --bs-control-select-bg-dark: none;
+
       padding-inline-end: var(--bs-control-padding-x);
-      background-image: none;
     }
 
     &:disabled {
@@ -34,6 +38,14 @@
     optgroup {
       color: var(--popover-foreground);
       background-color: var(--popover);
+    }
+  }
+
+  // System mode: no data-bs-theme on the page and a dark operating system. Bootstrap's own
+  // swap only looks at the attribute.
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-bs-theme]) select.form-control:not([data-bs-theme="light"] *) {
+      --bs-control-select-bg: var(--bs-control-select-bg-dark);
     }
   }
 
