@@ -7,8 +7,9 @@
       "package-name": "shadcn-bootstrap",
       "changelog-path": "CHANGELOG.md",
       "include-component-in-tag": false,
+      "release-as": "0.0.8",
       "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": false,
+      "bump-patch-for-minor-pre-major": true,
       "extra-files": [
         { "type": "generic", "path": "README.md" }
       ],
