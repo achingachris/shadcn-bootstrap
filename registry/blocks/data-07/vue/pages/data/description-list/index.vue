@@ -10,7 +10,7 @@ const rows: { key: string; value: string; mono: boolean; copyable: boolean; badg
   { key: "Workspace name", value: "Acme Engineering", mono: false, copyable: false },
   { key: "Primary region", value: "eu-west-1 (Frankfurt)", mono: true, copyable: false },
   { key: "SSO provider", value: "Okta SAML 2.0", mono: false, copyable: false, badge: "Verified" },
-  { key: "Webhook secret", value: "whsec_live_98a1f3c4e72b", mono: true, copyable: true },
+  { key: "Webhook secret", value: "whsec_example_secret", mono: true, copyable: true },
   { key: "Billing contact", value: "finance@acme.io", mono: false, copyable: true },
 ];
 
