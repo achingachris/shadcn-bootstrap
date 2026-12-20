@@ -43,7 +43,7 @@ interface ComponentPromptInput {
   cssFiles: string[];
   /** The component or one of its dependencies uses Bootstrap's JavaScript (data-bs-* attributes). */
   usesJs: boolean;
-  /** Release the CLI is planned for. */
+  /** First release that ships the CLI. */
   cliVersion: string;
   /** GitHub "owner/repo" for the agent skills. */
   repo: string;
@@ -79,7 +79,7 @@ export function componentPrompt(c: ComponentPromptInput): string {
     "",
     ...steps.map((step, i) => `${i + 1}. ${step}`),
     "",
-    `The \`npx shadcn-bootstrap add ${c.name}\` CLI (planned for ${c.cliVersion}) will do steps 2 and 3 for you; until it ships, copy by hand. If you support agent skills, \`npx skills add ${c.repo}\` installs the shadcn-bootstrap-components skill, which covers these steps.`,
+    `Faster: \`npx shadcn-bootstrap add ${c.name}\` (the CLI, from shadcn-bootstrap ${c.cliVersion}; run \`npx shadcn-bootstrap init\` once first) does steps 2 and 3 for you, imports the CSS and won't overwrite files you've edited. If you support agent skills, \`npx skills add ${c.repo}\` installs the shadcn-bootstrap-components skill, which covers these steps.`,
   ].join("\n");
 }
 
@@ -125,7 +125,7 @@ interface BlockPromptInput {
   htmlFile?: string;
   /** Whether any copied component uses Bootstrap's JavaScript. */
   usesJs: boolean;
-  /** Release the CLI is planned for. */
+  /** First release that ships the CLI. */
   cliVersion: string;
   /** GitHub "owner/repo" for the agent skills. */
   repo: string;
@@ -174,7 +174,7 @@ export function blockPrompt(b: BlockPromptInput): string {
     "",
     ...steps.map((step, i) => `${i + 1}. ${step}`),
     "",
-    `The \`npx shadcn-bootstrap add ${b.name}\` CLI (planned for ${b.cliVersion}) will copy the block and its components for you; until it ships, copy by hand. If you support agent skills, \`npx skills add ${b.repo}\` installs the shadcn-bootstrap skills (the Next.js skill covers blocks).`,
+    `Faster: \`npx shadcn-bootstrap add ${b.name}\` (the CLI, from shadcn-bootstrap ${b.cliVersion}; run \`npx shadcn-bootstrap init\` once first) copies the block and its components for you and installs its npm dependencies. If you support agent skills, \`npx skills add ${b.repo}\` installs the shadcn-bootstrap skills (the Next.js skill covers blocks).`,
     "",
     "Do not invent a new layout: match the registry sources. Use Bootstrap 6 class names (confirm in bootstrap.css), not Tailwind. Behavior is data-bs-* only.",
   ].join("\n");

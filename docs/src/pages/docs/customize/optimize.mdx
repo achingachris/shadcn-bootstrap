@@ -53,11 +53,11 @@ export const bridgeDemo = `<div class="d-grid gap-3" style="width: 20rem">
 
 Each component's CSS is a separate file in the npm package, at `node_modules/shadcn-bootstrap/dist/registry/<name>/<name>.css`. Every file starts with the layer order, so they load in any order after `tokens.css` and `bridge.css`. Some build on another component's file (Alert Dialog needs Dialog's, Sheet needs Drawer's); each component page lists its dependencies under **CSS variables**.
 
-The CLI (planned) will copy exactly those files and their dependencies:
+The CLI copies exactly those files and their dependencies, and imports each from `components/index.css`:
 
 <Terminal command="npx shadcn-bootstrap add button card input" output={addOutput(["button", "card", "input"], "html")} planned />
 
-Until then, copy the files you need from the npm package by hand.
+Prefer to copy by hand? Take the files you need from the npm package and link them yourself.
 
 ## Bootstrap's smaller builds
 

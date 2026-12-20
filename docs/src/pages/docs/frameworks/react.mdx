@@ -19,31 +19,33 @@ button.tsx  card.tsx  input.tsx  label.tsx
 src/lib:
 utils.ts`;
 
-The CLI (planned) will copy components into `src/components/ui/`, and today you copy them from the package by hand. You use them like shadcn/ui: `<Button variant="outline">`, `<Card>`, `<CardHeader>`. They render Bootstrap 6 classes, styled by shadcn-bootstrap's CSS. This guide uses Vite; for server rendering, see [Next.js](/docs/frameworks/next/).
+The CLI copies components into `src/components/ui/`. You use them like shadcn/ui: `<Button variant="outline">`, `<Card>`, `<CardHeader>`. They render Bootstrap 6 classes, styled by shadcn-bootstrap's CSS. This guide uses Vite; for server rendering, see [Next.js](/docs/frameworks/next/).
 
-## Install
+## Set up the project
 
-<Terminal command={installCommand} output={installOutput} />
+Run `init` in the project folder. It detects React, writes `components.json`, copies `tokens.css`, `bridge.css` and an empty `components/index.css` into `src/styles/`, writes `src/lib/utils.ts`, installs Bootstrap with your package manager, and adds the CSS imports and `import "bootstrap";` to `src/main.tsx`. Running it again changes nothing. Pass `-y` to take the defaults and `--no-install` to print the install command instead.
 
 <Terminal command="npx shadcn-bootstrap init" output={react.init} planned />
 
-The components import from `@/`, so add the alias to `vite.config.ts` and `tsconfig.json` if your template doesn't have it.
+The components import from `@/`. Vite's React template has no such alias, so without one the CLI rewrites those imports to relative paths in the files it copies. Add the alias to `vite.config.ts` and `tsconfig.json` if you'd rather keep `@/`.
 
-## Get the components
+## Add components
 
-Until the CLI ships, copy the files by hand. They are in the package you just installed, one folder per component under `node_modules/shadcn-bootstrap/dist/registry/`. The CSS comes from the bundle you import below, so copy only the component files, plus `lib/utils.ts`, the `cn` helper they import from `@/lib/utils`. A component's `<name>.json` lists the other components it needs in `registryDependencies` (Input needs Label, which the commands below include).
-
-<Terminal command={copyCommand} output={copyOutput} />
-
-The CLI will do this, and add the component's CSS, with one command:
+`add` copies each component into `src/components/ui/`, along with the components it needs, and its CSS into `src/styles/components/`, imported from `src/styles/components/index.css`. It won't overwrite a file you've edited unless you pass `--overwrite`.
 
 <Terminal command={addCommand} output={react.add} planned />
 
+Prefer to copy by hand? Install both packages, then copy the files from the package, one folder per component under `node_modules/shadcn-bootstrap/dist/registry/`, plus `lib/utils.ts`, the `cn` helper they import from `@/lib/utils`. A component's `<name>.json` lists the other components it needs in `registryDependencies` (Input needs Label, which the commands below include). Their CSS then comes from the bundle (below).
+
+<Terminal command={installCommand} output={installOutput} />
+
+<Terminal command={copyCommand} output={copyOutput} />
+
 ## Import CSS and JavaScript
 
-In `main.tsx`, import Bootstrap's CSS, then shadcn-bootstrap's files, then Bootstrap's JavaScript. Without server rendering it can load at the top level. It handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes work in everything React renders later. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar, Nav Overflow, Scrollspy) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
+`main.tsx` imports Bootstrap's CSS, then shadcn-bootstrap's files, then Bootstrap's JavaScript: `init` adds those lines above your app's own CSS import. Without server rendering, Bootstrap's JavaScript can load at the top level. It handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes work in everything React renders later. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar, Nav Overflow, Scrollspy) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
 
-These are the files the CLI writes. Until the CLI ships, those three files don't exist in your project yet: import the bundle instead, with `import "shadcn-bootstrap";` in their place. It holds the tokens, the bridge and the CSS of every component released in the version you installed.
+Copying by hand? Those three files aren't in your project: import the bundle instead, with `import "shadcn-bootstrap";` in their place. It holds the tokens, the bridge and the CSS of every component released in the version you installed.
 
 <Example title="Output: data-bs-toggle works" label="src/main.tsx" lang="tsx" code={react.main} preview={jsDemoHtml} js minHeight="14rem" />
 

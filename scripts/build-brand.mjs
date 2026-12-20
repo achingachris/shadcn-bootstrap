@@ -69,7 +69,7 @@ const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" 
   <text x="80" y="388" ${font} font-size="92" font-weight="700" letter-spacing="-3" fill="${INK}">${pkg.name}</text>
   <text x="80" y="452" ${font} font-size="35" fill="${MUTED}">The shadcn/ui look and own-your-code workflow for Bootstrap 6.</text>
   <rect x="80" y="518" width="1040" height="1" fill="#e5e5e5"/>
-  <text x="80" y="566" ${font} font-size="26" fill="${MUTED}">Unofficial community port of shadcn/ui</text>
+  <text x="80" y="566" ${font} font-size="26" fill="${MUTED}">React, Next.js, Vue, Angular and HTML</text>
   <text x="1120" y="566" ${font} font-size="26" font-weight="500" fill="${INK}" text-anchor="end">${host}</text>
 </svg>`;
 await writeFile(join(out, "og.png"), await sharp(Buffer.from(card)).png({ compressionLevel: 9 }).toBuffer());

@@ -1,0 +1,146 @@
+// Works out what kind of project the CLI runs in and where files go there.
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { CliError, joinPath, readJson, readText, writeText } from "./util.js";
+
+export const FRAMEWORKS = {
+  next: { label: "Next.js", source: "react" },
+  react: { label: "React (Vite)", source: "react" },
+  vue: { label: "Vue (Vite)", source: "vue" },
+  nuxt: { label: "Nuxt", source: "vue" },
+  angular: { label: "Angular", source: "angular" },
+  html: { label: "Plain HTML", source: "html" },
+};
+
+const has = (cwd, ...names) => names.some((n) => existsSync(join(cwd, n)));
+const hasToolConfig = (cwd, base) => {
+  try {
+    return readdirSync(cwd).some((f) => f.startsWith(`${base}.config.`));
+  } catch {
+    return false;
+  }
+};
+
+export function packageJson(cwd) {
+  return readJson(join(cwd, "package.json"));
+}
+
+export function dependencies(cwd) {
+  const pkg = packageJson(cwd) ?? {};
+  return { ...pkg.dependencies, ...pkg.devDependencies, ...pkg.peerDependencies };
+}
+
+export function detectFramework(cwd) {
+  const deps = dependencies(cwd);
+  if (hasToolConfig(cwd, "next") || deps.next) return "next";
+  if (hasToolConfig(cwd, "nuxt") || deps.nuxt) return "nuxt";
+  if (has(cwd, "angular.json") || deps["@angular/core"]) return "angular";
+  if (deps.react) return "react";
+  if (deps.vue) return "vue";
+  return "html";
+}
+
+/**
+ * The folder `@/` points at, read from tsconfig/jsconfig `paths`, and whether that alias
+ * exists. Without it, the CLI rewrites `@/` imports in the files it copies to relative paths.
+ */
+export function aliasRoot(cwd, framework) {
+  if (framework === "nuxt") {
+    // Nuxt defines `@` itself as its source folder: app/ in Nuxt 4, the project root before.
+    return { base: has(cwd, "app/app.vue") ? "app" : "", alias: true };
+  }
+  for (const file of ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"]) {
+    const target = readJson(join(cwd, file))?.compilerOptions?.paths?.["@/*"]?.[0];
+    if (target) return { base: target.replace(/^\.\/?/, "").replace(/\/?\*$/, ""), alias: true };
+  }
+  if (framework === "next") return { base: has(cwd, "src/app", "src/pages") ? "src" : "", alias: false };
+  return { base: "src", alias: false };
+}
+
+/** Default paths for components.json, relative to the project root. */
+export function defaultPaths(cwd, framework) {
+  const { base } = aliasRoot(cwd, framework);
+  switch (framework) {
+    case "html":
+      return { styles: "css" };
+    case "angular":
+      return { styles: "src/styles", components: "src/app/ui" };
+    case "nuxt":
+      return { styles: joinPath(base, "assets/css"), components: joinPath(base, "components/ui"), utils: joinPath(base, "lib/utils") };
+    default:
+      return { styles: joinPath(base, "styles"), components: joinPath(base, "components/ui"), utils: joinPath(base, "lib/utils") };
+  }
+}
+
+export const CONFIG = "components.json";
+/** Where the settings go when components.json is shadcn/ui's: its CLI rejects keys it doesn't know. */
+export const OWN_CONFIG = "shadcn-bootstrap.json";
+
+/** Whether components.json exists and is shadcn/ui's (no "framework"), not ours. */
+export function isShadcnConfig(cwd) {
+  const text = readText(join(cwd, CONFIG));
+  if (text == null) return false;
+  try {
+    return !JSON.parse(text).framework;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The file that holds shadcn-bootstrap's settings: shadcn-bootstrap.json when there is one, or
+ * when components.json belongs to shadcn/ui; otherwise components.json.
+ */
+export function configFile(cwd) {
+  if (existsSync(join(cwd, OWN_CONFIG)) || isShadcnConfig(cwd)) return OWN_CONFIG;
+  return CONFIG;
+}
+
+export const hasConfig = (cwd) => existsSync(join(cwd, configFile(cwd)));
+
+export function readConfig(cwd) {
+  const file = configFile(cwd);
+  const text = readText(join(cwd, file));
+  if (text == null) {
+    throw new CliError(
+      isShadcnConfig(cwd)
+        ? `${CONFIG} here is shadcn/ui's, and there's no ${OWN_CONFIG} yet. Run "npx shadcn-bootstrap init": it writes ${OWN_CONFIG} and leaves ${CONFIG} alone.`
+        : `No ${CONFIG} here. Run "npx shadcn-bootstrap init" first.`,
+    );
+  }
+  let config;
+  try {
+    config = JSON.parse(text);
+  } catch (err) {
+    throw new CliError(`${file} is not valid JSON: ${err.message}`);
+  }
+  if (!config.framework) throw new CliError(`${file} has no "framework". Run "npx shadcn-bootstrap init" to set it up.`);
+  if (!FRAMEWORKS[config.framework]) throw new CliError(`${file} has an unknown framework "${config.framework}".`);
+  config.paths ??= defaultPaths(cwd, config.framework);
+  config.installed ??= {};
+  return config;
+}
+
+/** Writes the settings file. Returns false when it already holds the same JSON. */
+export function writeConfig(cwd, config, file = configFile(cwd)) {
+  const next = JSON.stringify(config, null, 2) + "\n";
+  if (readText(join(cwd, file)) === next) return false;
+  writeText(join(cwd, file), next);
+  return true;
+}
+
+export function packageManager(cwd) {
+  const ua = process.env.npm_config_user_agent ?? "";
+  if (has(cwd, "pnpm-lock.yaml")) return "pnpm";
+  if (has(cwd, "yarn.lock")) return "yarn";
+  if (has(cwd, "bun.lockb", "bun.lock")) return "bun";
+  if (has(cwd, "package-lock.json")) return "npm";
+  for (const pm of ["pnpm", "yarn", "bun"]) if (ua.startsWith(pm)) return pm;
+  return "npm";
+}
+
+/** The command that adds packages, pinned exactly (pre-1.0 Bootstrap and friends). */
+export function installCommand(pm, packages, exact = false) {
+  const flag = exact ? (pm === "yarn" || pm === "bun" ? ["--exact"] : ["--save-exact"]) : [];
+  return pm === "npm" ? ["npm", ["install", ...flag, ...packages]] : [pm, ["add", ...flag, ...packages]];
+}

@@ -138,6 +138,27 @@ for (const b of blocks) {
   });
 }
 
+// What `init` copies: tokens (one file per base color; zinc is tokens.css) and the bridge, from
+// dist/css (build-css runs first). Plus Bootstrap's CDN files with SRI, for plain HTML projects.
+const cssDir = join(dist, "css");
+const stripMap = (css) => css.replace(/\n?\/\*# sourceMappingURL=[^*]+\*\/\s*$/, "\n");
+const styles = { bridge: "styles/bridge.css", themes: {} };
+await write(join(out, styles.bridge), stripMap(await readFile(join(cssDir, "bridge.css"), "utf8")));
+for (const file of (await readdir(join(cssDir, "themes"))).filter((f) => /^[a-z]+\.css$/.test(f)).sort()) {
+  const base = file.replace(/\.css$/, "");
+  styles.themes[base] = `styles/themes/${file}`;
+  await write(join(out, styles.themes[base]), stripMap(await readFile(join(cssDir, "themes", file), "utf8")));
+}
+const bootstrapDir = join(root, "node_modules/bootstrap");
+const bootstrapVersion = (await readJson(join(bootstrapDir, "package.json"))).version;
+const sri = async (f) => `sha384-${createHash("sha384").update(await readFile(join(bootstrapDir, f))).digest("base64")}`;
+const bsCdn = (f) => `https://cdn.jsdelivr.net/npm/bootstrap@${bootstrapVersion}/${f}`;
+const bootstrapInfo = {
+  version: bootstrapVersion,
+  css: { href: bsCdn("dist/css/bootstrap.min.css"), integrity: await sri("dist/css/bootstrap.min.css") },
+  js: { src: bsCdn("dist/js/bootstrap.bundle.min.js"), integrity: await sri("dist/js/bootstrap.bundle.min.js") },
+};
+
 // Shared helpers the React and Vue components import from "@/lib/utils".
 const libSource = await readFile(join(registryDir, "_lib/utils.ts"), "utf8");
 await write(join(out, "lib/utils.ts"), libSource);
@@ -148,7 +169,8 @@ await write(
     {
       name: "shadcn-bootstrap",
       version: pkg.version,
-      bootstrap: pkg.peerDependencies.bootstrap,
+      bootstrap: bootstrapInfo,
+      styles,
       lib: [{ path: "lib/utils.ts", sha256: sha256(libSource), frameworks: ["react", "vue"] }],
       components: index,
       blocks: blockIndex,

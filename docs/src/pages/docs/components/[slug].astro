@@ -165,8 +165,8 @@ const headings = built
     <>
       <h2 id="installation">Installation</h2>
       <p set:html={ownCss
-        ? `The CLI (planned) will copy the component into your project: a component for your framework plus its CSS. Plain HTML projects get the CSS only. The files are yours to edit.`
-        : `The CLI (planned) will copy the component into your project. It has no CSS of its own: it renders classes Bootstrap already ships, which plain HTML projects write directly. The files are yours to edit.`} />
+        ? `The CLI copies the component into your project: a component for your framework plus its CSS, imported from <code>components/index.css</code>. Plain HTML projects get the CSS only. The files are yours to edit. Run <code>npx shadcn-bootstrap init</code> once first.`
+        : `The CLI copies the component into your project. It has no CSS of its own: it renders classes Bootstrap already ships, which plain HTML projects write directly. The files are yours to edit. Run <code>npx shadcn-bootstrap init</code> once first.`} />
       <FrameworkTabs label="Project type">
         <div slot="react">
           <Terminal title="React / Next.js project" command={`npx shadcn-bootstrap add ${entry.name}`} output={addOutput([entry.name], "react")} planned />
@@ -225,7 +225,7 @@ const headings = built
       ))}
 
       <h2 id="source">Source</h2>
-      <p set:html={"What <code>add</code> will write, for copying by hand. React and Vue components import <code>cn</code> from <code>@/lib/utils</code>, which <code>init</code> will create; until then, copy it from <code>node_modules/shadcn-bootstrap/dist/registry/lib/utils.ts</code> to <code>lib/utils.ts</code> (<code>src/lib/utils.ts</code> in a Vite project). Every version renders the classes shown in the HTML tab, sometimes on a different element (<code>CardTitle</code> is a <code>div</code>), so one CSS file styles them all."} />
+      <p set:html={"What <code>add</code> writes, for copying by hand. React and Vue components import <code>cn</code> from <code>@/lib/utils</code>, which <code>init</code> creates; copying by hand, take it from <code>node_modules/shadcn-bootstrap/dist/registry/lib/utils.ts</code> to <code>lib/utils.ts</code> (<code>src/lib/utils.ts</code> in a Vite project). Every version renders the classes shown in the HTML tab, sometimes on a different element (<code>CardTitle</code> is a <code>div</code>), so one CSS file styles them all."} />
       <FrameworkTabs label="Source">
         <div slot="react">{sources("react").map((s) => <CodeBlock code={s.code} lang={s.lang} label={s.target} />)}</div>
         <div slot="vue">{sources("vue").map((s) => <CodeBlock code={s.code} lang={s.lang} label={s.target} />)}</div>

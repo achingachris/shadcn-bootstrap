@@ -1,6 +1,6 @@
 ---
 name: shadcn-bootstrap-angular
-description: Set up shadcn-bootstrap in an Angular app. Covers installing Bootstrap 6 and shadcn-bootstrap, listing the CSS in angular.json styles in order, loading Bootstrap's ESM JavaScript in afterNextRender (safe with server-side rendering), copying standalone components and directives into src/app/ui/, using sb-prefixed directives on native elements (<button sbButton>, <input sbInput>) and elements for composites (<sb-card>, <sb-switch>), forms, and a dark mode toggle. Use when adding shadcn-bootstrap or Bootstrap 6 to an Angular project, using shadcn-style components in Angular templates, wiring Bootstrap's JS into Angular or Angular SSR, or when data-bs-toggle does nothing in an Angular app.
+description: Set up shadcn-bootstrap in an Angular app. Covers npx shadcn-bootstrap init and add (0.0.8+), installing Bootstrap 6 and shadcn-bootstrap by hand, listing the CSS in angular.json styles in order, loading Bootstrap's ESM JavaScript in afterNextRender (safe with server-side rendering), copying standalone components and directives into src/app/ui/, using sb-prefixed directives on native elements (<button sbButton>, <input sbInput>) and elements for composites (<sb-card>, <sb-switch>), forms, and a dark mode toggle. Use when adding shadcn-bootstrap or Bootstrap 6 to an Angular project, using shadcn-style components in Angular templates, wiring Bootstrap's JS into Angular or Angular SSR, or when data-bs-toggle does nothing in an Angular app.
 guide: /docs/frameworks/angular/
 ---
 
@@ -29,6 +29,14 @@ Skip the first command in an existing app.
 ```sh
 npx @angular/cli@latest new my-app --style=css
 cd my-app
+npx shadcn-bootstrap init -y
+```
+
+`init` (shadcn-bootstrap 0.0.8+) does Steps 2 and 3 for you: it writes `components.json`, copies `tokens.css`, `bridge.css` and an empty `components/index.css` into `src/styles/`, installs Bootstrap, puts Bootstrap's CSS and those three files at the front of `styles` in `angular.json`, and adds `afterNextRender(() => import("bootstrap"))` to the root component. It's idempotent; `--base slate` picks another base color, `--no-install` prints the install command instead of running it. Where the by-hand steps below load the bundle (`shadcn-bootstrap`), `init` loads its own copies instead: `tokens.css`, `bridge.css` and `components/index.css`, which `add` fills with each component's CSS.
+
+Without the CLI, install both packages and do Step 2 by hand:
+
+```sh
 npm install --save-exact bootstrap@6.0.0-alpha.2 shadcn-bootstrap
 ```
 
@@ -50,7 +58,7 @@ List Bootstrap first, then shadcn-bootstrap in the build target's `styles` (`pro
 
 The bundle holds tokens, bridge and the CSS of every component in the version you installed. Order matters: the bridge overrides Bootstrap's unlayered `:root` variables, so it must come after Bootstrap.
 
-To own the CSS instead, copy `node_modules/shadcn-bootstrap/dist/css/tokens.css` and `bridge.css` to `src/styles/`, component CSS from `dist/registry/<name>/<name>.css` to `src/styles/components/` (with an `index.css` that `@import`s them), and list `src/styles/tokens.css`, `src/styles/bridge.css`, `src/styles/components/index.css` after Bootstrap. That is the layout the planned `npx shadcn-bootstrap init` will write.
+To own the CSS instead, copy `node_modules/shadcn-bootstrap/dist/css/tokens.css` and `bridge.css` to `src/styles/`, component CSS from `dist/registry/<name>/<name>.css` to `src/styles/components/` (with an `index.css` that `@import`s them), and list `src/styles/tokens.css`, `src/styles/bridge.css`, `src/styles/components/index.css` after Bootstrap. That is the layout `npx shadcn-bootstrap init` writes.
 
 Restart `ng serve` after editing `angular.json`.
 
@@ -84,7 +92,13 @@ Don't add Bootstrap's JS to the `scripts` array in `angular.json`: those load as
 
 ## Step 4: Add components
 
-The CLI (`npx shadcn-bootstrap add button card input label`) is planned, not available yet. Copy by hand meanwhile; each component is one `.ts` file:
+```sh
+npx shadcn-bootstrap add button card input label
+```
+
+`add` copies each component and its `registryDependencies` into `src/app/ui/`, their CSS into `src/styles/components/` (imported from `src/styles/components/index.css`), and won't overwrite a file you edited unless you pass `--overwrite`. `npx shadcn-bootstrap diff` lists your changes against the registry.
+
+Without the CLI, copy by hand; each component is one `.ts` file:
 
 ```sh
 mkdir -p src/app/ui

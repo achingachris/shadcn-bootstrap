@@ -429,6 +429,104 @@
           }
         }
       }
+    },
+    "config": {
+      "type": "object",
+      "description": "components.json, or shadcn-bootstrap.json next to shadcn/ui's components.json: written by `shadcn-bootstrap init`, updated by `add`.",
+      "required": [
+        "registry",
+        "framework",
+        "theme",
+        "paths",
+        "installed"
+      ],
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "registry": {
+          "type": "string",
+          "format": "uri",
+          "description": "Base URL of the registry: the folder that holds registry.json. Defaults to the CLI's version on jsDelivr."
+        },
+        "bootstrap": {
+          "type": "string",
+          "description": "The Bootstrap version the registry was built against."
+        },
+        "framework": {
+          "enum": [
+            "next",
+            "react",
+            "vue",
+            "nuxt",
+            "angular",
+            "html"
+          ]
+        },
+        "theme": {
+          "type": "string",
+          "description": "Base color of tokens.css."
+        },
+        "paths": {
+          "type": "object",
+          "properties": {
+            "styles": {
+              "type": "string",
+              "description": "Folder for tokens.css, bridge.css and components/*.css."
+            },
+            "components": {
+              "type": "string",
+              "description": "Folder for component sources (React, Vue, Angular)."
+            },
+            "utils": {
+              "type": "string",
+              "description": "Path of the cn() helper, without extension (React, Vue)."
+            }
+          },
+          "required": [
+            "styles"
+          ],
+          "additionalProperties": false
+        },
+        "files": {
+          "type": "object",
+          "description": "Hash (sha256) of each file as the CLI last wrote it, keyed by its path in the project. Used to tell your edits from upstream changes.",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "installed": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "version",
+              "files"
+            ],
+            "properties": {
+              "version": {
+                "type": "string"
+              },
+              "type": {
+                "const": "block"
+              },
+              "dependency": {
+                "type": "boolean",
+                "description": "Added only because another component needs it."
+              },
+              "files": {
+                "type": "object",
+                "description": "Hash (sha256) of each file as the CLI last wrote it, keyed by its path in the project. Used to tell your edits from upstream changes.",
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
