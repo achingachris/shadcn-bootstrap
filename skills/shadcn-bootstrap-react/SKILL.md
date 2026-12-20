@@ -116,6 +116,8 @@ npx shadcn-bootstrap add button card input label
 
 `add` copies each component and its `registryDependencies` into `src/components/ui/`, their CSS into `src/styles/components/` (imported from `src/styles/components/index.css`), and won't overwrite a file you edited unless you pass `--overwrite`. `npx shadcn-bootstrap diff` lists your changes against the registry.
 
+Blocks install the same way (CLI, shadcn-bootstrap 0.0.8+): `npx shadcn-bootstrap add login-01`. They're written as Next.js App Router pages, so in a Vite app the page lands in `src/app/login/page.tsx` and its parts in `src/components/`; import the page's default export into a route of your router. Blocks use no `next/*` API. `add` installs the npm packages a block imports (`lucide-react`). Images point at `/placeholder.svg`: add one to `public/` or replace them. Blocks that write the same file (login-01 to login-05) need `--overwrite` to replace each other.
+
 Without the CLI, copy by hand from the package:
 
 ```sh
