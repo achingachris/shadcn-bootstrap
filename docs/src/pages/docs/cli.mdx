@@ -125,7 +125,7 @@ Copies components and blocks, and everything they depend on. For each component 
 
 <Terminal command="npx shadcn-bootstrap add checkbox" output={addOutput(["checkbox"], "react")} planned title="Next.js project" />
 
-Blocks work the same way. `add login-01` copies the components the block uses, writes its page to `app/login/page.tsx` and its parts to `components/`, then installs any npm packages it imports (`sidebar-07`, for one, needs `lucide-react`). Blocks that share a file (`app/dashboard/page.tsx`, `components/app-sidebar.tsx`) don't overwrite each other: `add` stops and names the block the file belongs to, and `--overwrite` hands it over. In a plain HTML project it writes the block's page, `login.html`, which links everything from the CDN. Blocks ship for React and plain HTML so far; in a Vue or Angular project `add` says so before it copies anything.
+Blocks work the same way. `add login-01` copies the components the block uses, writes its page to `app/login/page.tsx` and its parts to `components/`, then installs any npm packages it imports (`sidebar-07`, for one, needs `lucide-react`). Blocks that share a file (`app/dashboard/page.tsx`, `components/app-sidebar.tsx`) don't overwrite each other: `add` stops and names the block the file belongs to, and `--overwrite` hands it over (a block left with no files is no longer listed as installed). In a plain HTML project it writes the block's page, `login.html`, which links everything from the CDN. Blocks ship for React and plain HTML so far; in a Vue or Angular project `add` says so before it copies anything.
 
 A component you name is never overwritten once you've edited it:
 

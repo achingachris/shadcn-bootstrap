@@ -190,6 +190,11 @@ export async function add(cwd, names, flags) {
       if (f.s.state === "other" && status !== "foreign") {
         const other = config.installed[f.s.owner];
         if (other?.files) delete other.files[f.dest];
+        // One that has nothing left here (login-01 after add login-02 --overwrite) isn't installed anymore.
+        if (other && !Object.keys(other.files ?? {}).length) {
+          delete config.installed[f.s.owner];
+          info(dim(`  ${f.s.owner} has no files left here, so it's no longer recorded as installed.`));
+        }
       }
       if (f.type === "css" && status !== "foreign" && addCssImport(cwd, indexCss, f.dest)) imported.push(f.dest.split("/").at(-1));
     }
