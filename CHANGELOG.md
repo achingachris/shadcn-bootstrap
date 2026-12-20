@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.0.8](https://github.com/achingachris/shadcn-bootstrap/compare/v0.0.7...v0.0.8) (2026-12-20)
+
+
+### Features
+
+* **cli:** add the init, add, diff and list commands ([#87](https://github.com/achingachris/shadcn-bootstrap/issues/87)) ([de43930](https://github.com/achingachris/shadcn-bootstrap/commit/de43930801099cc4fb41c246ff7d8738e36783d0))
+
+
+### Bug Fixes
+
+* **registry:** pin each published HTML page to its package version ([27f6a21](https://github.com/achingachris/shadcn-bootstrap/commit/27f6a21c0005f97b344b44de70851fda00510bc4))
+
+
+### Documentation
+
+* say the HTML pages are in the package since 0.0.7 ([7cc1e49](https://github.com/achingachris/shadcn-bootstrap/commit/7cc1e49171c4e808a0199632377188bb0e41adf7))
+
+
+### Miscellaneous Chores
+
+* **docs:** move the docs deployment to Cloudflare Pages ([#85](https://github.com/achingachris/shadcn-bootstrap/issues/85)) ([41b9751](https://github.com/achingachris/shadcn-bootstrap/commit/41b975113b23e60cd38bdb757aa5e874e2c4c47e))
+* merge dev into main for 0.0.8 ([#88](https://github.com/achingachris/shadcn-bootstrap/issues/88)) ([11226c7](https://github.com/achingachris/shadcn-bootstrap/commit/11226c762f07beb2035b3b2647700f25f6234662))
+* merge main back into dev after the 0.0.6 release ([#79](https://github.com/achingachris/shadcn-bootstrap/issues/79)) ([af20846](https://github.com/achingachris/shadcn-bootstrap/commit/af2084620d220a9a914bfb7663b574d58bc398ef))
+* merge main back into dev after the 0.0.7 release ([0b5691c](https://github.com/achingachris/shadcn-bootstrap/commit/0b5691c213b81daae1a4c69a95baa84a04c4363b))
+* merge main back into dev after the 0.0.7 release ([e3d9b14](https://github.com/achingachris/shadcn-bootstrap/commit/e3d9b14421cc504ab5e6d20ab1e6db8c41657f5e))
+* **release:** remove release-as now that 0.0.7 is out ([3838fc4](https://github.com/achingachris/shadcn-bootstrap/commit/3838fc4c3526e6175a88e02dd15f6a7634325f0a))
+
 ## [0.0.7](https://github.com/achingachris/shadcn-bootstrap/compare/v0.0.6...v0.0.7) (2026-12-14)
 
 
