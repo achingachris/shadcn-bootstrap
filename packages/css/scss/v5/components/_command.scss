@@ -1,0 +1,20 @@
+// Command: the Bootstrap 6 partial, with the palette in Bootstrap 5's .modal:
+//   .modal > .modal-dialog > .modal-content.command-dialog > .command        (CommandDialog)
+@use "../../components/command";
+
+// Two classes: .modal-content's own padding and gap come from Dialog, before or after this file.
+.modal-content.command-dialog {
+  gap: 0;
+  padding: 0;
+
+  // Bootstrap 5's close button is 2rem: center it on the search row.
+  > .btn-close {
+    inset-block-start: 0.125rem;
+    inset-inline-end: 0.5rem;
+  }
+}
+
+// Bootstrap 5 gives every enabled button a pointer.
+.command-item:not(:disabled) {
+  cursor: default;
+}

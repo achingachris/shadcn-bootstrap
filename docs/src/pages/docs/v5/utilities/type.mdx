@@ -1,0 +1,237 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Type
+description: Font family, size, weight, line height, links and text handling, with their Tailwind CSS equivalents.
+eyebrow: Utilities
+---
+import V5Example from "../../../../components/V5Example.astro";
+import UtilityTable from "../../../../components/UtilityTable.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+
+export const familyDemo = `<div class="card w-100" style="max-width: 24rem">
+  <div class="card-header">
+    <h3 class="card-title">Install</h3>
+    <p class="card-description">Run this in your project folder.</p>
+  </div>
+  <div class="card-body">
+    <div class="bg-body-secondary rounded-2 px-3 py-2 font-monospace small">npm install bootstrap</div>
+  </div>
+</div>`;
+
+export const sizeDemo = `<div class="d-grid gap-2">
+  <p class="fs-1 lh-sm fw-bold mb-0">Taxing Laughter</p>
+  <p class="fs-3 lh-sm fw-semibold mb-0">The People of the Kingdom</p>
+  <p class="fs-5 text-body-secondary mb-0">A modal dialog that interrupts the user with important content.</p>
+  <p class="fs-6 mb-0">Body text</p>
+  <p class="small mb-0">Email address</p>
+</div>`;
+
+export const styleDemo = `<blockquote class="border-start border-2 ps-3 fst-italic mb-0" style="max-width: 26rem">
+  "After all," he said, "everyone enjoys a good joke, so it's only fair that they should pay for the privilege."
+</blockquote>`;
+
+export const weightDemo = `<div class="d-grid gap-1">
+  <p class="fw-normal mb-0">fw-normal: Body text</p>
+  <p class="fw-medium mb-0">fw-medium: Labels and buttons</p>
+  <p class="fw-semibold mb-0">fw-semibold: Card titles</p>
+  <p class="fw-bold mb-0">fw-bold: Page headings</p>
+</div>`;
+
+export const lineDemo = `<div class="d-flex align-items-center gap-3">
+  <span class="avatar"><img class="avatar-img" src="https://github.com/shadcn.png" alt="@shadcn"><span class="avatar-fallback">CN</span></span>
+  <div class="d-grid gap-1">
+    <p class="small fw-medium lh-1 mb-0">shadcn</p>
+    <p class="small text-body-secondary lh-1 mb-0">m@example.com</p>
+  </div>
+</div>`;
+
+export const linkDemo = `<div class="card w-100" style="max-width: 22rem">
+  <div class="card-body">
+    <p class="small text-body-secondary text-center mb-0">
+      By clicking continue, you agree to our
+      <a href="#" class="link-secondary link-underline-opacity-50 link-underline-opacity-100-hover">Terms of Service</a>
+      and <a href="#" class="link-secondary link-underline-opacity-50 link-underline-opacity-100-hover">Privacy Policy</a>.
+    </p>
+  </div>
+  <div class="card-footer justify-content-center gap-2 small">
+    <span class="text-body-secondary">Don't have an account?</span>
+    <a href="#" class="fw-medium">Sign up</a>
+  </div>
+</div>`;
+
+export const alignDemo = `<div class="card w-100" style="max-width: 22rem">
+  <div class="card-header text-center">
+    <h3 class="card-title">Welcome back</h3>
+    <p class="card-description">Log in with your Apple or Google account</p>
+  </div>
+  <div class="card-body d-grid gap-1 small">
+    <div class="d-flex"><span class="flex-fill">Subtotal</span><span class="text-end">$250.00</span></div>
+    <div class="d-flex"><span class="flex-fill">Tax</span><span class="text-end">$25.00</span></div>
+  </div>
+</div>`;
+
+export const decorationDemo = `<div class="d-grid gap-2 small">
+  <p class="mb-0"><span class="text-body-secondary text-decoration-line-through me-2">$99</span><span class="fw-semibold">$79</span> per month</p>
+  <p class="mb-0"><a href="#" class="text-decoration-none fw-medium">No underline</a></p>
+  <p class="mb-0"><a href="#" class="link-offset-3">Underline further away</a></p>
+  <p class="mb-0"><a href="#" class="link-danger link-underline-opacity-25 link-underline-opacity-100-hover">Delete account</a></p>
+</div>`;
+
+export const transformDemo = `<div class="d-grid gap-2" style="max-width: 18rem">
+  <p class="small fw-medium text-body-secondary text-uppercase mb-0">Platform</p>
+  <div class="d-flex align-items-center gap-2">
+    <span class="small text-capitalize">john doe</span>
+    <span class="badge badge-outline text-lowercase">ADMIN</span>
+  </div>
+</div>`;
+
+export const wrapDemo = `<div class="d-grid gap-3 w-100" style="max-width: 18rem">
+  <p class="small text-body-secondary text-truncate mb-0">A very long file name that does not fit on one line.pdf</p>
+  <p class="small text-break mb-0">https://example.com/a-link-without-any-spaces-that-would-overflow-its-box</p>
+  <div class="border rounded-2 px-2 py-1 small" style="width: 9rem">
+    <span class="text-nowrap">Stays on one line, past the box</span>
+  </div>
+</div>`;
+
+export const valignDemo = `<p class="small mb-0">
+  <img class="align-middle rounded-circle" src="https://github.com/shadcn.png" alt="" width="24" height="24">
+  Centered on the text, and
+  <img class="align-text-bottom rounded-circle" src="https://github.com/shadcn.png" alt="" width="24" height="24">
+  on its bottom edge.
+</p>`;
+
+export const weightTw = { "fw-light": "font-light", "fw-normal": "font-normal", "fw-medium": "font-medium", "fw-semibold": "font-semibold", "fw-bold": "font-bold" };
+export const lhTw = { "lh-1": "leading-none", "lh-sm": "leading-tight", "lh-base": "leading-normal", "lh-lg": "leading-loose" };
+export const linkTw = { "link-primary": "text-primary", "link-secondary": "text-muted-foreground", "link-danger": "text-destructive", "link-body-emphasis": "text-foreground" };
+export const alignTw = { "text-start": "text-left", "text-end": "text-right", "text-center": "text-center" };
+export const decoTw = { "text-decoration-none": "no-underline", "text-decoration-underline": "underline", "text-decoration-line-through": "line-through" };
+export const transformTw = { "text-lowercase": "lowercase", "text-uppercase": "uppercase", "text-capitalize": "capitalize" };
+export const wrapTw = { "text-wrap": "text-wrap", "text-nowrap": "whitespace-nowrap", "text-break": "wrap-break-word", "text-truncate": "truncate" };
+export const valignTw = Object.fromEntries(["baseline", "top", "middle", "bottom", "text-bottom", "text-top"].map((v) => [`align-${v}`, `align-${v}`]));
+
+Type utilities read shadcn's font tokens through the bridge. Sizes, weights and line heights are Bootstrap 5.3's own scale; the font size section explains how it differs from Tailwind's.
+
+## Font family
+
+Text uses `--font-sans` by default. `font-monospace` switches to `--font-mono` for code, keys and IDs.
+
+<V5Example title="A command in the mono font" code={familyDemo} minHeight="15rem" />
+
+| Class | CSS | shadcn token | Tailwind CSS |
+| --- | --- | --- | --- |
+| `font-monospace` | `font-family: var(--bs-font-monospace)` | `--font-mono` | `font-mono` |
+
+There's no class to switch back; set `style="font-family: var(--font-sans)"`. Change the fonts with the tokens, not the classes; see [Theming](/docs/v5/theming/).
+
+## Font size
+
+`fs-1` to `fs-6` set the size of a heading level, so the numbers run from large to small. `small` makes text 0.875 of the size around it, which is Tailwind's `text-sm` in body text. None of them change the line height.
+
+<V5Example title="Sizes from fs-1 to small" code={sizeDemo} minHeight="16.5rem" />
+
+| Class | On a 375px phone | From 1200px up | Closest Tailwind CSS |
+| --- | --- | --- | --- |
+| `fs-1` | 1.73rem | 2.5rem | `text-4xl` |
+| `fs-2` | 1.54rem | 2rem | `text-3xl` |
+| `fs-3` | 1.44rem | 1.75rem | `text-3xl` |
+| `fs-4` | 1.35rem | 1.5rem | `text-2xl` |
+| `fs-5` | 1.25rem | 1.25rem | `text-xl` |
+| `fs-6` | 1rem | 1rem | `text-base` |
+| `small` | 0.875em | 0.875em | `text-sm` |
+
+`fs-1` to `fs-4` grow with the viewport up to 1200px, so headings shrink on phones without a breakpoint class. For Tailwind's `text-xs` or an exact size, use `style="font-size: 0.75rem"`. For sizes above `fs-1`, `display-6` to `display-1` go from 2.5rem to 5rem in a light weight (300).
+
+<UtilityTable match="^fs-[1-6]$" />
+
+## Font style
+
+`fst-italic` and `fst-normal` set `font-style`.
+
+<V5Example title="An italic quote" code={styleDemo} minHeight="8rem" />
+
+| Class | CSS | Tailwind CSS |
+| --- | --- | --- |
+| `fst-italic` | `font-style: italic` | `italic` |
+| `fst-normal` | `font-style: normal` | `not-italic` |
+
+Tailwind's numeric classes have no utility. For digits of equal width in prices and counters (`tabular-nums`), set `style="font-variant-numeric: tabular-nums"`.
+
+## Font weight
+
+shadcn/ui uses three weights: `fw-medium` for labels, buttons and list titles, `fw-semibold` for card and dialog titles, `fw-bold` for page headings.
+
+<V5Example title="The weights shadcn/ui uses" code={weightDemo} minHeight="12rem" />
+
+<UtilityTable match="^fw-" tailwind={weightTw} />
+
+`fw-lighter` and `fw-bolder` are relative to the parent. Tailwind's `font-thin`, `font-extralight`, `font-extrabold` and `font-black` have no utility.
+
+## Line height
+
+`lh-1` sets the line height to 1, Tailwind's `leading-none`, which shadcn/ui puts on labels and titles that sit tight against other text. `lh-sm` suits headings set with `fs-*`.
+
+<V5Example title="Tight lines next to an avatar" code={lineDemo} minHeight="6rem" />
+
+<UtilityTable match="^lh-" tailwind={lhTw} />
+
+For `leading-relaxed` (1.625), set `style="line-height: 1.625"`.
+
+## Link
+
+Links are colored with `--primary` and underlined 4px below the text, through the bridge. `link-secondary`, `link-danger` and the other colors change the text and the underline together, with their own hover color. `link-opacity-*` fades the text, and its `-hover` version changes it on hover. To make a link take the color of the text around it, add `text-reset`.
+
+<V5Example title="Muted links in a login card" code={linkDemo} minHeight="14rem" />
+
+<UtilityTable match="^link-(primary|secondary|success|danger|warning|info|light|dark|body-emphasis)$" tailwind={linkTw} limit={9} />
+
+<UtilityTable match="^link-opacity-[0-9]+$" />
+
+[Icon link](/docs/v5/utilities/helpers/#icon-link) and [Stretched link](/docs/v5/utilities/helpers/#stretched-link) are helpers.
+
+## Text alignment
+
+`text-start`, `text-center` and `text-end` align text, with responsive versions (`text-md-start`). `start` and `end` are left and right, swapped by `bootstrap.rtl.css`.
+
+<V5Example title="A centered header and right-aligned amounts" code={alignDemo} minHeight="15.5rem" />
+
+<UtilityTable match="^text-(start|end|center)$" tailwind={alignTw} />
+
+There's no class for justified text (Tailwind's `text-justify`).
+
+## Text decoration
+
+`text-decoration-none`, `text-decoration-underline` and `text-decoration-line-through` set the line. On links, `link-offset-1` to `-3` move the underline and `link-underline-opacity-*` fades it, each with a `-hover` version.
+
+<V5Example title="Strikethrough prices and underline styles" code={decorationDemo} minHeight="12rem" />
+
+<UtilityTable match="^(text-decoration-|link-offset-|link-underline)" tailwind={decoTw} limit={9} />
+
+`link-underline-opacity-*` needs a class that colors the underline: a color such as `link-danger`, or `link-underline` for `--primary`. There's no utility for the thickness; set `text-decoration-thickness` in `style`.
+
+## Text transform
+
+`text-uppercase`, `text-lowercase` and `text-capitalize` change the case without touching the content. They suit small group labels and table headers.
+
+<V5Example title="An uppercase group label" code={transformDemo} minHeight="7rem" />
+
+<UtilityTable match="^text-(lowercase|uppercase|capitalize)$" tailwind={transformTw} />
+
+## Text wrapping
+
+`text-truncate` cuts one line off with an ellipsis, `text-break` breaks long words, `text-nowrap` keeps text on one line and `text-wrap` lets it wrap again, for example in a badge.
+
+<V5Example title="Truncate, break and nowrap" code={wrapDemo} minHeight="13rem" />
+
+<UtilityTable match="^text-(wrap|nowrap|break|truncate)$" tailwind={wrapTw} />
+
+For Tailwind's `text-balance`, `text-pretty` and `line-clamp-*`, there's no utility; set `text-wrap: balance`, `text-wrap: pretty` or `-webkit-line-clamp` in your own CSS.
+
+## Vertical align
+
+`align-*` sets `vertical-align` on inline, inline-block and table cell elements. In a flex row, use `align-items-*` from [Flex & Grid](/docs/v5/utilities/flex-grid/#align-items) instead.
+
+<V5Example title="Images in a line of text" code={valignDemo} minHeight="6rem" />
+
+<UtilityTable match="^align-(baseline|top|middle|bottom|text-bottom|text-top)$" tailwind={valignTw} />
+
+<BootstrapRef v5={{ "Text": "utilities/text", "Link": "utilities/link", "Colored links": "helpers/colored-links", "Vertical align": "utilities/vertical-align", "Typography": "content/typography" }} />

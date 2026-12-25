@@ -1,0 +1,9 @@
+// Collapsible: shadcn's collapsible on Bootstrap 5's .collapse plugin. Same markup and
+// .collapsible-icon as on Bootstrap 6.
+@use "../../components/collapsible";
+
+// Bootstrap 5's display utilities are !important, so a closed panel with .d-flex or .d-grid would
+// stay open. shadcn's examples put the layout on the panel itself.
+.collapsible .collapse:not(.show, .navbar-collapse) {
+  display: none !important;
+}

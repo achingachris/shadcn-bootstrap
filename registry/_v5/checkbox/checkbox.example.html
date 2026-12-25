@@ -1,0 +1,45 @@
+<!-- example: Default -->
+<div class="d-flex align-items-center gap-2">
+  <input class="form-check-input" type="checkbox" id="check-terms">
+  <label class="form-label" for="check-terms">Accept terms and conditions</label>
+</div>
+
+<!-- example: With description -->
+<div class="d-flex align-items-start gap-2">
+  <input class="form-check-input" type="checkbox" id="check-terms-2" checked>
+  <div class="d-grid gap-2">
+    <label class="form-label mb-0" for="check-terms-2">Accept terms and conditions</label>
+    <p class="small text-body-secondary mb-0">By clicking this checkbox, you agree to the terms and conditions.</p>
+  </div>
+</div>
+
+<!-- example: Disabled -->
+<div class="d-flex align-items-center gap-2">
+  <input class="form-check-input" type="checkbox" id="check-notify" disabled>
+  <label class="form-label" for="check-notify">Enable notifications</label>
+</div>
+
+<!-- example: Card style -->
+<label class="d-flex align-items-start gap-3 border rounded-3 p-3" style="max-width: 24rem" for="check-card">
+  <input class="form-check-input" type="checkbox" id="check-card" checked>
+  <span class="d-grid gap-1">
+    <span class="fw-medium small">Enable notifications</span>
+    <span class="small text-body-secondary">You can enable or disable notifications at any time.</span>
+  </span>
+</label>
+
+<!-- example: Form check -->
+<div>
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" id="check-row-1" checked>
+    <label class="form-check-label" for="check-row-1">Bootstrap's form-check row</label>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input is-invalid" type="checkbox" id="check-row-2">
+    <label class="form-check-label" for="check-row-2">Invalid</label>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" id="check-row-3" checked disabled>
+    <label class="form-check-label" for="check-row-3">Disabled</label>
+  </div>
+</div>

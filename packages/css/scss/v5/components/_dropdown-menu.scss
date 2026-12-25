@@ -1,0 +1,265 @@
+// Dropdown Menu: shadcn's menu on Bootstrap 5's .dropdown (its Dropdown plugin opens it and Popper
+// positions it). Context Menu and Menubar reuse everything here.
+//
+//   root           .dropdown (+ .dropdown-contents: no box of its own, what <DropdownMenu> renders)
+//   trigger        [data-bs-toggle="dropdown"] (any button, e.g. .btn.btn-outline-secondary)
+//   content        .dropdown-menu[role="menu"]
+//   label          .dropdown-header (+ .menu-item-inset)
+//   item           .dropdown-item[role="menuitem"] (+ .menu-item-inset, .text-danger, :disabled / .disabled)
+//   shortcut       .menu-shortcut
+//   separator      hr.dropdown-divider
+//   checkbox item  .dropdown-item[role="menuitemcheckbox"][aria-checked] > .menu-item-indicator > svg
+//   radio item     .dropdown-item[role="menuitemradio"][aria-checked] > .menu-item-indicator > svg
+//   sub-menu       .submenu.dropend > .dropdown-item[data-bs-toggle="dropdown"] + .dropdown-menu
+//
+// Without the components, a menu with a sub-menu needs data-bs-auto-close="outside" on its trigger.
+
+// lucide's chevron-down
+$chevron: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m6 9 6 6 6-6'/%3e%3c/svg%3e");
+// Bootstrap's breakpoint infixes, for .dropdown-menu-md-end and the like
+$breakpoints: ("": 0, "-sm": 576px, "-md": 768px, "-lg": 992px, "-xl": 1200px, "-xxl": 1400px);
+
+// Radix's root renders no box. In a navbar it needs one, because Bootstrap positions the menu with CSS there.
+.dropdown-contents {
+  display: block;
+
+  &:not(.navbar *) {
+    display: contents;
+  }
+}
+
+// Angular's sub-menu hosts are custom elements, inline by default.
+.submenu {
+  display: block;
+}
+
+.dropdown-menu {
+  --bs-dropdown-min-width: 8rem;
+  --bs-dropdown-padding-x: 0.25rem;
+  --bs-dropdown-padding-y: 0.25rem;
+  --bs-dropdown-font-size: 0.875rem;
+  --bs-dropdown-color: var(--popover-foreground);
+  --bs-dropdown-bg: var(--popover);
+  --bs-dropdown-border-color: var(--border);
+  --bs-dropdown-border-radius: var(--bs-radius-4);
+  --bs-dropdown-box-shadow: var(--bs-box-shadow);
+  --bs-dropdown-divider-bg: var(--border);
+  --bs-dropdown-divider-margin-y: 0.25rem;
+  --bs-dropdown-link-color: var(--popover-foreground);
+  --bs-dropdown-link-hover-color: var(--accent-foreground);
+  --bs-dropdown-link-hover-bg: var(--accent);
+  --bs-dropdown-link-active-color: var(--accent-foreground);
+  --bs-dropdown-link-active-bg: var(--accent);
+  --bs-dropdown-link-disabled-color: var(--popover-foreground);
+  --bs-dropdown-item-padding-x: 0.5rem;
+  --bs-dropdown-item-padding-y: 0.375rem;
+  --bs-dropdown-item-border-radius: var(--bs-radius-3);
+  --bs-dropdown-header-color: var(--popover-foreground);
+  --bs-dropdown-header-padding-x: 0.5rem;
+  --bs-dropdown-header-padding-y: 0.375rem;
+
+  line-height: 1.25rem;
+  text-align: start;
+  box-shadow: var(--bs-dropdown-box-shadow);
+
+  // shadcn's SubContent sits one shadow step higher.
+  .submenu > & {
+    --bs-dropdown-box-shadow: var(--bs-box-shadow-lg);
+  }
+}
+
+.dropdown-menu-dark {
+  color-scheme: dark;
+}
+
+.dropdown-header {
+  font-weight: 500;
+  line-height: inherit;
+}
+
+.dropdown-item {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  cursor: default;
+  user-select: none;
+
+  // Transparent, so only forced colors shows it: they drop the background that marks the item.
+  &:focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+  }
+
+  // shadcn's [&_svg]: 16px, muted, never the click target.
+  svg {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    color: var(--muted-foreground);
+    pointer-events: none;
+  }
+
+  &.disabled,
+  &:disabled,
+  &[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  // Destructive (shadcn variant="destructive"): red text, red-tinted highlight.
+  &.text-danger {
+    --bs-dropdown-link-hover-bg: light-dark(
+      color-mix(in oklch, var(--destructive) 10%, transparent),
+      color-mix(in oklch, var(--destructive) 20%, transparent)
+    );
+    --bs-dropdown-link-active-bg: var(--bs-dropdown-link-hover-bg);
+
+    svg {
+      color: inherit;
+    }
+  }
+}
+
+// Inset: line the text up with items that carry an icon or indicator.
+.menu-item-inset {
+  padding-inline-start: 2rem;
+}
+
+.menu-shortcut {
+  margin-inline-start: auto;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--muted-foreground);
+}
+
+.dropdown-divider {
+  margin-inline: calc(var(--bs-dropdown-padding-x) * -1);
+}
+
+// Checkbox and radio items: the indicator sits in the inset gutter.
+.dropdown-item[role="menuitemcheckbox"],
+.dropdown-item[role="menuitemradio"] {
+  padding-inline-start: 2rem;
+}
+
+.menu-item-indicator {
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.875rem;
+  height: 0.875rem;
+  pointer-events: none;
+  visibility: hidden;
+
+  svg {
+    color: currentcolor;
+  }
+
+  [aria-checked="true"] > & {
+    visibility: visible;
+  }
+
+  [role="menuitemradio"] > & svg {
+    width: 0.5rem;
+    height: 0.5rem;
+    fill: currentcolor;
+  }
+}
+
+//
+// Chevrons: Bootstrap draws carets with borders on .dropdown-toggle
+//
+
+@mixin chevron {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  content: "";
+  background-color: currentcolor;
+  border: 0;
+  mask: $chevron center / contain no-repeat;
+}
+
+:is(.dropdown-toggle, .dropup .dropdown-toggle)::after,
+.dropstart .dropdown-toggle::before {
+  @include chevron;
+
+  margin-inline: 0.25rem 0;
+  vertical-align: -0.15em;
+}
+
+.dropstart .dropdown-toggle::before {
+  margin-inline: 0 0.25rem;
+  rotate: 90deg;
+}
+
+.dropup .dropdown-toggle::after {
+  rotate: 180deg;
+}
+
+.dropend .dropdown-toggle::after {
+  rotate: -90deg;
+}
+
+// .btn is a flex row with a gap.
+.btn.dropdown-toggle.dropdown-toggle::before,
+.btn.dropdown-toggle.dropdown-toggle::after {
+  margin-inline: 0;
+}
+
+.submenu > .dropdown-item {
+  &::after {
+    @include chevron;
+
+    margin-inline-start: auto;
+    color: var(--muted-foreground);
+    rotate: -90deg;
+  }
+
+  &.show {
+    color: var(--bs-dropdown-link-hover-color);
+    background-color: var(--bs-dropdown-link-hover-bg);
+  }
+}
+
+.dropend .dropdown-toggle:dir(rtl)::after,
+.submenu > .dropdown-item:dir(rtl)::after {
+  rotate: 90deg;
+}
+
+.dropstart .dropdown-toggle:dir(rtl)::before {
+  rotate: -90deg;
+}
+
+//
+// Menus Bootstrap places with CSS (in a navbar, or data-bs-display="static"), under dir="rtl"
+//
+
+.dropdown-menu[data-bs-popper]:dir(rtl) {
+  inset-inline: 0 auto;
+
+  .dropend > & {
+    inset-inline: 100% auto;
+    margin-inline: var(--bs-dropdown-spacer) 0;
+  }
+
+  .dropstart > & {
+    inset-inline: auto 100%;
+    margin-inline: 0 var(--bs-dropdown-spacer);
+  }
+}
+
+@each $infix, $width in $breakpoints {
+  @media (width >= $width) {
+    .dropdown-menu#{$infix}-start[data-bs-popper]:dir(rtl) {
+      inset-inline: 0 auto;
+    }
+
+    .dropdown-menu#{$infix}-end[data-bs-popper]:dir(rtl) {
+      inset-inline: auto 0;
+    }
+  }
+}

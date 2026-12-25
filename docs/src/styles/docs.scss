@@ -97,6 +97,12 @@
     margin-inline-start: 1rem;
     font-size: 0.875rem;
 
+    // Small laptops: every link still fits next to the search and the version switcher.
+    @media (width < 1200px) {
+      gap: 0.75rem;
+      margin-inline-start: 0;
+    }
+
     a {
       color: var(--muted-foreground);
       text-decoration: none;
@@ -125,8 +131,29 @@
 
   .docs-jump {
     flex: 0 1 13rem;
-    min-width: 7rem;
+    min-width: 6rem;
     margin-inline-end: 0.5rem;
+  }
+
+  .docs-version-note {
+    margin: 1rem 0 0;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .docs-version svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .docs-version-menu {
+    min-width: 13rem;
+
+    .menu-item {
+      justify-content: space-between;
+    }
   }
 
   .docs-theme-toggle {

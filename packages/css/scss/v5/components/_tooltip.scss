@@ -1,0 +1,28 @@
+// Tooltip: Bootstrap 6's partial on Bootstrap 5's .tooltip.
+//
+//   <button type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" data-bs-title="Add to library">Hover</button>
+//   data-bs-placement="top|right|bottom|left" is shadcn's `side` (default top).
+//
+// Bootstrap 5 doesn't start tooltips from the attributes: the components create theirs, plain HTML
+// calls new bootstrap.Tooltip(element) once per trigger.
+@use "../../components/tooltip";
+
+// Popper places the tooltip with a transform, which scaling the element would shift: zoom its box instead.
+.tooltip {
+  scale: none;
+
+  &.fade:not(.show) .tooltip-inner {
+    scale: 0.95;
+  }
+
+  &[data-popper-placement^="top"] .tooltip-inner { transform-origin: bottom center; }
+  &[data-popper-placement^="bottom"] .tooltip-inner { transform-origin: top center; }
+  &[data-popper-placement^="right"] .tooltip-inner { transform-origin: center left; }
+  &[data-popper-placement^="left"] .tooltip-inner { transform-origin: center right; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tooltip.fade .tooltip-inner {
+    transition: scale 0.15s ease-out;
+  }
+}

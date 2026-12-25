@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "field",
+  "title": "Field",
+  "description": "Combine labels, controls, and help text to compose accessible form fields and grouped inputs.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".field-set",
+      ".field-legend",
+      ".field-group",
+      ".form-field",
+      ".form-field-horizontal",
+      ".form-field-content",
+      ".form-label",
+      ".field-title",
+      ".form-text",
+      ".field-separator",
+      ".field-error"
+    ]
+  },
+  "files": [
+    {
+      "path": "field.css",
+      "type": "css"
+    },
+    {
+      "path": "field.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/field.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/Field.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/FieldContent.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/FieldDescription.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/FieldError.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/FieldGroup.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/FieldLabel.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/FieldLegend.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/FieldSeparator.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/FieldSet.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/FieldTitle.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/field.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [
+    "label"
+  ],
+  "cssVars": [
+    "--muted-foreground",
+    "--destructive",
+    "--border",
+    "--background",
+    "--card",
+    "--primary"
+  ]
+}

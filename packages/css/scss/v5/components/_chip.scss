@@ -1,0 +1,82 @@
+// Chip: Bootstrap 5 has no chip. The first block is what the Bootstrap 6 partial takes from
+// Bootstrap 6's .chip; that partial then adds shadcn's colors, sizes and states.
+@use "sass:meta";
+@use "../mixins" as *;
+
+.chip {
+  --bs-chip-img-size: 1.25rem;
+
+  display: inline-flex;
+  gap: var(--bs-chip-gap);
+  align-items: center;
+  height: var(--bs-chip-height);
+  padding-inline: var(--bs-chip-padding-x);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--bs-chip-color);
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  background-color: var(--bs-chip-bg);
+  border: var(--bs-border-width) solid var(--bs-chip-border-color);
+  border-radius: var(--bs-chip-border-radius);
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.chip-img {
+  width: var(--bs-chip-img-size);
+  height: var(--bs-chip-img-size);
+  border-radius: 50%;
+
+  &:first-child {
+    margin-inline-start: -0.375rem;
+  }
+}
+
+.chip-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: calc(var(--bs-chip-gap) * -0.25);
+
+  > :is(svg, img) {
+    width: var(--bs-chip-icon-size);
+    height: var(--bs-chip-icon-size);
+  }
+
+  > img {
+    object-fit: cover;
+    border-radius: 50%;
+  }
+}
+
+.chip-dismiss {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--bs-chip-dismiss-size);
+  height: var(--bs-chip-dismiss-size);
+  padding: 0;
+  margin-inline-end: calc(var(--bs-chip-padding-x) * -0.25);
+  color: inherit;
+  background: transparent;
+  border: 0;
+  opacity: var(--bs-chip-dismiss-opacity);
+
+  &:hover {
+    opacity: var(--bs-chip-dismiss-hover-opacity);
+  }
+
+  &:focus-visible {
+    opacity: 1;
+
+    @include focus-ring;
+  }
+}
+
+@include meta.load-css("../../components/chip");

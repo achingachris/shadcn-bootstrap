@@ -1,0 +1,58 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Effects
+description: Opacity and shadows, and how Bootstrap's steps compare with Tailwind's.
+eyebrow: Utilities
+---
+import V5Example from "../../../../components/V5Example.astro";
+import UtilityTable from "../../../../components/UtilityTable.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+
+export const opacityDemo = `<div class="d-grid gap-2 w-100" style="max-width: 22rem">
+  <div class="d-flex align-items-center gap-2 border rounded-4 p-3">
+    <span class="avatar"><img class="avatar-img" src="https://github.com/shadcn.png" alt="@shadcn"><span class="avatar-fallback">CN</span></span>
+    <span class="small fw-medium flex-fill">Available</span>
+  </div>
+  <div class="d-flex align-items-center gap-2 border rounded-4 p-3 opacity-50">
+    <span class="avatar"><img class="avatar-img" src="https://github.com/evilrabbit.png" alt="@evilrabbit"><span class="avatar-fallback">ER</span></span>
+    <span class="small fw-medium flex-fill">Away</span>
+  </div>
+</div>`;
+
+export const shadowDemo = `<div class="d-flex flex-wrap gap-4 small">
+  <div class="border rounded-3 shadow-none px-3 py-2">shadow-none</div>
+  <div class="border rounded-3 shadow-sm px-3 py-2">shadow-sm</div>
+  <div class="border rounded-3 shadow px-3 py-2">shadow</div>
+  <div class="border rounded-3 shadow-lg px-3 py-2">shadow-lg</div>
+</div>`;
+
+export const opacityTw = { "opacity-0": "opacity-0", "opacity-25": "opacity-25", "opacity-50": "opacity-50", "opacity-75": "opacity-75", "opacity-100": "opacity-100" };
+export const shadowTw = { "shadow-sm": "shadow-sm", "shadow": "shadow-md", "shadow-lg": "shadow-lg", "shadow-none": "shadow-none" };
+
+Effects change how an element looks without changing its layout. Components set their own shadows and motion; use these for your own blocks and to adjust a component in one place.
+
+Bootstrap 5.3 has no utilities for transitions or animations (Tailwind's `transition-*`, `duration-*`, `animate-*`). [Spinner](/docs/v5/components/spinner/) and [Skeleton](/docs/v5/components/skeleton/) bring their own animation, and [Motion](/docs/v5/customize/motion/) covers component transitions.
+
+## Opacity
+
+`opacity-*` fades a whole element, children included. To fade only a color, use `text-opacity-*`, `bg-opacity-*` or `border-opacity-*` from [Color](/docs/v5/utilities/color/) and [Borders](/docs/v5/utilities/borders/#border-color) instead.
+
+<V5Example title="A dimmed row" code={opacityDemo} minHeight="14rem" />
+
+<UtilityTable match="^opacity-" tailwind={opacityTw} />
+
+For Tailwind's other values (`opacity-60`, `opacity-90`), set `style="opacity: 0.6"`. Dimming isn't disabling: a faded control still works, so pair it with `disabled` or `inert`.
+
+## Shadows
+
+`shadow-sm`, `shadow` and `shadow-lg` add a shadow, and `shadow-none` removes one, for example from an outline button.
+
+<V5Example title="Every shadow step" code={shadowDemo} minHeight="8rem" />
+
+<UtilityTable match="^shadow(-sm|-lg|-none)?$" tailwind={shadowTw} />
+
+The bridge sets the variables behind them to shadcn's values, so they look like Tailwind's `shadow-sm`, `shadow-md` and `shadow-lg`. They're black at 10%, the same in both color modes, so on a dark page a border separates surfaces better than a shadow.
+
+There's no class for `shadow-xs`, which shadcn/ui puts on inputs and outline buttons; read the bridge's variable instead: `style="box-shadow: var(--bs-box-shadow-xs)"`. Tailwind's `shadow-xl` and colored shadows (`shadow-blue-500/50`) need a `box-shadow` in your own CSS.
+
+<BootstrapRef v5={{ "Opacity": "utilities/opacity", "Shadows": "utilities/shadows" }} />

@@ -1,0 +1,68 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Angular
+eyebrow: Frameworks
+description: Use shadcn-bootstrap components in an Angular app on Bootstrap 5.3.
+---
+import Example from "../../../../components/Example.astro";
+import Terminal from "../../../../components/Terminal.astro";
+import CodeBlock from "../../../../components/CodeBlock.astro";
+import { V5_VERSION } from "../../../../lib/build-info";
+import { addCommand, angular, installOutput } from "../../../../lib/framework-snippets";
+import { v5Frame } from "../../../../lib/v5-frame";
+import { add, demoHtml, init, installCommand, jsDemoHtml, modeToggle, modeToggleHtml } from "../../../../lib/v5-snippets";
+
+export const copyCommand = `mkdir -p src/app/ui
+for c in button card input label; do cp node_modules/shadcn-bootstrap/dist/registry/v5/$c/angular/*.ts src/app/ui/; done
+ls src/app/ui`;
+export const copyOutput = `button.ts  card.ts  input.ts  label.ts`;
+
+The CLI copies standalone components and directives into `src/app/ui/`. Following Angular conventions (and spartan/ui, the Angular shadcn port), native elements get a directive, `<button sbButton variant="outline">` and `<input sbInput>`, so forms and accessibility work as usual. Composite parts are elements: `<sb-card>`, `<sb-card-header>`, `<sb-switch>`. Everything renders Bootstrap 5.3 classes, styled by shadcn-bootstrap's CSS.
+
+## Set up the project
+
+Run `init --bootstrap 5` in the project folder. It detects Angular, writes `components.json`, copies `tokens.css`, `bridge.css` and an empty `components/index.css` into `src/styles/`, installs Bootstrap 5.3, Popper and Bootstrap's types with your package manager, adds the files to `styles` in `angular.json`, and loads Bootstrap's JavaScript from the root component with `afterNextRender`. Running it again changes nothing. Pass `-y` to take the defaults and `--no-install` to print the install commands instead.
+
+<Terminal command="npx shadcn-bootstrap init --bootstrap 5" output={init.angular} planned={V5_VERSION} />
+
+## Add components
+
+`add` copies each component into `src/app/ui/`, along with the components it needs, and its CSS into `src/styles/components/`, imported from `src/styles/components/index.css`. It needs no flag: `components.json` records the Bootstrap version. It won't overwrite a file you've edited unless you pass `--overwrite`.
+
+<Terminal command={addCommand} output={add.angular} planned={V5_VERSION} />
+
+Prefer to copy by hand? Install the packages, then copy the files from shadcn-bootstrap, one folder per component under `node_modules/shadcn-bootstrap/dist/registry/v5/`. A component's `<name>.json` lists its files and, in `registryDependencies`, the other components it needs (Input needs Label, which the commands below include). Dialog, Dropdown Menu and Tooltip also have a `<name>-behavior.ts` beside the framework folders: copy it next to the component. Their CSS then comes from the bundle (below).
+
+<Terminal command={installCommand} output={installOutput} />
+
+<Terminal command="npm install --save-dev @types/bootstrap@^5.2.10" />
+
+<Terminal command={copyCommand} output={copyOutput} />
+
+## Add the CSS
+
+Bootstrap first, then shadcn-bootstrap's files, in the build target's `styles`, ahead of your own stylesheet. This is what `init` writes. Keep the order: Bootstrap 5.3 has no cascade layers, so a later rule wins.
+
+<CodeBlock lang="json" label="angular.json (excerpt)" code={angular.styles} />
+
+Copying by hand? Those three files aren't in your project: list the bundle instead, `"node_modules/shadcn-bootstrap/dist/css/v5/shadcn-bootstrap.min.css"`, after Bootstrap's CSS. It holds the tokens, the bridge and the CSS of every component with a Bootstrap 5.3 version.
+
+## Load Bootstrap's JavaScript
+
+Bootstrap 5's JavaScript reads `document`. Import it in `afterNextRender`, which only runs in the browser, so it also works with server-side rendering. `init` adds this to the root component. It handles clicks and keys from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes then work in every template. Bootstrap 5 starts some plugins from their attributes only once, when the page loads (Carousel, Scrollspy), and never starts tooltips and its own popovers. The components do it when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
+
+<Example title="Output: data-bs-toggle works" label="src/app/app.ts" lang="ts" code={angular.app} srcdoc={v5Frame(jsDemoHtml)} minHeight="14rem" />
+
+## Use components
+
+<Example title="Output" label="src/app/create-project.ts" lang="ts" code={angular.createProject} srcdoc={v5Frame(demoHtml)} minHeight="20rem" />
+
+Component pages show their examples in the **Angular** tab.
+
+## Dark mode
+
+Bootstrap 5.3 is light until `data-bs-theme="dark"` is set, so **System** looks the operating system's mode up:
+
+<Example title="Output: toggles the preview" label="src/app/mode-toggle.ts" lang="ts" code={modeToggle.angular} srcdoc={v5Frame(modeToggleHtml)} minHeight="8rem" />
+
+To restore the saved mode without a flash, and to follow the system from the first visit, put the script from [Dark mode](/docs/v5/dark-mode/#follow-the-system) in `src/index.html`'s `<head>`.

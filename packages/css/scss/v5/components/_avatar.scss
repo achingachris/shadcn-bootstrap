@@ -1,0 +1,60 @@
+// Avatar: Bootstrap 5 has no avatar. The first block is what the Bootstrap 6 partial takes from
+// Bootstrap 6's .avatar; that partial then adds shadcn's sizes, badge and group.
+@use "sass:meta";
+
+.avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--bs-avatar-size);
+  height: var(--bs-avatar-size);
+  font-weight: var(--bs-avatar-font-weight);
+  line-height: 1;
+  color: var(--bs-avatar-color);
+  text-decoration: none;
+  vertical-align: middle;
+  background-color: var(--bs-avatar-bg);
+  border-radius: 50%;
+
+  // Forced colors mode removes the background color: show the edge with an outline.
+  @media (forced-colors: active) {
+    outline: 1px solid transparent;
+  }
+}
+
+.avatar-status {
+  position: absolute;
+  width: var(--bs-avatar-status-size);
+  height: var(--bs-avatar-status-size);
+  border-radius: 50%;
+
+  // The color tells the status, so forced colors mode keeps it.
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+  }
+
+  &.status-online {
+    background-color: var(--bs-green);
+  }
+
+  &.status-away {
+    background-color: var(--bs-yellow);
+  }
+
+  &.status-busy {
+    background-color: var(--bs-red);
+    border-radius: 20%;
+  }
+
+  &.status-offline {
+    background-color: var(--bs-gray-400);
+    border-radius: 20%;
+  }
+}
+
+.avatar-stack {
+  display: inline-flex;
+}
+
+@include meta.load-css("../../components/avatar");

@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "description": "Displays the path to the current resource using a hierarchy of links.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".breadcrumb",
+      ".breadcrumb-item",
+      ".breadcrumb-link",
+      ".breadcrumb-divider",
+      ".breadcrumb-ellipsis",
+      ".visually-hidden",
+      ".dropdown-menu",
+      ".dropdown-item"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "breadcrumb.css",
+      "type": "css"
+    },
+    {
+      "path": "breadcrumb.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/breadcrumb.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/Breadcrumb.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/BreadcrumbEllipsis.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/BreadcrumbItem.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/BreadcrumbLink.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/BreadcrumbList.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/BreadcrumbPage.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/BreadcrumbSeparator.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/breadcrumb.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [
+    "dropdown-menu"
+  ],
+  "cssVars": [
+    "--foreground",
+    "--muted-foreground",
+    "--ring",
+    "--radius"
+  ]
+}

@@ -1,0 +1,19 @@
+---
+import DocsLayout from "../../../../layouts/DocsLayout.astro";
+import { v5Alternative, v5Components, v6OnlyComponents } from "../../../../lib/bootstrap5";
+import { componentHrefV5 } from "../../../../lib/versions";
+---
+<DocsLayout
+  title="Components for Bootstrap 5.3"
+  description="shadcn/ui's components, names and props, built from Bootstrap 5.3's classes and JavaScript."
+  eyebrow="Bootstrap 5.3"
+  headings={[{ depth: 2, slug: "bootstrap-6-only", text: "Bootstrap 6 only" }]}
+>
+  <div class="docs-grid">
+    {v5Components.map((c) => <a class="docs-grid-item" href={componentHrefV5(c.name)}><strong>{c.title}</strong></a>)}
+  </div>
+  <h2 id="bootstrap-6-only">Bootstrap 6 only</h2>
+  <ul>
+    {v6OnlyComponents.map((c) => <li><a href={componentHrefV5(c.name)}>{c.title}</a>: {v5Alternative(c.name)}</li>)}
+  </ul>
+</DocsLayout>

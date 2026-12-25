@@ -9,7 +9,8 @@ shadcn-bootstrap brings shadcn/ui-style components to **Bootstrap 6** (`6.0.0-al
 1. **CSS**: shadcn tokens, a bridge onto Bootstrap's `--bs-*` variables, and one CSS file per component.
 2. **Components**: shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) for React/Next.js, Vue and Angular. They render Bootstrap classes; the CSS does the styling and Bootstrap's own JavaScript (`data-bs-*`) does the behavior. Besides shadcn/ui's 66, Bootstrap 6 components shadcn/ui has no counterpart for (Chip, List Group, Navbar, Stepper…) are built the same way (`origin: "bootstrap"` in the catalog).
 3. **A registry and a CLI** (`npx shadcn-bootstrap init` / `add`, the package's `bin`) that copies components into users' projects, shadcn-style. Users own the copied files.
-4. **Blocks**: page layouts and page sections built from the components (navbars, auth pages, sidebars, dashboards, marketing, settings, ecommerce, AI and more, one category per page under `/docs/blocks/`), modeled on shadcn/ui's blocks. React and Next.js (App Router) first, then a Vue and an Angular version and a plain HTML page for each.
+4. **Bootstrap 5.3 versions** of the components (`registry/_v5/`), the CSS and the registry, for projects that stay on 5.3. They share tokens, component names and props with the Bootstrap 6 ones. Bootstrap 6 stays the default everywhere.
+5. **Blocks**: page layouts and page sections built from the components (navbars, auth pages, sidebars, dashboards, marketing, settings, ecommerce, AI and more, one category per page under `/docs/blocks/`), modeled on shadcn/ui's blocks. React and Next.js (App Router) first, then a Vue and an Angular version and a plain HTML page for each. Bootstrap 6 only.
 
 Plain HTML projects skip the components and write Bootstrap markup directly. The primary audience is React, Next.js, Vue and Angular.
 
@@ -26,9 +27,10 @@ npm install
 | Command | What it does |
 | --- | --- |
 | `npm run build` | Builds `dist/css`, validates and builds `dist/registry`, copies the CLI to `dist/bin`, regenerates `agents/IMPLEMENTATION_PLAN.md` |
+| `npm run build:css -- --v5` | Rebuilds only `dist/css/v5` (the Bootstrap 5.3 bundle and bridge) |
 | `npm run lint` | Stylelint over `packages/css/**/*.scss` |
 | `npm test` | Builds the CSS, registry and CLI, then runs the CLI Vitest suite |
-| `npm run typecheck` | Type-checks every registry component: React 19 (`tsc`), Vue 3 (`vue-tsc`), Angular 20 (`ngc`, `strictTemplates`). Pass `react`, `vue` or `angular` to check only those, and `--block <name>` (repeatable) to check only those blocks |
+| `npm run typecheck` | Type-checks every registry component: React 19 (`tsc`), Vue 3 (`vue-tsc`), Angular 20 (`ngc`, `strictTemplates`). Covers the Bootstrap 6 and 5.3 versions. Pass `react`, `vue` or `angular` to check only those, `--component <name>` (repeatable) for those components and their dependencies, `--v5` for the Bootstrap 5.3 versions only, and `--block <name>` (repeatable) for those blocks |
 | `npm run docs:dev` | Docs site at http://localhost:4321 (also `.claude/launch.json` → `docs`) |
 | `npm run docs:build` | `npm run build`, then the static docs build into `docs/dist` |
 | `npm run build:charts` | Rewrites the chart galleries, `registry/chart/<type>.example.html` (the charts on `/docs/charts/<type>/`), the small charts at the top of `registry/chart/chart.example.html`, and a chart block per gallery chart (`registry/blocks/chart-<type>-<variant>/` and their `blocks` entries in `registry/catalog.json`), from the data and options in `scripts/build-chart-examples.mjs`. The output is committed; run it after changing that script |
@@ -48,6 +50,7 @@ packages/css/scss/_bridge.scss     shadcn tokens -> Bootstrap --bs-* variables
 packages/css/scss/_layers.scss     Bootstrap 6's cascade-layer order
 packages/css/scss/components/      One partial per component (_button.scss …)
 packages/css/scss/entries/         Bundle and bridge entry points
+packages/css/scss/v5/              Bootstrap 5.3: _bridge.scss, _mixins.scss and components/ (only what differs)
 registry/catalog.json              All components: shadcn's 66, Bootstrap-only ones (`origin: "bootstrap"`), Footer (`origin: "project"`, `section: "blocks"`); tier, batch, status, approach
 registry/schema.json               JSON Schema for manifests + catalog
 registry/<name>/<name>.json        Manifest (built components only)
@@ -55,6 +58,8 @@ registry/<name>/<name>.example.html  Reference markup, sections split by <!-- ex
 registry/chart/<type>.example.html   Chart galleries for /docs/charts/<type>/ (area, bar, line, pie, radar, radial, tooltip), same sections, one chart each. Generated: see `npm run build:charts`
 registry/<name>/{react,vue,angular}/ Component source per framework
 registry/blocks/<name>/            Blocks: <name>.json (registry:block) + react/page.tsx, react/components/*.tsx, html/<name>.html, vue/pages/*.vue, vue/components/*.vue, angular/app/<route>/*-page.ts, angular/components/*.ts
+registry/_v5/<name>/               The component for Bootstrap 5.3: same layout and file names; files marked `"shared": true` in the manifest are the Bootstrap 6 ones
+registry/_v5/unsupported.json      What to use instead of the Bootstrap 6 only components (shown by the CLI and the docs)
 registry/_lib/utils.ts             cn() helper used by React and Vue components
 packages/cli/src/                  The CLI (`init`, `add`, `diff`, `list`): plain ESM, no dependencies, Node 18+. Copied to dist/bin/ (the package's `bin`)
 scripts/                           build-css, build-registry, build-cli, build-plan, build-chart-examples, build-brand, typecheck-registry (+ lib.mjs)
@@ -104,15 +109,29 @@ dist/                              Build output (gitignored, published to npm)
 - APIs match shadcn: React has `variant`, `size`, `asChild`, `buttonVariants()`, `data-slot`, React 19 ref-as-prop (no `forwardRef`). A React part with `asChild` passes its child through the file's own `resolveChild()` before `isValidElement` (copy it from `button.tsx`): in `next dev` a child from a Server Component arrives as a lazy reference, not an element. Vue uses `<script setup>` SFCs, `as` instead of `asChild`, `v-model` on form controls, with `default-checked` (Checkbox, Switch) and `default-value` (Input, Textarea) for uncontrolled ones. A boolean model that has a `default-*` fallback is declared `defineModel<boolean | undefined>({ default: undefined })`: Vue casts an absent Boolean prop to `false`, so without it the fallback never runs. Angular uses standalone, signal inputs, an `sb` prefix, directives on native elements (`<button sbButton>`, `<input sbInput>`) and elements for composites (`<sb-card>`, `<sb-switch>`).
 - React and Vue import `cn` from `@/lib/utils`.
 
+### Bootstrap 5.3
+
+`node_modules/bootstrap5` is Bootstrap 5.3 (check names in its `dist/css/bootstrap.css`), `node_modules/bootstrap` is Bootstrap 6. A component supports 5.3 when `registry/_v5/<name>/` exists; there is no list to update, and the docs, the CLI and the bundle follow the folder.
+
+- **Share before copying.** A manifest entry with `"shared": true` uses the Bootstrap 6 file (or its Sass partial) unchanged. Use it whenever every class in the file exists in Bootstrap 5 or in our v5 CSS. A v5 partial can `@use "../../components/<name>"` and add only the differences. Never `@use` another component's partial: list it in `registryDependencies`.
+- **No `@layer` in `scss/v5/`.** Bootstrap 5 is unlayered, and unlayered CSS beats every layer. The build unwraps the layers of shared partials. So order and specificity decide: Bootstrap 5 first, ours after with equal or higher specificity, and utilities must still win.
+- **Class names:** Bootstrap 5's class when it has one (`.btn-primary`, `.form-check`, `.modal`, `.d-md-flex`), else the Bootstrap 6 name styled by our v5 CSS (`.btn-text`, `.avatar`), else our own name. `variants` and `bootstrap.classes` in the manifest list the v5 names. The registry build fails on a class only Bootstrap 6 defines.
+- **`!important`** only in the bridge, to override Bootstrap 5 utilities that are `!important` themselves.
+- **Colors:** the `--bs-*-rgb` triplets keep Bootstrap's values (`oklch()` has none), so replace every rule that reads one. 5.3 is light unless `data-bs-theme="dark"` is set.
+- **JavaScript:** Modal, Offcanvas and Dropdown instead of Dialog, Drawer and Menu. Tooltip and Popover don't start themselves: the component creates the instance and disposes of it on unmount.
+- File names, exports, props and `data-slot`s match the Bootstrap 6 version, so moving between versions is `add --overwrite`.
+
 ### Docs
 
 - **Every snippet shows its output.** Use `<Example>` (rendered output above the code) for HTML/CSS/JSX/Vue and `<Terminal>` (output below) for commands. A bare ` ```html `, `css`, `scss`, `jsx`, `tsx`, `vue` or shell fence in an `.mdx` page fails the build (Vite plugin in `docs/astro.config.mjs`). `<CodeBlock>` on its own is only for config files that render nothing (`components.json`, `angular.json`).
+- **The docs have two versions**, switched in the header (`VersionSwitcher.astro`, `docs/src/lib/versions.ts`). Bootstrap 6 is the default. The Bootstrap 5.3 version of `/docs/<path>/` is `/docs/v5/<path>/`, a file under `docs/src/pages/docs/v5/`. Each version covers only its own Bootstrap and links only its own pages; the 5.3 menus, header links and search are the Bootstrap 6 ones filtered to the pages that exist under `v5/`, so a new file joins them on its own. When you add or change a docs page, do the same for its 5.3 version when 5.3 has the feature.
+- The site itself runs on Bootstrap 6, so Bootstrap 5.3 markup is always previewed in a frame: `<V5Example>`, never `<Example>`. Component pages, charts and the theme generator come from `registry/_v5` and the shared examples. Their React, Vue and Angular code is made from the Bootstrap 6 example of the same title, with the utilities swapped for Bootstrap 5's (`docs/src/lib/v5-usage.ts`); an example that doesn't convert completely shows its HTML alone. Run `npm run build` before `docs:dev`: these pages read `dist/css/v5` and `dist/registry/v5`.
 - Component examples get React / Vue / Angular / HTML tabs from `<Example frameworks>`. Those versions are generated from the HTML by `docs/src/lib/frameworks.ts`; teach its `map()` any new markup instead of hand-writing framework code.
 - **MDX strips leading spaces from multi-line strings inside indented JSX attributes.** Put multi-line snippets in an `export const` at column 0 or a TypeScript module (see `docs/src/lib/framework-snippets.ts`), never inline in an attribute.
-- CLI output in the docs comes from `docs/src/lib/cli-output.ts` and `initOutput` in `docs/src/lib/framework-snippets.ts`, written to match what `packages/cli/src` prints: change both together. `<Terminal planned>` marks a CLI command; its badge ("from <CLI_VERSION>", currently 0.0.8) shows only while the published `VERSION` is below `CLI_VERSION`, so keep `planned` on them.
+- CLI output in the docs comes from `docs/src/lib/cli-output.ts` and `initOutput` in `docs/src/lib/framework-snippets.ts`, written to match what `packages/cli/src` prints: change both together. `<Terminal planned>` marks a CLI command; its badge ("from <CLI_VERSION>", currently 0.0.8) shows only while the published `VERSION` is below `CLI_VERSION`, so keep `planned` on them. An option that came later takes its own release: `planned={V5_VERSION}`.
 - The menu follows Bootstrap's docs: Customize, Layout, Content, Forms, Components (shadcn/ui's and Bootstrap's in one list), UI Blocks, Charts, Utilities. The menu and pages call the blocks section "UI Blocks" (URLs stay `/docs/blocks/`). A registry component with `section: "blocks"` in the catalog (Footer) is a page section: the docs list it under UI Blocks and serve its component page at `/docs/blocks/<name>/`; build its URL with `componentHref()` from `docs/src/lib/catalog.ts`, never by hand. The Forms menu has an entry for every page of Bootstrap's Forms section (`formsNav`); most link the component page, which Components lists too. Pages in those Bootstrap sections are written the shadcn/ui way (short lead, live previews built from our components, Tailwind equivalents) and end with `<BootstrapRef />`, which links the Bootstrap pages they cover. `docs/src/lib/bootstrap-coverage.ts` lists every Bootstrap docs page; when a Bootstrap alpha adds, renames or drops one, update it there. `<UtilityTable match="^gap-" />` lists a utility family straight from the installed `bootstrap.css`, so reference tables follow each alpha.
 - Don't mention or link `agents/` or the implementation plan from the README or the docs site.
-- **Never hard-code the package version in the docs.** Use `VERSION` from `docs/src/lib/build-info.ts` (read from `package.json`, which release-please bumps) for npm and CDN URLs, and `CLI_VERSION` for anything about the planned CLI. The docs then follow each release with no edits.
+- **Never hard-code the package version in the docs.** Use `VERSION` from `docs/src/lib/build-info.ts` (read from `package.json`, which release-please bumps) for npm and CDN URLs, `CLI_VERSION` for anything about the planned CLI, and `V5_VERSION` for Bootstrap 5.3 support. The docs then follow each release with no edits.
 
 ### Generated files
 
@@ -149,7 +168,16 @@ Don't use the shadcn logo or imply endorsement by or affiliation with shadcn. Ke
 3. Write `registry/<name>/react/<name>.tsx`, `vue/*.vue` + `vue/index.ts`, and `angular/<name>.ts`.
 4. Add `registry/<name>/<name>.json` listing every file, and `<name>.example.html`. Set `status: "built"` in `registry/catalog.json`.
 5. Extend `map()` in `docs/src/lib/frameworks.ts` for the new markup.
-6. Run `npm run build`, `npm run lint`, `npm run typecheck` and `npm run docs:build`, then check the page in `npm run docs:dev`: light, dark, `dir="rtl"`, keyboard focus, disabled and invalid states.
+6. Add the Bootstrap 5.3 version (below), or its alternative to `registry/_v5/unsupported.json` when it needs JavaScript only Bootstrap 6 has.
+7. Run `npm run build`, `npm run lint`, `npm run typecheck` and `npm run docs:build`, then check the page in `npm run docs:dev`: light, dark, `dir="rtl"`, keyboard focus, disabled and invalid states.
+
+### Its Bootstrap 5.3 version
+
+When you add or change a component, do the same for 5.3 in the same PR. A shared file follows on its own, but check that the change didn't bring a Bootstrap 6 only class or attribute into it: then stop sharing that file.
+
+1. Write `registry/_v5/<name>/<name>.json` (`$schema` is `../../schema.json#/$defs/manifest`) and `<name>.example.html`, marking as `"shared": true` what works unchanged.
+2. Write only the files that differ: `packages/css/scss/v5/components/_<name>.scss`, `registry/_v5/<name>/{react,vue,angular}/`.
+3. Run `npm run build`, `npm run lint` and `npm run typecheck -- --v5 --component <name>`. Then open the example markup on `node_modules/bootstrap5/dist/css/bootstrap.css` and `dist/css/v5/shadcn-bootstrap.css`: light, dark, `dir="rtl"`, keyboard focus, disabled and invalid.
 
 ## Adding a block
 
@@ -193,7 +221,7 @@ Blocks are listed in `blocks` in `registry/catalog.json` (a status per framework
 Release-please only bumps numbers. When a release changes what's true (the package or CLI is published, a component ships, a "planned" feature lands), update the prose too, in the same PR or straight after the merge-back into `dev`:
 
 - `README.md`: the **Status** paragraph, install sections, "planned for" notes.
-- Docs: the note at the top of `docs/src/pages/docs/installation.mdx`. If the CLI's first release goes out under a number other than `CLI_VERSION`, correct `CLI_VERSION`.
+- Docs: the note at the top of `docs/src/pages/docs/installation.mdx`. If the CLI's first release goes out under a number other than `CLI_VERSION`, correct `CLI_VERSION`; the same goes for `V5_VERSION` and Bootstrap 5.3 support.
 - `release` in `registry/catalog.json`: when a component is built, set it to the version it will ship in (the next patch before 1.0, e.g. `0.0.9` after `0.0.8`). The docs show "Built · unreleased" until `package.json` reaches that version, then "Built". If a release goes out under a different number, correct `release` for the components it shipped. Planned components keep their target milestone (`1.0.0`, `1.1.0`, `1.x`).
 - Then check with `npm view shadcn-bootstrap versions` and a jsDelivr URL that the version you're describing is really published.
 

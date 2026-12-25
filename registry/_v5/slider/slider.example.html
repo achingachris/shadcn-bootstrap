@@ -1,0 +1,14 @@
+<!-- example: Default -->
+<input type="range" class="form-range" min="0" max="100" step="1" value="50" aria-label="Volume" style="max-width: 60%">
+
+<!-- example: With label -->
+<div style="width: 60%">
+  <label class="form-label" for="slider-price">Price range</label>
+  <input type="range" class="form-range" id="slider-price" min="0" max="1000" step="10" value="250">
+</div>
+
+<!-- example: Disabled and invalid -->
+<div class="d-grid gap-3" style="width: 60%">
+  <input type="range" class="form-range" min="0" max="100" step="1" value="33" aria-label="Disabled" disabled>
+  <input type="range" class="form-range" min="0" max="100" step="1" value="66" aria-label="Invalid" aria-invalid="true">
+</div>

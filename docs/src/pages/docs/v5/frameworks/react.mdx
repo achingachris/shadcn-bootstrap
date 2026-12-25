@@ -1,0 +1,71 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: React
+eyebrow: Frameworks
+description: Use shadcn-bootstrap components in a React app built with Vite, on Bootstrap 5.3.
+---
+import Example from "../../../../components/Example.astro";
+import Terminal from "../../../../components/Terminal.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+import { V5_VERSION } from "../../../../lib/build-info";
+import { addCommand, installOutput, react } from "../../../../lib/framework-snippets";
+import { v5Frame } from "../../../../lib/v5-frame";
+import { add, demoHtml, init, installCommand, jsDemoHtml, modeToggle, modeToggleHtml } from "../../../../lib/v5-snippets";
+
+export const copyCommand = `mkdir -p src/components/ui src/lib
+for c in button card input label; do cp node_modules/shadcn-bootstrap/dist/registry/v5/$c/react/$c.tsx src/components/ui/; done
+cp node_modules/shadcn-bootstrap/dist/registry/v5/lib/utils.ts src/lib/
+ls src/components/ui src/lib`;
+export const copyOutput = `src/components/ui:
+button.tsx  card.tsx  input.tsx  label.tsx
+
+src/lib:
+utils.ts`;
+
+The CLI copies components into `src/components/ui/`. You use them like shadcn/ui: `<Button variant="outline">`, `<Card>`, `<CardHeader>`. They render Bootstrap 5.3 classes, styled by shadcn-bootstrap's CSS. This guide uses Vite; for server rendering, see [Next.js](/docs/v5/frameworks/next/).
+
+## Set up the project
+
+Run `init --bootstrap 5` in the project folder. It detects React, writes `components.json`, copies `tokens.css`, `bridge.css` and an empty `components/index.css` into `src/styles/`, writes `src/lib/utils.ts`, installs Bootstrap 5.3, Popper and Bootstrap's types with your package manager, and adds the CSS imports and `import "bootstrap";` to `src/main.tsx`. Running it again changes nothing. Pass `-y` to take the defaults and `--no-install` to print the install commands instead.
+
+<Terminal command="npx shadcn-bootstrap init --bootstrap 5" output={init.react} planned={V5_VERSION} />
+
+The components import from `@/`. Vite's React template has no such alias, so without one the CLI rewrites those imports to relative paths in the files it copies. Add the alias to `vite.config.ts` and `tsconfig.json` if you'd rather keep `@/`.
+
+## Add components
+
+`add` copies each component into `src/components/ui/`, along with the components it needs, and its CSS into `src/styles/components/`, imported from `src/styles/components/index.css`. It needs no flag: `components.json` records the Bootstrap version. It won't overwrite a file you've edited unless you pass `--overwrite`.
+
+<Terminal command={addCommand} output={add.react} planned={V5_VERSION} />
+
+Prefer to copy by hand? Install the packages, then copy the files from shadcn-bootstrap, one folder per component under `node_modules/shadcn-bootstrap/dist/registry/v5/`, plus `lib/utils.ts`, the `cn` helper they import from `@/lib/utils`. A component's `<name>.json` lists its files and, in `registryDependencies`, the other components it needs (Input needs Label, which the commands below include). Dialog, Dropdown Menu and Tooltip also have a `<name>-behavior.ts` beside the framework folders: copy it next to the component. Their CSS then comes from the bundle (below).
+
+<Terminal command={installCommand} output={installOutput} />
+
+<Terminal command={copyCommand} output={copyOutput} />
+
+In a TypeScript project, also run `npm install --save-dev @types/bootstrap@^5.2.10`: the components import Bootstrap's types, and Bootstrap 5 ships none.
+
+## Import CSS and JavaScript
+
+`main.tsx` imports Bootstrap's CSS, then shadcn-bootstrap's files, then Bootstrap's JavaScript: `init` adds those lines above your app's own CSS import. Keep that order, because Bootstrap 5.3 has no cascade layers and a later rule wins. Without server rendering, Bootstrap's JavaScript can load at the top level. It handles clicks and keys from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes work in everything React renders later. Bootstrap 5 starts some plugins from their attributes only once, when the page loads (Carousel, Scrollspy), and never starts tooltips and its own popovers. The components do it when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
+
+Copying by hand? Those three files aren't in your project: import the bundle instead, with `import "shadcn-bootstrap/v5";` in their place. It holds the tokens, the bridge and the CSS of every component with a Bootstrap 5.3 version.
+
+<Example title="Output: data-bs-toggle works" label="src/main.tsx" lang="tsx" code={react.main} srcdoc={v5Frame(jsDemoHtml)} minHeight="14rem" />
+
+## Use components
+
+<Example title="Output" label="src/App.tsx" lang="tsx" code={react.app} srcdoc={v5Frame(demoHtml)} minHeight="20rem" />
+
+Component pages show their examples in the **React / Next.js** tab.
+
+## Dark mode
+
+Bootstrap 5.3 is light until `data-bs-theme="dark"` is set, so **System** looks the operating system's mode up:
+
+<Example title="Output: toggles the preview" label="src/components/mode-toggle.tsx" lang="tsx" code={modeToggle.react} srcdoc={v5Frame(modeToggleHtml)} minHeight="8rem" />
+
+To restore the saved mode without a flash, and to follow the system from the first visit, put the script from [Dark mode](/docs/v5/dark-mode/#follow-the-system) in `index.html`'s `<head>`.
+
+<BootstrapRef v5={{ "Vite": "getting-started/vite", "JavaScript": "getting-started/javascript" }} />

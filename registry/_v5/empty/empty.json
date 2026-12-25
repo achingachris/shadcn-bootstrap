@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "empty",
+  "title": "Empty",
+  "description": "Use the Empty component to display an empty state.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".empty",
+      ".empty-header",
+      ".empty-media",
+      ".empty-media-icon",
+      ".empty-title",
+      ".empty-description",
+      ".empty-content"
+    ]
+  },
+  "files": [
+    {
+      "path": "empty.css",
+      "type": "css",
+      "shared": true
+    },
+    {
+      "path": "empty.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/empty.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/Empty.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/EmptyContent.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/EmptyDescription.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/EmptyHeader.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/EmptyMedia.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/EmptyTitle.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/utils.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/empty.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--border",
+    "--radius"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "empty-media"
+    },
+    {
+      "name": "icon",
+      "classes": "empty-media empty-media-icon"
+    }
+  ]
+}

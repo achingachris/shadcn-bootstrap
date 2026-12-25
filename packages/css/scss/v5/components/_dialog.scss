@@ -1,0 +1,147 @@
+// Dialog: shadcn's Dialog on Bootstrap 5's .modal.
+//
+//   button[data-bs-toggle="modal"][data-bs-target="#id"]              DialogTrigger
+//   .modal.fade#id > .modal-dialog.modal-dialog-centered >
+//     .modal-content                                                  DialogContent
+//       .modal-header > .modal-title, .dialog-description             DialogHeader / Title / Description
+//       …content… (or .modal-body)
+//       .modal-footer                                                 DialogFooter
+//       button.btn-close[data-bs-dismiss="modal"]                     close X (also inside .modal-header)
+//
+// DialogContent adds .modal-dialog-auto, so a width or a size class (.modal-lg) works on the content.
+
+// Bootstrap's breakpoints, for .modal-fullscreen-md-down and the like
+$breakpoints: ("sm": 576px, "md": 768px, "lg": 992px, "xl": 1200px, "xxl": 1400px);
+
+.modal {
+  --bs-modal-width: 32rem;
+  --bs-modal-padding: 1.5rem;
+  --bs-modal-margin: 1rem;
+  --bs-modal-color: var(--foreground);
+  --bs-modal-bg: var(--background);
+  --bs-modal-border-color: var(--border);
+  --bs-modal-border-radius: var(--bs-radius-6);
+  --bs-modal-box-shadow: var(--bs-box-shadow-lg);
+  --bs-modal-header-padding: 0;
+  --bs-modal-header-border-width: 0;
+  --bs-modal-title-line-height: 1;
+  --bs-modal-footer-border-width: 0;
+
+  // shadcn zooms in from 95% as it fades.
+  &.fade .modal-dialog {
+    transition: transform 0.2s ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &.fade:not(.show) .modal-dialog {
+    transform: scale(0.95);
+  }
+}
+
+// The content holds the padding and the gap, so its parts need neither.
+.modal-content {
+  gap: 1rem;
+  padding: var(--bs-modal-padding);
+  box-shadow: var(--bs-modal-box-shadow);
+
+  > .btn-close,
+  > .modal-header .btn-close {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    z-index: 1;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+.modal-dialog-auto {
+  justify-content: center;
+  max-width: none;
+  margin: var(--bs-modal-margin);
+
+  > .modal-content {
+    width: var(--bs-modal-width);
+    max-width: 100%;
+    margin: 0;
+  }
+}
+
+@mixin fullscreen {
+  height: 100%;
+  margin: 0;
+
+  > .modal-content {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+.modal-dialog-auto:has(> .modal-fullscreen) {
+  @include fullscreen;
+}
+
+@each $name, $width in $breakpoints {
+  @media (width < #{$width}) {
+    .modal-dialog-auto:has(> .modal-fullscreen-#{$name}-down) {
+      @include fullscreen;
+    }
+  }
+}
+
+.modal-header {
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: stretch;
+  text-align: center;
+
+  // Bootstrap's own header: a title with the X next to it.
+  &:has(> .btn-close) {
+    padding-inline-end: 1.5rem;
+    text-align: start;
+  }
+}
+
+.modal-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.dialog-description {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--muted-foreground);
+}
+
+.modal-body {
+  padding: 0;
+}
+
+.modal-footer {
+  flex-flow: column-reverse nowrap;
+  gap: var(--bs-modal-footer-gap);
+  align-items: stretch;
+  padding: 0;
+
+  > * {
+    margin: 0;
+  }
+}
+
+@media (width >= 576px) {
+  .modal-header {
+    text-align: start;
+  }
+
+  .modal-footer {
+    flex-direction: row;
+    align-items: center;
+  }
+}

@@ -9,32 +9,54 @@
 //   React   app/…/page.tsx, components/*          (tsc)
 //   Vue     pages/*.vue, components/*.vue          (vue-tsc)
 //   Angular app/…/*-page.ts, app/components/*.ts   (ngc, strictTemplates)
+// The Bootstrap 5.3 components (registry/_v5) are checked the same way in runs of their own, with
+// `bootstrap` resolved to @types/bootstrap. Their manifests say which files are the Bootstrap 6 ones.
 //
 // Usage: node scripts/typecheck-registry.mjs [react] [vue] [angular]   (default: all three)
-//        [--block <name>]…   only those blocks, and not the shared component runs
+//        [--v5]                  only the Bootstrap 5.3 components
+//        [--component <name>]…   only those components and their registryDependencies (6, or 5.3 with --v5)
+//        [--block <name>]…       only those blocks, and not the shared component runs
 // The compilers come from the `typecheck` workspace (typecheck/package.json).
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { stripVTControlCharacters } from "node:util";
+import { parseArgs, stripVTControlCharacters } from "node:util";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const REGISTRY = join(ROOT, "registry");
 const WORKSPACE = join(ROOT, "typecheck");
 const FRAMEWORKS = ["react", "vue", "angular"];
 
-const argv = process.argv.slice(2);
-const onlyBlocks = argv.flatMap((a, i) => (argv[i - 1] === "--block" ? [a] : []));
-const wanted = argv.filter((a, i) => a !== "--block" && argv[i - 1] !== "--block");
+const { values: flags, positionals: wanted } = readArgs();
+const onlyBlocks = flags.block;
+const onlyComponents = flags.component;
+if (onlyBlocks.length && (flags.v5 || onlyComponents.length)) usage("--block can't be combined with --v5 or --component: blocks are for Bootstrap 6.");
 for (const fw of wanted) {
-  if (!FRAMEWORKS.includes(fw)) {
-    console.error(`Unknown framework "${fw}". Expected any of: ${FRAMEWORKS.join(", ")}.`);
-    process.exit(2);
-  }
+  if (!FRAMEWORKS.includes(fw)) usage(`Unknown framework "${fw}". Expected any of: ${FRAMEWORKS.join(", ")}.`);
 }
 const frameworks = wanted.length ? wanted : FRAMEWORKS;
+// Everything by default, so CI covers both Bootstrap versions. Blocks need every v6 component.
+const majors = flags.v5 ? [5] : onlyBlocks.length || onlyComponents.length ? [6] : [6, 5];
+
+function usage(message) {
+  console.error(message);
+  process.exit(2);
+}
+
+function readArgs() {
+  const options = {
+    v5: { type: "boolean", default: false },
+    component: { type: "string", multiple: true, default: [] },
+    block: { type: "string", multiple: true, default: [] },
+  };
+  try {
+    return parseArgs({ options, allowPositionals: true });
+  } catch (err) {
+    return usage(err.message);
+  }
+}
 
 // Resolve each compiler's bin script from the typecheck workspace (hoisted or not).
 const require = createRequire(join(WORKSPACE, "package.json"));
@@ -73,68 +95,100 @@ function stage(from, to) {
   cpSync(from, to);
   sources.set(key, relative(ROOT, from));
 }
-const files = (dir) => (existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile()) : []);
 
-const components = readdirSync(REGISTRY, { withFileTypes: true })
-  .filter((e) => e.isDirectory() && !e.name.startsWith("_") && e.name !== "blocks")
-  .map((e) => e.name)
-  .sort();
+/** The components to check for a Bootstrap major, as a Map of name to manifest. */
+function readComponents(major) {
+  const dir = major === 5 ? join(REGISTRY, "_v5") : REGISTRY;
+  const names = readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && !e.name.startsWith("_") && e.name !== "blocks")
+    .map((e) => e.name)
+    .sort();
+  const found = new Map();
+  const visit = (name, from) => {
+    if (found.has(name)) return;
+    if (!names.includes(name)) usage(`No Bootstrap ${major} component "${name}"${from ? `, which ${from} depends on` : ""}.`);
+    const manifest = JSON.parse(readFileSync(join(dir, name, `${name}.json`), "utf8"));
+    found.set(name, manifest);
+    for (const dep of manifest.registryDependencies) visit(dep, name);
+  };
+  for (const name of onlyComponents.length ? onlyComponents : names) visit(name);
+  return found;
+}
 
 const BLOCKS = join(REGISTRY, "blocks");
 const blocks = existsSync(BLOCKS)
   ? readdirSync(BLOCKS, { withFileTypes: true })
       .filter((e) => e.isDirectory() && existsSync(join(BLOCKS, e.name, `${e.name}.json`)))
-      .filter((e) => !onlyBlocks.length || onlyBlocks.includes(e.name))
+      .filter((e) => (onlyBlocks.length ? onlyBlocks.includes(e.name) : majors.includes(6) && !onlyComponents.length))
       .map((e) => ({ name: e.name, manifest: JSON.parse(readFileSync(join(BLOCKS, e.name, `${e.name}.json`), "utf8")) }))
       .sort((a, b) => a.name.localeCompare(b.name))
   : [];
 // A misspelled --block would otherwise check nothing and still exit 0.
 const unknownBlocks = onlyBlocks.filter((name) => !blocks.some((b) => b.name === name));
-if (argv.at(-1) === "--block" || unknownBlocks.length) {
-  console.error(unknownBlocks.length ? `No such block: ${unknownBlocks.join(", ")}` : "--block needs a block name");
-  process.exit(1);
-}
+if (unknownBlocks.length) usage(`No such block: ${unknownBlocks.join(", ")}`);
 
-const base = relative(RUN, join(WORKSPACE, "tsconfig.base.json")).split(sep).join("/");
+const posix = (path) => path.split(sep).join("/");
+const base = posix(relative(RUN, join(WORKSPACE, "tsconfig.base.json")));
+// How each framework's tsconfig reads a stage in `dir`, and where the CLI puts its component files.
 const CONFIGS = {
-  react: {
-    extends: base,
-    compilerOptions: { jsx: "react-jsx", paths: { "@/*": ["./react/*"] } },
-    include: ["react/**/*.ts", "react/**/*.tsx"],
-  },
-  vue: {
-    extends: base,
-    compilerOptions: { jsx: "preserve", paths: { "@/*": ["./vue/*"] } },
-    include: ["vue/**/*.ts", "vue/**/*.vue"],
-  },
-  angular: {
-    extends: base,
-    compilerOptions: { experimentalDecorators: true, useDefineForClassFields: false },
-    include: ["angular/*.ts"],
+  react: (dir) => ({
+    compilerOptions: { jsx: "react-jsx", paths: { "@/*": [`./${dir}/*`] } },
+    include: [`${dir}/**/*.ts`, `${dir}/**/*.tsx`],
+  }),
+  vue: (dir) => ({
+    compilerOptions: { jsx: "preserve", paths: { "@/*": [`./${dir}/*`] } },
+    include: [`${dir}/**/*.ts`, `${dir}/**/*.vue`],
+  }),
+  angular: (dir) => ({
+    compilerOptions: {
+      experimentalDecorators: true,
+      useDefineForClassFields: false,
+      // On in every project `ng new` creates.
+      noImplicitOverride: true,
+      noImplicitReturns: true,
+      noPropertyAccessFromIndexSignature: true,
+      paths: {},
+    },
+    include: [`${dir}/*.ts`],
     angularCompilerOptions: {
       strictTemplates: true,
       strictInjectionParameters: true,
       strictInputAccessModifiers: true,
     },
-  },
+  }),
 };
+const TARGETS = {
+  react: () => ["components", "ui"],
+  vue: (name) => ["components", "ui", name],
+  angular: () => [],
+};
+// node_modules/bootstrap is Bootstrap 6 here, with its own types.
+const bootstrap5Types = () => posix(relative(RUN, join(dirname(require.resolve("@types/bootstrap/package.json")), "index.d.ts")));
 
-for (const fw of frameworks) {
-  if (fw !== "angular") stage(join(REGISTRY, "_lib", "utils.ts"), join(RUN, fw, "lib", "utils.ts"));
-  for (const name of components) {
-    const dir = join(REGISTRY, name, fw);
-    for (const file of files(dir)) {
-      if (fw === "react") stage(join(dir, file.name), join(RUN, "react", "components", "ui", file.name));
-      if (fw === "vue") stage(join(dir, file.name), join(RUN, "vue", "components", "ui", name, file.name));
-      if (fw === "angular" && file.name.endsWith(".ts")) stage(join(dir, file.name), join(RUN, "angular", file.name));
+const componentRuns = [];
+for (const major of majors) {
+  const components = readComponents(major);
+  for (const fw of frameworks) {
+    const dir = major === 5 ? `v5-${fw}` : fw;
+    for (const [name, manifest] of components) {
+      for (const f of manifest.files.filter((f) => f.type === fw)) {
+        const from = join(REGISTRY, major === 5 && !f.shared ? "_v5" : "", name, f.path);
+        stage(from, join(RUN, dir, ...TARGETS[fw](name), f.path.split("/").at(-1)));
+      }
     }
+    if (![...sources.keys()].some((key) => key.startsWith(dir + sep))) continue; // nothing for this framework
+    if (fw !== "angular") stage(join(REGISTRY, "_lib", "utils.ts"), join(RUN, dir, "lib", "utils.ts"));
+    const config = { extends: base, ...CONFIGS[fw](dir) };
+    if (major === 5) config.compilerOptions.paths.bootstrap = [bootstrap5Types()];
+    writeFileSync(join(RUN, `tsconfig.${dir}.json`), JSON.stringify(config, null, 2));
+    componentRuns.push({ label: major === 5 ? `${fw} for Bootstrap 5` : fw, compiler: COMPILERS[fw], config: `tsconfig.${dir}.json`, prefix: dir + sep });
   }
-  writeFileSync(join(RUN, `tsconfig.${fw}.json`), JSON.stringify(CONFIGS[fw], null, 2));
 }
 
 // One tsconfig per block and framework: its own files at their install paths, the shared ui and lib.
 // Where a file without a target goes (blockDirs in packages/cli/src/project.js), and how each
 // framework's tsconfig reads the stage.
+const ANGULAR = CONFIGS.angular("angular");
 const BLOCK_SETUP = {
   react: {
     parts: "components",
@@ -158,10 +212,10 @@ const BLOCK_SETUP = {
     include: ["ts"],
     // The CLI rewrites `@/components/…` to relative imports in an Angular project; paths stand in for that here.
     compilerOptions: (dir) => ({
-      ...CONFIGS.angular.compilerOptions,
+      ...ANGULAR.compilerOptions,
       paths: { "@/components/ui/*": ["./angular/*"], "@/components/*": [`./${dir}/app/components/*`] },
     }),
-    extra: { angularCompilerOptions: CONFIGS.angular.angularCompilerOptions },
+    extra: { angularCompilerOptions: ANGULAR.angularCompilerOptions },
   },
 };
 
@@ -172,7 +226,7 @@ for (const fw of frameworks) {
     const own = manifest.files.filter((f) => f.framework === fw);
     if (!own.length) continue;
     const dir = join(`${fw}-blocks`, name);
-    const posixDir = dir.split(sep).join("/");
+    const posixDir = posix(dir);
     for (const f of own) {
       const to = f.target ?? join(setup.parts, f.path.split("/").at(-1));
       stage(join(BLOCKS, name, f.path), join(RUN, dir, to));
@@ -206,12 +260,7 @@ for (const fw of frameworks) {
 const staged = [...sources.keys()].sort((a, b) => b.length - a.length);
 const toSource = (text) => staged.reduce((out, key) => out.split(key).join(sources.get(key)), text);
 
-const runs = [
-  ...(onlyBlocks.length
-    ? []
-    : frameworks.map((fw) => ({ label: fw, compiler: COMPILERS[fw], config: `tsconfig.${fw}.json`, prefix: fw + sep }))),
-  ...blockRuns,
-];
+const runs = onlyBlocks.length ? blockRuns : [...componentRuns, ...blockRuns];
 
 let failed = false;
 for (const { label: fw, compiler, config, prefix } of runs) {

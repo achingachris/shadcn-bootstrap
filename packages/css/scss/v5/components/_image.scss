@@ -1,0 +1,36 @@
+// Image: Bootstrap 5's .img-fluid, .img-thumbnail, .figure and .figure-caption on shadcn tokens.
+//
+//   <img class="img-fluid" src="…" alt="…">
+//   <img class="img-thumbnail" src="…" alt="…">       + .rounded-circle for a round one
+//   <figure class="figure">
+//     <img class="img-fluid rounded-3" src="…" alt="…">   (.figure-img works too)
+//     <figcaption class="figure-caption">…</figcaption>
+//   </figure>
+//
+// A thumbnail is framed like a small card. Captions use muted text-sm.
+@use "../mixins" as *;
+
+.img-thumbnail {
+  background-color: var(--card);
+  border-radius: var(--bs-border-radius-lg);
+  box-shadow: $shadow-xs;
+
+  &.rounded-circle {
+    padding: 0.125rem;
+  }
+}
+
+.figure {
+  display: inline-flex; // as wide as the image, so .text-end on the caption lines up with it
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.figure-img {
+  margin-bottom: 0;
+}
+
+.figure-caption {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}

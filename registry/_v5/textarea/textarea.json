@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "Displays a form textarea or a component that looks like a textarea.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      "textarea.form-control"
+    ]
+  },
+  "files": [
+    {
+      "path": "textarea.css",
+      "type": "css"
+    },
+    {
+      "path": "textarea.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/textarea.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/Textarea.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/textarea.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [
+    "input"
+  ],
+  "cssVars": [
+    "--input",
+    "--ring",
+    "--foreground",
+    "--muted-foreground",
+    "--destructive"
+  ]
+}

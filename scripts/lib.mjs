@@ -1,4 +1,5 @@
 // Shared helpers for the build scripts.
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +14,7 @@ export const dist = join(root, "dist");
 export const pkg = JSON.parse(await (await import("node:fs/promises")).readFile(join(root, "package.json"), "utf8"));
 
 export const banner = `/*! shadcn-bootstrap v${pkg.version} | MIT | shadcn/ui-style CSS for Bootstrap 6 */\n`;
+export const bannerV5 = `/*! shadcn-bootstrap v${pkg.version} | MIT | shadcn/ui-style CSS for Bootstrap 5.3 */\n`;
 
 /** Compile a Sass string with packages/css/scss on the load path. */
 export function compileScss(source, { sourceMap = false } = {}) {
@@ -22,6 +24,54 @@ export function compileScss(source, { sourceMap = false } = {}) {
     style: "expanded",
     sourceMap,
   });
+}
+
+/**
+ * Unwrap every `@layer x { … }` and drop layer statements. Bootstrap 5 is unlayered, and unlayered
+ * CSS beats every layer, so our rules have to be unlayered too. Sass then prints the result again,
+ * which fixes the indentation of the unwrapped rules.
+ */
+export function unlayer(css) {
+  const tree = typeof css === "string" ? postcss.parse(css) : css;
+  tree.walkAtRules("layer", (rule) => {
+    if (rule.nodes) rule.replaceWith(rule.nodes);
+    else rule.remove();
+  });
+  return sass.compileString(tree.toString(), { syntax: "css" }).css;
+}
+
+/**
+ * The Bootstrap 5 bridge. It builds on the Bootstrap 6 one, whose .rounded-* rules only repair
+ * Bootstrap 6's own radius utilities, so they are left out.
+ */
+export function compileV5Bridge() {
+  const tree = postcss.parse(compileScss('@use "v5/bridge";').css);
+  tree.walkRules(/^\.rounded/, (rule) => rule.remove());
+  return unlayer(tree);
+}
+
+/**
+ * One component's CSS for Bootstrap 5, unlayered: scss/v5/components/_<name>.scss, or the
+ * Bootstrap 6 partial when the manifest marks it `shared`.
+ */
+export function compileV5Component(name, { shared = false } = {}) {
+  return unlayer(compileScss(`@use "${shared ? "" : "v5/"}components/${name}";`).css);
+}
+
+/**
+ * The components with CSS in registry/_v5, as `{ name, shared }`, in the order of
+ * entries/shadcn-bootstrap.scss: later partials override earlier ones.
+ */
+export function v5CssNames() {
+  const order = [...readFileSync(join(scssDir, "entries/shadcn-bootstrap.scss"), "utf8").matchAll(/components\/([a-z-]+)"/g)].map((m) => m[1]);
+  const registry = join(root, "registry/_v5");
+  return readdirSync(registry)
+    .map((name) => ({ name, manifest: join(registry, name, `${name}.json`) }))
+    .filter(({ manifest }) => existsSync(manifest))
+    .map(({ name, manifest }) => ({ name, css: JSON.parse(readFileSync(manifest, "utf8")).files.find((f) => f.type === "css") }))
+    .filter(({ css }) => css)
+    .map(({ name, css }) => ({ name, shared: css.shared === true }))
+    .sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
 }
 
 /**

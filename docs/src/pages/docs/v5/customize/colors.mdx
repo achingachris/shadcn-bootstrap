@@ -1,0 +1,164 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Colors
+description: Bootstrap 5.3's theme colors, surfaces and color utilities, mapped onto shadcn's tokens.
+eyebrow: Customize
+---
+import V5Example from "../../../../components/V5Example.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+
+Bootstrap 5.3 has eight theme colors, a set of body colors for text and surfaces, and a class for each. The bridge points every one shadcn has a token for at that token: `.btn-primary` and `.text-primary` are your `--primary`, `.bg-body-secondary` is `--muted`.
+
+## Theme colors
+
+| Theme color | Bootstrap 5.3 | With shadcn-bootstrap |
+| --- | --- | --- |
+| `primary` | Blue | `--primary`, with `--primary-foreground` for text on it |
+| `secondary` | Gray | `--secondary` fill, `--secondary-foreground` on it, `--muted-foreground` for `.text-secondary` |
+| `success` | Green | `--success`, with `--success-foreground` for text on it |
+| `danger` | Red | `--destructive`, dimmed to 60% as a fill in dark mode, like shadcn's destructive button |
+| `warning` | Yellow | `--warning` fill with `--warning-foreground` text; colored text is darkened in light mode |
+| `info` | Cyan | `--info`, with `--info-foreground` for text on it |
+| `light` | Near white | Pale in both modes: `--muted` in light mode, `--foreground` in dark mode |
+| `dark` | Near black | Dark in both modes: `--foreground` in light mode, `--card` in dark mode |
+
+export const themes = `<div class="d-grid gap-2">
+  <div class="d-flex flex-wrap gap-2">
+    <button type="button" class="btn btn-primary">Primary</button>
+    <button type="button" class="btn btn-secondary">Secondary</button>
+    <button type="button" class="btn btn-danger">Danger</button>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <button type="button" class="btn btn-success">Success</button>
+    <button type="button" class="btn btn-warning">Warning</button>
+    <button type="button" class="btn btn-info">Info</button>
+    <button type="button" class="btn btn-light">Light</button>
+    <button type="button" class="btn btn-dark">Dark</button>
+  </div>
+</div>`;
+
+<V5Example code={themes} title="Theme colors on Button" minHeight="9rem" />
+
+`--success`, `--warning` and `--info` are shadcn-bootstrap's own status colors, next to shadcn's `--destructive`. To change any of these colors, or to add one, set its token: see [Theming](/docs/v5/theming/).
+
+shadcn's `--accent` is a hover surface (the background of a highlighted menu item), not a brand color, so no theme color uses it.
+
+## Theme variables
+
+For each theme color the bridge sets Bootstrap's own variables and a few more, which shadcn-bootstrap's component CSS reads:
+
+| Variable | Used for | `primary` | `secondary` | `danger` |
+| --- | --- | --- | --- | --- |
+| `--bs-{color}` | The color itself | `--primary` | `--secondary` | `--destructive`, 60% in dark mode |
+| `--bs-{color}-text-emphasis` | Text on a tint | `--foreground` | `--secondary-foreground` | `--destructive` mixed with `--foreground` |
+| `--bs-{color}-bg-subtle` | Tinted surfaces | `--muted` | `--muted` | `--destructive` at 10% |
+| `--bs-{color}-border-subtle` | Borders of a tint | `--border` | `--border` | `--destructive` at 40% |
+| `--bs-{color}-contrast` | Text on a solid fill (added) | `--primary-foreground` | `--secondary-foreground` | `--destructive-foreground` |
+| `--bs-{color}-fg` | Colored text (added) | `--primary` | `--muted-foreground` | `--destructive` |
+| `--bs-{color}-focus-ring` | Focus rings (added) | `--ring` at 50% | `--ring` at 50% | `--destructive` at 20%, 40% in dark mode |
+
+`success`, `warning` and `info` follow the `danger` column with their own token.
+
+### Don't use the -rgb variables
+
+Bootstrap also has `--bs-primary-rgb`, `--bs-body-color-rgb` and so on, for `rgba()`. The tokens are `oklch()` colors, which have no RGB triplet, so **these keep Bootstrap's values**: `rgba(var(--bs-primary-rgb), .5)` is still Bootstrap's blue. Bootstrap's own classes are covered, opacity modifiers included. In your CSS, use `color-mix()`:
+
+export const mixCss = `.highlight {
+  background-color: color-mix(in oklab, var(--primary) 10%, transparent);
+  border: 1px solid color-mix(in oklab, var(--primary) 50%, transparent);
+}`;
+
+export const mixHtml = `<div class="highlight rounded p-3 small">The primary color at 10%, with a border at 50%.</div>`;
+
+<V5Example title="A transparent primary" css={mixCss} code={mixHtml} minHeight="7rem" />
+
+## Color classes
+
+The classes come in pairs that stay readable in light and dark mode:
+
+| Classes | Gives you |
+| --- | --- |
+| `.text-bg-primary` | A solid fill with the text color that reads on it |
+| `.bg-primary-subtle` `.text-primary-emphasis` | A tint and its text |
+| `.border` `.border-primary-subtle` | The border that goes with the tint |
+| `.text-primary`, `.link-primary` | Colored text and links on the page background |
+| `.bg-primary` | The fill alone. Prefer `.text-bg-primary`, which sets the text too |
+
+export const styles = `<div class="d-grid gap-2" style="width: 22rem">
+  <div class="bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded p-3 small">
+    <p class="fw-medium mb-1">bg-primary-subtle text-primary-emphasis</p>
+    <p class="mb-0">Muted surface, foreground text.</p>
+  </div>
+  <div class="bg-danger-subtle text-danger-emphasis border border-danger-subtle rounded p-3 small">
+    <p class="fw-medium mb-1">bg-danger-subtle text-danger-emphasis</p>
+    <p class="mb-0">Destructive at 10%, destructive text.</p>
+  </div>
+  <div class="text-bg-primary rounded p-3 small">
+    <p class="fw-medium mb-1">text-bg-primary</p>
+    <p class="mb-0">Primary fill, primary-foreground text.</p>
+  </div>
+</div>`;
+
+<V5Example code={styles} title="Tints and a solid fill" minHeight="17rem" />
+
+Add an opacity with `.bg-opacity-50`, `.text-opacity-75`, `.border-opacity-25` or `.link-opacity-50`. These utilities are `!important`, so they win over any component.
+
+`.bg-primary.text-white` means "readable on primary" in Bootstrap 5 markup, and shadcn's primary is near white in dark mode. The bridge gives that pair the fill's own contrast color, so markup you already have stays readable.
+
+shadcn's components only use three colors: default (`primary`), `secondary` and `destructive` (`danger`). Their React, Vue and Angular versions set the classes from the `variant` prop, so `<Button variant="destructive">` renders `.btn.btn-danger`.
+
+## Surfaces, text and borders
+
+| Bootstrap | shadcn token | Utility |
+| --- | --- | --- |
+| `--bs-body-bg` | `--background` | `.bg-body` |
+| `--bs-secondary-bg` | `--muted` | `.bg-body-secondary` |
+| `--bs-tertiary-bg` | `--muted` mixed 50% with `--background` | `.bg-body-tertiary` |
+| `--bs-body-color`, `--bs-emphasis-color` | `--foreground` | `.text-body`, `.text-body-emphasis` |
+| `--bs-secondary-color` | `--muted-foreground` | `.text-body-secondary` |
+| `--bs-tertiary-color` | `--muted-foreground` mixed 70% with `--background` | `.text-body-tertiary` |
+| `--bs-border-color`, `--bs-border-color-translucent` | `--border` | `.border` |
+
+export const ramp = `<div>
+  <div class="d-flex flex-wrap gap-2 small">
+    <div class="bg-body border rounded px-3 py-2">bg-body</div>
+    <div class="bg-body-tertiary border rounded px-3 py-2">bg-body-tertiary</div>
+    <div class="bg-body-secondary border rounded px-3 py-2">bg-body-secondary</div>
+  </div>
+  <div class="d-flex flex-wrap gap-3 mt-3">
+    <span class="text-body">text-body</span>
+    <span class="text-body-secondary">text-body-secondary</span>
+    <span class="text-body-tertiary">text-body-tertiary</span>
+  </div>
+</div>`;
+
+<V5Example code={ramp} title="Surfaces and text" minHeight="9rem" />
+
+`.text-muted` is Bootstrap's older name for `.text-body-secondary`, and does the same. Every class is on the [Color utilities](/docs/v5/utilities/color/) page.
+
+## Bootstrap's palette
+
+Bootstrap's named colors are still there as variables: `--bs-blue`, `--bs-indigo`, `--bs-purple`, `--bs-pink`, `--bs-red`, `--bs-orange`, `--bs-yellow`, `--bs-green`, `--bs-teal` and `--bs-cyan`, plus `--bs-gray-100` to `--bs-gray-900`. Use them for one-off colors, or as the value of a new token. The last swatch is a `--brand` token with a lighter mix in dark mode.
+
+export const scale = `:root {
+  --brand: light-dark(var(--bs-teal), color-mix(in oklab, var(--bs-teal) 60%, white));
+}
+
+.swatch {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--bs-border-radius);
+}`;
+
+export const scaleHtml = `<div class="d-flex gap-2">
+  <div class="swatch" style="background: var(--bs-indigo)"></div>
+  <div class="swatch" style="background: var(--bs-orange)"></div>
+  <div class="swatch" style="background: var(--bs-gray-500)"></div>
+  <div class="swatch" style="background: var(--brand)"></div>
+</div>`;
+
+<V5Example code={scaleHtml} css={scale} title="Bootstrap's palette" minHeight="7rem" />
+
+To change the shadcn colors themselves (primary, background, border and the rest), see [Theming](/docs/v5/theming/) or build a theme with the [theme generator](/docs/v5/themes/).
+
+<BootstrapRef v5={{ "Color": "customize/color", "Color modes": "customize/color-modes", "CSS variables": "customize/css-variables", "Colors": "utilities/colors", "Background": "utilities/background" }} />

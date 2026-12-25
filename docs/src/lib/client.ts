@@ -31,6 +31,16 @@ function syncModeButtons() {
 }
 syncModeButtons();
 
+function followPage(frame: HTMLIFrameElement) {
+  const html = frame.contentDocument?.documentElement;
+  if (!html) return;
+  let page = root.getAttribute("data-bs-theme");
+  // Bootstrap 5.3 doesn't follow the operating system, so its frames are told.
+  if (!page && html.hasAttribute("data-explicit-mode")) page = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  if (page) html.setAttribute("data-bs-theme", page);
+  else html.removeAttribute("data-bs-theme");
+}
+
 // Per-example mode: none pressed = follow the page.
 function setExampleMode(figure: HTMLElement, mode: string | null) {
   const target = figure.querySelector<HTMLElement>(".docs-example-preview");
@@ -42,11 +52,8 @@ function setExampleMode(figure: HTMLElement, mode: string | null) {
   };
   apply(target);
   apply(frame?.contentDocument?.documentElement);
-  if (frame && !mode) {
-    // Frames follow the page mode when not overridden.
-    const page = root.getAttribute("data-bs-theme");
-    if (page) frame.contentDocument?.documentElement.setAttribute("data-bs-theme", page);
-  }
+  // Frames follow the page mode when not overridden.
+  if (frame && !mode) followPage(frame);
   figure.querySelectorAll<HTMLButtonElement>("[data-example-mode]").forEach((b) => {
     b.setAttribute("aria-pressed", String(b.dataset.exampleMode === mode));
   });
@@ -54,14 +61,9 @@ function setExampleMode(figure: HTMLElement, mode: string | null) {
 }
 
 function syncFrames() {
-  const page = root.getAttribute("data-bs-theme");
   document.querySelectorAll<HTMLIFrameElement>(".docs-example-frame").forEach((frame) => {
     const figure = frame.closest<HTMLElement>("[data-example]");
-    if (figure?.dataset.mode) return;
-    const html = frame.contentDocument?.documentElement;
-    if (!html) return;
-    if (page) html.setAttribute("data-bs-theme", page);
-    else html.removeAttribute("data-bs-theme");
+    if (!figure?.dataset.mode) followPage(frame);
   });
 }
 
@@ -217,6 +219,9 @@ window.addEventListener("message", (event) => {
 
 document.querySelectorAll<HTMLIFrameElement>(".docs-example-frame").forEach((frame) => {
   frame.addEventListener("load", syncFrames);
+  // A frame that finished before this script ran has already reported its height.
+  const doc = frame.contentDocument;
+  if (doc?.readyState === "complete" && doc.body?.childElementCount) frame.style.height = `${doc.documentElement.scrollHeight}px`;
 });
 syncFrames();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncFrames);

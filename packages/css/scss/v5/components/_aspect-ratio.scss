@@ -1,0 +1,19 @@
+// AspectRatio: the same box as with Bootstrap 6. Bootstrap 5's ratio classes set a padding
+// percentage for its .ratio, so they get the plain ratio .aspect-ratio reads as well.
+@use "../../components/aspect-ratio";
+
+.ratio-1x1 {
+  --bs-ratio: 1;
+}
+
+.ratio-4x3 {
+  --bs-ratio: 4 / 3;
+}
+
+.ratio-16x9 {
+  --bs-ratio: 16 / 9;
+}
+
+.ratio-21x9 {
+  --bs-ratio: 21 / 9;
+}

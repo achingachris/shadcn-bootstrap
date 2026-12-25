@@ -1,0 +1,68 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: AI
+description: Agent skills for Bootstrap 5.3 projects, and the rules to give your project's coding agents.
+---
+import Terminal from "../../../components/Terminal.astro";
+import CodeBlock from "../../../components/CodeBlock.astro";
+import { installCommand, REPO, skills } from "../../../lib/skills";
+
+export const projectAgentsMd = `## UI: shadcn-bootstrap
+
+This project uses shadcn-bootstrap on Bootstrap 5.3. It does not use Tailwind CSS or Radix UI.
+
+- Components live in \`<components folder>\` and are ours to edit. Use them like shadcn/ui: \`<Button variant="outline">\`, \`<Card>\`, \`<DialogTrigger>\`. Add a new one with \`npx shadcn-bootstrap add <name>\` or from \`node_modules/shadcn-bootstrap/dist/registry/v5/<name>/\`, never from ui.shadcn.com.
+- Styling is Bootstrap 5.3 classes plus shadcn-bootstrap's CSS. Never write Tailwind classes (\`flex\`, \`space-y-4\`, \`text-muted-foreground\`).
+- Class names are Bootstrap 5's (\`.btn-primary\`, \`.form-check\`, \`.modal\`, \`.text-body-secondary\`). Outline buttons are \`.btn-outline-secondary\`, ghost ones \`.btn-text\`. Never use Bootstrap 6 names (\`.btn-solid\`, \`.theme-*\`, \`.fg-3\`, \`md:d-flex\`). Before using a class, confirm it exists in \`node_modules/bootstrap/dist/css/bootstrap.css\` or in shadcn-bootstrap's own CSS (\`node_modules/shadcn-bootstrap/dist/css/v5/shadcn-bootstrap.css\`); classes such as \`.card-description\` and \`.kbd\` come only from the latter.
+- Responsive utilities use an infix: \`d-md-flex\`, \`col-md-6\`, not \`md:d-flex\`.
+- Spacing is Bootstrap 5's 0 to 5 scale: \`gap-2\` is 0.5rem, \`gap-3\` is 1rem.
+- Behavior comes from Bootstrap's JavaScript through \`data-bs-*\` attributes. It is loaded once, on the client, in \`<file>\`. Overlays have no \`open\` prop: to open one from code, give it an \`id\` and call \`Modal.getOrCreateInstance("#id").show()\` from \`bootstrap\` (\`Offcanvas.getOrCreateInstance\` for Sheet and Drawer). In plain HTML, tooltips have to be started: \`new bootstrap.Tooltip(element)\`.
+- Colors and radius are shadcn tokens (\`--primary\`, \`--muted-foreground\`, \`--radius\`) overridden in \`<token file>\`. Colors are \`light-dark(light, dark)\`. Don't hard-code colors; use a token or a Bootstrap utility (\`text-body-secondary\`, \`bg-body-secondary\`). Don't use the \`--bs-*-rgb\` variables: they keep Bootstrap's own colors.
+- Our CSS loads after Bootstrap's and before the project's own. The order matters.
+- Dark mode is \`data-bs-theme="dark"\` on \`<html>\`, not a \`.dark\` class.
+- \`bootstrap\` and \`shadcn-bootstrap\` are pinned to exact versions. Don't change them unless asked to upgrade.
+- Docs: https://shadcn-bootstrap.pages.dev/docs/v5/ (every page has "Copy page" for Markdown).`;
+
+export const covers = {
+  "shadcn-bootstrap-install": "Loading shadcn-bootstrap in a plain HTML page or any project, from a CDN, npm or the CLI. Its last section has the Bootstrap 5.3 files and class names.",
+  "shadcn-bootstrap-from-bootstrap5": "Giving an existing Bootstrap 5 project the shadcn look. Its first part is about staying on 5.3.",
+  "shadcn-bootstrap-agents": "Writing the AGENTS.md section below for your project, with the lines to change on Bootstrap 5.3.",
+};
+export const v5Skills = skills.filter((s) => covers[s.name]);
+
+shadcn-bootstrap ships **agent skills**: focused, step-by-step playbooks for coding agents such as Claude Code, Cursor, GitHub Copilot and Codex. Each skill is a `SKILL.md` file whose description tells the agent when it applies.
+
+## Skills for Bootstrap 5.3
+
+These cover Bootstrap 5.3:
+
+<div class="docs-table-wrap">
+  <table class="docs-table">
+    <thead><tr><th>Skill</th><th>What it covers</th></tr></thead>
+    <tbody>
+      {v5Skills.map((s) => (
+        <tr><td><code>{s.name}</code></td><td>{covers[s.name]}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+Install them one by one with the [Skills CLI](https://skills.sh/), which copies each `SKILL.md` from the `skills/` folder of <a href={`https://github.com/${REPO}/tree/HEAD/skills`}>our repository</a> into your agent:
+
+<Terminal command={v5Skills.map((s) => installCommand(s.name)).join("\n")} />
+
+Leave the others out: they are written with Bootstrap 6's class names, and so are the skills in Bootstrap's own repository. For components, theming and frameworks, point your agent at the page in these docs instead. **Copy page** at the top of each one copies it as Markdown.
+
+## Set up your project's agents
+
+Give your agents the project's rules, so they stop writing Tailwind classes, Radix imports and Bootstrap 6 class names. Put them once in `AGENTS.md` at your project root, which Codex, Cursor and GitHub Copilot's coding agent read. Replace each `<…>` with your project's paths and drop the lines that don't apply. The `shadcn-bootstrap-agents` skill does this for you, reading the paths from your project.
+
+<CodeBlock code={projectAgentsMd} lang="md" label="AGENTS.md" />
+
+Then point the other agents at that file instead of copying it:
+
+- **Claude Code**: add a line `@AGENTS.md` to `CLAUDE.md` to import it.
+- **Cursor**: reads `AGENTS.md` as is. To apply the rules to UI files only, use a `.cursor/rules/shadcn-bootstrap.mdc` rule with `globs` instead.
+- **GitHub Copilot**: add a line to `.github/copilot-instructions.md` that says to follow the "UI: shadcn-bootstrap" section of `AGENTS.md`.
+
+Start a new agent session after changing these files, then ask for something that tempts it toward Tailwind or Radix ("add a confirmation dialog before deleting an item") and check that it uses your components and `data-bs-*` attributes.

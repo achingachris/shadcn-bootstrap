@@ -1,0 +1,53 @@
+// Radio Group: shadcn's radio on Bootstrap 5's .form-check-input[type="radio"]. Builds on Checkbox's
+// .form-check-input (box, ring, invalid and disabled states).
+//
+//   <div class="radio-group" role="radiogroup">
+//     <div class="radio-group-item">
+//       <input type="radio" class="form-check-input" name="plan" id="a"><label for="a">A</label>
+//     </div>
+//   </div>
+// Bootstrap's own .form-check rows get the same radio.
+@use "../mixins" as *;
+
+.radio-group {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.radio-group-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+// shadcn's checked radio keeps its empty circle and shows a dot in --primary.
+.form-check-input[type="radio"] {
+  &:checked {
+    background-color: var(--bs-form-check-bg);
+    border-color: var(--input);
+  }
+
+  &:checked:focus-visible {
+    border-color: var(--ring);
+  }
+
+  @include invalid {
+    &:checked {
+      background-color: var(--bs-form-check-bg);
+      border-color: var(--destructive);
+    }
+  }
+
+  &::before {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: auto;
+    background-color: var(--primary);
+    border-radius: 50%;
+    mask: none;
+  }
+
+  &:checked::before {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,105 @@
+// Stepper: Bootstrap 5 has no stepper. The first block is what the Bootstrap 6 partial takes from
+// Bootstrap 6's .stepper (grid, counter, connecting lines); that partial then adds shadcn's look.
+//
+// Responsive: .md:stepper-horizontal (sm, md, lg, xl, xxl) turns horizontal once the closest
+// .contains-inline parent reaches the breakpoint.
+@use "sass:meta";
+
+$breakpoints: (sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px);
+
+@mixin horizontal {
+  display: inline-grid;
+  grid-auto-rows: auto;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+
+  .stepper-item {
+    grid-template-rows: var(--bs-stepper-size) auto;
+    grid-template-columns: auto;
+    place-items: start center;
+    text-align: center;
+
+    &::after {
+      inset-block: calc((var(--bs-stepper-size) - var(--bs-stepper-track-size)) * 0.5) auto;
+      inset-inline-start: 50%;
+      width: calc(100% + var(--bs-stepper-gap));
+      height: var(--bs-stepper-track-size);
+    }
+  }
+}
+
+.stepper {
+  display: grid;
+  grid-auto-rows: 1fr;
+  grid-auto-flow: row;
+  gap: var(--bs-stepper-gap);
+  padding: 0;
+  list-style-type: "";
+  counter-reset: stepper;
+}
+
+.stepper-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--bs-stepper-size) auto;
+  gap: var(--bs-stepper-text-gap);
+  align-items: center;
+
+  &::before {
+    content: counter(stepper);
+    counter-increment: stepper;
+  }
+
+  // The line to the next step
+  &::after {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc((var(--bs-stepper-size) - var(--bs-stepper-track-size)) * 0.5);
+    width: var(--bs-stepper-track-size);
+    height: calc(100% + var(--bs-stepper-gap));
+    content: "";
+    background-color: var(--bs-stepper-bg);
+
+    // Forced colors mode removes the background color: show the line with an outline.
+    @media (forced-colors: active) {
+      outline: 1px solid transparent;
+    }
+  }
+
+  &:last-child::after {
+    display: none;
+  }
+
+  &.active:has(+ .stepper-item.active)::after {
+    background-color: var(--bs-stepper-active-bg);
+  }
+}
+
+.stepper-horizontal {
+  @include horizontal;
+}
+
+.contains-inline {
+  container-type: inline-size;
+}
+
+@each $name, $width in $breakpoints {
+  @container (width >= #{$width}) {
+    .#{$name}\:stepper-horizontal {
+      @include horizontal;
+    }
+  }
+}
+
+.stepper-overflow {
+  container-type: inline-size;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+
+  > .stepper {
+    width: max-content;
+    min-width: 100%;
+  }
+}
+
+@include meta.load-css("../../components/stepper");

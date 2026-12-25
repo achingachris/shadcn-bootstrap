@@ -5,7 +5,7 @@ import DocsLayout from "../../../layouts/DocsLayout.astro";
 import Terminal from "../../../components/Terminal.astro";
 import BootstrapRef from "../../../components/BootstrapRef.astro";
 import { skills, installCommand, type Skill } from "../../../lib/skills";
-import { allPages } from "../../../lib/nav";
+import { guideTitle } from "../../../lib/nav";
 
 interface SkillModule {
   Content: (props: Record<string, unknown>) => unknown;
@@ -25,7 +25,6 @@ const { Content, getHeadings } = moduleFor(skill.name);
 // The description is written for agents (what the skill covers, then "Use when…"), so the
 // lead takes its first sentence and "The skill" shows it whole.
 const lead = skill.description.match(/^.*?\.(?=\s+[A-Z])/)?.[0] ?? skill.description;
-const guideTitle = skill.guide === "/docs/components/" ? "Components" : allPages.find((p) => p.href === skill.guide)?.title ?? skill.guide;
 const skillHeadings = getHeadings().filter((h) => h.depth === 2);
 const headings = [
   { depth: 2, slug: "install", text: "Install" },
@@ -41,7 +40,7 @@ const DOWNLOAD_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 2
   <p class="skill-meta">
     <a href="/docs/ai/">All skills</a>
     <span aria-hidden="true">·</span>
-    Follows <a href={skill.guide}>{guideTitle}</a>
+    Follows <a href={skill.guide}>{guideTitle(skill.guide)}</a>
     <span aria-hidden="true">·</span>
     <a href={skill.url}>Source on GitHub</a>
   </p>

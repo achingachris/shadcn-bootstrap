@@ -1,0 +1,23 @@
+---
+// The code of one chart for Bootstrap 5.3, as a page fragment: /docs/v5/charts/area/stacked/.
+import CodeBlock from "../../../../../components/CodeBlock.astro";
+import FrameworkTabs from "../../../../../components/FrameworkTabs.astro";
+import { chartTypes, getChartExamples } from "../../../../../lib/catalog";
+import { toV5, usageFromV6 } from "../../../../../lib/v5-usage";
+
+export const partial = true;
+
+export function getStaticPaths() {
+  return chartTypes.flatMap((type) => getChartExamples(type).map((chart) => ({ params: { type, chart: chart.slug }, props: { code: chart.code } })));
+}
+
+interface Props { code: string }
+const { code } = Astro.props;
+const fw = usageFromV6(code)!;
+---
+<FrameworkTabs label="Code">
+  <CodeBlock slot="react" code={fw.react} lang="tsx" label="TSX" />
+  <CodeBlock slot="vue" code={fw.vue} lang="vue" label="Vue" />
+  <CodeBlock slot="angular" code={fw.angular} lang="html" label="Angular template" />
+  <CodeBlock slot="html" code={toV5(code)!} lang="html" label="HTML (no framework)" />
+</FrameworkTabs>

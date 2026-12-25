@@ -1,0 +1,123 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Breakpoints
+description: Bootstrap 5.3's six breakpoints, the -md- in responsive class names, and media and container queries in your own CSS.
+eyebrow: Layout
+---
+import V5Example from "../../../../components/V5Example.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+import { current as current6 } from "../../layout/breakpoints.mdx";
+
+Breakpoints are the widths where a layout can change. Bootstrap 5.3 has six, and they are mobile first: a class without a breakpoint applies at every width, and `-md-` applies from 768px up.
+
+## The breakpoints
+
+| Name | In a class | From | Tailwind |
+| --- | --- | --- | --- |
+| Extra small | nothing | `0` | none |
+| Small | `-sm` | `576px` | `640px` |
+| Medium | `-md` | `768px` | `768px` |
+| Large | `-lg` | `992px` | `1024px` |
+| Extra large | `-xl` | `1200px` | `1280px` |
+| Extra extra large | `-xxl` | `1400px` | `1536px` |
+
+Only `md` matches Tailwind. When you port a shadcn layout, the others change earlier: `lg` 32px sooner, `xl` 80px.
+
+## Responsive classes
+
+The breakpoint goes inside the class name, before the value: `d-md-flex`, `col-lg-4`, `text-sm-start`, `justify-content-md-between`. The class applies from that width up and overrides the one without a breakpoint. In React, Next.js, Vue and Angular, the [Grid](/docs/v5/components/grid/) components take breakpoints as props instead (`<Col md={6}>`).
+
+export const stack = `<div class="d-flex flex-column flex-sm-row gap-3 w-100" style="max-width: 40rem">
+  <div class="card flex-fill">
+    <div class="card-header">
+      <h3 class="card-title">Stacked</h3>
+      <p class="card-description">On phones.</p>
+    </div>
+  </div>
+  <div class="card flex-fill">
+    <div class="card-header">
+      <h3 class="card-title">Side by side</h3>
+      <p class="card-description">From sm (576px) up.</p>
+    </div>
+  </div>
+</div>`;
+
+<V5Example title="flex-column flex-sm-row" code={stack} minHeight="12rem" />
+
+The previews on these pages are frames, so their classes follow the frame's width, not your window's. Resize the window to see the cards move. This badge shows the breakpoint the frame is at:
+
+export const current = `<div class="d-flex align-items-center gap-2">
+  <span class="small text-body-secondary">Current breakpoint:</span>
+  <span class="badge text-bg-primary d-sm-none">xs</span>
+  <span class="badge text-bg-primary d-none d-sm-inline-flex d-md-none">sm</span>
+  <span class="badge text-bg-primary d-none d-md-inline-flex d-lg-none">md</span>
+  <span class="badge text-bg-primary d-none d-lg-inline-flex d-xl-none">lg</span>
+  <span class="badge text-bg-primary d-none d-xl-inline-flex d-xxl-none">xl</span>
+  <span class="badge text-bg-primary d-none d-xxl-inline-flex">xxl</span>
+</div>`;
+
+<V5Example title="Which breakpoint am I at?" code={current} v6={current6} minHeight="6rem" />
+
+Not every utility has responsive versions. Display, flex, spacing, float, text alignment, order and object fit do; colors, borders, sizing, position and shadows don't. Their tables on the [Utilities](/docs/v5/utilities/) pages say so.
+
+## Media queries in your CSS
+
+Use the same widths in your own media queries:
+
+export const mqCss = `.hero-title {
+  font-size: 1.5rem;
+}
+
+@media (min-width: 576px) {
+  .hero-title {
+    font-size: 2.25rem;
+  }
+}`;
+
+export const mqHtml = `<h1 class="hero-title fw-semibold mb-0">Build your component library</h1>`;
+
+<V5Example title="A min-width media query" css={mqCss} code={mqHtml} minHeight="8rem" />
+
+The breakpoints are also variables (`--bs-breakpoint-md: 768px`), for scripts and `calc()`. CSS doesn't allow variables inside a media query, so write the width there. With Sass, Bootstrap's `media-breakpoint-up(md)` mixin writes it for you; see [Sass](/docs/v5/customize/sass/#compile-bootstrap).
+
+## Container queries
+
+Bootstrap 5.3's classes all respond to the window. When a component should respond to the space it's in, write a container query yourself:
+
+export const cqCss = `.panel {
+  container-type: inline-size;
+}
+
+.panel-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+@container (min-width: 20rem) {
+  .panel-tags {
+    flex-direction: row;
+  }
+}`;
+
+export const cq = `<div class="d-grid gap-3 w-100" style="max-width: 32rem">
+  <div class="panel border rounded p-3" style="width: 12rem">
+    <div class="panel-tags">
+      <span class="badge text-bg-primary">One</span><span class="badge text-bg-primary">Two</span><span class="badge text-bg-primary">Three</span>
+    </div>
+  </div>
+  <div class="panel border rounded p-3">
+    <div class="panel-tags">
+      <span class="badge text-bg-primary">One</span><span class="badge text-bg-primary">Two</span><span class="badge text-bg-primary">Three</span>
+    </div>
+  </div>
+</div>`;
+
+<V5Example title="Same markup, different containers" css={cqCss} code={cq} minHeight="14rem" />
+
+The layout is in the CSS, not in `.d-flex.flex-column`: those utilities are `!important`, so a container query couldn't change them.
+
+shadcn-bootstrap's [Footer](/docs/v5/components/footer/) uses a container query the same way, so it adapts to the space it's given rather than to the window.
+
+<BootstrapRef v5={{ "Breakpoints": "layout/breakpoints" }} />

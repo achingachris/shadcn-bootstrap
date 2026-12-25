@@ -30,6 +30,47 @@ export function dependencies(cwd) {
   return { ...pkg.dependencies, ...pkg.devDependencies, ...pkg.peerDependencies };
 }
 
+/** The Bootstrap major version a project was set up for (components.json's `bootstrap`). */
+export const bootstrapMajor = (config) => (/^\D*5\b/.test(config?.bootstrap ?? "") ? 5 : 6);
+
+/** Where a project that isn't set up yet uses Bootstrap 5: its package.json, or the page init links. */
+export function findBootstrap5(cwd, framework) {
+  const declared = dependencies(cwd).bootstrap;
+  if (declared) {
+    // "latest" and workspace: say nothing, so ask the installed package.
+    const version = /\d/.test(declared) ? declared : readJson(join(cwd, "node_modules/bootstrap/package.json"))?.version;
+    if (/^\D*5\b/.test(version ?? "")) return `package.json has bootstrap ${declared}`;
+  }
+  if (framework !== "html") return null;
+  const link = bootstrapTags(readText(join(cwd, HTML_PAGE)) ?? "").find((t) => /^5\b/.test(t.version ?? ""));
+  return link ? `${HTML_PAGE} links Bootstrap ${link.version}` : null;
+}
+
+/** The page init links the styles from in a plain HTML project. */
+export const HTML_PAGE = "index.html";
+
+/** An HTML page with its comments blanked out: what is in one loads nothing. Every index stays the same. */
+export const blankComments = (html) => html.replace(/<!--[\s\S]*?-->/g, (comment) => " ".repeat(comment.length));
+
+/**
+ * The stylesheet and script tags that load Bootstrap in an HTML page:
+ * `{ tag, index, type: "css" | "js", rtl, version }`. `version` is null for a local copy and a URL without one.
+ */
+export function bootstrapTags(html) {
+  const found = [];
+  for (const m of blankComments(html).matchAll(/<link\b[^>]*\brel\s*=\s*["']?[^"'>]*\bstylesheet\b[^>]*>|<script\b[^>]*>\s*<\/script>/gi)) {
+    const url = m[0].match(/\b(?:href|src)\s*=\s*["']([^"']+)["']/i)?.[1] ?? "";
+    const file = url.match(/(?:^|\/)bootstrap((?:\.(?:rtl|bundle|esm))?)(?:\.min)?\.(css|js)(?:[?#]|$)/);
+    if (!file) continue;
+    const version = url.match(/(?:^|\/)bootstrap[@/]v?(\d[^/]*)\//)?.[1] ?? null;
+    found.push({ tag: m[0], index: m.index, type: file[2], rtl: file[1] === ".rtl", version });
+  }
+  return found;
+}
+
+/** Whether the project is written in TypeScript. */
+export const usesTypeScript = (cwd) => has(cwd, "tsconfig.json") || Boolean(dependencies(cwd).typescript);
+
 export function detectFramework(cwd) {
   const deps = dependencies(cwd);
   if (hasToolConfig(cwd, "next") || deps.next) return "next";
@@ -159,8 +200,9 @@ export function packageManager(cwd) {
   return "npm";
 }
 
-/** The command that adds packages, pinned exactly (pre-1.0 Bootstrap and friends). */
-export function installCommand(pm, packages, exact = false) {
-  const flag = exact ? (pm === "yarn" || pm === "bun" ? ["--exact"] : ["--save-exact"]) : [];
+/** The command that adds packages: `exact` pins them (Bootstrap), `dev` makes them devDependencies. */
+export function installCommand(pm, packages, { exact = false, dev = false } = {}) {
+  const save = pm === "yarn" || pm === "bun" ? "--" : "--save-";
+  const flag = [...(exact ? [`${save}exact`] : []), ...(dev ? [`${save}dev`] : [])];
   return pm === "npm" ? ["npm", ["install", ...flag, ...packages]] : [pm, ["add", ...flag, ...packages]];
 }

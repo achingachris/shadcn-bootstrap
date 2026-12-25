@@ -1,0 +1,133 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: CSS Grid
+description: Bootstrap 5.3's opt-in .grid and .g-col-* classes, and a CSS grid without them.
+eyebrow: Layout
+---
+import { join } from "node:path";
+import { compileString, Logger } from "sass";
+import Example from "../../../../components/Example.astro";
+import V5Example from "../../../../components/V5Example.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+import { ROOT } from "../../../../lib/build-info";
+import { v5Frame } from "../../../../lib/v5-frame";
+
+Bootstrap 5.3 has a second grid built on CSS Grid. `.grid` replaces `.row`, `.g-col-*` replaces `.col-*`, and the column count and gap are variables you can set inline.
+
+**It's off by default:** `bootstrap.css` doesn't have these classes. Turn them on in a [Sass build](/docs/v5/customize/sass/), or write the grid [in your own CSS](#without-sass).
+
+## Turn it on
+
+export const enable = `@use "bootstrap/scss/bootstrap" with (
+  $enable-cssgrid: true,
+  $enable-grid-classes: false // optional: drops .row and .col-*
+);`;
+
+export const cell = (text) => `<div class="bg-body-secondary rounded p-3 small text-center">${text}</div>`;
+
+export const three = `<div class="grid w-100">
+  <div class="g-col-4">${cell("g-col-4")}</div>
+  <div class="g-col-4">${cell("g-col-4")}</div>
+  <div class="g-col-4">${cell("g-col-4")}</div>
+</div>`;
+
+export const gridCss = compileString(
+  `$enable-cssgrid: true; $enable-grid-classes: false;
+  ${["functions", "variables", "variables-dark", "maps", "mixins", "grid"].map((p) => `@import "bootstrap5/scss/${p}";`).join("\n")}`,
+  { loadPaths: [join(ROOT, "node_modules")], logger: Logger.silent, style: "compressed" },
+).css.replace(/^\uFEFF/, "");
+
+<Example code={enable} lang="scss" label="scss/main.scss" srcdoc={v5Frame(three, gridCss)} title="Three columns, compiled with $enable-cssgrid" minHeight="7rem" />
+
+The [Grid](/docs/v5/components/grid/) component writes `.row` and `.col-*`, so keep `$enable-grid-classes` on if you use it.
+
+## How it works
+
+- `.grid` sets `display: grid` with `--bs-columns` columns (12), `--bs-rows` rows (1) and a `--bs-gap` gap (`1.5rem`), in both directions.
+- `.g-col-1` to `.g-col-12` span that many columns. Items without a class span one.
+- `.g-start-1` to `.g-start-11` start an item at a given column.
+- Rows are created as needed, so items wrap onto new rows on their own.
+- Responsive versions have the breakpoint in the name: `.g-col-md-6`, `.g-start-lg-2`. They follow the window's width, as `.col-md-6` does.
+
+export const responsive = `<div class="grid w-100">
+  <div class="g-col-12 g-col-sm-6">${cell("g-col-12 g-col-sm-6")}</div>
+  <div class="g-col-12 g-col-sm-6">${cell("g-col-12 g-col-sm-6")}</div>
+</div>`;
+
+<Example title="Side by side from sm" code={responsive} srcdoc={v5Frame(responsive, gridCss)} minHeight="9rem" />
+
+## Starts
+
+`.g-start-*` places an item at a column. Here a 6-column item starts at column 4, so it's centered:
+
+export const starts = `<div class="grid w-100">
+  <div class="g-col-6 g-start-4">${cell("g-col-6 g-start-4")}</div>
+  <div class="g-col-3 g-start-2">${cell("g-col-3 g-start-2")}</div>
+  <div class="g-col-3">${cell("g-col-3")}</div>
+</div>`;
+
+<Example title="Starting columns" code={starts} srcdoc={v5Frame(starts, gridCss)} minHeight="10rem" />
+
+## Columns and gaps
+
+Set `--bs-columns`, `--bs-rows` and `--bs-gap` on the `.grid`, inline or in your CSS. The gap utilities (`.gap-3`, `.column-gap-4`) work too.
+
+export const custom = `<div class="grid w-100" style="--bs-columns: 4; --bs-gap: 0.75rem">
+  <div>${cell("1")}</div>
+  <div>${cell("2")}</div>
+  <div>${cell("3")}</div>
+  <div>${cell("4")}</div>
+  <div class="g-col-2">${cell("g-col-2")}</div>
+  <div class="g-col-2">${cell("g-col-2")}</div>
+</div>`;
+
+<Example title="--bs-columns: 4" code={custom} srcdoc={v5Frame(custom, gridCss)} minHeight="10rem" />
+
+`.g-col-*` counts columns of the grid it's in, so with `--bs-columns: 4`, `.g-col-2` is half.
+
+## Nesting
+
+A `.grid` inside a `.grid` starts again from 12 columns, unless you set the variables on the outer one: they are inherited, so set them again on the inner one.
+
+export const nested = `<div class="grid w-100">
+  <div class="g-col-8">
+    <div class="bg-body-tertiary rounded-3 p-3">
+      <div class="grid" style="--bs-gap: 0.5rem">
+        <div class="g-col-6">${cell("g-col-6")}</div>
+        <div class="g-col-6">${cell("g-col-6")}</div>
+      </div>
+    </div>
+  </div>
+  <div class="g-col-4">${cell("g-col-4")}</div>
+</div>`;
+
+<Example title="A grid inside a grid" code={nested} srcdoc={v5Frame(nested, gridCss)} minHeight="9rem" />
+
+## Without Sass
+
+`.d-grid` and `.gap-*` are in every build, but Bootstrap 5 has no utility for the number of columns. One rule of your own covers what Tailwind's `grid-cols-*` does in shadcn/ui layouts. This one fits as many cards as there is room for, with no breakpoint:
+
+export const ownCss = `.card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}`;
+
+export const own = `<div class="card-grid d-grid gap-3 w-100">
+  <div>${cell("1")}</div>
+  <div>${cell("2")}</div>
+  <div>${cell("3")}</div>
+  <div>${cell("4")}</div>
+</div>`;
+
+<V5Example title="d-grid with your own columns" css={ownCss} code={own} minHeight="10rem" />
+
+## Flexbox grid or CSS Grid?
+
+| | [Grid](/docs/v5/layout/grid/) (`.row`) | CSS Grid (`.grid`) |
+| --- | --- | --- |
+| Available | In `bootstrap.css` | Only in a Sass build with `$enable-cssgrid` |
+| Column widths | `.col-*`, `.row-cols-*` | `.g-col-*`, `--bs-columns` |
+| Gaps | `.g-*`, `.gx-*`, `.gy-*` | `--bs-gap`, or `.gap-*` utilities |
+| Two dimensions | No, rows only wrap | Yes: set `grid-row` or `--bs-rows` for items that span rows |
+| Container needed | Yes, or a parent that hides the row's negative margins | No |
+
+<BootstrapRef v5={{ "CSS Grid": "layout/css-grid" }} />

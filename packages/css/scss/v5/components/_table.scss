@@ -1,0 +1,118 @@
+// Table: shadcn's table on Bootstrap 5's .table.
+//
+//   div.table-container          (horizontal scroll wrapper, rendered by <Table>)
+//     table.table
+//       caption                  (TableCaption, shown below)
+//       thead > tr > th          (TableHeader, TableRow, TableHead)
+//       tbody > tr > td          (TableBody, TableRow, TableCell)
+//       tfoot > tr > td          (TableFooter)
+//   Rows highlight on hover; tr[data-state="selected"] or .table-active marks a selected row.
+//   Bootstrap's modifiers work as documented: .table-striped, -bordered, -borderless, -sm, colors.
+@use "../mixins" as *;
+
+.table {
+  --bs-table-color: currentcolor;
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--border);
+  --bs-table-striped-color: currentcolor;
+  --bs-table-striped-bg: color-mix(in oklch, var(--muted) 50%, transparent);
+  --bs-table-hover-color: currentcolor;
+  --bs-table-hover-bg: color-mix(in oklch, var(--muted) 50%, transparent);
+  --bs-table-active-color: currentcolor;
+  --bs-table-active-bg: var(--muted);
+
+  font-size: 0.875rem;
+  vertical-align: middle;
+
+  > :not(caption) > tr > * {
+    transition: box-shadow 0.15s ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  > :not(caption) > tr:hover > * {
+    --bs-table-bg-state: var(--bs-table-hover-bg);
+  }
+
+  > :not(caption) > tr:is(.table-active, [data-state="selected"]) > * {
+    --bs-table-bg-state: var(--bs-table-active-bg);
+  }
+
+  > thead {
+    vertical-align: inherit;
+  }
+
+  > :not(caption) > tr > th {
+    font-weight: 500;
+  }
+
+  // Checkbox columns: no end padding.
+  > :not(caption) > tr > :has(> .form-check-input, > [role="checkbox"]) {
+    padding-inline-end: 0;
+  }
+
+  > tfoot {
+    font-weight: 500;
+
+    > tr > * {
+      --bs-table-accent-bg: color-mix(in oklch, var(--muted) 50%, transparent);
+    }
+  }
+
+  // No rule under the table's last row (shadcn: last body row, or the footer).
+  > :is(tbody, tfoot):not(:has(~ tbody, ~ tfoot)) > tr:last-child > * {
+    border-block-end-width: 0;
+  }
+
+  > caption {
+    padding-block: 0;
+    margin-block-start: 1rem;
+    text-align: center;
+  }
+
+  &.caption-top > caption {
+    margin-block: 0 1rem;
+  }
+
+  &:not(.table-sm) > :not(caption) > tr > th {
+    height: 2.5rem;
+    padding-block: 0;
+  }
+}
+
+.table-group-divider {
+  border-top-color: var(--border);
+}
+
+// Colored tables, rows and cells: the theme's subtle tint. .table-light and .table-dark are solid.
+@each $theme in $themes {
+  $solid: $theme == "light" or $theme == "dark";
+  $bg: if(sass($solid): var(--bs-#{$theme}-bg); else: var(--bs-#{$theme}-bg-muted));
+  $color: if(sass($solid): var(--bs-#{$theme}-contrast); else: var(--foreground));
+
+  .table-#{$theme} {
+    --bs-table-color: #{$color};
+    --bs-table-bg: #{$bg};
+    --bs-table-border-color: #{color-mix(in oklab, $color 15%, $bg)};
+    --bs-table-striped-color: #{$color};
+    --bs-table-striped-bg: #{color-mix(in oklab, $color 5%, transparent)};
+    --bs-table-hover-color: #{$color};
+    --bs-table-hover-bg: #{color-mix(in oklab, $color 5%, transparent)};
+    --bs-table-active-color: #{$color};
+    --bs-table-active-bg: #{color-mix(in oklab, $color 10%, transparent)};
+  }
+}
+
+.table-container {
+  position: relative;
+  display: block; // Angular's <sb-table> host is a custom element, inline by default
+  width: 100%;
+  overflow-x: auto;
+
+  > .table {
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+}

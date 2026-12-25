@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "close-button",
+  "title": "Close Button",
+  "description": "A ghost icon button with an X that dismisses an alert, toast, dialog or panel.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".btn-close",
+      ".btn-close-sm"
+    ]
+  },
+  "files": [
+    {
+      "path": "close-button.css",
+      "type": "css"
+    },
+    {
+      "path": "close-button.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/close-button.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/CloseButton.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/utils.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/close-button.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--foreground",
+    "--accent",
+    "--accent-foreground",
+    "--ring",
+    "--radius"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "btn-close"
+    },
+    {
+      "name": "sm",
+      "classes": "btn-close btn-close-sm"
+    }
+  ]
+}

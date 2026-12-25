@@ -1,0 +1,164 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Helpers
+description: "Small single-purpose classes from Bootstrap 5.3, styled like shadcn: focus ring, icon links, ratios, stacks and more."
+eyebrow: Utilities
+---
+import V5Example from "../../../../components/V5Example.astro";
+import UtilityTable from "../../../../components/UtilityTable.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+
+Helpers are Bootstrap classes that do one job, a little more than a utility: a focus ring, a link with an arrow, a fixed ratio. They read the bridge's tokens, so they look like the rest of shadcn. Most aren't `!important`, so a utility on the same element wins over them.
+
+export const arrow = `<svg class="bi" style="fill: none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+
+## Focus ring
+
+`.focus-ring` draws shadcn's ring (3px of `--ring` at 50%, flush against the element) on `:focus`. Use it on custom interactive elements that have no focus style of their own. `.focus-ring-danger` and the other theme colors change its color.
+
+export const focus = `<div class="d-flex flex-wrap gap-3 align-items-center">
+  <a href="#" class="focus-ring rounded-2 px-2 py-1">Tab to me</a>
+  <a href="#" class="focus-ring focus-ring-danger rounded-2 px-2 py-1">Destructive ring</a>
+</div>`;
+
+<V5Example title="focus-ring (press Tab)" code={focus} minHeight="7rem" />
+
+It listens to `:focus`, not `:focus-visible`, so the ring also shows after a mouse click. Change it per element with `--bs-focus-ring-width` and `--bs-focus-ring-color`. Components already have their own focus styles, so they don't need the class.
+
+## Icon link
+
+`.icon-link` puts an icon next to link text, vertically centered. Add `.icon-link-hover` to nudge the icon forward on hover.
+
+export const iconLink = `<div class="d-flex flex-wrap gap-4 align-items-center">
+  <a class="icon-link" href="#">Read the docs ${arrow}</a>
+  <a class="icon-link icon-link-hover" href="#">Get started ${arrow}</a>
+</div>`;
+
+<V5Example title="icon-link and icon-link-hover" code={iconLink} minHeight="6rem" />
+
+Bootstrap sizes and moves the icon through the class `bi`, from Bootstrap Icons, so put it on any other SVG too. The class also fills the icon with the text color; an outline icon, such as Lucide's, needs `style="fill: none"`.
+
+With `bootstrap.rtl.css` the nudge goes left instead of right. The arrow drawing itself doesn't flip, so use a left-pointing one on an RTL page. See [RTL](/docs/v5/customize/rtl/).
+
+## Position
+
+Pin an element to the top or bottom of the viewport with `.fixed-top` and `.fixed-bottom`, or make it stick once it scrolls there with `.sticky-top` and `.sticky-bottom`. Sticky classes have responsive versions: `.sticky-md-top`. Both use the [z-index scale](/docs/v5/layout/z-index/).
+
+<UtilityTable match="^(fixed|sticky)-(top|bottom)$" />
+
+export const sticky = `<div class="border rounded-3 overflow-auto w-100" style="height: 12rem; max-width: 26rem">
+  <div class="sticky-top bg-body border-bottom px-3 py-2 fw-medium small">Sticky header</div>
+  <div class="d-grid gap-2 p-3">
+    <div class="bg-body-secondary rounded-2 p-3 small">Scroll this box</div>
+    <div class="bg-body-secondary rounded-2 p-3 small">The header stays put</div>
+    <div class="bg-body-secondary rounded-2 p-3 small">Third item</div>
+    <div class="bg-body-secondary rounded-2 p-3 small">Fourth item</div>
+  </div>
+</div>`;
+
+<V5Example title="sticky-top" code={sticky} minHeight="17rem" />
+
+For `position` itself and `top`/`start` offsets, see [Layout utilities](/docs/v5/utilities/layout/#position).
+
+## Ratio
+
+`.ratio` is a wrapper that keeps its child at a fixed ratio: `.ratio-1x1`, `.ratio-4x3`, `.ratio-16x9` or `.ratio-21x9`. The child fills the box, which suits an `<iframe>`, a video or an image.
+
+export const ratio = `<div class="w-100" style="max-width: 22rem">
+  <div class="ratio ratio-16x9 bg-body-secondary rounded-3 overflow-hidden">
+    <img class="object-fit-cover" src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80" alt="Photo by Drew Beamer">
+  </div>
+</div>`;
+
+<V5Example title="ratio-16x9" code={ratio} minHeight="17.5rem" />
+
+For another ratio, set the variable to height divided by width, as a percentage: `style="--bs-aspect-ratio: 66.67%"` is 3:2. The [Aspect Ratio](/docs/v5/components/aspect-ratio/) component wraps this with shadcn's `ratio` prop.
+
+## Stacks
+
+`.vstack` is a vertical flex column, `.hstack` a horizontal row with its items centered. Space the items with `.gap-*`; push one to the end with `.ms-auto`.
+
+export const stacks = `<div class="d-grid gap-3" style="width: 22rem">
+  <div class="hstack gap-2 border rounded-3 p-3">
+    <span class="fw-medium small">Notifications</span>
+    <span class="badge text-bg-secondary">3</span>
+    <button type="button" class="btn btn-outline-secondary btn-sm ms-auto">View</button>
+  </div>
+  <div class="vstack gap-2">
+    <button type="button" class="btn btn-primary">Continue</button>
+    <button type="button" class="btn btn-outline-secondary">Back</button>
+  </div>
+</div>`;
+
+<V5Example title="hstack and vstack" code={stacks} minHeight="15.5rem" />
+
+Stacks have no responsive versions. To switch direction at a breakpoint, use `d-flex flex-column flex-md-row`, as on [Flex & Grid](/docs/v5/utilities/flex-grid/#flex).
+
+## Stretched link
+
+`.stretched-link` makes a link's click area cover its nearest positioned ancestor, so a whole card is clickable while only the title is a link (and screen readers hear one link, not the whole card).
+
+export const stretched = `<div class="card" style="width: 20rem">
+  <div class="card-header">
+    <h3 class="card-title"><a href="#" class="stretched-link text-reset text-decoration-none">Deploy your project</a></h3>
+    <p class="card-description">Click anywhere on this card.</p>
+  </div>
+  <div class="card-body">
+    <p class="mb-0 small text-body-secondary">Only the title is a link; the stretched link covers the card.</p>
+  </div>
+</div>`;
+
+<V5Example title="stretched-link" code={stretched} minHeight="15.5rem" />
+
+A card is already positioned; add `.position-relative` to any other element the link should fill. Other links or buttons inside it need `.position-relative` and `.z-2` to stay clickable, since the stretched link sits at `z-index: 1`.
+
+## Text truncation
+
+`.text-truncate` cuts a single line off with an ellipsis. It needs a width, and `display: block` or `inline-block`.
+
+export const truncate = `<div class="d-grid gap-2" style="width: 16rem">
+  <p class="text-truncate mb-0">This sentence is far too long to fit on one line in this box.</p>
+  <div class="d-flex align-items-center gap-2 border rounded-3 p-2" style="min-width: 0">
+    <span class="avatar"><img class="avatar-img" src="https://github.com/shadcn.png" alt="@shadcn"></span>
+    <div style="min-width: 0">
+      <p class="text-truncate mb-0 small fw-medium">shadcn</p>
+      <p class="text-truncate mb-0 small text-body-secondary">m@example.com and a very long address</p>
+    </div>
+  </div>
+</div>`;
+
+<V5Example title="text-truncate" code={truncate} minHeight="11rem" />
+
+In a flex row, give the truncating element's parent `min-width: 0`, or the text pushes the row wider instead of truncating. For several lines, use `line-clamp` in your CSS.
+
+## Vertical rule
+
+`.vr` is a 1px vertical divider in `--border` that stretches to the height of its flex row. It's what the [Separator](/docs/v5/components/separator/) component renders with `orientation="vertical"`.
+
+export const vr = `<div class="d-flex align-items-center gap-3 small" style="height: 1.5rem">
+  <span>Blog</span>
+  <div class="vr"></div>
+  <span>Docs</span>
+  <div class="vr"></div>
+  <span>Source</span>
+</div>`;
+
+<V5Example title="vr" code={vr} minHeight="6rem" />
+
+## Visually hidden
+
+`.visually-hidden` hides content on screen and keeps it for screen readers: labels for icon buttons, table captions, "(opens in a new tab)". `.visually-hidden-focusable` shows the element again when it gets focus, for skip links.
+
+export const hidden = `<div class="d-flex flex-wrap gap-3 align-items-center">
+  <a class="visually-hidden-focusable btn btn-outline-secondary" href="#main">Skip to main content</a>
+  <button type="button" class="btn btn-outline-secondary btn-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+    <span class="visually-hidden">Delete</span>
+  </button>
+</div>`;
+
+<V5Example title="visually-hidden (Tab to reveal the skip link)" code={hidden} minHeight="6rem" />
+
+On an icon button, `aria-label="Delete"` does the same job with less markup; shadcn's examples use it.
+
+<BootstrapRef v5={{ "Focus ring": "helpers/focus-ring", "Icon link": "helpers/icon-link", "Position": "helpers/position", "Ratios": "helpers/ratio", "Stacks": "helpers/stacks", "Stretched link": "helpers/stretched-link", "Text truncation": "helpers/text-truncation", "Vertical rule": "helpers/vertical-rule", "Visually hidden": "helpers/visually-hidden", "Clearfix": "helpers/clearfix" }} />
