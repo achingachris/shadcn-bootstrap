@@ -3,9 +3,11 @@
 //   Vue     registry/<name>/vue/*    -> components/ui/<name>/     (vue-tsc, Vue 3)
 //   Angular registry/*/angular/*.ts  -> one flat folder           (ngc, Angular 20, strictTemplates)
 // with registry/_lib/utils.ts at lib/utils.ts and `@/*` mapped to the project root.
-// Blocks (registry/blocks/<name>/<framework>/*) are checked one block at a time, each staged at
-// its install targets with `@/components/ui/*` and `@/lib/*` pointing at that framework's shared
-// stage, since two blocks may both ship components/login-form.tsx:
+// Blocks (registry/blocks/<name>/<framework>/*) are each staged in a folder of their own at their
+// install targets, with `@/components/ui/*` and `@/lib/*` pointing at that framework's shared stage.
+// Two blocks may both ship components/login-form.tsx, so a block's own `@/…` imports are rewritten
+// to relative paths inside its folder; that lets one compiler run check many blocks at once
+// (TYPECHECK_BLOCKS_PER_RUN per run, default 100) instead of starting a compiler per block:
 //   React   app/…/page.tsx, components/*          (tsc)
 //   Vue     pages/*.vue, components/*.vue          (vue-tsc)
 //   Angular app/…/*-page.ts, app/components/*.ts   (ngc, strictTemplates)
@@ -86,13 +88,14 @@ process.on("exit", cleanup);
 for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => process.exit(130));
 
 const sources = new Map(); // staged path (relative to RUN) -> registry path (relative to ROOT)
-function stage(from, to) {
+function stage(from, to, transform) {
   const key = relative(RUN, to);
   if (sources.has(key)) {
     throw new Error(`${relative(ROOT, from)} and ${sources.get(key)} both install to ${key}`);
   }
   mkdirSync(dirname(to), { recursive: true });
-  cpSync(from, to);
+  if (transform) writeFileSync(to, transform(readFileSync(from, "utf8")));
+  else cpSync(from, to);
   sources.set(key, relative(ROOT, from));
 }
 
@@ -181,78 +184,93 @@ for (const major of majors) {
     const config = { extends: base, ...CONFIGS[fw](dir) };
     if (major === 5) config.compilerOptions.paths.bootstrap = [bootstrap5Types()];
     writeFileSync(join(RUN, `tsconfig.${dir}.json`), JSON.stringify(config, null, 2));
-    componentRuns.push({ label: major === 5 ? `${fw} for Bootstrap 5` : fw, compiler: COMPILERS[fw], config: `tsconfig.${dir}.json`, prefix: dir + sep });
+    componentRuns.push({ label: major === 5 ? `${fw} for Bootstrap 5` : fw, compiler: COMPILERS[fw], config: `tsconfig.${dir}.json`, prefixes: [dir + sep] });
   }
 }
 
-// One tsconfig per block and framework: its own files at their install paths, the shared ui and lib.
-// Where a file without a target goes (blockDirs in packages/cli/src/project.js), and how each
-// framework's tsconfig reads the stage.
+// Blocks share one tsconfig per framework and chunk: each block's files at their install paths
+// under <fw>-blocks/<name>/, the shared ui and lib. Where a file without a target goes (blockDirs
+// in packages/cli/src/project.js), how each framework's tsconfig reads the stage, and which `@/…`
+// imports are the block's own (`local`, rewritten to relative paths) or shared (`keep`, left to `paths`).
 const ANGULAR = CONFIGS.angular("angular");
 const BLOCK_SETUP = {
   react: {
     parts: "components",
     include: ["ts", "tsx"],
-    compilerOptions: (dir) => ({
+    keep: ["@/components/ui/", "@/lib/"],
+    local: ["@/", ""],
+    compilerOptions: {
       jsx: "react-jsx",
       resolveJsonModule: true,
-      paths: { "@/components/ui/*": ["./react/components/ui/*"], "@/lib/*": ["./react/lib/*"], "@/*": [`./${dir}/*`] },
-    }),
+      paths: { "@/components/ui/*": ["./react/components/ui/*"], "@/lib/*": ["./react/lib/*"] },
+    },
   },
   vue: {
     parts: "components",
     include: ["ts", "vue"],
-    compilerOptions: (dir) => ({
+    keep: ["@/components/ui/", "@/lib/"],
+    local: ["@/", ""],
+    compilerOptions: {
       jsx: "preserve",
-      paths: { "@/components/ui/*": ["./vue/components/ui/*"], "@/lib/*": ["./vue/lib/*"], "@/*": [`./${dir}/*`] },
-    }),
+      paths: { "@/components/ui/*": ["./vue/components/ui/*"], "@/lib/*": ["./vue/lib/*"] },
+    },
   },
   angular: {
     parts: "app/components",
     include: ["ts"],
-    // The CLI rewrites `@/components/…` to relative imports in an Angular project; paths stand in for that here.
-    compilerOptions: (dir) => ({
-      ...ANGULAR.compilerOptions,
-      paths: { "@/components/ui/*": ["./angular/*"], "@/components/*": [`./${dir}/app/components/*`] },
-    }),
+    keep: ["@/components/ui/"],
+    // The CLI rewrites `@/components/…` to relative imports in an Angular project; so does this.
+    local: ["@/components/", "app/components/"],
+    compilerOptions: { ...ANGULAR.compilerOptions, paths: { "@/components/ui/*": ["./angular/*"] } },
     extra: { angularCompilerOptions: ANGULAR.angularCompilerOptions },
   },
 };
 
+/** Points a block file's own `@/…` imports at its block's stage folder, relative to the file. */
+function localImports(fw, blockDir, file) {
+  const { keep, local } = BLOCK_SETUP[fw];
+  return (text) =>
+    text.replace(/(["'])(@\/[^"'\s]+)\1/g, (match, quote, spec) => {
+      if (keep.some((prefix) => spec.startsWith(prefix)) || !spec.startsWith(local[0])) return match;
+      const rel = posix(relative(dirname(file), join(blockDir, local[1], spec.slice(local[0].length))));
+      return `${quote}${rel.startsWith(".") ? rel : `./${rel}`}${quote}`;
+    });
+}
+
+const parsedPerRun = Number.parseInt(process.env.TYPECHECK_BLOCKS_PER_RUN ?? "", 10);
+const BLOCKS_PER_RUN = parsedPerRun > 0 ? parsedPerRun : 100;
+// Next.js declares CSS modules in next-env.d.ts; declare them the same way here, once per framework.
+const CSS_MODULES = 'declare module "*.module.css" {\n  const classes: { readonly [key: string]: string };\n  export default classes;\n}\n';
+
 const blockRuns = [];
 for (const fw of frameworks) {
   const setup = BLOCK_SETUP[fw];
+  const root = `${fw}-blocks`;
+  const staged = [];
   for (const { name, manifest } of blocks) {
     const own = manifest.files.filter((f) => f.framework === fw);
     if (!own.length) continue;
-    const dir = join(`${fw}-blocks`, name);
-    const posixDir = posix(dir);
+    const dir = join(RUN, root, name);
     for (const f of own) {
-      const to = f.target ?? join(setup.parts, f.path.split("/").at(-1));
-      stage(join(BLOCKS, name, f.path), join(RUN, dir, to));
+      const to = join(dir, f.target ?? join(setup.parts, f.path.split("/").at(-1)));
+      const code = /\.(ts|tsx|vue)$/.test(to);
+      stage(join(BLOCKS, name, f.path), to, code ? localImports(fw, dir, to) : undefined);
     }
-    // Next.js declares CSS modules in next-env.d.ts; declare them the same way here.
-    if (fw === "react") {
-      writeFileSync(
-        join(RUN, dir, "css-modules.d.ts"),
-        'declare module "*.module.css" {\n  const classes: { readonly [key: string]: string };\n  export default classes;\n}\n',
-      );
-    }
-    const config = `tsconfig.${fw}-block-${name}.json`;
+    staged.push(name);
+  }
+  if (!staged.length) continue;
+  if (fw === "react") writeFileSync(join(RUN, root, "css-modules.d.ts"), CSS_MODULES);
+  for (let i = 0; i < staged.length; i += BLOCKS_PER_RUN) {
+    const chunk = staged.slice(i, i + BLOCKS_PER_RUN);
+    const config = `tsconfig.${root}-${i / BLOCKS_PER_RUN + 1}.json`;
+    const include = chunk.flatMap((name) => setup.include.map((ext) => `${root}/${name}/**/*.${ext}`));
+    if (fw === "react") include.push(`${root}/css-modules.d.ts`);
     writeFileSync(
       join(RUN, config),
-      JSON.stringify(
-        {
-          extends: base,
-          compilerOptions: setup.compilerOptions(posixDir),
-          include: setup.include.map((ext) => `${posixDir}/**/*.${ext}`),
-          ...setup.extra,
-        },
-        null,
-        2,
-      ),
+      JSON.stringify({ extends: base, compilerOptions: setup.compilerOptions, include, ...setup.extra }, null, 2),
     );
-    blockRuns.push({ label: `${fw} block ${name}`, compiler: COMPILERS[fw], config, prefix: dir + sep });
+    const label = chunk.length === 1 ? `${fw} block ${chunk[0]}` : `${fw} blocks ${chunk[0]} … ${chunk.at(-1)} (${chunk.length})`;
+    blockRuns.push({ label, compiler: COMPILERS[fw], config, prefixes: chunk.map((name) => join(root, name) + sep) });
   }
 }
 
@@ -263,8 +281,8 @@ const toSource = (text) => staged.reduce((out, key) => out.split(key).join(sourc
 const runs = onlyBlocks.length ? blockRuns : [...componentRuns, ...blockRuns];
 
 let failed = false;
-for (const { label: fw, compiler, config, prefix } of runs) {
-  const count = [...sources.keys()].filter((key) => key.startsWith(prefix) && !key.includes(`${sep}lib${sep}`)).length;
+for (const { label: fw, compiler, config, prefixes } of runs) {
+  const count = [...sources.keys()].filter((key) => prefixes.some((p) => key.startsWith(p)) && !key.includes(`${sep}lib${sep}`)).length;
   console.log(`\n== ${fw} (${count} files)`);
   // Colour only on a terminal: plain `file(line,col): error TS…` lines let CI annotate the sources.
   // ngc colours its diagnostics regardless of --pretty, so strip them too.
