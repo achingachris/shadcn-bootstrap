@@ -16,6 +16,8 @@ import { AI_PROVIDERS, componentPrompt } from "../../../lib/ai";
 import { REPO } from "../../../lib/skills";
 import { addOutput, addedFiles } from "../../../lib/cli-output";
 import { componentsIn, usageOnly } from "../../../lib/frameworks";
+import { installContextMenuHelper } from "../../../lib/context-menu-helper";
+import { installHoverCardHelper } from "../../../lib/hover-card-helper";
 
 // A component listed under UI Blocks (Footer) gets this page at /docs/blocks/<name>/ instead:
 // pages/docs/blocks/[category].astro renders it.
@@ -132,6 +134,13 @@ const layouts = isBlockPart(entry) ? blocksIn(entry.name) : [];
 const plannedLayouts = isBlockPart(entry) ? plannedIn(entry.name) : [];
 const unreleasedLayouts = layouts.filter((b) => !isReleased({ status: "built", release: b.release } as never, VERSION));
 
+// The script a plain-HTML page adds for behavior the React, Vue and Angular components carry themselves
+// (the docs run the same functions on every page and preview).
+const htmlHelpers: Record<string, (doc: Document) => void> = { "context-menu": installContextMenuHelper, "hover-card": installHoverCardHelper };
+const helperSource = (fn: (doc: Document) => void) =>
+  fn.toString().replace(/\t/g, "  ").split("\n").map((line, i) => (i === 0 ? line : `  ${line}`)).join("\n");
+const htmlHelper = htmlHelpers[entry.name] ? `<script>\n  (${helperSource(htmlHelpers[entry.name])})(document);\n</script>` : "";
+
 const headings = built
   ? [
       ...(layouts.length > 0 || plannedLayouts.length > 0 ? [{ depth: 2, slug: "blocks", text: "Blocks" }] : []),
@@ -139,6 +148,7 @@ const headings = built
       ...(manifest.variants?.length ? [{ depth: 2, slug: "variants", text: "Variants" }] : []),
       { depth: 2, slug: "examples", text: "Examples" },
       ...examples.map((e) => ({ depth: 3, slug: e.slug, text: e.title })),
+      ...(manifest.notes?.length ? [{ depth: 2, slug: "notes", text: "Notes" }] : []),
       { depth: 2, slug: "source", text: "Source" },
       ...(ownCss ? [{ depth: 2, slug: "css", text: "CSS" }, { depth: 2, slug: "css-variables", text: "CSS variables" }] : []),
     ]
@@ -223,6 +233,12 @@ const headings = built
           <Example code={ex.code} title={ex.title} frameworks />
         </>
       ))}
+
+      {manifest.notes?.length ? (<>
+        <h2 id="notes">Notes</h2>
+        <ul>{manifest.notes.map((note) => <li set:html={note} />)}</ul>
+        {htmlHelper && <CodeBlock code={htmlHelper} lang="html" label="Plain HTML" />}
+      </>) : null}
 
       <h2 id="source">Source</h2>
       <p set:html={"What <code>add</code> writes, for copying by hand. React and Vue components import <code>cn</code> from <code>@/lib/utils</code>, which <code>init</code> creates; copying by hand, take it from <code>node_modules/shadcn-bootstrap/dist/registry/lib/utils.ts</code> to <code>lib/utils.ts</code> (<code>src/lib/utils.ts</code> in a Vite project). Every version renders the classes shown in the HTML tab, sometimes on a different element (<code>CardTitle</code> is a <code>div</code>), so one CSS file styles them all."} />

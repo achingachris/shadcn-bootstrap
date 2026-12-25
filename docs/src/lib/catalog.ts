@@ -27,6 +27,8 @@ export interface Manifest {
   registryDependencies: string[];
   cssVars: string[];
   variants?: { name: string; classes: string }[];
+  /** Short notes for the docs page, as inline HTML. */
+  notes?: string[];
 }
 
 export interface ExampleSection {
@@ -98,7 +100,7 @@ function splitExamples(raw: string | undefined, reserved: string[] = []): Exampl
 }
 
 /** Ids of the fixed sections on every component page (see pages/docs/components/[slug].astro). */
-const PAGE_SECTION_IDS = ["installation", "variants", "examples", "source", "css", "css-variables"];
+const PAGE_SECTION_IDS = ["installation", "variants", "examples", "notes", "source", "css", "css-variables"];
 
 export const components = [...catalog.components].sort((a, b) => a.title.localeCompare(b.title));
 export const builtComponents = components.filter((c) => c.status === "built");
