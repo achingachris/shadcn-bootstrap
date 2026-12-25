@@ -2,7 +2,7 @@
 // idempotent: a line that is already there is left alone, so init can run again safely.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { HTML_PAGE, aliasRoot, bootstrapTags } from "./project.js";
+import { HTML_PAGE, aliasRoot, blankComments, bootstrapTags } from "./project.js";
 import { dim, info, joinPath, ok, readJson, readText, relImport, warn, writeText } from "./util.js";
 
 const BOOTSTRAP_CSS = "bootstrap/dist/css/bootstrap.min.css";
@@ -397,8 +397,10 @@ function wireHtml(cwd, styles, { major, bootstrap: { version, css, js } }) {
   editFile(cwd, HTML_PAGE, (src) => {
     let out = src;
     const tags = bootstrapTags(src);
+    // A page may also preload Bootstrap or import it in a script of its own.
+    const loads = (type) => tags.some((t) => t.type === type) || new RegExp(`bootstrap(@[^/"]+)?/dist/${type}/bootstrap[.\\w]*\\.${type}`).test(blankComments(src));
     // CSS and JavaScript of two Bootstrap versions don't work together: move the page's to ours.
-    for (const { tag, type, rtl, version: linked } of tags) {
+    for (const { tag, index, type, rtl, version: linked } of tags) {
       if (!linked || linked === version) continue;
       warn(`${HTML_PAGE} links Bootstrap ${linked}'s ${type === "css" ? "CSS" : "JavaScript"}: moved to ${version}.`);
       let ours = cdn[type];
@@ -407,15 +409,16 @@ function wireHtml(cwd, styles, { major, bootstrap: { version, css, js } }) {
         // The hash is the left-to-right file's.
         if (rtl) ours = ours.replace("bootstrap.min.css", "bootstrap.rtl.min.css").replace(/ integrity="[^"]+"/, "");
       }
-      out = out.replace(tag, () => ours);
+      const at = index + out.length - src.length; // the tags before it may have changed length
+      out = out.slice(0, at) + ours + out.slice(at + tag.length);
     }
     if (tags.some((t) => !t.version)) warn(`${HTML_PAGE} links Bootstrap without a version (a copy of your own?): make sure it's ${version}.`);
 
     const href = (link) => link.match(/href="([^"]+)"/)[0];
     const missing = links.filter((l) => !out.includes(href(l)));
-    if (!tags.some((t) => t.type === "css")) missing.unshift(cdn.css);
+    if (!loads("css")) missing.unshift(cdn.css);
     out = major === 5 ? insertStyles(out, missing, links.map(href)) : missing.reduce((html, line) => insertBeforeClosingTag(html, "head", line), out);
-    return tags.some((t) => t.type === "js") ? out : insertBeforeClosingTag(out, "body", cdn.js);
+    return loads("js") ? out : insertBeforeClosingTag(out, "body", cdn.js);
   });
 }
 
@@ -426,7 +429,7 @@ function wireHtml(cwd, styles, { major, bootstrap: { version, css, js } }) {
  */
 function insertStyles(html, lines, own) {
   if (!lines.length || !html.includes("</head>")) return html;
-  const head = html.slice(0, html.indexOf("</head>"));
+  const head = blankComments(html.slice(0, html.indexOf("</head>")));
   const bootstrap = bootstrapTags(head).findLast((t) => t.type === "css");
   const first = head.search(/<link\b[^>]*\brel=["']?stylesheet|<style\b/i);
   if (!bootstrap && first < 0) return lines.reduce((out, line) => insertBeforeClosingTag(out, "head", line), html);

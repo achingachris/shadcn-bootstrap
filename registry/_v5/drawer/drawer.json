@@ -35,7 +35,8 @@
     },
     {
       "path": "vue/Drawer.vue",
-      "type": "vue"
+      "type": "vue",
+      "shared": true
     },
     {
       "path": "vue/DrawerClose.vue",

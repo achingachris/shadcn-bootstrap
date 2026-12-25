@@ -32,11 +32,11 @@ function toPopperPlacement(value: string, rtl: boolean) {
 
 function popperConfig(trigger: HTMLElement, defaultPlacement?: string): PopperConfig {
   return (config) => {
-    const placement = trigger.dataset.bsPlacement ?? defaultPlacement;
+    const placement = trigger.getAttribute("data-bs-placement") ?? defaultPlacement;
     return {
       ...config,
       ...(placement && { placement: toPopperPlacement(placement, isRtl(trigger)) as typeof config.placement }),
-      ...(trigger.dataset.bsStrategy === "fixed" && { strategy: "fixed" }),
+      ...(trigger.getAttribute("data-bs-strategy") === "fixed" && { strategy: "fixed" }),
     };
   };
 }

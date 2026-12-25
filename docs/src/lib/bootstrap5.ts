@@ -54,6 +54,7 @@ export const switchTo5Output = `✔ Framework: Plain HTML
 
 ! select is Bootstrap 6 only. ${v5Alternative("select")}
     Its files are still there: css/components/select.css
+    If you delete them, take @import "./select.css"; out of css/components/index.css too.
 ! login-01 is Bootstrap 6 only.
     Its files are still there: login.html
 Next: copy your components for Bootstrap 5: npx shadcn-bootstrap add button card label input --overwrite`;

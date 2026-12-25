@@ -43,7 +43,8 @@
     },
     {
       "path": "vue/Dialog.vue",
-      "type": "vue"
+      "type": "vue",
+      "shared": true
     },
     {
       "path": "vue/DialogClose.vue",

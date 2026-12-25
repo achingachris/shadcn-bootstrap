@@ -93,9 +93,9 @@ function Carousel({ className, id, opts, autoplay, setApi, ref, ...props }: Caro
       setApiState(undefined);
       if (!instance) return;
       instance.pause();
-      // Bootstrap still finishes a slide after the element is gone, and needs its instance for that.
-      if (!el.querySelector(".carousel-item-start, .carousel-item-end")) instance.dispose();
-      else el.addEventListener("slid.bs.carousel", () => instance?.dispose(), { once: true });
+      // Bootstrap finishes a running slide after its transition and needs its instance for that, so end it now.
+      el.querySelector(".active:is(.carousel-item-start, .carousel-item-end)")?.dispatchEvent(new Event("transitionend"));
+      instance.dispose();
     };
   }, [loop, center]);
 

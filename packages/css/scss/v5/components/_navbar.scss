@@ -88,7 +88,7 @@ $open-panel: ".navbar .offcanvas:is(.showing, .show, .hiding)";
 .navbar-floating {
   position: sticky;
   inset-block-start: 0.75rem;
-  z-index: 1020;
+  z-index: var(--bs-z-sticky);
   margin: 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -100,7 +100,7 @@ $open-panel: ".navbar .offcanvas:is(.showing, .show, .hiding)";
 .navbar-sticky {
   position: sticky;
   inset-block-start: 0;
-  z-index: 1020;
+  z-index: var(--bs-z-sticky);
   background-color: color-mix(in oklch, var(--sb-navbar-bg) 95%, transparent);
 
   @supports (backdrop-filter: blur(0)) {

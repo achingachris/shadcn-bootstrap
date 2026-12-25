@@ -140,7 +140,15 @@ const CONFIGS = {
     include: [`${dir}/**/*.ts`, `${dir}/**/*.vue`],
   }),
   angular: (dir) => ({
-    compilerOptions: { experimentalDecorators: true, useDefineForClassFields: false, paths: {} },
+    compilerOptions: {
+      experimentalDecorators: true,
+      useDefineForClassFields: false,
+      // On in every project `ng new` creates.
+      noImplicitOverride: true,
+      noImplicitReturns: true,
+      noPropertyAccessFromIndexSignature: true,
+      paths: {},
+    },
     include: [`${dir}/*.ts`],
     angularCompilerOptions: {
       strictTemplates: true,

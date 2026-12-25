@@ -9,7 +9,7 @@ import {
   usesTypeScript, writeConfig,
 } from "../project.js";
 import { openRegistry, registryUrl } from "../registry.js";
-import { CliError, ask, bold, dim, info, ok, readJson, readText, sha256, warn } from "../util.js";
+import { CliError, ask, bold, dim, info, joinPath, ok, readJson, readText, relImport, sha256, warn } from "../util.js";
 import { wire } from "../wire.js";
 
 const INDEX_HEADER = "/* Component styles. shadcn-bootstrap add appends an @import here for each component. */\n";
@@ -42,7 +42,8 @@ function chooseBootstrap(cwd, framework, existing, flags) {
 }
 
 /** After a switch: what to copy again, and what the other Bootstrap version doesn't have. */
-function reportSwitch(registry, installed) {
+function reportSwitch(cwd, registry, { installed, paths }) {
+  const index = joinPath(paths.styles, "components/index.css");
   const names = Object.keys(installed);
   const again = names.filter((n) => registry.component(n) || registry.block(n));
   const gone = names.filter((n) => !again.includes(n));
@@ -50,7 +51,11 @@ function reportSwitch(registry, installed) {
   for (const name of gone) {
     const why = registry.major === 5 ? "is Bootstrap 6 only" : "isn't in the registry";
     warn(`${name} ${why}. ${registry.unsupported(name) ?? ""}`.trimEnd());
-    info(dim(`    Its files are still there: ${Object.keys(installed[name].files ?? {}).join(", ")}`));
+    const files = Object.keys(installed[name].files ?? {});
+    info(dim(`    Its files are still there: ${files.join(", ")}`));
+    const imports = files.filter((f) => f.endsWith(".css")).map((f) => `@import "${relImport(index, f)}";`);
+    const stale = imports.filter((line) => readText(join(cwd, index))?.includes(line));
+    if (stale.length) info(dim(`    If you delete them, take ${stale.join(" ")} out of ${index} too.`));
   }
   if (again.length) info(`Next: copy your components for Bootstrap ${registry.major}: ${bold(`npx shadcn-bootstrap add ${again.join(" ")} --overwrite`)}`);
 }
@@ -137,7 +142,7 @@ export async function init(cwd, flags) {
     info();
     info(dim(`No "@/*" path alias found in tsconfig.json, so components import each other through relative paths.`));
   }
-  if (switching && Object.keys(config.installed).length) return reportSwitch(registry, config.installed);
+  if (switching && Object.keys(config.installed).length) return reportSwitch(cwd, registry, config);
   info();
   info(`Next: ${bold("npx shadcn-bootstrap add button card")}`);
 }

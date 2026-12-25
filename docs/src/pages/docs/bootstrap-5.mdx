@@ -97,6 +97,21 @@ Component pages on this site show Bootstrap 6 markup in their HTML tab. The Boot
 
 In plain HTML, start tooltips and popovers yourself, as the script in [Try it](#try-it) does: Bootstrap 5 doesn't. The React, Vue and Angular components do it for you.
 
+## Open from code
+
+The plugins have Bootstrap 5's names. On the client, `const { Modal } = await import("bootstrap")`, then `Modal.getOrCreateInstance("#invite").show()` for a `<Dialog id="invite">`. In plain HTML it's `bootstrap.Modal`.
+
+| Component | Bootstrap 5.3 | Bootstrap 6 |
+| --- | --- | --- |
+| Dialog, Alert Dialog, Command dialog | `Modal` | `Dialog` |
+| Drawer, Sheet, Navbar panel | `Offcanvas` | `Drawer` |
+| Dropdown Menu, Menubar, Context Menu | `Dropdown` | `Menu` |
+| Toast | `Toast` | `Toast` |
+
+Some comments in the copied files, those both versions share, use the Bootstrap 6 names.
+
+A width or a class on `<DialogContent>` goes to `.modal-content`, the box you see: `className="modal-lg"` or `style={{ width: "40rem" }}`. `id`, `role`, `aria-*` and `data-bs-*` go to the `.modal` around it. In plain HTML, add `modal-dialog-auto` to `.modal-dialog` to size the content that way, or put `modal-lg` on `.modal-dialog` as Bootstrap documents.
+
 ## What's supported
 
 {v5Components.length} of {v5Components.length + v6OnlyComponents.length} components have a Bootstrap 5.3 version. The others are built on JavaScript only Bootstrap 6 has. [UI Blocks](/docs/blocks/) need Bootstrap 6.
@@ -131,6 +146,9 @@ In a Bootstrap 5 project, `add` stops before it writes anything when you name on
 
 - **`--bs-*-rgb` variables keep Bootstrap's colors.** The tokens are `oklch()` colors, which have no RGB triplet. Bootstrap's own classes are covered; in your CSS, write `color-mix(in oklab, var(--primary) 50%, transparent)` instead of `rgba(var(--bs-primary-rgb), .5)`.
 - **RTL needs Bootstrap's RTL file for its own utilities.** Our components mirror with either stylesheet. Bootstrap 5's directional utilities (`.ms-3`, `.float-end`, `.text-start`) only do with `bootstrap.rtl.css`. If your page already links that file, `init` keeps it.
+- **Slider in plain HTML, right to left.** The filled part of a `.form-range` track doesn't show in Chrome and Edge until you set it: `style="--sb-slider-fill: 0.5"`. The components always set it.
+- **Drawer** has no swipe to dismiss, which Bootstrap 5's offcanvas doesn't offer.
+- **Submenus and `data-bs-placement` on a dropdown** come from the Dropdown Menu component. In plain HTML, Bootstrap 5 opens one level and places it with `.dropup`, `.dropend` and `.dropstart`.
 
 ## Move to Bootstrap 6
 

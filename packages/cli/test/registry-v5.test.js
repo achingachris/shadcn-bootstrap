@@ -48,6 +48,16 @@ describe("dist/registry/v5", () => {
   });
 });
 
+describe("dist/css/v5", () => {
+  it("reads only --bs-* variables that Bootstrap 5 or the bundle defines", () => {
+    const bundle = read(root, "dist/css/v5/shadcn-bootstrap.css");
+    const defined = new Set([...`${read(root, "node_modules/bootstrap5/dist/css/bootstrap.css")}${bundle}`.matchAll(/(--bs-[\w-]+)\s*:/g)].map((m) => m[1]));
+    const used = [...bundle.matchAll(/var\((--bs-[\w-]+)\)/g)].map((m) => m[1]);
+    // The shared Toast partial has a rule for Bootstrap 6's .theme-* classes, which match nothing here.
+    expect([...new Set(used)].filter((name) => !defined.has(name) && !name.startsWith("--bs-theme-"))).toEqual([]);
+  });
+});
+
 describe("build-registry", () => {
   it("reports what's wrong with a Bootstrap 5 component", () => {
     // A copy of the sources without the blocks, and one broken component in place of registry/_v5.

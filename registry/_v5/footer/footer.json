@@ -22,7 +22,8 @@
   "files": [
     {
       "path": "footer.css",
-      "type": "css"
+      "type": "css",
+      "shared": true
     },
     {
       "path": "footer.example.html",

@@ -82,7 +82,7 @@ const splitSpec = (spec) => {
  * one of the same major. Only plain versions, ^/~ ranges and 5.3.x are compared; a workspace:,
  * file: or npm: spec is the user's call. An alpha has to be the very one.
  */
-export function declaredMatches(declared, wanted) {
+function declaredMatches(declared, wanted) {
   if (!/^[\^~=v]*\d/.test(declared)) return true;
   const plain = (v) => v.replace(/^[\^~=v\s]+/, "");
   if (plain(declared) === plain(wanted)) return true;

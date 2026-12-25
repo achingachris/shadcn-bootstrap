@@ -36,7 +36,8 @@
     },
     {
       "path": "vue/AlertDialog.vue",
-      "type": "vue"
+      "type": "vue",
+      "shared": true
     },
     {
       "path": "vue/AlertDialogAction.vue",

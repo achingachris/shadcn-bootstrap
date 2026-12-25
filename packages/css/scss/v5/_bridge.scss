@@ -40,6 +40,10 @@
   --bs-border-radius-lg: var(--bs-radius-6);
   --bs-border-radius-xl: var(--bs-radius-7);
   --bs-border-radius-xxl: var(--bs-radius-9);
+  --bs-radius-pill: var(--bs-border-radius-pill);
+
+  // Bootstrap 5 compiles its z-indexes into the rules; this is .sticky-top's.
+  --bs-z-sticky: 1020;
 
   // shadcn's shadow-md and shadow-lg
   --bs-box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
@@ -129,6 +133,13 @@ caption {
 
   &:hover {
     text-decoration-line: underline;
+  }
+}
+
+// Bootstrap 6's name for the animation Skeleton and Trace share. Bootstrap 5's own fades to a fixed 20%.
+@keyframes placeholder-pulse {
+  50% {
+    opacity: var(--bs-placeholder-opacity-min);
   }
 }
 

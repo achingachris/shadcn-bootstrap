@@ -7,7 +7,6 @@
 //     …content… (or .offcanvas-body)
 //     .drawer-footer                                              DrawerFooter
 //   Other directions: .offcanvas-top, .offcanvas-start (left), .offcanvas-end (right).
-@use "../mixins" as *;
 
 // Bootstrap's responsive offcanvas (.offcanvas-lg …) is one only below its breakpoint.
 $breakpoints: ("sm": 576px, "md": 768px, "lg": 992px, "xl": 1200px, "xxl": 1400px);

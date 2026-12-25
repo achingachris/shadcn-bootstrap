@@ -7,7 +7,6 @@
 //     input.form-control[placeholder] | textarea.form-control | select.form-select
 //
 // Bootstrap needs a non-empty placeholder on inputs: it reads :placeholder-shown.
-@use "../mixins" as *;
 
 .form-floating {
   // The textarea label's backdrop must be opaque: it hides text scrolling under the label.

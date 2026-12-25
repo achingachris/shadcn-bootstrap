@@ -49,13 +49,16 @@ export function findBootstrap5(cwd, framework) {
 /** The page init links the styles from in a plain HTML project. */
 export const HTML_PAGE = "index.html";
 
+/** An HTML page with its comments blanked out: what is in one loads nothing. Every index stays the same. */
+export const blankComments = (html) => html.replace(/<!--[\s\S]*?-->/g, (comment) => " ".repeat(comment.length));
+
 /**
- * The tags that load Bootstrap in an HTML page: `{ tag, index, type: "css" | "js", rtl, version }`.
- * `version` is null for a local copy and a URL without one.
+ * The stylesheet and script tags that load Bootstrap in an HTML page:
+ * `{ tag, index, type: "css" | "js", rtl, version }`. `version` is null for a local copy and a URL without one.
  */
 export function bootstrapTags(html) {
   const found = [];
-  for (const m of html.matchAll(/<link\b[^>]*>|<script\b[^>]*>\s*<\/script>/gi)) {
+  for (const m of blankComments(html).matchAll(/<link\b[^>]*\brel\s*=\s*["']?[^"'>]*\bstylesheet\b[^>]*>|<script\b[^>]*>\s*<\/script>/gi)) {
     const url = m[0].match(/\b(?:href|src)\s*=\s*["']([^"']+)["']/i)?.[1] ?? "";
     const file = url.match(/(?:^|\/)bootstrap((?:\.(?:rtl|bundle|esm))?)(?:\.min)?\.(css|js)(?:[?#]|$)/);
     if (!file) continue;

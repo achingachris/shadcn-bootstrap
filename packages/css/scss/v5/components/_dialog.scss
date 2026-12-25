@@ -9,7 +9,6 @@
 //       button.btn-close[data-bs-dismiss="modal"]                     close X (also inside .modal-header)
 //
 // DialogContent adds .modal-dialog-auto, so a width or a size class (.modal-lg) works on the content.
-@use "../mixins" as *;
 
 // Bootstrap's breakpoints, for .modal-fullscreen-md-down and the like
 $breakpoints: ("sm": 576px, "md": 768px, "lg": 992px, "xl": 1200px, "xxl": 1400px);

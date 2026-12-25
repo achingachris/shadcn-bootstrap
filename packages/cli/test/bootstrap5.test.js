@@ -153,6 +153,20 @@ describe("init --bootstrap 5 in plain HTML", () => {
     expect(html).toContain(`<script defer src="${CDN}/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"`);
   });
 
+  it("leaves comments, preloads and other packages alone", () => {
+    const preload = `  <link rel="preload" as="script" href="${CDN}/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js">\n`;
+    const icons = `  <link rel="stylesheet" href="${CDN}/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">\n`;
+    const old = `  <!-- ${css("4.6.2").trim()} -->\n`;
+    const html = read(setUp(page(`${old}${preload}${icons}${css("5.1.3")}`, js("5.1.3")), "5"), "index.html");
+    for (const kept of [old, preload, icons]) expect(html).toContain(kept);
+    order(html, old, icons, "bootstrap@5.3.9/dist/css/bootstrap.min.css", "css/tokens.css", "bootstrap@5.3.9/dist/js");
+    expect(html).not.toMatch(/\n {2}<(link rel="stylesheet"|script)[^>]+bootstrap@5\.1/);
+    // A stylesheet in a comment is no place to add ours either.
+    const only = read(setUp(page(old), "5"), "index.html");
+    expect(only).toContain(old);
+    expect(only).toContain("bootstrap@5.3.9/dist/css/bootstrap.min.css");
+  });
+
   it("asks you to check a copy of Bootstrap whose version it can't see", () => {
     const dir = project(page(`  <link rel="stylesheet" href="vendor/bootstrap.min.css">\n`));
     const init = run(dir, ["init", "-y", "--bootstrap", "5"]);
@@ -189,6 +203,13 @@ describe("init in a project that already uses Bootstrap 5", () => {
     }
   });
 
+  it("doesn't load Bootstrap 6's JavaScript twice when the page's own module imports it", () => {
+    const own = `  <script type="module">import { Dialog } from "${CDN}/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js";</script>\n`;
+    const html = read(setUp(page("", own), "6"), "index.html");
+    expect(html).toContain(own);
+    expect(html.match(/bootstrap\.bundle\.min\.js/g)).toHaveLength(1);
+  });
+
   it("moves it to Bootstrap 6 with --bootstrap 6", () => {
     const html = read(setUp(page(css("5.3.3"), js("5.3.3")), "6"), "index.html");
     expect(html).not.toContain("bootstrap@5");
@@ -204,6 +225,7 @@ describe("switching a set-up project", () => {
     const { status, out } = run(dir, ["init", "-y", "--no-install", "--bootstrap", "5", "--overwrite"]);
     expect(status).toBe(0);
     expect(out).toMatch(/select is Bootstrap 6 only\. \S.*\n\s+Its files are still there: styles\/components\/select\.css, components\/ui\/select\.tsx/);
+    expect(out).toContain(`take @import "./select.css"; out of styles/components/index.css`);
     const command = out.match(/npx shadcn-bootstrap (add .* --overwrite)/)[1];
     expect(command).toContain("button");
     expect(command).not.toContain("select");

@@ -73,9 +73,10 @@ onBeforeUnmount(() => {
   const el = root.value;
   const carousel = api.value;
   if (!el || !carousel) return;
-  // Bootstrap still finishes a slide after the element is gone, and needs its instance for that.
-  if (!el.querySelector(".carousel-item-start, .carousel-item-end")) carousel.dispose();
-  else el.addEventListener("slid.bs.carousel", () => carousel.dispose(), { once: true });
+  carousel.pause();
+  // Bootstrap finishes a running slide after its transition and needs its instance for that, so end it now.
+  el.querySelector(".active:is(.carousel-item-start, .carousel-item-end)")?.dispatchEvent(new Event("transitionend"));
+  carousel.dispose();
 });
 
 provide(carouselKey, {

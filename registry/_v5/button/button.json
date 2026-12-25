@@ -13,6 +13,7 @@
       ".btn-outline-secondary",
       ".btn-text",
       ".btn-link",
+      ".btn-xs",
       ".btn-sm",
       ".btn-lg",
       ".btn-icon"

@@ -84,6 +84,17 @@ $last: ":nth-last-child(1 of :not(.dropdown-menu))";
   &:has(> .btn) > .btn-group:not(#{$last}) > .btn {
     @include end-corners(0);
   }
+
+  // A <DropdownMenu>'s root has no box, so its trigger joins.
+  > .dropdown-contents:not(#{$first}) > .btn {
+    margin-inline: -1px 0;
+
+    @include start-corners(0);
+  }
+
+  > .dropdown-contents:not(#{$last}) > .btn {
+    @include end-corners(0);
+  }
 }
 
 .btn-group-vertical {
@@ -91,11 +102,17 @@ $last: ":nth-last-child(1 of :not(.dropdown-menu))";
     min-width: var(--sb-btn-height);
   }
 
+  > .dropdown-contents:not(:first-child) > .btn {
+    margin-block-start: -1px;
+  }
+
+  > .dropdown-contents:not(:first-child) > .btn,
   &:has(> .btn) > .btn-group:not(:first-child) > .btn {
     border-start-start-radius: 0;
     border-start-end-radius: 0;
   }
 
+  > .dropdown-contents:not(:last-child) > .btn,
   &:has(> .btn) > .btn-group:not(:last-child) > .btn {
     border-end-start-radius: 0;
     border-end-end-radius: 0;

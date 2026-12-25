@@ -5,7 +5,6 @@
 //   richColors  .toast-success, .toast-info, .toast-warning, .toast-danger
 //   action      .btn.btn-primary.btn-sm.toast-action
 // Bootstrap's own .toast-header and .toast-body work too, as do its .text-bg-* toasts.
-@use "../mixins" as *;
 @use "../../components/toast";
 
 .toast {
@@ -67,7 +66,7 @@
   }
 }
 
-@each $theme in $themes {
+@each $theme in "success", "info", "warning", "danger" {
   .toast-#{$theme} {
     --bs-toast-bg: var(--bs-#{$theme}-bg-subtle);
     --bs-toast-color: var(--bs-#{$theme}-text-emphasis);

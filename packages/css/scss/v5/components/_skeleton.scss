@@ -1,12 +1,5 @@
-// Skeleton: the Bootstrap 6 partial, plus its placeholder-pulse animation. Bootstrap 5's
-// placeholder-glow fades to a fixed 20%.
+// Skeleton: the Bootstrap 6 partial, for Bootstrap 5's .placeholder and .placeholder-glow too.
 @use "../../components/skeleton";
-
-@keyframes placeholder-pulse {
-  50% {
-    opacity: var(--bs-placeholder-opacity-min);
-  }
-}
 
 .placeholder {
   opacity: var(--bs-placeholder-opacity-max);

@@ -5,7 +5,6 @@
 // left alone, and .not-prose opts a subtree out.
 // Three text styles work inside or outside .prose: .lead  .text-large  .text-small
 // Muted text is Bootstrap 5's .text-body-secondary, with .small for shadcn's size.
-@use "../mixins" as *;
 
 // Leaves classed elements and .not-prose subtrees out, at the specificity of one class.
 $plain: ":not(:where([class], .not-prose *))";

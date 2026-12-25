@@ -32,7 +32,8 @@
   "files": [
     {
       "path": "code-block.css",
-      "type": "css"
+      "type": "css",
+      "shared": true
     },
     {
       "path": "code-block.example.html",

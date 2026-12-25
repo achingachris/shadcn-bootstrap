@@ -6,7 +6,7 @@
 //   outline      .btn.btn-outline-secondary (neutral, not gray text)
 //   ghost        .btn.btn-text
 //   link         .btn.btn-link
-//   sizes        .btn-sm, .btn-lg, .btn-icon (square; combine with a size)
+//   sizes        .btn-xs, .btn-sm, .btn-lg, .btn-icon (square; combine with a size)
 // Bootstrap's other colors (.btn-success, .btn-outline-danger…) follow the same recipes.
 @use "../mixins" as *;
 
@@ -46,6 +46,15 @@
   .badge {
     top: 0;
   }
+}
+
+// Bootstrap 6's extra small button, 1.5rem high.
+.btn-xs {
+  --bs-btn-padding-x: 0.5rem;
+  --bs-btn-padding-y: calc(0.25rem - var(--bs-btn-border-width));
+  --bs-btn-font-size: 0.75rem;
+  --bs-btn-line-height: 1rem;
+  --sb-btn-gap: 0.25rem;
 }
 
 .btn-sm,

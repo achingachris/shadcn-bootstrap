@@ -25,7 +25,8 @@
   "files": [
     {
       "path": "trace.css",
-      "type": "css"
+      "type": "css",
+      "shared": true
     },
     {
       "path": "trace.example.html",
