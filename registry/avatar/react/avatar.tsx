@@ -9,19 +9,31 @@ export type AvatarSize = keyof typeof sizes;
 
 type AvatarProps = React.ComponentProps<"span"> & { size?: AvatarSize };
 
+/** Whether the Avatar's image has loaded: AvatarImage sets it, AvatarFallback reads it. */
+const AvatarContext = React.createContext<{ imageLoaded: boolean; setImageLoaded: (loaded: boolean) => void } | null>(null);
+
 function Avatar({ className, size = "default", ...props }: AvatarProps) {
-  return <span data-slot="avatar" data-size={size} className={cn("avatar", sizes[size], className)} {...props} />;
+  const [imageLoaded, setImageLoaded] = React.useState(false);
+  const context = React.useMemo(() => ({ imageLoaded, setImageLoaded }), [imageLoaded]);
+  return (
+    <AvatarContext.Provider value={context}>
+      <span data-slot="avatar" data-size={size} className={cn("avatar", sizes[size], className)} {...props} />
+    </AvatarContext.Provider>
+  );
 }
 
 /** Sits on top of AvatarFallback; hidden if it fails to load, so the fallback shows. */
 function AvatarImage({ className, onError, onLoad, ref, ...props }: React.ComponentProps<"img">) {
   const [failed, setFailed] = React.useState(false);
+  const setImageLoaded = React.useContext(AvatarContext)?.setImageLoaded;
   const img = React.useRef<HTMLImageElement>(null);
-  // Rendered on the server, the image can fail before hydration, while React isn't listening for
-  // its error event yet. decode() rejects for an image that has finished and is broken.
+  // Rendered on the server, the image can load or fail before hydration, while React isn't
+  // listening for its events yet. decode() resolves for an image that has finished and loaded,
+  // and rejects for one that is broken.
   React.useEffect(() => {
-    if (img.current?.complete) img.current.decode().catch(() => setFailed(true));
-  }, []);
+    if (img.current?.complete) img.current.decode().then(() => setImageLoaded?.(true), () => setFailed(true));
+    return () => setImageLoaded?.(false);
+  }, [setImageLoaded]);
   return (
     <img
       ref={(node) => {
@@ -34,10 +46,12 @@ function AvatarImage({ className, onError, onLoad, ref, ...props }: React.Compon
       hidden={failed || undefined}
       onError={(event) => {
         setFailed(true);
+        setImageLoaded?.(false);
         onError?.(event);
       }}
       onLoad={(event) => {
         setFailed(false);
+        setImageLoaded?.(true);
         onLoad?.(event);
       }}
       {...props}
@@ -45,8 +59,17 @@ function AvatarImage({ className, onError, onLoad, ref, ...props }: React.Compon
   );
 }
 
+/** Hidden from assistive tech while the image is loaded, so screen readers read the alt text only. */
 function AvatarFallback({ className, ...props }: React.ComponentProps<"span">) {
-  return <span data-slot="avatar-fallback" className={cn("avatar-fallback", className)} {...props} />;
+  const imageLoaded = React.useContext(AvatarContext)?.imageLoaded;
+  return (
+    <span
+      data-slot="avatar-fallback"
+      aria-hidden={imageLoaded || undefined}
+      className={cn("avatar-fallback", className)}
+      {...props}
+    />
+  );
 }
 
 function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {

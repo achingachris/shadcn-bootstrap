@@ -204,7 +204,7 @@ const RULES: Rule[] = [
   // Avatar
   { comp: "Avatar", module: "avatar", cls: "avatar", angular: el_("sb-avatar"), props: { "avatar-sm": ["size", "sm"], "avatar-lg": ["size", "lg"] } },
   { comp: "AvatarImage", module: "avatar", cls: "avatar-img", tag: "img", angular: dir_("sbAvatarImage") },
-  { comp: "AvatarFallback", module: "avatar", cls: "avatar-fallback", angular: el_("sb-avatar-fallback") },
+  { comp: "AvatarFallback", module: "avatar", cls: "avatar-fallback", angular: el_("sb-avatar-fallback"), drop: ["aria-hidden"] },
   { comp: "AvatarBadge", module: "avatar", cls: "avatar-status", angular: el_("sb-avatar-badge") },
   { comp: "AvatarGroup", module: "avatar", cls: "avatar-stack", angular: el_("sb-avatar-group") },
   { comp: "AvatarGroupCount", module: "avatar", cls: "avatar-group-count", angular: el_("sb-avatar-group-count") },
