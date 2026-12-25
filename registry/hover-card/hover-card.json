@@ -55,5 +55,8 @@
     "--popover-foreground",
     "--border",
     "--radius"
+  ],
+  "notes": [
+    "Escape hides an open card until the pointer leaves and comes back, or focus leaves the card and comes back, as WCAG 1.4.13 (Content on Hover or Focus) asks. The React, Vue and Angular components handle it with <code>data-dismissed</code> on the root. The card itself opens with CSS alone, so in plain HTML add the script below for Escape."
   ]
 }

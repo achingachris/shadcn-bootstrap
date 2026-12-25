@@ -1,6 +1,6 @@
 // Hover Card: shadcn's HoverCard as a .popover card that opens on hover or keyboard focus.
 //
-// Markup (CSS only, no JavaScript):
+// Markup (opens with CSS alone; Escape needs a script, see data-dismissed below):
 //   <div class="hover-card">                                            HoverCard
 //     <a class="btn btn-link hover-card-trigger" href="#">@nextjs</a>   HoverCardTrigger
 //     <div class="popover hover-card-content">…</div>                   HoverCardContent
@@ -12,6 +12,10 @@
 //
 // The card lives inside .hover-card, so moving the pointer onto it keeps it open. It is
 // positioned against the trigger and does not flip at the viewport edge; choose data-side.
+//
+// data-dismissed on .hover-card hides an open card (WCAG 1.4.13, Content on Hover or Focus).
+// The React, Vue and Angular components set it on Escape and remove it when the pointer comes
+// back or focus moves in from outside. Plain HTML needs the same small handler for Escape.
 @layer custom {
   .hover-card {
     --sb-hover-card-open-delay: 700ms;
@@ -157,5 +161,13 @@
         visibility 0s linear var(--sb-hover-card-open-delay),
         display 0s linear var(--sb-hover-card-open-delay) allow-discrete;
     }
+  }
+
+  // Dismissed with Escape: hidden at once, until the next hover or focus.
+  .hover-card[data-dismissed] > .hover-card-content {
+    display: none;
+    visibility: hidden;
+    opacity: 0;
+    transition: none;
   }
 }

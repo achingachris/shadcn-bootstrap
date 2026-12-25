@@ -2,7 +2,8 @@
 // box around all its rows, while shadcn items stand alone), so it is a new .item.
 //
 //   div.item-group[role="list"]               (ItemGroup)
-//     div.item / a.item                       (Item; .item-outline, .item-muted, .item-sm)
+//     div.item[role="listitem"]               (Item; .item-outline, .item-muted, .item-sm)
+//     div.d-contents[role="listitem"] > a.item  (a link Item keeps its link role, so it is wrapped)
 //       div.item-header                       (ItemHeader, full row)
 //       div.item-media                        (ItemMedia; .item-media-icon, .item-media-image)
 //       div.item-content                      (ItemContent)

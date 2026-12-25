@@ -1,6 +1,7 @@
 // Build-time helpers (run in Node while Astro renders pages).
 import { installCodeBlockCopyHelper } from "./code-block-copy-helper";
 import { installContextMenuHelper } from "./context-menu-helper";
+import { installHoverCardHelper } from "./hover-card-helper";
 import * as sass from "sass";
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -102,6 +103,7 @@ const FRAME_MODE = `<script>try{const m=parent.document.documentElement.getAttri
 const FRAME_RESIZE = `<script>new ResizeObserver(()=>parent.postMessage({sbFrame:true,height:document.documentElement.scrollHeight},"*")).observe(document.documentElement)</script>`;
 const FRAME_HELPERS =
   `<script>(${installContextMenuHelper.toString()})(document)</script>` +
+  `<script>(${installHoverCardHelper.toString()})(document)</script>` +
   `<script>(${installCodeBlockCopyHelper.toString()})(document)</script>`;
 
 const frameHtml = (head: string, body: string, attrs = "") =>

@@ -101,5 +101,20 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+  <script>
+    // Opens the context menu at the pointer: moves the hidden toggle there and clicks it.
+    document.addEventListener("contextmenu", (event) => {
+      const trigger = event.target.closest(".context-menu-trigger:not([data-disabled])");
+      const anchor = trigger?.closest(".context-menu")?.querySelector(":scope > .context-menu-anchor");
+      if (!anchor) return;
+      event.preventDefault();
+      anchor.style.left = anchor.style.top = "0px";
+      const origin = anchor.getBoundingClientRect(); // corrects for transformed ancestors
+      anchor.style.left = `${event.clientX - origin.left}px`;
+      anchor.style.top = `${event.clientY - origin.top}px`;
+      if (anchor.getAttribute("aria-expanded") === "true") anchor.click(); // close, then reopen at the new point
+      anchor.click();
+    });
+  </script>
 </body>
 </html>

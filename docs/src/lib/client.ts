@@ -3,9 +3,11 @@
 
 import { installCodeBlockCopyHelper } from "./code-block-copy-helper";
 import { installContextMenuHelper } from "./context-menu-helper";
+import { installHoverCardHelper } from "./hover-card-helper";
 import { pageMarkdown } from "./page-markdown";
 
 installContextMenuHelper(document);
+installHoverCardHelper(document);
 installCodeBlockCopyHelper(document);
 
 const root = document.documentElement;

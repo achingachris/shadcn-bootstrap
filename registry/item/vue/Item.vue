@@ -4,7 +4,8 @@ import { itemGroupKey, itemVariants, type ItemSize, type ItemVariant } from "./u
 
 /**
  * `as` renders another element or component (e.g. "a" or RouterLink) with the item's classes.
- * Only the default <div> gets role="listitem" in an ItemGroup, so a link item keeps its link role.
+ * Only the default <div> gets role="listitem" in an ItemGroup, so a link item keeps its link role:
+ * wrap it in <div role="listitem" class="d-contents">, so the list holds only listitems.
  */
 const props = withDefaults(defineProps<{ variant?: ItemVariant; size?: ItemSize; as?: string | Component }>(), {
   variant: "default",

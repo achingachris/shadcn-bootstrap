@@ -124,6 +124,11 @@
               }
             }
           }
+        },
+        "notes": {
+          "description": "Short notes for the component's docs page (limitations, accessibility, plain-HTML steps). HTML: inline elements such as <code> and <a>.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
         }
       }
     },

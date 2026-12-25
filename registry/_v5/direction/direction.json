@@ -46,5 +46,8 @@
     }
   ],
   "registryDependencies": [],
-  "cssVars": []
+  "cssVars": [],
+  "notes": [
+    "<code>dir</code> mirrors the CSS of everything inside the provider. Bootstrap's JavaScript reads the direction of <code>&lt;html&gt;</code> only, for dropdown, tooltip and popover placement and the Carousel's slide direction. Inside a right-to-left provider on a left-to-right page, those are placed and driven as on the page, not mirrored. For a fully right-to-left page, set <code>dir</code> on <code>&lt;html&gt;</code>; see <a href=\"/docs/v5/customize/rtl/\">RTL</a>."
+  ]
 }

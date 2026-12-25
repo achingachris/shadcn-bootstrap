@@ -11,6 +11,7 @@ import { getExamplesV5, getManifestV5, v5Alternative } from "../../../../lib/boo
 import { ROOT, V5_VERSION } from "../../../../lib/build-info";
 import { catalog, componentHref, type CatalogEntry } from "../../../../lib/catalog";
 import { addedFiles, addOutput, type CliFramework } from "../../../../lib/cli-output";
+import { htmlHelper } from "../../../../lib/html-helpers";
 import { v5Frame, v5FrameHeight } from "../../../../lib/v5-frame";
 import { v5Usage } from "../../../../lib/v5-usage";
 import { componentHrefV5 } from "../../../../lib/versions";
@@ -45,6 +46,7 @@ const projects: { fw: CliFramework; title: string }[] = [
 const command = `npx shadcn-bootstrap add ${name}`;
 const [react, vue, angular, html] = projects.map((p) => ({ title: p.title, command, output: addOutput([name], p.fw, 5), planned: V5_VERSION }));
 const titleOf = (dep: string) => catalog.components.find((c) => c.name === dep)?.title ?? dep;
+const helper = htmlHelper(name);
 
 const headings = manifest
   ? [
@@ -52,6 +54,7 @@ const headings = manifest
       ...(manifest.variants?.length ? [{ depth: 2, slug: "variants", text: "Variants" }] : []),
       { depth: 2, slug: "examples", text: "Examples" },
       ...examples.map((e) => ({ depth: 3, slug: e.slug, text: e.title })),
+      ...(manifest.notes?.length ? [{ depth: 2, slug: "notes", text: "Notes" }] : []),
       { depth: 2, slug: "source", text: "Source" },
       ...(css ? [{ depth: 2, slug: "css", text: "CSS" }] : []),
     ]
@@ -89,6 +92,14 @@ const headings = manifest
           <Example code={ex.code} title={ex.title} srcdoc={v5Frame(ex.code)} usage={v5Usage(name, ex)} minHeight={v5FrameHeight(ex.code)} label="HTML" />
         </>
       ))}
+
+      {manifest.notes?.length ? (
+        <>
+          <h2 id="notes">Notes</h2>
+          <ul>{manifest.notes.map((note) => <li set:html={note} />)}</ul>
+          {helper && <CodeBlock code={helper} lang="html" label="Plain HTML" />}
+        </>
+      ) : null}
 
       <h2 id="source">Source</h2>
       <p>What <code>add</code> writes, for copying by hand.</p>

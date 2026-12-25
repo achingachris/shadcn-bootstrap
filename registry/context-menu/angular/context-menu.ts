@@ -1,7 +1,7 @@
 import { Component, Directive, booleanAttribute, inject, input, model } from "@angular/core";
 
 // sb-context-menu renders a hidden 0x0 toggle (.context-menu-anchor). On right click
-// (or long press), sbContextMenuTrigger moves it to the pointer and clicks it, so
+// (or long press on Android), sbContextMenuTrigger moves it to the pointer and clicks it, so
 // Bootstrap's menu.js opens, positions and drives dropdown-menu's .menu there.
 //
 // <sb-context-menu>
@@ -32,7 +32,7 @@ export function openContextMenu(trigger: Element, x: number, y: number) {
 })
 export class SbContextMenu {}
 
-/** The right-click (or long-press) area, inside sb-context-menu. */
+/** The right-click area (long press too on Android; iOS Safari fires no contextmenu event), inside sb-context-menu. */
 @Directive({
   selector: "[sbContextMenuTrigger]",
   host: {
