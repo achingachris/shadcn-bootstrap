@@ -106,7 +106,7 @@ npx shadcn-bootstrap init --bootstrap 5
 npx shadcn-bootstrap add button card
 ```
 
-`add`, `diff` and `list` follow the version `init` set up. To import the bundle instead, use `shadcn-bootstrap/v5` after Bootstrap's CSS, or `dist/css/v5/shadcn-bootstrap.min.css` from the CDN. A few components that rely on Bootstrap 6's JavaScript (Select, Combobox, Calendar and others) and the UI Blocks need Bootstrap 6. The [Bootstrap 5.3 guide](https://shadcn-bootstrap.pages.dev/docs/bootstrap-5/) lists what's supported and how to move to Bootstrap 6 later.
+`add`, `diff` and `list` follow the version `init` set up. To import the bundle instead, use `shadcn-bootstrap/v5` after Bootstrap's CSS, or `dist/css/v5/shadcn-bootstrap.min.css` from the CDN. A few components that rely on Bootstrap 6's JavaScript (Select, Combobox, Calendar and others) and the UI Blocks need Bootstrap 6. The [Bootstrap 5.3 guide](https://shadcn-bootstrap.pages.dev/docs/v5/) lists what's supported and how to move to Bootstrap 6 later.
 
 ## Theming
 

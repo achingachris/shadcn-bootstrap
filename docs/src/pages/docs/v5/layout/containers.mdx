@@ -1,0 +1,88 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Containers
+description: Center a page's content and cap its width with .container, its responsive versions and .container-fluid.
+eyebrow: Layout
+---
+import V5Example from "../../../../components/V5Example.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+import { page as page6 } from "../../layout/containers.mdx";
+
+A container centers your content and gives it side padding. It's the outermost layout box of a page, like Tailwind's `container mx-auto px-*` in a shadcn app. Bootstrap 5.3's [grid](/docs/v5/layout/grid/) needs one around its rows, too.
+
+In React, Next.js, Vue and Angular it is the `<Container>` component of [Grid](/docs/v5/components/grid/): `<Container>`, `<Container fluid>` or `<Container fluid="md">`. Plain HTML uses the classes below.
+
+## The three kinds
+
+| Class | Width |
+| --- | --- |
+| `.container` | 100% on phones, then capped at each breakpoint |
+| `.container-md` (and `-sm`, `-lg`, `-xl`, `-xxl`) | 100% until that breakpoint, then capped like `.container` |
+| `.container-fluid` | Always 100% |
+
+Every container has `0.75rem` of padding on each side, half of `--bs-gutter-x` (`1.5rem`), and automatic side margins.
+
+| | Below 576px | `sm` 576px | `md` 768px | `lg` 992px | `xl` 1200px | `xxl` 1400px |
+| --- | --- | --- | --- | --- | --- | --- |
+| `.container` | 100% | 540px | 720px | 960px | 1140px | 1320px |
+| `.container-sm` | 100% | 540px | 720px | 960px | 1140px | 1320px |
+| `.container-md` | 100% | 100% | 720px | 960px | 1140px | 1320px |
+| `.container-lg` | 100% | 100% | 100% | 960px | 1140px | 1320px |
+| `.container-xl` | 100% | 100% | 100% | 100% | 1140px | 1320px |
+| `.container-xxl` | 100% | 100% | 100% | 100% | 100% | 1320px |
+| `.container-fluid` | 100% | 100% | 100% | 100% | 100% | 100% |
+
+## A page layout
+
+The usual shape: a full-width header and footer with borders, and a container inside each to line their content up with the page.
+
+export const page = `<div class="w-100 border rounded-3 overflow-hidden">
+  <header class="border-bottom">
+    <div class="container d-flex align-items-center gap-3 py-3">
+      <span class="fw-semibold">Acme</span>
+      <nav class="d-flex gap-3 small text-body-secondary">
+        <a href="#" class="text-reset text-decoration-none">Docs</a>
+        <a href="#" class="text-reset text-decoration-none">Pricing</a>
+      </nav>
+      <button type="button" class="btn btn-primary btn-sm ms-auto">Sign up</button>
+    </div>
+  </header>
+  <main class="container py-4">
+    <h2 class="fs-4 fw-semibold mb-2">Dashboard</h2>
+    <p class="text-body-secondary mb-0">The container keeps this text in line with the header above.</p>
+  </main>
+</div>`;
+
+<V5Example title="Header and main in containers" code={page} v6={page6.replace("fs-xl", "fs-2xl").replaceAll("fg-reset", "text-reset")} minHeight="16rem" />
+
+## Fluid and responsive
+
+Use `.container-fluid` for dashboards and app shells that should use the whole window. Use `.container-md` when phones and small tablets should get the full width, and larger screens a fixed one.
+
+export const fluid = `<div class="d-grid gap-2 w-100">
+  <div class="container-fluid"><div class="bg-body-secondary rounded p-3 small">.container-fluid</div></div>
+  <div class="container-md"><div class="bg-body-secondary rounded p-3 small">.container-md</div></div>
+  <div class="container"><div class="bg-body-secondary rounded p-3 small">.container</div></div>
+</div>`;
+
+<V5Example title="Fluid, responsive and default" code={fluid} minHeight="12rem" />
+
+## Change the widths
+
+With Sass, set `$container-max-widths` and `$container-padding-x` (see [Sass](/docs/v5/customize/sass/#options)). Without Sass, cap a container yourself. Two classes, because Bootstrap's own rule sits in a media query with the same weight as one:
+
+export const narrowCss = `.container.container-prose {
+  max-width: 28rem;
+}`;
+
+export const narrowHtml = `<div class="w-100">
+  <div class="container container-prose">
+    <div class="bg-body-secondary rounded p-3 small">.container.container-prose: capped at 28rem</div>
+  </div>
+</div>`;
+
+<V5Example title="A narrower container" css={narrowCss} code={narrowHtml} minHeight="8rem" />
+
+For more or less side padding, set `--bs-gutter-x` on the container, or use `.px-*`. Keep it at least as wide as half the gutter of the rows inside, or they overflow.
+
+<BootstrapRef v5={{ "Containers": "layout/containers" }} />

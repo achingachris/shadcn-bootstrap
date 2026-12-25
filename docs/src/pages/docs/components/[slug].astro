@@ -11,9 +11,8 @@ import BlocksList from "../../../components/BlocksList.astro";
 import BootstrapRef from "../../../components/BootstrapRef.astro";
 import { catalog, componentHref, getExamples, getManifest, hasCss, isBlockPart, isReleased, type CatalogEntry } from "../../../lib/catalog";
 import { blocksIn, plannedIn } from "../../../lib/blocks";
-import { CLI_VERSION, componentCss, ROOT, V5_RELEASED, V5_VERSION, VERSION } from "../../../lib/build-info";
+import { CLI_VERSION, componentCss, ROOT, VERSION } from "../../../lib/build-info";
 import { AI_PROVIDERS, componentPrompt } from "../../../lib/ai";
-import { supportsV5, v5Alternative } from "../../../lib/bootstrap5";
 import { REPO } from "../../../lib/skills";
 import { addOutput, addedFiles } from "../../../lib/cli-output";
 import { componentsIn, usageOnly } from "../../../lib/frameworks";
@@ -191,9 +190,6 @@ const headings = built
         <a href="/docs/frameworks/react/">React</a>, <a href="/docs/frameworks/next/">Next.js</a>,{" "}
         <a href="/docs/frameworks/vue/">Vue</a>, <a href="/docs/frameworks/angular/">Angular</a>.
       </p>
-      {supportsV5(entry.name)
-        ? <p>Also available for <a href="/docs/bootstrap-5/">Bootstrap 5.3</a>{!V5_RELEASED && `, from ${V5_VERSION}`}.</p>
-        : <p>Needs Bootstrap 6. On <a href="/docs/bootstrap-5/">Bootstrap 5.3</a>: {v5Alternative(entry.name)}</p>}
 
       {manifest.variants?.length ? (
         <>

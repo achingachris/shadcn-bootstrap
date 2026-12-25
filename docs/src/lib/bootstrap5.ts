@@ -2,12 +2,20 @@
 // version for it, the alternatives for those that don't, and the markup of the live preview.
 import hints from "../../../registry/_v5/unsupported.json";
 import { bootstrap, bootstrap5, shadcnBootstrapCdn, V5_PACKAGE } from "./build-info";
-import { catalog, components, getManifest, type CatalogEntry, type Manifest } from "./catalog";
+import { catalog, components, getExamples, getManifest, PAGE_SECTION_IDS, splitExamples, type CatalogEntry, type ExampleSection, type Manifest } from "./catalog";
 
 const modules = import.meta.glob<Manifest>("../../../registry/_v5/*/*.json", { eager: true, import: "default" });
 const manifests = new Map(Object.values(modules).map((m) => [m.name, m]));
 
 export const supportsV5 = (name: string) => manifests.has(name);
+export const getManifestV5 = (name: string): Manifest | undefined => manifests.get(name);
+
+const exampleModules = import.meta.glob<string>("../../../registry/_v5/*/*.example.html", { eager: true, query: "?raw", import: "default" });
+const examples = new Map(Object.entries(exampleModules).map(([path, raw]) => [path.split("/").at(-2)!, raw]));
+
+/** A component's Bootstrap 5.3 examples: its own file, or the Bootstrap 6 one when the manifest shares it. */
+export const getExamplesV5 = (name: string): ExampleSection[] =>
+  examples.has(name) ? splitExamples(examples.get(name), PAGE_SECTION_IDS) : getExamples(name);
 
 /** What to use on Bootstrap 5.3 in place of a component that needs Bootstrap 6, as the CLI says it. */
 export const v5Alternative = (name: string): string =>
@@ -78,7 +86,7 @@ export const addAgainOutput = `✔ Resolved button, card
 ✔ Updated styles/components/card.css
 ✔ Updated components/ui/card.tsx`;
 
-/** The live preview's markup. /view/bootstrap-5/ renders it on Bootstrap 5's CSS and JavaScript. */
+/** The markup of the introduction's live preview. */
 export const demoBody = `<div class="card">
   <div class="card-header">
     <h2 class="card-title">Create project</h2>
@@ -108,7 +116,7 @@ export const demoBody = `<div class="card">
 </div>`;
 
 /** Bootstrap 5 leaves starting tooltips to the page. */
-export const tooltipScript = `document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));`;
+const tooltipScript = `document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));`;
 
 const indent = (code: string, by: number) => code.replace(/^(?=.)/gm, " ".repeat(by));
 

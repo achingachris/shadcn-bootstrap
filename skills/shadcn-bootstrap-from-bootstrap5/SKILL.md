@@ -1,7 +1,7 @@
 ---
 name: shadcn-bootstrap-from-bootstrap5
 description: Give a Bootstrap 5 project the shadcn look, by staying on 5.3 or by moving to Bootstrap 6. Covers choosing between them, the Bootstrap 6 alpha renames (btn-primary to btn-solid theme-primary, alert-danger to alert theme-danger, form-check to check, form-switch to switch, form-select to select.form-control, modal to a native dialog, offcanvas to drawer, dropdown to menu, text-muted to fg-3, fs-1 to fs-6 to the fs-xs to fs-6xl scale), responsive prefixes (col-md-6 to md:col-6, d-md-flex to md:d-flex), the ESM-only JavaScript with Floating UI instead of Popper, renamed plugins and events (Modal to Dialog, show.bs.modal to show.bs.dialog), Sass @use instead of @import, and replacing Sass color variables with shadcn tokens. Use when upgrading from Bootstrap 5 to Bootstrap 6, giving a Bootstrap 5 site the shadcn look, or when Bootstrap 5 classes stop working after installing shadcn-bootstrap.
-guide: /docs/bootstrap-5/
+guide: /docs/v5/
 ---
 
 # Bring a Bootstrap 5 project to shadcn-bootstrap
@@ -13,7 +13,7 @@ There are two ways. Ask which one the user wants if they haven't said.
 1. If the project is on 5.0 to 5.2 or older, upgrade to 5.3 first.
 2. Run `npx shadcn-bootstrap init --bootstrap 5`, then `add` the components. Without the CLI, load `shadcn-bootstrap/v5` (or `dist/css/v5/shadcn-bootstrap.min.css` from the CDN) after Bootstrap's CSS and before the project's own.
 3. Replace color overrides with tokens (Step 6), and `rgba(var(--bs-primary-rgb), .5)` with `color-mix(in oklab, var(--primary) 50%, transparent)`: the `-rgb` variables keep Bootstrap's colors.
-4. Check light, dark (`data-bs-theme="dark"`; 5.3 doesn't follow the OS) and any page that still looks like stock Bootstrap. Guide: https://shadcn-bootstrap.pages.dev/docs/bootstrap-5/.
+4. Check light, dark (`data-bs-theme="dark"`; 5.3 doesn't follow the OS) and any page that still looks like stock Bootstrap. Guide: https://shadcn-bootstrap.pages.dev/docs/v5/.
 
 Stop there. To move to Bootstrap 6 later, run `npx shadcn-bootstrap init --bootstrap 6 --overwrite`, then the `add … --overwrite` command it prints, and use the steps below for markup you wrote yourself.
 

@@ -1,0 +1,119 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Borders
+description: Borders, border colors and radius that follow shadcn's --border and --radius tokens.
+eyebrow: Utilities
+---
+import V5Example from "../../../../components/V5Example.astro";
+import UtilityTable from "../../../../components/UtilityTable.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+
+export const borderDemo = `<div class="border rounded-4 overflow-hidden w-100" style="max-width: 24rem">
+  <div class="px-3 py-2 border-bottom">
+    <p class="fw-semibold mb-0">Billing</p>
+    <p class="small text-body-secondary mb-0">Manage your plan and payment details.</p>
+  </div>
+  <div class="px-3 py-3 small">Pro plan, renews on May 12.</div>
+  <div class="px-3 py-2 border-top bg-body-tertiary d-flex justify-content-end">
+    <button type="button" class="btn btn-outline-secondary btn-sm">Change plan</button>
+  </div>
+</div>`;
+
+export const colorDemo = `<div class="d-grid gap-3 w-100" style="max-width: 24rem">
+  <div class="d-flex gap-3">
+    <div class="flex-fill border border-primary border-2 rounded-3 p-3">
+      <p class="small fw-medium mb-0">Starter</p>
+      <p class="small text-body-secondary mb-0">$9 / month</p>
+    </div>
+    <div class="flex-fill border rounded-3 p-3">
+      <p class="small fw-medium mb-0">Pro</p>
+      <p class="small text-body-secondary mb-0">$29 / month</p>
+    </div>
+  </div>
+  <div class="border border-danger-subtle rounded-3 p-3">
+    <p class="small fw-medium text-danger mb-1">Delete workspace</p>
+    <p class="small text-body-secondary mb-0">This can't be undone.</p>
+  </div>
+</div>`;
+
+export const radiusDemo = `<div class="d-flex flex-wrap gap-3 small text-body-secondary text-center">
+${["0", "1", "2", "3", "4", "5", "circle"].map((r) => `  <div><div class="bg-body-secondary border rounded-${r} mb-2 mx-auto" style="width: 4rem; height: 4rem"></div>rounded-${r}</div>`).join("\n")}
+</div>`;
+
+export const radiusCss = `:root {
+  --radius: 1rem;
+}`;
+
+export const radiusThemed = `<div class="d-flex flex-wrap align-items-center gap-2">
+  <div class="bg-body-secondary border rounded-3" style="width: 4rem; height: 4rem"></div>
+  <button type="button" class="btn btn-primary">Button</button>
+  <input class="form-control" style="width: 12rem" placeholder="Input" aria-label="Input">
+</div>`;
+
+export const borderTw = {
+  "border": "border", "border-0": "border-0", "border-top": "border-t", "border-top-0": "border-t-0", "border-end": "border-r", "border-end-0": "border-r-0",
+  "border-bottom": "border-b", "border-bottom-0": "border-b-0", "border-start": "border-l", "border-start-0": "border-l-0",
+  "border-1": "border", "border-2": "border-2", "border-3": "border-3", "border-4": "border-4", "border-5": "border-5",
+};
+
+A border utility draws a 1px line in `--border`, the same color as every shadcn component. Radius utilities follow `--radius`, so changing one token reshapes components and utilities together.
+
+## Border
+
+`border` adds a border on every side. `border-top`, `border-bottom`, `border-start` and `border-end` add one side, and the `-0` versions remove one. `border-1` to `border-5` set the width of a border that's already there.
+
+<V5Example title="A panel with a header and footer" code={borderDemo} minHeight="15.5rem" />
+
+<UtilityTable match="^border((-top|-end|-bottom|-start)?(-0)?|-[1-5])$" tailwind={borderTw} limit={15} />
+
+`start` and `end` are left and right, swapped by `bootstrap.rtl.css`. For a dashed line, set the style variable: `style="--bs-border-style: dashed"`.
+
+There's no class for lines between children (Tailwind's `divide-y`). Put `border-bottom` on every child but the last, or use a [List Group](/docs/v5/components/list-group/) with `list-group-flush`. For a single line between blocks, use the [Separator](/docs/v5/components/separator/) component.
+
+## Border color
+
+The default color is already shadcn's `--border`, so most borders need no color class. Add one for selected states and destructive areas. Color classes only set the color; pair them with `border` or a side.
+
+<V5Example title="A selected option and a danger zone" code={colorDemo} minHeight="16rem" />
+
+| Class | shadcn token | Tailwind CSS |
+| --- | --- | --- |
+| `border` (no color class) | `--border` | `border-border` |
+| `border-primary` | `--primary` | `border-primary` |
+| `border-secondary`, `border-light` | `--border` | `border-border` |
+| `border-danger` | `--destructive` (60% in dark mode) | `border-destructive` |
+| `border-danger-subtle` | `--destructive` at 40% over `--background` | `border-destructive/40` |
+| `border-success`, `border-warning`, `border-info` | `--success`, `--warning`, `--info` | |
+| `border-success-subtle`, `border-warning-subtle`, `border-info-subtle` | The same colors at 40% | |
+| `border-primary-subtle`, `border-secondary-subtle` | `--border` | `border-border` |
+| `border-dark` | `--foreground` in light mode, `--card` in dark mode | |
+| `border-white`, `border-black` | White, black | `border-white`, `border-black` |
+
+`border-opacity-10`, `-25`, `-50` and `-75` fade a color class: `border-primary border-opacity-50` is `border-primary/50`. They don't change plain `border` or the subtle colors.
+
+For a token with no class, set the variable: `style="--bs-border-color: var(--input)"` gives a `border` the color of shadcn's inputs. The children inherit the variable, so it recolors their borders too.
+
+## Border radius
+
+`rounded` gives shadcn's medium radius, and `rounded-1` to `rounded-5` follow a scale built on `--radius`: the bridge points every step at it, so they change with your theme like components do. `rounded-circle` and `rounded-pill` make circles and pills; `rounded-top-*`, `rounded-end-*`, `rounded-bottom-*` and `rounded-start-*` round one side.
+
+<V5Example title="The radius scale" code={radiusDemo} minHeight="11rem" />
+
+| Class | Value | At the default `--radius` (0.625rem) | Tailwind CSS in shadcn/ui |
+| --- | --- | --- | --- |
+| `rounded-0` | 0 | 0 | `rounded-none` |
+| `rounded-1` | `--radius` - 4px | 0.375rem | `rounded-sm` |
+| `rounded-2`, `rounded` | `--radius` - 2px | 0.5rem | `rounded-md` |
+| `rounded-3` | `--radius` | 0.625rem | `rounded-lg` |
+| `rounded-4` | `--radius` + 4px | 0.875rem | `rounded-xl` |
+| `rounded-5` | `--radius` + 8px | 1.125rem | |
+| `rounded-circle` | 50% | 50% | `rounded-full` (squares) |
+| `rounded-pill` | `--bs-border-radius-pill` | 50rem | `rounded-full` |
+
+Components read the same scale: buttons and inputs use step 2, cards step 4. Change `--radius` and utilities and components move together:
+
+<V5Example title="--radius: 1rem" css={radiusCss} code={radiusThemed} minHeight="7rem" />
+
+Radius utilities have no responsive versions.
+
+<BootstrapRef v5={{ "Borders": "utilities/borders" }} />

@@ -1,0 +1,128 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Installation
+description: Load shadcn-bootstrap for Bootstrap 5.3 from a CDN, install it from npm, or copy components into your project with the CLI.
+---
+import Example from "../../../components/Example.astro";
+import Terminal from "../../../components/Terminal.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+import { bootstrap5, shadcnBootstrapCdn, V5_PACKAGE, V5_VERSION } from "../../../lib/build-info";
+import { addOutput } from "../../../lib/cli-output";
+import { installOutput } from "../../../lib/framework-snippets";
+import { v5Frame } from "../../../lib/v5-frame";
+import { init, installCommand, typesCommand } from "../../../lib/v5-snippets";
+
+Using a framework? Follow its guide instead: [React](/docs/v5/frameworks/react/), [Next.js](/docs/v5/frameworks/next/), [Vue](/docs/v5/frameworks/vue/) or [Angular](/docs/v5/frameworks/angular/). They cover the CLI, the components, CSS imports, loading Bootstrap's JavaScript on the client, and dark mode. This page covers plain HTML projects and the parts every setup shares.
+
+## Requirements
+
+- Bootstrap **5.3** (tested with `{bootstrap5.version}`). 5.2 and earlier don't have `data-bs-theme` or the variables the CSS sets.
+- Popper, `@popperjs/core`, which Bootstrap 5's JavaScript positions dropdowns, tooltips and popovers with. The CDN bundle has it built in.
+- Browsers: Chrome and Edge 138+, Firefox 147+, Safari 26+. See [Browser support](#browser-support).
+
+## Browser support
+
+The browsers shadcn-bootstrap supports are newer than the ones Bootstrap 5.3 itself runs in, and it adds no fallbacks or polyfills below them:
+
+| Browser | Minimum |
+| --- | --- |
+| Chrome, Edge | 138 |
+| Firefox | 147 |
+| Safari, on macOS, iOS and iPadOS | 26 |
+
+Browsers built on the same engines (Brave, Opera, Vivaldi, Arc) work at the same engine versions. The CSS relies on these platform features:
+
+| Feature | Used for | Available from |
+| --- | --- | --- |
+| `light-dark()` | Every color token, so one value covers both modes | Chrome 123, Firefox 120, Safari 17.5 |
+| `oklch()` and `color-mix()` | Token values, tints such as `--destructive` at 10%, and Bootstrap's opacity utilities | Chrome 111, Firefox 113, Safari 16.2 |
+| `:has()` | Field, Input Group, Label and other parts that style a parent by its contents | Chrome 105, Firefox 121, Safari 15.4 |
+| Container queries | Footer, Stepper | Chrome 105, Firefox 110, Safari 16 |
+| The `popover` attribute | Popover | Chrome 114, Firefox 125, Safari 17 |
+| `@starting-style` | Entry animations of Popover, Tooltip and Hover Card | Chrome 117, Firefox 129, Safari 17.5 |
+| CSS anchor positioning | Placing Popover next to its trigger, Chart tooltips | Chrome 125, Firefox 147, Safari 26: the newest feature in use, and the reason the floor sits where it does |
+| `field-sizing: content` | Textarea growing with its text | Chrome 123, Firefox 152, Safari 26.2. Below those, Textarea keeps its height and can be resized by hand |
+
+If you have to support older browsers, stay on Bootstrap 5.3's own look: without `light-dark()` and `oklch()` the tokens have no colors at all.
+
+## CDN
+
+Add Bootstrap's CSS first, then shadcn-bootstrap, then your own. Bootstrap 5's bundle is a classic script with Popper in it, so it takes no `type="module"`.
+
+export const buttons = `<div class="d-flex gap-2">
+  <button type="button" class="btn btn-primary">Get started</button>
+  <button type="button" class="btn btn-outline-secondary">Learn more</button>
+</div>`;
+
+export const cdnPage = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="${bootstrap5.css.href}"
+        integrity="${bootstrap5.css.integrity}" crossorigin="anonymous">
+  <link rel="stylesheet" href="${shadcnBootstrapCdn("dist/css/v5/shadcn-bootstrap.min.css", V5_PACKAGE)}">
+</head>
+<body>
+  <div class="d-flex gap-2">
+    <button type="button" class="btn btn-primary">Get started</button>
+    <button type="button" class="btn btn-outline-secondary">Learn more</button>
+  </div>
+  <script src="${bootstrap5.js.src}"
+          integrity="${bootstrap5.js.integrity}" crossorigin="anonymous"></script>
+</body>
+</html>`;
+
+<Example code={cdnPage} label="index.html" title="index.html" srcdoc={v5Frame(buttons)} minHeight="8rem" />
+
+The bundle contains tokens, bridge and every component with a Bootstrap 5.3 version. Keep the version in the URL so an update never changes your page unannounced; jsDelivr's [package page](https://www.jsdelivr.com/package/npm/shadcn-bootstrap) gives an SRI hash for each file.
+
+## npm
+
+<Terminal command={installCommand} output={installOutput} />
+
+Bootstrap 5 ships no types. In a TypeScript project, add them:
+
+<Terminal command={typesCommand} />
+
+Then import both stylesheets in order, from your bundler's CSS entry or a CSS file:
+
+export const importCss = `@import "bootstrap/dist/css/bootstrap.css";
+@import "shadcn-bootstrap/v5";`;
+
+<Example
+  code={importCss}
+  lang="css"
+  label="main.css"
+  title="main.css applied to a page"
+  srcdoc={v5Frame(buttons)}
+  caption="The preview loads what these two imports resolve to: Bootstrap 5.3 and the shadcn-bootstrap bundle for it."
+  minHeight="8rem"
+/>
+
+The package also has the parts on their own: `shadcn-bootstrap/tokens.css` (the tokens), `shadcn-bootstrap/v5/bridge.css` (the bridge onto Bootstrap 5.3's variables) and `shadcn-bootstrap/themes/*` (the [base colors](/docs/v5/theming/#base-colors)).
+
+## Load order
+
+1. Bootstrap's CSS
+2. shadcn-bootstrap: the bundle, or `tokens.css`, `bridge.css` and `components/index.css`
+3. A theme file, if you use one
+4. Your own stylesheets
+
+Bootstrap 5.3 has no cascade layers, so order and specificity decide, and all four steps matter. A rule of yours that loads before ours loses to one of the same specificity. Bootstrap's utilities (`mt-3`, `d-none`) win over the components from anywhere, because they are `!important`.
+
+## CLI
+
+The CLI copies files into your project instead of linking a bundle, so you can edit them: CSS for every project, plus React, Vue or Angular components in framework projects. In a plain HTML project, `init --bootstrap 5` copies `tokens.css`, `bridge.css` and an empty `components/index.css` into `css/`, and adds Bootstrap's CDN files (with SRI) and those stylesheets to `index.html` (it prints the tags when there's no `index.html`). A page that already links Bootstrap 5 keeps its place in `<head>`: the new links go right after it, ahead of your own styles.
+
+<Terminal command="npx shadcn-bootstrap init --bootstrap 5" output={init.html} planned={V5_VERSION} title="Plain HTML project" />
+
+`add` copies each component's CSS into `css/components/` and imports it from `index.css`, so the page needs no new `<link>` tags:
+
+<Terminal command="npx shadcn-bootstrap add button card input" output={addOutput(["button", "card", "input"], "html", 5)} planned={V5_VERSION} title="Plain HTML project" />
+
+See [CLI](/docs/v5/cli/) for every command.
+
+Prefer to copy by hand? The files are in the npm package under `node_modules/shadcn-bootstrap/dist/registry/v5/<name>/` (CSS, plus `react/`, `vue/` and `angular/` folders). The React and Vue components import `cn` from `@/lib/utils`, so also copy `node_modules/shadcn-bootstrap/dist/registry/v5/lib/utils.ts` to where `@/lib/utils` resolves: `src/lib/utils.ts` in a Vite project (React, Vue), `lib/utils.ts` in Next.js.
+
+<BootstrapRef v5={{ "Introduction": "getting-started/introduction", "Download": "getting-started/download", "Browsers & devices": "getting-started/browsers-devices", "JavaScript": "getting-started/javascript" }} />

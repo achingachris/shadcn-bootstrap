@@ -1,0 +1,30 @@
+---
+// Header menu that switches between the Bootstrap 6 and Bootstrap 5.3 docs, staying on the same
+// component when there is one.
+import { bootstrap, bootstrap5 } from "../lib/build-info";
+import { isV5Page, versionHrefs } from "../lib/versions";
+
+const path = Astro.url.pathname;
+const current = isV5Page(path) ? 5 : 6;
+const hrefs = versionHrefs(path);
+const versions = [
+  { major: 6, short: "v6", title: "Bootstrap 6", version: bootstrap.version, href: hrefs[6] },
+  { major: 5, short: "v5.3", title: "Bootstrap 5.3", version: bootstrap5.version, href: hrefs[5] },
+];
+const active = versions.find((v) => v.major === current)!;
+---
+<button type="button" class="btn btn-outline btn-sm docs-version" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-haspopup="menu" aria-expanded="false" aria-label={`Bootstrap version: ${active.title}`}>
+  {active.short}
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div class="menu docs-version-menu" role="menu">
+  {versions.map((v) => (
+    <a class="menu-item" role="menuitem" href={v.href} aria-current={v === active ? "true" : undefined}>
+      <span>
+        <span class="d-block">{v.title}</span>
+        <span class="d-block fg-3 fs-xs">{v.version}</span>
+      </span>
+      {v === active && <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>}
+    </a>
+  ))}
+</div>

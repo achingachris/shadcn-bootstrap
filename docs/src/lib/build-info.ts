@@ -73,6 +73,7 @@ export const bootstrap5 = bootstrapBuild("bootstrap5");
 
 /** Bootstrap 6's own docs. Pages link to them for the full class lists. */
 export const BOOTSTRAP_DOCS = "https://getbootstrap.com/docs/6.0";
+export const BOOTSTRAP5_DOCS = "https://getbootstrap.com/docs/5.3";
 
 export const shadcnBootstrapCdn = (file = "dist/css/shadcn-bootstrap.min.css", version = VERSION) =>
   `https://cdn.jsdelivr.net/npm/shadcn-bootstrap@${version}/${file}`;
@@ -95,6 +96,29 @@ export const componentScssExists = (name: string) => existsSync(join(scssDir, "c
 
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">';
 
+const FRAME_CSS = `<style>html,body{background:transparent}body{margin:0;padding:2.5rem 1.5rem;display:flex;align-items:center;justify-content:center;min-height:100vh;box-sizing:border-box}body>*{max-width:100%}</style>`;
+// Follow the docs page's color mode (frames are same-origin srcdoc documents).
+const FRAME_MODE = `<script>try{const m=parent.document.documentElement.getAttribute("data-bs-theme");const d=document.documentElement;if(m||d.hasAttribute("data-explicit-mode"))d.setAttribute("data-bs-theme",m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>`;
+const FRAME_RESIZE = `<script>new ResizeObserver(()=>parent.postMessage({sbFrame:true,height:document.documentElement.scrollHeight},"*")).observe(document.documentElement)</script>`;
+const FRAME_HELPERS =
+  `<script>(${installContextMenuHelper.toString()})(document)</script>` +
+  `<script>(${installCodeBlockCopyHelper.toString()})(document)</script>`;
+
+const frameHtml = (head: string, body: string, attrs = "") =>
+  `<!doctype html><html lang="en"${attrs}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${FRAME_MODE}${FONTS}${head}${FRAME_CSS}</head><body>${body}${FRAME_RESIZE}</body></html>`;
+
+/**
+ * Builds an iframe srcdoc for Bootstrap 5.3 markup, from the URLs of its CSS and JavaScript.
+ * Bootstrap 5.3 doesn't follow the operating system, so `data-explicit-mode` has lib/client.ts and
+ * the script here set light or dark when the page is on "System".
+ */
+export const frameDocV5 = (html: string, urls: { css: string[]; js: string; init: string; style?: string }): string =>
+  frameHtml(
+    urls.css.map((href) => `<link rel="stylesheet" href="${href}">`).join("") + (urls.style ?? ""),
+    `${html}<script src="${urls.js}"></script>${FRAME_HELPERS}<script>${urls.init}</script>`,
+    " data-explicit-mode",
+  );
+
 export interface FrameOptions {
   /** Markup for <body>, or a full HTML document when `document` is true. */
   html: string;
@@ -114,22 +138,20 @@ export interface FrameOptions {
 /** Builds an iframe srcdoc: Bootstrap 6 from the CDN + local shadcn-bootstrap CSS + the snippet. */
 export function frameDoc({ html, css = "", base = "bundle", depsCss = "", document = false, theme, js = false }: FrameOptions): string {
   const bsJs = js
-    ? `<script type="module" src="${bootstrap.js.src}" integrity="${bootstrap.js.integrity}" crossorigin="anonymous"></script>` +
-      `<script>(${installContextMenuHelper.toString()})(document)</script>` +
-      `<script>(${installCodeBlockCopyHelper.toString()})(document)</script>`
+    ? `<script type="module" src="${bootstrap.js.src}" integrity="${bootstrap.js.integrity}" crossorigin="anonymous"></script>${FRAME_HELPERS}`
     : "";
   const baseCss = base === "bundle" ? bundleCss() : base === "bridge" ? `${tokensCss()}\n${bridgeCss()}` : "";
   const local = [baseCss, depsCss].filter(Boolean).join("\n");
-  const frameCss = `<style>html,body{background:transparent}body{margin:0;padding:2.5rem 1.5rem;display:flex;align-items:center;justify-content:center;min-height:100vh;box-sizing:border-box}body>*{max-width:100%}</style>`;
-  // Follow the docs page's color mode (frames are same-origin srcdoc documents).
-  const mode = `<script>try{const m=parent.document.documentElement.getAttribute("data-bs-theme");if(m)document.documentElement.setAttribute("data-bs-theme",m)}catch(e){}</script>`;
-  const resize = `<script>new ResizeObserver(()=>parent.postMessage({sbFrame:true,height:document.documentElement.scrollHeight},"*")).observe(document.documentElement)</script>`;
   if (document) {
     const swapped = html.replace(
       /<link[^>]+shadcn-bootstrap[^>]*>/,
       `<style>/* shadcn-bootstrap, built from this checkout in place of the CDN link */\n${bundleCss()}</style>`,
     );
-    return swapped.replace("</head>", `${mode}${FONTS}${frameCss}${css ? `<style>${css}</style>` : ""}</head>`).replace("</body>", `${resize}</body>`);
+    return swapped.replace("</head>", `${FRAME_MODE}${FONTS}${FRAME_CSS}${css ? `<style>${css}</style>` : ""}</head>`).replace("</body>", `${FRAME_RESIZE}</body>`);
   }
-  return `<!doctype html><html lang="en"${theme ? ` data-bs-theme="${theme}"` : ""}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${mode}${FONTS}<link rel="stylesheet" href="${bootstrap.css.href}" integrity="${bootstrap.css.integrity}" crossorigin="anonymous">${local ? `<style>${local}</style>` : ""}${css ? `<style>${css}</style>` : ""}${frameCss}</head><body>${html}${bsJs}${resize}</body></html>`;
+  return frameHtml(
+    `<link rel="stylesheet" href="${bootstrap.css.href}" integrity="${bootstrap.css.integrity}" crossorigin="anonymous">${local ? `<style>${local}</style>` : ""}${css ? `<style>${css}</style>` : ""}`,
+    `${html}${bsJs}`,
+    theme ? ` data-bs-theme="${theme}"` : "",
+  );
 }

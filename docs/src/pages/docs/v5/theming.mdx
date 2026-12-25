@@ -1,0 +1,160 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Theming
+description: Change shadcn's tokens and every component follows, through the bridge onto Bootstrap 5.3's --bs-* variables.
+---
+import V5Example from "../../../components/V5Example.astro";
+import TokenTable from "../../../components/TokenTable.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+import { renderTheme } from "../../../../../packages/css/themes/themes.mjs";
+import { shadcnBootstrapCdn, V5_PACKAGE } from "../../../lib/build-info";
+
+export const blueCss = `:root {
+  --primary: light-dark(oklch(0.546 0.245 262.881), oklch(0.623 0.214 259.815));
+  --primary-foreground: oklch(0.97 0.014 254.604);
+  --ring: var(--primary);
+  --radius: 1rem;
+}`;
+export const demo = `<div class="d-grid gap-3" style="width: 20rem">
+  <div class="d-flex gap-2">
+    <button type="button" class="btn btn-primary">Primary</button>
+    <button type="button" class="btn btn-outline-secondary">Outline</button>
+  </div>
+  <input class="form-control" placeholder="Focus me to see the ring" aria-label="Name">
+  <div class="d-flex align-items-center gap-2">
+    <div class="form-switch"><input class="form-check-input" type="checkbox" role="switch" id="t1" checked></div>
+    <label class="form-label mb-0" for="t1">Notifications</label>
+    <span class="badge text-bg-primary ms-auto">New</span>
+  </div>
+</div>`;
+export const demoV6 = `<div class="d-grid gap-4" style="width: 20rem">
+  <div class="d-flex gap-3">
+    <button type="button" class="btn btn-solid theme-primary">Primary</button>
+    <button type="button" class="btn btn-outline">Outline</button>
+  </div>
+  <input class="form-control" placeholder="Focus me to see the ring" aria-label="Name">
+  <div class="d-flex align-items-center gap-3">
+    <div class="switch"><input type="checkbox" role="switch" id="t1" checked></div>
+    <label class="form-label mb-0" for="t1">Notifications</label>
+    <span class="badge ms-auto">New</span>
+  </div>
+</div>`;
+export const status = `<div class="d-flex flex-wrap gap-2 align-items-center">
+  <button type="button" class="btn btn-success">Success</button>
+  <button type="button" class="btn btn-warning">Warning</button>
+  <button type="button" class="btn btn-info">Info</button>
+  <span class="badge text-bg-success">Active</span>
+  <span class="badge text-bg-warning">Pending</span>
+  <span class="badge text-bg-info">New</span>
+</div>`;
+export const brandCss = `:root {
+  --brand: light-dark(oklch(0.541 0.281 293.009), oklch(0.606 0.25 292.717));
+  --brand-foreground: oklch(0.969 0.016 293.756);
+}
+
+.btn-brand {
+  --bs-btn-color: var(--brand-foreground);
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--brand-foreground);
+  --bs-btn-hover-bg: color-mix(in oklch, var(--brand) 90%, transparent);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--brand-foreground);
+  --bs-btn-active-bg: color-mix(in oklch, var(--brand) 90%, transparent);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--brand-foreground);
+  --bs-btn-disabled-bg: var(--brand);
+  --bs-btn-disabled-border-color: transparent;
+  --sb-btn-focus-ring: color-mix(in oklch, var(--brand) 30%, transparent);
+}
+
+.text-bg-brand {
+  color: var(--brand-foreground) !important;
+  background-color: var(--brand) !important;
+}`;
+export const brand = `<div class="d-flex flex-wrap gap-2 align-items-center">
+  <button type="button" class="btn btn-brand">Upgrade</button>
+  <span class="badge text-bg-brand">Pro</span>
+</div>`;
+export const brandV6 = `<div class="d-flex flex-wrap gap-3 align-items-center">
+  <button type="button" class="btn btn-solid theme-primary btn-brand">Upgrade</button>
+  <span class="badge text-bg-brand">Pro</span>
+</div>`;
+export const roseCss = `[data-sb-theme="rose"] {
+  --primary: light-dark(oklch(0.586 0.253 17.585), oklch(0.645 0.246 16.439));
+  --primary-foreground: oklch(0.969 0.015 12.422);
+  --ring: var(--primary);
+}`;
+export const scoped = `<div class="d-flex flex-wrap gap-3">
+  <div class="card p-3"><button type="button" class="btn btn-primary">Default</button></div>
+  <div class="card p-3" data-sb-theme="rose"><button type="button" class="btn btn-primary">Rose</button></div>
+</div>`;
+export const scopedV6 = `<div class="d-flex flex-wrap gap-5">
+  <div class="card p-5"><button type="button" class="btn btn-solid theme-primary">Default</button></div>
+  <div class="card p-5" data-sb-theme="rose"><button type="button" class="btn btn-solid theme-primary">Rose</button></div>
+</div>`;
+
+shadcn-bootstrap uses shadcn's token names. Components read them directly, and the bridge maps them onto Bootstrap 5.3's `--bs-*` variables, so Bootstrap components you haven't added CSS for follow too.
+
+## Tokens
+
+Defaults below are the **zinc** base color. "Now" shows a swatch of the value in the mode you're viewing.
+
+<TokenTable />
+
+Each surface token has a matching foreground token for text on top of it: `--background` with `--foreground`, `--primary` with `--primary-foreground`, `--card` with `--card-foreground`, and so on.
+
+The font tokens name families; they don't load them. Load the fonts they lead with (Geist and Geist Mono by default) from your page, or change the token to a font you already load.
+
+## Change a token
+
+Set tokens in a stylesheet of your own. Every component reads them, so one change restyles everything.
+
+<V5Example title="Blue primary, larger radius" css={blueCss} code={demo} v6={demoV6} minHeight="14rem" />
+
+## Base colors
+
+Five base colors ship as theme files: **zinc** (default), **slate**, **stone**, **neutral** and **gray**. Each file only sets token values, so load it after the bundle.
+
+<V5Example
+  title="Slate"
+  code={`<link rel="stylesheet" href="${shadcnBootstrapCdn("dist/css/themes/slate.css", V5_PACKAGE)}">\n\n${demo}`}
+  css={renderTheme({ base: "slate" }, { header: false })}
+  caption="The CSS block is the contents of dist/css/themes/slate.css, without the two comments at its top and the source map comment at its end."
+  minHeight="14rem"
+/>
+
+For accent colors, radius, a font or a base and accent built from your own colors, use the [theme generator](/docs/v5/themes/). It outputs a block like the one above.
+
+## Status colors
+
+shadcn/ui only defines `--destructive`. shadcn-bootstrap adds `--success`, `--warning` and `--info` (Tailwind's green, amber and sky), each with a `-foreground` token for text on the solid fill. The bridge maps them, and `--destructive`, onto Bootstrap's `success`, `warning`, `info` and `danger`, so buttons, badges, alerts and the color utilities (`text-*`, `bg-*`, `text-bg-*`, `border-*`, `link-*`) use them.
+
+<V5Example title="Status colors" code={status} />
+
+Change a status color like any other token: set `--warning` and `--warning-foreground` and everything that uses `warning` follows. Bootstrap's `light` and `dark` follow the base color instead of having tokens of their own. See [Colors](/docs/v5/customize/colors/).
+
+## RGB variables
+
+Bootstrap 5.3 also has a `--bs-*-rgb` variable per color, for `rgba()`. The tokens are `oklch()` colors, which have no RGB triplet, so those variables keep Bootstrap's own colors. Its classes that read them are covered. In your own CSS, mix the token instead:
+
+export const alphaCss = `.tint {
+  /* not rgba(var(--bs-primary-rgb), .1), which stays Bootstrap's blue */
+  background-color: color-mix(in oklab, var(--primary) 10%, transparent);
+}`;
+
+<V5Example title="A tint of --primary" css={alphaCss} code={`<div class="tint rounded-3 p-3">10% of --primary</div>`} minHeight="6rem" />
+
+## Add a color
+
+Bootstrap 5.3 generates its color classes (`.btn-primary`, `.text-bg-primary`, `.bg-primary`…) from a Sass map, so a new name with all its utilities needs a [Sass build](/docs/v5/customize/sass/). For a button and a badge, plain CSS is enough: add a token, point the `--bs-btn-*` variables at it, and write the one utility you use. Load the CSS after shadcn-bootstrap's.
+
+<V5Example title="A brand color" css={brandCss} code={brand} v6={brandV6} />
+
+## Scope a theme to part of a page
+
+Put tokens on an element with a `data-sb-theme` attribute. The bridge re-applies inside it, so Bootstrap's variables pick up the new values for that subtree only.
+
+<V5Example title="Scoped theme" css={roseCss} code={scoped} v6={scopedV6} />
+
+<BootstrapRef v5={{ "CSS variables": "customize/css-variables", "Color": "customize/color", "Sass": "customize/sass" }} />

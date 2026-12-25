@@ -1,0 +1,95 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Z-index
+description: Bootstrap 5.3's z-index scale, and where each shadcn-bootstrap overlay sits on it or above it.
+eyebrow: Layout
+---
+import V5Example from "../../../../components/V5Example.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+
+Bootstrap 5.3 gives each kind of overlay a z-index, so menus, sticky headers, dialogs, tooltips and toasts layer in a fixed order. shadcn-bootstrap keeps the scale. Only its Popover and Hover Card work differently: a Popover opens in the browser's top layer, above everything on the page.
+
+## The scale
+
+| z-index | Used by | Change it with |
+| --- | --- | --- |
+| `-1` to `3` | `.z-n1`, `.z-0`, `.z-1`, `.z-2`, `.z-3`: small overlaps inside a component | |
+| `1000` | Dropdown menus | `--bs-dropdown-zindex` |
+| `1020` | `.sticky-top`, `.sticky-bottom` | |
+| `1030` | `.fixed-top`, `.fixed-bottom` | |
+| `1040` | The offcanvas backdrop | |
+| `1045` | Offcanvas | `--bs-offcanvas-zindex` |
+| `1050` | The modal backdrop | `--bs-backdrop-zindex` |
+| `1055` | Modals | `--bs-modal-zindex` |
+| `1070` | Popovers | `--bs-popover-zindex` |
+| `1080` | Tooltips | `--bs-tooltip-zindex` |
+| `1090` | Toast containers | `--bs-toast-zindex` |
+
+Set a variable on the component's class to move that component without moving the rest. With Sass, the whole scale is in `$zindex-dropdown`, `$zindex-sticky` and so on.
+
+## shadcn-bootstrap's overlays
+
+| Component | Layer |
+| --- | --- |
+| Dropdown Menu, Context Menu, Menubar, Navigation Menu | 1000 |
+| Sticky and floating Navbar and Footer | 1020, through `--bs-z-sticky` |
+| Sheet, Drawer | 1045, over a backdrop at 1040 |
+| Sidebar on small screens | 1045: it becomes an offcanvas below `md` |
+| Dialog, Alert Dialog, Command (in a dialog) | 1055, over a backdrop at 1050 |
+| Hover Card | 1070, positioned next to its trigger |
+| Popover | Top layer: the native `popover` attribute |
+| Tooltip | 1080, appended to `<body>` |
+| Toast | 1090 on the container, `1` to `3` between stacked toasts |
+| Sidebar on large screens | In the page flow; a few parts inside it use `1` and `2` |
+
+What follows from the numbers:
+
+- **A dialog opened from a sheet covers it,** and its backdrop does too. The other way round doesn't work: a sheet opened from a dialog sits under it. Close the dialog first.
+- **Tooltips and toasts show above an open dialog.**
+- **A dropdown menu is under a sticky header** when the two overlap: 1000 is less than 1020.
+- **`transform`, `filter`, `opacity` and `position` with a z-index start a new stacking context.** An overlay inside such an element can't rise above what covers its parent. Keep dialogs and sheets at the end of `<body>` in plain HTML.
+
+## Use the scale in your own CSS
+
+Use Bootstrap's position classes where they fit, so your elements keep their place relative to its overlays. This header takes its z-index from `.sticky-top`:
+
+export const stickyCss = `.app-header {
+  background: color-mix(in oklch, var(--background) 85%, transparent);
+  backdrop-filter: blur(8px);
+}`;
+
+export const stickyHtml = `<div class="border rounded-3 overflow-auto w-100" style="height: 12rem; max-width: 28rem">
+  <header class="app-header sticky-top border-bottom d-flex align-items-center gap-2 px-3 py-2">
+    <span class="fw-semibold">Inbox</span>
+    <span class="badge text-bg-primary ms-auto">3 new</span>
+  </header>
+  <div class="d-grid gap-2 p-3">
+    <div class="bg-body-secondary rounded p-3 small">Scroll this box</div>
+    <div class="bg-body-secondary rounded p-3 small">The header stays above the content</div>
+    <div class="bg-body-secondary rounded p-3 small">Third message</div>
+    <div class="bg-body-secondary rounded p-3 small">Fourth message</div>
+  </div>
+</div>`;
+
+<V5Example title="A sticky header on the scale" css={stickyCss} code={stickyHtml} minHeight="17rem" />
+
+For small overlaps (avatars in a stack, a badge on an icon), use `.z-0` to `.z-3` on positioned elements:
+
+export const stackCss = `.avatar-overlap > * {
+  position: relative;
+  outline: 2px solid var(--background);
+}
+
+.avatar-overlap > * + * {
+  margin-inline-start: -0.5rem;
+}`;
+
+export const stack = `<div class="avatar-overlap d-flex">
+  <span class="avatar z-3"><span class="avatar-fallback">CN</span></span>
+  <span class="avatar z-2"><span class="avatar-fallback">ML</span></span>
+  <span class="avatar z-1"><span class="avatar-fallback">ER</span></span>
+</div>`;
+
+<V5Example title="z-3, z-2, z-1" css={stackCss} code={stack} minHeight="7rem" />
+
+<BootstrapRef v5={{ "Z-index": "layout/z-index", "Z-index utilities": "utilities/z-index" }} />

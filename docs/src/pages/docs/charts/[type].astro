@@ -6,7 +6,7 @@
 // (charts/[type]/[chart].astro); "How it works" below the gallery is ChartGuide.
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import ChartGuide from "../../../components/ChartGuide.astro";
-import { chartTitle, chartTypes, getChartExamples } from "../../../lib/catalog";
+import { chartLeads, chartTitle, chartTypes, getChartExamples } from "../../../lib/catalog";
 
 export function getStaticPaths() {
   return chartTypes.map((type) => ({ params: { type } }));
@@ -15,19 +15,10 @@ export function getStaticPaths() {
 const { type } = Astro.params;
 const title = chartTitle(type);
 const charts = getChartExamples(type);
-const leads: Record<string, string> = {
-  area: "Area charts drawn in CSS: linear, smooth and stepped, stacked, expanded, with gradients, legends and axes.",
-  bar: "Bar charts drawn in CSS: vertical and horizontal, grouped and stacked, with labels, negative values and an active bar.",
-  line: "Line charts drawn in CSS: linear, smooth and stepped, with dots, custom dots, colors and labels.",
-  pie: "Pie and donut charts drawn in CSS: separators, labels, legends, stacked rings, text in the middle and an active sector.",
-  radar: "Radar charts drawn in CSS: polygon and circle grids, filled or bare, dots, outlines, legends and a radius axis.",
-  radial: "Radial charts drawn in CSS: rings with tracks, labels, a grid, text in the middle, and stacked rings.",
-  tooltip: "Chart tooltips: dot, line and dashed indicators or none, custom labels and formatters, icons and totals.",
-};
 // The Interactive area, bar and line charts have too many points to tab through: their tooltips
 // open on hover only. Pie's sectors take focus.
 const hoverOnly = type !== "pie" && charts.some((c) => c.title === "Interactive");
-const description = `${leads[type]} The values sit in custom properties in the markup, and tooltips open on hover and, where the points take focus, on the keyboard. No chart library and no JavaScript: copy a chart, or install it as a block with the command under View code, and put in your own numbers.`;
+const description = `${chartLeads[type]} The values sit in custom properties in the markup, and tooltips open on hover and, where the points take focus, on the keyboard. No chart library and no JavaScript: copy a chart, or install it as a block with the command under View code, and put in your own numbers.`;
 ---
 <DocsLayout title={title} description={description} eyebrow="Charts" wide>
   <nav slot="header" class="charts-nav" aria-label="Chart types">

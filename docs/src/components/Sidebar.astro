@@ -10,11 +10,23 @@ import {
   blockNav,
   chartNav,
   utilitiesNav,
+  navV5,
 } from "../lib/nav";
+import { isV5Page } from "../lib/versions";
 const path = Astro.url.pathname;
 // Bootstrap's own order (Customize, Layout, Content, Forms, Components, Utilities), with
 // shadcn's sections (UI Blocks, Charts) after the components.
-const sections = [
+const sections = isV5Page(path) ? [
+  { title: "Getting started", items: navV5.gettingStarted },
+  { title: "Frameworks", items: navV5.frameworks },
+  { title: "Customize", items: navV5.customize },
+  { title: "Layout", items: navV5.layout },
+  { title: "Content", items: navV5.content },
+  { title: "Forms", items: navV5.forms },
+  { title: "Components", items: navV5.components },
+  { title: "Charts", items: navV5.charts },
+  { title: "Utilities", items: navV5.utilities },
+] : [
   { title: "Getting started", items: gettingStarted },
   { title: "Frameworks", items: frameworkNav },
   { title: "Customize", items: customizeNav },

@@ -1,0 +1,108 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Motion
+description: How Bootstrap 5.3 components animate, the shadcn animations on top, and how to slow, change or remove them.
+eyebrow: Customize
+---
+import V5Example from "../../../../components/V5Example.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+import { dialog as dialog6 } from "../../customize/motion.mdx";
+
+Bootstrap 5.3's transitions are CSS. Its JavaScript adds and removes state classes (`.show`, `.showing`, `.hiding`, `.collapsing`), reads the transition's duration from the element and waits for it to end. shadcn-bootstrap changes some of those transitions to shadcn's: dialogs zoom in from 95%, tooltips zoom, toasts stack like Sonner.
+
+## Bootstrap's transitions
+
+Most are plain `transition` properties. A few are variables:
+
+| Variable | Default |
+| --- | --- |
+| `--bs-offcanvas-transition` | `transform 0.3s ease-in-out` |
+| `--bs-accordion-btn-icon-transition` | `transform 0.2s ease-in-out` |
+| `--bs-navbar-toggler-transition` | `box-shadow 0.15s ease-in-out` |
+| `--bs-progress-bar-transition` | `width 0.6s ease`, `0.15s` with shadcn-bootstrap |
+
+The classes that take part:
+
+| Class | Meaning |
+| --- | --- |
+| `.fade` | Fades the element: modal, toast, tooltip, popover, tab pane, alert. Leave it out and it doesn't |
+| `.show` | Shown |
+| `.collapsing` | While a collapse opens or closes. Bootstrap's JavaScript measures the content and sets the height |
+| `.collapse-horizontal` | Collapses the width instead of the height |
+| `.showing`, `.hiding` | While an offcanvas slides in or out |
+
+## shadcn-bootstrap's animations
+
+| Component | Animation |
+| --- | --- |
+| Dialog, Alert Dialog | Fade, and zoom from 95% in 200ms |
+| Sheet, Drawer | Slide in from their edge, 300ms |
+| Popover, Hover Card | Fade and scale from 95%, 150ms |
+| Tooltip | Fade, and scale from 95% in 150ms |
+| Dropdown Menu | None: Bootstrap 5's menus open at once |
+| Toast | Fades in, stacks behind newer toasts with a smaller scale, 300ms |
+| Skeleton | shadcn's `animate-pulse`, 2s |
+| Accordion | Height, as a `<details>` element (CSS only). With Bootstrap's own accordion markup, its collapse |
+| Collapsible | Height, through Bootstrap's collapse, 350ms |
+
+Popovers Bootstrap builds from `data-bs-toggle="popover"` only fade. Popper places them with a `transform`, which a scale would shift.
+
+To change one, set the same property in your CSS, after ours. Here the dialog opens slowly:
+
+export const slowCss = `@media (prefers-reduced-motion: no-preference) {
+  .modal.fade,
+  .modal.fade .modal-dialog {
+    transition-duration: 0.6s;
+  }
+}`;
+
+export const dialog = `<button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#motion-dialog">Open Dialog</button>
+<div class="modal fade" id="motion-dialog" aria-labelledby="motion-dialog-title" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-auto">
+    <div class="modal-content" style="width: 24rem">
+      <div class="modal-header">
+        <h2 class="modal-title" id="motion-dialog-title">Slow motion</h2>
+        <p class="dialog-description">This dialog takes 600ms to zoom in.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+  </div>
+</div>`;
+
+<V5Example title="A slower dialog" css={slowCss} code={dialog} v6={dialog6} minHeight="20rem" />
+
+The media query matters. Without it, people who ask for less motion get no animation but still wait the 600ms before the dialog is ready, because Bootstrap's JavaScript reads the duration.
+
+## Reduced motion
+
+Bootstrap sets `transition: none` under `prefers-reduced-motion: reduce`, and shadcn-bootstrap does the same with its own: the skeleton stops pulsing, popovers and tooltips appear without scaling, and dialogs open at once. Bootstrap's spinners keep turning, at half the speed, since stopping one would look like a frozen page. Components still work, and the `shown` and `hidden` events fire right away.
+
+To check, turn on "Reduce motion" in your operating system's accessibility settings, or emulate `prefers-reduced-motion` in your browser's developer tools.
+
+Bootstrap 5.3 also turns on smooth scrolling for the whole page (`scroll-behavior: smooth` on `:root`), except for reduced motion.
+
+## Remove motion
+
+From the narrowest to the widest:
+
+1. In plain HTML, leave `.fade` out of one `.modal`, or put `data-bs-animation="false"` on a tooltip's or popover's trigger.
+2. Set `transition: none` on a component in your CSS. Bootstrap 5 has no utility class for it.
+3. Compile Bootstrap from Sass with `$enable-transitions: false` (see [Sass](/docs/v5/customize/sass/#options)). This removes Bootstrap's transitions, not shadcn-bootstrap's.
+
+export const noneCss = `.settings .btn {
+  transition: none;
+}`;
+
+export const noneHtml = `<div class="d-flex flex-wrap gap-2">
+  <button type="button" class="btn btn-outline-secondary">Animated hover</button>
+  <div class="settings">
+    <button type="button" class="btn btn-outline-secondary">No transition</button>
+  </div>
+</div>`;
+
+<V5Example title="Hover with and without a transition" css={noneCss} code={noneHtml} minHeight="7rem" />
+
+<BootstrapRef v5={{ "Collapse": "components/collapse", "Modal": "components/modal", "Accessibility: Reduced motion": "getting-started/accessibility", "Sass options": "customize/options" }} />

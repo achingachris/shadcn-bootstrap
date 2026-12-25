@@ -161,4 +161,4 @@ From shadcn-bootstrap `0.0.9`, a project can stay on Bootstrap 5.3 (not 5.2 or e
 - **Dark mode** doesn't follow the OS: set `data-bs-theme="dark"`.
 - **Tooltips and popovers** need `new bootstrap.Tooltip(el)` for each element.
 - **RTL** needs Bootstrap's `bootstrap.rtl.min.css` for its own utilities (`ms-3`, `text-start`).
-- Select, Combobox, Calendar, Date Picker, Input OTP, Password Strength, Nav Overflow and every block need Bootstrap 6. The docs list alternatives: https://shadcn-bootstrap.pages.dev/docs/bootstrap-5/.
+- Select, Combobox, Calendar, Date Picker, Input OTP, Password Strength, Nav Overflow and every block need Bootstrap 6. The docs list alternatives: https://shadcn-bootstrap.pages.dev/docs/v5/.

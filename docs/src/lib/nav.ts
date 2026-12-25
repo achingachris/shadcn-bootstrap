@@ -1,7 +1,9 @@
-import { blockParts, chartTitle, chartTypes, componentHref, menuComponents, type CatalogEntry } from "./catalog";
+import { blockParts, catalog, chartTitle, chartTypes, componentHref, menuComponents, type CatalogEntry } from "./catalog";
 import { blockCategories } from "./blocks";
+import { supportsV5, v5Components } from "./bootstrap5";
 import { skills } from "./skills";
 import { contentNav, customizeNav, formsNav, layoutNav, utilitiesNav } from "./bootstrap-coverage";
+import { componentHrefV5, hrefV5 } from "./versions";
 
 export interface NavItem {
   title: string;
@@ -12,7 +14,6 @@ export interface NavItem {
 export const gettingStarted: NavItem[] = [
   { title: "Introduction", href: "/docs/" },
   { title: "Installation", href: "/docs/installation/" },
-  { title: "Bootstrap 5.3", href: "/docs/bootstrap-5/" },
   { title: "Migrate from shadcn/ui", href: "/docs/migration/" },
   { title: "CLI", href: "/docs/cli/" },
   { title: "Accessibility", href: "/docs/accessibility/" },
@@ -50,6 +51,27 @@ export const chartNav: NavItem[] = chartTypes.map((t) => ({ title: chartTitle(t)
 /** One page per agent skill. Not in the sidebar (the AI page lists them), but in search. */
 export const skillNav: NavItem[] = skills.map((s) => ({ title: `Skill: ${s.name}`, href: s.page }));
 
+/** The Bootstrap 5.3 version of a menu: the items that have a page for it. */
+function toV5(items: NavItem[]): NavItem[] {
+  return items.flatMap(({ title, href }) => {
+    const component = catalog.components.find((c) => componentHref(c) === href);
+    const v5 = hrefV5(href);
+    return v5 && (!component || supportsV5(component.name)) ? [{ title, href: v5 }] : [];
+  });
+}
+
+export const navV5 = {
+  gettingStarted: toV5(gettingStarted),
+  frameworks: toV5(frameworkNav),
+  customize: toV5(customizeNav),
+  layout: toV5(layoutNav),
+  content: toV5(contentNav),
+  forms: toV5(formsNav),
+  components: [...toV5([{ title: "Overview", href: "/docs/components/" }]), ...v5Components.map((c) => ({ title: c.title, href: componentHrefV5(c.name) }))],
+  charts: toV5(chartNav),
+  utilities: toV5(utilitiesNav),
+};
+
 const pages: NavItem[] = [
   ...gettingStarted,
   ...frameworkNav,
@@ -74,13 +96,32 @@ const SECTION_LABELS: [string, string][] = [
   ["/docs/forms/", "form"],
   ["/docs/utilities/", "utility"],
 ];
-const used = new Set<string>();
-export const allPages: NavItem[] = pages.map((page) => {
-  let title = page.title;
-  if (used.has(title)) {
-    const label = SECTION_LABELS.find(([prefix]) => page.href.startsWith(prefix))?.[1] ?? page.href.replace(/^\/docs\/|\/$/g, "");
-    title = `${page.title} (${label})`;
-  }
-  used.add(title);
-  return title === page.title ? page : { ...page, title };
-});
+function uniqueTitles(items: NavItem[]): NavItem[] {
+  const used = new Set<string>();
+  return items.map((page) => {
+    let title = page.title;
+    if (used.has(title)) {
+      const label = SECTION_LABELS.find(([prefix]) => page.href.replace("/docs/v5/", "/docs/").startsWith(prefix))?.[1] ?? page.href.replace(/^\/docs\/(?:v5\/)?|\/$/g, "");
+      title = `${page.title} (${label})`;
+    }
+    used.add(title);
+    return title === page.title ? page : { ...page, title };
+  });
+}
+
+export const allPages: NavItem[] = uniqueTitles(pages);
+export const allPagesV5: NavItem[] = uniqueTitles([
+  ...navV5.gettingStarted,
+  ...navV5.frameworks,
+  ...navV5.customize,
+  ...navV5.layout.map((i) => ({ ...i, title: `Layout: ${i.title}` })),
+  ...navV5.content.filter((i) => !i.href.includes("/components/")),
+  ...navV5.forms.filter((i) => !i.href.includes("/components/")).map((i) => ({ ...i, title: `Forms: ${i.title}` })),
+  ...navV5.components,
+  ...navV5.charts,
+  ...navV5.utilities.map((i) => ({ ...i, title: `Utilities: ${i.title}` })),
+]);
+
+/** The name of a skill's guide page, for links to it. */
+export const guideTitle = (href: string): string =>
+  ({ "/docs/components/": "Components", "/docs/v5/": "Bootstrap 5.3" })[href] ?? allPages.find((p) => p.href === href)?.title ?? href;

@@ -13,11 +13,12 @@
 //   (converted from the HTML: <Button variant="outline">…), with the HTML for plain projects.
 //   One tab choice applies to every example on the site.
 // - `js`: load Bootstrap 6's JavaScript in the preview frame.
-// - `src`: frame this page of the site as the output (Bootstrap 5 markup, which needs its own CSS).
+// - `srcdoc`: frame this document as the output, and show `usage` as the framework code (component
+//   pages for Bootstrap 5.3, whose markup the converter doesn't read).
 import CodeBlock from "./CodeBlock.astro";
 import { frameDoc } from "../lib/build-info";
 import FrameworkTabs from "./FrameworkTabs.astro";
-import { toFrameworks } from "../lib/frameworks";
+import { toFrameworks, type FrameworkSnippets } from "../lib/frameworks";
 
 interface Props {
   code: string;
@@ -35,7 +36,8 @@ interface Props {
   minHeight?: string;
   frameworks?: boolean;
   js?: boolean;
-  src?: string;
+  srcdoc?: string;
+  usage?: FrameworkSnippets | null;
 }
 
 const {
@@ -53,14 +55,14 @@ const {
   minHeight = "10rem",
   frameworks = false,
   js = false,
-  src,
+  usage = null,
 } = Astro.props;
 
 const source = code.replace(/^\n+|\s+$/g, "");
 const previewHtml = (preview ?? source).trim();
-const useFrame = Astro.props.frame ?? (Boolean(css) || Boolean(src) || document || js || base !== "bundle" || lang !== "html");
-const srcdoc = useFrame && !src ? frameDoc({ html: previewHtml, css, base, depsCss, document, js }) : undefined;
-const fw = frameworks ? toFrameworks(source) : null;
+const useFrame = Astro.props.frame ?? (Boolean(css) || Boolean(Astro.props.srcdoc) || document || js || base !== "bundle" || lang !== "html");
+const srcdoc = Astro.props.srcdoc ?? (useFrame ? frameDoc({ html: previewHtml, css, base, depsCss, document, js }) : undefined);
+const fw = frameworks ? toFrameworks(source) : usage;
 ---
 <figure class="docs-example" data-example>
   <div class="docs-example-bar">
@@ -71,7 +73,7 @@ const fw = frameworks ? toFrameworks(source) : null;
     </div>
   </div>
   {useFrame ? (
-    <iframe class="docs-example-frame" src={src} srcdoc={srcdoc} title={`${title ?? "Example"} preview`} loading="lazy" style={`min-height:${minHeight}`}></iframe>
+    <iframe class="docs-example-frame" srcdoc={srcdoc} title={`${title ?? "Example"} preview`} loading="lazy" style={`min-height:${minHeight}`}></iframe>
   ) : (
     <div class:list={["docs-example-preview", align === "start" && "align-start"]} style={`min-height:${minHeight}`} set:html={previewHtml} />
   )}
