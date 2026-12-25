@@ -1,0 +1,10 @@
+---
+// Renders its slot, a <Code> given these same `props`, unless a build already has the result.
+import { cachedHighlight } from "../lib/highlight-cache.mjs";
+import { ROOT } from "../lib/build-info";
+
+interface Props { props: Record<string, unknown> }
+const render = () => Astro.slots.render("default");
+const html = import.meta.env.PROD ? await cachedHighlight(ROOT, Astro.props.props, render) : await render();
+---
+<Fragment set:html={html} />

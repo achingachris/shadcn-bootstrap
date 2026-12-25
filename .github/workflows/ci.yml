@@ -30,5 +30,17 @@ jobs:
       - run: npm run typecheck
       # docs:build runs `npm run build` (CSS, registry, CLI) first, which is everything `npm test`
       # would rebuild, so the tests run straight after it instead of building a second time.
+      # Highlighted code blocks, one file per block named by its content: a stale entry is never
+      # used. Pull requests read dev's; only pushes save, since a PR's copy helps no other branch.
+      - uses: actions/cache/restore@v4
+        with:
+          path: node_modules/.cache/docs-highlight
+          key: docs-highlight-${{ github.sha }}
+          restore-keys: docs-highlight-
       - run: npm run docs:build
+      - uses: actions/cache/save@v4
+        if: github.event_name == 'push'
+        with:
+          path: node_modules/.cache/docs-highlight
+          key: docs-highlight-${{ github.sha }}
       - run: npx vitest run
