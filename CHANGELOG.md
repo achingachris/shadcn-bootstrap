@@ -1,5 +1,43 @@
 # Changelog
 
+## [0.0.9](https://github.com/achingachris/shadcn-bootstrap/compare/v0.0.8...v0.0.9) (2026-12-25)
+
+
+### Features
+
+* **blocks:** Angular versions of the nav, footer and auth blocks ([#102](https://github.com/achingachris/shadcn-bootstrap/issues/102)) ([2c0f378](https://github.com/achingachris/shadcn-bootstrap/commit/2c0f3780b5740ee18ebcfa32c13551117fa4bc47))
+* **blocks:** install the chart galleries as chart blocks ([#97](https://github.com/achingachris/shadcn-bootstrap/issues/97)) ([a8e6eab](https://github.com/achingachris/shadcn-bootstrap/commit/a8e6eab3869d9b37fa584d57d7c67bf52110517d)), closes [#48](https://github.com/achingachris/shadcn-bootstrap/issues/48)
+* **blocks:** Vue and Angular versions of every block ([#106](https://github.com/achingachris/shadcn-bootstrap/issues/106)) ([ca59439](https://github.com/achingachris/shadcn-bootstrap/commit/ca59439f4fc618e057efee2e5a34351393969c99)), closes [#44](https://github.com/achingachris/shadcn-bootstrap/issues/44) [#45](https://github.com/achingachris/shadcn-bootstrap/issues/45)
+* **blocks:** Vue versions of the nav, footer and auth blocks ([#99](https://github.com/achingachris/shadcn-bootstrap/issues/99)) ([9d26573](https://github.com/achingachris/shadcn-bootstrap/commit/9d2657341a2b1147fa9377c7570ecc691970d8f7))
+* **input-group:** place addons by align and add InputGroupButton, Text, Input and Textarea ([#98](https://github.com/achingachris/shadcn-bootstrap/issues/98)) ([c5d7dc3](https://github.com/achingachris/shadcn-bootstrap/commit/c5d7dc37974aa379829f37788691e166acfd74af))
+* support Bootstrap 5.3 (CSS, components and init --bootstrap 5) ([#107](https://github.com/achingachris/shadcn-bootstrap/issues/107)) ([b2fd713](https://github.com/achingachris/shadcn-bootstrap/commit/b2fd7137f24c6d6d5618f2d3398b868dd2535c47))
+* **vue:** accept components in as, add a SelectValue slot, and move helpers out of index.ts ([#101](https://github.com/achingachris/shadcn-bootstrap/issues/101)) ([98d2ae4](https://github.com/achingachris/shadcn-bootstrap/commit/98d2ae479ca83ed364f5c306baccefea5ded86da))
+
+
+### Bug Fixes
+
+* **angular:** make composite hosts block-level and derive Select's label from signals ([#95](https://github.com/achingachris/shadcn-bootstrap/issues/95)) ([3b110fc](https://github.com/achingachris/shadcn-bootstrap/commit/3b110fcebc2a3375f040a0690763e96d60b4b562))
+* **button-group:** join text segments and inputs in vertical groups, and fix the example ([#93](https://github.com/achingachris/shadcn-bootstrap/issues/93)) ([4003421](https://github.com/achingachris/shadcn-bootstrap/commit/4003421af86d44046c805769519684966869c9b4)), closes [#25](https://github.com/achingachris/shadcn-bootstrap/issues/25)
+* **cli:** stop recording a block as installed once another block takes all its files ([#103](https://github.com/achingachris/shadcn-bootstrap/issues/103)) ([620ad18](https://github.com/achingachris/shadcn-bootstrap/commit/620ad18661832cea7fcec9c38211a7194cf5eaa3))
+* **css:** drop !important from input and button groups, and document Bootstrap's unlayered rules ([#100](https://github.com/achingachris/shadcn-bootstrap/issues/100)) ([a75c5f0](https://github.com/achingachris/shadcn-bootstrap/commit/a75c5f0e923ac1d012137fe6af353933cb3e185b))
+* **css:** name every token shadcn-bootstrap adds --sb-*, and fix unused tokens ([#94](https://github.com/achingachris/shadcn-bootstrap/issues/94)) ([5b7cff4](https://github.com/achingachris/shadcn-bootstrap/commit/5b7cff4c648a7535a2ba60ecd4e100af50f9556f)), closes [#24](https://github.com/achingachris/shadcn-bootstrap/issues/24)
+* **css:** set Bootstrap's tokens instead of restating properties ([#96](https://github.com/achingachris/shadcn-bootstrap/issues/96)) ([8133fcb](https://github.com/achingachris/shadcn-bootstrap/commit/8133fcbdec6d7f14b38e8f80e32a6407c815f54f))
+* **date-picker:** sync picked dates with Angular forms and React's placeholder state ([#91](https://github.com/achingachris/shadcn-bootstrap/issues/91)) ([26894c8](https://github.com/achingachris/shadcn-bootstrap/commit/26894c8ee84f4c77208662feb3e922ba51106f55)), closes [#21](https://github.com/achingachris/shadcn-bootstrap/issues/21)
+* **registry:** accessibility fixes for hover card, avatar, item and spinner ([#108](https://github.com/achingachris/shadcn-bootstrap/issues/108)) ([1c4cb1c](https://github.com/achingachris/shadcn-bootstrap/commit/1c4cb1c034352e2cd6cd9af75d8980d0cd5db269))
+* **registry:** fix what real React, Next.js, Vue and Angular apps turned up in the JS-driven components ([#92](https://github.com/achingachris/shadcn-bootstrap/issues/92)) ([3d4a371](https://github.com/achingachris/shadcn-bootstrap/commit/3d4a37139ac8127accce4ee05f0ecd16336f9aa5))
+
+
+### Documentation
+
+* **react:** install blocks in a Vite app ([#104](https://github.com/achingachris/shadcn-bootstrap/issues/104)) ([5332900](https://github.com/achingachris/shadcn-bootstrap/commit/53329001b3593e4dae3dc0053966ab9713809386))
+
+
+### Miscellaneous Chores
+
+* merge dev into main for 0.0.9 ([5b69c5f](https://github.com/achingachris/shadcn-bootstrap/commit/5b69c5f95b2d3a9c33b2b8d97ac55fada261f6ed))
+* prepare release 0.0.9 ([#116](https://github.com/achingachris/shadcn-bootstrap/issues/116)) ([3e4187a](https://github.com/achingachris/shadcn-bootstrap/commit/3e4187a8f26403c91e57444b1e310b8d4e28f604))
+* **release:** merge main back into dev after 0.0.8 and drop release-as ([#105](https://github.com/achingachris/shadcn-bootstrap/issues/105)) ([6452629](https://github.com/achingachris/shadcn-bootstrap/commit/6452629ba4cbf76ef5717bab87ba27d4094bbb81))
+
 ## [0.0.8](https://github.com/achingachris/shadcn-bootstrap/compare/v0.0.7...v0.0.8) (2026-12-20)
 
 
