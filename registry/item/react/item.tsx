@@ -62,7 +62,8 @@ type ItemProps = React.ComponentProps<"div"> & {
   size?: ItemSize;
   /**
    * Render the single child element (e.g. an <a>) with the item's classes instead of a <div>.
-   * The child keeps its own role, so a link item in an ItemGroup gets no role="listitem".
+   * The child keeps its own role, so a link item in an ItemGroup gets no role="listitem": wrap it in
+   * <div role="listitem" className="d-contents">, so the list holds only listitems.
    */
   asChild?: boolean;
 };
