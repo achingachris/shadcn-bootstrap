@@ -22,6 +22,8 @@ shadcn/ui builds on Radix, which handles focus, keyboard and ARIA in JavaScript.
 | Collapsible | Bootstrap's collapse, with `aria-expanded` on the trigger |
 | Popover | The native `popover` attribute: light dismiss, Escape, top layer |
 | Tooltip | Shown on hover and on keyboard focus; the trigger gets `aria-describedby` |
+| Hover Card | Opens on hover and on keyboard focus; Escape hides it until the next hover or focus (plain HTML needs the script on its page) |
+| Avatar | The fallback is hidden from screen readers once the image has loaded, so only the alt text is read |
 | Toast | A live region (`aria-live="polite"`), so new toasts are announced |
 | Field | `role="group"` around label, control, description and error; errors have `role="alert"` |
 | Checkbox, Radio Group, Switch, Slider | Native inputs: labels, keyboard and form submission work as in plain HTML |
@@ -73,7 +75,7 @@ Three places need care:
 
 ## Reduced motion
 
-Bootstrap's transitions and shadcn-bootstrap's animations only run under `prefers-reduced-motion: no-preference`. With reduced motion on, dialogs, popovers and toasts appear without moving, and the skeleton stops pulsing. See [Motion](/docs/customize/motion/#reduced-motion).
+Bootstrap's transitions and shadcn-bootstrap's animations only run under `prefers-reduced-motion: no-preference`. With reduced motion on, dialogs, popovers and toasts appear without moving, the skeleton stops pulsing, and spinners turn more slowly. See [Motion](/docs/customize/motion/#reduced-motion).
 
 ## Forced colors
 

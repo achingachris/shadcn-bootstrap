@@ -3,9 +3,10 @@
 //
 //   <div class="direction" dir="rtl">…</div>
 //
-// Bootstrap's JS reads only document.documentElement.dir (isRTL()), so what it places or
-// handles by direction (menu and tooltip placement, carousel keys, drawer swipes) follows the
-// page, not this subtree. Set dir on <html> for a fully RTL page.
+// Bootstrap's JS reads only document.documentElement.dir (isRTL()) for menu and tooltip
+// placement, submenu arrow keys and the carousel, so those follow the page, not this subtree.
+// Drawer swipes, the datepicker and the combobox control read their own element's direction.
+// Set dir on <html> for a fully RTL page. The Direction docs page says the same.
 //
 // This rule only keeps the provider's wrapper out of layout, like shadcn's provider, which
 // renders no element. `dir` still applies to everything inside.
