@@ -6,11 +6,21 @@
 // sizes the icon (shadcn's size-4). Change the size with width/height and the color
 // with a text color (.fg-*), since it strokes in currentcolor. Inside .btn and .badge
 // their own icon sizing applies.
+//
+// Under prefers-reduced-motion: reduce, Bootstrap slows .spinner-border and .spinner-grow to
+// 1.5s a turn but leaves .spinner-rotate at 1s; this slows it to match. It keeps turning, since
+// a spinner that stops no longer says that something is loading.
 @layer custom {
   .spinner {
     flex-shrink: 0;
     width: 1rem;
     height: 1rem;
     vertical-align: middle;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spinner-rotate {
+      animation-duration: 1.5s;
+    }
   }
 }
