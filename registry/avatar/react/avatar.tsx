@@ -29,10 +29,19 @@ function AvatarImage({ className, onError, onLoad, ref, ...props }: React.Compon
   const img = React.useRef<HTMLImageElement>(null);
   // Rendered on the server, the image can load or fail before hydration, while React isn't
   // listening for its events yet. decode() resolves for an image that has finished and loaded,
-  // and rejects for one that is broken.
+  // and rejects for one that is broken. A result that arrives after unmount is ignored.
   React.useEffect(() => {
-    if (img.current?.complete) img.current.decode().then(() => setImageLoaded?.(true), () => setFailed(true));
-    return () => setImageLoaded?.(false);
+    let mounted = true;
+    if (img.current?.complete) {
+      img.current.decode().then(
+        () => mounted && setImageLoaded?.(true),
+        () => mounted && setFailed(true),
+      );
+    }
+    return () => {
+      mounted = false;
+      setImageLoaded?.(false);
+    };
   }, [setImageLoaded]);
   return (
     <img

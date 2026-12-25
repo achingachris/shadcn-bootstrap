@@ -19,12 +19,19 @@ function onError() {
 
 // Rendered on the server, the image can load or fail before hydration, while Vue isn't listening
 // for its events yet. decode() resolves for an image that has finished and loaded, and rejects for
-// one that is broken.
+// one that is broken. A result that arrives after unmount is ignored.
+let mounted = true;
 onMounted(() => {
-  if (img.value?.complete) img.value.decode().then(onLoad, onError);
+  if (img.value?.complete) {
+    img.value.decode().then(
+      () => mounted && onLoad(),
+      () => mounted && onError(),
+    );
+  }
 });
 
 onBeforeUnmount(() => {
+  mounted = false;
   if (imageLoaded) imageLoaded.value = false;
 });
 </script>

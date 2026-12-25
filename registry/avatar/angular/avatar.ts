@@ -35,12 +35,20 @@ export class SbAvatarImage {
   constructor() {
     // Rendered on the server, the image can load or fail before hydration, while Angular isn't
     // listening for its events yet. decode() resolves for an image that has finished and loaded,
-    // and rejects for one that is broken.
+    // and rejects for one that is broken. A result that arrives after destroy is ignored.
+    let destroyed = false;
     const img = inject<ElementRef<HTMLImageElement>>(ElementRef).nativeElement;
     afterNextRender(() => {
-      if (img.complete) img.decode().then(() => this.onLoad(), () => this.onError());
+      if (!img.complete) return;
+      img.decode().then(
+        () => destroyed || this.onLoad(),
+        () => destroyed || this.onError(),
+      );
     });
-    inject(DestroyRef).onDestroy(() => this.avatar?.imageLoaded.set(false));
+    inject(DestroyRef).onDestroy(() => {
+      destroyed = true;
+      this.avatar?.imageLoaded.set(false);
+    });
   }
 
   protected onLoad(): void {
