@@ -57,7 +57,19 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Highlighted code blocks, one file per block named by its content: a stale entry is never
+      # used. Pull requests read dev's; only pushes save, since a PR's copy helps no other branch.
+      - uses: actions/cache/restore@v4
+        with:
+          path: node_modules/.cache/docs-highlight
+          key: docs-highlight-${{ github.sha }}
+          restore-keys: docs-highlight-
       - run: npm run docs:build
+      - uses: actions/cache/save@v4
+        if: github.event_name == 'push'
+        with:
+          path: node_modules/.cache/docs-highlight
+          key: docs-highlight-${{ github.sha }}
 
   # "build" is the required status check on dev: keep the job's name. It passes only when every
   # other job did. always() matters: GitHub counts a skipped required check as passed.

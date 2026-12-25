@@ -5,6 +5,7 @@ import react from "@astrojs/react";
 import { availableParallelism } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { pruneHighlightCache } from "./src/lib/highlight-cache.mjs";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const registryDir = join(repoRoot, "registry");
@@ -60,9 +61,21 @@ function registryAliases() {
   };
 }
 
+/** @returns {import("astro").AstroIntegration} */
+function highlightCache() {
+  let started = 0;
+  return {
+    name: "shadcn-bootstrap:highlight-cache",
+    hooks: {
+      "astro:build:start": () => void (started = Date.now()),
+      "astro:build:done": () => pruneHighlightCache(repoRoot, started),
+    },
+  };
+}
+
 export default defineConfig({
   site: "https://shadcn-bootstrap.pages.dev",
-  integrations: [mdx(), react()],
+  integrations: [mdx(), react(), highlightCache()],
   // Pages render in worker threads, one per CPU: most of the build is syntax highlighting, which
   // is CPU-bound. Astro's default leaves a CPU for the main thread, which only waits here.
   experimental: { parallelPrerender: { workers: availableParallelism() } },
