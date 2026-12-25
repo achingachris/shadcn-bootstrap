@@ -2,6 +2,7 @@
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
+import { availableParallelism } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -62,6 +63,9 @@ function registryAliases() {
 export default defineConfig({
   site: "https://shadcn-bootstrap.pages.dev",
   integrations: [mdx(), react()],
+  // Pages render in worker threads, one per CPU: most of the build is syntax highlighting, which
+  // is CPU-bound. Astro's default leaves a CPU for the main thread, which only waits here.
+  experimental: { parallelPrerender: { workers: availableParallelism() } },
   // Footer moved from Components to UI Blocks; keep its old address working.
   redirects: {
     "/docs/components/footer/": "/docs/blocks/footer/",
