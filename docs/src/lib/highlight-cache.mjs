@@ -9,7 +9,8 @@ import { threadId } from "node:worker_threads";
 /** @param {string} root The repository root. */
 export const cacheDir = (root) => join(root, "node_modules/.cache/docs-highlight");
 
-let versions;
+// The lockfile stands for the highlighter and everything it depends on.
+let lockfile;
 
 /**
  * The cached HTML for `props` (the highlighter's whole input), or `render()`'s, saved for next time.
@@ -18,8 +19,8 @@ let versions;
  * @param {() => Promise<string>} render
  */
 export async function cachedHighlight(root, props, render) {
-  versions ??= ["astro", "shiki"].map((name) => JSON.parse(readFileSync(join(root, "node_modules", name, "package.json"), "utf8")).version);
-  const file = join(cacheDir(root), createHash("sha256").update(JSON.stringify([versions, props])).digest("hex"));
+  lockfile ??= createHash("sha256").update(readFileSync(join(root, "package-lock.json"))).digest("hex");
+  const file = join(cacheDir(root), createHash("sha256").update(JSON.stringify([lockfile, props])).digest("hex"));
   try {
     const html = readFileSync(file, "utf8");
     const now = new Date();
