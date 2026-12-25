@@ -107,6 +107,20 @@ describe("init --bootstrap 5", () => {
     }
   });
 
+  it("pins Bootstrap when package.json has a tag that resolves to another version", () => {
+    const files = (declared, installed) => ({
+      ...NEXT,
+      "package.json": JSON.stringify({ dependencies: { next: "15.0.0", bootstrap: declared } }),
+      ...(installed ? { "node_modules/bootstrap/package.json": JSON.stringify({ version: installed }) } : {}),
+    });
+    const init = (dir, major) => run(dir, ["init", "-y", "--no-install", "--bootstrap", major]).out;
+    expect(init(project(files("latest", "5.3.9")), "6")).toContain("npm install --save-exact bootstrap@6.0.0-alpha.2");
+    expect(init(project(files("next", "6.0.0-alpha.2")), "5")).toContain("npm install --save-exact bootstrap@5.3.9");
+    expect(init(project(files("latest")), "5")).toContain("npm install --save-exact bootstrap@5.3.9");
+    expect(init(project(files("latest", "5.3.9")), "5")).not.toContain("bootstrap@5.3.9");
+    expect(init(project(files("workspace:*")), "6")).not.toContain("--save-exact bootstrap@");
+  });
+
   it("refuses other versions, and the flag on other commands", () => {
     const dir = project(HTML);
     expect(refuses(dir, ["init", "--bootstrap", "4"])).toContain(`--bootstrap takes 5 or 6, not "4"`);

@@ -2,7 +2,7 @@
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { aliasRoot, blockDirs, dependencies, installCommand, packageManager } from "./project.js";
-import { CliError, dim, joinPath, ok, readText, relImport, sha256, warn, writeText } from "./util.js";
+import { CliError, dim, joinPath, ok, readJson, readText, relImport, sha256, warn, writeText } from "./util.js";
 
 /**
  * Registry sources import `@/components/ui/…`, `@/components/…` (a block's parts) and
@@ -79,11 +79,16 @@ const splitSpec = (spec) => {
 
 /**
  * Whether package.json's range for a package already gives the version the CLI needs, or a later
- * one of the same major. Only plain versions, ^/~ ranges and 5.3.x are compared; a workspace:,
- * file: or npm: spec is the user's call. An alpha has to be the very one.
+ * one of the same major. Plain versions, ^/~ ranges and 5.3.x are compared; a workspace:, file:
+ * or npm: spec is the user's call. A tag or an open range ("latest", "*", ">=5") can mean any major,
+ * so what's installed decides. An alpha has to be the very one.
  */
-function declaredMatches(declared, wanted) {
-  if (!/^[\^~=v]*\d/.test(declared)) return true;
+function declaredMatches(cwd, name, declared, wanted) {
+  if (/[:/]/.test(declared)) return true;
+  if (!/^[\^~=v]*\d/.test(declared)) {
+    const installed = readJson(join(cwd, "node_modules", name, "package.json"))?.version;
+    return Boolean(installed) && declaredMatches(cwd, name, installed, wanted);
+  }
   const plain = (v) => v.replace(/^[\^~=v\s]+/, "");
   if (plain(declared) === plain(wanted)) return true;
   const parse = (v) => plain(v).match(/^(\d+)\.(\d+)(?:\.(\d+|x|\*))?$/)?.slice(1);
@@ -101,7 +106,7 @@ export function installPackages(cwd, packages, { exact = false, dev = false, ski
     const [name, version] = splitSpec(p);
     const declared = deps[name];
     if (!declared) return true;
-    if (!version || declaredMatches(declared, version)) return false;
+    if (!version || declaredMatches(cwd, name, declared, version)) return false;
     warn(`package.json has ${name} ${declared}, and shadcn-bootstrap needs ${name} ${version}.`);
     return true;
   });
