@@ -1,6 +1,6 @@
 ---
 name: shadcn-bootstrap-component
-description: Change or review a component in the shadcn-bootstrap repository. Every catalog component is already built (shadcn/ui's 66, the Bootstrap 6 components shadcn/ui has no counterpart for, and the Footer block part). Covers confirming what Bootstrap 6 already ships (including Alpha 2 pieces such as combobox-control and dialog-2xl) before writing anything new, the @layer custom SCSS partial (Bootstrap --bs-* tokens first, properties second), React, Vue and Angular sources that render identical classes, the registry manifest and example.html, catalog release targets, teaching the docs converter (COMPONENTS and RULES in docs/src/lib/frameworks.ts) the markup, and the build, lint, docs, type and browser checks. Use when fixing or extending a registry component, aligning with a Bootstrap 6 alpha, updating frameworks.ts, or reviewing a component pull request here. Not for using components in an app (shadcn-bootstrap-components).
+description: Change or review a component in the shadcn-bootstrap repository. Every catalog component is already built (shadcn/ui's 66, the Bootstrap 6 components shadcn/ui has no counterpart for, and the Footer block part). Covers confirming what Bootstrap 6 already ships (including Alpha 2 pieces such as combobox-control and dialog-2xl) before writing anything new, the @layer custom SCSS partial (Bootstrap --bs-* tokens first, properties second), React, Vue and Angular sources that render identical classes, the registry manifest and example.html, catalog release targets, teaching the docs converter (COMPONENTS and RULES in docs/src/lib/frameworks.ts) the markup, the Bootstrap 5.3 version in registry/_v5, and the checks. Use when fixing or extending a registry component, aligning with a Bootstrap 6 alpha, updating frameworks.ts, or reviewing a component pull request here. Not for using components in an app (shadcn-bootstrap-components).
 guide: /docs/
 ---
 
@@ -20,6 +20,7 @@ Read `AGENTS.md` at the repo root first. This skill follows its "Adding a compon
 - [ ] Step 6: Build, lint and build the docs
 - [ ] Step 7: Type-check the sources
 - [ ] Step 8: Check the page in the browser
+- [ ] Step 9: Do the same for Bootstrap 5.3
 
 ---
 
@@ -177,3 +178,21 @@ Run `npm run docs:dev` (or the `docs` entry in `.claude/launch.json`) and open `
 4. Disabled and invalid (`.is-invalid`, `aria-invalid`) states look like shadcn's.
 5. The CSS preview, which loads only Bootstrap, `tokens.css`, `bridge.css`, dependencies and this file, matches the bundle preview.
 6. Compare with the same component on ui.shadcn.com.
+
+---
+
+## Step 9: Do the same for Bootstrap 5.3
+
+Components also have a version for Bootstrap 5.3 in `registry/_v5/<name>/`, checked against `node_modules/bootstrap5`. `AGENTS.md` has the rules ("Bootstrap 5.3" and "Its Bootstrap 5.3 version").
+
+- A file the manifest there marks `"shared": true` is the one you just changed. If the change uses a class, attribute or plugin only Bootstrap 6 has, give 5.3 its own copy and drop the mark.
+- Otherwise make the matching change in `registry/_v5/<name>/` and `packages/css/scss/v5/components/_<name>.scss`, with Bootstrap 5's class names and no `@layer`.
+- A component that can't work without Bootstrap 6's JavaScript gets an alternative in `registry/_v5/unsupported.json` instead.
+
+```sh
+npm run build:css -- --v5
+npm run build:registry
+npm run typecheck -- --v5 --component <name>
+```
+
+Then look at its example markup on Bootstrap 5's CSS and `dist/css/v5/shadcn-bootstrap.css`: light, dark, RTL, focus.

@@ -27,6 +27,8 @@ Run `init` in the project folder. It detects React, writes `components.json`, co
 
 <Terminal command="npx shadcn-bootstrap init" output={react.init} planned />
 
+On Bootstrap 5.3? Pass [`--bootstrap 5`](/docs/bootstrap-5/). The rest of this guide is for Bootstrap 6.
+
 The components import from `@/`. Vite's React template has no such alias, so without one the CLI rewrites those imports to relative paths in the files it copies. Add the alias to `vite.config.ts` and `tsconfig.json` if you'd rather keep `@/`.
 
 ## Add components

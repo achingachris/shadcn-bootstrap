@@ -78,16 +78,24 @@ const splitSpec = (spec) => {
 };
 
 /**
- * Whether package.json's range for a package already gives the version the CLI needs. Only
- * plain versions and ^/~ ranges are compared; a workspace:, file: or npm: spec is the user's call.
+ * Whether package.json's range for a package already gives the version the CLI needs, or a later
+ * one of the same major. Only plain versions, ^/~ ranges and 5.3.x are compared; a workspace:,
+ * file: or npm: spec is the user's call. An alpha has to be the very one.
  */
-function declaredMatches(declared, wanted) {
+export function declaredMatches(declared, wanted) {
   if (!/^[\^~=v]*\d/.test(declared)) return true;
-  return declared.replace(/^[\^~=v\s]+/, "") === wanted;
+  const plain = (v) => v.replace(/^[\^~=v\s]+/, "");
+  if (plain(declared) === plain(wanted)) return true;
+  const parse = (v) => plain(v).match(/^(\d+)\.(\d+)(?:\.(\d+|x|\*))?$/)?.slice(1);
+  const [have, need] = [parse(declared), parse(wanted)];
+  if (!have || !need || have[0] !== need[0] || have[0] === "0") return false;
+  if (have[1] !== need[1]) return Number(have[1]) > Number(need[1]);
+  // ^5.3.0 installs 5.3.9 too; a pinned 5.3.0 doesn't.
+  return /^[\^~]/.test(declared) || !/^\d+$/.test(have[2] ?? "") || Number(have[2]) >= Number(need[2]);
 }
 
 /** Installs the packages the project doesn't list yet, or lists at another version. Returns false when it didn't run. */
-export function installPackages(cwd, packages, { exact = false, skip = false } = {}) {
+export function installPackages(cwd, packages, { exact = false, dev = false, skip = false } = {}) {
   const deps = dependencies(cwd);
   const missing = packages.filter((p) => {
     const [name, version] = splitSpec(p);
@@ -98,7 +106,7 @@ export function installPackages(cwd, packages, { exact = false, skip = false } =
     return true;
   });
   if (!missing.length) return true;
-  const [cmd, args] = installCommand(packageManager(cwd), missing, exact);
+  const [cmd, args] = installCommand(packageManager(cwd), missing, { exact, dev });
   const line = `${cmd} ${args.join(" ")}`;
   if (skip || !readText(join(cwd, "package.json"))) {
     warn(`Install ${missing.length === 1 ? "this package" : "these packages"} yourself:\n    ${line}`);

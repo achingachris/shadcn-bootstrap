@@ -1,0 +1,13 @@
+// Popover: Bootstrap 6's partial works on Bootstrap 5's .popover, both as a native popover (see its
+// markup) and for the ones Bootstrap's JavaScript builds from data-bs-toggle="popover".
+@use "../../components/popover";
+
+.popover {
+  // Bootstrap 5 only applies the variable when compiled with $enable-shadows.
+  box-shadow: var(--bs-popover-box-shadow);
+}
+
+// Popper places these with a transform, which scaling the element would shift. They only fade.
+.bs-popover-auto {
+  scale: none;
+}

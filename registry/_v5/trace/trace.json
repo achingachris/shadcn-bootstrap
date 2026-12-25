@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "trace",
+  "title": "Trace",
+  "description": "A list of lines for the steps an agent takes: icon, title, optional description and status.",
+  "tier": 4,
+  "bootstrap": {
+    "classes": [
+      ".trace",
+      ".trace-line",
+      ".trace-line-running",
+      ".trace-line-error",
+      ".trace-line-pending",
+      ".trace-icon",
+      ".trace-title",
+      ".trace-description",
+      ".trace-collapsible",
+      ".trace-collapsible-trigger",
+      ".trace-collapsible-content",
+      ".collapse",
+      ".collapsible-icon"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "trace.css",
+      "type": "css"
+    },
+    {
+      "path": "trace.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/trace.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/Trace.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/TraceLine.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/TraceIcon.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/TraceTitle.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/TraceDescription.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/TraceCollapsible.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/TraceCollapsibleTrigger.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/TraceCollapsibleContent.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/utils.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/trace.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [
+    "collapsible"
+  ],
+  "cssVars": [
+    "--foreground",
+    "--muted-foreground",
+    "--destructive",
+    "--border",
+    "--ring",
+    "--radius"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "trace-line"
+    },
+    {
+      "name": "running",
+      "classes": "trace-line trace-line-running"
+    },
+    {
+      "name": "error",
+      "classes": "trace-line trace-line-error"
+    },
+    {
+      "name": "pending",
+      "classes": "trace-line trace-line-pending"
+    }
+  ]
+}

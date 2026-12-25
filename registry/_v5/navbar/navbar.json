@@ -1,0 +1,123 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "navbar",
+  "title": "Navbar",
+  "description": "A site header with a brand, ghost nav links and actions. Below a breakpoint the links move into a drawer.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".navbar",
+      ".navbar-expand",
+      ".navbar-expand-sm",
+      ".navbar-expand-md",
+      ".navbar-expand-lg",
+      ".navbar-expand-xl",
+      ".navbar-expand-xxl",
+      ".navbar-sticky",
+      ".navbar-floating",
+      ".container-fluid",
+      ".navbar-brand",
+      ".navbar-toggler",
+      ".navbar-toggler-icon",
+      ".btn",
+      ".btn-text",
+      ".btn-icon",
+      ".offcanvas",
+      ".offcanvas-start",
+      ".offcanvas-end",
+      ".offcanvas-header",
+      ".offcanvas-title",
+      ".offcanvas-body",
+      ".btn-close",
+      ".navbar-content",
+      ".navbar-collapse",
+      ".nav",
+      ".navbar-nav",
+      ".nav-item",
+      ".nav-link",
+      ".navbar-text",
+      ".navbar-actions"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "navbar.css",
+      "type": "css"
+    },
+    {
+      "path": "navbar.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/navbar.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Navbar.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/NavbarActions.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/NavbarBrand.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/NavbarContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/NavbarItem.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/NavbarLink.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/NavbarNav.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/NavbarToggle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/navbar.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "button",
+    "dialog",
+    "drawer",
+    "tabs"
+  ],
+  "cssVars": [
+    "--background",
+    "--foreground",
+    "--muted-foreground",
+    "--accent",
+    "--border",
+    "--ring",
+    "--radius"
+  ]
+}

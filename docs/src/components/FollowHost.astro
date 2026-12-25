@@ -1,0 +1,29 @@
+---
+// For <head> of the standalone preview pages (/view/<name>/). Framed by a docs page: follow its
+// color mode and direction, live. Opened on its own: use the saved color mode.
+---
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    let host = null;
+    try {
+      if (window.parent !== window) host = window.parent.document.documentElement;
+    } catch {}
+    const sync = () => {
+      for (const attr of ["data-bs-theme", "dir"]) {
+        const value = host.getAttribute(attr);
+        if (value) root.setAttribute(attr, value);
+        else root.removeAttribute(attr);
+      }
+    };
+    if (host) {
+      sync();
+      new MutationObserver(sync).observe(host, { attributes: true, attributeFilter: ["data-bs-theme", "dir"] });
+    } else {
+      try {
+        const mode = localStorage.getItem("sb-color-mode");
+        if (mode === "light" || mode === "dark") root.setAttribute("data-bs-theme", mode);
+      } catch {}
+    }
+  })();
+</script>

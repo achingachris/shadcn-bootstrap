@@ -1,0 +1,222 @@
+// Bridge for Bootstrap 5.3: maps shadcn tokens onto Bootstrap 5's root variables, so plain
+// Bootstrap 5 markup picks up the shadcn look before any component CSS is added.
+//
+// The Bootstrap 6 bridge comes first. It names the tokens once (--bs-primary-bg, --bs-fg-3,
+// --bs-radius-5…), and the partials both versions share read those names. Below it are the names only
+// Bootstrap 5 has, and the rules Bootstrap 5 compiles with fixed colors.
+//
+// Nothing here ends up in a cascade layer: Bootstrap 5 has none, and the build unwraps ours.
+@use "sass:list";
+@use "../bridge";
+@use "mixins" as *;
+
+// Bootstrap 5 sets its root variables again on [data-bs-theme], so the bridge has to follow.
+[data-bs-theme] {
+  // stylelint-disable-next-line scss/at-extend-no-missing-placeholder
+  @extend :root;
+}
+
+:root,
+:host,
+[data-sb-theme] {
+  --bs-font-sans-serif: var(--bs-body-font-family);
+  --bs-font-monospace: var(--bs-font-mono);
+
+  // Text and surfaces. Headings inherit, so they follow .text-white or .text-bg-* around them.
+  --bs-heading-color: inherit;
+  --bs-body-color: var(--foreground);
+  --bs-body-bg: var(--background);
+  --bs-emphasis-color: var(--foreground);
+  --bs-secondary-color: var(--bs-fg-3);
+  --bs-secondary-bg: var(--bs-bg-2);
+  --bs-tertiary-color: var(--bs-fg-4);
+  --bs-tertiary-bg: var(--bs-bg-1);
+  --bs-highlight-color: var(--foreground);
+  --bs-highlight-bg: var(--bs-warning-bg-muted);
+
+  // Radius: .rounded-1 to .rounded-5, plain .rounded is step 2.
+  --bs-border-radius-sm: var(--bs-radius-3);
+  --bs-border-radius: var(--bs-radius-5);
+  --bs-border-radius-lg: var(--bs-radius-6);
+  --bs-border-radius-xl: var(--bs-radius-7);
+  --bs-border-radius-xxl: var(--bs-radius-9);
+
+  // shadcn's shadow-md and shadow-lg
+  --bs-box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+  --bs-box-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+
+  // Validation
+  --bs-form-valid-color: var(--bs-success-fg);
+  --bs-form-valid-border-color: var(--success);
+  --bs-form-invalid-color: var(--destructive);
+  --bs-form-invalid-border-color: var(--destructive);
+
+  // light and dark stay light and dark in both modes, as in Bootstrap 5: `.bg-dark.text-white` and
+  // `.bg-warning.text-dark` have to stay readable.
+  --bs-light-bg: light-dark(var(--muted), var(--foreground));
+  --bs-light-contrast: light-dark(var(--foreground), var(--background));
+  --bs-light-fg: var(--bs-light-bg);
+  --bs-light-fg-emphasis: var(--bs-fg-2);
+  --bs-light-bg-subtle: var(--bs-bg-1);
+  --bs-light-border: var(--border);
+  --bs-light-focus-ring: var(--bs-primary-focus-ring);
+  --bs-dark-bg: light-dark(var(--foreground), var(--card));
+  --bs-dark-contrast: light-dark(var(--background), var(--foreground));
+  --bs-dark-fg: var(--bs-dark-bg);
+  --bs-dark-fg-emphasis: var(--foreground);
+  --bs-dark-bg-subtle: var(--bs-bg-3);
+  --bs-dark-border: var(--border);
+  --bs-dark-focus-ring: var(--bs-primary-focus-ring);
+
+  @each $theme in $themes {
+    --bs-#{$theme}: var(--bs-#{$theme}-bg);
+    --bs-#{$theme}-text-emphasis: var(--bs-#{$theme}-fg-emphasis);
+    --bs-#{$theme}-border-subtle: var(--bs-#{$theme}-border);
+  }
+}
+
+//
+// Color modes. light-dark() follows color-scheme, which Bootstrap 5 sets only for dark.
+//
+
+:root,
+[data-bs-theme="light"] {
+  color-scheme: light;
+}
+
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+}
+
+// A subtree in the other mode inherits the page's computed text color. :where() leaves every
+// class that sets a color in charge.
+:where([data-bs-theme]) {
+  color: var(--bs-body-color);
+}
+
+//
+// Elements Bootstrap 5 colors from an rgb triplet, or with a faded currentcolor
+//
+
+a {
+  color: alpha(var(--bs-link-color), var(--bs-link-opacity, 1));
+  text-underline-offset: var(--bs-link-underline-offset);
+}
+
+hr {
+  color: var(--bs-hr-border-color);
+  opacity: 1;
+}
+
+.vr {
+  background-color: var(--border);
+  opacity: 1;
+}
+
+mark,
+.mark {
+  border-radius: var(--bs-radius-2);
+}
+
+caption {
+  text-align: start;
+}
+
+.icon-link {
+  font-weight: 500;
+  text-decoration-line: none;
+  text-decoration-color: currentcolor;
+
+  &:hover {
+    text-decoration-line: underline;
+  }
+}
+
+//
+// Color utilities. Bootstrap 5 marks them !important, so the overrides have to be too. The opacity
+// modifiers (.bg-opacity-50, .text-opacity-75, .link-opacity-25-hover…) keep working.
+//
+
+@mixin link-color($color) {
+  color: alpha($color, var(--bs-link-opacity, 1)) !important;
+  text-decoration-color: alpha($color, var(--bs-link-underline-opacity, 1)) !important;
+}
+
+@each $theme in $themes {
+  $fg: var(--bs-#{$theme}-fg);
+  $bg: var(--bs-#{$theme}-bg);
+
+  // secondary and light are fills too pale to draw a line with.
+  $line: if(sass(list.index("secondary" "light", $theme)): var(--border); else: $bg);
+
+  .text-#{$theme} {
+    color: alpha($fg, var(--bs-text-opacity)) !important;
+  }
+
+  .bg-#{$theme} {
+    background-color: alpha($bg, var(--bs-bg-opacity)) !important;
+  }
+
+  .text-bg-#{$theme} {
+    color: var(--bs-#{$theme}-contrast) !important;
+    background-color: alpha($bg, var(--bs-bg-opacity, 1)) !important;
+  }
+
+  .border-#{$theme} {
+    border-color: alpha($line, var(--bs-border-opacity)) !important;
+  }
+
+  .link-#{$theme} {
+    @include link-color($fg);
+
+    &:hover,
+    &:focus {
+      @include link-color(color-mix(in oklab, #{$fg} 80%, transparent));
+    }
+  }
+
+  .link-underline-#{$theme} {
+    text-decoration-color: alpha($fg, var(--bs-link-underline-opacity)) !important;
+  }
+
+  .focus-ring-#{$theme} {
+    --bs-focus-ring-color: var(--bs-#{$theme}-focus-ring);
+  }
+}
+
+// `.bg-primary.text-white` means "readable on primary". shadcn's primary is near white in dark mode
+// and its secondary is pale in light mode, so the text takes the fill's own contrast color.
+@each $theme in "primary", "secondary", "success", "danger", "warning", "info" {
+  .bg-#{$theme}:is(.text-white, .text-light, .text-dark):not([class*="bg-opacity-"]) {
+    color: var(--bs-#{$theme}-contrast) !important;
+  }
+}
+
+.text-body {
+  color: alpha(var(--bs-body-color), var(--bs-text-opacity)) !important;
+}
+
+.bg-body {
+  background-color: alpha(var(--bs-body-bg), var(--bs-bg-opacity)) !important;
+}
+
+.bg-body-secondary {
+  background-color: alpha(var(--bs-secondary-bg), var(--bs-bg-opacity)) !important;
+}
+
+.bg-body-tertiary {
+  background-color: alpha(var(--bs-tertiary-bg), var(--bs-bg-opacity)) !important;
+}
+
+.link-body-emphasis {
+  @include link-color(var(--bs-emphasis-color));
+
+  &:hover,
+  &:focus {
+    @include link-color(color-mix(in oklab, var(--bs-emphasis-color) 75%, transparent));
+  }
+}
+
+.link-underline {
+  text-decoration-color: alpha(var(--bs-link-color), var(--bs-link-underline-opacity, 1)) !important;
+}

@@ -1,0 +1,9 @@
+// Trace: the Bootstrap 6 partial, plus the animation of a running title, which Bootstrap 5
+// doesn't have.
+@use "../../components/trace";
+
+@keyframes placeholder-pulse {
+  50% {
+    opacity: var(--bs-placeholder-opacity-min);
+  }
+}

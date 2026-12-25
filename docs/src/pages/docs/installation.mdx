@@ -7,18 +7,8 @@ import Example from "../../components/Example.astro";
 import Terminal from "../../components/Terminal.astro";
 import { bootstrap, shadcnBootstrapCdn, VERSION, CLI_VERSION } from "../../lib/build-info";
 import { addOutput } from "../../lib/cli-output";
-import { installOutput } from "../../lib/framework-snippets";
+import { htmlInit, installOutput } from "../../lib/framework-snippets";
 import BootstrapRef from "../../components/BootstrapRef.astro";
-
-export const snippet1 = `✔ Detected: Plain HTML
-? Base color: zinc
-✔ Created css/tokens.css
-✔ Created css/bridge.css
-✔ Created css/components/index.css
-✔ Wrote components.json
-✔ Updated index.html
-
-Next: npx shadcn-bootstrap add button card`;
 
 > The current release is **{VERSION}**, on [npm](https://www.npmjs.com/package/shadcn-bootstrap) and [jsDelivr](https://www.jsdelivr.com/package/npm/shadcn-bootstrap). Bootstrap 6 is still in alpha and so is this port, so pin exact versions.
 
@@ -26,7 +16,7 @@ Using a framework? Follow its guide instead: [React](/docs/frameworks/react/), [
 
 ## Requirements
 
-- Bootstrap **6** (currently `{bootstrap.version}`). Bootstrap 5 isn't supported.
+- Bootstrap **6** (currently `{bootstrap.version}`). On Bootstrap 5.3? Follow [Bootstrap 5.3](/docs/bootstrap-5/) instead.
 - Browsers: the same floor as Bootstrap 6 Alpha 2. Chrome and Edge 138+, Firefox 147+, Safari 26+. See [Browser support](#browser-support).
 
 ## Browser support
@@ -111,7 +101,7 @@ The CLI copies files into your project instead of linking a bundle, so you can e
 
 <Terminal
   command="npx shadcn-bootstrap init"
-  output={snippet1}
+  output={htmlInit}
   planned
 />
 

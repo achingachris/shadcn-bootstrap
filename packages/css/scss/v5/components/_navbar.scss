@@ -1,0 +1,241 @@
+// Navbar: a site header in the style of shadcn's blocks, on Bootstrap 5's .navbar: brand, ghost nav
+// links and actions in a row, 3.5rem tall with a bottom border. Below the breakpoint of
+// .navbar-expand-{sm,md,lg,xl,xxl} the links move into an offcanvas.
+//
+//   nav.navbar.navbar-expand-md (+ .navbar-sticky, .navbar-floating)   Navbar expand="md" (sticky)
+//     .container-fluid                                                 built into Navbar
+//       button.btn.btn-text.btn-icon.navbar-toggler                    NavbarToggle
+//         [data-bs-toggle="offcanvas"][data-bs-target="#id"]
+//       a.navbar-brand                                                 NavbarBrand
+//       .offcanvas.offcanvas-start.navbar-content#id[tabindex="-1"]    NavbarContent (side="left")
+//         .offcanvas-header > h2.offcanvas-title + button.btn-close    heading="Menu" (default)
+//         .offcanvas-body                                              its children
+//           ul.nav.navbar-nav > li.nav-item > a.nav-link(.active)      NavbarNav > NavbarItem > NavbarLink
+//       .navbar-actions                                                NavbarActions (search, avatar …)
+//
+// Bootstrap 5's own markup works too: .collapse.navbar-collapse, .navbar-toggler-icon, .navbar-text,
+// .fixed-top, and a colored bar (.bg-primary, with or without data-bs-theme="dark").
+@use "../mixins" as *;
+
+// lucide `menu`
+$menu-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M4 12h16'/%3e%3cpath d='M4 18h16'/%3e%3cpath d='M4 6h16'/%3e%3c/svg%3e");
+
+// The panel, while it is one. Once the navbar expands, Bootstrap lays the closed one out inline.
+$open-panel: ".navbar .offcanvas:is(.showing, .show, .hiding)";
+
+.navbar-dark {
+  color-scheme: dark;
+}
+
+// The second selector undoes Bootstrap's white text: tokens follow data-bs-theme.
+// An open panel has the page's background, so on a colored bar it takes the page's text colors back.
+.navbar,
+.navbar:is(.navbar-dark, [data-bs-theme="dark"]),
+#{$open-panel} {
+  --bs-navbar-color: var(--muted-foreground);
+  --bs-navbar-hover-color: var(--foreground);
+  --bs-navbar-active-color: var(--foreground);
+  --bs-navbar-disabled-color: var(--muted-foreground);
+  --bs-navbar-brand-color: var(--foreground);
+  --bs-navbar-brand-hover-color: var(--foreground);
+  --bs-navbar-toggler-border-color: transparent;
+  --sb-navbar-hover-bg: light-dark(var(--accent), color-mix(in oklch, var(--accent) 50%, transparent));
+}
+
+.navbar {
+  --bs-navbar-padding-y: 0.625rem;
+  --bs-navbar-brand-padding-y: 0;
+  --bs-navbar-brand-margin-end: 0.5rem;
+  --bs-navbar-brand-font-size: 1rem;
+  --bs-navbar-nav-link-padding-x: 0.75rem;
+  --bs-navbar-toggler-border-radius: var(--bs-border-radius);
+  --sb-navbar-bg: var(--background);
+
+  min-height: 3.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--bs-navbar-active-color);
+  background-color: var(--sb-navbar-bg);
+  border-block-end: 1px solid var(--border);
+
+  // One row in both states: the links are in the panel, not below the bar.
+  > :has(> .navbar-content, > .navbar-actions) {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    justify-content: flex-start;
+    min-width: 0;
+  }
+
+  &:is(.fixed-bottom, .sticky-bottom) {
+    border-block: 1px solid var(--border);
+    border-block-end: 0;
+  }
+}
+
+@each $theme in $themes {
+  .navbar:is(.bg-#{$theme}, .text-bg-#{$theme}) {
+    --bs-navbar-color: #{alpha(var(--bs-#{$theme}-contrast), 0.75)};
+    --bs-navbar-hover-color: var(--bs-#{$theme}-contrast);
+    --bs-navbar-active-color: var(--bs-#{$theme}-contrast);
+    --bs-navbar-disabled-color: var(--bs-#{$theme}-contrast);
+    --bs-navbar-brand-color: var(--bs-#{$theme}-contrast);
+    --bs-navbar-brand-hover-color: var(--bs-#{$theme}-contrast);
+    --sb-navbar-hover-bg: #{alpha(var(--bs-#{$theme}-contrast), 0.15)};
+  }
+}
+
+// Inset from the page edges: a full border, a radius and a shadow, stuck to the top.
+.navbar-floating {
+  position: sticky;
+  inset-block-start: 0.75rem;
+  z-index: 1020;
+  margin: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 8%), 0 4px 6px -4px rgb(0 0 0 / 8%);
+}
+
+// shadcn's sticky header: translucent, with a blur where supported. The blur sits on a ::before,
+// because a backdrop-filter on the navbar itself would trap the fixed panel inside it.
+.navbar-sticky {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1020;
+  background-color: color-mix(in oklch, var(--sb-navbar-bg) 95%, transparent);
+
+  @supports (backdrop-filter: blur(0)) {
+    background-color: transparent;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background-color: color-mix(in oklch, var(--sb-navbar-bg) 60%, transparent);
+      backdrop-filter: blur(8px);
+    }
+  }
+}
+
+.navbar-brand {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  align-items: center;
+  margin-inline: 0 var(--bs-navbar-brand-margin-end);
+  font-weight: 600;
+  line-height: 1.5rem;
+  border-radius: var(--bs-radius-3);
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  > svg {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+.navbar-text {
+  padding-block: 0;
+}
+
+// A ghost icon button.
+.navbar-toggler {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  color: var(--bs-navbar-active-color);
+
+  &:hover {
+    color: var(--bs-navbar-hover-color);
+    background-color: var(--sb-navbar-hover-bg);
+  }
+
+  &:focus {
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.navbar-toggler-icon {
+  width: 1rem;
+  height: 1rem;
+  background-color: currentcolor;
+  background-image: none;
+  mask: #{$menu-icon} center / contain no-repeat;
+}
+
+// shadcn's ghost size="sm" buttons as links: muted, the current page in the foreground color.
+.navbar .navbar-nav {
+  --bs-nav-gap: 0.25rem;
+  --bs-nav-link-gap: 0.375rem;
+  --bs-nav-link-padding-x: 0.75rem;
+  --bs-nav-link-padding-y: 0;
+  --bs-nav-link-font-size: 0.875rem;
+  --bs-nav-link-font-weight: 500;
+  --bs-nav-link-color: var(--bs-navbar-color);
+  --bs-nav-link-hover-color: var(--bs-navbar-hover-color);
+  --bs-nav-link-hover-bg: var(--sb-navbar-hover-bg);
+
+  gap: var(--bs-nav-gap);
+
+  .nav-link {
+    height: 2rem;
+
+    &.active:hover {
+      background-color: var(--sb-navbar-hover-bg);
+    }
+
+    svg {
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+}
+
+.navbar-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+//
+// The panel
+//
+
+.navbar .offcanvas-body {
+  gap: 1rem;
+  align-items: center;
+}
+
+#{$open-panel} {
+  .offcanvas-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 1rem 1rem;
+  }
+
+  .navbar-nav {
+    flex-grow: 0;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .nav-link {
+    height: 2.25rem;
+  }
+}

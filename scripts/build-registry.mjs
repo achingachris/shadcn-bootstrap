@@ -2,11 +2,14 @@
 // and writes dist/registry/ (index, manifests, CSS, examples, sha256 per file).
 // Blocks (page layouts built from the components) live in registry/blocks/<name>/ and are
 // validated and copied to dist/registry/blocks/<name>/ the same way.
+// The Bootstrap 5.3 versions of the components live in registry/_v5/<name>/ and go to
+// dist/registry/v5/, a registry of its own with the same shape.
 import { readFile, readdir, rm, access } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
-import { root, scssDir, dist, compileScss, write, banner, pkg, hoistCharset } from "./lib.mjs";
+import postcss from "postcss";
+import { root, scssDir, dist, compileScss, compileV5Bridge, compileV5Component, write, banner, bannerV5, pkg, hoistCharset } from "./lib.mjs";
 
 const registryDir = join(root, "registry");
 const out = join(dist, "registry");
@@ -28,30 +31,53 @@ const catalog = await readJson(join(registryDir, "catalog.json"));
 if (!validateCatalog(catalog)) fail(`catalog.json: ${ajv.errorsText(validateCatalog.errors)}`);
 const catalogByName = new Map(catalog.components.map((c) => [c.name, c]));
 
-// Folders starting with "_" hold shared files (e.g. _lib/utils.ts), not components; blocks/ holds blocks.
-const dirs = (await readdir(registryDir, { withFileTypes: true }))
-  .filter((d) => d.isDirectory() && !d.name.startsWith("_") && d.name !== "blocks")
-  .map((d) => d.name)
-  .sort();
-const manifests = [];
-for (const name of dirs) {
-  const file = join(registryDir, name, `${name}.json`);
-  if (!(await exists(file))) { fail(`${name}/: missing ${name}.json`); continue; }
-  const m = await readJson(file);
-  if (!validateManifest(m)) { fail(`${name}/${name}.json: ${ajv.errorsText(validateManifest.errors)}`); continue; }
-  if (m.name !== name) fail(`${name}/${name}.json: name "${m.name}" doesn't match its folder`);
-  const entry = catalogByName.get(name);
-  if (!entry) fail(`${name}: not in catalog.json`);
-  else if (entry.status !== "built") fail(`${name}: has a manifest but catalog.json status is "${entry.status}"`);
-  for (const f of m.files) {
-    const src = f.type === "css" ? join(scssDir, "components", `_${name}.scss`) : join(registryDir, name, f.path);
-    if (!(await exists(src))) fail(`${name}: file "${f.path}" has no source (${src.replace(root + "/", "")})`);
+// Where a component's sources are, for Bootstrap 6 and for 5.3. A v5 file marked `shared` is the
+// Bootstrap 6 file, used as it is.
+const sources = {
+  6: { dir: registryDir, scss: join(scssDir, "components") },
+  5: { dir: join(registryDir, "_v5"), scss: join(scssDir, "v5/components") },
+};
+const sourceOf = (major, name, f) => {
+  const { dir, scss } = sources[f.shared ? 6 : major];
+  return f.type === "css" ? join(scss, `_${name}.scss`) : join(dir, name, f.path);
+};
+
+/** Reads and validates every manifest in a folder of components. */
+async function readManifests(major) {
+  const { dir } = sources[major];
+  const where = major === 5 ? "_v5/" : "";
+  // Folders starting with "_" hold shared files (e.g. _lib/utils.ts), not components; blocks/ holds blocks.
+  const names = (await readdir(dir, { withFileTypes: true }))
+    .filter((d) => d.isDirectory() && !d.name.startsWith("_") && d.name !== "blocks")
+    .map((d) => d.name)
+    .sort();
+  const list = [];
+  for (const name of names) {
+    const file = join(dir, name, `${name}.json`);
+    if (!(await exists(file))) { fail(`${where}${name}/: missing ${name}.json`); continue; }
+    const m = await readJson(file);
+    if (!validateManifest(m)) { fail(`${where}${name}/${name}.json: ${ajv.errorsText(validateManifest.errors)}`); continue; }
+    if (m.name !== name) fail(`${where}${name}/${name}.json: name "${m.name}" doesn't match its folder`);
+    const entry = catalogByName.get(name);
+    if (!entry) fail(`${where}${name}: not in catalog.json`);
+    else if (entry.status !== "built") fail(`${where}${name}: has a manifest but catalog.json status is "${entry.status}"`);
+    for (const f of m.files) {
+      if (f.shared && major === 6) fail(`${name}: file "${f.path}" is marked "shared", which only registry/_v5 manifests use`);
+      const src = sourceOf(major, name, f);
+      if (!(await exists(src))) fail(`${where}${name}: file "${f.path}" has no source (${src.replace(root + "/", "")})`);
+    }
+    list.push(m);
   }
-  manifests.push(m);
+  for (const m of list) {
+    for (const dep of m.registryDependencies) {
+      if (names.includes(dep)) continue;
+      fail(`${where}${m.name}: ${major === 5 && dirs.includes(dep) ? `registryDependency "${dep}" has no Bootstrap 5 version (registry/_v5/${dep}/)` : `unknown registryDependency "${dep}"`}`);
+    }
+  }
+  return { names, list };
 }
-for (const m of manifests) {
-  for (const dep of m.registryDependencies) if (!dirs.includes(dep)) fail(`${m.name}: unknown registryDependency "${dep}"`);
-}
+
+const { names: dirs, list: manifests } = await readManifests(6);
 for (const c of catalog.components) {
   if (c.status === "built" && !dirs.includes(c.name)) fail(`catalog.json: "${c.name}" is marked built but has no registry folder`);
 }
@@ -83,37 +109,49 @@ for (const b of catalog.blocks ?? []) {
   if (built.length && !blockDirs.includes(b.name)) fail(`catalog.json: block "${b.name}" is marked built for ${built.join(", ")} but has no folder`);
 }
 
+/** A component's file as it ships: compiled CSS, or the source as it is. */
+async function render(major, m, f) {
+  if (f.type !== "css") return readFile(sourceOf(major, m.name, f), "utf8");
+  const css = major === 5
+    ? bannerV5 + compileV5Component(m.name, { shared: f.shared })
+    : banner + compileScss(`@use "layers";\n@use "components/${m.name}";`).css;
+  return hoistCharset(css + "\n");
+}
+
+const v5 = await checkV5();
+
 if (errors.length) {
   console.error(`✗ Registry validation failed:\n  - ${errors.join("\n  - ")}`);
   process.exit(1);
 }
 
-await rm(out, { recursive: true, force: true });
-const index = [];
-for (const m of manifests) {
-  const files = [];
-  for (const f of m.files) {
-    let contents;
-    if (f.type === "css") {
-      contents = hoistCharset(banner + compileScss(`@use "layers";\n@use "components/${m.name}";`).css + "\n");
-    } else {
-      contents = await readFile(join(registryDir, m.name, f.path), "utf8");
+/** Writes the components' files and manifests into `to`, and returns their index entries. */
+async function writeComponents(list, to, contentsOf) {
+  const entries = [];
+  for (const m of list) {
+    const files = [];
+    for (const { shared, ...f } of m.files) {
+      const contents = await contentsOf(m, { shared, ...f });
+      await write(join(to, m.name, f.path), contents);
+      files.push({ ...f, sha256: sha256(contents) });
     }
-    await write(join(out, m.name, f.path), contents);
-    files.push({ ...f, sha256: sha256(contents) });
+    const manifest = { ...m, files };
+    delete manifest.$schema;
+    await write(join(to, m.name, `${m.name}.json`), JSON.stringify(manifest, null, 2) + "\n");
+    entries.push({
+      name: m.name,
+      title: m.title,
+      description: m.description,
+      tier: m.tier,
+      frameworks: [...new Set(m.files.map((f) => f.type).filter((t) => ["react", "vue", "angular"].includes(t)))],
+      registryDependencies: m.registryDependencies,
+    });
   }
-  const manifest = { ...m, files };
-  delete manifest.$schema;
-  await write(join(out, m.name, `${m.name}.json`), JSON.stringify(manifest, null, 2) + "\n");
-  index.push({
-    name: m.name,
-    title: m.title,
-    description: m.description,
-    tier: m.tier,
-    frameworks: [...new Set(m.files.map((f) => f.type).filter((t) => ["react", "vue", "angular"].includes(t)))],
-    registryDependencies: m.registryDependencies,
-  });
+  return entries;
 }
+
+await rm(out, { recursive: true, force: true });
+const index = await writeComponents(manifests, out, (m, f) => render(6, m, f));
 
 const blockIndex = [];
 for (const b of blocks) {
@@ -138,47 +176,147 @@ for (const b of blocks) {
   });
 }
 
-// What `init` copies: tokens (one file per base color; zinc is tokens.css) and the bridge, from
-// dist/css (build-css runs first). Plus Bootstrap's CDN files with SRI, for plain HTML projects.
-const cssDir = join(dist, "css");
-const stripMap = (css) => css.replace(/\n?\/\*# sourceMappingURL=[^*]+\*\/\s*$/, "\n");
-const styles = { bridge: "styles/bridge.css", themes: {} };
-await write(join(out, styles.bridge), stripMap(await readFile(join(cssDir, "bridge.css"), "utf8")));
-for (const file of (await readdir(join(cssDir, "themes"))).filter((f) => /^[a-z]+\.css$/.test(f)).sort()) {
-  const base = file.replace(/\.css$/, "");
-  styles.themes[base] = `styles/themes/${file}`;
-  await write(join(out, styles.themes[base]), stripMap(await readFile(join(cssDir, "themes", file), "utf8")));
-}
-const bootstrapDir = join(root, "node_modules/bootstrap");
-const bootstrapVersion = (await readJson(join(bootstrapDir, "package.json"))).version;
-const sri = async (f) => `sha384-${createHash("sha384").update(await readFile(join(bootstrapDir, f))).digest("base64")}`;
-const bsCdn = (f) => `https://cdn.jsdelivr.net/npm/bootstrap@${bootstrapVersion}/${f}`;
-const bootstrapInfo = {
-  version: bootstrapVersion,
-  css: { href: bsCdn("dist/css/bootstrap.min.css"), integrity: await sri("dist/css/bootstrap.min.css") },
-  js: { src: bsCdn("dist/js/bootstrap.bundle.min.js"), integrity: await sri("dist/js/bootstrap.bundle.min.js") },
-};
-
 // Shared helpers the React and Vue components import from "@/lib/utils".
 const libSource = await readFile(join(registryDir, "_lib/utils.ts"), "utf8");
-await write(join(out, "lib/utils.ts"), libSource);
+const cssDir = join(dist, "css");
+const stripMap = (css) => css.replace(/\n?\/\*# sourceMappingURL=[^*]+\*\/\s*$/, "\n");
 
-await write(
-  join(out, "registry.json"),
-  JSON.stringify(
-    {
-      name: "shadcn-bootstrap",
-      version: pkg.version,
-      bootstrap: bootstrapInfo,
-      styles,
-      lib: [{ path: "lib/utils.ts", sha256: sha256(libSource), frameworks: ["react", "vue"] }],
-      components: index,
-      blocks: blockIndex,
-    },
-    null,
-    2,
-  ) + "\n",
-);
+/** Bootstrap's version and its CDN files with SRI, for plain HTML projects. */
+async function bootstrapInfo(pkgName) {
+  const dir = join(root, "node_modules", pkgName);
+  const { version } = await readJson(join(dir, "package.json"));
+  const cdn = (f) => `https://cdn.jsdelivr.net/npm/bootstrap@${version}/${f}`;
+  const sri = async (f) => `sha384-${createHash("sha384").update(await readFile(join(dir, f))).digest("base64")}`;
+  const [css, js] = ["dist/css/bootstrap.min.css", "dist/js/bootstrap.bundle.min.js"];
+  return { version, css: { href: cdn(css), integrity: await sri(css) }, js: { src: cdn(js), integrity: await sri(js) } };
+}
+
+/**
+ * Writes registry.json and what `init` copies: the tokens (one file per base color; zinc is
+ * tokens.css) and the bridge, from dist/css (build-css runs first), and lib/utils.ts.
+ */
+async function writeRegistry(to, { bootstrap, bridge, header, ...contents }) {
+  const styles = { bridge: "styles/bridge.css", themes: {} };
+  await write(join(to, styles.bridge), bridge);
+  for (const file of (await readdir(join(cssDir, "themes"))).filter((f) => /^[a-z]+\.css$/.test(f)).sort()) {
+    const base = file.replace(/\.css$/, "");
+    styles.themes[base] = `styles/themes/${file}`;
+    await write(join(to, styles.themes[base]), stripMap(await readFile(join(cssDir, "themes", file), "utf8")).replace(banner, header));
+  }
+  await write(join(to, "lib/utils.ts"), libSource);
+  const registry = {
+    name: "shadcn-bootstrap",
+    version: pkg.version,
+    bootstrap: await bootstrapInfo(bootstrap),
+    styles,
+    lib: [{ path: "lib/utils.ts", sha256: sha256(libSource), frameworks: ["react", "vue"] }],
+    ...contents,
+  };
+  await write(join(to, "registry.json"), JSON.stringify(registry, null, 2) + "\n");
+}
+
+await writeRegistry(out, {
+  bootstrap: "bootstrap",
+  bridge: stripMap(await readFile(join(cssDir, "bridge.css"), "utf8")),
+  header: banner,
+  components: index,
+  blocks: blockIndex,
+});
+const outV5 = join(out, "v5");
+await writeRegistry(outV5, {
+  bootstrap: "bootstrap5",
+  bridge: hoistCharset(`${bannerV5}${v5.bridge}\n`),
+  header: bannerV5,
+  components: await writeComponents(v5.manifests, outV5, (m, f) => v5.contents.get(`${m.name}/${f.path}`)),
+  blocks: [],
+  unsupported: v5.unsupported,
+});
 await write(join(out, "catalog.json"), JSON.stringify(catalog, null, 2) + "\n");
 await write(join(out, "schema.json"), JSON.stringify(schema, null, 2) + "\n");
 console.log(`✓ dist/registry: ${index.length} components (catalog: ${catalog.components.length}), ${blockIndex.length} blocks (catalog: ${catalog.blocks?.length ?? 0})`);
+console.log(`✓ dist/registry/v5: ${v5.manifests.length} components, ${Object.keys(v5.unsupported).length} for Bootstrap 6 only`);
+
+/**
+ * Validates registry/_v5 and renders its files, so a mistake is reported before anything is
+ * written. A class that only Bootstrap 6 defines does nothing in a Bootstrap 5 project, so
+ * markup that uses one fails.
+ */
+async function checkV5() {
+  const { names, list } = await readManifests(5);
+  const contents = new Map();
+  const styled = [compileV5Bridge()];
+  for (const m of list) {
+    const listed = new Set(m.files.map((f) => f.path));
+    const onDisk = (await readdir(join(sources[5].dir, m.name), { recursive: true, withFileTypes: true }))
+      .filter((e) => e.isFile())
+      .map((e) => join(e.parentPath, e.name).slice(join(sources[5].dir, m.name).length + 1).split("\\").join("/"));
+    for (const path of onDisk) {
+      if (path === `${m.name}.json`) continue;
+      if (!listed.has(path)) fail(`_v5/${m.name}: ${path} isn't listed in ${m.name}.json`);
+      else if (m.files.find((f) => f.path === path).shared) fail(`_v5/${m.name}: "${path}" is marked "shared" but has its own copy in registry/_v5/${m.name}/`);
+    }
+    for (const f of m.files) {
+      if (!(await exists(sourceOf(5, m.name, f)))) continue; // reported by readManifests
+      try {
+        const text = await render(5, m, f);
+        contents.set(`${m.name}/${f.path}`, text);
+        if (f.type === "css") styled.push(text);
+      } catch (err) {
+        fail(`_v5/${m.name}: ${f.path} doesn't compile: ${err.message}`);
+      }
+    }
+  }
+
+  const bootstrapCss = (pkgName) => readFile(join(root, "node_modules", pkgName, "dist/css/bootstrap.css"), "utf8");
+  const works = classesIn([await bootstrapCss("bootstrap5"), ...styled]);
+  const onlyV6 = new Set([...classesIn([await bootstrapCss("bootstrap")])].filter((c) => !works.has(c)));
+  for (const m of list) {
+    const markup = m.files.filter((f) => f.type !== "css").map((f) => [f.path, classNames(contents.get(`${m.name}/${f.path}`) ?? "")]);
+    markup.push([`${m.name}.json variants`, (m.variants ?? []).flatMap((v) => v.classes.split(/\s+/))]);
+    for (const [where, classes] of markup) {
+      const bad = [...new Set(classes)].filter((c) => onlyV6.has(c));
+      if (bad.length) {
+        fail(`_v5/${m.name}: ${where} uses ${bad.map((c) => `.${c}`).join(", ")}, which only Bootstrap 6 defines. Use Bootstrap 5's class, or style ${bad.length === 1 ? "it" : "them"} in packages/css/scss/v5/components/`);
+      }
+    }
+  }
+
+  const hints = await readJson(join(sources[5].dir, "unsupported.json"));
+  for (const name of Object.keys(hints)) {
+    if (names.includes(name)) fail(`_v5/unsupported.json: "${name}" has a Bootstrap 5 version, so remove its hint`);
+    else if (!dirs.includes(name)) fail(`_v5/unsupported.json: "${name}" isn't a component`);
+  }
+  const unsupported = Object.fromEntries(dirs.filter((n) => !names.includes(n)).map((n) => [n, hints[n] ?? "It has no Bootstrap 5 version yet."]));
+  return { manifests: list, contents, bridge: styled[0], unsupported };
+}
+
+/** Every class name in the selectors of some stylesheets. */
+function classesIn(sheets) {
+  const found = new Set();
+  for (const css of sheets) {
+    postcss.parse(css).walkRules((rule) => {
+      for (const [, name] of rule.selector.matchAll(/\.((?:\\.|[\w-])+)/g)) found.add(name.replace(/\\(.)/g, "$1"));
+    });
+  }
+  return found;
+}
+
+/**
+ * The class names a source writes out. In class="…", :class="…", className="…", cn("…") and
+ * Angular's `class: "…"` that is every word. In any other JavaScript string (variant maps,
+ * conditionals) only words with a "-" or ":" are taken, since "menu" may be a role. Other
+ * attributes and data-* values, which often share a class's name, are skipped.
+ */
+function classNames(source) {
+  const code = source.replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "");
+  const found = [];
+  for (const m of code.matchAll(/"([^"]*)"|'([^'\n]*)'|`([^`"'\n]*)`/g)) {
+    const before = code.slice(Math.max(0, m.index - 60), m.index);
+    const attribute = before.match(/([\w:.\][-]+)=\{?$/)?.[1] ?? before.match(/([\w-]+)["']?:\s*$/)?.[1];
+    const isClass = /^:?(class|className)$/.test(attribute) || /\bcn\(\s*$/.test(before);
+    if (!isClass && (/=\{?$/.test(before) || /^(data|aria|role|id|selector)\b/.test(attribute))) continue;
+    const words = (m[1] ?? m[2] ?? m[3]).split(/\s+/).map((w) => w.replace(/^\W+|\W+$/g, ""));
+    found.push(...words.filter((w) => w && (isClass || /[-:]/.test(w))));
+  }
+  return found;
+}

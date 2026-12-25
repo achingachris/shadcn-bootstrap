@@ -2,7 +2,7 @@
 // sources for the project's framework plus its CSS, @imports the CSS from
 // <styles>/components/index.css, and records a hash per file in components.json.
 import { join } from "node:path";
-import { FRAMEWORKS, blockDirs, readConfig, writeConfig } from "../project.js";
+import { FRAMEWORKS, blockDirs, bootstrapMajor, readConfig, writeConfig } from "../project.js";
 import { addCssImport, installPackages, report, rewriteImports } from "../files.js";
 import { openRegistry } from "../registry.js";
 import { CliError, dim, info, joinPath, ok, readText, registryName, registryPath, sha256, warn, writeText } from "../util.js";
@@ -98,13 +98,30 @@ function conflictLine(dest, s) {
   return `${dest} already exists and wasn't written by shadcn-bootstrap`;
 }
 
+/**
+ * In a Bootstrap 5 project, stops at names that only exist for Bootstrap 6. Blocks aren't in the
+ * Bootstrap 5 registry at all, so a name it doesn't know is looked up in the Bootstrap 6 one.
+ */
+async function refuseBootstrap6Only(registry, names) {
+  const absent = names.filter((n) => !registry.component(n) && !registry.block(n));
+  if (!absent.length) return;
+  const latest = await openRegistry(registry.url);
+  const lines = absent.flatMap((n) => {
+    if (registry.unsupported(n)) return `  ${n}: ${registry.unsupported(n)}`;
+    return latest.block(n) ? `  ${n}: blocks are built with Bootstrap 6 markup.` : [];
+  });
+  if (!lines.length) return;
+  throw new CliError(`Bootstrap 6 only, and this project uses Bootstrap 5:\n${lines.join("\n")}\n  Nothing was changed.`);
+}
+
 export async function add(cwd, names, flags) {
   if (!names.length) throw new CliError(`Name at least one component or block: "npx shadcn-bootstrap add button card".`);
   const config = readConfig(cwd);
-  const registry = await openRegistry(flags.registry ?? config.registry);
+  const registry = await openRegistry(flags.registry ?? config.registry, bootstrapMajor(config));
   const source = FRAMEWORKS[config.framework].source;
   const label = FRAMEWORKS[config.framework].label;
 
+  if (registry.major === 5) await refuseBootstrap6Only(registry, names);
   const unknown = names.filter((n) => !registry.component(n) && !registry.block(n));
   if (unknown.length) {
     const all = [...registry.index.components, ...(registry.index.blocks ?? [])].map((c) => c.name);
@@ -129,6 +146,7 @@ export async function add(cwd, names, flags) {
     if (visiting.has(n)) throw new CliError(`The registry has a dependency loop at ${n}.`);
     const block = registry.block(n);
     const entry = block ?? registry.component(n);
+    if (!entry && registry.unsupported(n)) throw new CliError(`${from} depends on ${n}, which is Bootstrap 6 only. ${registry.unsupported(n)}\n  Nothing was changed.`);
     if (!entry) throw new CliError(`${from} depends on ${n}, which isn't in the registry.`);
     visiting.add(n);
     // A block's HTML page links the whole bundle from the CDN, so it needs no component files.

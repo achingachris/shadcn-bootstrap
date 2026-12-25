@@ -1,0 +1,12 @@
+// Progress: shadcn's thin bar on Bootstrap 5's .progress, which has the tokens Bootstrap 6 does.
+@use "../../components/progress";
+
+.progress,
+.progress-stacked {
+  --bs-progress-border-radius: var(--bs-border-radius-pill);
+
+  // Bootstrap 5 documents bars with a label inside, which needs its own height.
+  &:has(.progress-bar:not(:empty)) {
+    --bs-progress-height: 1rem;
+  }
+}

@@ -19,10 +19,8 @@ function findRoot(): string {
 
 export const ROOT = findRoot();
 const scssDir = join(ROOT, "packages/css/scss");
-const bootstrapDir = join(ROOT, "node_modules/bootstrap");
 
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
-const bootstrapPkg = JSON.parse(readFileSync(join(bootstrapDir, "package.json"), "utf8"));
 
 /**
  * The published version. release-please bumps package.json on each release, so every
@@ -31,6 +29,8 @@ const bootstrapPkg = JSON.parse(readFileSync(join(bootstrapDir, "package.json"),
 export const VERSION: string = pkg.version;
 /** The release the CLI ships in. */
 export const CLI_VERSION = "0.0.8";
+/** The release Bootstrap 5.3 support ships in. */
+export const V5_VERSION = "0.0.9";
 
 const versionParts = (v: string) => v.split("-")[0].split(".").map(Number);
 function atLeast(version: string, min: string): boolean {
@@ -45,25 +45,37 @@ function atLeast(version: string, min: string): boolean {
  * "planned" badge; from CLI_VERSION on, the badge goes away with no edits.
  */
 export const CLI_RELEASED = atLeast(VERSION, CLI_VERSION);
+/** Whether the published package supports Bootstrap 5.3. */
+export const V5_RELEASED = atLeast(VERSION, V5_VERSION);
+/** The package version to install for Bootstrap 5.3: the published one, once it has the support. */
+export const V5_PACKAGE = V5_RELEASED ? VERSION : V5_VERSION;
 
 function sri(file: string) {
   return `sha384-${createHash("sha384").update(readFileSync(file)).digest("base64")}`;
 }
 
-const cdn = (path: string) => `https://cdn.jsdelivr.net/npm/bootstrap@${bootstrapPkg.version}/${path}`;
-
 // jsDelivr serves npm files byte-for-byte, so hashing the installed copy gives the CDN's SRI.
-export const bootstrap = {
-  version: bootstrapPkg.version as string,
-  css: { href: cdn("dist/css/bootstrap.min.css"), integrity: sri(join(bootstrapDir, "dist/css/bootstrap.min.css")) },
-  js: { src: cdn("dist/js/bootstrap.bundle.min.js"), integrity: sri(join(bootstrapDir, "dist/js/bootstrap.bundle.min.js")) },
-};
+function bootstrapBuild(folder: string) {
+  const dir = join(ROOT, "node_modules", folder);
+  const version: string = JSON.parse(readFileSync(join(dir, "package.json"), "utf8")).version;
+  const file = (path: string) => ({ url: `https://cdn.jsdelivr.net/npm/bootstrap@${version}/${path}`, integrity: sri(join(dir, path)) });
+  const css = file("dist/css/bootstrap.min.css");
+  const js = file("dist/js/bootstrap.bundle.min.js");
+  return {
+    version,
+    css: { href: css.url, integrity: css.integrity },
+    js: { src: js.url, integrity: js.integrity },
+  };
+}
+
+export const bootstrap = bootstrapBuild("bootstrap");
+export const bootstrap5 = bootstrapBuild("bootstrap5");
 
 /** Bootstrap 6's own docs. Pages link to them for the full class lists. */
 export const BOOTSTRAP_DOCS = "https://getbootstrap.com/docs/6.0";
 
-export const shadcnBootstrapCdn = (file = "dist/css/shadcn-bootstrap.min.css") =>
-  `https://cdn.jsdelivr.net/npm/shadcn-bootstrap@${VERSION}/${file}`;
+export const shadcnBootstrapCdn = (file = "dist/css/shadcn-bootstrap.min.css", version = VERSION) =>
+  `https://cdn.jsdelivr.net/npm/shadcn-bootstrap@${version}/${file}`;
 
 const cache = new Map<string, string>();
 function compile(source: string): string {

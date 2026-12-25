@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "direction",
+  "title": "Direction",
+  "description": "A provider component that sets the text direction for your application.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".direction"
+    ]
+  },
+  "files": [
+    {
+      "path": "direction.css",
+      "type": "css",
+      "shared": true
+    },
+    {
+      "path": "direction.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/direction.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/DirectionProvider.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/utils.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/direction.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": []
+}

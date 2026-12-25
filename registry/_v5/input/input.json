@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "input",
+  "title": "Input",
+  "description": "Displays a form input field or a component that looks like an input field.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".form-control",
+      ".form-control-sm",
+      ".form-control-lg",
+      ".form-control-color",
+      ".form-control-plaintext"
+    ]
+  },
+  "files": [
+    {
+      "path": "input.css",
+      "type": "css"
+    },
+    {
+      "path": "input.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/input.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/Input.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/input.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [
+    "label"
+  ],
+  "cssVars": [
+    "--input",
+    "--foreground",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--ring",
+    "--destructive",
+    "--radius"
+  ]
+}

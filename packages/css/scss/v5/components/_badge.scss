@@ -1,0 +1,64 @@
+// Badge: shadcn variants on Bootstrap 5's .badge.
+//
+//   default      .badge  (or .badge.text-bg-primary)
+//   secondary    .badge.text-bg-secondary
+//   destructive  .badge.text-bg-danger
+//   outline      .badge.badge-outline
+// .badge.bg-secondary, Bootstrap's older form, gets the matching text color too.
+@use "../mixins" as *;
+
+.badge {
+  --bs-badge-padding-x: 0.5rem;
+  --bs-badge-padding-y: 0.125rem;
+  --bs-badge-font-size: 0.75rem;
+  --bs-badge-font-weight: 500;
+  --bs-badge-color: var(--primary-foreground);
+  --sb-badge-bg: var(--primary);
+  --sb-badge-border-color: transparent;
+
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  line-height: 1rem;
+  text-decoration: none;
+  background-color: var(--sb-badge-bg);
+  border: var(--bs-border-width) solid var(--sb-badge-border-color);
+  transition: color 0.15s, background-color 0.15s, box-shadow 0.15s;
+
+  svg {
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    pointer-events: none;
+  }
+
+  &:focus-visible {
+    outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+    outline-offset: 0;
+  }
+
+  // .text-bg-* and .bg-* read the opacity variable; the plain badge has no utility.
+  &:is(a):hover {
+    --bs-bg-opacity: 0.9;
+    --sb-badge-bg: color-mix(in oklch, var(--primary) 90%, transparent);
+  }
+}
+
+@each $theme in $themes {
+  .badge.bg-#{$theme} {
+    --bs-badge-color: var(--bs-#{$theme}-contrast);
+  }
+}
+
+.badge-outline {
+  --bs-badge-color: var(--foreground);
+  --sb-badge-bg: transparent;
+  --sb-badge-border-color: var(--border);
+
+  &:is(a):hover {
+    --bs-badge-color: var(--accent-foreground);
+    --sb-badge-bg: var(--accent);
+  }
+}

@@ -1,0 +1,34 @@
+---
+// The live preview on /docs/bootstrap-5/: Bootstrap 5.3 markup on Bootstrap 5.3 and our CSS for it.
+// A page of its own, framed there, because the site itself runs on Bootstrap 6.
+// dist/css/v5 comes from `npm run build:css` (docs:build runs it first).
+import bootstrapCss from "bootstrap5/dist/css/bootstrap.min.css?url";
+import bootstrapJs from "bootstrap5/dist/js/bootstrap.bundle.min.js?url";
+import shadcnBootstrapCss from "../../../../dist/css/v5/shadcn-bootstrap.min.css?url";
+import FollowHost from "../../components/FollowHost.astro";
+import { demoBody, tooltipScript } from "../../lib/bootstrap5";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap 5.3 preview · shadcn-bootstrap</title>
+    <meta name="robots" content="noindex">
+    <FollowHost />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+    <link rel="stylesheet" href={bootstrapCss}>
+    <link rel="stylesheet" href={shadcnBootstrapCss}>
+  </head>
+  <body class="p-4">
+    <Fragment set:html={demoBody} />
+    <script is:inline src={bootstrapJs}></script>
+    <script is:inline set:html={tooltipScript}></script>
+    <script is:inline>
+      // The docs page sizes the frame to its content.
+      new ResizeObserver(() => parent.postMessage({ sbFrame: true, height: document.body.scrollHeight }, "*")).observe(document.body);
+    </script>
+  </body>
+</html>

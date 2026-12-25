@@ -2,7 +2,7 @@
 // idempotent: a line that is already there is left alone, so init can run again safely.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { aliasRoot } from "./project.js";
+import { HTML_PAGE, aliasRoot, bootstrapTags } from "./project.js";
 import { dim, info, joinPath, ok, readJson, readText, relImport, warn, writeText } from "./util.js";
 
 const BOOTSTRAP_CSS = "bootstrap/dist/css/bootstrap.min.css";
@@ -189,11 +189,16 @@ function printManual(where, lines) {
   for (const l of lines) info(`    ${l}`);
 }
 
-const BOOTSTRAP_CLIENT = `"use client";
+const loadNote = (major) => `Bootstrap ${major}'s JavaScript reads \`document\``;
+
+/** Corrects the note in a file an earlier init wrote, after a switch to the other Bootstrap. */
+const renameNote = (source, major) => source.replace(/Bootstrap \d's JavaScript reads `document`/g, loadNote(major));
+
+const bootstrapClient = (major) => `"use client";
 
 import { useEffect } from "react";
 
-// Bootstrap 6's JavaScript reads \`document\`, so it loads in the browser only.
+// ${loadNote(major)}, so it loads in the browser only.
 export function BootstrapClient() {
   useEffect(() => {
     import("bootstrap");
@@ -203,7 +208,7 @@ export function BootstrapClient() {
 `;
 
 const PAGES_LOAD = `if (typeof window !== "undefined") import("bootstrap");`;
-const PAGES_LOAD_BLOCK = `// Bootstrap 6's JavaScript reads \`document\`, so it loads in the browser only.\n${PAGES_LOAD}`;
+const pagesLoadBlock = (major) => `// ${loadNote(major)}, so it loads in the browser only.\n${PAGES_LOAD}`;
 
 /** Puts `block` after the module's last import (or at the top), with a blank line before it. */
 export function appendAfterImports(source, block) {
@@ -213,15 +218,26 @@ export function appendAfterImports(source, block) {
   return `${source.slice(0, at)}\n\n${block}${source.slice(at)}`;
 }
 
-const NUXT_PLUGIN = `// Bootstrap 6's JavaScript reads \`document\`, so it loads in the browser only (.client).
+const nuxtPlugin = (major) => `// ${loadNote(major)}, so it loads in the browser only (.client).
 export default defineNuxtPlugin(async () => {
   await import("bootstrap");
 });
 `;
 
-/** Wires the styles into the project for each framework. `ctx` carries the registry's Bootstrap CDN info. */
+/** Creates a file that loads Bootstrap's JavaScript; one that's already there only gets its note corrected. */
+function placeLoader(cwd, path, contents, major) {
+  if (existsSync(join(cwd, path))) return editFile(cwd, path, (src) => renameNote(src, major));
+  writeText(join(cwd, path), contents);
+  ok(`Created ${path}`);
+}
+
+/**
+ * Wires the styles into the project for each framework. `ctx` carries the Bootstrap major version
+ * and the registry's Bootstrap CDN info.
+ */
 export function wire(cwd, config, ctx) {
   const { framework } = config;
+  const { major } = ctx;
   const styles = config.paths.styles;
 
   if (framework === "next") {
@@ -237,16 +253,13 @@ export function wire(cwd, config, ctx) {
       }
       editFile(cwd, app, (src) => {
         const out = insertImports(src, appLines);
-        return /import\s*\(\s*["']bootstrap["']\s*\)/.test(out) ? out : appendAfterImports(out, PAGES_LOAD_BLOCK);
+        return /import\s*\(\s*["']bootstrap["']\s*\)/.test(out) ? renameNote(out, major) : appendAfterImports(out, pagesLoadBlock(major));
       });
       return;
     }
     const lines = cssImportLines(cwd, framework, layout, styles);
     const clientPath = joinPath(base, `components/bootstrap-client.${layout.endsWith(".tsx") ? "tsx" : "jsx"}`);
-    if (!existsSync(join(cwd, clientPath))) {
-      writeText(join(cwd, clientPath), BOOTSTRAP_CLIENT);
-      ok(`Created ${clientPath}`);
-    }
+    placeLoader(cwd, clientPath, bootstrapClient(major), major);
     const clientSpec = alias ? `@/${base ? clientPath.slice(base.length + 1) : clientPath}` : relImport(layout, clientPath);
     const clientImport = `import { BootstrapClient } from "${clientSpec.replace(/\.[jt]sx$/, "")}";`;
     editFile(cwd, layout, (src) => {
@@ -277,10 +290,7 @@ export function wire(cwd, config, ctx) {
     const configFile = first(cwd, ["nuxt.config.ts", "nuxt.config.js", "nuxt.config.mjs"]);
     const entries = [BOOTSTRAP_CSS, ...styleFiles(styles).map((f) => `~/${base ? f.slice(base.length + 1) : f}`)];
     const pluginPath = joinPath(base, "plugins/bootstrap.client.ts");
-    if (!existsSync(join(cwd, pluginPath))) {
-      writeText(join(cwd, pluginPath), NUXT_PLUGIN);
-      ok(`Created ${pluginPath}`);
-    }
+    placeLoader(cwd, pluginPath, nuxtPlugin(major), major);
     // Nuxt auto-imports .ts files in components/ too: each component's index.ts would resolve to
     // the same name as its .vue file (UiButton) and warn. The ignore keeps only the .vue files.
     const uiDir = config.paths.components ?? "";
@@ -368,27 +378,61 @@ export function wire(cwd, config, ctx) {
     return;
   }
 
-  // Plain HTML: link the files from index.html when there is one, else print the tags.
-  const { css, js } = ctx.bootstrap;
-  const bsLink = `<link rel="stylesheet" href="${css.href}" integrity="${css.integrity}" crossorigin="anonymous">`;
+  wireHtml(cwd, styles, ctx);
+}
+
+/** Plain HTML: links the files from index.html when there is one, else prints the tags. */
+function wireHtml(cwd, styles, { major, bootstrap: { version, css, js } }) {
+  const cdn = {
+    css: `<link rel="stylesheet" href="${css.href}" integrity="${css.integrity}" crossorigin="anonymous">`,
+    // Bootstrap 6's bundle is a module; Bootstrap 5's is a classic script with Popper in it.
+    js: `<script${major === 5 ? "" : ` type="module"`} src="${js.src}" integrity="${js.integrity}" crossorigin="anonymous"></script>`,
+  };
   const links = styleFiles(styles).map((f) => `<link rel="stylesheet" href="${f}">`);
-  const script = `<script type="module" src="${js.src}" integrity="${js.integrity}" crossorigin="anonymous"></script>`;
-  const page = first(cwd, ["index.html"]);
-  if (!page) {
-    printManual("each page's <head>, Bootstrap first", [bsLink, ...links]);
-    printManual("the end of <body>, for Bootstrap's JavaScript", [script]);
+  if (!existsSync(join(cwd, HTML_PAGE))) {
+    printManual("each page's <head>, Bootstrap first", [cdn.css, ...links]);
+    printManual("the end of <body>, for Bootstrap's JavaScript", [cdn.js]);
     return;
   }
-  editFile(cwd, page, (src) => {
+  editFile(cwd, HTML_PAGE, (src) => {
     let out = src;
-    const hasBsCss = /bootstrap(@[^/"]+)?\/dist\/css\/bootstrap(\.min)?\.css/.test(out);
-    const head = [hasBsCss ? null : bsLink, ...links.filter((l) => !out.includes(l.match(/href="([^"]+)"/)[1]))].filter(Boolean);
-    if (head.length && out.includes("</head>")) {
-      for (const line of head) out = insertBeforeClosingTag(out, "head", line);
+    const tags = bootstrapTags(src);
+    // CSS and JavaScript of two Bootstrap versions don't work together: move the page's to ours.
+    for (const { tag, type, rtl, version: linked } of tags) {
+      if (!linked || linked === version) continue;
+      warn(`${HTML_PAGE} links Bootstrap ${linked}'s ${type === "css" ? "CSS" : "JavaScript"}: moved to ${version}.`);
+      let ours = cdn[type];
+      if (major === 5) {
+        if (/\sdefer\b/i.test(tag)) ours = ours.replace("<script", "<script defer");
+        // The hash is the left-to-right file's.
+        if (rtl) ours = ours.replace("bootstrap.min.css", "bootstrap.rtl.min.css").replace(/ integrity="[^"]+"/, "");
+      }
+      out = out.replace(tag, () => ours);
     }
-    if (!/bootstrap(@[^/"]+)?\/dist\/js\/bootstrap/.test(out) && out.includes("</body>")) {
-      out = insertBeforeClosingTag(out, "body", script);
-    }
-    return out;
+    if (tags.some((t) => !t.version)) warn(`${HTML_PAGE} links Bootstrap without a version (a copy of your own?): make sure it's ${version}.`);
+
+    const href = (link) => link.match(/href="([^"]+)"/)[0];
+    const missing = links.filter((l) => !out.includes(href(l)));
+    if (!tags.some((t) => t.type === "css")) missing.unshift(cdn.css);
+    out = major === 5 ? insertStyles(out, missing, links.map(href)) : missing.reduce((html, line) => insertBeforeClosingTag(html, "head", line), out);
+    return tags.some((t) => t.type === "js") ? out : insertBeforeClosingTag(out, "body", cdn.js);
   });
+}
+
+/**
+ * Adds stylesheet links for Bootstrap 5, where order decides: after the page's Bootstrap link and
+ * any of ours (`own`, their href attributes), else before the first stylesheet, so the page's own
+ * styles still win.
+ */
+function insertStyles(html, lines, own) {
+  if (!lines.length || !html.includes("</head>")) return html;
+  const head = html.slice(0, html.indexOf("</head>"));
+  const bootstrap = bootstrapTags(head).findLast((t) => t.type === "css");
+  const first = head.search(/<link\b[^>]*\brel=["']?stylesheet|<style\b/i);
+  if (!bootstrap && first < 0) return lines.reduce((out, line) => insertBeforeClosingTag(out, "head", line), html);
+  const last = bootstrap ? Math.max(bootstrap.index, ...own.map((href) => head.indexOf(href))) : first;
+  const at = bootstrap ? html.indexOf(">", last) + 1 : first;
+  const indent = html.slice(html.lastIndexOf("\n", last) + 1, last).match(/^\s*/)[0];
+  const block = lines.join(`\n${indent}`);
+  return bootstrap ? `${html.slice(0, at)}\n${indent}${block}${html.slice(at)}` : `${html.slice(0, at)}${block}\n${indent}${html.slice(at)}`;
 }

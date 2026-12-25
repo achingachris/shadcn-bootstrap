@@ -1,0 +1,6 @@
+// Footer: the Bootstrap 6 partial. Bootstrap 5 has no variable for its sticky z-index.
+@use "../../components/footer";
+
+.footer-floating {
+  z-index: 1020;
+}

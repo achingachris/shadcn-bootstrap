@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "toast",
+  "title": "Toast",
+  "description": "A succinct message that is displayed temporarily, styled after Sonner.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".toast",
+      ".toast-container",
+      ".toast-container-stacked",
+      ".toast-title",
+      ".toast-description",
+      ".toast-action",
+      ".toast-close",
+      ".toast-header",
+      ".toast-body",
+      ".toast-success",
+      ".toast-info",
+      ".toast-warning",
+      ".toast-danger"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "toast.css",
+      "type": "css"
+    },
+    {
+      "path": "toast.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/toast.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Toast.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/ToastAction.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/ToastClose.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/ToastDescription.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/ToastTitle.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/Toaster.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/toast.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "button",
+    "close-button"
+  ],
+  "cssVars": [
+    "--popover",
+    "--popover-foreground",
+    "--muted",
+    "--muted-foreground",
+    "--border",
+    "--radius",
+    "--ring"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "toast show"
+    },
+    {
+      "name": "success",
+      "classes": "toast show toast-success"
+    },
+    {
+      "name": "info",
+      "classes": "toast show toast-info"
+    },
+    {
+      "name": "warning",
+      "classes": "toast show toast-warning"
+    },
+    {
+      "name": "error",
+      "classes": "toast show toast-danger"
+    }
+  ]
+}

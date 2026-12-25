@@ -1,0 +1,18 @@
+// Textarea: shadcn's textarea on Bootstrap 5's .form-control. Inherits the Input treatment
+// (border, ring, invalid, disabled) and grows with its content.
+//
+//   <textarea class="form-control" placeholder="…"></textarea>
+// stylelint-disable-next-line selector-no-qualifying-type
+textarea.form-control {
+  --sb-input-height: 4rem;
+  --sb-input-padding-y: 0.5rem;
+
+  min-height: var(--sb-input-height);
+  field-sizing: content;
+
+  &.is-valid,
+  &.is-invalid,
+  .was-validated &:is(:valid, :invalid) {
+    padding-inline-end: var(--sb-input-padding-x);
+  }
+}

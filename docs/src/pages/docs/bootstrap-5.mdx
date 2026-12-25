@@ -1,0 +1,145 @@
+---
+layout: ../../layouts/DocsLayout.astro
+title: Bootstrap 5.3
+description: Use the components, tokens and CLI in a project that stays on Bootstrap 5.3.
+---
+import Example from "../../components/Example.astro";
+import Terminal from "../../components/Terminal.astro";
+import FrameworkTabs from "../../components/FrameworkTabs.astro";
+import { bootstrap5, V5_PACKAGE, V5_RELEASED, V5_VERSION } from "../../lib/build-info";
+import { componentHref } from "../../lib/catalog";
+import { addOutput } from "../../lib/cli-output";
+import { initV5, installOutput } from "../../lib/framework-snippets";
+import {
+  addAgainOutput, cdnPage, refusedOutput, switchTo6Output, v5Alternative, v5Base, v5Components, v6OnlyComponents, variantChanges,
+} from "../../lib/bootstrap5";
+
+Bootstrap 6 is still in alpha. If your project runs Bootstrap **5.3**, or needs a stable Bootstrap, use this version: the same tokens, themes, component names and props, built from Bootstrap 5's own classes and JavaScript. For a new project that can take an alpha, start with [Bootstrap 6](/docs/installation/), which the rest of this site covers.
+
+{!V5_RELEASED && <blockquote><p>Bootstrap 5.3 support ships in shadcn-bootstrap <strong>{V5_VERSION}</strong>. Until that release is on npm, the commands and links on this page don't work yet.</p></blockquote>}
+
+It needs Bootstrap 5.3: 5.2 and earlier don't have `data-bs-theme` or the variables the CSS sets. Browsers are the [same as for Bootstrap 6](/docs/installation/#browser-support), newer than Bootstrap 5 itself asks for.
+
+## Try it
+
+This is Bootstrap {bootstrap5.version} markup in a page of its own, with the Bootstrap 5 CSS and JavaScript.
+
+<Example code={cdnPage} src="/view/bootstrap-5/" title="Bootstrap 5.3 with shadcn-bootstrap" minHeight="20rem" />
+
+## Set up with the CLI
+
+`init --bootstrap 5` sets up the project like [`init`](/docs/cli/#init) does, for Bootstrap 5.3. It also installs `@popperjs/core`, which Bootstrap 5's JavaScript needs, and `@types/bootstrap` in TypeScript projects.
+
+<FrameworkTabs label="Project type">
+  <Terminal slot="react" title="Next.js project" command="npx shadcn-bootstrap init --bootstrap 5" output={initV5.next} planned={V5_VERSION} />
+  <Terminal slot="vue" title="Vue project" command="npx shadcn-bootstrap init --bootstrap 5" output={initV5.vue} planned={V5_VERSION} />
+  <Terminal slot="angular" title="Angular project" command="npx shadcn-bootstrap init --bootstrap 5" output={initV5.angular} planned={V5_VERSION} />
+  <Terminal slot="html" title="Plain HTML project" command="npx shadcn-bootstrap init --bootstrap 5" output={initV5.html} planned={V5_VERSION} />
+</FrameworkTabs>
+
+`components.json` records the version, so `add`, `diff` and `list` need no flag:
+
+<Terminal command="npx shadcn-bootstrap add button card" output={addOutput(["button", "card"], "react")} planned={V5_VERSION} title="Next.js project" />
+
+## npm
+
+The whole bundle, without copying files:
+
+<Terminal
+  command={`npm install --save-exact bootstrap@${bootstrap5.version} @popperjs/core shadcn-bootstrap@${V5_PACKAGE}`}
+  output={installOutput}
+/>
+
+export const importCss = `@import "bootstrap/dist/css/bootstrap.css";
+@import "shadcn-bootstrap/v5";`;
+
+<Example code={importCss} lang="css" label="main.css" src="/view/bootstrap-5/" title="main.css applied to a page" minHeight="20rem" />
+
+`shadcn-bootstrap/v5` is the counterpart of `shadcn-bootstrap`. `shadcn-bootstrap/v5/bridge.css` is the bridge alone; `tokens.css` and `themes/*` have no v5 copy, because both versions share them.
+
+## CDN
+
+The page under [Try it](#try-it) links everything from the CDN. Bootstrap 5's bundle is a classic script with Popper in it, so it takes no `type="module"`.
+
+## Load order
+
+1. Bootstrap's CSS
+2. shadcn-bootstrap: the bundle, or `tokens.css`, `bridge.css` and `components/index.css`
+3. A theme file, if you use one
+4. Your own stylesheets
+
+Bootstrap 5 has no cascade layers, so order and specificity decide, and all four steps matter. On Bootstrap 6 your CSS beats ours wherever it loads; here a rule of yours that loads before ours loses to one of the same specificity. Bootstrap's utilities still win over the components, because they are `!important`.
+
+## Dark mode
+
+Bootstrap 5.3 is light until you set `data-bs-theme="dark"`, on `<html>` or on any element. It doesn't follow the operating system, as Bootstrap 6 does. To follow it, set the attribute in a script in `<head>`: `document.documentElement.dataset.bsTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"`. In a [color mode toggle](/docs/dark-mode/#add-a-toggle), **System** has to do the same instead of removing the attribute.
+
+## Themes
+
+Tokens are the same in both versions. Everything on [Theming](/docs/theming/) applies, and so does the CSS from the [theme generator](/themes/): load it after the bundle, or replace `tokens.css` with it.
+
+## Class names
+
+React, Vue and Angular components take the same props on both versions, so `<Button variant="outline">` doesn't change. The classes underneath do. Markup uses Bootstrap 5's class when it has one (`.form-check`, `.modal`, `.d-md-flex`), and the class from this site when it doesn't (`.btn-icon`, `.avatar`, `.stepper`).
+
+<div class="docs-table-wrap">
+  <table class="docs-table">
+    <thead><tr><th>Variant</th><th>Bootstrap 5.3</th><th>Bootstrap 6</th></tr></thead>
+    <tbody>
+      {variantChanges.map((v) => (
+        <tr><td>{v.component.title}: {v.name}</td><td><code>{v.v5}</code></td><td><code>{v.v6}</code></td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+Component pages on this site show Bootstrap 6 markup in their HTML tab. The Bootstrap 5 markup of every example is in the package, in `dist/registry/v5/<name>/<name>.example.html`.
+
+In plain HTML, start tooltips and popovers yourself, as the script in [Try it](#try-it) does: Bootstrap 5 doesn't. The React, Vue and Angular components do it for you.
+
+## What's supported
+
+{v5Components.length} of {v5Components.length + v6OnlyComponents.length} components have a Bootstrap 5.3 version. The others are built on JavaScript only Bootstrap 6 has. [UI Blocks](/docs/blocks/) need Bootstrap 6.
+
+<div class="docs-table-wrap">
+  <table class="docs-table">
+    <thead><tr><th>Bootstrap 6 only</th><th>On Bootstrap 5.3</th></tr></thead>
+    <tbody>
+      {v6OnlyComponents.map((c) => (
+        <tr><td><a href={componentHref(c)}>{c.title}</a></td><td>{v5Alternative(c.name)}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<div class="docs-table-wrap">
+  <table class="docs-table">
+    <thead><tr><th>Supported</th><th>Main class on Bootstrap 5.3</th></tr></thead>
+    <tbody>
+      {v5Components.map((c) => (
+        <tr><td><a href={componentHref(c)}>{c.title}</a></td><td><code>{v5Base(c.name)}</code></td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+In a Bootstrap 5 project, `add` stops before it writes anything when you name one that needs Bootstrap 6:
+
+<Terminal command="npx shadcn-bootstrap add select login-01" output={refusedOutput(["select", "login-01"])} planned={V5_VERSION} />
+
+## Limits
+
+- **`--bs-*-rgb` variables keep Bootstrap's colors.** The tokens are `oklch()` colors, which have no RGB triplet. Bootstrap's own classes are covered; in your CSS, write `color-mix(in oklab, var(--primary) 50%, transparent)` instead of `rgba(var(--bs-primary-rgb), .5)`.
+- **RTL needs Bootstrap's RTL file for its own utilities.** Our components mirror with either stylesheet. Bootstrap 5's directional utilities (`.ms-3`, `.float-end`, `.text-start`) only do with `bootstrap.rtl.css`. If your page already links that file, `init` keeps it.
+
+## Move to Bootstrap 6
+
+Run `init` with the other version. `--overwrite` is required, because it replaces `tokens.css`, `bridge.css` and the other files `init` copied, your edits included. Commit first.
+
+<Terminal command="npx shadcn-bootstrap init --bootstrap 6 --overwrite" output={switchTo6Output} planned={V5_VERSION} title="Next.js project" />
+
+Then copy your components again, with the command it prints:
+
+<Terminal command="npx shadcn-bootstrap add button card --overwrite" output={addAgainOutput} planned={V5_VERSION} title="Next.js project" />
+
+Component names, props and imports stay the same. Bootstrap classes you wrote yourself don't: the [from Bootstrap 5 skill](/docs/ai/shadcn-bootstrap-from-bootstrap5/) lists the renames. `init --bootstrap 5 --overwrite` goes the other way, and names the components and blocks Bootstrap 5 doesn't have.

@@ -1,0 +1,71 @@
+// Alert Dialog: shadcn's AlertDialog on Bootstrap 5's .modal. Needs dialog.css.
+//
+//   .modal.fade[role=alertdialog][data-bs-backdrop=static] > .modal-dialog > .modal-content.alert-dialog
+//   + .modal-sm on .modal-content                                           size="sm"
+//     .modal-header > .alert-dialog-media?, .modal-title, .dialog-description
+//     .modal-footer > .btn.btn-outline-secondary (Cancel), .btn.btn-primary (Action)
+//
+// data-bs-backdrop="static" keeps a click outside from closing it (Bootstrap plays its
+// "bounce" instead), as in shadcn. Escape still closes it, as Radix's AlertDialog does.
+.alert-dialog {
+  &.modal-sm {
+    --bs-modal-width: 20rem;
+  }
+
+  > .modal-header {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 0.375rem;
+    place-items: center;
+    text-align: center;
+
+    &:has(> .alert-dialog-media) {
+      grid-template-rows: auto auto 1fr;
+      column-gap: 1.5rem;
+    }
+  }
+
+  .modal-title {
+    line-height: 1.75rem;
+  }
+
+  &.modal-sm > .modal-footer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.alert-dialog-media {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  margin-block-end: 0.5rem;
+  background-color: var(--muted);
+  border-radius: var(--bs-radius-4);
+
+  > svg {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+@media (width >= 576px) {
+  .alert-dialog:not(.modal-sm) > .modal-header {
+    place-items: start;
+    text-align: start;
+
+    &:has(> .alert-dialog-media) {
+      grid-template-rows: auto 1fr;
+
+      > .alert-dialog-media {
+        grid-row: span 2;
+      }
+
+      > .modal-title {
+        grid-column-start: 2;
+      }
+    }
+  }
+}

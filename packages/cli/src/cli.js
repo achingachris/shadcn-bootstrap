@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// shadcn-bootstrap: copy shadcn-style components for Bootstrap 6 into your project.
+// shadcn-bootstrap: copy shadcn-style components for Bootstrap 6 (or 5.3) into your project.
 // Zero dependencies, Node 18+.
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
@@ -10,7 +10,7 @@ import { list } from "./commands/list.js";
 import { VERSION } from "./registry.js";
 import { CliError, bold, dim, red } from "./util.js";
 
-const HELP = `${bold("shadcn-bootstrap")} ${VERSION}: shadcn-style components for Bootstrap 6
+const HELP = `${bold("shadcn-bootstrap")} ${VERSION}: shadcn-style components for Bootstrap 6 and 5.3
 
 Usage: npx shadcn-bootstrap <command> [options]
 
@@ -25,10 +25,13 @@ Commands
 
 Options
   -y, --yes            Accept the defaults, ask nothing
+  --bootstrap <5|6>    init: the Bootstrap version to set up (default 6). Every other command
+                       follows the version init chose; 5 is Bootstrap 5.3
   --base <color>       init: base color (zinc, slate, gray, neutral, stone)
   --framework <name>   init: skip detection (next, react, vue, nuxt, angular, html)
   --registry <url>     Use another registry (default: this version's on jsDelivr)
-  --overwrite          Replace files even if you've changed them
+  --overwrite          Replace files even if you've changed them; with init --bootstrap,
+                       switch a project that's already set up to the other version
   --no-install         Print the npm install command instead of running it
   --cwd <dir>          Run in another folder
   -h, --help           Show this help
@@ -39,7 +42,7 @@ Docs: https://shadcn-bootstrap.pages.dev/docs/cli/`;
 function parse(argv) {
   const flags = {};
   const args = [];
-  const takesValue = new Set(["base", "framework", "registry", "cwd"]);
+  const takesValue = new Set(["bootstrap", "base", "framework", "registry", "cwd"]);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "-y") flags.yes = true;
@@ -57,7 +60,12 @@ function parse(argv) {
     } else if (a.startsWith("-")) throw new CliError(`Unknown option ${a}. Run "npx shadcn-bootstrap --help".`);
     else args.push(a);
   }
-  return { command: args[0], names: args.slice(1), flags };
+  const command = args[0];
+  if (flags.bootstrap !== undefined) {
+    if (!["5", "6"].includes(flags.bootstrap)) throw new CliError(`--bootstrap takes 5 or 6, not "${flags.bootstrap}".`);
+    if (command && command !== "init") throw new CliError(`--bootstrap is for init. ${command} follows the version the project was set up with.`);
+  }
+  return { command, names: args.slice(1), flags };
 }
 
 try {

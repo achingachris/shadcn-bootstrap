@@ -1,0 +1,159 @@
+// Typography: shadcn's typography styles on .prose, a class Bootstrap 5 doesn't have.
+//
+// .prose styles plain elements, so the same CSS serves Markdown output, CMS HTML and every
+// framework; nothing inside needs a class. Elements that have a class (components, utilities) are
+// left alone, and .not-prose opts a subtree out.
+// Three text styles work inside or outside .prose: .lead  .text-large  .text-small
+// Muted text is Bootstrap 5's .text-body-secondary, with .small for shadcn's size.
+@use "../mixins" as *;
+
+// Leaves classed elements and .not-prose subtrees out, at the specificity of one class.
+$plain: ":not(:where([class], .not-prose *))";
+
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; // shadcn's mt-6 between blocks
+  line-height: 1.75;
+  color: var(--foreground);
+
+  :where(p, ul, ol, dl, pre, blockquote, table)#{$plain} {
+    margin-block: 0;
+  }
+
+  // Classed headings and paragraphs keep their look, but the gap already spaces them.
+  > :where(p, h1, h2, h3, h4, h5, h6) {
+    margin-block-end: 0;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6)#{$plain} {
+    margin-block: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+    letter-spacing: -0.025em;
+    scroll-margin-block-start: 5rem;
+  }
+
+  :where(h1)#{$plain} {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 2.5rem;
+    text-wrap: balance;
+  }
+
+  :where(h2)#{$plain} {
+    padding-block-end: 0.5rem;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    border-block-end: 1px solid var(--border);
+
+    &:not(:first-child) {
+      margin-block-start: 1rem;
+    }
+  }
+
+  :where(h3)#{$plain} {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  :where(h4)#{$plain} {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+
+  :where(h3, h4)#{$plain}:not(:first-child) {
+    margin-block-start: 0.5rem;
+  }
+
+  :where(p)#{$plain} {
+    text-wrap: pretty;
+  }
+
+  :where(a)#{$plain} {
+    font-weight: 500;
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  :where(blockquote)#{$plain} {
+    padding-inline-start: 1.5rem;
+    font-size: inherit;
+    font-style: italic;
+    border-inline-start: 2px solid var(--border);
+  }
+
+  :where(ul, ol)#{$plain} {
+    padding-inline-start: 1.5rem;
+
+    > li {
+      margin-block-start: 0.5rem;
+    }
+  }
+
+  :where(hr)#{$plain} {
+    margin-block: 0.75rem;
+  }
+
+  :where(img, video)#{$plain} {
+    align-self: flex-start;
+    max-width: 100%;
+    height: auto;
+  }
+
+  // Inline code (not code inside a <pre>).
+  :where(:not(pre) > code)#{$plain} {
+    padding: 0.2rem 0.3rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background-color: var(--muted);
+    border-radius: var(--bs-border-radius-sm);
+  }
+
+  :where(table)#{$plain} {
+    width: 100%;
+
+    tr:nth-child(even) {
+      background-color: var(--muted);
+    }
+
+    th,
+    td {
+      padding: 0.5rem 1rem;
+      text-align: start;
+      border: 1px solid var(--border);
+
+      &[align="center"] {
+        text-align: center;
+      }
+
+      &[align="right"] {
+        text-align: right;
+      }
+    }
+
+    th {
+      font-weight: 700;
+    }
+  }
+}
+
+.lead {
+  font-weight: 400;
+  line-height: 1.75rem;
+  color: var(--muted-foreground);
+}
+
+.text-large {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+
+.text-small {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+}

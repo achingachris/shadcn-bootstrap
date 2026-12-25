@@ -1,0 +1,42 @@
+// Label: shadcn's label on Bootstrap 5's .form-label, .form-check-label and .col-form-label.
+.form-label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  user-select: none;
+}
+
+.form-check-label,
+:is(.form-check-input, .form-switch) ~ .form-label {
+  margin-bottom: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  user-select: none;
+}
+
+// Lines up with the text of the control beside it, at each of the control's sizes.
+.col-form-label {
+  padding-block: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.col-form-label-sm {
+  padding-block: 0.375rem;
+}
+
+.col-form-label-lg {
+  padding-block: 0.625rem;
+}
+
+// shadcn's peer-disabled styling.
+:is(.form-check-input, .form-control, .form-select):disabled ~ .form-label,
+.form-switch:has(:disabled) ~ .form-label {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

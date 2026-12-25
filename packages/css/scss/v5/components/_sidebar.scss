@@ -1,0 +1,49 @@
+// Sidebar: shadcn's sidebar, with the markup of the Bootstrap 6 partial it builds on. Differences:
+//
+//   .sidebar.offcanvas-md.offcanvas-start[tabindex="-1"]     a <div>. Below md it is Bootstrap 5's
+//                                                            responsive offcanvas
+//   .sidebar-trigger-mobile[data-bs-toggle="offcanvas"]
+//   .sidebar-menu-button / -action in a .dropdown            a menu item with a dropdown menu
+//
+// Bootstrap 5 has no plugin that flips data-state: without the components, a line of JavaScript does.
+@use "../../components/sidebar";
+
+.sidebar {
+  --bs-offcanvas-width: var(--sb-sidebar-width-mobile);
+  --bs-offcanvas-color: var(--sidebar-foreground);
+  --bs-offcanvas-bg: var(--sidebar);
+  --bs-offcanvas-border-color: var(--sidebar-border);
+}
+
+.sidebar-input.form-control {
+  --sb-input-height: 2rem;
+
+  background-color: var(--background);
+}
+
+// <DropdownMenu> puts its .dropdown around the button or the action.
+.sidebar-menu-item:has(> .dropdown > .sidebar-menu-action) > .sidebar-menu-button,
+.collapsible:has(> .dropdown > .sidebar-menu-action) > .sidebar-menu-button {
+  padding-inline-end: 2rem;
+}
+
+.sidebar-menu-button:is(:hover, .active) ~ .dropdown > .sidebar-menu-action {
+  color: var(--sidebar-accent-foreground);
+}
+
+.sidebar-menu-button-sm ~ .dropdown > .sidebar-menu-action {
+  top: 0.25rem;
+}
+
+.sidebar-menu-button-lg ~ .dropdown > .sidebar-menu-action {
+  top: 0.625rem;
+}
+
+.sidebar-menu-button[data-bs-toggle="dropdown"][aria-expanded="true"] {
+  color: var(--sidebar-accent-foreground);
+  background-color: var(--sidebar-accent);
+}
+
+.sidebar-menu-item:is(:hover, :focus-within) > .dropdown > .sidebar-menu-action-hover {
+  opacity: 1;
+}

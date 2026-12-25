@@ -1,0 +1,6 @@
+// Data Table: the Bootstrap 6 partial. Bootstrap 5 colors table cells through a variable.
+@use "../../components/data-table";
+
+.data-table-empty {
+  --bs-table-color: var(--sb-data-table-empty-color);
+}

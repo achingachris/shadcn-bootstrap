@@ -1,0 +1,12 @@
+// Code Block: the Bootstrap 6 partial, plus the extra small button of its actions, which Bootstrap 5
+// doesn't have.
+@use "../../components/code-block";
+
+.btn-xs,
+.code-block-actions > .btn {
+  --bs-btn-padding-x: 0.5rem;
+  --bs-btn-padding-y: calc(0.25rem - var(--bs-btn-border-width));
+  --bs-btn-font-size: 0.75rem;
+  --bs-btn-line-height: 1rem;
+  --sb-btn-gap: 0.25rem;
+}

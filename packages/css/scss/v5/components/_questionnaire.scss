@@ -1,0 +1,39 @@
+// Questionnaire: the Bootstrap 6 partial, with its choice states read from Bootstrap 5's
+// .form-check-input (radios and checkboxes).
+@use "../mixins" as *;
+@use "../../components/questionnaire";
+
+// A floated legend is an ordinary flex item, so the gap and the description's margin apply to it.
+.questionnaire-title {
+  float: left;
+}
+
+.questionnaire-choice {
+  &:has(> .form-check-input:checked) {
+    background-color: var(--sb-questionnaire-choice-checked-bg);
+    border-color: var(--sb-questionnaire-choice-checked-border);
+  }
+
+  &:has(> .form-check-input:focus-visible) {
+    border-color: var(--ring);
+
+    @include focus-ring;
+  }
+
+  &:has(> .form-check-input:disabled) {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  &:has(> .form-check-input[aria-invalid="true"]) {
+    border-color: var(--destructive);
+  }
+
+  > .form-check-input {
+    margin-block-start: 0.125rem;
+  }
+}
+
+.questionnaire-choice-shortcut {
+  border-radius: var(--bs-border-radius-pill);
+}

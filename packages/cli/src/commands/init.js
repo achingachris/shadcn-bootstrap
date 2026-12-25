@@ -1,15 +1,59 @@
-// init: detect the framework, write components.json, copy tokens.css, bridge.css, an empty
-// components/index.css and (React, Vue) lib/utils.ts, install Bootstrap and wire it all into
-// the app's entry file.
+// init: detect the framework, settle the Bootstrap version (6, or 5.3 with --bootstrap 5), write
+// components.json, copy tokens.css, bridge.css, an empty components/index.css and (React, Vue)
+// lib/utils.ts, install Bootstrap and wire it all into the app's entry file.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { installPackages, placeFile, report, rewriteImports } from "../files.js";
-import { CONFIG, FRAMEWORKS, OWN_CONFIG, aliasRoot, configFile, defaultPaths, detectFramework, readConfig, writeConfig } from "../project.js";
+import {
+  CONFIG, FRAMEWORKS, OWN_CONFIG, aliasRoot, bootstrapMajor, configFile, defaultPaths, detectFramework, findBootstrap5, readConfig,
+  usesTypeScript, writeConfig,
+} from "../project.js";
 import { openRegistry, registryUrl } from "../registry.js";
-import { CliError, ask, bold, dim, info, ok, readJson, readText, sha256 } from "../util.js";
+import { CliError, ask, bold, dim, info, ok, readJson, readText, sha256, warn } from "../util.js";
 import { wire } from "../wire.js";
 
 const INDEX_HEADER = "/* Component styles. shadcn-bootstrap add appends an @import here for each component. */\n";
+
+// What Bootstrap 5's JavaScript needs besides bootstrap itself: Popper, and types (it ships none).
+const POPPER = "@popperjs/core@^2.11.8";
+const TYPES = "@types/bootstrap@^5.2.10";
+
+/** The Bootstrap major version to set up: the flag, the one the project was set up with, or 6. */
+function chooseBootstrap(cwd, framework, existing, flags) {
+  const current = existing ? bootstrapMajor(existing) : null;
+  const wanted = flags.bootstrap ? Number(flags.bootstrap) : current;
+  if (!wanted) {
+    const found = findBootstrap5(cwd, framework);
+    if (!found) return 6;
+    throw new CliError(
+      `${found}. Say which version to set up:\n` +
+        `  npx shadcn-bootstrap init --bootstrap 5   ${dim("components for Bootstrap 5.3")}\n` +
+        `  npx shadcn-bootstrap init --bootstrap 6   ${dim("moves the project to Bootstrap 6")}\n` +
+        `  Nothing was changed.`,
+    );
+  }
+  if (current && wanted !== current && !flags.overwrite) {
+    throw new CliError(
+      `This project is set up for Bootstrap ${current}. Switching to Bootstrap ${wanted} replaces the files init copied, edited or not.\n` +
+        `  Pass --overwrite to do it. Nothing was changed.`,
+    );
+  }
+  return wanted;
+}
+
+/** After a switch: what to copy again, and what the other Bootstrap version doesn't have. */
+function reportSwitch(registry, installed) {
+  const names = Object.keys(installed);
+  const again = names.filter((n) => registry.component(n) || registry.block(n));
+  const gone = names.filter((n) => !again.includes(n));
+  info();
+  for (const name of gone) {
+    const why = registry.major === 5 ? "is Bootstrap 6 only" : "isn't in the registry";
+    warn(`${name} ${why}. ${registry.unsupported(name) ?? ""}`.trimEnd());
+    info(dim(`    Its files are still there: ${Object.keys(installed[name].files ?? {}).join(", ")}`));
+  }
+  if (again.length) info(`Next: copy your components for Bootstrap ${registry.major}: ${bold(`npx shadcn-bootstrap add ${again.join(" ")} --overwrite`)}`);
+}
 
 export async function init(cwd, flags) {
   // Next to shadcn/ui's components.json, the settings go to shadcn-bootstrap.json instead:
@@ -22,7 +66,12 @@ export async function init(cwd, flags) {
   if (!FRAMEWORKS[framework]) throw new CliError(`Unknown framework "${framework}". Use one of: ${Object.keys(FRAMEWORKS).join(", ")}.`);
   ok(`${flags.framework || existing ? "Framework" : "Detected"}: ${FRAMEWORKS[framework].label}`);
 
-  const registry = await openRegistry(flags.registry ?? existing?.registry ?? registryUrl());
+  const major = chooseBootstrap(cwd, framework, existing, flags);
+  const switching = existing != null && bootstrapMajor(existing) !== major;
+
+  const registry = await openRegistry(flags.registry ?? existing?.registry ?? registryUrl(), major);
+  const { bootstrap } = registry.index;
+  if (major === 5 || switching) ok(`Bootstrap: ${bootstrap.version}`);
   const themes = Object.keys(registry.index.styles?.themes ?? {});
   if (!themes.length) throw new CliError(`${registry.url} has no themes: it predates the CLI. Point --registry at a registry built for it.`);
   let theme = flags.base ?? existing?.theme;
@@ -46,7 +95,7 @@ export async function init(cwd, flags) {
     ...raw,
     $schema: raw?.$schema && !ownSchema(raw.$schema) ? raw.$schema : `${registry.url}/schema.json#/$defs/config`,
     registry: registry.url,
-    bootstrap: registry.index.bootstrap.version,
+    bootstrap: bootstrap.version,
     framework,
     theme,
     paths: existing?.paths ?? defaultPaths(cwd, framework),
@@ -75,14 +124,20 @@ export async function init(cwd, flags) {
   if (writeConfig(cwd, config, file)) ok(`${raw ? "Updated" : "Wrote"} ${file}${file === OWN_CONFIG && !raw ? dim(` (${CONFIG} is shadcn/ui's, left as it is)`) : ""}`);
 
   if (framework !== "html") {
-    installPackages(cwd, [`bootstrap@${registry.index.bootstrap.version}`], { exact: true, skip: flags.install === false });
+    const skip = flags.install === false;
+    installPackages(cwd, [`bootstrap@${bootstrap.version}`], { exact: true, skip });
+    if (major === 5) {
+      installPackages(cwd, [POPPER], { skip });
+      if (usesTypeScript(cwd)) installPackages(cwd, [TYPES], { dev: true, skip });
+    }
   }
-  wire(cwd, config, { bootstrap: registry.index.bootstrap });
+  wire(cwd, config, { major, bootstrap });
 
   if ((source === "react" || source === "vue") && framework !== "nuxt" && !aliasRoot(cwd, framework).alias) {
     info();
     info(dim(`No "@/*" path alias found in tsconfig.json, so components import each other through relative paths.`));
   }
+  if (switching && Object.keys(config.installed).length) return reportSwitch(registry, config.installed);
   info();
   info(`Next: ${bold("npx shadcn-bootstrap add button card")}`);
 }

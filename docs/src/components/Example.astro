@@ -13,6 +13,7 @@
 //   (converted from the HTML: <Button variant="outline">…), with the HTML for plain projects.
 //   One tab choice applies to every example on the site.
 // - `js`: load Bootstrap 6's JavaScript in the preview frame.
+// - `src`: frame this page of the site as the output (Bootstrap 5 markup, which needs its own CSS).
 import CodeBlock from "./CodeBlock.astro";
 import { frameDoc } from "../lib/build-info";
 import FrameworkTabs from "./FrameworkTabs.astro";
@@ -34,6 +35,7 @@ interface Props {
   minHeight?: string;
   frameworks?: boolean;
   js?: boolean;
+  src?: string;
 }
 
 const {
@@ -51,12 +53,13 @@ const {
   minHeight = "10rem",
   frameworks = false,
   js = false,
+  src,
 } = Astro.props;
 
 const source = code.replace(/^\n+|\s+$/g, "");
 const previewHtml = (preview ?? source).trim();
-const useFrame = Astro.props.frame ?? (Boolean(css) || document || js || base !== "bundle" || lang !== "html");
-const srcdoc = useFrame ? frameDoc({ html: previewHtml, css, base, depsCss, document, js }) : "";
+const useFrame = Astro.props.frame ?? (Boolean(css) || Boolean(src) || document || js || base !== "bundle" || lang !== "html");
+const srcdoc = useFrame && !src ? frameDoc({ html: previewHtml, css, base, depsCss, document, js }) : undefined;
 const fw = frameworks ? toFrameworks(source) : null;
 ---
 <figure class="docs-example" data-example>
@@ -68,7 +71,7 @@ const fw = frameworks ? toFrameworks(source) : null;
     </div>
   </div>
   {useFrame ? (
-    <iframe class="docs-example-frame" srcdoc={srcdoc} title={`${title ?? "Example"} preview`} loading="lazy" style={`min-height:${minHeight}`}></iframe>
+    <iframe class="docs-example-frame" src={src} srcdoc={srcdoc} title={`${title ?? "Example"} preview`} loading="lazy" style={`min-height:${minHeight}`}></iframe>
   ) : (
     <div class:list={["docs-example-preview", align === "start" && "align-start"]} style={`min-height:${minHeight}`} set:html={previewHtml} />
   )}

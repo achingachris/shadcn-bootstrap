@@ -37,7 +37,7 @@ export interface ExampleSection {
 
 export const catalog = catalogJson as unknown as { tiers: Record<string, string>; source: string; components: CatalogEntry[] };
 
-const manifestModules = import.meta.glob<Manifest>("../../../registry/*/*.json", { eager: true, import: "default" });
+const manifestModules = import.meta.glob<Manifest>(["../../../registry/*/*.json", "!../../../registry/_v5/**"], { eager: true, import: "default" });
 const exampleModules = import.meta.glob<string>("../../../registry/*/*.example.html", { eager: true, query: "?raw", import: "default" });
 
 const byFolder = <T,>(mods: Record<string, T>) =>

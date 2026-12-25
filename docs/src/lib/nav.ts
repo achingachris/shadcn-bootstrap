@@ -12,6 +12,7 @@ export interface NavItem {
 export const gettingStarted: NavItem[] = [
   { title: "Introduction", href: "/docs/" },
   { title: "Installation", href: "/docs/installation/" },
+  { title: "Bootstrap 5.3", href: "/docs/bootstrap-5/" },
   { title: "Migrate from shadcn/ui", href: "/docs/migration/" },
   { title: "CLI", href: "/docs/cli/" },
   { title: "Accessibility", href: "/docs/accessibility/" },

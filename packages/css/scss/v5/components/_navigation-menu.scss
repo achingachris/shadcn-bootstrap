@@ -1,0 +1,24 @@
+// Navigation Menu: Bootstrap 6's partial, whose panels are .dropdown-menu here:
+//   list      ul.nav.navigation-menu-list
+//   trigger   button.navigation-menu-trigger[data-bs-toggle="dropdown"][data-bs-offset="0,6"] > text + chevron svg
+//   content   .dropdown-menu.navigation-menu-content (a grid; set grid-template-columns for columns)
+@use "../../components/navigation-menu";
+
+.navigation-menu-list {
+  gap: 0.25rem;
+  padding-inline: 0;
+}
+
+// Two classes so these beat dropdown-menu's tokens whatever the file order.
+.dropdown-menu.navigation-menu-content {
+  --bs-dropdown-padding-x: 0.5rem;
+  --bs-dropdown-padding-y: 0.5rem;
+  --bs-dropdown-box-shadow: var(--bs-box-shadow-sm);
+
+  gap: 0.5rem;
+  max-width: calc(100vw - 2rem);
+
+  &.show {
+    display: grid;
+  }
+}

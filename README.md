@@ -97,6 +97,17 @@ Then copy the components you use from the package: they are under `node_modules/
 
 Load Bootstrap first, then shadcn-bootstrap. Bootstrap 6's JS is ESM-only, so its script needs `type="module"`.
 
+## Bootstrap 5.3
+
+From 0.0.9 the same components, tokens and CLI also work on stock Bootstrap 5.3:
+
+```bash
+npx shadcn-bootstrap init --bootstrap 5
+npx shadcn-bootstrap add button card
+```
+
+`add`, `diff` and `list` follow the version `init` set up. To import the bundle instead, use `shadcn-bootstrap/v5` after Bootstrap's CSS, or `dist/css/v5/shadcn-bootstrap.min.css` from the CDN. A few components that rely on Bootstrap 6's JavaScript (Select, Combobox, Calendar and others) and the UI Blocks need Bootstrap 6. The [Bootstrap 5.3 guide](https://shadcn-bootstrap.pages.dev/docs/bootstrap-5/) lists what's supported and how to move to Bootstrap 6 later.
+
 ## Theming
 
 Switch base color by loading a theme file after the bundle, or paste a block from the docs theme generator:
