@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "button-group",
+  "title": "Button Group",
+  "description": "A container that groups related buttons together with consistent styling.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".btn-group",
+      ".btn-group-vertical",
+      ".btn-group-separator",
+      ".btn-group-text"
+    ]
+  },
+  "files": [
+    {
+      "path": "button-group.css",
+      "type": "css"
+    },
+    {
+      "path": "button-group.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/button-group.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/ButtonGroup.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/ButtonGroupSeparator.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/ButtonGroupText.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/button-group.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "cssVars": [
+    "--muted",
+    "--border",
+    "--input",
+    "--radius"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "A vertically stacked set of interactive headings that each reveal a section of content.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".accordion",
+      ".accordion-item",
+      ".accordion-header",
+      ".accordion-button",
+      ".accordion-collapse",
+      ".accordion-icon",
+      ".accordion-body"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "accordion.css",
+      "type": "css"
+    },
+    {
+      "path": "accordion.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/accordion.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/Accordion.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/AccordionContent.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/AccordionItem.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/AccordionTrigger.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/utils.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/accordion.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--foreground",
+    "--muted-foreground",
+    "--border",
+    "--ring",
+    "--radius"
+  ]
+}

@@ -34,6 +34,8 @@ npx shadcn-bootstrap init -y
 
 `init` (shadcn-bootstrap 0.0.8+) does Steps 2 and 3 for you: it writes `components.json`, copies `tokens.css`, `bridge.css` and an empty `components/index.css` into `styles/` (`src/styles/` when `@/*` maps to `./src/*`), writes `lib/utils.ts`, installs Bootstrap, adds the CSS imports to `app/layout.tsx`, creates `components/bootstrap-client.tsx` and renders `<BootstrapClient />` before `</body>`. It's idempotent; `--base slate` picks another base color, `--no-install` prints the install command instead of running it. Where the by-hand steps below load the bundle (`shadcn-bootstrap`), `init` loads its own copies instead: `tokens.css`, `bridge.css` and `components/index.css`, which `add` fills with each component's CSS. Add the color-mode script and `suppressHydrationWarning` from Step 2 yourself, then go to Step 4.
 
+From 0.0.9, `init` stops when `package.json` has Bootstrap 5. Ask the user, then pass `--bootstrap 6` (moves the project, as this skill describes) or `--bootstrap 5` (stays on 5.3: follow https://shadcn-bootstrap.pages.dev/docs/v5/ for its class names and setup).
+
 Without the CLI, install both packages and do Steps 2 and 3 by hand:
 
 ```sh

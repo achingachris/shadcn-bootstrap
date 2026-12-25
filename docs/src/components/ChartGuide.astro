@@ -3,11 +3,15 @@
 // values, its modifiers and tokens, and its controls. The small example at the top is the
 // type's section of registry/chart/chart.example.html (slug <type>-chart).
 import Example from "./Example.astro";
+import V5Example from "./V5Example.astro";
 import { getExamples } from "../lib/catalog";
+import { toV5 } from "../lib/v5-usage";
+import { isV5Page } from "../lib/versions";
 
 interface Props { type: string }
 const { type } = Astro.props;
 
+const v5 = isV5Page(Astro.url.pathname);
 const own = getExamples("chart");
 const minimal = own.find((e) => e.slug === (type === "tooltip" ? "tooltip" : `${type}-chart`));
 const name = type === "tooltip" ? "Tooltip" : `${type[0].toUpperCase()}${type.slice(1)} chart`;
@@ -75,10 +79,10 @@ const sectors = ["pie", "radial"].includes(type);
     </p>
   )}
 
-  {minimal && <Example code={minimal.code} title={name} frameworks />}
+  {minimal && (v5 ? <V5Example code={toV5(minimal.code)!} v6={minimal.code} title={name} /> : <Example code={minimal.code} title={name} frameworks />)}
 
   <p>
-    The charts use the <a href="/docs/components/chart/">Chart</a> component's CSS and nothing else. In React,
+    The charts use the <a href={v5 ? "/docs/v5/components/chart/" : "/docs/components/chart/"}>Chart</a> component's CSS and nothing else. In React,
     Vue or Angular, render the markup from your data: one element per {type === "radar" ? "axis" : sectors ? "sector" : "point"},
     with its values in the <code>style</code> attribute. In plain HTML, a server template or a build script does the same.
   </p>

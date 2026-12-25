@@ -13,10 +13,12 @@
 //   (converted from the HTML: <Button variant="outline">…), with the HTML for plain projects.
 //   One tab choice applies to every example on the site.
 // - `js`: load Bootstrap 6's JavaScript in the preview frame.
+// - `srcdoc`: frame this document as the output, and show `usage` as the framework code (component
+//   pages for Bootstrap 5.3, whose markup the converter doesn't read).
 import CodeBlock from "./CodeBlock.astro";
 import { frameDoc } from "../lib/build-info";
 import FrameworkTabs from "./FrameworkTabs.astro";
-import { toFrameworks } from "../lib/frameworks";
+import { toFrameworks, type FrameworkSnippets } from "../lib/frameworks";
 
 interface Props {
   code: string;
@@ -34,6 +36,8 @@ interface Props {
   minHeight?: string;
   frameworks?: boolean;
   js?: boolean;
+  srcdoc?: string;
+  usage?: FrameworkSnippets | null;
 }
 
 const {
@@ -51,13 +55,14 @@ const {
   minHeight = "10rem",
   frameworks = false,
   js = false,
+  usage = null,
 } = Astro.props;
 
 const source = code.replace(/^\n+|\s+$/g, "");
 const previewHtml = (preview ?? source).trim();
-const useFrame = Astro.props.frame ?? (Boolean(css) || document || js || base !== "bundle" || lang !== "html");
-const srcdoc = useFrame ? frameDoc({ html: previewHtml, css, base, depsCss, document, js }) : "";
-const fw = frameworks ? toFrameworks(source) : null;
+const useFrame = Astro.props.frame ?? (Boolean(css) || Boolean(Astro.props.srcdoc) || document || js || base !== "bundle" || lang !== "html");
+const srcdoc = Astro.props.srcdoc ?? (useFrame ? frameDoc({ html: previewHtml, css, base, depsCss, document, js }) : undefined);
+const fw = frameworks ? toFrameworks(source) : usage;
 ---
 <figure class="docs-example" data-example>
   <div class="docs-example-bar">

@@ -1,0 +1,134 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Dark mode
+description: Every token has a light and a dark value. Bootstrap 5.3's data-bs-theme attribute decides which one you see.
+---
+import Example from "../../../components/Example.astro";
+import V5Example from "../../../components/V5Example.astro";
+import BootstrapRef from "../../../components/BootstrapRef.astro";
+import { v5Frame } from "../../../lib/v5-frame";
+import { headScript, modeToggleHtml } from "../../../lib/v5-snippets";
+
+Each color token is written as `light-dark(light, dark)`. Bootstrap 5.3 is light until you set `data-bs-theme="dark"`, and so are the tokens: the page doesn't follow the operating system unless you [tell it to](#follow-the-system). Every example on this site has its own **Light** and **Dark** buttons to try both.
+
+## Set a mode
+
+Set Bootstrap's `data-bs-theme` attribute. On `<html>` it applies to the whole page; on any element it applies to that subtree.
+
+export const forced = `<div class="d-flex flex-wrap gap-3">
+  <div data-bs-theme="light" class="card p-3" style="width: 15rem">
+    <p class="mb-2 fw-medium">Always light</p>
+    <button type="button" class="btn btn-primary btn-sm">Button</button>
+  </div>
+  <div data-bs-theme="dark" class="card p-3" style="width: 15rem">
+    <p class="mb-2 fw-medium">Always dark</p>
+    <button type="button" class="btn btn-primary btn-sm">Button</button>
+  </div>
+</div>`;
+export const forcedV6 = `<div class="d-flex flex-wrap gap-5">
+  <div data-bs-theme="light" class="card p-5" style="width: 15rem">
+    <p class="mb-3 fw-medium">Always light</p>
+    <button type="button" class="btn btn-solid theme-primary btn-sm">Button</button>
+  </div>
+  <div data-bs-theme="dark" class="card p-5" style="width: 15rem">
+    <p class="mb-3 fw-medium">Always dark</p>
+    <button type="button" class="btn btn-solid theme-primary btn-sm">Button</button>
+  </div>
+</div>`;
+
+<V5Example code={forced} v6={forcedV6} title="data-bs-theme on a subtree" />
+
+The attribute also sets `color-scheme`, so the parts the browser draws (scrollbars, date pickers, `<select>` lists) follow.
+
+## Follow the system
+
+Put this script in `<head>`, before any CSS. It sets the attribute from the saved choice, or from the operating system when there is none, before the first paint, and keeps up when the system changes:
+
+<Example code={headScript} srcdoc={v5Frame(`<p class="mb-0 small text-body-secondary">Nothing to see: it sets <code>data-bs-theme</code> before the page renders.</p>`)} title="In the page's head" minHeight="5rem" />
+
+Without JavaScript, one rule loaded after shadcn-bootstrap switches the tokens, and with them nearly everything:
+
+export const systemCss = `@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) {
+    color-scheme: dark;
+  }
+}`;
+
+<V5Example title="Follows your system, not this page" css={systemCss} code={`<div class="bg-body border rounded-3 p-3">Your system's mode, unless data-bs-theme is set.</div>`} minHeight="6rem" />
+
+What it can't switch are the few rules Bootstrap writes for `[data-bs-theme="dark"]` itself, such as the arrow of a Native Select.
+
+## Add a toggle
+
+A toggle sets `data-bs-theme` on `<html>` and remembers the choice. Give it a **System** option too: it forgets the choice and looks the system's mode up. Removing the attribute isn't enough, since that means light. Run the snippet in the preview; it toggles that preview only. Each framework guide has the same toggle as a component: [React](/docs/v5/frameworks/react/#dark-mode), [Next.js](/docs/v5/frameworks/next/#dark-mode), [Vue](/docs/v5/frameworks/vue/#dark-mode), [Angular](/docs/v5/frameworks/angular/#dark-mode).
+
+<V5Example code={modeToggleHtml} title="Light, Dark and System" minHeight="8rem" />
+
+Use it together with the script above, which restores the saved choice on the next visit.
+
+## Custom color modes
+
+`data-bs-theme` takes any name, not only `light` and `dark`. A custom mode is a set of tokens under that name, plus the `color-scheme` it builds on: tokens you don't set keep their `light-dark()` values, and `color-scheme` picks which side they take.
+
+export const midnightCss = `[data-bs-theme="midnight"] {
+  color-scheme: dark;
+  --background: oklch(0.21 0.04 265);
+  --foreground: oklch(0.96 0.01 265);
+  --card: oklch(0.25 0.045 265);
+  --card-foreground: oklch(0.96 0.01 265);
+  --popover: oklch(0.25 0.045 265);
+  --popover-foreground: oklch(0.96 0.01 265);
+  --primary: oklch(0.75 0.13 245);
+  --primary-foreground: oklch(0.21 0.04 265);
+  --secondary: oklch(0.3 0.05 265);
+  --secondary-foreground: oklch(0.96 0.01 265);
+  --muted: oklch(0.3 0.05 265);
+  --muted-foreground: oklch(0.74 0.03 265);
+  --accent: oklch(0.33 0.055 265);
+  --accent-foreground: oklch(0.96 0.01 265);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.75 0.13 245);
+}`;
+
+export const midnightHtml = `<div data-bs-theme="midnight" class="bg-body rounded-4 p-3" style="width: 20rem">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Midnight</h3>
+      <p class="card-description">A custom color mode.</p>
+    </div>
+    <div class="card-body d-grid gap-3">
+      <input class="form-control" placeholder="Email" aria-label="Email">
+      <button type="button" class="btn btn-primary">Subscribe</button>
+    </div>
+  </div>
+</div>`;
+export const midnightV6 = `<div data-bs-theme="midnight" class="bg-body rounded-7 p-5" style="width: 20rem">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Midnight</h3>
+      <p class="card-description">A custom color mode.</p>
+    </div>
+    <div class="card-body d-grid gap-5">
+      <input class="form-control" placeholder="Email" aria-label="Email">
+      <button type="button" class="btn btn-solid theme-primary">Subscribe</button>
+    </div>
+  </div>
+</div>`;
+
+<V5Example title="A midnight mode" css={midnightCss} code={midnightHtml} v6={midnightV6} minHeight="20rem" />
+
+- The attribute is enough on `<html>` and on part of a page: the bridge maps the tokens onto Bootstrap's `--bs-*` variables again wherever `data-bs-theme` is set.
+- Load the rule after shadcn-bootstrap, since its bridge sets `color-scheme` on the root with the same specificity.
+- Set `color-scheme: dark` for a dark mode, so native controls and every token you didn't set follow.
+- Rules Bootstrap writes for the value `dark` itself don't apply to a custom mode: the arrow of a Native Select keeps its light mode color, for one.
+
+## Sass: `$color-mode-type`
+
+If you compile Bootstrap from Sass, `$color-mode-type` decides what its dark rules hang on: the attribute (`data`, the default) or `@media (prefers-color-scheme: dark)` (`media-query`). With `media-query` Bootstrap follows the system and ignores `data-bs-theme`. The tokens still follow the attribute, so add the CSS from [Follow the system](#follow-the-system) and leave the attribute out. See [Sass](/docs/v5/customize/sass/).
+
+## Why `light-dark()`
+
+One token definition covers both modes, and nested overrides just work. It needs Chrome and Edge 123+, Firefox 120+ and Safari 17.5+, all below shadcn-bootstrap's own [browser floor](/docs/v5/installation/#browser-support).
+
+<BootstrapRef v5={{ "Color modes": "customize/color-modes" }} />

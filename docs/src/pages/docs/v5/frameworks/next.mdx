@@ -1,0 +1,107 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Next.js
+eyebrow: Frameworks
+description: Use shadcn-bootstrap components in a Next.js App Router project on Bootstrap 5.3.
+---
+import Example from "../../../../components/Example.astro";
+import Terminal from "../../../../components/Terminal.astro";
+import { V5_VERSION } from "../../../../lib/build-info";
+import { addCommand, installOutput, next } from "../../../../lib/framework-snippets";
+import { v5Frame } from "../../../../lib/v5-frame";
+import { add, demoHtml, init, installCommand, jsDemoHtml, modeToggle, modeToggleHtml, nextLayout } from "../../../../lib/v5-snippets";
+
+export const copyCommand = `mkdir -p components/ui lib
+for c in button card input label; do cp node_modules/shadcn-bootstrap/dist/registry/v5/$c/react/$c.tsx components/ui/; done
+cp node_modules/shadcn-bootstrap/dist/registry/v5/lib/utils.ts lib/
+ls components/ui lib`;
+export const copyOutput = `components/ui:
+button.tsx  card.tsx  input.tsx  label.tsx
+
+lib:
+utils.ts`;
+
+Components work like shadcn/ui: the CLI copies `button.tsx`, `card.tsx` and so on into `components/ui/`, and you use `<Button variant="outline">`. Underneath they render Bootstrap 5.3 classes, styled by shadcn-bootstrap's CSS. This guide uses the App Router.
+
+## Set up the project
+
+Run `init --bootstrap 5` in the project folder. It detects Next.js, writes `components.json`, copies `tokens.css`, `bridge.css` and an empty `components/index.css` into `styles/` (`src/styles/` when your `@/*` alias points at `src/`), writes `lib/utils.ts`, and installs Bootstrap 5.3, Popper and Bootstrap's types with your package manager. Then it adds the CSS imports to `app/layout.tsx`, creates `components/bootstrap-client.tsx` and renders `<BootstrapClient />` before `</body>`. Running it again changes nothing. Pass `-y` to take the defaults and `--no-install` to print the install commands instead.
+
+<Terminal command="npx shadcn-bootstrap init --bootstrap 5" output={init.next} planned={V5_VERSION} />
+
+## Add components
+
+`add` copies each component into `components/ui/`, along with the components it needs, and its CSS into `styles/components/`, imported from `styles/components/index.css`. It needs no flag: `components.json` records the Bootstrap version. It won't overwrite a file you've edited unless you pass `--overwrite`.
+
+<Terminal command={addCommand} output={add.next} planned={V5_VERSION} />
+
+Prefer to copy by hand? Install the packages, then copy the files from shadcn-bootstrap, one folder per component under `node_modules/shadcn-bootstrap/dist/registry/v5/`, plus `lib/utils.ts`, the `cn` helper they import from `@/lib/utils`. A component's `<name>.json` lists its files and, in `registryDependencies`, the other components it needs (Input needs Label, which the commands below include). Dialog, Dropdown Menu and Tooltip also have a `<name>-behavior.ts` beside the framework folders: copy it next to the component. Their CSS then comes from the bundle (below).
+
+<Terminal command={installCommand} output={installOutput} />
+
+<Terminal command={copyCommand} output={copyOutput} />
+
+In a TypeScript project, also run `npm install --save-dev @types/bootstrap@^5.2.10`: the components import Bootstrap's types, and Bootstrap 5 ships none.
+
+## Import the CSS
+
+Bootstrap first, then shadcn-bootstrap's files, then your own, in the root layout. Order matters: Bootstrap 5.3 has no cascade layers, so a later rule wins. `init` leaves you with these imports and `<BootstrapClient />`; the inline script is yours to add.
+
+<Example title="Output: a page in this layout" label="app/layout.tsx" lang="tsx" code={nextLayout} srcdoc={v5Frame(demoHtml)} minHeight="20rem" />
+
+Copying by hand? Those three files aren't in your project: import the bundle instead, with `import "shadcn-bootstrap/v5";` in their place. It holds the tokens, the bridge and the CSS of every component with a Bootstrap 5.3 version.
+
+The inline script applies the saved color mode, or the system's, before the first paint, and `suppressHydrationWarning` stops React from warning that the script changed `<html>`. See [Dark mode](#dark-mode).
+
+## Load Bootstrap's JavaScript
+
+Bootstrap 5's JavaScript reads `document`, so it can't run on the server. Import it from a client component after hydration: `init` writes this one for you. It handles clicks and keys from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes then work in every server and client component, including the shadcn-bootstrap components. Bootstrap 5 starts some plugins from their attributes only once, when the page loads (Carousel, Scrollspy), and never starts tooltips and its own popovers. The components do it when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
+
+<Example title="Output: data-bs-toggle works" label="components/bootstrap-client.tsx" lang="tsx" code={next.bootstrapClient} srcdoc={v5Frame(jsDemoHtml)} minHeight="14rem" />
+
+## Use components
+
+Most components are plain function components. The ones that keep state or start a plugin (Dialog, Tabs, Tooltip, Slider…) start with `"use client"`, so server components can still import and render all of them.
+
+<Example title="Output" label="app/page.tsx" lang="tsx" code={next.page} srcdoc={v5Frame(demoHtml)} minHeight="20rem" />
+
+Component pages show their examples in the **React / Next.js** tab.
+
+## Image with next/image
+
+[Image](/docs/v5/components/image/) is a plain `<img>` by default. In Next.js, pass `next/image` through `asChild` so it keeps Bootstrap's `.img-fluid` / `.img-thumbnail` classes (and optimization). Put `src`, `alt`, `width`, `height` (or `fill`) on the Next.js image; put `fluid` / `thumbnail` on ours.
+
+export const nextImageCode = `import NextImage from "next/image";
+import { Figure, FigureCaption, Image } from "@/components/ui/image";
+
+export function HeroPhoto() {
+  return (
+    <Figure className="mb-0" style={{ maxWidth: "28rem" }}>
+      <Image asChild fluid className="rounded-3">
+        <NextImage
+          src="/hero.jpg"
+          alt="Product on a desk"
+          width={800}
+          height={450}
+          priority
+        />
+      </Image>
+      <FigureCaption>Optimized with next/image.</FigureCaption>
+    </Figure>
+  );
+}`;
+
+export const nextImagePreview = `<figure class="figure mb-0" style="max-width: 28rem">
+  <img class="img-fluid rounded-3" src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&dpr=2&q=80" alt="Photo by Drew Beamer">
+  <figcaption class="figure-caption">Optimized with next/image.</figcaption>
+</figure>`;
+
+<Example title="Output: fluid figure" label="components/hero-photo.tsx" lang="tsx" code={nextImageCode} srcdoc={v5Frame(nextImagePreview)} minHeight="16rem" />
+
+Thumbnails are the same pattern: `<Image asChild thumbnail><NextImage … /></Image>`.
+
+## Dark mode
+
+Bootstrap 5.3 is light until `data-bs-theme="dark"` is set. The toggle sets it on `<html>`, and **System** looks the operating system's mode up; the head script in the layout above restores the choice on the next visit.
+
+<Example title="Output: toggles the preview" label="components/mode-toggle.tsx" lang="tsx" code={modeToggle.next} srcdoc={v5Frame(modeToggleHtml)} minHeight="8rem" />

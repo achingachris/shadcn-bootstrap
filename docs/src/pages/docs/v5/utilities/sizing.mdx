@@ -1,0 +1,72 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Sizing
+description: Width and height utilities, and what to use for Tailwind's fixed sizes that Bootstrap doesn't have.
+eyebrow: Utilities
+---
+import V5Example from "../../../../components/V5Example.astro";
+import UtilityTable from "../../../../components/UtilityTable.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+
+export const widthDemo = `<div class="card w-100" style="max-width: 24rem">
+  <div class="card-header">
+    <h3 class="card-title">Storage</h3>
+    <p class="card-description">You've used 75% of your plan.</p>
+  </div>
+  <div class="card-body d-grid gap-3">
+    <div class="bg-body-secondary rounded-pill overflow-hidden" style="height: 0.5rem">
+      <div class="bg-primary h-100 w-75"></div>
+    </div>
+    <button type="button" class="btn btn-primary w-100">Upgrade plan</button>
+    <button type="button" class="btn btn-outline-secondary" style="width: fit-content">Manage storage</button>
+  </div>
+</div>`;
+
+export const heightDemo = `<div class="d-flex gap-3 w-100" style="height: 12rem; max-width: 30rem">
+  <aside class="border rounded-4 p-3 h-100 small text-body-secondary" style="width: 9rem">Sidebar, <code>h-100</code></aside>
+  <div class="d-flex flex-column gap-3 flex-fill">
+    <div class="border rounded-4 p-3 h-50 small text-body-secondary">Top half, <code>h-50</code></div>
+    <div class="border rounded-4 p-3 flex-fill small text-body-secondary">The rest, <code>flex-fill</code></div>
+  </div>
+</div>`;
+
+export const widthTw = { "w-25": "w-1/4", "w-50": "w-1/2", "w-75": "w-3/4", "w-100": "w-full", "w-auto": "w-auto", "mw-100": "max-w-full", "vw-100": "w-screen", "min-vw-100": "min-w-screen" };
+export const heightTw = { "h-25": "h-1/4", "h-50": "h-1/2", "h-75": "h-3/4", "h-100": "h-full", "h-auto": "h-auto", "mh-100": "max-h-full", "vh-100": "h-screen", "min-vh-100": "min-h-screen" };
+
+Bootstrap 5.3 sizes elements in percentages of the parent and in viewport units. There are no fixed widths or heights, and sizing utilities have no responsive versions.
+
+## Width
+
+`w-100` fills the parent, like Tailwind's `w-full`; `w-25` to `w-75` take a share of it. `mw-100` keeps an element from growing past its parent.
+
+<V5Example title="A full-width action and a usage bar" code={widthDemo} minHeight="19.5rem" />
+
+<UtilityTable match="^(w|mw|vw|min-vw)-(25|50|75|100|auto)$" tailwind={widthTw} />
+
+For a width that changes with the breakpoint, use columns: `col-12 col-md-6` is Tailwind's `w-full md:w-1/2`. See [Grid](/docs/v5/layout/grid/).
+
+Tailwind's other widths have no utility. Write them in `style` or your own CSS:
+
+| Tailwind CSS | Bootstrap 5.3 |
+| --- | --- |
+| `w-full max-w-sm` | `w-100` with `style="max-width: 24rem"` |
+| `w-full max-w-md` | `w-100` with `style="max-width: 28rem"` |
+| `w-[250px]`, `w-72` | `style="width: 250px"`, `style="width: 18rem"` |
+| `w-fit` | `style="width: fit-content"` |
+| `min-w-0` | `style="min-width: 0"` |
+
+`min-width: 0` matters in flex rows: without it a flex item can't shrink below its content, so `text-truncate` inside it never kicks in.
+
+## Height
+
+`h-100` fills a parent that has a height of its own, and `h-25` to `h-75` take a share of it. `min-vh-100` makes a page at least one screen tall.
+
+<V5Example title="Heights inside a fixed-height layout" code={heightDemo} minHeight="17rem" />
+
+<UtilityTable match="^(h|mh|vh|min-vh)-(25|50|75|100|auto)$" tailwind={heightTw} />
+
+On phones, `100vh` includes the space behind the browser's bars. For a page that tracks them, set `style="min-height: 100dvh"` (Tailwind's `min-h-dvh`) instead of the class.
+
+Fixed heights such as `h-9` and Tailwind's `size-*` (width and height together) have no utility. Components already size their controls, icons and avatars, so most of them go away when you swap in a component. For the rest, set `style="height: 2.25rem"`, or add a `size-*` class of your own as shown in [Add your own](/docs/v5/utilities/#add-your-own).
+
+<BootstrapRef v5={{ "Sizing": "utilities/sizing" }} />

@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "hover-card",
+  "title": "Hover Card",
+  "description": "For sighted users to preview content available behind a link.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".popover",
+      ".hover-card",
+      ".hover-card-trigger",
+      ".hover-card-content"
+    ],
+    "js": false
+  },
+  "files": [
+    {
+      "path": "hover-card.css",
+      "type": "css",
+      "shared": true
+    },
+    {
+      "path": "hover-card.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/hover-card.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/HoverCard.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/HoverCardContent.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/HoverCardTrigger.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/hover-card.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [
+    "popover"
+  ],
+  "cssVars": [
+    "--popover",
+    "--popover-foreground",
+    "--border",
+    "--radius"
+  ],
+  "notes": [
+    "Escape hides an open card until the pointer leaves and comes back, or focus leaves the card and comes back, as WCAG 1.4.13 (Content on Hover or Focus) asks. The React, Vue and Angular components handle it with <code>data-dismissed</code> on the root. The card itself opens with CSS alone, so in plain HTML add the script below for Escape."
+  ]
+}

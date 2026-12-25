@@ -28,7 +28,7 @@ Using a framework? Use `shadcn-bootstrap-react`, `shadcn-bootstrap-next`, `shadc
 
 Requirements for both:
 
-- Bootstrap **6** (`6.0.0-alpha.2`). Bootstrap 5 isn't supported; its class names differ.
+- Bootstrap **6** (`6.0.0-alpha.2`). To stay on Bootstrap 5.3, see [Bootstrap 5.3](#bootstrap-53) at the end: its files and class names differ.
 - Browsers: Bootstrap 6 Alpha 2's floor. Chrome and Edge 138+, Firefox 147+, Safari 26+.
 - Both projects are pre-1.0, so pin exact versions. Find the current shadcn-bootstrap release with `npm view shadcn-bootstrap version` and use that number wherever this skill says `<version>`.
 
@@ -146,3 +146,19 @@ Behavior comes from Bootstrap's data API: `data-bs-toggle="dialog"`, `"drawer"`,
 3. Toggle the OS between light and dark mode. The page follows it (Bootstrap 6 sets `color-scheme: light dark`). `<html data-bs-theme="dark">` forces dark.
 4. Click a `data-bs-toggle="collapse"` trigger to confirm Bootstrap's JavaScript runs, and check the console for module errors (a missing `type="module"` is the usual cause).
 5. Add `dir="rtl"` to `<html>` and confirm the layout mirrors.
+
+---
+
+## Bootstrap 5.3
+
+From shadcn-bootstrap `0.0.9`, a project can stay on Bootstrap 5.3 (not 5.2 or earlier). The steps are the same, with these differences:
+
+- **CDN:** link Bootstrap `5.3.9`'s `bootstrap.min.css`, then `https://cdn.jsdelivr.net/npm/shadcn-bootstrap@<version>/dist/css/v5/shadcn-bootstrap.min.css`, then the project's own CSS. Bootstrap 5's `bootstrap.bundle.min.js` is a classic script: no `type="module"`.
+- **npm:** `npm install --save-exact bootstrap@5.3.9 @popperjs/core shadcn-bootstrap`, then import `bootstrap/dist/css/bootstrap.css` and `shadcn-bootstrap/v5`. `tokens.css` and the theme files are the ones Bootstrap 6 uses.
+- **CLI:** `npx shadcn-bootstrap init --bootstrap 5`; `add`, `diff` and `list` follow it.
+- **Order matters more.** Bootstrap 5 has no cascade layers, so the project's own stylesheets must load after shadcn-bootstrap's.
+- **Markup** uses Bootstrap 5 names: `btn btn-primary`, `btn btn-outline-secondary` (outline), `btn btn-text` (ghost), `badge text-bg-primary`, `form-check`, `modal`, `d-md-flex`, `text-body-secondary`. Reference markup is in `node_modules/shadcn-bootstrap/dist/registry/v5/<name>/<name>.example.html`.
+- **Dark mode** doesn't follow the OS: set `data-bs-theme="dark"`.
+- **Tooltips and popovers** need `new bootstrap.Tooltip(el)` for each element.
+- **RTL** needs Bootstrap's `bootstrap.rtl.min.css` for its own utilities (`ms-3`, `text-start`).
+- Select, Combobox, Calendar, Date Picker, Input OTP, Password Strength, Nav Overflow and every block need Bootstrap 6. The docs list alternatives: https://shadcn-bootstrap.pages.dev/docs/v5/.

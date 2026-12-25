@@ -16,8 +16,7 @@ import { AI_PROVIDERS, componentPrompt } from "../../../lib/ai";
 import { REPO } from "../../../lib/skills";
 import { addOutput, addedFiles } from "../../../lib/cli-output";
 import { componentsIn, usageOnly } from "../../../lib/frameworks";
-import { installContextMenuHelper } from "../../../lib/context-menu-helper";
-import { installHoverCardHelper } from "../../../lib/hover-card-helper";
+import { htmlHelper } from "../../../lib/html-helpers";
 
 // A component listed under UI Blocks (Footer) gets this page at /docs/blocks/<name>/ instead:
 // pages/docs/blocks/[category].astro renders it.
@@ -134,12 +133,7 @@ const layouts = isBlockPart(entry) ? blocksIn(entry.name) : [];
 const plannedLayouts = isBlockPart(entry) ? plannedIn(entry.name) : [];
 const unreleasedLayouts = layouts.filter((b) => !isReleased({ status: "built", release: b.release } as never, VERSION));
 
-// The script a plain-HTML page adds for behavior the React, Vue and Angular components carry themselves
-// (the docs run the same functions on every page and preview).
-const htmlHelpers: Record<string, (doc: Document) => void> = { "context-menu": installContextMenuHelper, "hover-card": installHoverCardHelper };
-const helperSource = (fn: (doc: Document) => void) =>
-  fn.toString().replace(/\t/g, "  ").split("\n").map((line, i) => (i === 0 ? line : `  ${line}`)).join("\n");
-const htmlHelper = htmlHelpers[entry.name] ? `<script>\n  (${helperSource(htmlHelpers[entry.name])})(document);\n</script>` : "";
+const helper = htmlHelper(entry.name);
 
 const headings = built
   ? [
@@ -237,7 +231,7 @@ const headings = built
       {manifest.notes?.length ? (<>
         <h2 id="notes">Notes</h2>
         <ul>{manifest.notes.map((note) => <li set:html={note} />)}</ul>
-        {htmlHelper && <CodeBlock code={htmlHelper} lang="html" label="Plain HTML" />}
+        {helper && <CodeBlock code={helper} lang="html" label="Plain HTML" />}
       </>) : null}
 
       <h2 id="source">Source</h2>

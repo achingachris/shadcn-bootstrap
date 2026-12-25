@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "An indicator that can be used to show a loading state.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".spinner",
+      ".spinner-rotate",
+      ".spinner-border",
+      ".spinner-border-sm"
+    ]
+  },
+  "files": [
+    {
+      "path": "spinner.css",
+      "type": "css"
+    },
+    {
+      "path": "spinner.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/spinner.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/Spinner.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/spinner.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": []
+}

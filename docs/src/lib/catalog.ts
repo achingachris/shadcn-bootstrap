@@ -23,7 +23,7 @@ export interface Manifest {
   description: string;
   tier: number;
   bootstrap: { classes: string[]; js?: boolean };
-  files: { path: string; type: "css" | "example" | "react" | "vue" | "angular" }[];
+  files: { path: string; type: "css" | "example" | "react" | "vue" | "angular"; shared?: boolean }[];
   registryDependencies: string[];
   cssVars: string[];
   variants?: { name: string; classes: string }[];
@@ -39,7 +39,7 @@ export interface ExampleSection {
 
 export const catalog = catalogJson as unknown as { tiers: Record<string, string>; source: string; components: CatalogEntry[] };
 
-const manifestModules = import.meta.glob<Manifest>("../../../registry/*/*.json", { eager: true, import: "default" });
+const manifestModules = import.meta.glob<Manifest>(["../../../registry/*/*.json", "!../../../registry/_v5/**"], { eager: true, import: "default" });
 const exampleModules = import.meta.glob<string>("../../../registry/*/*.example.html", { eager: true, query: "?raw", import: "default" });
 
 const byFolder = <T,>(mods: Record<string, T>) =>
@@ -78,13 +78,24 @@ export function chartTitle(type: string): string {
   return type === "tooltip" ? `${name}s` : `${name} Charts`;
 }
 
+/** What each gallery page opens with. */
+export const chartLeads: Record<string, string> = {
+  area: "Area charts drawn in CSS: linear, smooth and stepped, stacked, expanded, with gradients, legends and axes.",
+  bar: "Bar charts drawn in CSS: vertical and horizontal, grouped and stacked, with labels, negative values and an active bar.",
+  line: "Line charts drawn in CSS: linear, smooth and stepped, with dots, custom dots, colors and labels.",
+  pie: "Pie and donut charts drawn in CSS: separators, labels, legends, stacked rings, text in the middle and an active sector.",
+  radar: "Radar charts drawn in CSS: polygon and circle grids, filled or bare, dots, outlines, legends and a radius axis.",
+  radial: "Radial charts drawn in CSS: rings with tracks, labels, a grid, text in the middle, and stacked rings.",
+  tooltip: "Chart tooltips: dot, line and dashed indicators or none, custom labels and formatters, icons and totals.",
+};
+
 /** The charts of one type: registry/chart/<type>.example.html, one chart per section. */
 export function getChartExamples(type: string): ExampleSection[] {
   return splitExamples(chartExamples.get(type));
 }
 
 /** Splits an example.html file on `<!-- example: Title -->` markers. */
-function splitExamples(raw: string | undefined, reserved: string[] = []): ExampleSection[] {
+export function splitExamples(raw: string | undefined, reserved: string[] = []): ExampleSection[] {
   if (!raw) return [];
   const parts = raw.split(/<!--\s*example:\s*(.+?)\s*-->/);
   const sections: ExampleSection[] = [];
@@ -100,7 +111,7 @@ function splitExamples(raw: string | undefined, reserved: string[] = []): Exampl
 }
 
 /** Ids of the fixed sections on every component page (see pages/docs/components/[slug].astro). */
-const PAGE_SECTION_IDS = ["installation", "variants", "examples", "notes", "source", "css", "css-variables"];
+export const PAGE_SECTION_IDS = ["installation", "variants", "examples", "notes", "source", "css", "css-variables"];
 
 export const components = [...catalog.components].sort((a, b) => a.title.localeCompare(b.title));
 export const builtComponents = components.filter((c) => c.status === "built");

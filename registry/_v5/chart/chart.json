@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "chart",
+  "title": "Chart",
+  "description": "Theme tokens and chrome for charts, with area, bar, line, pie, radar and radial charts drawn in CSS.",
+  "tier": 3,
+  "bootstrap": {
+    "classes": [
+      ".chart",
+      ".chart-plot",
+      ".chart-area",
+      ".chart-line",
+      ".chart-bars",
+      ".chart-grid",
+      ".chart-axis-y",
+      ".chart-series",
+      ".chart-segment",
+      ".chart-points",
+      ".chart-point",
+      ".chart-bar",
+      ".chart-label",
+      ".chart-dot",
+      ".chart-tick",
+      ".chart-tooltip",
+      ".chart-pie",
+      ".chart-radial",
+      ".chart-ring",
+      ".chart-track",
+      ".chart-sector",
+      ".chart-center",
+      ".chart-center-value",
+      ".chart-center-label",
+      ".chart-radar",
+      ".chart-radar-grid",
+      ".chart-axis-radius",
+      ".chart-legend",
+      ".chart-legend-content",
+      ".chart-legend-item",
+      ".chart-legend-swatch",
+      ".chart-tooltip-content",
+      ".chart-tooltip-label",
+      ".chart-tooltip-item",
+      ".chart-tooltip-indicator",
+      ".chart-tooltip-name",
+      ".chart-tooltip-value",
+      ".chart-tooltip-total",
+      ".chart-range",
+      ".chart-select",
+      ".chart-tabs",
+      ".chart-tab",
+      ".chart-smooth",
+      ".chart-step",
+      ".chart-gradient",
+      ".chart-cursor",
+      ".chart-bars-horizontal",
+      ".chart-dots",
+      ".chart-label-inside",
+      ".chart-bars-stacked",
+      ".chart-radial-grid",
+      ".chart-label-lines",
+      ".chart-radar-grid-fill",
+      ".chart-radar-grid-circle",
+      ".chart-radar-grid-no-spokes",
+      ".chart-radar-lines",
+      ".chart-tab-label",
+      ".chart-tab-value",
+      ".chart-tooltip-indicator-line",
+      ".chart-tooltip-indicator-dashed",
+      ".chart-tooltip-indicator-dot",
+      ".chart-tooltip-unit"
+    ],
+    "js": false
+  },
+  "files": [
+    {
+      "path": "chart.css",
+      "type": "css",
+      "shared": true
+    },
+    {
+      "path": "chart.example.html",
+      "type": "example",
+      "shared": true
+    },
+    {
+      "path": "react/chart.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/ChartContainer.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/ChartTooltip.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/ChartTooltipContent.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/ChartLegend.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/ChartLegendContent.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/chart.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--chart-1",
+    "--chart-2",
+    "--chart-3",
+    "--chart-4",
+    "--chart-5",
+    "--background",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--border",
+    "--ring",
+    "--radius"
+  ]
+}

@@ -1,0 +1,66 @@
+// Toggle Group: shadcn's toggle group. Each item is a Toggle on a <label> around a radio (single)
+// or a checkbox (multiple), which this file hides.
+//
+//   <div class="toggle-group" role="radiogroup" aria-label="Text alignment">
+//     <label class="btn toggle"><input type="radio" name="align" value="left" checked>Left</label>
+//     …
+//   </div>
+//   outline items: .toggle-outline · sizes: .btn-sm / .btn-lg on each item
+//
+// Spacing (shadcn's `spacing`, in 0.25rem steps): items sit 2 steps apart by default.
+//   other spacing: style="--sb-toggle-group-spacing: 4"
+//   joined items (spacing 0): add .btn-group, which joins borders and corners
+// role="radiogroup" for radios (single), role="group" for checkboxes (multiple).
+@use "../mixins" as *;
+
+.toggle-group {
+  --sb-toggle-group-spacing: 2;
+
+  display: inline-flex;
+  gap: calc(var(--sb-toggle-group-spacing) * 0.25rem);
+  align-items: center;
+  width: fit-content;
+  vertical-align: middle;
+
+  > .toggle {
+    position: relative;
+    flex: 0 0 auto;
+
+    // Hidden as Bootstrap's .btn-check does it.
+    > input {
+      position: absolute;
+      clip-path: inset(50%);
+      pointer-events: none;
+    }
+
+    &:has(> input:checked) {
+      color: var(--bs-btn-active-color);
+      background-color: var(--bs-btn-active-bg);
+      border-color: var(--bs-btn-active-border-color);
+    }
+
+    &:has(> input:focus-visible) {
+      z-index: 3; // the ring stays above the neighbors
+      box-shadow: var(--bs-btn-focus-box-shadow);
+    }
+
+    &:has(> input:disabled) {
+      pointer-events: none;
+      opacity: var(--bs-btn-disabled-opacity);
+    }
+  }
+}
+
+// Joined (spacing 0)
+.toggle-group.btn-group {
+  --sb-toggle-group-spacing: 0;
+
+  > .toggle:not(:has(> input:focus-visible)) {
+    box-shadow: none;
+  }
+
+  // Outline groups share one shadow, like a single control.
+  &:has(> .toggle-outline) {
+    box-shadow: $shadow-xs;
+  }
+}

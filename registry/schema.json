@@ -85,6 +85,10 @@
                   "angular"
                 ],
                 "description": "css: copied for every framework. example: docs reference markup. react/vue/angular: component source copied for that framework (React into components/ui/, Vue into components/ui/<name>/, Angular into ui/)."
+              },
+              "shared": {
+                "const": true,
+                "description": "Bootstrap 5 manifests (registry/_v5) only: the file is the Bootstrap 6 one (registry/<name>/<path>, or its Sass partial), used unchanged. The build resolves it and drops the key."
               }
             }
           }

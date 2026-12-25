@@ -1,0 +1,122 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: HTML
+description: "Use shadcn-bootstrap in a plain HTML page: Bootstrap 5.3 markup, no build step."
+eyebrow: Frameworks
+---
+import Example from "../../../../components/Example.astro";
+import V5Example from "../../../../components/V5Example.astro";
+import Terminal from "../../../../components/Terminal.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+import { bootstrap5, shadcnBootstrapCdn, V5_PACKAGE, V5_VERSION } from "../../../../lib/build-info";
+import { addCommand } from "../../../../lib/framework-snippets";
+import { v5Frame } from "../../../../lib/v5-frame";
+import { add, demoHtml, headScript, jsDemoHtml } from "../../../../lib/v5-snippets";
+
+No framework, no build step: link two stylesheets and one script from a CDN, then write Bootstrap 5.3 markup. shadcn-bootstrap's CSS turns `<button class="btn btn-primary">` into shadcn's button. Every component page has the markup to copy.
+
+## Create a page
+
+Save this as `index.html` and open it in a browser. Bootstrap's CSS goes first, then shadcn-bootstrap, then any CSS of your own. Bootstrap 5's bundle is a classic script with Popper in it, so it takes no `type="module"`.
+
+export const body = `<main class="container py-5">
+  <h1 class="fs-2 fw-semibold mb-1">Hello, world</h1>
+  <p class="text-body-secondary mb-3">Bootstrap 5.3 markup with shadcn's look.</p>
+  <div class="d-flex gap-2">
+    <button type="button" class="btn btn-primary">Get started</button>
+    <button type="button" class="btn btn-outline-secondary">Learn more</button>
+  </div>
+</main>`;
+
+export const page = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My app</title>
+  <link rel="stylesheet" href="${bootstrap5.css.href}"
+        integrity="${bootstrap5.css.integrity}" crossorigin="anonymous">
+  <link rel="stylesheet" href="${shadcnBootstrapCdn("dist/css/v5/shadcn-bootstrap.min.css", V5_PACKAGE)}">
+</head>
+<body>
+${body.replace(/^/gm, "  ")}
+  <script src="${bootstrap5.js.src}"
+          integrity="${bootstrap5.js.integrity}" crossorigin="anonymous"></script>
+</body>
+</html>`;
+
+<Example code={page} label="index.html" title="index.html" srcdoc={v5Frame(body)} minHeight="14rem" />
+
+Keep the versions in both URLs, so an update never changes your page unannounced. [Installation](/docs/v5/installation/#npm) has the npm alternative.
+
+## Load the fonts
+
+shadcn's default fonts are Geist and Geist Mono. The tokens name them but don't load them, so add them to `<head>`, or set `--font-sans` and `--font-mono` to fonts you already load (see [Theming](/docs/v5/theming/#tokens)):
+
+export const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">`;
+
+<Example
+  code={fonts}
+  title="Geist in the preview"
+  srcdoc={v5Frame(`<p class="mb-0 fs-5">The quick brown fox, in Geist. <code>And Geist Mono.</code></p>`)}
+  caption="Every preview on this site loads these two fonts."
+  minHeight="6rem"
+/>
+
+## Add components
+
+Copy a component's markup from the examples on its page. This card is [Card](/docs/v5/components/card/), [Label](/docs/v5/components/label/), [Input](/docs/v5/components/input/) and [Button](/docs/v5/components/button/):
+
+<V5Example code={demoHtml} title="Card, Label, Input and Button" minHeight="16rem" />
+
+Bootstrap's layout and utility classes work alongside: `d-flex`, `gap-2`, `col-md-6`. See [Layout](/docs/v5/layout/grid/) and [Utilities](/docs/v5/utilities/).
+
+## Interactive components
+
+Dialogs, menus, tabs and the rest work through `data-bs-*` attributes. Bootstrap's script handles them for everything on the page, including markup you add later:
+
+<V5Example code={jsDemoHtml} title="Output: data-bs-toggle works" minHeight="12rem" />
+
+Tooltips are the exception: Bootstrap 5 leaves starting them to you. Put this after Bootstrap's script, and call it again for triggers you add later:
+
+export const tooltipTrigger = `<button type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" data-bs-title="Add to library">Hover or focus me</button>`;
+
+export const tooltip = `${tooltipTrigger}
+
+<!-- After Bootstrap's script -->
+<script>
+  for (const trigger of document.querySelectorAll('[data-bs-toggle="tooltip"]')) {
+    bootstrap.Tooltip.getOrCreateInstance(trigger);
+  }
+</script>`;
+
+<Example code={tooltip} title="A tooltip, started" srcdoc={v5Frame(tooltipTrigger)} minHeight="8rem" />
+
+[Popover](/docs/v5/components/popover/) uses the browser's own `popover` attribute and needs no script. Bootstrap's own `data-bs-toggle="popover"` works too, and is started like a tooltip, with `bootstrap.Popover`. Carousel and Scrollspy start by themselves when the page loads; for markup you add after that, call `getOrCreateInstance(element)`.
+
+To open a dialog from your own code, use the `bootstrap` global: `bootstrap.Modal.getOrCreateInstance("#invite").show()`.
+
+## Dark mode
+
+Pages are light until `data-bs-theme="dark"` is set on `<html>`. To follow the system and restore a saved choice without a flash, put this in `<head>` before the stylesheets:
+
+<Example
+  code={headScript}
+  title="Applies the mode before the first paint"
+  srcdoc={v5Frame(`<p class="mb-0 small text-body-secondary">Nothing to see: it sets <code>data-bs-theme</code> before the page renders.</p>`)}
+  minHeight="5rem"
+/>
+
+To let people choose, add the Light, Dark and System buttons from [Dark mode](/docs/v5/dark-mode/#add-a-toggle).
+
+## Only the CSS you use
+
+The bundle has every component. To load only the ones you use, run `npx shadcn-bootstrap init --bootstrap 5`, then `add` the components: the CLI copies their CSS into `css/components/` and imports it from `css/components/index.css`, which `init` linked from `index.html`.
+
+<Terminal command={addCommand} output={add.html} planned={V5_VERSION} />
+
+Prefer to copy by hand? The files are in the npm package. See [Optimize](/docs/v5/customize/optimize/) for what to load.
+
+<BootstrapRef v5={{ "Introduction": "getting-started/introduction", "JavaScript": "getting-started/javascript", "Tooltips": "components/tooltips" }} />

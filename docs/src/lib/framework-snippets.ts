@@ -1,7 +1,7 @@
 // Code for the framework guides. Kept in TypeScript rather than inline in MDX, because
 // MDX strips leading spaces from multi-line strings inside indented JSX attributes.
 // Each guide renders the HTML these produce, so every snippet shows its output.
-import { bootstrap, VERSION } from "./build-info";
+import { bootstrap, bootstrap5, VERSION } from "./build-info";
 import { addBlockOutput, addOutput } from "./cli-output";
 import login01 from "../../../registry/blocks/login-01/login-01.json";
 import { toFrameworks } from "./frameworks";
@@ -404,4 +404,42 @@ ${chooseBody(4)}
     this.mode.set(next);
   }
 }`,
+};
+
+// --- Plain HTML and Bootstrap 5.3 -------------------------------------------
+
+/** What `init` prints in a plain HTML project, which links Bootstrap from the CDN. */
+export const htmlInit = `✔ Detected: Plain HTML
+? Base color: zinc
+✔ Created css/tokens.css
+✔ Created css/bridge.css
+✔ Created css/components/index.css
+✔ Wrote components.json
+✔ Updated index.html
+
+Next: npx shadcn-bootstrap add button card`;
+
+const installed = (spec: string, flag = "") => `$ npm install ${flag}${spec}\n✔ Installed ${spec}`;
+
+/**
+ * `init --bootstrap 5` prints the same, plus the version it settled on and the packages
+ * Bootstrap 5's JavaScript needs: Popper, and types in a TypeScript project.
+ */
+const onBootstrap5 = (output: string) =>
+  output
+    .replace("\n", `\n✔ Bootstrap: ${bootstrap5.version}\n`)
+    .replace(
+      installed(`bootstrap@${bootstrap.version}`, "--save-exact "),
+      [
+        installed(`bootstrap@${bootstrap5.version}`, "--save-exact "),
+        installed("@popperjs/core@^2.11.8"),
+        installed("@types/bootstrap@^5.2.10", "--save-dev "),
+      ].join("\n"),
+    );
+
+export const initV5 = {
+  next: onBootstrap5(next.init),
+  vue: onBootstrap5(vue.init),
+  angular: onBootstrap5(angular.init),
+  html: onBootstrap5(htmlInit),
 };

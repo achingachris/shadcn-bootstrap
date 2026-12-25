@@ -4,7 +4,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { rewriteImports } from "../files.js";
-import { FRAMEWORKS, readConfig } from "../project.js";
+import { FRAMEWORKS, bootstrapMajor, readConfig } from "../project.js";
 import { openRegistry } from "../registry.js";
 import { CliError, dim, info, ok, readText, sha256, unifiedDiff, warn } from "../util.js";
 import { owners, plan, upstream } from "./add.js";
@@ -76,8 +76,10 @@ const hasInitFiles = (config) => Object.keys(config.files ?? {}).length > 0;
 
 export async function diff(cwd, names, flags) {
   const config = readConfig(cwd);
-  const registry = await openRegistry(flags.registry ?? config.registry);
+  const registry = await openRegistry(flags.registry ?? config.registry, bootstrapMajor(config));
   const installed = Object.keys(config.installed);
+  // What an upgraded or downgraded project still records but this registry doesn't have.
+  const gone = (name) => (registry.major === 5 ? `${name} is Bootstrap 6 only, and this project uses Bootstrap 5` : `${name} is no longer in the registry`);
   if (!installed.length && !hasInitFiles(config)) return info(`Nothing installed yet. Run "npx shadcn-bootstrap add button".`);
 
   if (!names.length) {
@@ -93,7 +95,7 @@ export async function diff(cwd, names, flags) {
       const c = await changes(registry, config, cwd, name);
       if (c === null) {
         any = true;
-        warn(`${name}: no longer in the registry`);
+        warn(gone(name));
       } else list(name, c);
     }
     if (!any) return ok(`Every installed file matches the registry (${registry.version}).`);
@@ -111,7 +113,7 @@ export async function diff(cwd, names, flags) {
     } else {
       if (!config.installed[name]) throw new CliError(`${name} isn't installed. Run "npx shadcn-bootstrap add ${name}".`);
       c = await changes(registry, config, cwd, name);
-      if (c === null) throw new CliError(`${name} is no longer in the registry.`);
+      if (c === null) throw new CliError(`${gone(name)}.`);
     }
     if (!c.length) ok(`${name} matches the registry (${registry.version}).`);
     else any = true;

@@ -1,0 +1,71 @@
+// Close Button: a ghost icon button with lucide's X, on Bootstrap 5's .btn-close.
+//
+//   <button type="button" class="btn-close" aria-label="Close"></button>     size="default" (2rem, like Button icon-sm)
+//   + .btn-close-sm                                                         size="sm" (1.5rem)
+//   data-bs-dismiss="alert|toast|modal|offcanvas" closes its parent (Bootstrap's JS)
+//
+// The X is a mask on ::before, so it takes the text color and the button can have a background.
+@use "../mixins" as *;
+
+.btn-close {
+  --bs-btn-close-color: var(--foreground);
+  --bs-btn-close-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M18 6 6 18'/%3e%3cpath d='m6 6 12 12'/%3e%3c/svg%3e");
+  --bs-btn-close-opacity: 0.7;
+  --bs-btn-close-hover-opacity: 1;
+  --bs-btn-close-focus-shadow: none;
+  --bs-btn-close-disabled-opacity: 0.5;
+  --sb-close-button-size: 2rem;
+  --sb-close-button-icon-size: 1rem;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--sb-close-button-size);
+  height: var(--sb-close-button-size);
+  padding: 0;
+  background: transparent;
+  filter: none;
+  border-radius: var(--bs-border-radius);
+  transition: color 0.15s, background-color 0.15s, opacity 0.15s;
+
+  &::before {
+    flex-shrink: 0;
+    width: var(--sb-close-button-icon-size);
+    height: var(--sb-close-button-icon-size);
+    content: "";
+    background-color: currentcolor;
+    mask: var(--bs-btn-close-bg) center / contain no-repeat;
+  }
+
+  &:hover {
+    color: var(--accent-foreground);
+    background-color: light-dark(var(--accent), color-mix(in oklch, var(--accent) 50%, transparent));
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  @media (forced-colors: active) {
+    &::before {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+  }
+}
+
+// In an alert or a toast header the X takes the text color around it.
+:where(.alert, .toast-header) .btn-close {
+  --bs-btn-close-color: currentcolor;
+}
+
+.btn-close-white {
+  --bs-btn-close-color: #fff;
+}
+
+.btn-close-sm {
+  --sb-close-button-size: 1.5rem;
+  --sb-close-button-icon-size: 0.875rem;
+}

@@ -1,0 +1,106 @@
+// Native Select: shadcn's native select on Bootstrap 5's .form-select, with its sizes. Same height,
+// border and ring as Input, whose --sb-input-* sizes it shares; a muted chevron for light and dark.
+@use "../mixins" as *;
+
+// An SVG background can't read a CSS variable, so each mode has a chevron in its --muted-foreground.
+@function chevron($color) {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23#{$color}' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.form-select {
+  --bs-form-select-bg-img: #{chevron("737373")};
+  --sb-input-height: 2.25rem;
+  --sb-input-padding-x: 0.75rem;
+  --sb-input-padding-y: 0.25rem;
+
+  min-height: var(--sb-input-height);
+  padding-block: var(--sb-input-padding-y);
+  padding-inline: var(--sb-input-padding-x) 2.25rem;
+  font-size: 1rem; // at least 16px on phones, where iOS zooms into smaller controls
+  cursor: pointer;
+  background-color: var(--bs-btn-input-bg);
+  background-image: var(--bs-form-select-bg-img);
+  background-size: 1rem 1rem;
+  border-color: var(--input);
+  border-radius: var(--bs-border-radius);
+  box-shadow: $shadow-xs;
+
+  @media (width >= 768px) {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  &:dir(rtl) {
+    background-position: left 0.75rem center;
+  }
+
+  &:focus {
+    border-color: var(--ring);
+    box-shadow: $shadow-xs;
+
+    @include focus-ring;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: var(--bs-btn-input-bg);
+    opacity: 0.5;
+  }
+
+  &.is-valid:focus,
+  .was-validated &:valid:focus {
+    outline-color: var(--bs-success-focus-ring);
+    box-shadow: $shadow-xs;
+  }
+
+  @include invalid {
+    border-color: var(--destructive);
+
+    &:focus {
+      outline-color: var(--bs-danger-focus-ring);
+      box-shadow: $shadow-xs;
+    }
+  }
+
+  // Bootstrap makes room for a red or green icon; shadcn only colors the border and ring.
+  &:is(.is-valid, .is-invalid):not([multiple]),
+  .was-validated &:not([multiple]) {
+    &:not([size]),
+    &[size="1"] {
+      padding-inline: var(--sb-input-padding-x) 2.25rem;
+      background-position: right 0.75rem center;
+      background-size: 1rem 1rem;
+
+      &:dir(rtl) {
+        background-position: left 0.75rem center;
+      }
+    }
+  }
+
+  &[multiple],
+  &[size]:not([size="1"]) {
+    padding-inline-end: var(--sb-input-padding-x);
+    background-image: none;
+  }
+
+  option,
+  optgroup {
+    color: var(--popover-foreground);
+    background-color: var(--popover);
+  }
+}
+
+[data-bs-theme="dark"] .form-select:not([data-bs-theme="light"] *) {
+  --bs-form-select-bg-img: #{chevron("a1a1a1")};
+}
+
+.form-select-sm {
+  --sb-input-height: 2rem;
+  --sb-input-padding-x: 0.5rem;
+}
+
+.form-select-lg {
+  --sb-input-height: 2.5rem;
+  --sb-input-padding-x: 1rem;
+  --sb-input-padding-y: 0.5rem;
+}

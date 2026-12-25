@@ -1,47 +1,11 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { HTML, NEXT, VUE, cli, json, project, read, root, run } from "./helpers.js";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
-const cli = join(root, "dist/bin/cli.js");
-
-function write(dir, files) {
-  for (const [path, contents] of Object.entries(files)) {
-    const file = join(dir, path);
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, contents);
-  }
-}
-
-function run(cwd, args) {
-  const res = spawnSync(process.execPath, [cli, ...args, "--cwd", cwd], { encoding: "utf8" });
-  return { status: res.status, out: `${res.stdout}${res.stderr}` };
-}
-
-const read = (dir, path) => readFileSync(join(dir, path), "utf8");
-const json = (dir, path) => JSON.parse(read(dir, path));
 const sha256 = (s) => createHash("sha256").update(s).digest("hex");
-
-const NEXT = {
-  "package.json": `{ "name": "next-app", "private": true, "dependencies": { "next": "15.0.0", "react": "19.0.0" } }\n`,
-  "tsconfig.json": `{ "compilerOptions": { "paths": { "@/*": ["./*"] } } }\n`,
-  "app/layout.tsx": `export default function RootLayout({ children }) {\n  return (\n    <html lang="en">\n      <body>{children}</body>\n    </html>\n  );\n}\n`,
-};
-const HTML = { "index.html": `<!doctype html>\n<html lang="en">\n<head>\n</head>\n<body>\n</body>\n</html>\n` };
-const VUE = {
-  "package.json": `{ "name": "vue-app", "private": true, "dependencies": { "vue": "3.5.0" } }\n`,
-  "src/main.ts": `import { createApp } from "vue";\n`,
-};
-
-function project(files) {
-  const dir = mkdtempSync(join(tmpdir(), "sb-cli-"));
-  write(dir, files);
-  return dir;
-}
 
 describe("CLI", () => {
   it("inits and adds button in a plain HTML folder, then leaves a second init alone", () => {
@@ -186,7 +150,7 @@ describe("init", () => {
       "package.json": `{ "name": "app", "private": true, "dependencies": { "react": "19.0.0", "bootstrap": "^5.3.8" } }\n`,
       "src/main.tsx": `import "./index.css";\n`,
     });
-    const init = run(dir, ["init", "-y", "--no-install"]);
+    const init = run(dir, ["init", "-y", "--no-install", "--bootstrap", "6"]);
     expect(init.status).toBe(0);
     expect(init.out).toContain("package.json has bootstrap ^5.3.8");
     expect(init.out).toMatch(/npm install --save-exact bootstrap@6\.\d+\.\d+/);

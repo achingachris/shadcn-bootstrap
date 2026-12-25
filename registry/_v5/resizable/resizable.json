@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "resizable",
+  "title": "Resizable",
+  "description": "Resizable panel group layout and handle styling. Drag and keyboard resizing are not built yet; the handle is not focusable.",
+  "tier": 3,
+  "bootstrap": {
+    "classes": [
+      ".resizable-panel-group",
+      ".resizable-panel",
+      ".resizable-handle",
+      ".resizable-handle-grip"
+    ],
+    "js": false
+  },
+  "files": [
+    {
+      "path": "resizable.css",
+      "type": "css",
+      "shared": true
+    },
+    {
+      "path": "resizable.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/resizable.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/ResizablePanelGroup.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/ResizablePanel.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/ResizableHandle.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/utils.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/resizable.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--border",
+    "--muted-foreground",
+    "--ring",
+    "--radius"
+  ]
+}

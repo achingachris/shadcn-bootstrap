@@ -1,0 +1,265 @@
+"use client";
+
+import * as React from "react";
+import { connectMenu } from "@/components/ui/dropdown-menu-behavior";
+import { cn } from "@/lib/utils";
+
+// Bootstrap 5's Dropdown opens, closes and positions the menu; dropdown-menu-behavior.ts adds
+// submenus and arrow keys. Placement and offset go on the trigger:
+// <DropdownMenuTrigger data-bs-placement="bottom-end" data-bs-offset="0,4">.
+
+// Children passed from a Server Component can arrive as a lazy reference instead of an element
+// (Next.js does this in development). asChild unwraps it before merging props into it.
+function resolveChild(child: React.ReactNode): React.ReactNode {
+  const lazy = child as { $$typeof?: symbol; _payload?: PromiseLike<React.ReactNode> } | null;
+  return lazy?.$$typeof === Symbol.for("react.lazy") && typeof lazy._payload?.then === "function"
+    ? React.use(lazy._payload)
+    : child;
+}
+
+/** Render the single child element with these props instead of the default element. */
+function asChildElement(children: React.ReactNode, props: Record<string, unknown>, className: string) {
+  children = resolveChild(children);
+  if (!React.isValidElement<{ className?: string }>(children)) return null;
+  return React.cloneElement(children, {
+    ...props,
+    className: cn(className, children.props.className),
+  } as React.Attributes & { className: string });
+}
+
+function DropdownMenu({ className, ref, ...props }: React.ComponentProps<"div">) {
+  const root = React.useRef<HTMLDivElement>(null);
+  React.useImperativeHandle(ref, () => root.current!);
+  React.useEffect(() => connectMenu(root.current!), []);
+  return <div ref={root} data-slot="dropdown-menu" className={cn("dropdown dropdown-contents", className)} {...props} />;
+}
+
+/** No portal: the menu stays next to its trigger. data-bs-strategy="fixed" on the trigger gets it out of a scroll area. */
+function DropdownMenuPortal({ children }: { children?: React.ReactNode }) {
+  return <>{children}</>;
+}
+
+type DropdownMenuTriggerProps = React.ComponentProps<"button"> & {
+  /** Render the single child (e.g. a <Button>) as the trigger. */
+  asChild?: boolean;
+};
+
+function DropdownMenuTrigger({ className, asChild = false, children, ...props }: DropdownMenuTriggerProps) {
+  const attrs = {
+    "data-slot": "dropdown-menu-trigger",
+    "data-bs-toggle": "dropdown",
+    "aria-haspopup": "menu" as const,
+    "aria-expanded": false,
+    ...props,
+  };
+  if (asChild) {
+    const child = asChildElement(children, attrs, className ?? "");
+    if (child) return child;
+  }
+  return (
+    <button type="button" className={className} {...attrs}>
+      {children}
+    </button>
+  );
+}
+
+function DropdownMenuContent({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="dropdown-menu-content" role="menu" className={cn("dropdown-menu", className)} {...props} />;
+}
+
+/** Groups items for readability; renders no element. */
+function DropdownMenuGroup({ children }: { children?: React.ReactNode }) {
+  return <>{children}</>;
+}
+
+function DropdownMenuLabel({ className, inset, ...props }: React.ComponentProps<"div"> & { inset?: boolean }) {
+  return (
+    <div
+      data-slot="dropdown-menu-label"
+      data-inset={inset || undefined}
+      className={cn("dropdown-header", inset && "menu-item-inset", className)}
+      {...props}
+    />
+  );
+}
+
+type DropdownMenuItemProps = React.ComponentProps<"button"> & {
+  inset?: boolean;
+  variant?: "default" | "destructive";
+  /** Render the single child (e.g. an <a>) as the item. */
+  asChild?: boolean;
+};
+
+function DropdownMenuItem({ className, inset, variant = "default", asChild = false, disabled, children, ...props }: DropdownMenuItemProps) {
+  const classes = cn("dropdown-item", inset && "menu-item-inset", variant === "destructive" && "text-danger", className);
+  const attrs = { "data-slot": "dropdown-menu-item", "data-inset": inset || undefined, "data-variant": variant, role: "menuitem", ...props };
+  if (asChild) {
+    // A link can't be :disabled: .disabled + aria-disabled style it and make
+    // Bootstrap's keyboard navigation skip it. Other elements get `disabled`.
+    children = resolveChild(children);
+    const isLink = React.isValidElement(children) && children.type === "a";
+    const child = isLink
+      ? asChildElement(children, { ...attrs, "aria-disabled": disabled || undefined }, cn(classes, disabled && "disabled"))
+      : asChildElement(children, { ...attrs, disabled }, classes);
+    if (child) return child;
+  }
+  return (
+    <button type="button" className={classes} disabled={disabled} {...attrs}>
+      {children}
+    </button>
+  );
+}
+
+const indicatorSvg = {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": true,
+} as const;
+
+type DropdownMenuCheckboxItemProps = Omit<React.ComponentProps<"button">, "defaultChecked"> & {
+  checked?: boolean;
+  defaultChecked?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
+};
+
+function DropdownMenuCheckboxItem({
+  className,
+  checked,
+  defaultChecked = false,
+  onCheckedChange,
+  onClick,
+  children,
+  ...props
+}: DropdownMenuCheckboxItemProps) {
+  const [uncontrolled, setUncontrolled] = React.useState(defaultChecked);
+  const isChecked = checked ?? uncontrolled;
+  return (
+    <button
+      type="button"
+      data-slot="dropdown-menu-checkbox-item"
+      role="menuitemcheckbox"
+      aria-checked={isChecked}
+      className={cn("dropdown-item", className)}
+      onClick={(event) => {
+        onClick?.(event);
+        if (event.defaultPrevented) return;
+        if (checked === undefined) setUncontrolled(!isChecked);
+        onCheckedChange?.(!isChecked);
+      }}
+      {...props}
+    >
+      <span className="menu-item-indicator">
+        <svg {...indicatorSvg}>
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </span>
+      {children}
+    </button>
+  );
+}
+
+type RadioGroupContextValue = { value?: string; select: (value: string) => void };
+const DropdownMenuRadioGroupContext = React.createContext<RadioGroupContextValue | null>(null);
+
+type DropdownMenuRadioGroupProps = {
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  children?: React.ReactNode;
+};
+
+/** Holds the selected value for its DropdownMenuRadioItems; renders no element. */
+function DropdownMenuRadioGroup({ value, defaultValue, onValueChange, children }: DropdownMenuRadioGroupProps) {
+  const [uncontrolled, setUncontrolled] = React.useState(defaultValue);
+  const ctx: RadioGroupContextValue = {
+    value: value ?? uncontrolled,
+    select: (next) => {
+      if (value === undefined) setUncontrolled(next);
+      onValueChange?.(next);
+    },
+  };
+  return <DropdownMenuRadioGroupContext value={ctx}>{children}</DropdownMenuRadioGroupContext>;
+}
+
+type DropdownMenuRadioItemProps = Omit<React.ComponentProps<"button">, "value"> & { value: string };
+
+function DropdownMenuRadioItem({ className, value, onClick, children, ...props }: DropdownMenuRadioItemProps) {
+  const group = React.useContext(DropdownMenuRadioGroupContext);
+  return (
+    <button
+      type="button"
+      data-slot="dropdown-menu-radio-item"
+      role="menuitemradio"
+      value={value}
+      aria-checked={group?.value === value}
+      className={cn("dropdown-item", className)}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) group?.select(value);
+      }}
+      {...props}
+    >
+      <span className="menu-item-indicator">
+        <svg {...indicatorSvg}>
+          <circle cx="12" cy="12" r="10" />
+        </svg>
+      </span>
+      {children}
+    </button>
+  );
+}
+
+function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
+  return <span data-slot="dropdown-menu-shortcut" className={cn("menu-shortcut", className)} {...props} />;
+}
+
+function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<"hr">) {
+  return <hr data-slot="dropdown-menu-separator" className={cn("dropdown-divider", className)} {...props} />;
+}
+
+function DropdownMenuSub({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="dropdown-menu-sub" className={cn("submenu dropend", className)} {...props} />;
+}
+
+function DropdownMenuSubTrigger({ className, inset, ...props }: React.ComponentProps<"button"> & { inset?: boolean }) {
+  return (
+    <button
+      type="button"
+      data-slot="dropdown-menu-sub-trigger"
+      data-bs-toggle="dropdown"
+      data-inset={inset || undefined}
+      role="menuitem"
+      aria-haspopup="menu"
+      aria-expanded={false}
+      className={cn("dropdown-item", inset && "menu-item-inset", className)}
+      {...props}
+    />
+  );
+}
+
+function DropdownMenuSubContent({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="dropdown-menu-sub-content" role="menu" className={cn("dropdown-menu", className)} {...props} />;
+}
+
+export {
+  DropdownMenu,
+  DropdownMenuPortal,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuItem,
+  DropdownMenuCheckboxItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+};

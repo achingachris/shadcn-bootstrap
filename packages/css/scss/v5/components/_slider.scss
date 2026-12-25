@@ -1,0 +1,105 @@
+// Slider: shadcn's slider on Bootstrap 5's range input.
+//
+//   <input type="range" class="form-range" min="0" max="100" value="50">
+//
+// The filled part of the track is --sb-slider-fill (0 to 1), which the components set. In plain HTML
+// the browser works it out: Firefox has a pseudo-element for it, and the others follow the thumb
+// with a scroll-driven animation. Where neither exists the track stays empty until you set it.
+
+@property --sb-slider-fill {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.form-range {
+  --sb-slider-thumb-border-color: var(--primary);
+  --sb-slider-ring-color: var(--bs-focus-ring-color);
+  --sb-slider-direction: to right;
+
+  &:dir(rtl) {
+    --sb-slider-direction: to left;
+  }
+
+  &[aria-invalid="true"],
+  &.is-invalid {
+    --sb-slider-thumb-border-color: var(--destructive);
+    --sb-slider-ring-color: var(--bs-danger-focus-ring);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+
+  &::-webkit-slider-runnable-track {
+    height: 0.375rem;
+    background-color: var(--muted);
+    background-image: linear-gradient(var(--sb-slider-direction), var(--primary) calc(var(--sb-slider-fill) * 100%), transparent 0);
+  }
+
+  &::-moz-range-track {
+    height: 0.375rem;
+    background-color: var(--muted);
+  }
+
+  &::-moz-range-progress {
+    height: 0.375rem;
+    background-color: var(--primary);
+    border-radius: 1rem;
+  }
+
+  // A selector list with another browser's pseudo-element is invalid, so each gets its own rules.
+  @each $thumb in "::-webkit-slider-thumb", "::-moz-range-thumb" {
+    &#{$thumb} {
+      box-sizing: border-box;
+      background-color: var(--background);
+      border: 1px solid var(--sb-slider-thumb-border-color);
+      box-shadow: var(--bs-box-shadow-sm);
+    }
+
+    &:active#{$thumb},
+    &:disabled#{$thumb} {
+      background-color: var(--background);
+    }
+
+    &:focus#{$thumb} {
+      box-shadow: var(--bs-box-shadow-sm);
+    }
+
+    // shadcn shows a 4px ring on hover and focus.
+    &:hover#{$thumb},
+    &:focus-visible#{$thumb} {
+      outline: 4px solid var(--sb-slider-ring-color);
+    }
+  }
+
+  &::-webkit-slider-thumb {
+    margin-top: -0.3125rem; // centers 1rem on the track
+  }
+}
+
+// Only left to right: browsers don't agree on which way the timeline runs in RTL.
+@supports (animation-timeline: view()) and (timeline-scope: none) {
+  .form-range:dir(ltr):not([style*="--sb-slider-fill"]) {
+    padding-inline: 0.25rem; // room for the ring, which overflow would clip
+    overflow: hidden; // makes the input the scroller the thumb is measured against
+    animation: sb-slider-fill linear both;
+    animation-timeline: --sb-slider-thumb;
+    animation-range: contain;
+    timeline-scope: --sb-slider-thumb;
+
+    &::-webkit-slider-thumb {
+      view-timeline: --sb-slider-thumb inline;
+    }
+  }
+
+  @keyframes sb-slider-fill {
+    from {
+      --sb-slider-fill: 1;
+    }
+
+    to {
+      --sb-slider-fill: 0;
+    }
+  }
+}

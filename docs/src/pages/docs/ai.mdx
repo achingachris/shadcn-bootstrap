@@ -7,10 +7,8 @@ import Terminal from "../../components/Terminal.astro";
 import CodeBlock from "../../components/CodeBlock.astro";
 import { projectAgentsMd } from "../../lib/ai";
 import { skills, REPO } from "../../lib/skills";
-import { allPages } from "../../lib/nav";
+import { guideTitle } from "../../lib/nav";
 import BootstrapRef from "../../components/BootstrapRef.astro";
-
-export const guideTitle = (href) => (href === "/docs/components/" ? "Components" : allPages.find((p) => p.href === href)?.title ?? href);
 
 shadcn-bootstrap ships **agent skills**: focused, step-by-step playbooks for coding agents such as Claude Code, Cursor, GitHub Copilot and Codex. Each skill is a `SKILL.md` file whose description tells the agent when it applies, and whose steps follow these docs. They use the same format as [Bootstrap 6's own skills](https://getbootstrap.com/docs/6.0/getting-started/ai/#skills), adapted for shadcn-bootstrap.
 
@@ -45,7 +43,7 @@ Every skill's page shows the whole skill, with buttons to copy or download its `
   </table>
 </div>
 
-The setup skills follow the framework guides, the components skill covers adding and using components (copied by `npx shadcn-bootstrap add`, or by hand from the package; every component is built, gated by each entry's catalog `release`), the migration skills move a shadcn/ui or Bootstrap 5 project over, the upgrade skill moves a project to a newer shadcn-bootstrap or Bootstrap 6 alpha and merges upstream changes into the components you copied, the agents skill sets up your own project's agents (below), and the contributor skill follows the repository's `AGENTS.md` for changing or reviewing those components, starting with a check that Bootstrap 6 doesn't already ship the base.
+The setup skills follow the framework guides, the components skill covers adding and using components (copied by `npx shadcn-bootstrap add`, or by hand from the package; every component is built, gated by each entry's catalog `release`), the migration skills move a shadcn/ui project over, or a Bootstrap 5 one (to Bootstrap 6, or staying on 5.3), the upgrade skill moves a project to a newer shadcn-bootstrap or Bootstrap 6 alpha and merges upstream changes into the components you copied, the agents skill sets up your own project's agents (below), and the contributor skill follows the repository's `AGENTS.md` for changing or reviewing those components, starting with a check that Bootstrap 6 doesn't already ship the base.
 
 ## Bootstrap's skills
 
@@ -55,7 +53,7 @@ shadcn-bootstrap runs on stock Bootstrap 6, so Bootstrap's own skills apply too:
 
 ## Set up your project's agents
 
-Skills cover tasks. For everyday work, also give your agents the project's rules, so they stop writing Tailwind classes, Radix imports and Bootstrap 5 class names. Put them once in `AGENTS.md` at your project root, which Codex, Cursor and GitHub Copilot's coding agent read. Replace each `<…>` with your project's paths and drop the lines that don't apply. The `shadcn-bootstrap-agents` skill does this for you, reading the paths from your project.
+Skills cover tasks. For everyday work, also give your agents the project's rules, so they stop writing Tailwind classes, Radix imports and Bootstrap 5 class names. Put them once in `AGENTS.md` at your project root, which Codex, Cursor and GitHub Copilot's coding agent read. Replace each `<…>` with your project's paths and drop the lines that don't apply. The `shadcn-bootstrap-agents` skill does this for you, reading the paths from your project, and has the lines to change on [Bootstrap 5.3](/docs/v5/ai/).
 
 <CodeBlock code={projectAgentsMd} lang="md" label="AGENTS.md" />
 

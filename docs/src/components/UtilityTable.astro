@@ -1,11 +1,12 @@
 ---
-// Class reference table for a family of Bootstrap 6 utilities, read from the installed
+// Class reference table for a family of Bootstrap utilities, read from the installed
 // bootstrap.css at build time so it follows each alpha: <UtilityTable match="^gap-" />.
 // Only base (non-responsive) rules inside `@layer utilities` and `@layer helpers` are listed.
 // `tailwind` maps a class to its Tailwind equivalent for the third column.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { bridgeCss, ROOT } from "../lib/build-info";
+import { isV5Page } from "../lib/versions";
 
 interface Props {
   /** Regular expression (source) the class name must match, e.g. "^(m|mx|my)-". */
@@ -19,14 +20,20 @@ interface Props {
 }
 const { match, tailwind, exclude, limit = 24 } = Astro.props;
 
-const css = readFileSync(join(ROOT, "node_modules/bootstrap/dist/css/bootstrap.css"), "utf8");
+// On a Bootstrap 5.3 page the classes come from Bootstrap 5 and our CSS for it, which has no layers:
+// a later rule for the same class wins.
+const v5 = isV5Page(Astro.url.pathname);
+const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
+const css = v5
+  ? `${read("node_modules/bootstrap5/dist/css/bootstrap.css")}\n${read("dist/css/v5/shadcn-bootstrap.css")}`
+  : read("node_modules/bootstrap/dist/css/bootstrap.css");
 
 // Root custom properties, so `var(--bs-spacer-3)` can show its value. shadcn-bootstrap's bridge
 // re-points many of them at its own tokens (--bs-primary-fg: var(--primary)), so its values win
 // over Bootstrap's own: the table shows what a project with the bridge gets.
 const declared = /(--bs-[\w-]+):\s*([^;{}]+);/g;
 const vars = new Map<string, string>();
-for (const m of bridgeCss().matchAll(declared)) if (!vars.has(m[1])) vars.set(m[1], m[2].trim());
+for (const m of (v5 ? read("dist/css/v5/bridge.css") : bridgeCss()).matchAll(declared)) if (!vars.has(m[1])) vars.set(m[1], m[2].trim());
 for (const m of css.matchAll(declared)) if (!vars.has(m[1])) vars.set(m[1], m[2].trim());
 const MAX_VALUE = 60;
 /** What `--bs-x` resolves to: its value, followed through any chain of single var() references. */
@@ -43,8 +50,13 @@ const rules: { cls: string; raw: string; decls: string }[] = [];
 const seen = new Set<string>();
 const re = new RegExp(match);
 const ex = exclude ? new RegExp(exclude) : null;
-for (const layer of css.matchAll(/@layer (utilities|helpers) \{\n([\s\S]*?)\n\}\n/g)) {
-  for (const m of layer[2].matchAll(/^ {2}\.([a-z0-9\\:-]+(?:\\:[a-z0-9-]+)?) \{\n([\s\S]*?)\n {2}\}/gm)) {
+const sources = v5
+  ? [[...css.matchAll(/^\.([a-z0-9-]+) \{\n([\s\S]*?)\n\}/gm)].reverse()]
+  : [...css.matchAll(/@layer (utilities|helpers) \{\n([\s\S]*?)\n\}\n/g)].map((layer) => [
+      ...layer[2].matchAll(/^ {2}\.([a-z0-9\\:-]+(?:\\:[a-z0-9-]+)?) \{\n([\s\S]*?)\n {2}\}/gm),
+    ]);
+for (const source of sources) {
+  for (const m of source) {
     const cls = m[1].replace(/\\/g, "");
     if (cls.includes(":") || !re.test(cls) || (ex && ex.test(cls)) || seen.has(cls)) continue;
     seen.add(cls);
@@ -66,10 +78,12 @@ for (const layer of css.matchAll(/@layer (utilities|helpers) \{\n([\s\S]*?)\n\}\
     rules.push({ cls, raw: m[1], decls });
   }
 }
+if (v5) rules.reverse();
 const head = rules.slice(0, limit);
 // Only some families have breakpoint versions (md:d-flex, md:gap-3; no md:opacity-50): name one
 // that exists, or say nothing.
-const responsive = rules.find((r) => css.includes(`.md\\:${r.raw} {`));
+const mdClass = (cls: string) => (v5 ? cls.replace(/^([a-z]+(?:-(?:content|items|self|gap|fit))?)-/, "$1-md-") : `md:${cls}`);
+const responsive = rules.find((r) => mdClass(r.raw) !== r.raw && css.includes(`.${mdClass(r.raw).replace(":", "\\:")} {`));
 const rest = rules.slice(limit);
 ---
 <div class="docs-table-wrap">
@@ -95,5 +109,5 @@ const rest = rules.slice(limit);
   )}
 </div>
 {responsive && (
-  <p class="docs-utility-note small fg-3">Responsive versions take a breakpoint prefix: <code>md:{responsive.cls}</code>.</p>
+  <p class="docs-utility-note small fg-3">{v5 ? "Responsive versions have the breakpoint in the name" : "Responsive versions take a breakpoint prefix"}: <code>{mdClass(responsive.cls)}</code>.</p>
 )}

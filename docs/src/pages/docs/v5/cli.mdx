@@ -1,0 +1,190 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: CLI
+description: Set up a React, Next.js, Vue, Angular or plain HTML project on Bootstrap 5.3 and copy components and their CSS into it.
+---
+import Terminal from "../../../components/Terminal.astro";
+import CodeBlock from "../../../components/CodeBlock.astro";
+import FrameworkTabs from "../../../components/FrameworkTabs.astro";
+import { bootstrap5, V5_VERSION } from "../../../lib/build-info";
+import { refusedOutput, stopOutput, switchTo5Output, v5Alternative, v5Components, v6OnlyComponents } from "../../../lib/bootstrap5";
+import { addOutput } from "../../../lib/cli-output";
+import { init } from "../../../lib/v5-snippets";
+
+export const config = `{
+  "$schema": "https://cdn.jsdelivr.net/npm/shadcn-bootstrap@${V5_VERSION}/dist/registry/schema.json#/$defs/config",
+  "registry": "https://cdn.jsdelivr.net/npm/shadcn-bootstrap@${V5_VERSION}/dist/registry",
+  "bootstrap": "${bootstrap5.version}",
+  "framework": "next",
+  "theme": "zinc",
+  "paths": {
+    "styles": "styles",
+    "components": "components/ui",
+    "utils": "lib/utils"
+  },
+  "installed": {
+    "button": {
+      "version": "${V5_VERSION}",
+      "files": {
+        "styles/components/button.css": "670d…",
+        "components/ui/button.tsx": "7c1e…"
+      }
+    }
+  },
+  "files": {
+    "styles/tokens.css": "c5bd…",
+    "styles/bridge.css": "1016…",
+    "styles/components/index.css": "3cfa…",
+    "lib/utils.ts": "a323…"
+  }
+}`;
+export const editedOutput = `✔ Resolved button
+✖ components/ui/button.tsx has local changes.
+  Run "npx shadcn-bootstrap diff" to see your changes, or pass --overwrite to replace it.`;
+export const keptOutput = `✔ Resolved checkbox (+ label)
+! Kept components/ui/label.tsx: it has local changes (--overwrite replaces it)
+✔ Created styles/components/checkbox.css
+✔ Created components/ui/checkbox.tsx
+✔ Imported checkbox.css from styles/components/index.css`;
+export const diffOutput = `styles/components/button.css: your edits
+--- button.css (${V5_VERSION})
++++ styles/components/button.css (yours)
+@@ -60,7 +60,7 @@
+   --bs-btn-bg: var(--bs-primary-bg);
+   --bs-btn-border-color: transparent;
+   --bs-btn-hover-color: var(--bs-primary-contrast);
+-  --bs-btn-hover-bg: color-mix(in oklch, var(--bs-primary-bg) 90%, transparent);
++  --bs-btn-hover-bg: color-mix(in oklch, var(--bs-primary-bg) 85%, transparent);
+   --bs-btn-hover-border-color: transparent;
+   --bs-btn-active-color: var(--bs-primary-contrast);
+   --bs-btn-active-bg: color-mix(in oklch, var(--bs-primary-bg) 90%, transparent);`;
+export const width = Math.max(...[...v5Components, ...v6OnlyComponents].map((c) => c.name.length)) + 2;
+export const listed = (name, note) => `  ${note ? "✔" : " "} ${name.padEnd(width)}${note ?? ""}`.trimEnd();
+export const listOutput = [
+  `Components for Bootstrap 5 (shadcn-bootstrap ${V5_VERSION})`,
+  listed("accordion"),
+  listed("alert"),
+  "    …",
+  listed("button", "installed"),
+  listed("checkbox", "installed"),
+  listed("label", "installed (dependency)"),
+  "    …",
+  "",
+  "Bootstrap 6 only",
+  ...["calendar", "combobox"].map((name) => `    ${name.padEnd(width)}${v5Alternative(name)}`),
+  "    …",
+  "    Every block needs Bootstrap 6 too.",
+].join("\n");
+
+The CLI is the `bin` of the `shadcn-bootstrap` npm package, so `npx` runs it with no install. It has no dependencies and needs Node 18+. It reads the registry of its own version from the package itself, and fetches any other version (the one `components.json` pins) from jsDelivr, cached in `~/.cache/shadcn-bootstrap/`.
+
+`--bootstrap 5` goes on `init` only. `init` writes the version to `components.json`, and `add`, `diff` and `list` follow it.
+
+## init
+
+`init --bootstrap 5` sets up the project in one go:
+
+1. Detects your framework and writes `components.json`.
+2. Asks for a base color and copies `tokens.css` and `bridge.css`, plus an empty `components/index.css` that `add` fills with `@import`s.
+3. In React and Vue projects, copies `lib/utils.ts`, the `cn` helper the components use.
+4. Installs Bootstrap {bootstrap5.version} and `@popperjs/core`, which Bootstrap 5's JavaScript needs, with your package manager (npm, pnpm, Yarn or Bun, from the lockfile). TypeScript projects also get `@types/bootstrap`. Plain HTML links Bootstrap from the CDN instead, with Popper in the bundle.
+5. Wires it all into your entry file: Bootstrap's CSS, then `tokens.css`, `bridge.css` and `components/index.css`, ahead of your own stylesheets so they still win, and Bootstrap's JavaScript, loaded in the browser only.
+
+In a project that already uses shadcn/ui, `components.json` is shadcn/ui's, and its CLI rejects keys it doesn't know. So `init` leaves that file alone and writes the same settings to `shadcn-bootstrap.json` instead; every command reads it from there.
+
+Every edit checks first, so running `init` again changes nothing that's already there. It never overwrites a file you've changed: `init --base slate` on a project whose `tokens.css` you've edited stops and asks for `--overwrite` rather than leave `components.json` naming a theme the file doesn't hold.
+
+| Detected by | Framework | Components go to | CSS goes to | What it edits |
+| --- | --- | --- | --- | --- |
+| `react` in `package.json` | React (Vite) | `src/components/ui/*.tsx` | `src/styles/` | `src/main.tsx`: CSS imports and `import "bootstrap"` |
+| `next.config.*` or `next` | Next.js (App Router) | `components/ui/*.tsx` | `styles/` | `app/layout.tsx`: CSS imports and `<BootstrapClient />`, a client component it creates in `components/` |
+| `vue` in `package.json` | Vue (Vite) | `src/components/ui/<name>/*.vue` | `src/styles/` | `src/main.ts`: CSS imports and `import "bootstrap"` |
+| `nuxt.config.*` or `nuxt` | Nuxt | `components/ui/<name>/*.vue` | `assets/css/` | `css` in `nuxt.config.ts`, a `components` entry that keeps Nuxt from also registering each component's `index.ts`, and a `plugins/bootstrap.client.ts` it creates |
+| `angular.json` or `@angular/core` | Angular | `src/app/ui/*.ts` | `src/styles/` | `styles` in `angular.json`, and `afterNextRender(() => import("bootstrap"))` in the root component |
+| none of these | Plain HTML | none (classes only) | `css/` | `index.html`: the `<link>` tags (Bootstrap's with SRI) and Bootstrap's `<script>` |
+
+Detection checks `package.json` and config files in this order: Next.js, Nuxt, Angular, React, Vue, then plain HTML. With Next.js's Pages Router (no `app/layout`), `init` adds the CSS imports to `pages/_app.tsx` and loads Bootstrap's JavaScript there, guarded by `typeof window`. In plain HTML, a page that links another version of Bootstrap is moved to {bootstrap5.version}, and one that links `bootstrap.rtl.css` keeps the right-to-left file.
+
+In Next.js the paths follow your `@/*` alias, so a `src/` project gets `src/components/ui/` and `src/styles/`. Nuxt 4 puts everything under `app/`. Without an `@/*` alias (a fresh Vite React project), the files the CLI copies import each other through relative paths instead.
+
+<FrameworkTabs label="Project type">
+  <Fragment slot="react">
+    <Terminal title="Next.js project" command="npx shadcn-bootstrap init --bootstrap 5" output={init.next} planned={V5_VERSION} />
+    <Terminal title="React project (Vite)" command="npx shadcn-bootstrap init --bootstrap 5" output={init.react} planned={V5_VERSION} />
+  </Fragment>
+  <Terminal slot="vue" title="Vue project" command="npx shadcn-bootstrap init --bootstrap 5" output={init.vue} planned={V5_VERSION} />
+  <Terminal slot="angular" title="Angular project" command="npx shadcn-bootstrap init --bootstrap 5" output={init.angular} planned={V5_VERSION} />
+  <Terminal slot="html" title="Plain HTML project" command="npx shadcn-bootstrap init --bootstrap 5" output={init.html} planned={V5_VERSION} />
+</FrameworkTabs>
+
+`init` writes this config (Next.js project shown, after `add button`). `files` and `installed` hold a hash of every file as the CLI wrote it, which is how it tells your edits from upstream changes:
+
+<CodeBlock lang="json" label="components.json" code={config} />
+
+### Without the flag
+
+In a project that already uses Bootstrap 5, `init` without `--bootstrap` stops rather than guess. It looks in `package.json` and, in plain HTML, at the Bootstrap links in `index.html`:
+
+<Terminal command="npx shadcn-bootstrap init" output={stopOutput} planned={V5_VERSION} title="Next.js project" />
+
+### Switch a project to 5.3
+
+If shadcn-bootstrap is already set up for Bootstrap 6, add `--overwrite`. `init` replaces the files it copied (`tokens.css`, `bridge.css`, `lib/utils.ts`, your edits included), moves Bootstrap to {bootstrap5.version} and prints the `add` command that copies your components again. Files of components and blocks without a Bootstrap 5.3 version stay where they are, for you to replace and delete, along with their `@import` in `components/index.css`:
+
+<Terminal command="npx shadcn-bootstrap init --bootstrap 5 --overwrite" output={switchTo5Output} planned={V5_VERSION} title="Plain HTML project" />
+
+If `components.json` pins a release from before {V5_VERSION}, its registry has nothing for Bootstrap 5. `init` says so and prints the `--registry` URL to pass.
+
+## add
+
+Copies components and everything they depend on. For each one it writes its CSS to `<styles>/components/` and adds an `@import` for it to `components/index.css`, the file `init` already connected, so there's nothing to import by hand. Framework projects also get the component source (`components/ui/checkbox.tsx` in Next.js, `src/components/ui/checkbox.tsx` in React with Vite, `src/components/ui/checkbox/Checkbox.vue`, `src/app/ui/checkbox.ts`).
+
+<FrameworkTabs label="add checkbox">
+  <Terminal slot="react" command="npx shadcn-bootstrap add checkbox" output={addOutput(["checkbox"], "react", 5)} planned={V5_VERSION} title="Next.js project" />
+  <Terminal slot="vue" command="npx shadcn-bootstrap add checkbox" output={addOutput(["checkbox"], "vue", 5)} planned={V5_VERSION} title="Vue project" />
+  <Terminal slot="angular" command="npx shadcn-bootstrap add checkbox" output={addOutput(["checkbox"], "angular", 5)} planned={V5_VERSION} title="Angular project" />
+  <Terminal slot="html" command="npx shadcn-bootstrap add checkbox" output={addOutput(["checkbox"], "html", 5)} planned={V5_VERSION} title="Plain HTML project" />
+</FrameworkTabs>
+
+Dialog, Dropdown Menu and Tooltip come with a second file, `dialog-behavior.ts` and so on, which adds what Bootstrap 5's plugins leave to the page: starting tooltips, submenus, and moving focus into a dialog and back.
+
+`add` stops before it writes anything when you name a component or block with no Bootstrap 5.3 version, and says what to use instead:
+
+<Terminal command="npx shadcn-bootstrap add select login-01" output={refusedOutput(["select", "login-01"])} planned={V5_VERSION} />
+
+A component you name is never overwritten once you've edited it:
+
+<Terminal command="npx shadcn-bootstrap add button" output={editedOutput} planned={V5_VERSION} />
+
+A dependency you've edited is kept as it is, and `add` carries on:
+
+<Terminal command="npx shadcn-bootstrap add checkbox" output={keptOutput} planned={V5_VERSION} />
+
+## diff
+
+Compares your copies with the registry. With no name it lists the installed components whose files differ, and `init` when `tokens.css`, `bridge.css` or `lib/utils.ts` do; with a name (`button`, or `init` for those three) it prints the changes. Each file says why it differs: `your edits`, or `changed in the registry` when your copy is still the one the CLI wrote and the registry has moved on (after you point `registry` at a newer version). It exits with 1 when anything differs, so a CI step can check that nobody edited the copies.
+
+<Terminal command="npx shadcn-bootstrap diff button" output={diffOutput} planned={V5_VERSION} />
+
+## list
+
+Lists the components for Bootstrap 5.3 and marks the ones you've installed, then the ones it doesn't have and what to use for them.
+
+<Terminal command="npx shadcn-bootstrap list" output={listOutput} planned={V5_VERSION} />
+
+## Options
+
+| Option | Commands | What it does |
+| --- | --- | --- |
+| `--bootstrap 5` | `init` | Sets the project up for Bootstrap 5.3 |
+| `-y`, `--yes` | `init` | Takes the defaults (zinc) and asks nothing. Also the default when there's no terminal to ask in |
+| `--base <color>` | `init` | Base color: `zinc`, `slate`, `gray`, `neutral` or `stone` |
+| `--framework <name>` | `init` | Skips detection: `next`, `react`, `vue`, `nuxt`, `angular` or `html` |
+| `--overwrite` | `init`, `add` | Replaces files even if you've changed them. With `init --bootstrap 5`, switches a project that's set up for the other version |
+| `--no-install` | `init`, `add` | Prints the install commands instead of running them |
+| `--registry <url>` | all | Reads another registry for this run |
+| `--cwd <dir>` | all | Runs in another folder |
+
+## Custom registries
+
+Point `registry` in `components.json` at your own URL (the folder that holds `registry.json`), or pass `--registry` for one run. Unlike shadcn/ui's namespaced registries, it replaces the default one rather than adding to it. The CLI reads the Bootstrap 5.3 components from the `v5/` folder under that URL, a registry of the same shape: its own `registry.json`, with `bootstrap`, `styles`, `lib` and every component. The CLI refuses any file path in it that is absolute or climbs out with `..`. The format is the JSON Schema at `dist/registry/schema.json`, which also describes `components.json` (`$defs/config`).

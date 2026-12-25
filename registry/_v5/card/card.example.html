@@ -1,0 +1,455 @@
+<!-- example: Login card -->
+<div class="card w-100" style="max-width: 24rem">
+  <div class="card-header">
+    <h3 class="card-title">Log in to your account</h3>
+    <p class="card-description">Enter your email below to log in to your account</p>
+    <div class="card-action"><a href="#" class="btn btn-link">Sign Up</a></div>
+  </div>
+  <div class="card-body">
+    <form class="d-grid gap-3" id="card-login">
+      <div class="d-grid gap-2">
+        <label class="form-label mb-0" for="card-email">Email</label>
+        <input class="form-control" id="card-email" type="email" placeholder="m@example.com" required>
+      </div>
+      <div class="d-grid gap-2">
+        <div class="d-flex align-items-center">
+          <label class="form-label mb-0" for="card-password">Password</label>
+          <a href="#" class="ms-auto small">Forgot your password?</a>
+        </div>
+        <input class="form-control" id="card-password" type="password" required>
+      </div>
+    </form>
+  </div>
+  <div class="card-footer flex-column">
+    <button type="submit" form="card-login" class="btn btn-primary w-100">Log in</button>
+    <button type="button" class="btn btn-outline-secondary w-100">Log in with Google</button>
+  </div>
+</div>
+
+<!-- example: Simple -->
+<div class="card w-100" style="max-width: 24rem">
+  <div class="card-header">
+    <h3 class="card-title">Card Title</h3>
+    <p class="card-description">Card Description</p>
+  </div>
+  <div class="card-body">
+    <p class="mb-0">Card Content</p>
+  </div>
+  <div class="card-footer">
+    <p class="mb-0">Card Footer</p>
+  </div>
+</div>
+
+<!-- example: Size -->
+<div class="card card-sm w-100" style="max-width: 20rem">
+  <div class="card-header">
+    <h3 class="card-title">Scheduled reports</h3>
+    <p class="card-description">Weekly snapshots. No more manual exports.</p>
+  </div>
+  <div class="card-body">
+    <ul class="list-unstyled d-grid gap-2 mb-0 small">
+      <li>Choose a schedule: daily or weekly.</li>
+      <li>Send to channels or email.</li>
+      <li>Include charts, tables and key metrics.</li>
+    </ul>
+  </div>
+  <div class="card-footer flex-column">
+    <button type="button" class="btn btn-sm btn-primary w-100">Set up scheduled reports</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary w-100">See what's new</button>
+  </div>
+</div>
+
+<!-- example: Spacing -->
+<div class="d-grid gap-3 w-100" style="max-width: 24rem">
+  <div class="card" style="--sb-card-spacing: 1rem">
+    <div class="card-header">
+      <h3 class="card-title">1rem</h3>
+      <p class="card-description">Every inset of the card follows one variable.</p>
+    </div>
+    <div class="card-body">
+      <p class="mb-0">Card Content</p>
+    </div>
+  </div>
+  <div class="card" style="--sb-card-spacing: 2rem">
+    <div class="card-header">
+      <h3 class="card-title">2rem</h3>
+      <p class="card-description">Every inset of the card follows one variable.</p>
+    </div>
+    <div class="card-body">
+      <p class="mb-0">Card Content</p>
+    </div>
+  </div>
+</div>
+
+<!-- example: Dividers -->
+<div class="card w-100" style="max-width: 24rem">
+  <div class="card-header border-bottom">
+    <h3 class="card-title">Terms of Service</h3>
+    <p class="card-description">Read the terms before you continue.</p>
+  </div>
+  <div class="card-body">
+    <p class="mb-0 small">By using this service you agree to keep your account details current and to use the service within the limits of your plan.</p>
+  </div>
+  <div class="card-footer border-top justify-content-end">
+    <button type="button" class="btn btn-outline-secondary">Decline</button>
+    <button type="button" class="btn btn-primary">Accept</button>
+  </div>
+</div>
+
+<!-- example: Image -->
+<div class="card w-100" style="max-width: 24rem">
+  <img class="w-100 object-fit-cover" style="aspect-ratio: 16 / 9" src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?auto=format&fit=crop&w=800&h=450&q=80" alt="Event cover. Photo by Drew Beamer">
+  <div class="card-header">
+    <div class="card-action"><span class="badge text-bg-secondary">Featured</span></div>
+    <h3 class="card-title">Design systems meetup</h3>
+    <p class="card-description">A practical talk on component APIs, accessibility and shipping faster.</p>
+  </div>
+  <div class="card-footer">
+    <button type="button" class="btn btn-primary w-100">View Event</button>
+  </div>
+</div>
+
+<!-- example: Image cap, text and button -->
+<section class="card" style="max-width: 20rem">
+  <img class="card-img-top" src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?auto=format&fit=crop&w=800&h=450&q=80" alt="Photo by Drew Beamer">
+  <div class="card-body">
+    <h4 class="card-title">Card title</h4>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+    <a href="#" class="btn btn-primary">Go somewhere</a>
+  </div>
+</section>
+
+<!-- example: Body -->
+<div class="d-grid gap-3 w-100" style="max-width: 24rem">
+  <div class="card">
+    <div class="card-body">This is some text within a card body.</div>
+  </div>
+  <div class="card card-body">The same card, with card-body on the card itself.</div>
+</div>
+
+<!-- example: Titles, text and links -->
+<div class="card" style="max-width: 20rem">
+  <div class="card-body">
+    <h4 class="card-title">Card title</h4>
+    <p class="card-subtitle">With a card subtitle</p>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+    <a href="#">Card link</a>
+  </div>
+</div>
+
+<!-- example: Image in the body -->
+<div class="card" style="width: 18rem">
+  <div class="card-body">
+    <img class="card-img" src="https://images.unsplash.com/photo-1494337480532-3725c85fd2ab?auto=format&fit=crop&w=800&h=450&q=80" alt="Photo by Vladimir Malyavko">
+    <h4 class="card-title">Image within the body</h4>
+    <p class="card-text text-body-secondary">An image inside the body keeps the body's inset and gets its own rounded corners.</p>
+    <small class="text-body-secondary">Last updated 3 mins ago</small>
+  </div>
+</div>
+
+<!-- example: Image caps -->
+<div class="d-grid gap-3" style="width: 18rem">
+  <div class="card">
+    <img class="card-img-top" src="https://images.unsplash.com/photo-1465869185982-5a1a7522cbcb?auto=format&fit=crop&w=800&h=450&q=80" alt="Photo by Ornella Binni">
+    <div class="card-body">
+      <p class="card-text">An image cap sits flush with the top of the card and follows its corners.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <p class="card-text">The same at the bottom, with card-img-bottom after the body.</p>
+    </div>
+    <img class="card-img-bottom" src="https://images.unsplash.com/photo-1548516173-3cabfa4607e9?auto=format&fit=crop&w=800&h=450&q=80" alt="Photo by Tom Byrom">
+  </div>
+</div>
+
+<!-- example: List groups -->
+<div class="d-grid gap-3" style="width: 18rem">
+  <div class="card">
+    <div class="card-header">Featured</div>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item">An item</li>
+      <li class="list-group-item">A second item</li>
+      <li class="list-group-item">A third item</li>
+    </ul>
+  </div>
+  <div class="card">
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item">An item</li>
+      <li class="list-group-item">A second item</li>
+      <li class="list-group-item">A third item</li>
+    </ul>
+    <div class="card-footer">Card footer</div>
+  </div>
+</div>
+
+<!-- example: Kitchen sink -->
+<div class="card" style="width: 18rem">
+  <img class="card-img-top" src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?auto=format&fit=crop&w=800&h=450&q=80" alt="Photo by Drew Beamer">
+  <div class="card-body">
+    <h4 class="card-title">Card title</h4>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+  </div>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item">An item</li>
+    <li class="list-group-item">A second item</li>
+    <li class="list-group-item">A third item</li>
+  </ul>
+  <div class="card-body">
+    <a href="#" class="card-link">Card link</a>
+    <a href="#" class="card-link">Another link</a>
+  </div>
+</div>
+
+<!-- example: Header and footer caps -->
+<div class="d-grid gap-3 w-100" style="max-width: 28rem">
+  <div class="card">
+    <h5 class="card-header">Featured</h5>
+    <div class="card-body">
+      <h4 class="card-title">Special title treatment</h4>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#" class="btn btn-primary">Go somewhere</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">Quote</div>
+    <div class="card-body">
+      <figure class="mb-0">
+        <blockquote class="blockquote">
+          <p>A well-known quote, contained in a blockquote element.</p>
+        </blockquote>
+        <figcaption class="blockquote-footer mb-0">Someone famous in <cite title="Source Title">Source Title</cite></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="card text-center">
+    <div class="card-header">Featured</div>
+    <div class="card-body">
+      <h4 class="card-title">Special title treatment</h4>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#" class="btn btn-primary">Go somewhere</a>
+    </div>
+    <div class="card-footer text-body-secondary">2 days ago</div>
+  </div>
+</div>
+
+<!-- example: Navigation -->
+<div class="d-grid gap-3 w-100" style="max-width: 28rem">
+  <div class="card text-center">
+    <div class="card-header">
+      <ul class="nav nav-tabs card-header-tabs">
+        <li class="nav-item"><a class="nav-link active" aria-current="true" href="#">Active</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Link</a></li>
+        <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">Disabled</a></li>
+      </ul>
+    </div>
+    <div class="card-body">
+      <h4 class="card-title">Special title treatment</h4>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#" class="btn btn-primary">Go somewhere</a>
+    </div>
+  </div>
+  <div class="card text-center">
+    <div class="card-header">
+      <ul class="nav nav-pills card-header-pills">
+        <li class="nav-item"><a class="nav-link active" aria-current="true" href="#">Active</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Link</a></li>
+        <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">Disabled</a></li>
+      </ul>
+    </div>
+    <div class="card-body">
+      <h4 class="card-title">Special title treatment</h4>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#" class="btn btn-primary">Go somewhere</a>
+    </div>
+  </div>
+</div>
+
+<!-- example: Image overlay -->
+<div class="card" style="max-width: 24rem">
+  <img class="card-img" src="https://images.unsplash.com/photo-1465869185982-5a1a7522cbcb?auto=format&fit=crop&w=800&h=450&q=80" alt="Photo by Ornella Binni">
+  <div class="card-img-overlay">
+    <h4 class="card-title">Card title</h4>
+    <p class="card-text">Text over the image. Keep it short: content taller than the image spills out of it.</p>
+    <p class="card-text"><small>Last updated 3 mins ago</small></p>
+  </div>
+</div>
+
+<!-- example: Card row -->
+<div class="d-grid gap-3 w-100" style="max-width: 34rem">
+  <div class="card card-row">
+    <img class="card-img-start" src="https://images.unsplash.com/photo-1494337480532-3725c85fd2ab?auto=format&fit=crop&w=400&h=400&q=80" alt="Photo by Vladimir Malyavko" style="width: 10rem; object-fit: cover">
+    <div class="card-body">
+      <h4 class="card-title">Card title</h4>
+      <p class="card-text">A wider card with the image at the start and the text beside it.</p>
+      <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+    </div>
+  </div>
+  <div class="card card-row">
+    <div class="card-body">
+      <h4 class="card-title">Card title</h4>
+      <p class="card-text">The same card with the image at the end.</p>
+      <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+    </div>
+    <img class="card-img-end" src="https://images.unsplash.com/photo-1548516173-3cabfa4607e9?auto=format&fit=crop&w=400&h=400&q=80" alt="Photo by Tom Byrom" style="width: 10rem; object-fit: cover">
+  </div>
+</div>
+
+<!-- example: Colors -->
+<div class="row row-cols-1 row-cols-sm-2 g-3 w-100" style="max-width: 40rem">
+  <div class="col">
+    <div class="card h-100 text-bg-primary">
+      <div class="card-header">Primary</div>
+      <div class="card-body"><p class="card-text">text-bg-* fills the card and sets its text color.</p></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 text-bg-secondary">
+      <div class="card-header">Secondary</div>
+      <div class="card-body"><p class="card-text">text-bg-* fills the card and sets its text color.</p></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 text-bg-success">
+      <div class="card-header">Success</div>
+      <div class="card-body"><p class="card-text">text-bg-* fills the card and sets its text color.</p></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 text-bg-danger">
+      <div class="card-header">Danger</div>
+      <div class="card-body"><p class="card-text">text-bg-* fills the card and sets its text color.</p></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 text-bg-warning">
+      <div class="card-header">Warning</div>
+      <div class="card-body"><p class="card-text">text-bg-* fills the card and sets its text color.</p></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 text-bg-info">
+      <div class="card-header">Info</div>
+      <div class="card-body"><p class="card-text">text-bg-* fills the card and sets its text color.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- example: Border -->
+<div class="row row-cols-1 row-cols-sm-2 g-3 w-100" style="max-width: 40rem">
+  <div class="col">
+    <div class="card h-100 border-primary">
+      <div class="card-header">Primary</div>
+      <div class="card-body"><p class="card-text">border-* colors only the outline.</p></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 border-success">
+      <div class="card-header">Success</div>
+      <div class="card-body"><p class="card-text">border-* colors only the outline.</p></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 border-danger">
+      <div class="card-header">Danger</div>
+      <div class="card-body"><p class="card-text">border-* colors only the outline.</p></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 border-warning">
+      <div class="card-header">Warning</div>
+      <div class="card-body"><p class="card-text">border-* colors only the outline.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- example: Subtle -->
+<div class="row row-cols-1 row-cols-sm-2 g-3 w-100" style="max-width: 40rem">
+  <div class="col">
+    <div class="card h-100 card-subtle border-primary-subtle">
+      <div class="card-header">Primary</div>
+      <div class="card-body"><p class="card-text">card-subtle tints the caps to match the border.</p></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 card-subtle border-success-subtle">
+      <div class="card-header">Success</div>
+      <div class="card-body"><p class="card-text">card-subtle tints the caps to match the border.</p></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 card-subtle border-danger-subtle">
+      <div class="card-header">Danger</div>
+      <div class="card-body"><p class="card-text">card-subtle tints the caps to match the border.</p></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 card-subtle border-warning-subtle">
+      <div class="card-header">Warning</div>
+      <div class="card-body"><p class="card-text">card-subtle tints the caps to match the border.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- example: Translucent -->
+<div class="rounded-4 p-4 w-100" style="max-width: 26rem; background: linear-gradient(135deg, var(--bs-indigo), var(--bs-teal))">
+  <div class="card card-translucent">
+    <div class="card-header">Featured</div>
+    <div class="card-body">
+      <h4 class="card-title">Translucent card</h4>
+      <p class="card-text">The card lets what's behind it show through, blurred.</p>
+      <a href="#" class="btn btn-primary">Go somewhere</a>
+    </div>
+    <div class="card-footer text-body-secondary">2 days ago</div>
+  </div>
+</div>
+
+<!-- example: Card group -->
+<div class="card-group w-100" style="max-width: 44rem">
+  <div class="card">
+    <img class="card-img-top" src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?auto=format&fit=crop&w=800&h=450&q=80" alt="Photo by Drew Beamer">
+    <div class="card-body">
+      <h4 class="card-title">Card title</h4>
+      <p class="card-text">A wider card with supporting text below as a natural lead-in to more content.</p>
+    </div>
+    <div class="card-footer"><small class="text-body-secondary">Last updated 3 mins ago</small></div>
+  </div>
+  <div class="card">
+    <img class="card-img-top" src="https://images.unsplash.com/photo-1494337480532-3725c85fd2ab?auto=format&fit=crop&w=800&h=450&q=80" alt="Photo by Vladimir Malyavko">
+    <div class="card-body">
+      <h4 class="card-title">Card title</h4>
+      <p class="card-text">This card has supporting text below.</p>
+    </div>
+    <div class="card-footer"><small class="text-body-secondary">Last updated 3 mins ago</small></div>
+  </div>
+  <div class="card">
+    <img class="card-img-top" src="https://images.unsplash.com/photo-1548516173-3cabfa4607e9?auto=format&fit=crop&w=800&h=450&q=80" alt="Photo by Tom Byrom">
+    <div class="card-body">
+      <h4 class="card-title">Card title</h4>
+      <p class="card-text">This card has even longer text than the first, to show that the footers still line up.</p>
+    </div>
+    <div class="card-footer"><small class="text-body-secondary">Last updated 3 mins ago</small></div>
+  </div>
+</div>
+
+<!-- example: Grid cards -->
+<div class="row row-cols-1 row-cols-md-2 g-3 w-100" style="max-width: 40rem">
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body">
+        <h4 class="card-title">Card title</h4>
+        <p class="card-text">A longer card with supporting text below as a natural lead-in to additional content.</p>
+      </div>
+      <div class="card-footer"><small class="text-body-secondary">Last updated 3 mins ago</small></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body">
+        <h4 class="card-title">Card title</h4>
+        <p class="card-text">This is a short card.</p>
+      </div>
+      <div class="card-footer"><small class="text-body-secondary">Last updated 3 mins ago</small></div>
+    </div>
+  </div>
+</div>

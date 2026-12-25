@@ -1,0 +1,168 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "questionnaire",
+  "title": "Questionnaire",
+  "description": "A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.",
+  "tier": 4,
+  "bootstrap": {
+    "classes": [
+      ".questionnaire",
+      ".questionnaire-progress",
+      ".questionnaire-item",
+      ".questionnaire-title",
+      ".questionnaire-description",
+      ".questionnaire-choices",
+      ".questionnaire-choice",
+      ".questionnaire-choice-label",
+      ".questionnaire-choice-description",
+      ".questionnaire-choice-shortcut",
+      ".questionnaire-input",
+      ".questionnaire-error",
+      ".questionnaire-actions",
+      ".questionnaire-previous",
+      ".questionnaire-skip",
+      ".questionnaire-next",
+      ".questionnaire-submit",
+      ".form-check-input",
+      ".form-control",
+      ".progress",
+      ".progress-bar",
+      ".btn",
+      ".btn-outline-secondary",
+      ".btn-primary",
+      ".card",
+      ".card-header",
+      ".card-title",
+      ".card-description",
+      ".card-body"
+    ]
+  },
+  "files": [
+    {
+      "path": "questionnaire.css",
+      "type": "css"
+    },
+    {
+      "path": "questionnaire.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/questionnaire.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/Questionnaire.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnaireActions.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnaireChoice.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnaireChoiceDescription.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnaireChoiceLabel.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnaireChoiceShortcut.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnaireChoices.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnaireDescription.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnaireError.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnaireInput.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnaireItem.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnaireNext.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnairePrevious.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnaireProgress.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnaireSkip.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnaireSubmit.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/QuestionnaireTitle.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/questionnaire.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [
+    "button",
+    "radio-group",
+    "checkbox",
+    "input",
+    "progress",
+    "card"
+  ],
+  "cssVars": [
+    "--foreground",
+    "--muted-foreground",
+    "--primary",
+    "--destructive",
+    "--input",
+    "--ring",
+    "--background",
+    "--radius"
+  ]
+}

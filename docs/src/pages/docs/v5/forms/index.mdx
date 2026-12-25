@@ -1,0 +1,94 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Forms
+description: Which component to use for each form control, and how they fit together with Field.
+eyebrow: Forms
+---
+import V5Example from "../../../../components/V5Example.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+import { form as form6, inline as inline6 } from "../../forms/index.mdx";
+
+Bootstrap 5.3's form controls are native elements with a class: `<input class="form-control">`, `<input class="form-check-input">`, `<select class="form-select">`. shadcn-bootstrap styles them as shadcn's inputs, and its components render them, so a form keeps the browser's own behavior (autofill, validation, keyboard, mobile keyboards) with shadcn's look.
+
+export const form = `<div class="card w-100" style="max-width: 26rem">
+  <div class="card-header">
+    <h3 class="card-title">Create an account</h3>
+    <p class="card-description">Enter your details to get started.</p>
+  </div>
+  <div class="card-body">
+    <form id="forms-signup">
+      <div class="field-group">
+        <div class="form-field" role="group">
+          <label class="form-label" for="forms-name">Name</label>
+          <input class="form-control" id="forms-name" placeholder="Max Leiter" autocomplete="name">
+        </div>
+        <div class="form-field" role="group">
+          <label class="form-label" for="forms-email">Email</label>
+          <input class="form-control" id="forms-email" type="email" placeholder="m@example.com" autocomplete="email">
+          <p class="form-text">We'll never share your email.</p>
+        </div>
+        <div class="form-field" role="group">
+          <label class="form-label" for="forms-role">Role</label>
+          <select class="form-select" id="forms-role">
+            <option value="">Select a role</option>
+            <option value="developer">Developer</option>
+            <option value="designer">Designer</option>
+            <option value="manager">Manager</option>
+          </select>
+        </div>
+        <div class="form-field form-field-horizontal" role="group">
+          <input class="form-check-input" type="checkbox" id="forms-terms">
+          <label class="form-label" for="forms-terms">Accept terms and conditions</label>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="card-footer">
+    <button type="submit" form="forms-signup" class="btn btn-primary w-100">Create account</button>
+  </div>
+</div>`;
+
+<V5Example title="A form built from Field, Input, Native Select and Checkbox" code={form} v6={form6} minHeight="34rem" />
+
+## Pick a control
+
+| You need | Component | Renders |
+| --- | --- | --- |
+| A label, description and error around any control | [Field](/docs/v5/components/field/) | `.form-field`, `.field-group`, `.field-set` |
+| A label on its own | [Label](/docs/v5/components/label/) | `label.form-label` |
+| Text, email, number, file, date | [Input](/docs/v5/components/input/) | `input.form-control` |
+| Several lines of text | [Textarea](/docs/v5/components/textarea/) | `textarea.form-control` |
+| A list of options | [Native Select](/docs/v5/components/native-select/) | `select.form-select` |
+| A list you can type to filter | [Command](/docs/v5/components/command/) | `.command` |
+| On or off, agreed or not | [Checkbox](/docs/v5/components/checkbox/) | `input.form-check-input` |
+| One choice from a few | [Radio Group](/docs/v5/components/radio-group/) | `.radio-group` of `input.form-check-input` |
+| A setting that applies at once | [Switch](/docs/v5/components/switch/) | `.form-switch` around a checkbox |
+| A number in a range | [Slider](/docs/v5/components/slider/) | Bootstrap's `.form-range` |
+| Text with an icon, prefix, unit or button | [Input Group](/docs/v5/components/input-group/) | `.input-group` |
+| A label inside the input | [Floating Label](/docs/v5/components/floating-label/) | `.form-floating` |
+
+Native Select is a real `<select>`: it works in every form without JavaScript, and opens the phone's own picker on mobile. The browser covers a few more controls. For a date, use `<Input type="date">`, which opens its date picker. For a one-time code, use an Input with `autocomplete="one-time-code"` and `inputmode="numeric"`, so phones offer the code from a message.
+
+Bootstrap's `.form-check` rows (`.form-check` > `.form-check-input` + `.form-check-label`) work too, with the same look. `.form-field-horizontal` is Field's version of them.
+
+## Field
+
+[Field](/docs/v5/components/field/) is the frame around every control: `role="group"` ties a label, the control, its description (`.form-text`) and its error (`.field-error`) together, and `.field-group` spaces a list of fields. Use it for every control in a form, even when you only need a label, so spacing stays the same.
+
+## Sizes
+
+Inputs, selects and buttons share one height, `2.25rem` (shadcn's `h-9`). `.form-control-sm`, `.form-select-sm` and `.btn-sm` are `2rem`; `.form-control-lg` and `.btn-lg` are `2.5rem`. A button next to an input lines up without extra classes:
+
+export const inline = `<div class="d-flex gap-2 w-100" style="max-width: 24rem">
+  <input class="form-control" type="email" placeholder="Email" aria-label="Email">
+  <button type="submit" class="btn btn-outline-secondary">Subscribe</button>
+</div>`;
+
+<V5Example title="Input and button side by side" code={inline} v6={inline6} minHeight="6rem" />
+
+## Layout and validation
+
+- [Layout](/docs/v5/forms/layout/): stacked fields, fields side by side, labels beside controls, inline forms.
+- [Validation](/docs/v5/forms/validation/): invalid states, error messages, and the browser's built-in checks.
+
+<BootstrapRef v5={{ "Forms": "forms/overview", "Form control": "forms/form-control", "Select": "forms/select", "Checks and radios": "forms/checks-radios", "Range": "forms/range", "Input group": "forms/input-group", "Floating labels": "forms/floating-labels" }} />

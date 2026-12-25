@@ -1,0 +1,9 @@
+// Menubar: a bordered bar of triggers, each opening a .dropdown-menu. Bootstrap 6's partial, whose
+// menus are .dropdown-menu here:
+//   menu      .menubar-menu (display: contents; holds one trigger and its menu)
+//   trigger   button.menubar-trigger[data-bs-toggle="dropdown"][data-bs-offset="-4,8"]
+@use "../../components/menubar";
+
+.menubar-menu > .dropdown-menu {
+  --bs-dropdown-min-width: 12rem;
+}

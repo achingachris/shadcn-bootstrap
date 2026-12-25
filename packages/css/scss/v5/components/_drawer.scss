@@ -1,0 +1,163 @@
+// Drawer: shadcn's (Vaul) Drawer on Bootstrap 5's .offcanvas.
+//
+//   button[data-bs-toggle="offcanvas"][data-bs-target="#id"]     DrawerTrigger
+//   .offcanvas.offcanvas-bottom#id                                DrawerContent (direction="bottom")
+//     .drawer-handle                                              grab handle (bottom only)
+//     .offcanvas-header > .offcanvas-title, .drawer-description   DrawerHeader / Title / Description
+//     …content… (or .offcanvas-body)
+//     .drawer-footer                                              DrawerFooter
+//   Other directions: .offcanvas-top, .offcanvas-start (left), .offcanvas-end (right).
+
+// Bootstrap's responsive offcanvas (.offcanvas-lg …) is one only below its breakpoint.
+$breakpoints: ("sm": 576px, "md": 768px, "lg": 992px, "xl": 1200px, "xxl": 1400px);
+
+// Logical sides, so they swap under dir="rtl" with the LTR bootstrap.css too.
+@mixin sides {
+  $border: var(--bs-offcanvas-border-width) solid var(--bs-offcanvas-border-color);
+
+  &.offcanvas-start {
+    inset-inline: 0 auto;
+    border-inline: 0 solid;
+    border-inline-end: $border;
+  }
+
+  &.offcanvas-end {
+    inset-inline: auto 0;
+    border-inline: 0 solid;
+    border-inline-start: $border;
+  }
+
+  &:is(:not(.showing, .show), .hiding):dir(rtl) {
+    &.offcanvas-start {
+      transform: translateX(100%);
+    }
+
+    &.offcanvas-end {
+      transform: translateX(-100%);
+    }
+  }
+
+  // Bootstrap pins every offcanvas to the bottom, which stretches one as high as its content.
+  &.offcanvas-top {
+    bottom: auto;
+  }
+}
+
+.offcanvas,
+.offcanvas-sm,
+.offcanvas-md,
+.offcanvas-lg,
+.offcanvas-xl,
+.offcanvas-xxl {
+  --bs-offcanvas-width: min(75%, 24rem);
+  --bs-offcanvas-height: auto;
+  --bs-offcanvas-padding-x: 1rem;
+  --bs-offcanvas-padding-y: 1rem;
+  --bs-offcanvas-color: var(--foreground);
+  --bs-offcanvas-bg: var(--background);
+  --bs-offcanvas-border-color: var(--border);
+  --bs-offcanvas-title-line-height: 1.5;
+}
+
+.offcanvas {
+  // The browser's own box for <dialog>, the element Angular's templates use.
+  height: auto;
+  padding: 0;
+  margin: 0;
+  border: 0 solid var(--bs-offcanvas-border-color);
+
+  @include sides;
+
+  // Edge to edge, like Vaul.
+  &.offcanvas-top,
+  &.offcanvas-bottom {
+    width: auto;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  &.offcanvas-top {
+    border-end-start-radius: var(--bs-radius-6);
+    border-end-end-radius: var(--bs-radius-6);
+  }
+
+  &.offcanvas-bottom {
+    border-start-start-radius: var(--bs-radius-6);
+    border-start-end-radius: var(--bs-radius-6);
+  }
+}
+
+@each $name, $width in $breakpoints {
+  @media (width < #{$width}) {
+    .offcanvas-#{$name} {
+      @include sides;
+    }
+  }
+}
+
+// Vaul's grab handle; shown on bottom drawers only. Bootstrap 5 has no swipe to dismiss.
+.drawer-handle {
+  display: none;
+  flex-shrink: 0;
+  width: 100px;
+  height: 0.5rem;
+  margin: 1rem auto 0;
+  background-color: var(--muted);
+  border-radius: 999px;
+
+  .offcanvas-bottom > & {
+    display: block;
+  }
+}
+
+.offcanvas-header {
+  flex-direction: column;
+  gap: 0.125rem;
+  align-items: stretch;
+
+  :is(.offcanvas-top, .offcanvas-bottom) & {
+    text-align: center;
+  }
+
+  // Bootstrap's own header: a title with the X next to it.
+  .offcanvas > &:has(> .btn-close) {
+    padding-inline-end: 3rem;
+    text-align: start;
+  }
+
+  .btn-close {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.5rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  @media (width >= 768px) {
+    .offcanvas & {
+      gap: 0.375rem;
+      text-align: start;
+    }
+  }
+}
+
+.offcanvas-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.drawer-description {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--muted-foreground);
+}
+
+.drawer-footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  margin-block-start: auto;
+}
