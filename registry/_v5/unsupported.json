@@ -1,0 +1,9 @@
+{
+  "select": "Use native-select, the browser's own select styled like the other controls.",
+  "combobox": "Use command for a searchable list, or native-select for a short one.",
+  "calendar": "Use input with type=\"date\", which opens the browser's date picker.",
+  "date-picker": "Use input with type=\"date\", which opens the browser's date picker.",
+  "input-otp": "Use input with autocomplete=\"one-time-code\" and inputmode=\"numeric\".",
+  "password-strength": "Use input with progress under it, and score the password in your own code.",
+  "nav-overflow": "Use navbar, which collapses into a drawer, or put the extra links in a dropdown-menu."
+}

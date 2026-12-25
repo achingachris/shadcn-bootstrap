@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bar Chart - Stacked + Legend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.9/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="d-flex justify-content-center p-7">
+    <div class="w-100" style="max-width: 32rem">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Bar Chart - Stacked + Legend</h3>
+          <p class="card-description">January - June 2024</p>
+        </div>
+        <div class="card-body">
+          <div class="chart">
+            <div class="chart-plot" role="group" aria-label="Desktop and mobile visitors, January to June 2024">
+              <div class="chart-bars chart-bars-stacked chart-cursor" style="--chart-max: 600; --sb-chart-bar-radius: 4px">
+                <div class="chart-grid"></div>
+                <div class="chart-points" role="list">
+                  <div class="chart-point" role="listitem" tabindex="0">
+                    <span class="chart-bar" style="--chart-value: 186"></span>
+                    <span class="chart-bar" style="--chart-value: 80; --chart-color: var(--chart-2)"></span>
+                    <span class="chart-tick">Jan</span>
+                    <div class="chart-tooltip">
+                      <div class="chart-tooltip-content">
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                          <span class="chart-tooltip-name">Desktop</span>
+                          <span class="chart-tooltip-value">186</span>
+                        </div>
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-2)"></span>
+                          <span class="chart-tooltip-name">Mobile</span>
+                          <span class="chart-tooltip-value">80</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chart-point" role="listitem" tabindex="0">
+                    <span class="chart-bar" style="--chart-value: 305"></span>
+                    <span class="chart-bar" style="--chart-value: 200; --chart-color: var(--chart-2)"></span>
+                    <span class="chart-tick">Feb</span>
+                    <div class="chart-tooltip">
+                      <div class="chart-tooltip-content">
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                          <span class="chart-tooltip-name">Desktop</span>
+                          <span class="chart-tooltip-value">305</span>
+                        </div>
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-2)"></span>
+                          <span class="chart-tooltip-name">Mobile</span>
+                          <span class="chart-tooltip-value">200</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chart-point" role="listitem" tabindex="0">
+                    <span class="chart-bar" style="--chart-value: 237"></span>
+                    <span class="chart-bar" style="--chart-value: 120; --chart-color: var(--chart-2)"></span>
+                    <span class="chart-tick">Mar</span>
+                    <div class="chart-tooltip">
+                      <div class="chart-tooltip-content">
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                          <span class="chart-tooltip-name">Desktop</span>
+                          <span class="chart-tooltip-value">237</span>
+                        </div>
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-2)"></span>
+                          <span class="chart-tooltip-name">Mobile</span>
+                          <span class="chart-tooltip-value">120</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chart-point" role="listitem" tabindex="0">
+                    <span class="chart-bar" style="--chart-value: 73"></span>
+                    <span class="chart-bar" style="--chart-value: 190; --chart-color: var(--chart-2)"></span>
+                    <span class="chart-tick">Apr</span>
+                    <div class="chart-tooltip">
+                      <div class="chart-tooltip-content">
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                          <span class="chart-tooltip-name">Desktop</span>
+                          <span class="chart-tooltip-value">73</span>
+                        </div>
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-2)"></span>
+                          <span class="chart-tooltip-name">Mobile</span>
+                          <span class="chart-tooltip-value">190</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chart-point" role="listitem" tabindex="0">
+                    <span class="chart-bar" style="--chart-value: 209"></span>
+                    <span class="chart-bar" style="--chart-value: 130; --chart-color: var(--chart-2)"></span>
+                    <span class="chart-tick">May</span>
+                    <div class="chart-tooltip">
+                      <div class="chart-tooltip-content">
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                          <span class="chart-tooltip-name">Desktop</span>
+                          <span class="chart-tooltip-value">209</span>
+                        </div>
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-2)"></span>
+                          <span class="chart-tooltip-name">Mobile</span>
+                          <span class="chart-tooltip-value">130</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chart-point" role="listitem" tabindex="0">
+                    <span class="chart-bar" style="--chart-value: 214"></span>
+                    <span class="chart-bar" style="--chart-value: 140; --chart-color: var(--chart-2)"></span>
+                    <span class="chart-tick">Jun</span>
+                    <div class="chart-tooltip">
+                      <div class="chart-tooltip-content">
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                          <span class="chart-tooltip-name">Desktop</span>
+                          <span class="chart-tooltip-value">214</span>
+                        </div>
+                        <div class="chart-tooltip-item">
+                          <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-2)"></span>
+                          <span class="chart-tooltip-name">Mobile</span>
+                          <span class="chart-tooltip-value">140</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <div class="chart-legend-content">
+                <div class="chart-legend-item">
+                  <span class="chart-legend-swatch" style="background-color: var(--chart-1)"></span>
+                  Desktop
+                </div>
+                <div class="chart-legend-item">
+                  <span class="chart-legend-swatch" style="background-color: var(--chart-2)"></span>
+                  Mobile
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="d-flex flex-column align-items-start gap-2 small w-100">
+            <div class="d-flex align-items-center gap-2 lh-1 fw-medium">
+              Trending up by 5.2% this month
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </div>
+            <div class="lh-1 fg-3">Showing total visitors for the last 6 months</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

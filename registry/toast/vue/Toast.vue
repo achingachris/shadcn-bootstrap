@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { toastVariants, type ToastVariant } from ".";
+import { toastVariants, type ToastVariant } from "./utils";
 
 const props = withDefaults(
   defineProps<{

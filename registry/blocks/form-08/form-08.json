@@ -7,6 +7,7 @@
   "categories": ["forms"],
   "registryDependencies": ["badge", "button", "field", "grid", "input", "select", "switch"],
   "dependencies": ["lucide-react"],
+  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "860px" },
   "files": [
     {
@@ -14,6 +15,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/forms/builder/page.tsx"
+    },
+    {
+      "path": "vue/pages/forms/builder/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/forms/builder/index.vue"
+    },
+    {
+      "path": "angular/app/forms/builder/builder-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/forms/builder/builder-page.ts"
     },
     {
       "path": "html/form-08.html",

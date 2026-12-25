@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-line-step",
+  "type": "registry:block",
+  "title": "Line chart: step",
+  "description": "Line Chart - Step: Desktop visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "line/step",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-line-step.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "vue/ChartLineStep.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-line-step.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
+      "path": "html/chart-line-step.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-line-step.html"
+    }
+  ]
+}

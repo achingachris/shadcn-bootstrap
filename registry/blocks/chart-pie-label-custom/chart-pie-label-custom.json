@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-pie-label-custom",
+  "type": "registry:block",
+  "title": "Pie chart: custom label",
+  "description": "Pie Chart - Custom Label: Visitors by browser.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "pie/custom-label",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-pie-label-custom.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "vue/ChartPieLabelCustom.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-pie-label-custom.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
+      "path": "html/chart-pie-label-custom.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-pie-label-custom.html"
+    }
+  ]
+}

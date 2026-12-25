@@ -4,16 +4,46 @@
   "type": "registry:block",
   "title": "Resource downloads",
   "description": "Resource downloads with file type, size, and version.",
-  "categories": ["content"],
-  "registryDependencies": ["badge", "button", "separator"],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "600px" },
+  "categories": [
+    "content"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "separator"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "600px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/content/downloads/page.tsx"
+    },
+    {
+      "path": "vue/pages/content/downloads/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/content/downloads/index.vue"
+    },
+    {
+      "path": "angular/app/content/downloads/downloads-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/content/downloads/downloads-page.ts"
     },
     {
       "path": "html/content-07.html",

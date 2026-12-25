@@ -8,8 +8,8 @@
 //     .message-scroller-content
 @layer custom {
   .message-scroller {
-    --bs-message-scroller-gap: 1rem;
-    --bs-message-scroller-padding: 1rem;
+    --sb-message-scroller-gap: 1rem;
+    --sb-message-scroller-padding: 1rem;
 
     position: relative;
     display: flex;
@@ -21,9 +21,9 @@
   .message-scroller-content {
     display: flex;
     flex-direction: column;
-    gap: var(--bs-message-scroller-gap);
+    gap: var(--sb-message-scroller-gap);
     flex-shrink: 0; // grow with the messages instead of shrinking to the frame
     min-height: 100%;
-    padding: var(--bs-message-scroller-padding);
+    padding: var(--sb-message-scroller-padding);
   }
 }

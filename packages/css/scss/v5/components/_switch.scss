@@ -1,0 +1,85 @@
+// Switch: shadcn's switch on Bootstrap 5's .form-switch. Builds on Checkbox's .form-check-input.
+//
+//   Bootstrap's row   .form-check.form-switch > input.form-check-input[role="switch"] + label.form-check-label
+//   on its own        .form-switch > input.form-check-input[role="switch"]   (what <Switch> renders)
+//   sizes             .switch-sm, .switch-lg on the .form-switch
+@use "../mixins" as *;
+
+.form-switch {
+  --sb-switch-height: 1.15rem;
+  --sb-switch-width: 2rem;
+  --sb-switch-bg: light-dark(var(--input), color-mix(in oklch, var(--input) 80%, transparent));
+  --sb-switch-thumb-bg: light-dark(var(--background), var(--foreground));
+  --sb-switch-thumb-checked-bg: light-dark(var(--background), var(--primary-foreground));
+  --sb-form-check-indent: calc(var(--sb-switch-width) + 0.5rem);
+
+  &:not(.form-check) {
+    display: inline-flex; // gives Angular's <sb-switch> host a box
+    flex-shrink: 0;
+    padding: 0;
+
+    .form-check-input {
+      margin-inline: 0;
+    }
+  }
+
+  .form-check-input {
+    --bs-form-check-bg: var(--sb-switch-bg);
+
+    width: var(--sb-switch-width);
+    height: var(--sb-switch-height);
+    margin-block: calc((1.25rem - var(--sb-switch-height)) / 2);
+    cursor: pointer;
+    background-image: none;
+    border-color: transparent;
+    border-radius: 10rem;
+    transition: background-color 0.15s, border-color 0.15s;
+
+    &:focus-visible {
+      border-color: var(--ring);
+    }
+
+    @include invalid {
+      border-color: var(--destructive);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    // The thumb
+    &::before {
+      inset-block: 0;
+      inset-inline: 0 auto;
+      width: calc(var(--sb-switch-height) - 2 * var(--bs-border-width));
+      background-color: var(--sb-switch-thumb-bg);
+      border-radius: inherit;
+      opacity: 1;
+      mask: none;
+      transition: inset-inline-start 0.15s;
+    }
+
+    &:checked::before {
+      inset-inline-start: calc(100% - var(--sb-switch-height) + 2 * var(--bs-border-width));
+      background-color: var(--sb-switch-thumb-checked-bg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &::before {
+        transition: none;
+      }
+    }
+  }
+}
+
+.switch-sm {
+  --sb-switch-height: 0.875rem;
+  --sb-switch-width: 1.5rem;
+}
+
+.switch-lg {
+  --sb-switch-height: 1.5rem;
+  --sb-switch-width: 2.75rem;
+}

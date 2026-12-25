@@ -17,19 +17,19 @@
 
 @layer custom {
   .questionnaire {
-    --bs-questionnaire-gap: 1.5rem;
-    --bs-questionnaire-choice-gap: 0.75rem;
-    --bs-questionnaire-choice-padding-x: 1rem;
-    --bs-questionnaire-choice-padding-y: 0.75rem;
-    --bs-questionnaire-choice-radius: var(--bs-radius-6);
-    --bs-questionnaire-choice-bg: color-mix(in oklch, var(--input) 20%, transparent);
-    --bs-questionnaire-choice-hover-bg: color-mix(in oklch, var(--input) 40%, transparent);
-    --bs-questionnaire-choice-checked-bg: color-mix(in oklch, var(--primary) 10%, transparent);
-    --bs-questionnaire-choice-checked-border: color-mix(in oklch, var(--primary) 40%, transparent);
+    --sb-questionnaire-gap: 1.5rem;
+    --sb-questionnaire-choice-gap: 0.75rem;
+    --sb-questionnaire-choice-padding-x: 1rem;
+    --sb-questionnaire-choice-padding-y: 0.75rem;
+    --sb-questionnaire-choice-radius: var(--bs-radius-6);
+    --sb-questionnaire-choice-bg: color-mix(in oklch, var(--input) 20%, transparent);
+    --sb-questionnaire-choice-hover-bg: color-mix(in oklch, var(--input) 40%, transparent);
+    --sb-questionnaire-choice-checked-bg: color-mix(in oklch, var(--primary) 10%, transparent);
+    --sb-questionnaire-choice-checked-border: color-mix(in oklch, var(--primary) 40%, transparent);
 
     display: flex;
     flex-direction: column;
-    gap: var(--bs-questionnaire-gap);
+    gap: var(--sb-questionnaire-gap);
     width: 100%;
     min-width: 0;
   }
@@ -102,7 +102,7 @@
 
   .questionnaire-choices {
     display: grid;
-    gap: var(--bs-questionnaire-choice-gap);
+    gap: var(--sb-questionnaire-choice-gap);
     min-width: 0;
   }
 
@@ -112,26 +112,26 @@
     gap: 0.75rem;
     align-items: flex-start;
     min-height: 2.75rem;
-    padding: var(--bs-questionnaire-choice-padding-y) var(--bs-questionnaire-choice-padding-x);
+    padding: var(--sb-questionnaire-choice-padding-y) var(--sb-questionnaire-choice-padding-x);
     font-size: 0.875rem;
     line-height: 1.375;
     color: var(--foreground);
     text-align: start;
     cursor: pointer;
     user-select: none;
-    background-color: var(--bs-questionnaire-choice-bg);
+    background-color: var(--sb-questionnaire-choice-bg);
     border: var(--bs-border-width) solid var(--input);
-    border-radius: var(--bs-questionnaire-choice-radius);
+    border-radius: var(--sb-questionnaire-choice-radius);
     outline: 0;
     transition: color 0.1s, background-color 0.1s, border-color 0.1s;
 
     &:hover {
-      background-color: var(--bs-questionnaire-choice-hover-bg);
+      background-color: var(--sb-questionnaire-choice-hover-bg);
     }
 
     &:has(> :is(.radio, .check):checked) {
-      background-color: var(--bs-questionnaire-choice-checked-bg);
-      border-color: var(--bs-questionnaire-choice-checked-border);
+      background-color: var(--sb-questionnaire-choice-checked-bg);
+      border-color: var(--sb-questionnaire-choice-checked-border);
     }
 
     &:has(> :is(.radio, .check):focus-visible) {
@@ -203,7 +203,7 @@
 
   .questionnaire-input {
     min-height: 2.75rem;
-    border-radius: var(--bs-questionnaire-choice-radius);
+    border-radius: var(--sb-questionnaire-choice-radius);
   }
 
   .questionnaire-error {

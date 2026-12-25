@@ -6,7 +6,8 @@ import Base from "./Base.astro";
 import Sidebar from "../components/Sidebar.astro";
 import Toc from "../components/Toc.astro";
 import PageActions from "../components/PageActions.astro";
-import { CLI_VERSION, VERSION } from "../lib/build-info";
+import { CLI_VERSION, V5_RELEASED, V5_VERSION, VERSION } from "../lib/build-info";
+import { isV5Page } from "../lib/versions";
 
 interface Props {
   frontmatter?: { title: string; description?: string; eyebrow?: string };
@@ -23,7 +24,7 @@ const title = p.frontmatter?.title ?? p.title ?? "";
 const description = (p.frontmatter?.description ?? p.description)
   ?.replaceAll("{VERSION}", VERSION)
   .replaceAll("{CLI_VERSION}", CLI_VERSION);
-const eyebrow = p.frontmatter?.eyebrow ?? p.eyebrow ?? "Docs";
+const eyebrow = p.frontmatter?.eyebrow ?? p.eyebrow ?? (isV5Page(Astro.url.pathname) ? "Bootstrap 5.3" : "Docs");
 const headings = p.headings ?? [];
 const wide = p.wide ?? false;
 ---
@@ -36,6 +37,9 @@ const wide = p.wide ?? false;
         <h1>{title}</h1>
         {description && <p class="docs-lead">{description}</p>}
         <PageActions />
+        {isV5Page(Astro.url.pathname) && !V5_RELEASED && (
+          <p class="docs-version-note">Bootstrap 5.3 support ships in shadcn-bootstrap <strong>{V5_VERSION}</strong>. Until that release is on npm, its commands and links don't work yet.</p>
+        )}
         <slot name="header" />
       </div>
       {wide ? <slot /> : <div class="docs-content"><slot /></div>}

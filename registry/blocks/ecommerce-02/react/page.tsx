@@ -61,7 +61,7 @@ export default function Page() {
                   <Image fluid src="/placeholder.svg" alt="" className={styles.alt} style={{ filter: "invert(0.08)" }} />
                 </a>
               ) : (
-                <a href="#" className="ratio-1x1 position-relative overflow-hidden d-block border bg-2 text-decoration-none">
+                <a href="#" className="ratio-1x1 position-relative overflow-hidden d-block border bg-2 text-decoration-none" aria-label={card.name}>
                   <Image src="/placeholder.svg" alt="" className="object-fit-cover position-absolute top-0 start-0 w-100 h-100" />
                 </a>
               )}

@@ -32,6 +32,9 @@
     --bs-card-cap-padding-x: var(--sb-card-spacing);
     --bs-card-cap-padding-y: calc(var(--sb-card-spacing) * 0.5);
     --bs-card-cap-bg: color-mix(in oklab, var(--muted) 50%, var(--bs-card-bg));
+    // Alpha 2's footer reads only --card-cap-color, so on a .theme-* card its text stayed the
+    // card's color on the theme's fill. The header already prefers --theme-contrast.
+    --bs-card-cap-color: var(--bs-theme-contrast, currentcolor);
 
     color: var(--card-foreground);
   }
@@ -111,9 +114,9 @@
     padding: var(--bs-card-spacer-y) var(--bs-card-spacer-x);
     font-size: inherit;
     font-weight: inherit;
+    --bs-card-cap-bg: transparent;
+
     line-height: inherit;
-    color: inherit;
-    background-color: transparent;
     border-bottom: 0;
 
     // The content's own inset is the space under the header.
@@ -129,9 +132,9 @@
   .card:has(> .card-header > :is(.card-title, .card-description)) > .card-footer {
     padding: var(--bs-card-spacer-y) var(--bs-card-spacer-x);
     font-size: inherit;
+    --bs-card-cap-bg: transparent;
+
     line-height: inherit;
-    color: inherit;
-    background-color: transparent;
     border-top: 0;
   }
 

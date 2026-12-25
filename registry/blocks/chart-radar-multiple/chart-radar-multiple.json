@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-radar-multiple",
+  "type": "registry:block",
+  "title": "Radar chart: multiple",
+  "description": "Radar Chart - Multiple: Desktop and mobile visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "radar/multiple",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-radar-multiple.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "vue/ChartRadarMultiple.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-radar-multiple.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
+      "path": "html/chart-radar-multiple.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-radar-multiple.html"
+    }
+  ]
+}

@@ -23,6 +23,18 @@
       "target": "app/data/pivot-table/page.tsx"
     },
     {
+      "path": "vue/pages/data/pivot-table/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/data/pivot-table/index.vue"
+    },
+    {
+      "path": "angular/app/data/pivot-table/pivot-table-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/data/pivot-table/pivot-table-page.ts"
+    },
+    {
       "path": "html/data-05.html",
       "type": "page",
       "framework": "html",

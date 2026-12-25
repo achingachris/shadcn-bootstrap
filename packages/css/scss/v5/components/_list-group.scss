@@ -1,0 +1,46 @@
+// List Group: Bootstrap 5's list group has the tokens Bootstrap 6 does. What it writes with physical
+// sides is restated here, since those are wrong in RTL with the regular bootstrap.css.
+@use "../../components/list-group";
+
+@mixin horizontal {
+  > .list-group-item {
+    &:first-child:not(:last-child) {
+      border-start-end-radius: 0;
+      border-end-start-radius: var(--bs-list-group-border-radius);
+      border-start-start-radius: var(--bs-list-group-border-radius);
+      border-end-end-radius: 0;
+    }
+
+    &:last-child:not(:first-child) {
+      border-start-end-radius: var(--bs-list-group-border-radius);
+      border-end-start-radius: 0;
+      border-start-start-radius: 0;
+      border-end-end-radius: var(--bs-list-group-border-radius);
+    }
+
+    + .list-group-item {
+      border-inline-width: 0 var(--bs-list-group-border-width);
+    }
+
+    + .list-group-item.active {
+      margin-inline: calc(-1 * var(--bs-list-group-border-width)) 0;
+      border-inline-start-width: var(--bs-list-group-border-width);
+    }
+  }
+}
+
+.list-group {
+  padding-inline: 0;
+}
+
+.list-group-horizontal {
+  @include horizontal;
+}
+
+@each $name, $width in (sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px) {
+  @media (width >= #{$width}) {
+    .list-group-horizontal-#{$name} {
+      @include horizontal;
+    }
+  }
+}

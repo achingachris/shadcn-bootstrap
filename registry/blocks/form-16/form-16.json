@@ -4,10 +4,27 @@
   "type": "registry:block",
   "title": "Rich Text Editor",
   "description": "Contenteditable surface with a formatting toolbar.",
-  "categories": ["forms"],
-  "registryDependencies": ["button", "separator"],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "640px" },
+  "categories": [
+    "forms"
+  ],
+  "registryDependencies": [
+    "button",
+    "separator"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "640px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
@@ -20,6 +37,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/editor/rich/page.module.css"
+    },
+    {
+      "path": "vue/pages/editor/rich/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/editor/rich/index.vue"
+    },
+    {
+      "path": "angular/app/editor/rich/rich-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/editor/rich/rich-page.ts"
     },
     {
       "path": "html/form-16.html",

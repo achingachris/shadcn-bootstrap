@@ -13,9 +13,7 @@
     "separator",
     "textarea"
   ],
-  "dependencies": [
-    "lucide-react"
-  ],
+  "dependencies": [],
   "meta": {
     "iframeHeight": "720px"
   },
@@ -25,6 +23,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/comments/page.tsx"
+    },
+    {
+      "path": "vue/pages/communication/comments/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/communication/comments/index.vue"
+    },
+    {
+      "path": "angular/app/communication/comments/comments-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/communication/comments/comments-page.ts"
     },
     {
       "path": "html/communication-07.html",

@@ -1,13 +1,15 @@
 ---
 layout: ../../../layouts/DocsLayout.astro
 title: Component tokens
-description: Restyle one component by setting its --bs-* variables in @layer custom, after shadcn-bootstrap.
+description: Restyle one component by setting its --bs-* or --sb-* variables in @layer custom, after shadcn-bootstrap.
 eyebrow: Customize
 ---
 import Example from "../../../components/Example.astro";
 import BootstrapRef from "../../../components/BootstrapRef.astro";
 
 Every Bootstrap 6 component reads its own variables: `--bs-card-*`, `--bs-badge-*`, `--bs-dialog-*`. shadcn-bootstrap's component CSS gives those variables shadcn's values, and so can you. Set them again in `@layer custom`, after shadcn-bootstrap loads, and only that component changes.
+
+Variables shadcn-bootstrap adds use `--sb-` instead: the ones for components Bootstrap doesn't have (`--sb-chart-*`, `--sb-footer-*`, `--sb-bubble-*`) and the few it adds to Bootstrap's (`--sb-card-spacing`, `--sb-popover-offset`). Set them the same way. `--bs-` is left to Bootstrap, so a later Bootstrap release can't define the same name.
 
 For a change that should reach every component (a color, the radius, the font), change a token instead: see [Theming](/docs/theming/).
 
@@ -146,7 +148,7 @@ export const calloutHtml = `<div class="d-grid gap-3" style="width: 22rem">
 
 - Each component page has a **CSS** section with the file shadcn-bootstrap ships for it. The variables it sets are the ones it changed from Bootstrap's defaults.
 - Bootstrap's own page for the component lists every variable it reads, and its Sass token map.
-- In your browser's developer tools, select the element: its `--bs-*` variables are listed on the component's class.
+- In your browser's developer tools, select the element: its `--bs-*` and `--sb-*` variables are listed on the component's class.
 
 Some shadcn looks aren't variables in Bootstrap (the input's `shadow-xs`), so shadcn-bootstrap sets those as properties. Override them as properties too.
 

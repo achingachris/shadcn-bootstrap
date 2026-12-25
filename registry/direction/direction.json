@@ -31,10 +31,17 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/direction.ts",
       "type": "angular"
     }
   ],
   "registryDependencies": [],
-  "cssVars": []
+  "cssVars": [],
+  "notes": [
+    "<code>dir</code> mirrors the CSS of everything inside the provider. Bootstrap's JavaScript reads the direction of <code>&lt;html&gt;</code> only for menu and tooltip placement, submenu arrow keys and the Carousel's arrow keys and slide direction. Inside a right-to-left provider on a left-to-right page, a Dropdown Menu, Context Menu, Menubar, Tooltip or Carousel is placed and driven as on the page, not mirrored. Drawer, Date Picker and the Combobox control read the direction of their own element and follow the provider. For a fully right-to-left page, set <code>dir</code> on <code>&lt;html&gt;</code>; see <a href=\"/docs/customize/rtl/\">RTL</a>."
+  ]
 }

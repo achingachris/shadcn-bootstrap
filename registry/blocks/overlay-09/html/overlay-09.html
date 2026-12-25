@@ -23,7 +23,7 @@
               <a class="hover-card-trigger fw-medium text-decoration-none" href="#">Amina Otieno</a>
               <div data-side="top" data-align="start" class="popover hover-card-content" style="width:18rem">
                 <div class="d-flex gap-3">
-                  <span class="avatar"><img class="avatar-img" src="https://shadcn-bootstrap.pages.dev/placeholder.svg" alt=""><span class="avatar-fallback">AO</span></span>
+                  <span class="avatar"><img class="avatar-img" src="https://shadcn-bootstrap.pages.dev/placeholder.svg" alt=""><span class="avatar-fallback" aria-hidden="true">AO</span></span>
                   <div class="d-flex flex-column gap-2">
                     <div>
                       <p class="mb-0 fw-medium">Amina Otieno</p>
@@ -50,5 +50,18 @@
       </ol>
     </div>
   </main>
+  <script>
+    // Escape hides an open hover card until the pointer comes back or focus moves in from outside.
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      for (const card of document.querySelectorAll(".hover-card:is(:hover, :focus-within)")) card.setAttribute("data-dismissed", "");
+    });
+    const reset = (event) => {
+      const card = event.target instanceof Element ? event.target.closest(".hover-card") : null;
+      if (card && !card.contains(event.relatedTarget)) card.removeAttribute("data-dismissed");
+    };
+    document.addEventListener("pointerover", reset);
+    document.addEventListener("focusin", reset);
+  </script>
 </body>
 </html>

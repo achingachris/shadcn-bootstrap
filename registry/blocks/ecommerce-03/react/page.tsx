@@ -133,7 +133,7 @@ export default function Page() {
               {filtered.map((product) => (
                 <Col key={product.id}>
                   <article className="d-flex flex-column gap-2 h-100">
-                    <a href="#" className="position-relative overflow-hidden d-block border bg-2 text-decoration-none" style={{ aspectRatio: "3 / 4" }}>
+                    <a href="#" className="position-relative overflow-hidden d-block border bg-2 text-decoration-none" style={{ aspectRatio: "3 / 4" }} aria-label={product.name}>
                       <Image src="/placeholder.svg" alt="" className="object-fit-cover position-absolute top-0 start-0 w-100 h-100" />
                     </a>
                     <a href="#" className="fw-medium text-decoration-none" style={{ color: "inherit" }}>

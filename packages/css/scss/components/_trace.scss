@@ -18,23 +18,23 @@
 
 @layer custom {
   .trace {
-    --bs-trace-gap: 0.5rem;
-    --bs-trace-line-gap: 0.5rem;
-    --bs-trace-icon-size: 1rem;
-    --bs-trace-font-size: 0.875rem;
-    --bs-trace-color: var(--muted-foreground);
-    --bs-trace-color-error: var(--destructive);
-    --bs-trace-description-color: color-mix(in oklch, var(--muted-foreground) 70%, transparent);
-    --bs-trace-content-color: var(--muted-foreground);
-    --bs-trace-content-border: var(--border);
-    --bs-trace-radius: var(--bs-radius-4);
+    --sb-trace-gap: 0.5rem;
+    --sb-trace-line-gap: 0.5rem;
+    --sb-trace-icon-size: 1rem;
+    --sb-trace-font-size: 0.875rem;
+    --sb-trace-color: var(--muted-foreground);
+    --sb-trace-color-error: var(--destructive);
+    --sb-trace-description-color: color-mix(in oklch, var(--muted-foreground) 70%, transparent);
+    --sb-trace-content-color: var(--muted-foreground);
+    --sb-trace-content-border: var(--border);
+    --sb-trace-radius: var(--bs-radius-4);
 
     display: flex;
     flex-direction: column;
-    gap: var(--bs-trace-gap);
+    gap: var(--sb-trace-gap);
     width: 100%;
     min-width: 0;
-    font-size: var(--bs-trace-font-size);
+    font-size: var(--sb-trace-font-size);
 
     // Any link or trigger that wraps a line: flex row, focus ring, hover color.
     > :has(> .trace-line) {
@@ -44,11 +44,11 @@
       width: fit-content;
       max-width: 100%;
       min-width: 0;
-      color: var(--bs-trace-color);
+      color: var(--sb-trace-color);
       text-align: start;
       text-decoration: none;
       outline: 0;
-      border-radius: var(--bs-trace-radius);
+      border-radius: var(--sb-trace-radius);
       transition: color 0.1s;
 
       &:hover {
@@ -61,10 +61,10 @@
 
       &:has(.trace-line-error),
       &:has(.trace-line[data-status="error"]) {
-        color: var(--bs-trace-color-error);
+        color: var(--sb-trace-color-error);
 
         &:hover {
-          color: var(--bs-trace-color-error);
+          color: var(--sb-trace-color-error);
         }
       }
 
@@ -76,12 +76,12 @@
 
   .trace-line {
     display: flex;
-    gap: var(--bs-trace-line-gap);
+    gap: var(--sb-trace-line-gap);
     align-items: center;
     width: fit-content;
     max-width: 100%;
     min-width: 0;
-    color: var(--bs-trace-color);
+    color: var(--sb-trace-color);
     transition: color 0.1s;
 
     a:hover > &,
@@ -97,11 +97,11 @@
 
   .trace-line-error,
   .trace-line[data-status="error"] {
-    color: var(--bs-trace-color-error);
+    color: var(--sb-trace-color-error);
 
     a:hover > &,
     button:hover > & {
-      color: var(--bs-trace-color-error);
+      color: var(--sb-trace-color-error);
     }
   }
 
@@ -127,12 +127,12 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: var(--bs-trace-icon-size);
-    height: var(--bs-trace-icon-size);
+    width: var(--sb-trace-icon-size);
+    height: var(--sb-trace-icon-size);
 
     svg {
-      width: var(--bs-trace-icon-size);
-      height: var(--bs-trace-icon-size);
+      width: var(--sb-trace-icon-size);
+      height: var(--sb-trace-icon-size);
       pointer-events: none;
     }
 
@@ -152,7 +152,7 @@
   .trace-description {
     flex-shrink: 0;
     font-variant-numeric: tabular-nums;
-    color: var(--bs-trace-description-color);
+    color: var(--sb-trace-description-color);
   }
 
   .trace-collapsible {
@@ -178,12 +178,12 @@
     min-width: 0;
     padding: 0;
     font: inherit;
-    color: var(--bs-trace-color);
+    color: var(--sb-trace-color);
     text-align: start;
     cursor: pointer;
     background: none;
     border: 0;
-    border-radius: var(--bs-trace-radius);
+    border-radius: var(--sb-trace-radius);
     outline: 0;
     transition: color 0.1s;
     list-style: none; // native <summary>: no disclosure triangle
@@ -198,7 +198,7 @@
 
     &:has(.trace-line-error),
     &:has(.trace-line[data-status="error"]) {
-      color: var(--bs-trace-color-error);
+      color: var(--sb-trace-color-error);
     }
 
     // Native <summary> in WebKit: hide the disclosure triangle.
@@ -225,9 +225,9 @@
     overflow: clip;
     overflow-clip-margin: var(--bs-focus-ring-width);
     line-height: 1.625;
-    color: var(--bs-trace-content-color);
+    color: var(--sb-trace-content-color);
     overflow-wrap: break-word;
-    border-inline-start: var(--bs-border-width) solid var(--bs-trace-content-border);
+    border-inline-start: var(--bs-border-width) solid var(--sb-trace-content-border);
   }
 
   // details/summary: show content only when open (collapse plugin toggles .show).

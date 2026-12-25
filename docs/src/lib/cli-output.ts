@@ -1,5 +1,7 @@
 // What the CLI prints (packages/cli/src), for <Terminal planned>. Keep it in step with the CLI.
-import { catalog, getManifest, hasCss } from "./catalog";
+import { blockPackages, installPath, type BlockManifest } from "./blocks";
+import { getManifestV5 } from "./bootstrap5";
+import { catalog, getManifest } from "./catalog";
 
 export type CliFramework = "react" | "vue" | "angular" | "html";
 
@@ -16,11 +18,16 @@ const CSS_DIR: Record<CliFramework, string> = {
   html: "css/components",
 };
 
-function resolve(names: string[]): string[] {
+/** The Bootstrap version of the project the command runs in. */
+type Major = 5 | 6;
+const manifestOf = (name: string, major: Major) => (major === 5 ? getManifestV5(name) : getManifest(name));
+const hasCss = (name: string, major: Major) => Boolean(manifestOf(name, major)?.files.some((f) => f.type === "css"));
+
+function resolve(names: string[], major: Major): string[] {
   const resolved: string[] = [];
   const visit = (n: string) => {
     if (resolved.includes(n)) return;
-    getManifest(n)?.registryDependencies.forEach(visit);
+    manifestOf(n, major)?.registryDependencies.forEach(visit);
     resolved.push(n);
   };
   names.forEach(visit);
@@ -28,23 +35,23 @@ function resolve(names: string[]): string[] {
 }
 
 /** Files `add` writes for one component in a given framework. */
-export function addedFiles(name: string, framework: CliFramework): string[] {
-  const files = getManifest(name)?.files ?? [];
+export function addedFiles(name: string, framework: CliFramework, major: Major = 6): string[] {
+  const files = manifestOf(name, major)?.files ?? [];
   const sources = files
     .filter((f) => f.type === framework)
     .map((f) => {
       const file = f.path.split("/").at(-1)!;
       return framework === "vue" ? `${COMPONENT_DIR.vue}/${name}/${file}` : `${COMPONENT_DIR[framework]}/${file}`;
     });
-  return hasCss(name) ? [...sources, `${CSS_DIR[framework]}/${name}.css`] : sources;
+  return hasCss(name, major) ? [...sources, `${CSS_DIR[framework]}/${name}.css`] : sources;
 }
 
 const LABEL: Record<CliFramework, string> = { react: "Next.js", vue: "Vue (Vite)", angular: "Angular", html: "Plain HTML" };
 
 /** The lines `add` prints for each component's files: its CSS first, as the manifest lists it. */
-function createdLines(names: string[], framework: CliFramework, requested: string[] = []): string[] {
+function createdLines(names: string[], framework: CliFramework, major: Major, requested: string[] = []): string[] {
   return names.flatMap((n) => {
-    const files = addedFiles(n, framework);
+    const files = addedFiles(n, framework, major);
     // Grid in plain HTML: nothing of its own to copy.
     if (!files.length) return requested.includes(n) ? [`  ${n} has nothing to copy for ${LABEL[framework]}: Bootstrap's own classes cover it.`] : [];
     const css = files.filter((f) => f.endsWith(".css"));
@@ -52,18 +59,18 @@ function createdLines(names: string[], framework: CliFramework, requested: strin
   });
 }
 
-const importedLine = (names: string[], framework: CliFramework) => {
-  const styled = names.filter(hasCss);
+const importedLine = (names: string[], framework: CliFramework, major: Major) => {
+  const styled = names.filter((n) => hasCss(n, major));
   return styled.length ? [`✔ Imported ${styled.map((n) => `${n}.css`).join(", ")} from ${CSS_DIR[framework]}/index.css`] : [];
 };
 
-export function addOutput(names: string[], framework: CliFramework = "react"): string {
-  const resolved = resolve(names);
+export function addOutput(names: string[], framework: CliFramework = "react", major: Major = 6): string {
+  const resolved = resolve(names, major);
   const extra = resolved.filter((n) => !names.includes(n));
   return [
     `✔ Resolved ${names.join(", ")}${extra.length ? ` (+ ${extra.join(", ")})` : ""}`,
-    ...createdLines(resolved, framework, names),
-    ...importedLine(resolved, framework),
+    ...createdLines(resolved, framework, major, names),
+    ...importedLine(resolved, framework, major),
   ].join("\n");
 }
 
@@ -75,29 +82,30 @@ export function listOutput(version: string, rows: { components: [string, string?
   return [`Components (shadcn-bootstrap ${version})`, ...rows.components.map(row), "    …", "", "Blocks", ...rows.blocks.map(row), "    …"].join("\n");
 }
 
-/** What `add <block>` prints: its components first, then the block's own files. */
-export function addBlockOutput(
-  block: { name: string; registryDependencies: string[]; dependencies: string[]; files: { type: string; framework: string; path: string; target?: string }[] },
-  framework: CliFramework = "react",
-): string {
+/** What `add <block>` prints: its components first, then the block's own files, packages and a note on routing. */
+export function addBlockOutput(block: BlockManifest, framework: CliFramework = "react"): string {
+  const own = block.files.filter((f) => f.framework === framework);
   if (framework === "html") {
     // The page links Bootstrap and shadcn-bootstrap's whole bundle from the CDN: no component files to copy.
-    const lines = [`✔ Resolved ${block.name}`];
-    for (const f of block.files.filter((f) => f.framework === "html")) {
-      lines.push(`✔ Created ${f.target ?? f.path.split("/").at(-1)}`);
-    }
-    return lines.join("\n");
+    return [`✔ Resolved ${block.name}`, ...own.map((f) => `✔ Created ${installPath(f)}`)].join("\n");
   }
-  const components = resolve(block.registryDependencies);
-  const lines = [`✔ Resolved ${block.name} (+ ${components.join(", ")})`, ...createdLines(components, framework)];
-  for (const f of block.files.filter((f) => f.framework === framework)) {
-    lines.push(`✔ Created ${f.target ?? `components/${f.path.split("/").at(-1)}`}`);
+  const components = resolve(block.registryDependencies, 6);
+  const lines = [`✔ Resolved ${block.name} (+ ${components.join(", ")})`, ...createdLines(components, framework, 6)];
+  lines.push(...own.map((f) => `✔ Created ${installPath(f)}`));
+  lines.push(...importedLine(components, framework, 6));
+  const packages = blockPackages(block, framework);
+  if (packages.length) {
+    lines.push("", `$ npm install ${packages.join(" ")}`, `✔ Installed ${packages.join(", ")}`);
   }
-  lines.push(...importedLine(components, framework));
-  if (block.dependencies.length) {
-    lines.push("");
-    lines.push(`$ npm install ${block.dependencies.join(" ")}`);
-    lines.push(`✔ Installed ${block.dependencies.join(", ")}`);
+  if (framework === "vue") {
+    lines.push("", "Block pages go in src/pages/ (Nuxt's layout). Add each to your vue-router routes, or let a file-based router such as unplugin-vue-router pick them up.");
+  }
+  const page = own.find((f) => f.type === "page");
+  if (framework === "angular" && page) {
+    // src/app/login/login-page.ts -> { path: "login", component: LoginPage } from "./login/login-page".
+    const [folder, file] = installPath(page).replace(/\.ts$/, "").split("/").slice(-2);
+    const component = file.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase());
+    lines.push("", `Block pages are standalone components. Add each to your routes (app.routes.ts): { path: "${folder === "home" ? "" : folder}", component: ${component} }, imported from "./${folder}/${file}".`);
   }
   return lines.join("\n");
 }

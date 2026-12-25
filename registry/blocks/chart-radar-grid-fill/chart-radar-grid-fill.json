@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-radar-grid-fill",
+  "type": "registry:block",
+  "title": "Radar chart: grid filled",
+  "description": "Radar Chart - Grid Filled: Desktop visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "radar/grid-filled",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-radar-grid-fill.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "vue/ChartRadarGridFill.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-radar-grid-fill.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
+      "path": "html/chart-radar-grid-fill.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-radar-grid-fill.html"
+    }
+  ]
+}

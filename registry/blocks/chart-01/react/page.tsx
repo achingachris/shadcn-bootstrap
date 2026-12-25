@@ -92,7 +92,7 @@ export default function Page() {
               </CardAction>
             </CardHeader>
             <CardContent>
-              <ChartContainer style={vars({ "--bs-chart-aspect-ratio": "auto", "--bs-chart-min-height": "16rem" })}>
+              <ChartContainer style={vars({ "--sb-chart-aspect-ratio": "auto", "--sb-chart-min-height": "16rem" })}>
                 <div className="chart-plot" role="group" aria-label={`Desktop and mobile sessions, ${ranges[range].label}`}>
                   <div className="chart-line chart-smooth" style={vars({ "--chart-max": max })}>
                     <div className="chart-grid" />

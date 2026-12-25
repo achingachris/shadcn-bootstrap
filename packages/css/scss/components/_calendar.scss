@@ -40,6 +40,12 @@
     --bs-datepicker-color: var(--popover-foreground);
   }
 
+  // The element Bootstrap draws the calendar into. Angular's <sb-calendar> host is a custom
+  // element, inline by default; Bootstrap's own [data-vc="calendar"] keeps its display: flex.
+  .calendar:not([data-vc]) {
+    display: block;
+  }
+
   // Inline: Bootstrap removes border and padding; restore the shadcn bordered panel.
   .calendar[data-vc="calendar"],
   .calendar [data-vc="calendar"] {

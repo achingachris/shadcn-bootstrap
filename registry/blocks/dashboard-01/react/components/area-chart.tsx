@@ -52,7 +52,7 @@ export function AreaChart({ data, series, max, gradient = false, label, classNam
         <div className={cn("chart-area chart-smooth", gradient && "chart-gradient")} style={vars({ "--chart-max": max })}>
           <div className="chart-grid" />
           {series.map((s, si) => (
-            <div key={s.key} className="chart-series" style={vars({ "--chart-color": s.color, "--bs-chart-fill-opacity": s.fillOpacity })}>
+            <div key={s.key} className="chart-series" style={vars({ "--chart-color": s.color, "--sb-chart-fill-opacity": s.fillOpacity })}>
               {data.slice(1).map((_, i) => (
                 <span
                   key={i}

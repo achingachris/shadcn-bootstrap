@@ -24,6 +24,18 @@
       "target": "app/data/avatar-group/page.tsx"
     },
     {
+      "path": "vue/pages/data/avatar-group/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/data/avatar-group/index.vue"
+    },
+    {
+      "path": "angular/app/data/avatar-group/avatar-group-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/data/avatar-group/avatar-group-page.ts"
+    },
+    {
       "path": "html/data-30.html",
       "type": "page",
       "framework": "html",

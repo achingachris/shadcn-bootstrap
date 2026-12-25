@@ -200,3 +200,7 @@ export const SbComboboxImports = [
   SbSelectItem,
   SbSelectSeparator,
 ] as const;
+
+// The Select parts SbComboboxImports lists, exported from here too: Angular's compiler has to be
+// able to import every class in an imports array from the file the array came from (NG3004).
+export { SbSelect, SbSelectGroup, SbSelectItem, SbSelectLabel, SbSelectSeparator, SbSelectValue };

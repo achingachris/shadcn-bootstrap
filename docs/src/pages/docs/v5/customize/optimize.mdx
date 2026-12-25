@@ -1,0 +1,149 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Optimize
+description: Load only the CSS and JavaScript you use, from the bridge alone to one file per component.
+eyebrow: Customize
+---
+import bootstrapCss from "bootstrap5/dist/css/bootstrap.min.css?url";
+import bootstrapJs from "bootstrap5/dist/js/bootstrap.bundle.min.js?url";
+import tokensCss from "../../../../../../dist/css/tokens.min.css?url";
+import bridgeCss from "../../../../../../dist/css/v5/bridge.min.css?url";
+import Example from "../../../../components/Example.astro";
+import Terminal from "../../../../components/Terminal.astro";
+import CodeBlock from "../../../../components/CodeBlock.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+import { frameDocV5, shadcnBootstrapCdn, V5_PACKAGE, V5_VERSION } from "../../../../lib/build-info";
+import { addOutput } from "../../../../lib/cli-output";
+import { v5Frame } from "../../../../lib/v5-frame";
+
+shadcn-bootstrap comes in three sizes: the full bundle, the tokens and bridge alone, or one CSS file per component. Bootstrap has its own smaller builds, and its JavaScript can be imported one plugin at a time.
+
+## Pick the CSS
+
+| You load | What you get | Use it when |
+| --- | --- | --- |
+| `shadcn-bootstrap/v5` (the bundle) | Tokens, bridge and every component | You want everything, from a CDN or npm |
+| `tokens.css` + `v5/bridge.css` | shadcn's colors, radius, fonts and focus ring on Bootstrap's components, without the component restyles | You mostly use plain Bootstrap, or utilities, and want the shadcn palette. A few kilobytes, compressed |
+| `tokens.css` + `v5/bridge.css` + one file per component | Exactly the components you use | Framework projects, and any project that cares about every kilobyte. The CLI's default |
+
+All three need Bootstrap 5.3's CSS loaded first. `tokens.css` and the themes are the same files for every Bootstrap version, so they have no `v5` in their path.
+
+### Tokens and bridge only
+
+Bootstrap 5 compiles some colors into its component rules, buttons above all, and those stay Bootstrap's: `.btn-primary` is blue until the Button's CSS loads. The bridge restyles what reads a variable (text, surfaces, borders, links, cards) and every color utility. Compare this with the same markup on the [Button](/docs/v5/components/button/) and [Card](/docs/v5/components/card/) pages:
+
+export const bridgeLinks = `<link rel="stylesheet" href="${shadcnBootstrapCdn("dist/css/tokens.min.css", V5_PACKAGE)}">
+<link rel="stylesheet" href="${shadcnBootstrapCdn("dist/css/v5/bridge.min.css", V5_PACKAGE)}">`;
+
+export const bridgeDemo = `<div class="card" style="width: 20rem">
+  <div class="card-body">
+    <h5 class="card-title">Bootstrap's own card</h5>
+    <p class="card-text text-body-secondary">shadcn's font, colors and borders. Bootstrap's sizes.</p>
+    <span class="badge text-bg-primary">Primary</span>
+    <span class="badge text-bg-danger">Danger</span>
+    <button type="button" class="btn btn-primary btn-sm">Still blue</button>
+  </div>
+</div>`;
+
+<Example
+  title="Bootstrap 5.3 with tokens and bridge"
+  code={`${bridgeLinks}\n\n${bridgeDemo}`}
+  srcdoc={frameDocV5(bridgeDemo, { css: [bootstrapCss, tokensCss, bridgeCss], js: bootstrapJs, init: "" })}
+  caption="The preview loads Bootstrap 5.3, tokens.css and v5/bridge.css, and no component CSS."
+  minHeight="12rem"
+/>
+
+### One file per component
+
+Each component's CSS is a separate file in the npm package, at `node_modules/shadcn-bootstrap/dist/registry/v5/<name>/<name>.css`. There are no cascade layers to sort them out, so load them after `tokens.css` and `bridge.css`, and a component's dependencies before it (Alert Dialog needs Dialog's, Sheet needs Drawer's). Each component page lists its dependencies.
+
+The CLI copies exactly those files, in that order, and imports each from `components/index.css`:
+
+<Terminal command="npx shadcn-bootstrap add button card input" output={addOutput(["button", "card", "input"], "html", 5)} planned={V5_VERSION} />
+
+## Bootstrap's smaller builds
+
+Bootstrap 5.3 also ships parts of itself as separate files in `bootstrap/dist/css/`, each with an `.rtl.css` version:
+
+| File | Contains |
+| --- | --- |
+| `bootstrap.css` | Everything |
+| `bootstrap-grid.css` | Containers and the grid, plus display, flex, order, gap, margin and padding utilities |
+| `bootstrap-utilities.css` | Bootstrap's `:root` variables, helpers and all utilities |
+| `bootstrap-reboot.css` | Bootstrap's `:root` variables and Reboot |
+
+shadcn-bootstrap's component CSS restyles Bootstrap's components, so it needs them: load `bootstrap.css`, or a Sass build that includes the components you use. The bridge only needs Bootstrap's `:root` variables, so `bootstrap-reboot.css` and `bootstrap-utilities.css` with `tokens.css` and `bridge.css` give you shadcn-colored base styles and utilities without any components.
+
+To drop Bootstrap components you never use, compile it from Sass with only the parts you need. See [Sass](/docs/v5/customize/sass/#compile-only-what-you-use) for the parts and which components need each.
+
+## Import only the JavaScript you use
+
+This is for plain HTML projects with a bundler. In React, Next.js, Vue and Angular, keep `import("bootstrap")`, which `init` sets up: some of the components import it too, and a plugin loaded from both places answers every click twice.
+
+Bootstrap's bundle (`bootstrap.bundle.min.js`) and `import "bootstrap"` register every plugin. Import the plugins you use instead. Each file registers its `data-bs-*` attributes when it loads:
+
+export const jsImports = `import "bootstrap/js/dist/collapse";
+import "bootstrap/js/dist/modal";
+import Tooltip from "bootstrap/js/dist/tooltip";
+
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new Tooltip(el));`;
+
+export const jsDemo = `<div style="width: 20rem">
+  <button type="button" class="btn btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#details" aria-expanded="false" aria-controls="details">Show details</button>
+  <button type="button" class="btn btn-text" data-bs-toggle="tooltip" data-bs-title="Started by the script">Hover me</button>
+  <div class="collapse" id="details">
+    <div class="alert mt-3" role="status">
+      <div class="alert-title">Bootstrap's JavaScript is running</div>
+      <div class="alert-description">This panel opened through data-bs-toggle="collapse".</div>
+    </div>
+  </div>
+</div>`;
+
+<Example
+  code={jsImports}
+  lang="js"
+  label="main.js"
+  title="Output: data-bs-toggle works"
+  srcdoc={v5Frame(jsDemo)}
+  caption="The preview loads Bootstrap's full bundle. With only these three imports the same markup works."
+  minHeight="13rem"
+/>
+
+Which plugin each component's markup needs:
+
+| Plugin | Components |
+| --- | --- |
+| `modal` | Dialog, Alert Dialog, Command (in a dialog) |
+| `offcanvas` | Drawer, Sheet, Sidebar (on small screens), Navbar (its panel) |
+| `dropdown` | Dropdown Menu, Context Menu, Menubar, Navigation Menu, Breadcrumb (collapsed items) |
+| `collapse` | Collapsible, Trace, Navbar (`.navbar-collapse`), Accordion with Bootstrap's own markup |
+| `tooltip` | Tooltip, Sidebar (collapsed labels) |
+| `popover` | Only popovers built from `data-bs-toggle="popover"` |
+| `tab` | Tabs |
+| `toast` | Toast |
+| `button` | Toggle, Code Block (wrap switch) |
+| `alert` | Alert, for `data-bs-dismiss="alert"` |
+| `carousel` | Carousel |
+| `scrollspy` | Scrollspy |
+
+The Popover component uses the browser's `popover` attribute, Hover Card opens with CSS (`:hover` and `:focus-within`), and Accordion is a `<details>` element: none needs JavaScript. `dropdown`, `tooltip` and `popover` import `@popperjs/core`, so install it next to Bootstrap. The bundle includes it.
+
+## Serve it well
+
+- Use the `.min.css` and `.min.js` files, and let your server or CDN compress them.
+- Pin exact versions in CDN URLs. jsDelivr caches a pinned URL for a long time.
+- Put Bootstrap's `<script>` at the end of `<body>`, or in `<head>` with `defer`, so it doesn't hold up the first paint.
+
+## Content Security Policy
+
+Some icons are SVGs embedded in the CSS as `data:` URLs, so they need no extra requests. Bootstrap draws the checkbox ticks, the switch, the select caret, the close button, the navbar toggler, the accordion chevron, the carousel controls and the validation icons this way. shadcn-bootstrap swaps in Lucide's icons the same way, in the Accordion, Breadcrumb, Carousel, Checkbox, Close Button, Dropdown Menu, Native Select and Navbar CSS.
+
+A Content Security Policy that limits `img-src` blocks those icons, and the controls show up without them. Allow `data:` for images:
+
+export const cspHeader = `Content-Security-Policy: default-src 'self'; img-src 'self' data:`;
+
+<CodeBlock code={cspHeader} lang="http" label="Response header" />
+
+If your policy can't allow `data:`, host the icons as files instead and point the CSS at them, after ours. Some are variables (`--bs-btn-close-bg`, `--bs-breadcrumb-divider`, `--bs-form-select-bg-img`), the others are `mask` properties: search the component's CSS file for `data:`.
+
+<BootstrapRef v5={{ "Optimize": "customize/optimize", "Contents": "getting-started/contents", "JavaScript": "getting-started/javascript" }} />

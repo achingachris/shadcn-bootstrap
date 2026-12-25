@@ -7,6 +7,7 @@
   "categories": ["settings"],
   "registryDependencies": ["alert", "badge", "button", "dialog", "field", "input", "table"],
   "dependencies": ["lucide-react"],
+  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "720px" },
   "files": [
     {
@@ -14,6 +15,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/settings/api-keys/page.tsx"
+    },
+    {
+      "path": "vue/pages/settings/api-keys/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/settings/api-keys/index.vue"
+    },
+    {
+      "path": "angular/app/settings/api-keys/api-keys-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/settings/api-keys/api-keys-page.ts"
     },
     {
       "path": "html/settings-12.html",

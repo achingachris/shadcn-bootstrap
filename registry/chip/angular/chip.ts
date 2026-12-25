@@ -1,4 +1,4 @@
-import { Component, Directive, ElementRef, booleanAttribute, computed, inject, input, model } from "@angular/core";
+import { Component, Directive, ElementRef, booleanAttribute, computed, inject, input, output, signal } from "@angular/core";
 
 const variants = {
   default: "",
@@ -12,8 +12,12 @@ export function chipVariants({ variant = "default" }: { variant?: ChipVariant } 
 }
 
 /**
- * <span sbChip>, <a sbChip href="…">, or a filter chip: <button sbChip [(pressed)]="on">.
- * On a <button>, binding `pressed` makes it a toggle with aria-pressed.
+ * <span sbChip>, <a sbChip href="…">, or a filter chip on a <button>, as in React:
+ * - `[pressed]` is controlled: the chip shows what you bind and only emits (pressedChange) on a click,
+ *   so `[pressed]="filter() === 'all'" (pressedChange)="filter.set('all')"` keeps a pressed filter pressed.
+ *   `[(pressed)]="on"` binds both ways.
+ * - `[defaultPressed]` is uncontrolled: the chip starts there and toggles itself.
+ * Either one makes the button a toggle with aria-pressed.
  * Put a <button sbChipRemove> inside a static chip to make it removable.
  * `disabled`: a <button> chip gets the disabled attribute; any other gets aria-disabled="true".
  */
@@ -22,7 +26,7 @@ export function chipVariants({ variant = "default" }: { variant?: ChipVariant } 
   host: {
     "data-slot": "chip",
     "[attr.type]": "isButton ? 'button' : null",
-    "[attr.aria-pressed]": "pressed() ?? null",
+    "[attr.aria-pressed]": "on() ?? null",
     "[attr.disabled]": "isButton && disabled() ? '' : null",
     "[attr.aria-disabled]": "!isButton && disabled() ? 'true' : null",
     "[class]": "classes()",
@@ -32,15 +36,21 @@ export function chipVariants({ variant = "default" }: { variant?: ChipVariant } 
 export class SbChip {
   readonly variant = input<ChipVariant>("default");
   readonly disabled = input(false, { transform: booleanAttribute });
-  /** Selectable chip: undefined for a plain chip, true or false for a toggle. */
-  readonly pressed = model<boolean | undefined>(undefined);
+  /** Controlled pressed state: undefined for a plain chip. */
+  readonly pressed = input<boolean | undefined>(undefined);
+  /** Uncontrolled: the initial pressed state of a chip that toggles itself. */
+  readonly defaultPressed = input<boolean | undefined>(undefined);
+  readonly pressedChange = output<boolean>();
+  private readonly inner = signal<boolean | undefined>(undefined);
+  protected readonly on = computed(() => this.pressed() ?? this.inner() ?? this.defaultPressed());
   protected readonly isButton = inject(ElementRef<HTMLElement>).nativeElement.localName === "button";
   protected readonly classes = computed(() => chipVariants({ variant: this.variant() }));
 
   protected toggle() {
-    const on = this.pressed();
-    if (this.disabled()) return;
-    if (on !== undefined) this.pressed.set(!on);
+    const on = this.on();
+    if (this.disabled() || on === undefined) return;
+    if (this.pressed() === undefined) this.inner.set(!on);
+    this.pressedChange.emit(!on);
   }
 }
 

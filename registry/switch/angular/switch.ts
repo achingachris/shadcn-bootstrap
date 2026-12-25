@@ -10,6 +10,7 @@ import { Component, booleanAttribute, input, model } from "@angular/core";
     "[class.switch-lg]": "size() === 'lg'",
     // The aria-* inputs belong to the inner <input>, not the host.
     "[attr.aria-label]": "null",
+    "[attr.aria-labelledby]": "null",
     "[attr.aria-describedby]": "null",
     "[attr.aria-invalid]": "null",
   },
@@ -20,6 +21,7 @@ import { Component, booleanAttribute, input, model } from "@angular/core";
     [attr.name]="name()"
     [attr.value]="value()"
     [attr.aria-label]="ariaLabel()"
+    [attr.aria-labelledby]="ariaLabelledby()"
     [attr.aria-describedby]="ariaDescribedby()"
     [attr.aria-invalid]="ariaInvalid()"
     [checked]="checked()"
@@ -38,6 +40,7 @@ export class SbSwitch {
   readonly name = input<string>();
   readonly value = input<string>();
   readonly ariaLabel = input<string>(undefined, { alias: "aria-label" });
+  readonly ariaLabelledby = input<string>(undefined, { alias: "aria-labelledby" });
   readonly ariaDescribedby = input<string>(undefined, { alias: "aria-describedby" });
   readonly ariaInvalid = input<boolean | "true" | "false">(undefined, { alias: "aria-invalid" });
 }

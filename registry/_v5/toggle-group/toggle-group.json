@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "toggle-group",
+  "title": "Toggle Group",
+  "description": "A set of two-state buttons that can be toggled on or off.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".toggle-group",
+      ".toggle",
+      ".btn-group"
+    ]
+  },
+  "files": [
+    {
+      "path": "toggle-group.css",
+      "type": "css"
+    },
+    {
+      "path": "toggle-group.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/toggle-group.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/ToggleGroup.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/ToggleGroupItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/utils.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/toggle-group.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "toggle",
+    "button-group"
+  ],
+  "cssVars": [
+    "--accent",
+    "--accent-foreground",
+    "--input",
+    "--ring",
+    "--radius"
+  ]
+}

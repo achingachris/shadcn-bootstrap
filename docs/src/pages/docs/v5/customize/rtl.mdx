@@ -1,0 +1,106 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: RTL
+description: Right-to-left layouts with Bootstrap 5.3's RTL stylesheet and the dir attribute.
+eyebrow: Customize
+---
+import bootstrapRtlCss from "bootstrap5/dist/css/bootstrap.rtl.min.css?url";
+import bootstrapJs from "bootstrap5/dist/js/bootstrap.bundle.min.js?url";
+import shadcnBootstrapCss from "../../../../../../dist/css/v5/shadcn-bootstrap.min.css?url";
+import Example from "../../../../components/Example.astro";
+import V5Example from "../../../../components/V5Example.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+import { bootstrap5, frameDocV5, shadcnBootstrapCdn, V5_PACKAGE } from "../../../../lib/build-info";
+import { mixed as mixed6 } from "../../customize/rtl.mdx";
+
+Right to left takes two things: `dir="rtl"` on `<html>`, and Bootstrap's `bootstrap.rtl.css` in place of `bootstrap.css`. Bootstrap 5 ships two stylesheets because its own CSS says left and right. shadcn-bootstrap has one: its component CSS uses logical properties (`margin-inline-start`, `inset-inline-end`) and mirrors with either.
+
+## Make a page RTL
+
+Set `dir` and `lang` on `<html>`, and link the RTL file:
+
+export const buttons = `<div class="d-flex gap-2">
+    <button type="button" class="btn btn-primary">ابدأ الآن</button>
+    <button type="button" class="btn btn-outline-secondary">اعرف المزيد</button>
+  </div>`;
+
+export const page = `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="${bootstrap5.css.href.replace("bootstrap.min.css", "bootstrap.rtl.min.css")}">
+  <link rel="stylesheet" href="${shadcnBootstrapCdn("dist/css/v5/shadcn-bootstrap.min.css", V5_PACKAGE)}">
+</head>
+<body>
+  ${buttons}
+</body>
+</html>`;
+
+export const rtlFrame = frameDocV5(buttons, { css: [bootstrapRtlCss, shadcnBootstrapCss], js: bootstrapJs, init: "" }).replace('<html lang="en"', '<html lang="ar" dir="rtl"');
+
+<Example code={page} srcdoc={rtlFrame} title="index.html" minHeight="8rem" />
+
+With npm, import `bootstrap/dist/css/bootstrap.rtl.css` instead of `bootstrap/dist/css/bootstrap.css`. If you compile Bootstrap from Sass, run the result through [RTLCSS](https://rtlcss.com/), as Bootstrap's own build does. In a plain HTML project, `init` keeps a link to the RTL file if your page already has one.
+
+Bootstrap's JavaScript reads `<html>`'s `dir` only: dropdown, tooltip and popover placement, and the direction of a carousel, don't follow a `dir` set on a wrapper.
+
+## Mix directions
+
+`dir` on any element mirrors shadcn-bootstrap's components inside it. The [Direction](/docs/v5/components/direction/) component is shadcn's `DirectionProvider`: a wrapper with `display: contents`, so it adds `dir` without adding a box to the layout.
+
+export const mixed = `<div class="d-grid gap-3" style="width: 22rem">
+  <div class="direction" dir="ltr">
+    <div class="input-group">
+      <span class="input-group-text">@</span>
+      <input class="form-control" placeholder="Username" aria-label="Username">
+    </div>
+  </div>
+  <div class="direction" dir="rtl">
+    <div class="input-group">
+      <span class="input-group-text">@</span>
+      <input class="form-control" placeholder="اسم المستخدم" aria-label="اسم المستخدم">
+    </div>
+  </div>
+</div>`;
+
+<V5Example code={mixed} title="LTR and RTL side by side" v6={mixed6} minHeight="9rem" />
+
+Bootstrap's own utilities don't mix: the page has one Bootstrap stylesheet, so `.ms-3` is the same side everywhere on it. Inside a part that goes the other way, use logical properties in your CSS or `gap` instead.
+
+## What mirrors
+
+| | With `bootstrap.css` | With `bootstrap.rtl.css` |
+| --- | --- | --- |
+| shadcn-bootstrap's components | Yes, by `dir` | Yes, by `dir` |
+| `.ms-*`, `.me-*`, `.ps-*`, `.pe-*` | No | Yes |
+| `.text-start`, `.text-end`, `.float-start`, `.float-end` | No | Yes |
+| `.border-start`, `.border-end`, `.rounded-start`, `.start-0`, `.end-0` | No | Yes |
+| `.offset-*` | No | Yes |
+| Flex rows, the grid's column order, `gap` | Yes, by `dir` | Yes, by `dir` |
+
+- **Sides.** shadcn's `side="right"` on a Sheet is Bootstrap's `.offcanvas-end`, so it opens from the left under `dir="rtl"`. Popover and Hover Card's `data-side="right"` is the inline end too.
+- **Direction-dependent parts.** Breadcrumb separators, Pagination's previous and next arrows and submenu chevrons flip under `:dir(rtl)`.
+- **Slider in plain HTML.** The filled part of a `.form-range` track doesn't show right to left in Chrome and Edge until you set it: `style="--sb-slider-fill: 0.5"`. The components always set it.
+
+Keep content that is always left to right (an email address, a URL, code) in `dir="ltr"`.
+
+## Writing your own CSS
+
+Use logical properties so your styles mirror with either stylesheet:
+
+export const logicalCss = `.callout {
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--primary);
+}`;
+
+export const logicalHtml = `<div class="d-grid gap-2" style="width: 22rem">
+  <p class="callout mb-0" dir="ltr">The border sits at the start of the line.</p>
+  <p class="callout mb-0" dir="rtl">الحد في بداية السطر.</p>
+</div>`;
+
+<V5Example title="border-inline-start" css={logicalCss} code={logicalHtml} minHeight="8rem" />
+
+For anything that has to know the direction, such as an icon that points forward, use `:dir(rtl)`, which matches whatever the nearest `dir` says.
+
+<BootstrapRef v5={{ "RTL": "getting-started/rtl" }} />

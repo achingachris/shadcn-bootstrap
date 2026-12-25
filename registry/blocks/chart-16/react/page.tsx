@@ -56,7 +56,7 @@ export default function Page() {
                           "--chart-inner": 0.64,
                           "--chart-outer": 0.72,
                           "--chart-color": "var(--chart-3)",
-                          "--bs-chart-fill-opacity": 0.2,
+                          "--sb-chart-fill-opacity": 0.2,
                         })}
                       >
                         <span className="chart-track" />

@@ -2,7 +2,7 @@
 // sources for the project's framework plus its CSS, @imports the CSS from
 // <styles>/components/index.css, and records a hash per file in components.json.
 import { join } from "node:path";
-import { FRAMEWORKS, readConfig, writeConfig } from "../project.js";
+import { FRAMEWORKS, blockDirs, bootstrapMajor, readConfig, writeConfig } from "../project.js";
 import { addCssImport, installPackages, report, rewriteImports } from "../files.js";
 import { openRegistry } from "../registry.js";
 import { CliError, dim, info, joinPath, ok, readText, registryName, registryPath, sha256, warn, writeText } from "../util.js";
@@ -15,16 +15,23 @@ export function componentTarget(config, name, file) {
   return `${config.paths.components}/${base}`;
 }
 
-/** Where a block's file goes: its target (app/login/page.tsx) or the components folder. */
+/**
+ * Where a block's file goes: its target (app/login/page.tsx, pages/login/index.vue,
+ * app/login/login-page.ts) under the project's source folder, or the folder for block parts
+ * (components/, app/components/ in Angular). See blockDirs.
+ */
 export function blockTarget(config, file) {
-  const ui = config.paths.components ?? "components/ui";
-  const root = ui.replace(/\/?components\/ui$/, "");
+  const { root, parts } = blockDirs(config);
   const base = registryPath(file.path, "a block file").split("/").at(-1);
   const target = file.target == null ? null : registryPath(file.target, "a block's target");
   if (file.framework === "html") return target ?? base;
   if (target) return joinPath(root, target);
-  return joinPath(ui.replace(/\/ui$/, ""), base);
+  return joinPath(parts, base);
 }
+
+/** The npm packages a block's files import in this framework: React's are `dependencies`. */
+export const blockPackages = (manifest, source) =>
+  source === "react" ? manifest.dependencies ?? [] : source === "html" ? [] : manifest.frameworkDependencies?.[source] ?? [];
 
 /** Whether a block ships for the project's framework. */
 const blockFits = (block, source) => (block.frameworks ?? []).includes(source);
@@ -91,13 +98,30 @@ function conflictLine(dest, s) {
   return `${dest} already exists and wasn't written by shadcn-bootstrap`;
 }
 
+/**
+ * In a Bootstrap 5 project, stops at names that only exist for Bootstrap 6. Blocks aren't in the
+ * Bootstrap 5 registry at all, so a name it doesn't know is looked up in the Bootstrap 6 one.
+ */
+async function refuseBootstrap6Only(registry, names) {
+  const absent = names.filter((n) => !registry.component(n) && !registry.block(n));
+  if (!absent.length) return;
+  const latest = await openRegistry(registry.url);
+  const lines = absent.flatMap((n) => {
+    if (registry.unsupported(n)) return `  ${n}: ${registry.unsupported(n)}`;
+    return latest.block(n) ? `  ${n}: blocks are built with Bootstrap 6 markup.` : [];
+  });
+  if (!lines.length) return;
+  throw new CliError(`Bootstrap 6 only, and this project uses Bootstrap 5:\n${lines.join("\n")}\n  Nothing was changed.`);
+}
+
 export async function add(cwd, names, flags) {
   if (!names.length) throw new CliError(`Name at least one component or block: "npx shadcn-bootstrap add button card".`);
   const config = readConfig(cwd);
-  const registry = await openRegistry(flags.registry ?? config.registry);
+  const registry = await openRegistry(flags.registry ?? config.registry, bootstrapMajor(config));
   const source = FRAMEWORKS[config.framework].source;
   const label = FRAMEWORKS[config.framework].label;
 
+  if (registry.major === 5) await refuseBootstrap6Only(registry, names);
   const unknown = names.filter((n) => !registry.component(n) && !registry.block(n));
   if (unknown.length) {
     const all = [...registry.index.components, ...(registry.index.blocks ?? [])].map((c) => c.name);
@@ -122,6 +146,7 @@ export async function add(cwd, names, flags) {
     if (visiting.has(n)) throw new CliError(`The registry has a dependency loop at ${n}.`);
     const block = registry.block(n);
     const entry = block ?? registry.component(n);
+    if (!entry && registry.unsupported(n)) throw new CliError(`${from} depends on ${n}, which is Bootstrap 6 only. ${registry.unsupported(n)}\n  Nothing was changed.`);
     if (!entry) throw new CliError(`${from} depends on ${n}, which isn't in the registry.`);
     visiting.add(n);
     // A block's HTML page links the whole bundle from the CDN, so it needs no component files.
@@ -190,11 +215,17 @@ export async function add(cwd, names, flags) {
       if (f.s.state === "other" && status !== "foreign") {
         const other = config.installed[f.s.owner];
         if (other?.files) delete other.files[f.dest];
+        // One that has nothing left here (login-01 after add login-02 --overwrite) isn't installed anymore.
+        if (other && !Object.keys(other.files ?? {}).length) {
+          delete config.installed[f.s.owner];
+          info(dim(`  ${f.s.owner} has no files left here, so it's no longer recorded as installed.`));
+        }
       }
       if (f.type === "css" && status !== "foreign" && addCssImport(cwd, indexCss, f.dest)) imported.push(f.dest.split("/").at(-1));
     }
-    // A block's npm packages are its React page's (lucide-react…); its HTML page loads from the CDN.
-    if (!(p.kind === "block" && source === "html")) for (const dep of p.manifest.dependencies ?? []) packages.add(dep);
+    // A block's npm packages depend on the framework (lucide-react, @lucide/vue…); its HTML page loads from the CDN.
+    const deps = p.kind === "block" ? blockPackages(p.manifest, source) : p.manifest.dependencies ?? [];
+    for (const dep of deps) packages.add(dep);
     // A component whose files were already there from elsewhere (shadcn/ui's button.tsx) isn't ours to record.
     if (foreign && !previous) {
       warn(`${name} isn't recorded as installed. Run "npx shadcn-bootstrap add ${name} --overwrite" to replace the file you have.`);
@@ -219,9 +250,21 @@ export async function add(cwd, names, flags) {
     if (pinned.length) installPackages(cwd, pinned, { exact: true, skip: flags.install === false });
     if (packages.size) installPackages(cwd, [...packages], { skip: flags.install === false });
   }
-  const pages = order.flatMap((n) => (registry.block(n) ? [n] : []));
-  if (pages.length && config.framework === "react") {
+  const pages = work.flatMap((w) => (w.p.kind === "block" ? w.files.filter((f) => f.type === "page") : []));
+  if (!pages.length) return;
+  if (config.framework === "react") {
     info();
     info(dim("Blocks are written as Next.js App Router pages. In a Vite app, render the page's default export from your router."));
+  } else if (config.framework === "vue") {
+    info();
+    info(dim(`Block pages go in ${joinPath(blockDirs(config).root, "pages")}/ (Nuxt's layout). Add each to your vue-router routes, or let a file-based router such as unplugin-vue-router pick them up.`));
+  } else if (config.framework === "angular") {
+    // src/app/login/login-page.ts -> { path: "login", component: LoginPage } from "./login/login-page".
+    const dest = pages[0].dest;
+    const file = dest.split("/").at(-1).replace(/\.ts$/, "");
+    const folder = dest.split("/").at(-2);
+    const component = file.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
+    info();
+    info(dim(`Block pages are standalone components. Add each to your routes (app.routes.ts): { path: "${folder === "home" ? "" : folder}", component: ${component} }, imported from "./${folder}/${file}".`));
   }
 }

@@ -59,6 +59,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/avatar.ts",
       "type": "angular"
     }
@@ -70,5 +74,8 @@
     "--primary",
     "--primary-foreground",
     "--background"
+  ],
+  "notes": [
+    "The React, Vue and Angular components hide the fallback from assistive tech (<code>aria-hidden</code>) while the image is loaded, so screen readers read the image's alt text and not the initials after it. In plain HTML, put <code>aria-hidden=\"true\"</code> on a fallback that sits under an image with alt text."
   ]
 }

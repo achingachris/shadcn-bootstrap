@@ -4,10 +4,32 @@
   "type": "registry:block",
   "title": "Workflow editor",
   "description": "A workflow editor with nodes, connections, and an inspector.",
-  "categories": ["productivity"],
-  "registryDependencies": ["badge", "button", "field", "grid", "input", "separator", "switch"],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "680px" },
+  "categories": [
+    "productivity"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "field",
+    "grid",
+    "input",
+    "separator",
+    "switch"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "680px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
@@ -20,6 +42,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/productivity/workflow/page.module.css"
+    },
+    {
+      "path": "vue/pages/productivity/workflow/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/productivity/workflow/index.vue"
+    },
+    {
+      "path": "angular/app/productivity/workflow/workflow-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/productivity/workflow/workflow-page.ts"
     },
     {
       "path": "html/productivity-08.html",

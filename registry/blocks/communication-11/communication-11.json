@@ -16,6 +16,14 @@
   "dependencies": [
     "lucide-react"
   ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
   "meta": {
     "iframeHeight": "760px"
   },
@@ -25,6 +33,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/qa/page.tsx"
+    },
+    {
+      "path": "vue/pages/communication/qa/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/communication/qa/index.vue"
+    },
+    {
+      "path": "angular/app/communication/qa/qa-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/communication/qa/qa-page.ts"
     },
     {
       "path": "html/communication-11.html",

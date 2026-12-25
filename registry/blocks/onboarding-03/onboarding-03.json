@@ -18,6 +18,14 @@
   "dependencies": [
     "lucide-react"
   ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
   "meta": {
     "iframeHeight": "640px"
   },
@@ -27,6 +35,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/onboarding/checklist/page.tsx"
+    },
+    {
+      "path": "vue/pages/onboarding/checklist/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/onboarding/checklist/index.vue"
+    },
+    {
+      "path": "angular/app/onboarding/checklist/checklist-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/onboarding/checklist/checklist-page.ts"
     },
     {
       "path": "html/onboarding-03.html",

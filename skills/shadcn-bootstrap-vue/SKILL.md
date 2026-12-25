@@ -35,6 +35,8 @@ npx shadcn-bootstrap init -y
 
 `init` (shadcn-bootstrap 0.0.8+) does Step 3 for you: it writes `components.json`, copies `tokens.css`, `bridge.css` and an empty `components/index.css` into `src/styles/`, writes `src/lib/utils.ts`, installs Bootstrap, and adds the CSS imports and `import "bootstrap";` to `src/main.ts`. In Nuxt it does Step 7 instead: the CSS goes to `assets/css/` (under `app/` in Nuxt 4), the files are added to `css` in `nuxt.config.ts`, and it creates `plugins/bootstrap.client.ts`. It's idempotent; `--base slate` picks another base color, `--no-install` prints the install command instead of running it. Where the by-hand steps below load the bundle (`shadcn-bootstrap`), `init` loads its own copies instead: `tokens.css`, `bridge.css` and `components/index.css`, which `add` fills with each component's CSS. Then check Step 2 and go to Step 4.
 
+From 0.0.9, `init` stops when `package.json` has Bootstrap 5. Ask the user, then pass `--bootstrap 6` (moves the project, as this skill describes) or `--bootstrap 5` (stays on 5.3: follow https://shadcn-bootstrap.pages.dev/docs/v5/ for its class names and setup).
+
 Without the CLI, install both packages and do Step 3 (Nuxt: Step 7) by hand:
 
 ```sh
@@ -109,6 +111,8 @@ done
 ```
 
 In Nuxt, use the directories your `@` alias resolves to (the source directory, `app/` in Nuxt 4). Copy each component's `registryDependencies` too (listed in `dist/registry/<name>/<name>.json`). See `shadcn-bootstrap-components`.
+
+Blocks (whole pages, https://shadcn-bootstrap.pages.dev/docs/blocks/) install the same way: every block has a Vue version, from 0.0.9. `npx shadcn-bootstrap add login-01` copies its components, writes the page to `src/pages/login/index.vue` (`app/pages/` in Nuxt 4 and `pages/` in Nuxt 3, which route it) and its parts to `src/components/` (`LoginForm.vue`), and installs `@lucide/vue` for blocks with icons. In Vite, add the page to your vue-router routes. By hand, the block's `dist/registry/blocks/<name>/<name>.json` lists each file with `framework: "vue"` and its `target`; parts without one go in `components/`, and `frameworkDependencies.vue` names the npm packages.
 
 ---
 

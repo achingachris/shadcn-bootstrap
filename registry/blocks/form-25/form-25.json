@@ -16,6 +16,18 @@
       "target": "app/catalog/price/page.tsx"
     },
     {
+      "path": "vue/pages/catalog/price/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/catalog/price/index.vue"
+    },
+    {
+      "path": "angular/app/catalog/price/price-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/catalog/price/price-page.ts"
+    },
+    {
       "path": "html/form-25.html",
       "type": "page",
       "framework": "html",

@@ -5,6 +5,4 @@ export { default as AvatarBadge } from "./AvatarBadge.vue";
 export { default as AvatarGroup } from "./AvatarGroup.vue";
 export { default as AvatarGroupCount } from "./AvatarGroupCount.vue";
 
-export const avatarSizes = { default: "", sm: "avatar-sm", lg: "avatar-lg" } as const;
-
-export type AvatarSize = keyof typeof avatarSizes;
+export * from "./utils";

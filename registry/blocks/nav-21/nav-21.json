@@ -6,11 +6,16 @@
   "description": "A command palette.",
   "categories": ["nav"],
   "registryDependencies": ["button", "command", "dialog", "kbd"],
-  "dependencies": ["lucide-react"],
+  "dependencies": ["bootstrap", "lucide-react"],
+  "frameworkDependencies": { "vue": ["@lucide/vue", "bootstrap"], "angular": ["@lucide/angular", "bootstrap"] },
   "meta": { "iframeHeight": "520px" },
   "files": [
     { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" },
     { "path": "react/components/command-menu.tsx", "type": "component", "framework": "react" },
+    { "path": "vue/pages/index.vue", "type": "page", "framework": "vue", "target": "pages/index.vue" },
+    { "path": "vue/components/CommandMenu.vue", "type": "component", "framework": "vue" },
+    { "path": "angular/app/home/home-page.ts", "type": "page", "framework": "angular", "target": "app/home/home-page.ts" },
+    { "path": "angular/components/command-menu.ts", "type": "component", "framework": "angular" },
     { "path": "html/nav-21.html", "type": "page", "framework": "html", "target": "nav.html" }
   ]
 }

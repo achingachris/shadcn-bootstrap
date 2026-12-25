@@ -81,6 +81,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/item.ts",
       "type": "angular"
     }
@@ -108,5 +112,8 @@
       "name": "muted",
       "classes": "item item-muted"
     }
+  ],
+  "notes": [
+    "In an Item Group (<code>role=\"list\"</code>), an Item gets <code>role=\"listitem\"</code>. A link item keeps its link role, which <code>role=\"listitem\"</code> would hide, so wrap it in <code>&lt;div role=\"listitem\" class=\"d-contents\"&gt;</code>, as the Link group example does. The list then holds only list items, and the wrapper adds no box to the layout."
   ]
 }

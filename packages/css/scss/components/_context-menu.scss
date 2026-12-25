@@ -1,5 +1,6 @@
 // Context Menu: the dropdown-menu .menu, opened at the pointer on right click
-// (or long press). Needs dropdown-menu's CSS for the menu itself.
+// (or long press on Android: Safari on iOS fires no contextmenu event for touch).
+// Needs dropdown-menu's CSS for the menu itself.
 //
 // Markup:
 //   root      .context-menu (display: contents)

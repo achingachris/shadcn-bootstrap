@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from "vue";
-import { tabsKey } from ".";
+import { tabsKey } from "./utils";
 
 const props = withDefaults(defineProps<{ variant?: "default" | "line" }>(), { variant: "default" });
 const tabs = inject(tabsKey, null);

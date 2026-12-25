@@ -34,6 +34,8 @@ npx shadcn-bootstrap init -y
 
 `init` (shadcn-bootstrap 0.0.8+) does Steps 2 and 3 for you: it writes `components.json`, copies `tokens.css`, `bridge.css` and an empty `components/index.css` into `src/styles/`, installs Bootstrap, puts Bootstrap's CSS and those three files at the front of `styles` in `angular.json`, and adds `afterNextRender(() => import("bootstrap"))` to the root component. It's idempotent; `--base slate` picks another base color, `--no-install` prints the install command instead of running it. Where the by-hand steps below load the bundle (`shadcn-bootstrap`), `init` loads its own copies instead: `tokens.css`, `bridge.css` and `components/index.css`, which `add` fills with each component's CSS.
 
+From 0.0.9, `init` stops when `package.json` has Bootstrap 5. Ask the user, then pass `--bootstrap 6` (moves the project, as this skill describes) or `--bootstrap 5` (stays on 5.3: follow https://shadcn-bootstrap.pages.dev/docs/v5/ for its class names and setup).
+
 Without the CLI, install both packages and do Step 2 by hand:
 
 ```sh
@@ -109,6 +111,8 @@ done
 
 Copy each component's `registryDependencies` too (`dist/registry/<name>/<name>.json`). Only components in the version you installed are in the package. See `shadcn-bootstrap-components`.
 
+Blocks (whole pages, https://shadcn-bootstrap.pages.dev/docs/blocks/) install the same way: every block has an Angular version, from 0.0.9. `npx shadcn-bootstrap add login-01` copies its components, writes the page, a standalone `LoginPage` component, to `src/app/login/login-page.ts` and its parts to `src/app/components/` (`login-form.ts`), and installs `@lucide/angular` for blocks with icons. Add the page to `app.routes.ts`: `{ path: "login", component: LoginPage }`. By hand, the block's `dist/registry/blocks/<name>/<name>.json` lists each file with `framework: "angular"` and its `target` (under `src/`); parts without one go in `src/app/components/`, with their `@/components/ui/...` and `@/components/...` imports pointed at those folders, and `frameworkDependencies.angular` names the npm packages. Block components use `ChangeDetectionStrategy.OnPush` and keep their state in signals: keep state you add to them in signals too, or it won't render.
+
 ---
 
 ## Step 5: Use components
@@ -148,7 +152,9 @@ export class CreateProject {}
 ```
 
 - Directives sit on the native element, so `ngModel`, reactive forms, `disabled` and `type` work unchanged: `<input type="checkbox" sbCheckbox [(ngModel)]="agree">`.
-- Element components that wrap an input take signal inputs and models: `<sb-switch inputId="airplane" [(checked)]="airplane" />`.
+- Element components that wrap an input take signal inputs and models: `<sb-switch inputId="airplane" [(checked)]="airplane" />`. `aria-labelledby` on `<sb-switch>` goes to its input.
+- A component whose host is `display: contents` takes a class for the element it renders through an input, where React has `className`: `<sb-sidebar collapsible="none" sidebarClass="d-none lg:d-flex">`, `<sb-sidebar-trigger buttonClass="ms-auto">`, `<sb-table tableClass="table-striped">`.
+- A filter chip is controlled, as in React: `<button sbChip [pressed]="filter() === 'all'" (pressedChange)="filter.set('all')">` stays pressed until `filter` changes. `[defaultPressed]` makes one that toggles itself, and `[(pressed)]` binds both ways.
 - `<a sbButton href="/docs">` styles a link as a button (Angular's equivalent of `asChild`).
 - Composites link their parts by id: `<sb-dialog>`, `<button sbButton sbDialogTrigger>`, `<dialog sbDialogContent>`. Bootstrap's Dialog plugin opens and closes it.
 - `class` takes Bootstrap 6 utilities, not Tailwind. Every docs component page has an **Angular** tab.

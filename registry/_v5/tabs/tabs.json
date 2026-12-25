@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "A set of layered sections of content (tab panels) that are displayed one at a time.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".nav",
+      ".nav-item",
+      ".nav-link",
+      ".nav-tabs",
+      ".nav-pills",
+      ".nav-underline",
+      ".nav-fill",
+      ".nav-justified",
+      ".tab-content",
+      ".tab-pane",
+      ".tabs",
+      ".tabs-vertical",
+      ".tabs-list",
+      ".tabs-list-line"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "tabs.css",
+      "type": "css"
+    },
+    {
+      "path": "tabs.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/tabs.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/Tabs.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/TabsContent.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/TabsList.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/TabsTrigger.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/utils.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/tabs.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--muted",
+    "--muted-foreground",
+    "--foreground",
+    "--background",
+    "--accent",
+    "--primary",
+    "--primary-foreground",
+    "--border",
+    "--input",
+    "--ring",
+    "--radius"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "nav tabs-list"
+    },
+    {
+      "name": "line",
+      "classes": "nav tabs-list tabs-list-line"
+    }
+  ]
+}

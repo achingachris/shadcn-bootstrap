@@ -1,0 +1,30 @@
+import { cn } from "@/lib/utils";
+
+const variants = {
+  default: "btn-primary",
+  secondary: "btn-secondary",
+  destructive: "btn-danger",
+  outline: "btn-outline-secondary",
+  ghost: "btn-text",
+  link: "btn-link",
+} as const;
+
+const sizes = {
+  default: "",
+  sm: "btn-sm",
+  lg: "btn-lg",
+  icon: "btn-icon",
+  "icon-sm": "btn-icon btn-sm",
+  "icon-lg": "btn-icon btn-lg",
+} as const;
+
+export type ButtonVariant = keyof typeof variants;
+export type ButtonSize = keyof typeof sizes;
+
+export function buttonVariants({
+  variant = "default",
+  size = "default",
+  class: className,
+}: { variant?: ButtonVariant; size?: ButtonSize; class?: string } = {}) {
+  return cn("btn", variants[variant], sizes[size], className);
+}

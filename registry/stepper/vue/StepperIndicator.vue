@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from "vue";
-import { stepperItemKey } from ".";
+import { stepperItemKey } from "./utils";
 
 // The step number, or a check once the step is complete. Slot content replaces both (an icon).
 const item = inject(stepperItemKey, null);

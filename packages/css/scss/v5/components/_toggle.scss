@@ -1,0 +1,48 @@
+// Toggle: shadcn's toggle on Bootstrap 5's .btn with a pressed state.
+//
+//   <button type="button" class="btn toggle" data-bs-toggle="button" aria-pressed="false">B</button>
+//   outline: add .toggle-outline · sizes: .btn-sm, .btn-lg
+//
+// Pressed = .active (Bootstrap's JavaScript sets it) or [aria-pressed="true"].
+@use "../mixins" as *;
+
+.toggle {
+  --bs-btn-padding-x: 0.5rem;
+  --bs-btn-color: var(--foreground);
+  --bs-btn-hover-color: var(--muted-foreground);
+  --bs-btn-hover-bg: var(--muted);
+  --bs-btn-active-color: var(--accent-foreground);
+  --bs-btn-active-bg: var(--accent);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--bs-btn-color);
+  --bs-btn-disabled-border-color: transparent;
+
+  min-width: var(--sb-btn-height);
+
+  &[aria-pressed="true"] {
+    color: var(--bs-btn-active-color);
+    background-color: var(--bs-btn-active-bg);
+    border-color: var(--bs-btn-active-border-color);
+  }
+
+  &.btn-sm {
+    --bs-btn-padding-x: 0.375rem;
+  }
+
+  &.btn-lg {
+    --bs-btn-padding-x: 0.625rem;
+  }
+}
+
+.toggle-outline {
+  --bs-btn-border-color: var(--input);
+  --bs-btn-hover-color: var(--accent-foreground);
+  --bs-btn-hover-bg: var(--accent);
+  --bs-btn-hover-border-color: var(--input);
+  --bs-btn-active-border-color: var(--input);
+  --bs-btn-disabled-border-color: var(--input);
+
+  &:not(:focus-visible) {
+    box-shadow: $shadow-xs;
+  }
+}

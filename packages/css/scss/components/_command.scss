@@ -19,20 +19,20 @@ $shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
 
 @layer custom {
   .command {
-    --bs-command-bg: var(--popover);
-    --bs-command-color: var(--popover-foreground);
-    --bs-command-border-color: var(--border);
-    --bs-command-border-radius: var(--bs-radius-4);
-    --bs-command-box-shadow: #{$shadow-md};
+    --sb-command-bg: var(--popover);
+    --sb-command-color: var(--popover-foreground);
+    --sb-command-border-color: var(--border);
+    --sb-command-border-radius: var(--bs-radius-4);
+    --sb-command-box-shadow: #{$shadow-md};
 
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    color: var(--bs-command-color);
-    background-color: var(--bs-command-bg);
-    border: var(--bs-border-width) solid var(--bs-command-border-color);
-    border-radius: var(--bs-command-border-radius);
-    box-shadow: var(--bs-command-box-shadow);
+    color: var(--sb-command-color);
+    background-color: var(--sb-command-bg);
+    border: var(--bs-border-width) solid var(--sb-command-border-color);
+    border-radius: var(--sb-command-border-radius);
+    box-shadow: var(--sb-command-box-shadow);
   }
 
   .command-dialog {
@@ -117,6 +117,7 @@ $shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
   }
 
   .command-group {
+    display: block; // Angular's <sb-command-group> host is a custom element, inline by default
     overflow: hidden;
     padding: 0.25rem;
     color: var(--foreground);

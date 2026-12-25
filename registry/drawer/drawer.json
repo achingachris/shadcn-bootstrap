@@ -69,6 +69,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/drawer.ts",
       "type": "angular"
     }

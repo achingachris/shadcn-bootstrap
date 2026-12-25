@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { attachmentMediaVariants, type AttachmentMediaVariant } from ".";
+import { attachmentMediaVariants, type AttachmentMediaVariant } from "./utils";
 
 const props = withDefaults(defineProps<{ variant?: AttachmentMediaVariant }>(), { variant: "icon" });
 </script>

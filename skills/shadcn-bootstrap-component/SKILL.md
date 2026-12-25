@@ -1,6 +1,6 @@
 ---
 name: shadcn-bootstrap-component
-description: Change or review a component in the shadcn-bootstrap repository. Every catalog component is already built (shadcn/ui's 66, the Bootstrap 6 components shadcn/ui has no counterpart for, and the Footer block part). Covers confirming what Bootstrap 6 already ships (including Alpha 2 pieces such as combobox-control and dialog-2xl) before writing anything new, the @layer custom SCSS partial (Bootstrap --bs-* tokens first, properties second), React, Vue and Angular sources that render identical classes, the registry manifest and example.html, catalog release targets, teaching the docs converter (COMPONENTS and RULES in docs/src/lib/frameworks.ts) the markup, and the build, lint, docs, type and browser checks. Use when fixing or extending a registry component, aligning with a Bootstrap 6 alpha, updating frameworks.ts, or reviewing a component pull request here. Not for using components in an app (shadcn-bootstrap-components).
+description: Change or review a component in the shadcn-bootstrap repository. Every catalog component is already built (shadcn/ui's 66, the Bootstrap 6 components shadcn/ui has no counterpart for, and the Footer block part). Covers confirming what Bootstrap 6 already ships (including Alpha 2 pieces such as combobox-control and dialog-2xl) before writing anything new, the @layer custom SCSS partial (Bootstrap --bs-* tokens first, properties second), React, Vue and Angular sources that render identical classes, the registry manifest and example.html, catalog release targets, teaching the docs converter (COMPONENTS and RULES in docs/src/lib/frameworks.ts) the markup, the Bootstrap 5.3 version in registry/_v5, and the checks. Use when fixing or extending a registry component, aligning with a Bootstrap 6 alpha, updating frameworks.ts, or reviewing a component pull request here. Not for using components in an app (shadcn-bootstrap-components).
 guide: /docs/
 ---
 
@@ -20,6 +20,7 @@ Read `AGENTS.md` at the repo root first. This skill follows its "Adding a compon
 - [ ] Step 6: Build, lint and build the docs
 - [ ] Step 7: Type-check the sources
 - [ ] Step 8: Check the page in the browser
+- [ ] Step 9: Do the same for Bootstrap 5.3
 
 ---
 
@@ -70,7 +71,7 @@ Create `packages/css/scss/components/_<name>.scss`:
 ```
 
 - Every rule goes in `@layer custom` (above Bootstrap's `components` and `forms`, below `helpers` and `utilities`, so utilities still win). Don't add the layer-order statement: the build prepends `@use "layers"` to every output file.
-- Override Bootstrap's `--bs-<component>-*` tokens before writing properties. A custom class with no Bootstrap base still names its tokens `--bs-<name>-*` (see `_kbd.scss`).
+- Override Bootstrap's `--bs-<component>-*` tokens before writing properties. Use `--bs-` only for names Bootstrap defines (check `dist/css/bootstrap.css`). Every token shadcn-bootstrap adds is `--sb-<name>-*`: on a custom class with no Bootstrap base (see `_footer.scss`) and on a Bootstrap component alike (`--sb-card-spacing`).
 - Read shadcn's tokens (`--primary`, `--muted-foreground`, `--border`, `--ring`…) and Bootstrap's bridged scale (`--bs-radius-*`, `--bs-focus-ring-*`). Never hard-code colors. `light-dark()` only takes colors, never lengths or percentages.
 - Use logical properties so RTL works, and `color-mix(in oklch, …)` for tints.
 - Import the partial in `packages/css/scss/entries/shadcn-bootstrap.scss` (`@use "../components/<name>";`), next to its batch.
@@ -88,7 +89,7 @@ Keep them thin: map props to Bootstrap classes, add `data-slot`, wire ids and `d
 | Props | `variant`, `size`, `className`; `xVariants()` helper | same props, `class` | same inputs, `sb` prefix |
 | Polymorphism | `asChild` (clone the child) | `as` | directive on the native element (`button[sbButton], a[sbButton]`) |
 | Form values | `checked`/`onCheckedChange`, `value`/`onValueChange` | `v-model`, `default-checked` | `model()`, works with `ngModel` on directives |
-| Helpers | `import { cn } from "@/lib/utils"` | `cn` from `@/lib/utils`; `index.ts` exports the parts and shared helpers | no `cn`; import siblings from `./button` |
+| Helpers | `import { cn } from "@/lib/utils"` | `cn` from `@/lib/utils`; variant helpers, injection keys and types go in `utils.ts`, which the SFCs import (`from "./utils"`, never `from "."`: `index.ts` re-exports the SFCs, so that import is circular); `index.ts` exports the parts and `export * from "./utils"` | no `cn`; import siblings from `./button` |
 
 - Composite parts in Angular are elements (`sb-card-header`); native elements get directives (`<input sbInput>`). Export an `Sb<Name>Imports` array when there are several parts.
 - Start a React file with `"use client"` when it uses state, context or effects.
@@ -115,6 +116,7 @@ Keep them thin: map props to Bootstrap classes, add `data-slot`, wire ids and `d
     { "path": "react/widget.tsx", "type": "react" },
     { "path": "vue/Widget.vue", "type": "vue" },
     { "path": "vue/index.ts", "type": "vue" },
+    { "path": "vue/utils.ts", "type": "vue" },
     { "path": "angular/widget.ts", "type": "angular" }
   ],
   "registryDependencies": [],
@@ -176,3 +178,21 @@ Run `npm run docs:dev` (or the `docs` entry in `.claude/launch.json`) and open `
 4. Disabled and invalid (`.is-invalid`, `aria-invalid`) states look like shadcn's.
 5. The CSS preview, which loads only Bootstrap, `tokens.css`, `bridge.css`, dependencies and this file, matches the bundle preview.
 6. Compare with the same component on ui.shadcn.com.
+
+---
+
+## Step 9: Do the same for Bootstrap 5.3
+
+Components also have a version for Bootstrap 5.3 in `registry/_v5/<name>/`, checked against `node_modules/bootstrap5`. `AGENTS.md` has the rules ("Bootstrap 5.3" and "Its Bootstrap 5.3 version").
+
+- A file the manifest there marks `"shared": true` is the one you just changed. If the change uses a class, attribute or plugin only Bootstrap 6 has, give 5.3 its own copy and drop the mark.
+- Otherwise make the matching change in `registry/_v5/<name>/` and `packages/css/scss/v5/components/_<name>.scss`, with Bootstrap 5's class names and no `@layer`.
+- A component that can't work without Bootstrap 6's JavaScript gets an alternative in `registry/_v5/unsupported.json` instead.
+
+```sh
+npm run build:css -- --v5
+npm run build:registry
+npm run typecheck -- --v5 --component <name>
+```
+
+Then look at its example markup on Bootstrap 5's CSS and `dist/css/v5/shadcn-bootstrap.css`: light, dark, RTL, focus.

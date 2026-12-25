@@ -1,0 +1,142 @@
+// Accordion: shadcn's accordion on Bootstrap 5's .accordion. Two kinds of markup, one look:
+//
+//   Bootstrap 5's, on the Collapse plugin (data-bs-parent on the panels = one open at a time):
+//   .accordion
+//     .accordion-item
+//       h2.accordion-header > button.accordion-button(.collapsed)[data-bs-toggle="collapse"]
+//       .accordion-collapse.collapse(.show) > .accordion-body
+//
+//   <details>, without JavaScript (the same `name` = one open at a time). What the components render:
+//   .accordion
+//     details.accordion-item[name][open]
+//       summary.accordion-header > svg.accordion-icon            disabled: aria-disabled="true"
+//       .accordion-body
+//
+// Borderless items with a bottom rule (none on the last), a text trigger that underlines on hover,
+// and a chevron that turns when the item opens.
+@use "../mixins" as *;
+
+// lucide `chevron-down`
+$chevron: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m6 9 6 6 6-6'/%3e%3c/svg%3e");
+$trigger: ".accordion-button, summary.accordion-header";
+
+.accordion {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-border-color: var(--border);
+  --bs-accordion-border-radius: 0;
+  --bs-accordion-inner-border-radius: 0;
+  --bs-accordion-btn-padding-x: 0;
+  --bs-accordion-btn-padding-y: 1rem;
+  --bs-accordion-btn-icon-width: 1rem;
+  --bs-accordion-btn-icon-transform: rotate(180deg);
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-body-padding-x: 0;
+  --bs-accordion-body-padding-y: 1rem;
+  --bs-accordion-active-color: var(--bs-accordion-btn-color);
+  --bs-accordion-active-bg: transparent;
+}
+
+.accordion-item {
+  border-width: 0 0 var(--bs-accordion-border-width);
+
+  &:last-child {
+    border-bottom-width: 0;
+  }
+}
+
+#{$trigger} {
+  gap: 1rem;
+  align-items: flex-start;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-align: start;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    border-radius: var(--bs-border-radius);
+
+    @include focus-ring;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+}
+
+.accordion-button:not(.collapsed) {
+  box-shadow: none;
+}
+
+// A mask instead of Bootstrap's background image, so the chevron takes a token's color.
+.accordion .accordion-button::after {
+  margin-block-start: 0.125rem;
+  margin-inline: auto 0;
+  background-color: var(--muted-foreground);
+  background-image: none;
+  mask: #{$chevron} center / contain no-repeat;
+}
+
+.accordion-body {
+  padding-block-start: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+//
+// <details>
+//
+
+summary.accordion-header {
+  display: flex;
+  padding: var(--bs-accordion-btn-padding-y) var(--bs-accordion-btn-padding-x);
+  color: var(--bs-accordion-btn-color);
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.accordion-icon {
+  flex-shrink: 0;
+  width: var(--bs-accordion-btn-icon-width);
+  height: var(--bs-accordion-btn-icon-width);
+  margin-block-start: 0.125rem;
+  margin-inline-start: auto;
+  color: var(--muted-foreground);
+  pointer-events: none;
+
+  .accordion-item[open] > .accordion-header > & {
+    transform: var(--bs-accordion-btn-icon-transform);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .accordion-icon {
+    transition: var(--bs-accordion-btn-icon-transition);
+  }
+
+  // The height animates where the browser supports it, as on Bootstrap 6.
+  .accordion-item {
+    interpolate-size: allow-keywords;
+
+    &::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        content-visibility 0.2s allow-discrete,
+        block-size 0.2s ease;
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+    }
+  }
+}

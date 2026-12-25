@@ -4,16 +4,47 @@
   "type": "registry:block",
   "title": "Glossary A to Z",
   "description": "A glossary with an A to Z index and search.",
-  "categories": ["content"],
-  "registryDependencies": ["button", "field", "input", "separator"],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "1120px" },
+  "categories": [
+    "content"
+  ],
+  "registryDependencies": [
+    "button",
+    "field",
+    "input",
+    "separator"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "1120px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/content/glossary/page.tsx"
+    },
+    {
+      "path": "vue/pages/content/glossary/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/content/glossary/index.vue"
+    },
+    {
+      "path": "angular/app/content/glossary/glossary-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/content/glossary/glossary-page.ts"
     },
     {
       "path": "html/content-05.html",

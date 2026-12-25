@@ -23,6 +23,18 @@
       "target": "app/data/gantt/page.tsx"
     },
     {
+      "path": "vue/pages/data/gantt/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/data/gantt/index.vue"
+    },
+    {
+      "path": "angular/app/data/gantt/gantt-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/data/gantt/gantt-page.ts"
+    },
+    {
       "path": "html/data-19.html",
       "type": "page",
       "framework": "html",

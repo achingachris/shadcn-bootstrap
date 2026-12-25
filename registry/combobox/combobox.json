@@ -87,6 +87,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/combobox.ts",
       "type": "angular"
     }
@@ -106,6 +110,7 @@
     "--secondary",
     "--secondary-foreground",
     "--input",
+    "--destructive",
     "--border",
     "--ring",
     "--radius"

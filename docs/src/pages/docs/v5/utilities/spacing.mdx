@@ -1,0 +1,98 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Spacing
+description: Margin, padding and gap on Bootstrap 5.3's spacing scale, and how to convert Tailwind's numbers.
+eyebrow: Utilities
+---
+import V5Example from "../../../../components/V5Example.astro";
+import UtilityTable from "../../../../components/UtilityTable.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+
+export const marginDemo = `<div class="card w-100" style="max-width: 24rem">
+  <div class="card-header">
+    <h3 class="card-title">Notifications</h3>
+    <p class="card-description">You have 3 unread messages.</p>
+  </div>
+  <div class="card-body">
+    <div class="d-flex align-items-center">
+      <span class="small fw-medium">Push notifications</span>
+      <span class="badge text-bg-secondary ms-auto">Off</span>
+    </div>
+    <p class="small text-body-secondary mt-2 mb-0">Send notifications to this device.</p>
+  </div>
+</div>`;
+
+export const paddingDemo = `<div class="d-grid gap-3 w-100" style="max-width: 24rem">
+  <div class="border rounded-3 px-3 py-2 small">
+    <span class="fw-medium">px-3 py-2</span>
+    <span class="text-body-secondary">: a compact row</span>
+  </div>
+  <div class="bg-body-tertiary border rounded-4 p-4 small">
+    <span class="fw-medium">p-4</span>
+    <span class="text-body-secondary">: the padding of a card</span>
+  </div>
+</div>`;
+
+export const gapDemo = `<form class="d-grid gap-4 w-100" style="max-width: 24rem">
+  <div class="d-grid gap-2">
+    <label class="form-label mb-0" for="gap-name">Name</label>
+    <input class="form-control" id="gap-name" placeholder="Pedro Duarte">
+  </div>
+  <div class="d-grid gap-2">
+    <label class="form-label mb-0" for="gap-email">Email</label>
+    <input class="form-control" id="gap-email" type="email" placeholder="m@example.com">
+  </div>
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary">Save changes</button>
+    <button type="button" class="btn btn-outline-secondary">Cancel</button>
+  </div>
+</form>`;
+
+export const steps = { 0: "0", 1: "1", 2: "2", 3: "4", 4: "6", 5: "12" };
+export const tw = (prefixes) => Object.fromEntries(prefixes.flatMap((p) => [...Object.entries(steps).map(([b, t]) => [`${p}-${b}`, `${p}-${t}`]), [`${p}-auto`, `${p}-auto`]]));
+export const marginTw = tw(["m", "mx", "my", "mt", "me", "mb", "ms"]);
+export const paddingTw = tw(["p", "px", "py", "pt", "pe", "pb", "ps"]);
+export const gapTw = Object.fromEntries([["gap", "gap"], ["row-gap", "gap-y"], ["column-gap", "gap-x"]].flatMap(([b, t]) => Object.entries(steps).map(([n, s]) => [`${b}-${n}`, `${t}-${s}`])));
+
+Bootstrap 5.3 spaces things on a scale of six steps, 0 to 5, built from 1rem. From step 3 up the numbers are not Tailwind's, so convert by size. Every spacing utility has responsive versions (`p-md-4`).
+
+| Step | Size | Tailwind CSS |
+| --- | --- | --- |
+| `0` | 0 | `0` |
+| `1` | 0.25rem | `1` |
+| `2` | 0.5rem | `2` |
+| `3` | 1rem | `4` |
+| `4` | 1.5rem | `6` |
+| `5` | 3rem | `12` |
+
+Sizes between the steps have no class: for Tailwind's `3` (0.75rem), `5` (1.25rem), `8` (2rem) and `10` (2.5rem), take the nearest step or set the value in `style`. If you compile Bootstrap from Sass, you can add steps to its `$spacers` map; see [Sass](/docs/v5/customize/sass/).
+
+## Margin
+
+`m-*` sets all sides, `mx-*` and `my-*` one axis, and `mt-*`, `mb-*`, `ms-*`, `me-*` one side. `ms-auto` pushes an item to the end of a flex row, and `mx-auto` centers a block that has a width.
+
+<V5Example title="ms-auto and mt-2 in a card" code={marginDemo} minHeight="16rem" />
+
+<UtilityTable match="^(m|mx|my|mt|me|mb|ms)-([0-5]|auto)$" tailwind={marginTw} limit={14} />
+
+`s` and `e` mean start and end, which are left and right in `bootstrap.css` and swapped in `bootstrap.rtl.css`. So `ms-*` is Tailwind's `ml-*` in left-to-right pages; see [RTL](/docs/v5/customize/rtl/). There are no negative margins in Bootstrap's compiled CSS: use `style="margin-left: -0.5rem"`, or turn on `$enable-negative-margins` in a Sass build to get `mt-n1` and the rest.
+
+## Padding
+
+`p-*`, `px-*`, `py-*`, `pt-*`, `pb-*`, `ps-*` and `pe-*` work the same way, on the same scale. Components bring their own padding; use these for the layout around them.
+
+<V5Example title="Padding on two boxes" code={paddingDemo} minHeight="13rem" />
+
+<UtilityTable match="^(p|px|py|pt|pe|pb|ps)-[0-5]$" tailwind={paddingTw} limit={12} />
+
+## Gap
+
+`gap-*` spaces the children of a flex or grid container, and `row-gap-*` and `column-gap-*` set one direction. Use it for what Tailwind's `space-y-*` and `space-x-*` do, which Bootstrap 5.3 has no classes for: `d-grid gap-3` or `vstack gap-3` instead of `space-y-4`, and `d-flex gap-2` instead of `flex space-x-2`.
+
+<V5Example title="A form spaced with gap" code={gapDemo} minHeight="17.5rem" />
+
+<UtilityTable match="^(gap|row-gap|column-gap)-[0-5]$" tailwind={gapTw} limit={6} />
+
+For columns in a `.row`, the gutter classes (`g-3`, `gx-3`, `gy-3`) use the same steps; see [Grid](/docs/v5/layout/grid/).
+
+<BootstrapRef v5={{ "Spacing": "utilities/spacing", "Gutters": "layout/gutters" }} />

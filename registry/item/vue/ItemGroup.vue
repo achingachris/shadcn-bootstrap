@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { provide } from "vue";
-import { itemGroupKey } from ".";
+import { itemGroupKey } from "./utils";
 
 // Items inside render role="listitem".
 provide(itemGroupKey, true);

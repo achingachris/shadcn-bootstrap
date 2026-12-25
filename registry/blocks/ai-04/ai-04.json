@@ -4,7 +4,9 @@
   "type": "registry:block",
   "title": "Copilot Side Panel",
   "description": "Copilot side panel next to a document.",
-  "categories": ["ai"],
+  "categories": [
+    "ai"
+  ],
   "registryDependencies": [
     "avatar",
     "badge",
@@ -17,8 +19,20 @@
     "separator",
     "textarea"
   ],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "760px" },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "760px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
@@ -31,6 +45,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/ai/copilot/page.module.css"
+    },
+    {
+      "path": "vue/pages/ai/copilot/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/ai/copilot/index.vue"
+    },
+    {
+      "path": "angular/app/ai/copilot/copilot-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/ai/copilot/copilot-page.ts"
     },
     {
       "path": "html/ai-04.html",

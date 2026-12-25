@@ -1,0 +1,101 @@
+<script setup lang="ts">
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+</script>
+
+<template>
+  <Card>
+    <CardHeader>
+      <CardTitle>Pie Chart - Interactive</CardTitle>
+      <CardDescription>January - June 2024</CardDescription>
+      <CardAction>
+        <NativeSelect size="sm" class="chart-select" aria-label="Month">
+          <NativeSelectOption value="january">January</NativeSelectOption>
+          <NativeSelectOption value="february">February</NativeSelectOption>
+          <NativeSelectOption value="march">March</NativeSelectOption>
+          <NativeSelectOption value="april">April</NativeSelectOption>
+          <NativeSelectOption value="may">May</NativeSelectOption>
+        </NativeSelect>
+      </CardAction>
+    </CardHeader>
+    <CardContent>
+      <ChartContainer style="--sb-chart-polar-size: 18.75rem">
+        <div class="chart-plot" role="group" aria-label="Desktop visitors by month">
+          <div class="chart-pie" style="--chart-max: 1110; --sb-chart-polar-size: 18.75rem; --sb-chart-sector-gap: 5px; --sb-chart-active-offset: 0.0667; --sb-chart-active-ring: 0.0867">
+            <div class="chart-points" role="list">
+              <div class="chart-point" role="listitem" data-chart-active="1" style="--chart-to: 186; --chart-inner: 0.4; --chart-color: var(--chart-1)">
+                <span class="chart-sector" tabindex="0" aria-label="January: 186"></span>
+                <ChartTooltip>
+                  <ChartTooltipContent>
+                    <div class="chart-tooltip-item">
+                      <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                      <span class="chart-tooltip-name">January</span>
+                      <span class="chart-tooltip-value">186</span>
+                    </div>
+                  </ChartTooltipContent>
+                </ChartTooltip>
+              </div>
+              <div class="chart-point" role="listitem" data-chart-active="2" style="--chart-from: 186; --chart-to: 491; --chart-inner: 0.4; --chart-color: var(--chart-2)">
+                <span class="chart-sector" tabindex="0" aria-label="February: 305"></span>
+                <ChartTooltip>
+                  <ChartTooltipContent>
+                    <div class="chart-tooltip-item">
+                      <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-2)"></span>
+                      <span class="chart-tooltip-name">February</span>
+                      <span class="chart-tooltip-value">305</span>
+                    </div>
+                  </ChartTooltipContent>
+                </ChartTooltip>
+              </div>
+              <div class="chart-point" role="listitem" data-chart-active="3" style="--chart-from: 491; --chart-to: 728; --chart-inner: 0.4; --chart-color: var(--chart-3)">
+                <span class="chart-sector" tabindex="0" aria-label="March: 237"></span>
+                <ChartTooltip>
+                  <ChartTooltipContent>
+                    <div class="chart-tooltip-item">
+                      <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-3)"></span>
+                      <span class="chart-tooltip-name">March</span>
+                      <span class="chart-tooltip-value">237</span>
+                    </div>
+                  </ChartTooltipContent>
+                </ChartTooltip>
+              </div>
+              <div class="chart-point" role="listitem" data-chart-active="4" style="--chart-from: 728; --chart-to: 901; --chart-inner: 0.4; --chart-color: var(--chart-4)">
+                <span class="chart-sector" tabindex="0" aria-label="April: 173"></span>
+                <ChartTooltip>
+                  <ChartTooltipContent>
+                    <div class="chart-tooltip-item">
+                      <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-4)"></span>
+                      <span class="chart-tooltip-name">April</span>
+                      <span class="chart-tooltip-value">173</span>
+                    </div>
+                  </ChartTooltipContent>
+                </ChartTooltip>
+              </div>
+              <div class="chart-point" role="listitem" data-chart-active="5" style="--chart-from: 901; --chart-to: 1110; --chart-inner: 0.4; --chart-color: var(--chart-5)">
+                <span class="chart-sector" tabindex="0" aria-label="May: 209"></span>
+                <ChartTooltip>
+                  <ChartTooltipContent>
+                    <div class="chart-tooltip-item">
+                      <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-5)"></span>
+                      <span class="chart-tooltip-name">May</span>
+                      <span class="chart-tooltip-value">209</span>
+                    </div>
+                  </ChartTooltipContent>
+                </ChartTooltip>
+              </div>
+            </div>
+            <div class="chart-center">
+              <span class="chart-center-value" data-chart-active="1">186</span>
+              <span class="chart-center-value" data-chart-active="2">305</span>
+              <span class="chart-center-value" data-chart-active="3">237</span>
+              <span class="chart-center-value" data-chart-active="4">173</span>
+              <span class="chart-center-value" data-chart-active="5">209</span>
+              <span class="chart-center-label">Visitors</span>
+            </div>
+          </div>
+        </div>
+      </ChartContainer>
+    </CardContent>
+  </Card>
+</template>

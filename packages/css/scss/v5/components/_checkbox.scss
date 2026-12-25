@@ -1,0 +1,131 @@
+// Checkbox: shadcn's checkbox on Bootstrap 5's .form-check-input, and the .form-check row around it.
+//
+//   <div class="form-check">
+//     <input class="form-check-input" type="checkbox" id="x">
+//     <label class="form-check-label" for="x">Label</label>
+//   </div>
+// The input also works on its own, beside a label in a flex row.
+//
+// The box, ring, invalid and disabled states are shared by every .form-check-input. Radio Group and
+// Switch build on them, so both depend on this file.
+@use "../mixins" as *;
+
+$check: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m5.5 10 3 3 6-6'/%3e%3c/svg%3e");
+$dash: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 10h8'/%3e%3c/svg%3e");
+
+.form-check-input {
+  --bs-form-check-bg: var(--bs-btn-input-bg);
+  --sb-checkbox-size: 1rem;
+
+  position: relative;
+  width: var(--sb-checkbox-size);
+  height: var(--sb-checkbox-size);
+  margin-block: calc((1.25rem - var(--sb-checkbox-size)) / 2); // centers it on a 1.25rem label line
+  background-image: none;
+  border-color: var(--input);
+  box-shadow: $shadow-xs;
+  transition: background-color 0.15s, border-color 0.15s;
+
+  &:active {
+    filter: none;
+  }
+
+  &:focus {
+    border-color: var(--input);
+    box-shadow: $shadow-xs;
+  }
+
+  &:checked,
+  &[type="checkbox"]:indeterminate {
+    background-color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  &:focus-visible {
+    border-color: var(--ring);
+
+    @include focus-ring;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &.is-valid:focus,
+  .was-validated &:valid:focus {
+    outline-color: var(--bs-success-focus-ring);
+    box-shadow: $shadow-xs;
+  }
+
+  // Bootstrap fills an invalid checked box in red; shadcn keeps the fill.
+  @include invalid {
+    border-color: var(--destructive);
+
+    &:checked {
+      background-color: var(--primary);
+    }
+
+    &:focus {
+      outline-color: var(--bs-danger-focus-ring);
+      box-shadow: $shadow-xs;
+    }
+  }
+
+  // The mark is a mask, so it can take --primary-foreground, which is dark in dark mode.
+  &::before {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    background-color: var(--primary-foreground);
+    opacity: 0;
+    mask: $check center / contain no-repeat;
+  }
+
+  &[type="checkbox"] {
+    border-radius: 4px;
+  }
+
+  &[type="checkbox"]:is(:checked, :indeterminate)::before {
+    opacity: 1;
+  }
+
+  &[type="checkbox"]:indeterminate::before {
+    mask-image: $dash;
+  }
+
+  @media (forced-colors: active) {
+    &::before {
+      background-color: CanvasText;
+    }
+  }
+}
+
+.form-check {
+  --sb-form-check-indent: 1.5rem;
+
+  min-height: 1.25rem;
+  padding-inline: var(--sb-form-check-indent) 0;
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+
+  .form-check-input {
+    float: inline-start;
+    margin-inline: calc(-1 * var(--sb-form-check-indent)) 0;
+  }
+}
+
+.form-check-reverse {
+  padding-inline: 0 var(--sb-form-check-indent);
+  text-align: end;
+
+  .form-check-input {
+    float: inline-end;
+    margin-inline: 0 calc(-1 * var(--sb-form-check-indent));
+  }
+}
+
+.form-check-inline {
+  margin-inline: 0 1rem;
+}

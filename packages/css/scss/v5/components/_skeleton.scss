@@ -1,0 +1,10 @@
+// Skeleton: the Bootstrap 6 partial, for Bootstrap 5's .placeholder and .placeholder-glow too.
+@use "../../components/skeleton";
+
+.placeholder {
+  opacity: var(--bs-placeholder-opacity-max);
+}
+
+.placeholder-glow .placeholder {
+  animation-name: placeholder-pulse;
+}

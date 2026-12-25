@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from "vue";
-import { selectKey } from ".";
+import { selectKey } from "./utils";
 
 const select = inject(selectKey, null);
 </script>

@@ -1,7 +1,11 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-// CSS only: the content shows while the pointer is over the card or focus is inside it.
+// The content shows while the pointer is over the card or focus is inside it (CSS). Escape hides
+// it (data-dismissed) until the pointer comes back or focus moves in from outside. The key is
+// heard on the document: a card opened by hover has no focus inside it to receive the event.
 
 // Children passed from a Server Component can arrive as a lazy reference instead of an element
 // (Next.js does this in development). asChild unwraps it before merging props into it.
@@ -19,11 +23,41 @@ type HoverCardProps = React.ComponentProps<"div"> & {
   closeDelay?: number;
 };
 
-function HoverCard({ className, openDelay, closeDelay, style, ...props }: HoverCardProps) {
+function HoverCard({ className, openDelay, closeDelay, style, onPointerEnter, onFocus, ref, ...props }: HoverCardProps) {
+  const [dismissed, setDismissed] = React.useState(false);
+  const root = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && root.current?.matches(":hover, :focus-within")) setDismissed(true);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
   const delays: Record<string, string> = {};
   if (openDelay !== undefined) delays["--sb-hover-card-open-delay"] = `${openDelay}ms`;
   if (closeDelay !== undefined) delays["--sb-hover-card-close-delay"] = `${closeDelay}ms`;
-  return <div data-slot="hover-card" className={cn("hover-card", className)} style={{ ...delays, ...style }} {...props} />;
+  return (
+    <div
+      ref={(node) => {
+        root.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) ref.current = node;
+      }}
+      data-slot="hover-card"
+      data-dismissed={dismissed || undefined}
+      className={cn("hover-card", className)}
+      style={{ ...delays, ...style }}
+      onPointerEnter={(event) => {
+        onPointerEnter?.(event);
+        setDismissed(false);
+      }}
+      onFocus={(event) => {
+        onFocus?.(event);
+        if (!event.currentTarget.contains(event.relatedTarget)) setDismissed(false);
+      }}
+      {...props}
+    />
+  );
 }
 
 type HoverCardTriggerProps = React.ComponentProps<"a"> & {

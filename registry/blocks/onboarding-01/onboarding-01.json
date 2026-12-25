@@ -15,6 +15,14 @@
   "dependencies": [
     "lucide-react"
   ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
   "meta": {
     "iframeHeight": "700px"
   },
@@ -24,6 +32,18 @@
       "type": "page",
       "framework": "react",
       "target": "app/onboarding/page.tsx"
+    },
+    {
+      "path": "vue/pages/onboarding/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/onboarding/index.vue"
+    },
+    {
+      "path": "angular/app/onboarding/onboarding-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/onboarding/onboarding-page.ts"
     },
     {
       "path": "html/onboarding-01.html",

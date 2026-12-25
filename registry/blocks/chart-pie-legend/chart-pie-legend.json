@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-pie-legend",
+  "type": "registry:block",
+  "title": "Pie chart: legend",
+  "description": "Pie Chart - Legend: Visitors by browser.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "pie/legend",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-pie-legend.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "vue/ChartPieLegend.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-pie-legend.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
+      "path": "html/chart-pie-legend.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-pie-legend.html"
+    }
+  ]
+}

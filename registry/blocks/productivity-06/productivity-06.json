@@ -4,16 +4,49 @@
   "type": "registry:block",
   "title": "Meeting scheduler",
   "description": "A meeting scheduler that finds a shared time across attendees.",
-  "categories": ["productivity"],
-  "registryDependencies": ["avatar", "badge", "button", "field", "grid", "input"],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "700px" },
+  "categories": [
+    "productivity"
+  ],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "button",
+    "field",
+    "grid",
+    "input"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "700px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/productivity/meetings/page.tsx"
+    },
+    {
+      "path": "vue/pages/productivity/meetings/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/productivity/meetings/index.vue"
+    },
+    {
+      "path": "angular/app/productivity/meetings/meetings-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/productivity/meetings/meetings-page.ts"
     },
     {
       "path": "html/productivity-06.html",

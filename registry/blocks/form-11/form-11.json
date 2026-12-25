@@ -4,16 +4,45 @@
   "type": "registry:block",
   "title": "Autocomplete Search",
   "description": "Search with grouped suggestions and highlighted matches.",
-  "categories": ["forms"],
-  "registryDependencies": ["input", "input-group"],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "640px" },
+  "categories": [
+    "forms"
+  ],
+  "registryDependencies": [
+    "input",
+    "input-group"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "640px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/search/autocomplete/page.tsx"
+    },
+    {
+      "path": "vue/pages/search/autocomplete/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/search/autocomplete/index.vue"
+    },
+    {
+      "path": "angular/app/search/autocomplete/autocomplete-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/search/autocomplete/autocomplete-page.ts"
     },
     {
       "path": "html/form-11.html",

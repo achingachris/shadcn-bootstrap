@@ -4,9 +4,15 @@
 // bars, sectors and tooltips, so the markup is generated from the small data sets below
 // (shadcn's own). The output is committed; run `npm run build:charts` after changing the data
 // or the options here.
-import { readFile } from "node:fs/promises";
+//
+// Each gallery chart is also a block, registry/blocks/chart-<type>-<variant>/: a React component
+// (components/chart-area-default.tsx, as shadcn/ui's chart blocks install) converted from the
+// same markup by the docs' own converter, and a plain HTML page. Their entries in
+// registry/catalog.json `blocks` are kept in step here too.
+import { readdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
-import { root, write } from "./lib.mjs";
+import { toFrameworks } from "../docs/src/lib/frameworks.ts";
+import { pkg, root, write } from "./lib.mjs";
 
 // ------------------------------------------------------------------------------------------
 // Data
@@ -141,7 +147,7 @@ ${pad(lines.join("\n"), 4)}
 
 function legend(items, { icons, basis } = {}) {
   return `<div class="chart-legend">
-  <div class="chart-legend-content"${attrs({ style: basis && `--bs-chart-legend-item-basis: ${basis}` })}>
+  <div class="chart-legend-content"${attrs({ style: basis && `--sb-chart-legend-item-basis: ${basis}` })}>
 ${items.map((it) => `    <div class="chart-legend-item">
       ${icons ? it.icon : `<span class="chart-legend-swatch" style="background-color: ${it.color}"></span>`}
       ${it.name}
@@ -284,7 +290,7 @@ ${pad([...dots, tick].filter(Boolean).join("\n"), 2)}${tip ? "\n" + pad(tip, 2) 
     o.cursor && "chart-cursor",
   ].filter(Boolean).join(" ");
   const yAxis = o.yTicks ? `\n<div class="chart-axis-y" aria-hidden="true">\n${o.yTicks.map((t) => `  <span>${t}</span>`).join("\n")}\n</div>` : "";
-  const plot = `<div class="${cls}" style="${style(`--chart-max: ${max}`, o.gridLines && `--bs-chart-grid-lines: ${o.gridLines}`, o.plotStyle)}">
+  const plot = `<div class="${cls}" style="${style(`--chart-max: ${max}`, o.gridLines && `--sb-chart-grid-lines: ${o.gridLines}`, o.plotStyle)}">
   <div class="chart-grid"></div>${pad(yAxis, 2)}
 ${pad(series, 2)}
   <div class="chart-points" role="list">
@@ -331,7 +337,7 @@ ${pad([...barsHtml, tick].filter(Boolean).join("\n"), 2)}${tip ? "\n" + pad(tip,
 </div>`;
   };
   const grid = o.grid === false ? "" : `  <div class="chart-grid"></div>\n`;
-  const plot = `<div class="${cls}" style="${style(min != null && `--chart-min: ${min}`, `--chart-max: ${max}`, o.gridLines && `--bs-chart-grid-lines: ${o.gridLines}`, o.plotStyle)}">
+  const plot = `<div class="${cls}" style="${style(min != null && `--chart-min: ${min}`, `--chart-max: ${max}`, o.gridLines && `--sb-chart-grid-lines: ${o.gridLines}`, o.plotStyle)}">
 ${grid}  <div class="chart-points" role="list">
 ${pad(data.map(point).join("\n"), 4)}
   </div>
@@ -401,7 +407,7 @@ function radar(o) {
   const { data, keys, max, grid = "polygon", spokes = true, indicator = "dot", hideLabel = false } = o;
   const gcls = ["chart-radar-grid", grid.includes("circle") && "chart-radar-grid-circle", grid.includes("fill") && "chart-radar-grid-fill", !spokes && "chart-radar-grid-no-spokes"].filter(Boolean).join(" ");
   const gridHtml = grid === "none" ? "" : `\n  <div class="${gcls}"${attrs({ style: o.gridStyle })}>\n${data.map(() => "    <span></span>").join("\n")}\n  </div>`;
-  const series = keys.map((k) => `  <div class="chart-series" style="${style(`--chart-color: ${SERIES[k].color}`, o.opacity?.[k] != null && `--bs-chart-fill-opacity: ${o.opacity[k]}`, ...data.map((d, i) => `--chart-v${i + 1}: ${d[k]}`))}"></div>`).join("\n");
+  const series = keys.map((k) => `  <div class="chart-series" style="${style(`--chart-color: ${SERIES[k].color}`, o.opacity?.[k] != null && `--sb-chart-fill-opacity: ${o.opacity[k]}`, ...data.map((d, i) => `--chart-v${i + 1}: ${d[k]}`))}"></div>`).join("\n");
   const radius = o.radiusTicks
     ? `\n  <div class="chart-axis-radius" style="--chart-angle: ${o.radiusAngle}" aria-hidden="true">\n${o.radiusTicks.map((t) => `    <span style="--chart-value: ${t}">${t}</span>`).join("\n")}\n  </div>`
     : "";
@@ -432,7 +438,7 @@ ${pad(data.map(point).join("\n"), 4)}
 const lastSix = "Showing total visitors for the last 6 months";
 const janJun = "January - June 2024";
 const visitors = (who) => `${who} visitors, January to June 2024`;
-const tall = "--bs-chart-aspect-ratio: auto; --bs-chart-min-height: 15.625rem";
+const tall = "--sb-chart-aspect-ratio: auto; --sb-chart-min-height: 15.625rem";
 
 const rangeSelect = `<div class="card-action">
   <select class="form-control form-control-sm chart-range" aria-label="Time range">
@@ -475,14 +481,14 @@ const bar = [
       data: days, keys: ["desktop", "mobile"], max: 600, cursor: true, focusable: false, rangeTicks: false,
       colorOf: (d, k) => (k === "desktop" ? "var(--chart-2)" : "var(--chart-1)"),
       show: { desktop: 1, mobile: 2 }, rowName: "Page Views", tooltipWidth: "150px",
-      plotStyle: "--bs-chart-padding-x: 0.75rem; --bs-chart-bar-radius: 0", chartStyle: tall,
+      plotStyle: "--sb-chart-padding-x: 0.75rem; --sb-chart-bar-radius: 0", chartStyle: tall,
       label: "Page views per day, April to June 2024", tickIf: (_, i) => i % 8 === 0,
     }),
   })],
   ["Default", card({ title: "Bar Chart", description: janJun, footer: lastSix, body: bars({ data: six, keys: ["desktop"], max: 320, hideLabel: true, label: visitors("Desktop") }) })],
-  ["Horizontal", card({ title: "Bar Chart - Horizontal", description: janJun, footer: lastSix, body: bars({ data: six, keys: ["desktop"], max: 320, horizontal: true, grid: false, hideLabel: true, plotStyle: "--bs-chart-bar-radius: 5px", label: visitors("Desktop") }) })],
-  ["Multiple", card({ title: "Bar Chart - Multiple", description: janJun, footer: lastSix, body: bars({ data: six, keys: ["desktop", "mobile"], max: 320, indicator: "dashed", plotStyle: "--bs-chart-bar-radius: 4px", label: visitors("Desktop and mobile") }) })],
-  ["Stacked + Legend", card({ title: "Bar Chart - Stacked + Legend", description: janJun, footer: lastSix, body: bars({ data: six, keys: ["desktop", "mobile"], max: 600, stacked: true, cursor: true, legend: true, hideLabel: true, plotStyle: "--bs-chart-bar-radius: 4px", label: visitors("Desktop and mobile") }) })],
+  ["Horizontal", card({ title: "Bar Chart - Horizontal", description: janJun, footer: lastSix, body: bars({ data: six, keys: ["desktop"], max: 320, horizontal: true, grid: false, hideLabel: true, plotStyle: "--sb-chart-bar-radius: 5px", label: visitors("Desktop") }) })],
+  ["Multiple", card({ title: "Bar Chart - Multiple", description: janJun, footer: lastSix, body: bars({ data: six, keys: ["desktop", "mobile"], max: 320, indicator: "dashed", plotStyle: "--sb-chart-bar-radius: 4px", label: visitors("Desktop and mobile") }) })],
+  ["Stacked + Legend", card({ title: "Bar Chart - Stacked + Legend", description: janJun, footer: lastSix, body: bars({ data: six, keys: ["desktop", "mobile"], max: 600, stacked: true, cursor: true, legend: true, hideLabel: true, plotStyle: "--sb-chart-bar-radius: 4px", label: visitors("Desktop and mobile") }) })],
   ["Label", card({ title: "Bar Chart - Label", description: janJun, footer: lastSix, body: bars({ data: six, keys: ["desktop"], max: 320, hideLabel: true, labels: [{ text: (d) => d.desktop }], plotStyle: "margin-block-start: 1.25rem", label: visitors("Desktop") }) })],
   ["Custom label", card({
     title: "Bar Chart - Custom Label", description: janJun, footer: lastSix,
@@ -490,12 +496,12 @@ const bar = [
       data: six, keys: ["desktop"], max: 320, horizontal: true, hideTicks: true, indicator: "line",
       colorOf: () => "var(--chart-2)",
       labels: [{ inside: true, text: (d) => d.label }, { text: (d) => d.desktop }],
-      plotStyle: "--bs-chart-bar-radius: 4px; --bs-chart-label-offset: 0.5rem; margin-inline-end: 1rem", label: visitors("Desktop"),
+      plotStyle: "--sb-chart-bar-radius: 4px; --sb-chart-label-offset: 0.5rem; margin-inline-end: 1rem", label: visitors("Desktop"),
     }),
   })],
   ["Mixed", card({
     title: "Bar Chart - Mixed", description: janJun, footer: lastSix,
-    body: bars({ data: browsers([275, 200, 187, 173, 90]), keys: ["visitors"], max: 300, horizontal: true, grid: false, hideLabel: true, rowName: "Visitors", colorOf: (d) => d.color, plotStyle: "--bs-chart-bar-radius: 5px; --bs-chart-axis-width: 3.75rem", label: "Visitors by browser, January to June 2024" }),
+    body: bars({ data: browsers([275, 200, 187, 173, 90]), keys: ["visitors"], max: 300, horizontal: true, grid: false, hideLabel: true, rowName: "Visitors", colorOf: (d) => d.color, plotStyle: "--sb-chart-bar-radius: 5px; --sb-chart-axis-width: 3.75rem", label: "Visitors by browser, January to June 2024" }),
   })],
   ["Active", card({
     title: "Bar Chart - Active", description: janJun, footer: lastSix,
@@ -505,7 +511,7 @@ const bar = [
     title: "Bar Chart - Negative", description: janJun, footer: lastSix,
     body: bars({
       data: sixRows([186, 205, -207, 173, -209, 214]).map((d) => ({ ...d, visitors: d.desktop })), keys: ["visitors"], min: -240, max: 240,
-      hideTicks: true, hideLabel: true, indicator: "none", rowName: "Visitors", plotStyle: "--bs-chart-bar-radius: 0; margin-block: 1.25rem",
+      hideTicks: true, hideLabel: true, indicator: "none", rowName: "Visitors", plotStyle: "--sb-chart-bar-radius: 0; margin-block: 1.25rem",
       colorOf: (d) => (d.visitors > 0 ? "var(--chart-1)" : "var(--chart-2)"), labels: [{ text: (d) => d.label }],
       label: "Change in visitors per month, January to June 2024",
     }),
@@ -525,20 +531,20 @@ const line = [
   ["Linear", card({ title: "Line Chart - Linear", description: janJun, footer: lastSix, body: xy({ type: "line", data: six, keys: ["desktop"], curve: "linear", max: 320, hideLabel: true, label: visitors("Desktop") }) })],
   ["Step", card({ title: "Line Chart - Step", description: janJun, footer: lastSix, body: xy({ type: "line", data: six, keys: ["desktop"], curve: "step", max: 320, hideLabel: true, label: visitors("Desktop") }) })],
   ["Multiple", card({ title: "Line Chart - Multiple", description: janJun, footer: lastSix, body: xy({ type: "line", data: six, keys: ["desktop", "mobile"], max: 320, label: visitors("Desktop and mobile") }) })],
-  ["Dots", card({ title: "Line Chart - Dots", description: janJun, footer: lastSix, body: xy({ type: "line", data: six, keys: ["desktop"], max: 320, dots: true, hideLabel: true, plotStyle: "--bs-chart-active-dot-size: 12px", label: visitors("Desktop") }) })],
+  ["Dots", card({ title: "Line Chart - Dots", description: janJun, footer: lastSix, body: xy({ type: "line", data: six, keys: ["desktop"], max: 320, dots: true, hideLabel: true, plotStyle: "--sb-chart-active-dot-size: 12px", label: visitors("Desktop") }) })],
   ["Custom dots", card({ title: "Line Chart - Custom Dots", description: janJun, footer: lastSix, body: xy({ type: "line", data: six, keys: ["desktop"], max: 320, dots: true, dotIcon: ICONS.commit, hideLabel: true, label: visitors("Desktop") }) })],
   ["Dots colors", card({
     title: "Line Chart - Dots Colors", description: janJun, footer: lastSix,
     body: xy({
       type: "line", data: browsers([275, 200, 187, 173, 90]).map((d) => ({ ...d, tick: null })), keys: ["visitors"], max: 300, dots: true, dotColors: true,
       lineColor: "var(--chart-2)", indicator: "line", hideLabel: true, rowName: "Visitors", indicatorColor: (d) => d.color,
-      plotStyle: "--bs-chart-padding-x: 1.5rem; --bs-chart-dot-size: 10px; --bs-chart-active-dot-size: 10px; margin-block-start: 1.5rem",
+      plotStyle: "--sb-chart-padding-x: 1.5rem; --sb-chart-dot-size: 10px; --sb-chart-active-dot-size: 10px; margin-block-start: 1.5rem",
       label: "Visitors by browser, January to June 2024",
     }),
   })],
   ["Label", card({
     title: "Line Chart - Label", description: janJun, footer: lastSix,
-    body: xy({ type: "line", data: six, keys: ["desktop"], max: 320, dots: true, indicator: "line", labels: { desktop: (d) => d.desktop }, plotStyle: "--bs-chart-active-dot-size: 12px; margin-block-start: 1.25rem", label: visitors("Desktop") }),
+    body: xy({ type: "line", data: six, keys: ["desktop"], max: 320, dots: true, indicator: "line", labels: { desktop: (d) => d.desktop }, plotStyle: "--sb-chart-active-dot-size: 12px; margin-block-start: 1.25rem", label: visitors("Desktop") }),
   })],
   ["Custom label", card({
     title: "Line Chart - Custom Label", description: janJun, footer: lastSix,
@@ -546,7 +552,7 @@ const line = [
       type: "line", data: browsers([275, 200, 187, 173, 90]).map((d) => ({ ...d, tick: null })), keys: ["visitors"], max: 300, dots: true,
       lineColor: "var(--chart-2)", indicator: "line", hideLabel: true, rowName: "Visitors", indicatorColor: (d) => d.color,
       labels: { visitors: (d) => d.label },
-      plotStyle: "--bs-chart-padding-x: 1.5rem; --bs-chart-active-dot-size: 12px; margin-block-start: 1.5rem",
+      plotStyle: "--sb-chart-padding-x: 1.5rem; --sb-chart-active-dot-size: 12px; margin-block-start: 1.5rem",
       label: "Visitors by browser, January to June 2024",
     }),
   })],
@@ -558,7 +564,7 @@ const visitorsRow = (s) => [{ name: "Visitors", value: s.value, color: s.color }
 
 const pie = [
   ["Simple", pieCard("Pie Chart", polar({ max: 925, sectors: slices(pieRows, "visitors"), label: "Visitors by browser" }))],
-  ["Separator none", pieCard("Pie Chart - Separator None", polar({ max: 925, plotStyle: "--bs-chart-sector-gap: 0px", sectors: slices(pieRows, "visitors"), label: "Visitors by browser" }))],
+  ["Separator none", pieCard("Pie Chart - Separator None", polar({ max: 925, plotStyle: "--sb-chart-sector-gap: 0px", sectors: slices(pieRows, "visitors"), label: "Visitors by browser" }))],
   ["Label", pieCard("Pie Chart - Label", polar({ max: 925, labelLines: true, sectors: slices(pieRows, "visitors", (r) => ({ label: r.visitors })), label: "Visitors by browser" }))],
   ["Custom label", pieCard("Pie Chart - Custom Label", polar({ max: 925, sectors: slices(pieRows, "visitors", (r) => ({ label: r.visitors, rows: visitorsRow({ value: r.visitors, color: r.color }) })), label: "Visitors by browser" }))],
   ["Label list", pieCard("Pie Chart - Label List", polar({ max: 925, sectors: slices(pieRows, "visitors", (r) => ({ label: r.label, labelInside: true, rows: visitorsRow({ value: r.visitors, color: r.color }) })), label: "Visitors by browser" }))],
@@ -570,11 +576,11 @@ const pie = [
     }),
   })],
   ["Donut", pieCard("Pie Chart - Donut", polar({ max: 925, sectors: slices(pieRows, "visitors", () => ({ inner: 0.48 })), label: "Visitors by browser" }))],
-  ["Donut active", pieCard("Pie Chart - Donut Active", polar({ max: 925, plotStyle: "--bs-chart-sector-gap: 5px", sectors: slices(pieRows, "visitors", (_, i) => ({ inner: 0.48, active: i === 0 })), label: "Visitors by browser" }))],
+  ["Donut active", pieCard("Pie Chart - Donut Active", polar({ max: 925, plotStyle: "--sb-chart-sector-gap: 5px", sectors: slices(pieRows, "visitors", (_, i) => ({ inner: 0.48, active: i === 0 })), label: "Visitors by browser" }))],
   ["Donut with text", (() => {
     const rows = browsers([275, 200, 287, 173, 190]);
     const total = sum(rows, "visitors");
-    return pieCard("Pie Chart - Donut with Text", polar({ max: total, plotStyle: "--bs-chart-sector-gap: 5px", sectors: slices(rows, "visitors", () => ({ inner: 0.48 })), center: centerText(fmt(total)), label: "Visitors by browser" }));
+    return pieCard("Pie Chart - Donut with Text", polar({ max: total, plotStyle: "--sb-chart-sector-gap: 5px", sectors: slices(rows, "visitors", () => ({ inner: 0.48 })), center: centerText(fmt(total)), label: "Visitors by browser" }));
   })()],
   ["Stacked", pieCard("Pie Chart - Stacked", (() => {
     const desktop = slices(fiveMonths, "desktop", (r) => ({ outer: 0.48, rows: [{ name: r.label, value: r.desktop, color: r.color }], tooltipLabel: "Desktop" }));
@@ -600,8 +606,8 @@ ${fiveMonths.map((m) => `      <option value="${m.key}">${m.label}</option>`).jo
   </div>
 </div>`,
     body: polar({
-      max: sum(fiveMonths, "desktop"), chartStyle: "--bs-chart-polar-size: 18.75rem",
-      plotStyle: "--bs-chart-polar-size: 18.75rem; --bs-chart-sector-gap: 5px; --bs-chart-active-offset: 0.0667; --bs-chart-active-ring: 0.0867",
+      max: sum(fiveMonths, "desktop"), chartStyle: "--sb-chart-polar-size: 18.75rem",
+      plotStyle: "--sb-chart-polar-size: 18.75rem; --sb-chart-sector-gap: 5px; --sb-chart-active-offset: 0.0667; --sb-chart-active-ring: 0.0867",
       sectors: slices(fiveMonths, "desktop", (_, i) => ({ inner: 0.4, activeOption: i + 1 })),
       center: fiveMonths.map((m, i) => `<span class="chart-center-value" data-chart-active="${i + 1}">${fmt(m.desktop)}</span>`).join("\n") + `\n<span class="chart-center-label">Visitors</span>`,
       label: "Desktop visitors by month",
@@ -626,7 +632,7 @@ const radarChart = [
     tickStyle: (i) => (i === 0 ? "margin-block-start: -0.625rem" : null),
     label: visitors("Desktop and mobile"),
   }))],
-  ["Grid custom", radarCard("Radar Chart - Grid Custom", radar({ data: radarSix, keys: ["desktop"], max: 320, spokes: false, hideLabel: true, gridStyle: "--bs-chart-grid-lines: 1; --bs-chart-grid-size: 0.9", label: visitors("Desktop") }))],
+  ["Grid custom", radarCard("Radar Chart - Grid Custom", radar({ data: radarSix, keys: ["desktop"], max: 320, spokes: false, hideLabel: true, gridStyle: "--sb-chart-grid-lines: 1; --sb-chart-grid-size: 0.9", label: visitors("Desktop") }))],
   ["Grid none", radarCard("Radar Chart - Grid None", radar({ data: radarSix, keys: ["desktop"], max: 320, grid: "none", dots: true, hideLabel: true, label: visitors("Desktop") }))],
   ["Grid circle", radarCard("Radar Chart - Grid Circle", radar({ data: radarSix, keys: ["desktop"], max: 320, grid: "circle", dots: true, hideLabel: true, label: visitors("Desktop") }))],
   ["Grid circle no lines", radarCard("Radar Chart - Grid Circle - No lines", radar({ data: radarCircle, keys: ["desktop"], max: 320, grid: "circle", spokes: false, dots: true, hideLabel: true, label: visitors("Desktop") }))],
@@ -670,13 +676,13 @@ const radial = [
     const rows = [{ name: "Mobile", value: 570, color: "var(--chart-2)" }, { name: "Desktop", value: 1260, color: "var(--chart-1)" }];
     const tip = tooltip({ rows, hideLabel: true });
     return polar({
-      type: "radial", max: 1830, end: 180, plotStyle: "--bs-chart-sector-gap: 2px",
+      type: "radial", max: 1830, end: 180, plotStyle: "--sb-chart-sector-gap: 2px",
       sectors: [
         { inner: 0.64, outer: 0.88, corner: 0.04, to: 570, color: "var(--chart-2)", name: "Mobile", value: 570, tip },
         { inner: 0.64, outer: 0.88, corner: 0.04, from: 570, to: 1830, color: "var(--chart-1)", name: "Desktop", value: 1260, tip },
       ],
       center: `<span class="chart-center-value" style="font-size: 1.5rem">1,830</span>\n<span class="chart-center-label">Visitors</span>`,
-      centerStyle: "--bs-chart-center-offset: -1.25rem", label: "Desktop and mobile visitors",
+      centerStyle: "--sb-chart-center-offset: -1.25rem", label: "Desktop and mobile visitors",
     });
   })())],
 ];
@@ -685,7 +691,7 @@ const radial = [
 const activity = (o) =>
   bars({
     data: activities, keys: ["running", "swimming"], max: 1000, stacked: true, grid: false, activeTooltip: 1,
-    plotStyle: "--bs-chart-bar-radius: 4px", label: "Running and swimming calories, July 15 to 20, 2024",
+    plotStyle: "--sb-chart-bar-radius: 4px", label: "Running and swimming calories, July 15 to 20, 2024",
     tooltipLabel: (d) => d.date, ...o,
   });
 const tipCard = (title, description, body) => card({ title, description, body });
@@ -721,7 +727,7 @@ for (const [type, examples] of Object.entries(galleries)) {
 // the same title in registry/chart/chart.example.html; its other sections are hand-written.
 const minimal = [
   ["Area chart", xy({ bare: true, data: six, keys: ["desktop"], max: 320, label: visitors("Desktop") })],
-  ["Bar chart", bars({ bare: true, data: six, keys: ["desktop", "mobile"], max: 320, legend: true, plotStyle: "--bs-chart-bar-radius: 4px", label: visitors("Desktop and mobile") })],
+  ["Bar chart", bars({ bare: true, data: six, keys: ["desktop", "mobile"], max: 320, legend: true, plotStyle: "--sb-chart-bar-radius: 4px", label: visitors("Desktop and mobile") })],
   ["Line chart", xy({ bare: true, type: "line", data: six, keys: ["desktop", "mobile"], max: 320, label: visitors("Desktop and mobile") })],
   ["Pie chart", polar({ bare: true, max: 925, sectors: slices(pieRows, "visitors", () => ({ inner: 0.48 })), label: "Visitors by browser: Chrome 275, Safari 200, Firefox 187, Edge 173, other 90", after: legend(pieRows.map((r) => ({ name: r.label, color: r.color }))) })],
   ["Radar chart", radar({ bare: true, data: radarSix, keys: ["desktop"], max: 320, dots: true, label: visitors("Desktop") })],
@@ -736,3 +742,160 @@ const kept = (await readFile(own, "utf8"))
   .trim();
 await write(own, `${sections(minimal)}\n${kept}\n`);
 console.log(`✓ registry/chart/chart.example.html: ${minimal.length} small charts`);
+
+// ------------------------------------------------------------------------------------------
+// Chart blocks: one per gallery chart, chart-<type>-<variant>
+// ------------------------------------------------------------------------------------------
+
+// Section slugs as the docs make them (slugify() in docs/src/lib/catalog.ts): /docs/charts/area/#stacked-expanded.
+const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+// shadcn/ui's chart block names where the section slug differs from them.
+const BLOCK_VARIANTS = {
+  area: { "stacked-expanded": "stacked-expand" },
+  bar: { "stacked-legend": "stacked", "custom-label": "label-custom" },
+  line: { "custom-dots": "dots-custom", "custom-label": "label-custom" },
+  pie: { "custom-label": "label-custom", "donut-with-text": "donut-text" },
+  radar: { "custom-label": "label-custom", "grid-circle-filled": "grid-circle-fill", "grid-filled": "grid-fill", "radius-axis": "radius" },
+  radial: {},
+  tooltip: { "line-indicator": "indicator-line", "dashed-indicator": "indicator-dashed", "no-indicator": "indicator-none", "custom-label": "label-custom", "no-label": "label-none" },
+};
+const TYPE_TITLE = { area: "Area chart", bar: "Bar chart", line: "Line chart", pie: "Pie chart", radar: "Radar chart", radial: "Radial chart", tooltip: "Tooltip" };
+// The width the preview (/view/<name>/) and the HTML page give the card: the Interactive area,
+// bar and line charts span the page, as on their gallery.
+const previewWidth = (type, slug) => (slug === "interactive" && type !== "pie" ? "72rem" : "32rem");
+
+const pascal = (name) => name.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
+const decode = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
+
+// Blocks ship in the release they were added in (catalog `release`); a new one in the next patch.
+const catalogFile = join(root, "registry/catalog.json");
+let catalogText = await readFile(catalogFile, "utf8");
+const catalogBlocks = JSON.parse(catalogText).blocks ?? [];
+const [major, minor, patch] = pkg.version.split(".").map(Number);
+const nextRelease = `${major}.${minor}.${patch + 1}`;
+const releaseOf = (name) => catalogBlocks.find((b) => b.name === name)?.release ?? nextRelease;
+
+/** The plain HTML page: Bootstrap and shadcn-bootstrap from the CDN, the card centered. */
+const htmlPage = ({ title, code, width, release }) => `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@${release}/dist/css/shadcn-bootstrap.min.css">
+</head>
+<body>
+  <main class="d-flex justify-content-center p-7">
+    <div class="w-100" style="max-width: ${width}">
+${pad(code, 6)}
+    </div>
+  </main>
+</body>
+</html>
+`;
+
+/** The React component: the docs' conversion of the same markup, in a named export. */
+function reactComponent(name, code) {
+  const { parts } = toFrameworks(code);
+  const markup = parts.reactMarkup;
+  const imports = [...(markup.includes("React.") ? ['import * as React from "react";', ""] : []), ...parts.reactImports];
+  const component = `export function ${pascal(name)}() {\n  return (\n${pad(markup, 4)}\n  );\n}\n`;
+  const deps = parts.reactImports.map((l) => l.match(/@\/components\/ui\/([\w-]+)"/)[1]);
+  return { source: `${imports.join("\n")}\n\n${component}`, deps };
+}
+
+/** The Vue component: the docs' conversion of the same markup, a <script setup> SFC. */
+const vueComponent = (code) => `${toFrameworks(code).vue}\n`;
+
+/** The Angular component: the same conversion, a standalone component with the Sb* imports. */
+function angularComponent(name, code) {
+  const { parts } = toFrameworks(code);
+  const imports = parts.angularImports.map((l) => l.replace('from "./ui/', 'from "@/components/ui/'));
+  const markup = parts.angularMarkup.replace(/[`\\]|\$\{/g, (m) => `\\${m}`);
+  return `import { ChangeDetectionStrategy, Component } from "@angular/core";
+${imports.join("\n")}
+
+// d-contents: the host element adds no box, so the card lays out as the React and HTML versions do.
+@Component({
+  selector: "app-${name}",
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [${parts.angularNames.join(", ")}],
+  host: { class: "d-contents" },
+  template: \`
+${pad(markup, 4)}
+  \`,
+})
+export class ${pascal(name)} {}
+`;
+}
+
+const chartBlocks = [];
+for (const [type, examples] of Object.entries(galleries)) {
+  for (const [title, code] of examples) {
+    const slug = slugify(title);
+    const name = `chart-${type}-${BLOCK_VARIANTS[type][slug] ?? slug}`;
+    const cardTitle = decode(code.match(/<h3 class="card-title">(.*?)<\/h3>/)[1]);
+    const label = decode(code.match(/class="chart-plot" role="(?:group|img)" aria-label="([^"]*)"/)[1]);
+    const width = previewWidth(type, slug);
+    const release = releaseOf(name);
+    const react = reactComponent(name, code);
+    const manifest = {
+      $schema: "../../schema.json#/$defs/block",
+      name,
+      type: "registry:block",
+      title: `${TYPE_TITLE[type]}: ${title.toLowerCase()}`,
+      description: `${cardTitle}: ${label}.`,
+      categories: ["charts"],
+      registryDependencies: [...new Set(["chart", ...react.deps])].sort(),
+      dependencies: [],
+      meta: { chart: `${type}/${slug}`, previewWidth: width },
+      files: [
+        { path: `react/${name}.tsx`, type: "component", framework: "react" },
+        { path: `vue/${pascal(name)}.vue`, type: "component", framework: "vue" },
+        { path: `angular/${name}.ts`, type: "component", framework: "angular" },
+        { path: `html/${name}.html`, type: "page", framework: "html", target: `${name}.html` },
+      ],
+    };
+    const dir = join(root, "registry/blocks", name);
+    await write(join(dir, `${name}.json`), `${JSON.stringify(manifest, null, 2)}\n`);
+    await write(join(dir, `react/${name}.tsx`), react.source);
+    await write(join(dir, `vue/${pascal(name)}.vue`), vueComponent(code));
+    await write(join(dir, `angular/${name}.ts`), angularComponent(name, code));
+    await write(join(dir, `html/${name}.html`), htmlPage({ title: cardTitle, code, width, release }));
+    chartBlocks.push({ name, title: manifest.title, release });
+  }
+}
+
+// Folders of chart blocks no gallery makes any more.
+const made = new Set(chartBlocks.map((b) => b.name));
+const isChartBlock = (name) => new RegExp(`^chart-(${Object.keys(galleries).join("|")})-`).test(name);
+for (const d of await readdir(join(root, "registry/blocks"), { withFileTypes: true })) {
+  if (d.isDirectory() && isChartBlock(d.name) && !made.has(d.name)) {
+    await rm(join(root, "registry/blocks", d.name), { recursive: true });
+    console.log(`✓ removed registry/blocks/${d.name}`);
+  }
+}
+
+// registry/catalog.json: drop the chart blocks' entries, then write them after the last other
+// "charts" block, in gallery order. The rest of the file is left as it is.
+const ENTRY = /\n    \{\n      "name": "([a-z0-9-]+)",[\s\S]*?\n    \},?(?=\n)/g;
+catalogText = catalogText.replace(ENTRY, (entry, name) => (isChartBlock(name) ? "" : entry));
+const entryText = (b) => `    {
+      "name": "${b.name}",
+      "title": ${JSON.stringify(b.title)},
+      "category": "charts",
+      "release": "${b.release}",
+      "frameworks": { "react": "built", "vue": "built", "angular": "built", "html": "built" }
+    }`;
+const lastChart = [...catalogText.matchAll(ENTRY)].filter((m) => /"category": "charts"/.test(m[0])).at(-1);
+if (!lastChart) throw new Error("registry/catalog.json: no \"charts\" block to put the chart blocks after");
+const at = lastChart.index + lastChart[0].length;
+const comma = catalogText[at - 1] === "," ? "" : ",";
+catalogText = `${catalogText.slice(0, at)}${comma}\n${chartBlocks.map(entryText).join(",\n")}${comma ? "" : ","}${catalogText.slice(at)}`;
+JSON.parse(catalogText);
+await write(catalogFile, catalogText);
+console.log(`✓ registry/blocks: ${chartBlocks.length} chart blocks, listed in registry/catalog.json`);

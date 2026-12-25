@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-line-dots",
+  "type": "registry:block",
+  "title": "Line chart: dots",
+  "description": "Line Chart - Dots: Desktop visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "line/dots",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-line-dots.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "vue/ChartLineDots.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-line-dots.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
+      "path": "html/chart-line-dots.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-line-dots.html"
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Sass
+description: Compile Bootstrap 5.3 from its Sass source with your own options, then load shadcn-bootstrap's CSS after it.
+eyebrow: Customize
+---
+import { join } from "node:path";
+import { compileString, Logger } from "sass";
+import Example from "../../../../components/Example.astro";
+import Terminal from "../../../../components/Terminal.astro";
+import BootstrapRef from "../../../../components/BootstrapRef.astro";
+import { ROOT } from "../../../../lib/build-info";
+import { v5Frame } from "../../../../lib/v5-frame";
+
+shadcn-bootstrap ships plain CSS, and so does Bootstrap's `dist/` folder. You only need Sass to change Bootstrap's build-time options (breakpoints, spacers, utilities, which parts are compiled). Compile Bootstrap from its source, then load shadcn-bootstrap's CSS after it, exactly as you would after `bootstrap.css`.
+
+Colors, radius, fonts and everything else that makes the shadcn look are tokens, not Sass variables. Change those in CSS: see [Theming](/docs/v5/theming/).
+
+export const compiled = (scss, keep) => {
+  const css = compileString(scss.replaceAll('"bootstrap/', '"bootstrap5/').replace(/@use "shadcn-bootstrap.*\n/, ""), {
+    loadPaths: [join(ROOT, "node_modules")],
+    logger: Logger.silent,
+  }).css;
+  return css.match(keep).join("\n");
+};
+
+## Compile Bootstrap
+
+Install Sass next to Bootstrap and shadcn-bootstrap:
+
+<Terminal command="npm install --save-dev sass" />
+
+Write one file that loads Bootstrap with your options, and shadcn-bootstrap after it. This one turns on Bootstrap's [CSS Grid](/docs/v5/layout/css-grid/) classes, which `bootstrap.css` doesn't have:
+
+export const mainScss = `// Bootstrap 5.3 from source, with your options.
+@use "bootstrap/scss/bootstrap" as bs with (
+  $enable-cssgrid: true
+);
+
+// shadcn-bootstrap after it: tokens, bridge and every component.
+@use "shadcn-bootstrap/dist/css/v5/shadcn-bootstrap.css";
+
+// Your own styles, with Bootstrap's mixins and variables.
+.hero-title {
+  font-size: 1.5rem;
+
+  @include bs.media-breakpoint-up(md) {
+    font-size: 2.25rem;
+  }
+}`;
+
+export const demo = `<div class="w-100" style="max-width: 32rem">
+  <h1 class="hero-title">Compiled from Sass</h1>
+  <div class="grid" style="--bs-gap: 1rem">
+    <div class="g-col-4"><button type="button" class="btn btn-primary w-100">Default</button></div>
+    <div class="g-col-4"><button type="button" class="btn btn-secondary w-100">Secondary</button></div>
+    <div class="g-col-4"><button type="button" class="btn btn-outline-secondary w-100">Outline</button></div>
+  </div>
+</div>`;
+
+<Example
+  code={mainScss}
+  lang="scss"
+  label="scss/main.scss"
+  title="The compiled file"
+  srcdoc={v5Frame(demo, compiled(mainScss, /^\.(?:grid|g-col-4) \{[^}]*\}|^\.hero-title \{[^}]*\}|@media[^{]*\{\s*\.hero-title \{[^}]*\}\s*\}/gm))}
+  minHeight="11rem"
+/>
+
+Compile it with `node_modules` on the load path:
+
+<Terminal command="npx sass --load-path=node_modules --quiet-deps scss/main.scss css/main.css" />
+
+Bootstrap 5.3's Sass uses syntax that newer Sass versions warn about (`@import`, global color functions). `--quiet-deps` hides those warnings; the output is right. Vite, Next.js and Angular compile Sass themselves once the package is installed: import `main.scss` in place of Bootstrap's and shadcn-bootstrap's CSS, and set `quietDeps` in their Sass options.
+
+If the [CLI](/docs/v5/cli/) copied the CSS into your project, leave the second `@use` out and import your compiled file before `tokens.css`, `bridge.css` and `components/index.css`. The order is what matters: Bootstrap 5 has no cascade layers, so a component rule of Bootstrap's that loads after ours wins.
+
+## Options
+
+Bootstrap's switches are at the top of `scss/_variables.scss`. Pass them through `with ()`:
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `$enable-transitions` | `true` | Bootstrap's transitions. shadcn-bootstrap's own animations are separate, see [Motion](/docs/v5/customize/motion/) |
+| `$enable-reduced-motion` | `true` | Turns transitions off under `prefers-reduced-motion: reduce` |
+| `$enable-smooth-scroll` | `true` | `scroll-behavior: smooth` on the page, except for reduced motion |
+| `$enable-grid-classes` | `true` | `.row`, `.col-*` and the gutter classes |
+| `$enable-cssgrid` | `false` | `.grid`, `.g-col-*` and `.g-start-*` |
+| `$enable-container-classes` | `true` | `.container` and the responsive containers |
+| `$enable-negative-margins` | `false` | `.m-n1` to `.m-n5` and the like |
+| `$enable-validation-icons` | `true` | Icons in valid and invalid controls. shadcn-bootstrap removes them from inputs |
+| `$enable-rfs` | `true` | Font sizes that shrink on small screens |
+| `$enable-button-pointers` | `true` | `cursor: pointer` on buttons |
+| `$enable-rounded`, `$enable-shadows`, `$enable-gradients` | `true`, `false`, `false` | Bootstrap's own look. shadcn-bootstrap's components set their radius and shadows either way |
+
+Leave three alone:
+
+- **`$prefix`** (`bs-`). shadcn-bootstrap reads and sets `--bs-*` variables.
+- **`$enable-important-utilities`** (`true`). Utilities beat our component CSS because they are `!important`. Without it, `.rounded-0` or `.p-0` on a component stops working.
+- **`$color-mode-type`** (`data`). The tokens follow `data-bs-theme`, not the media query.
+
+And the maps and values that shape layout:
+
+| Variable | Default | Used for |
+| --- | --- | --- |
+| `$grid-breakpoints` | `xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px` | Every `-md-` class and media query |
+| `$container-max-widths` | `sm: 540px` up to `xxl: 1320px` | `.container` widths |
+| `$grid-columns` | `12` | Columns in `.row` and `.grid` |
+| `$grid-gutter-width` | `1.5rem` | Default gutter, and the container padding |
+| `$spacer`, `$spacers` | `1rem`, steps `0` to `5` | Spacing, gap and gutter classes |
+| `$utilities` | Bootstrap's utility map | Which utilities exist |
+
+A few values come from the bridge whatever you compile: the body font, the border radius scale, the focus ring, the eight theme colors, and the surface, text and border colors. Change those with tokens.
+
+shadcn-bootstrap's own CSS writes Bootstrap's default breakpoints as plain media queries: the input's font size switches at 768px, the Sidebar's desktop layout starts there, and Dialog's footer row starts at 576px. If you change `$grid-breakpoints`, check those components.
+
+## Maps
+
+A map you pass through `with ()` **replaces** Bootstrap's, so write out the entries you keep. `$utilities` is the exception: Bootstrap merges yours over its own.
+
+### Add spacing steps
+
+Bootstrap 5 stops at `5` (`3rem`). Larger steps reach every spacing, gap and gutter class:
+
+export const spacersScss = `@use "bootstrap/scss/bootstrap" with (
+  $spacers: (
+    0: 0,
+    1: 0.25rem,
+    2: 0.5rem,
+    3: 1rem,
+    4: 1.5rem,
+    5: 3rem,
+    6: 4.5rem
+  )
+);`;
+
+export const spacersDemo = `<div class="d-flex gap-6">
+  <span class="badge text-bg-secondary">gap-6</span>
+  <span class="badge text-bg-secondary">is 4.5rem</span>
+</div>`;
+
+<Example
+  code={spacersScss}
+  lang="scss"
+  label="scss/main.scss"
+  title="A sixth step: gap-6"
+  srcdoc={v5Frame(spacersDemo, compiled(spacersScss, /^\.gap-6 \{[^}]*\}/gm))}
+  minHeight="6rem"
+/>
+
+### Add a utility
+
+A new key in `$utilities` adds a family of classes, and `null` removes one of Bootstrap's:
+
+export const utilitiesScss = `@use "bootstrap/scss/bootstrap" with (
+  $utilities: (
+    "cursor": (
+      property: cursor,
+      class: cursor,
+      values: grab pointer not-allowed
+    ),
+    "float": null
+  )
+);`;
+
+export const utilitiesDemo = `<div class="d-flex gap-2">
+  <div class="border rounded p-3 small cursor-grab">cursor-grab</div>
+  <div class="border rounded p-3 small cursor-not-allowed">cursor-not-allowed</div>
+</div>`;
+
+<Example
+  code={utilitiesScss}
+  lang="scss"
+  label="scss/main.scss"
+  title="Hover the boxes"
+  srcdoc={v5Frame(utilitiesDemo, compiled(utilitiesScss, /^\.cursor-[^{]*\{[^}]*\}/gm))}
+  minHeight="7rem"
+/>
+
+### Add a theme color
+
+`$theme-colors` generates a class per color: `.btn-brand`, `.btn-outline-brand`, `.text-bg-brand`, `.bg-brand`, `.text-brand`, `.border-brand`, `.alert-brand` and the rest. Give it a real color, not a CSS variable, because Bootstrap computes the hover color and the text color from it:
+
+export const themeScss = `@use "bootstrap/scss/bootstrap" with (
+  $theme-colors: (
+    "primary": #0d6efd,
+    "secondary": #6c757d,
+    "success": #198754,
+    "info": #0dcaf0,
+    "warning": #ffc107,
+    "danger": #dc3545,
+    "light": #f8f9fa,
+    "dark": #212529,
+    "brand": #0f766e
+  )
+);`;
+
+export const themeDemo = `<div class="d-flex flex-wrap align-items-center gap-2">
+  <button type="button" class="btn btn-brand">Brand</button>
+  <button type="button" class="btn btn-outline-brand">Outline</button>
+  <span class="badge text-bg-brand">Badge</span>
+</div>`;
+
+<Example
+  code={themeScss}
+  lang="scss"
+  label="scss/main.scss"
+  title="btn-brand, btn-outline-brand and text-bg-brand"
+  srcdoc={v5Frame(themeDemo, `:root { ${compiled(themeScss, /--bs-brand(?:-rgb)?:[^;]*;/g)} }\n${compiled(themeScss, /^\.(?:btn-brand|btn-outline-brand|text-bg-brand) \{[^}]*\}/gm)}`)}
+  minHeight="7rem"
+/>
+
+- Keep the eight built-in names in the map: shadcn-bootstrap's components render most of them. Their values don't matter, since the bridge points them at tokens. To change those colors, change the tokens.
+- Bootstrap makes no `-subtle` or `-emphasis` version of a new color. `.alert-brand` and `.list-group-item-brand` read `--bs-brand-bg-subtle`, `--bs-brand-border-subtle` and `--bs-brand-text-emphasis`: set those in your CSS if you use them.
+- The color is the same in light and dark mode. For one that changes, or that follows a token, write the class in CSS instead: [Component tokens](/docs/v5/customize/components/#add-a-variant) has a `.btn-brand` that does.
+
+## Compile only what you use
+
+Instead of `bootstrap/scss/bootstrap`, import its parts. Bootstrap 5's parts share global variables, so this takes `@import`, with your options before the variables. The first group is always needed; pick from the second:
+
+export const partsScss = `// Your options go here, as plain variables: $enable-cssgrid: true;
+
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/card";
+
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";`;
+
+export const partsDemo = `<div class="card" style="width: 20rem">
+  <div class="card-header">
+    <h3 class="card-title">Card, Input and Button</h3>
+    <p class="card-description">All three have their Bootstrap part.</p>
+  </div>
+  <div class="card-body d-grid gap-3">
+    <input class="form-control" placeholder="Email" aria-label="Email">
+    <button type="button" class="btn btn-primary">Subscribe</button>
+  </div>
+</div>`;
+
+<Example
+  code={partsScss}
+  lang="scss"
+  label="scss/bootstrap.scss"
+  title="What these parts cover"
+  srcdoc={v5Frame(partsDemo)}
+  caption="The preview loads all of bootstrap.css. With only these parts the same markup looks the same."
+  minHeight="15rem"
+/>
+
+Sass prints a deprecation warning for your own `@import` lines too. Add `--silence-deprecation=import` to hide it.
+
+Each shadcn-bootstrap component restyles a Bootstrap base, so leave out a part only when you use none of the components in its row:
+
+| Bootstrap part | shadcn-bootstrap components that need it |
+| --- | --- |
+| `root`, `reboot` | All of them |
+| `type`, `images` | Typography, Image |
+| `containers`, `grid` | Grid, Footer |
+| `tables` | Table, Data Table |
+| `forms` | Input, Textarea, Native Select, Label, Field, Checkbox, Radio Group, Switch, Slider, Input Group, Floating Label |
+| `buttons` | Button, Toggle, and the components built on Button |
+| `button-group` | Button Group, Toggle Group |
+| `transitions` | Dialog, Collapsible, Tabs, Tooltip, Toast: `.fade` and `.collapse` |
+| `dropdown` | Dropdown Menu, Context Menu, Menubar, Navigation Menu, Breadcrumb (collapsed items) |
+| `nav` | Tabs, Navigation Menu, Scrollspy |
+| `navbar` | Navbar |
+| `card` | Card |
+| `accordion` | Accordion |
+| `breadcrumb` | Breadcrumb |
+| `pagination` | Pagination |
+| `badge` | Badge |
+| `alert` | Alert |
+| `progress` | Progress |
+| `list-group` | List Group |
+| `close` | Close Button, Dialog, Sheet |
+| `toasts` | Toast |
+| `modal` | Dialog, Alert Dialog, Command (in a dialog) |
+| `offcanvas` | Drawer, Sheet, Sidebar, Navbar |
+| `tooltip` | Tooltip, Sidebar |
+| `popover` | Popover, Hover Card |
+| `carousel` | Carousel |
+| `spinners` | Spinner, for `.spinner-border` |
+| `placeholders` | Skeleton, for `.placeholder` |
+| `helpers`, `utilities/api` | The helper and utility classes in the examples (`.d-flex`, `.gap-2`, `.visually-hidden`) |
+
+Components that are custom CSS with no Bootstrap base (Chart, Avatar, Item, Empty, Scroll Area, Kbd, Stepper and the like) need only the first group, and `buttons` or `forms` where they contain buttons or inputs. Which JavaScript each component needs is in [Optimize](/docs/v5/customize/optimize/#import-only-the-javascript-you-use).
+
+<BootstrapRef v5={{ "Sass": "customize/sass", "Options": "customize/options", "Color": "customize/color", "Utility API": "utilities/api", "Optimize": "customize/optimize" }} />

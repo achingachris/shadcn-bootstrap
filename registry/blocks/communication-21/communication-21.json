@@ -14,6 +14,14 @@
   "dependencies": [
     "lucide-react"
   ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
   "meta": {
     "iframeHeight": "400px"
   },
@@ -29,6 +37,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/communication/stories/page.module.css"
+    },
+    {
+      "path": "vue/pages/communication/stories/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/communication/stories/index.vue"
+    },
+    {
+      "path": "angular/app/communication/stories/stories-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/communication/stories/stories-page.ts"
     },
     {
       "path": "html/communication-21.html",

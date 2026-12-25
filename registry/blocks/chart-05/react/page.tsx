@@ -49,9 +49,9 @@ export default function Page() {
                 <div className={styles.avg} style={{ bottom: `calc(${(average / max) * 100}% + 1.25rem)` }}>
                   <span className={styles.avgLabel}>Avg {average}</span>
                 </div>
-                <ChartContainer style={vars({ "--bs-chart-aspect-ratio": "auto", "--bs-chart-min-height": "16rem" })}>
+                <ChartContainer style={vars({ "--sb-chart-aspect-ratio": "auto", "--sb-chart-min-height": "16rem" })}>
                   <div className="chart-plot" role="group" aria-label="Tickets closed per weekday with average line">
-                    <div className="chart-bars" style={vars({ "--chart-max": max, "--bs-chart-bar-radius": "4px" })}>
+                    <div className="chart-bars" style={vars({ "--chart-max": max, "--sb-chart-bar-radius": "4px" })}>
                       <div className="chart-grid" />
                       <div className="chart-points" role="list">
                         {data.map((point) => {

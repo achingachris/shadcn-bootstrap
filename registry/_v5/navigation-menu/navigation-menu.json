@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "navigation-menu",
+  "title": "Navigation Menu",
+  "description": "A collection of links for navigating websites.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".navigation-menu",
+      ".nav",
+      ".navigation-menu-list",
+      ".nav-item",
+      ".navigation-menu-item",
+      ".navigation-menu-trigger",
+      ".dropdown-menu",
+      ".navigation-menu-content",
+      ".navigation-menu-link"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "navigation-menu.css",
+      "type": "css"
+    },
+    {
+      "path": "navigation-menu.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/navigation-menu.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/NavigationMenu.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/NavigationMenuContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/NavigationMenuItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/NavigationMenuLink.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/NavigationMenuList.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/NavigationMenuTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/utils.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/navigation-menu.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "dropdown-menu"
+  ],
+  "cssVars": [
+    "--background",
+    "--foreground",
+    "--accent",
+    "--accent-foreground",
+    "--popover-foreground",
+    "--muted-foreground",
+    "--ring",
+    "--radius"
+  ]
+}

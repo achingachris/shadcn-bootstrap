@@ -1,0 +1,133 @@
+---
+// A component's page for Bootstrap 5.3: the counterpart of pages/docs/components/[slug].astro.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import DocsLayout from "../../../../layouts/DocsLayout.astro";
+import CodeBlock from "../../../../components/CodeBlock.astro";
+import Example from "../../../../components/Example.astro";
+import FrameworkTabs from "../../../../components/FrameworkTabs.astro";
+import Terminal from "../../../../components/Terminal.astro";
+import { getExamplesV5, getManifestV5, v5Alternative } from "../../../../lib/bootstrap5";
+import { ROOT, V5_VERSION } from "../../../../lib/build-info";
+import { catalog, componentHref, type CatalogEntry } from "../../../../lib/catalog";
+import { addedFiles, addOutput, type CliFramework } from "../../../../lib/cli-output";
+import { htmlHelper } from "../../../../lib/html-helpers";
+import { v5Frame, v5FrameHeight } from "../../../../lib/v5-frame";
+import { v5Usage } from "../../../../lib/v5-usage";
+import { componentHrefV5 } from "../../../../lib/versions";
+
+export function getStaticPaths() {
+  return catalog.components.map((entry) => ({ params: { slug: entry.name }, props: { entry } }));
+}
+
+interface Props { entry: CatalogEntry }
+const { entry } = Astro.props;
+const { name, title } = entry;
+const manifest = getManifestV5(name);
+const examples = manifest ? getExamplesV5(name) : [];
+const ownCss = manifest?.files.some((f) => f.type === "css");
+const css = ownCss ? readFileSync(join(ROOT, "dist/registry/v5", name, `${name}.css`), "utf8").replace(/^\/\*![\s\S]*?\*\/\s*/, "").trim() : "";
+
+const sources = (fw: "react" | "vue" | "angular") =>
+  (manifest?.files ?? [])
+    .filter((f) => f.type === fw)
+    .map((f, i) => ({
+      code: readFileSync(join(ROOT, "registry", f.shared ? "" : "_v5", name, f.path), "utf8"),
+      lang: f.path.endsWith(".vue") ? "vue" : f.path.endsWith(".tsx") ? "tsx" : "ts",
+      label: addedFiles(name, fw, 5)[i],
+    }));
+
+const projects: { fw: CliFramework; title: string }[] = [
+  { fw: "react", title: "React / Next.js project" },
+  { fw: "vue", title: "Vue project" },
+  { fw: "angular", title: "Angular project" },
+  { fw: "html", title: "Plain HTML project" },
+];
+const command = `npx shadcn-bootstrap add ${name}`;
+const [react, vue, angular, html] = projects.map((p) => ({ title: p.title, command, output: addOutput([name], p.fw, 5), planned: V5_VERSION }));
+const titleOf = (dep: string) => catalog.components.find((c) => c.name === dep)?.title ?? dep;
+const helper = htmlHelper(name);
+
+const headings = manifest
+  ? [
+      { depth: 2, slug: "installation", text: "Installation" },
+      ...(manifest.variants?.length ? [{ depth: 2, slug: "variants", text: "Variants" }] : []),
+      { depth: 2, slug: "examples", text: "Examples" },
+      ...examples.map((e) => ({ depth: 3, slug: e.slug, text: e.title })),
+      ...(manifest.notes?.length ? [{ depth: 2, slug: "notes", text: "Notes" }] : []),
+      { depth: 2, slug: "source", text: "Source" },
+      ...(css ? [{ depth: 2, slug: "css", text: "CSS" }] : []),
+    ]
+  : [];
+---
+<DocsLayout title={title} description={manifest?.description ?? `${title} needs Bootstrap 6.`} eyebrow="Bootstrap 5.3" headings={headings}>
+  {manifest ? (
+    <>
+      <h2 id="installation">Installation</h2>
+      <p>Run <code>npx shadcn-bootstrap init --bootstrap 5</code> once first (<a href="/docs/v5/installation/">setup</a>). <code>add</code> then copies the Bootstrap 5.3 files.</p>
+      <FrameworkTabs label="Project type">
+        <Terminal slot="react" {...react} />
+        <Terminal slot="vue" {...vue} />
+        <Terminal slot="angular" {...angular} />
+        <Terminal slot="html" {...html} />
+      </FrameworkTabs>
+
+      {manifest.variants?.length ? (
+        <>
+          <h2 id="variants">Variants</h2>
+          <p>Each variant is a prop on the component, and plain classes underneath.</p>
+          <div class="docs-table-wrap">
+            <table class="docs-table">
+              <thead><tr><th>Variant</th><th>HTML classes</th></tr></thead>
+              <tbody>{manifest.variants.map((v) => <tr><td><code>{v.name}</code></td><td><code>{v.classes}</code></td></tr>)}</tbody>
+            </table>
+          </div>
+        </>
+      ) : null}
+
+      <h2 id="examples">Examples</h2>
+      {examples.map((ex) => (
+        <>
+          <h3 id={ex.slug}>{ex.title}</h3>
+          <Example code={ex.code} title={ex.title} srcdoc={v5Frame(ex.code)} usage={v5Usage(name, ex)} minHeight={v5FrameHeight(ex.code)} label="HTML" />
+        </>
+      ))}
+
+      {manifest.notes?.length ? (
+        <>
+          <h2 id="notes">Notes</h2>
+          <ul>{manifest.notes.map((note) => <li set:html={note} />)}</ul>
+          {helper && <CodeBlock code={helper} lang="html" label="Plain HTML" />}
+        </>
+      ) : null}
+
+      <h2 id="source">Source</h2>
+      <p>What <code>add</code> writes, for copying by hand.</p>
+      <FrameworkTabs label="Source">
+        <div slot="react">{sources("react").map((s) => <CodeBlock {...s} />)}</div>
+        <div slot="vue">{sources("vue").map((s) => <CodeBlock {...s} />)}</div>
+        <div slot="angular">{sources("angular").map((s) => <CodeBlock {...s} />)}</div>
+        <div slot="html"><p class="docs-tab-note">Plain HTML projects use the classes directly, as the HTML of each example shows.</p></div>
+      </FrameworkTabs>
+
+      {css && (
+        <>
+          <h2 id="css">CSS</h2>
+          <p>Every framework uses this file. Load it after Bootstrap 5.</p>
+          <CodeBlock code={css} lang="css" label={`${name}.css`} />
+        </>
+      )}
+      {manifest.registryDependencies.length > 0 && (
+        <p>Depends on: {manifest.registryDependencies.map((d, i) => <>{i > 0 && ", "}<a href={componentHrefV5(d)}>{titleOf(d)}</a></>)}. <code>add</code> installs dependencies automatically.</p>
+      )}
+    </>
+  ) : (
+    <div class="alert" role="status">
+      <div class="alert-title">Bootstrap 6 only</div>
+      <div class="alert-description">
+        <p>{v5Alternative(name)}</p>
+        <p class="mb-0"><a href={componentHref(entry)}>{title} for Bootstrap 6</a></p>
+      </div>
+    </div>
+  )}
+</DocsLayout>

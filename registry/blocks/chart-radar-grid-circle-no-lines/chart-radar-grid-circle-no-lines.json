@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-radar-grid-circle-no-lines",
+  "type": "registry:block",
+  "title": "Radar chart: grid circle no lines",
+  "description": "Radar Chart - Grid Circle - No lines: Desktop visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "radar/grid-circle-no-lines",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-radar-grid-circle-no-lines.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "vue/ChartRadarGridCircleNoLines.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-radar-grid-circle-no-lines.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
+      "path": "html/chart-radar-grid-circle-no-lines.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-radar-grid-circle-no-lines.html"
+    }
+  ]
+}

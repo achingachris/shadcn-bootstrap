@@ -4,7 +4,9 @@
   "type": "registry:block",
   "title": "Source Citations",
   "description": "Source citations panel with numbered references.",
-  "categories": ["ai"],
+  "categories": [
+    "ai"
+  ],
   "registryDependencies": [
     "avatar",
     "badge",
@@ -15,8 +17,20 @@
     "scroll-area",
     "separator"
   ],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "760px" },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "760px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
@@ -29,6 +43,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/ai/citations/page.module.css"
+    },
+    {
+      "path": "vue/pages/ai/citations/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/ai/citations/index.vue"
+    },
+    {
+      "path": "angular/app/ai/citations/citations-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/ai/citations/citations-page.ts"
     },
     {
       "path": "html/ai-10.html",

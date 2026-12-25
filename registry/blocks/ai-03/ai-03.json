@@ -4,7 +4,9 @@
   "type": "registry:block",
   "title": "Conversation History",
   "description": "Conversation history sidebar grouped by date with search.",
-  "categories": ["ai"],
+  "categories": [
+    "ai"
+  ],
   "registryDependencies": [
     "avatar",
     "badge",
@@ -17,8 +19,20 @@
     "separator",
     "textarea"
   ],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "760px" },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "760px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
@@ -31,6 +45,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/ai/history/page.module.css"
+    },
+    {
+      "path": "vue/pages/ai/history/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/ai/history/index.vue"
+    },
+    {
+      "path": "angular/app/ai/history/history-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/ai/history/history-page.ts"
     },
     {
       "path": "html/ai-03.html",

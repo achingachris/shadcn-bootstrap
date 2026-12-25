@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject } from "vue";
-import { popoverKey } from ".";
+import { popoverKey } from "./utils";
 
 const props = defineProps<{
   side?: "top" | "right" | "bottom" | "left";

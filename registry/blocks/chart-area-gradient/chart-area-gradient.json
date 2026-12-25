@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-area-gradient",
+  "type": "registry:block",
+  "title": "Area chart: gradient",
+  "description": "Area Chart - Gradient: Desktop and mobile visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "area/gradient",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-area-gradient.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "vue/ChartAreaGradient.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-area-gradient.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
+      "path": "html/chart-area-gradient.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-area-gradient.html"
+    }
+  ]
+}

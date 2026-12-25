@@ -1,0 +1,125 @@
+// Input: shadcn's input on Bootstrap 5's .form-control (text, email, file, color…), with its sizes
+// and .form-control-plaintext. Textarea builds on it.
+@use "../mixins" as *;
+
+.form-control {
+  --sb-input-height: 2.25rem;
+  --sb-input-padding-x: 0.75rem;
+  --sb-input-padding-y: 0.25rem;
+
+  min-width: 0;
+  min-height: var(--sb-input-height);
+  padding: var(--sb-input-padding-y) var(--sb-input-padding-x);
+  font-size: 1rem; // at least 16px on phones, where iOS zooms into smaller inputs
+  background-color: var(--bs-btn-input-bg);
+  border-color: var(--input);
+  border-radius: var(--bs-border-radius);
+  box-shadow: $shadow-xs;
+
+  @media (width >= 768px) {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  &::selection {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+  }
+
+  &:focus {
+    background-color: var(--bs-btn-input-bg);
+    border-color: var(--ring);
+    box-shadow: $shadow-xs;
+
+    @include focus-ring;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background-color: var(--bs-btn-input-bg);
+    opacity: 0.5;
+  }
+
+  // Bootstrap also draws an icon in its own red or green; shadcn only colors the border and ring.
+  &.is-valid,
+  .was-validated &:valid {
+    padding-inline-end: var(--sb-input-padding-x);
+    background-image: none;
+
+    &:focus {
+      outline-color: var(--bs-success-focus-ring);
+      box-shadow: $shadow-xs;
+    }
+  }
+
+  @include invalid {
+    padding-inline-end: var(--sb-input-padding-x);
+    background-image: none;
+    border-color: var(--destructive);
+
+    &:focus {
+      outline-color: var(--bs-danger-focus-ring);
+      box-shadow: $shadow-xs;
+    }
+  }
+
+  &[type="file"] {
+    padding-block: 0;
+    line-height: calc(var(--sb-input-height) - 2 * var(--bs-border-width));
+  }
+
+  &::file-selector-button {
+    height: 1.75rem;
+    padding: 0;
+    margin: 0;
+    margin-inline-end: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+    background-color: transparent;
+    border: 0;
+  }
+
+  &:hover:not(:disabled, [readonly])::file-selector-button {
+    background-color: transparent;
+  }
+}
+
+.form-control-sm {
+  --sb-input-height: 2rem;
+  --sb-input-padding-x: 0.5rem;
+}
+
+.form-control-lg {
+  --sb-input-height: 2.5rem;
+  --sb-input-padding-x: 1rem;
+  --sb-input-padding-y: 0.5rem;
+}
+
+.form-control-color {
+  width: 3rem;
+  height: var(--sb-input-height);
+  padding: 0.25rem;
+
+  &::-webkit-color-swatch {
+    border-radius: var(--bs-radius-3);
+  }
+
+  &::-moz-color-swatch {
+    border-radius: var(--bs-radius-3);
+  }
+}
+
+.form-control-plaintext {
+  padding-block: calc(0.5rem - var(--bs-border-width));
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+
+  &.form-control-sm {
+    padding-block: calc(0.375rem - var(--bs-border-width));
+  }
+
+  &.form-control-lg {
+    padding-block: calc(0.625rem - var(--bs-border-width));
+  }
+}

@@ -4,16 +4,45 @@
   "type": "registry:block",
   "title": "Callout boxes",
   "description": "Callout boxes for note, tip, warning, and danger.",
-  "categories": ["content"],
-  "registryDependencies": ["alert", "typography"],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "640px" },
+  "categories": [
+    "content"
+  ],
+  "registryDependencies": [
+    "alert",
+    "typography"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "640px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/content/callouts/page.tsx"
+    },
+    {
+      "path": "vue/pages/content/callouts/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/content/callouts/index.vue"
+    },
+    {
+      "path": "angular/app/content/callouts/callouts-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/content/callouts/callouts-page.ts"
     },
     {
       "path": "html/content-03.html",

@@ -1,14 +1,14 @@
 // list: the registry's components and blocks, marking what's installed.
-import { FRAMEWORKS, hasConfig, readConfig } from "../project.js";
+import { FRAMEWORKS, bootstrapMajor, hasConfig, readConfig } from "../project.js";
 import { openRegistry, registryUrl } from "../registry.js";
 import { bold, dim, green, info } from "../util.js";
 
 export async function list(cwd, flags) {
   const config = hasConfig(cwd) ? readConfig(cwd) : null;
-  const registry = await openRegistry(flags.registry ?? config?.registry ?? registryUrl());
+  const registry = await openRegistry(flags.registry ?? config?.registry ?? registryUrl(), bootstrapMajor(config));
   const installed = config?.installed ?? {};
   const source = config ? FRAMEWORKS[config.framework].source : null;
-  const width = Math.max(...[...registry.index.components, ...(registry.index.blocks ?? [])].map((c) => c.name.length)) + 2;
+  const width = Math.max(...[...registry.index.components, ...(registry.index.blocks ?? [])].map((c) => c.name.length), ...Object.keys(registry.index.unsupported ?? {}).map((n) => n.length)) + 2;
 
   const row = (c, available) => {
     const mine = installed[c.name];
@@ -17,8 +17,14 @@ export async function list(cwd, flags) {
     info(`  ${mark} ${c.name.padEnd(width)}${note}`.trimEnd());
   };
 
-  info(bold(`Components (shadcn-bootstrap ${registry.version})`));
+  info(bold(`Components${registry.major === 5 ? " for Bootstrap 5" : ""} (shadcn-bootstrap ${registry.version})`));
   for (const c of registry.index.components) row(c, true);
+  if (registry.major === 5) {
+    info();
+    info(bold("Bootstrap 6 only"));
+    for (const [name, hint] of Object.entries(registry.index.unsupported ?? {})) info(`    ${name.padEnd(width)}${dim(hint)}`);
+    info(dim("    Every block needs Bootstrap 6 too."));
+  }
   if (registry.index.blocks?.length) {
     info();
     info(bold("Blocks"));

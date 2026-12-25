@@ -83,7 +83,7 @@ Import Bootstrap's CSS first, then shadcn-bootstrap, once at the app root. Boots
 
 Then copy the components you use from the package: they are under `node_modules/shadcn-bootstrap/dist/registry/<name>/` (`react/`, `vue/`, `angular/` and the CSS), with `cn()` in `dist/registry/lib/utils.ts`. The [docs](https://shadcn-bootstrap.pages.dev/docs/) have a full guide per framework, and every example has React, Vue, Angular and HTML tabs.
 
-**UI Blocks** are whole pages and page sections built from the components, modeled on shadcn/ui's blocks: more than 400 of them, from navbars, login pages and sidebar layouts to dashboards, marketing sections, settings, ecommerce and AI chat screens. They come to React and Next.js first. The package has them under `dist/registry/blocks/<name>/`: the dashboard, login, signup and sidebar blocks since 0.0.5, the rest since 0.0.6. The Footer, a page section for every framework, is listed with them. Browse them on [/docs/blocks/](https://shadcn-bootstrap.pages.dev/docs/blocks/). Each block also has a plain HTML page that links everything it needs from the CDN: in the HTML tab of its code panel on the docs (with a download), and in the package under `dist/registry/blocks/<name>/html/` since 0.0.7. Vue and Angular versions follow.
+**UI Blocks** are whole pages and page sections built from the components, modeled on shadcn/ui's blocks: more than 500 of them, from navbars, login pages and sidebar layouts to dashboards, marketing sections, settings, ecommerce and AI chat screens. The package has them under `dist/registry/blocks/<name>/`: the dashboard, login, signup and sidebar blocks since 0.0.5, the rest since 0.0.6, and a block for each chart from 0.0.9. The Footer, a page section for every framework, is listed with them. Browse them on [/docs/blocks/](https://shadcn-bootstrap.pages.dev/docs/blocks/). Each block also has a plain HTML page that links everything it needs from the CDN: in the HTML tab of its code panel on the docs (with a download), and in the package under `dist/registry/blocks/<name>/html/` since 0.0.7. Every block has Vue and Angular versions too, under `dist/registry/blocks/<name>/vue/` and `angular/` from 0.0.9 (`npx shadcn-bootstrap add login-01` in a Vue, Nuxt or Angular project).
 
 **Everything else in Bootstrap 6** comes along, presented the shadcn/ui way. Bootstrap components that shadcn/ui doesn't have (Chip, Close Button, List Group, Floating Label, Password Strength, Stepper, Navbar, Nav Overflow, Scrollspy, Image) are built like the others, in shadcn's style, for every framework, and are in the package since 0.0.5 (Image since 0.0.6). The docs also cover Bootstrap's layout grid, utilities and helpers under shadcn's tokens, each with its Tailwind equivalent, and [/docs/bootstrap/](https://shadcn-bootstrap.pages.dev/docs/bootstrap/) maps every page of Bootstrap's docs to where it's covered.
 
@@ -96,6 +96,17 @@ Then copy the components you use from the package: they are under `node_modules/
 ```
 
 Load Bootstrap first, then shadcn-bootstrap. Bootstrap 6's JS is ESM-only, so its script needs `type="module"`.
+
+## Bootstrap 5.3
+
+From 0.0.9 the same components, tokens and CLI also work on stock Bootstrap 5.3:
+
+```bash
+npx shadcn-bootstrap init --bootstrap 5
+npx shadcn-bootstrap add button card
+```
+
+`add`, `diff` and `list` follow the version `init` set up. To import the bundle instead, use `shadcn-bootstrap/v5` after Bootstrap's CSS, or `dist/css/v5/shadcn-bootstrap.min.css` from the CDN. A few components that rely on Bootstrap 6's JavaScript (Select, Combobox, Calendar and others) and the UI Blocks need Bootstrap 6. The [Bootstrap 5.3 guide](https://shadcn-bootstrap.pages.dev/docs/v5/) lists what's supported and how to move to Bootstrap 6 later.
 
 ## Theming
 

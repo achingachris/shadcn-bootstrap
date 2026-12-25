@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from "vue";
-import { alertDialogKey } from ".";
+import { alertDialogKey } from "./utils";
 
 // data-bs-backdrop="static": a click outside doesn't close it. Escape, Cancel and Action do.
 const props = withDefaults(defineProps<{ size?: "default" | "sm" }>(), { size: "default" });

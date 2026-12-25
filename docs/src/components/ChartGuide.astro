@@ -3,11 +3,15 @@
 // values, its modifiers and tokens, and its controls. The small example at the top is the
 // type's section of registry/chart/chart.example.html (slug <type>-chart).
 import Example from "./Example.astro";
+import V5Example from "./V5Example.astro";
 import { getExamples } from "../lib/catalog";
+import { toV5 } from "../lib/v5-usage";
+import { isV5Page } from "../lib/versions";
 
 interface Props { type: string }
 const { type } = Astro.props;
 
+const v5 = isV5Page(Astro.url.pathname);
 const own = getExamples("chart");
 const minimal = own.find((e) => e.slug === (type === "tooltip" ? "tooltip" : `${type}-chart`));
 const name = type === "tooltip" ? "Tooltip" : `${type[0].toUpperCase()}${type.slice(1)} chart`;
@@ -75,10 +79,10 @@ const sectors = ["pie", "radial"].includes(type);
     </p>
   )}
 
-  {minimal && <Example code={minimal.code} title={name} frameworks />}
+  {minimal && (v5 ? <V5Example code={toV5(minimal.code)!} v6={minimal.code} title={name} /> : <Example code={minimal.code} title={name} frameworks />)}
 
   <p>
-    The charts use the <a href="/docs/components/chart/">Chart</a> component's CSS and nothing else. In React,
+    The charts use the <a href={v5 ? "/docs/v5/components/chart/" : "/docs/components/chart/"}>Chart</a> component's CSS and nothing else. In React,
     Vue or Angular, render the markup from your data: one element per {type === "radar" ? "axis" : sectors ? "sector" : "point"},
     with its values in the <code>style</code> attribute. In plain HTML, a server template or a build script does the same.
   </p>
@@ -147,12 +151,12 @@ const sectors = ["pie", "radial"].includes(type);
         <table class="docs-table">
           <thead><tr><th>Token</th><th>Default</th><th>What it is</th></tr></thead>
           <tbody>
-            <tr><td><code>--bs-chart-bar-radius</code></td><td>0.5rem</td><td>Corner radius of the bars.</td></tr>
-            <tr><td><code>--bs-chart-bar-gap</code></td><td>4px</td><td>Space between the bars of one point.</td></tr>
-            <tr><td><code>--bs-chart-bar-category-gap</code></td><td>0.1</td><td>Space on both sides of a point's bars, as a share of the band.</td></tr>
-            <tr><td><code>--bs-chart-axis-width</code></td><td>2.5rem</td><td>Room for the row labels of a horizontal chart.</td></tr>
-            <tr><td><code>--bs-chart-label-offset</code></td><td>0.75rem</td><td>Space between a bar and its label.</td></tr>
-            <tr><td><code>--bs-chart-grid-lines</code></td><td>4</td><td>Gaps between the grid lines.</td></tr>
+            <tr><td><code>--sb-chart-bar-radius</code></td><td>0.5rem</td><td>Corner radius of the bars.</td></tr>
+            <tr><td><code>--sb-chart-bar-gap</code></td><td>4px</td><td>Space between the bars of one point.</td></tr>
+            <tr><td><code>--sb-chart-bar-category-gap</code></td><td>0.1</td><td>Space on both sides of a point's bars, as a share of the band.</td></tr>
+            <tr><td><code>--sb-chart-axis-width</code></td><td>2.5rem</td><td>Room for the row labels of a horizontal chart.</td></tr>
+            <tr><td><code>--sb-chart-label-offset</code></td><td>0.75rem</td><td>Space between a bar and its label.</td></tr>
+            <tr><td><code>--sb-chart-grid-lines</code></td><td>4</td><td>Gaps between the grid lines.</td></tr>
           </tbody>
         </table>
       </div>
@@ -243,11 +247,11 @@ const sectors = ["pie", "radial"].includes(type);
         <table class="docs-table">
           <thead><tr><th>Token</th><th>Default</th><th>What it is</th></tr></thead>
           <tbody>
-            <tr><td><code>--bs-chart-polar-size</code></td><td>15.625rem</td><td>The chart's largest width. It is square.</td></tr>
-            <tr><td><code>--bs-chart-sector-gap</code></td><td>{type === "pie" ? "1px" : "0px"}</td><td>Space between neighboring sectors.</td></tr>
-            <tr><td><code>--bs-chart-active-offset</code></td><td>0.08</td><td>How far an active sector moves out.</td></tr>
-            <tr><td><code>--bs-chart-active-ring</code></td><td>0</td><td>Width of the ring drawn around an active sector.</td></tr>
-            <tr><td><code>--bs-chart-center-offset</code></td><td>0</td><td>Moves the center text up or down.</td></tr>
+            <tr><td><code>--sb-chart-polar-size</code></td><td>15.625rem</td><td>The chart's largest width. It is square.</td></tr>
+            <tr><td><code>--sb-chart-sector-gap</code></td><td>{type === "pie" ? "1px" : "0px"}</td><td>Space between neighboring sectors.</td></tr>
+            <tr><td><code>--sb-chart-active-offset</code></td><td>0.08</td><td>How far an active sector moves out.</td></tr>
+            <tr><td><code>--sb-chart-active-ring</code></td><td>0</td><td>Width of the ring drawn around an active sector.</td></tr>
+            <tr><td><code>--sb-chart-center-offset</code></td><td>0</td><td>Moves the center text up or down.</td></tr>
           </tbody>
         </table>
       </div>
@@ -299,11 +303,11 @@ const sectors = ["pie", "radial"].includes(type);
         <table class="docs-table">
           <thead><tr><th>Token</th><th>Default</th><th>What it is</th></tr></thead>
           <tbody>
-            <tr><td><code>--bs-chart-grid-lines</code></td><td>4</td><td>Number of rings, up to 5.</td></tr>
-            <tr><td><code>--bs-chart-grid-size</code></td><td>1</td><td>The grid's size as a share of the outer ring.</td></tr>
-            <tr><td><code>--bs-chart-fill-opacity</code></td><td>0.6</td><td>Opacity of a series. Set it on one series to change only that one.</td></tr>
-            <tr><td><code>--bs-chart-stroke-width</code></td><td>2px</td><td>Width of the outlines of <code>.chart-radar-lines</code>.</td></tr>
-            <tr><td><code>--bs-chart-dot-size</code></td><td>8px</td><td>Size of the dots.</td></tr>
+            <tr><td><code>--sb-chart-grid-lines</code></td><td>4</td><td>Number of rings, up to 5.</td></tr>
+            <tr><td><code>--sb-chart-grid-size</code></td><td>1</td><td>The grid's size as a share of the outer ring.</td></tr>
+            <tr><td><code>--sb-chart-fill-opacity</code></td><td>0.6</td><td>Opacity of a series. Set it on one series to change only that one.</td></tr>
+            <tr><td><code>--sb-chart-stroke-width</code></td><td>2px</td><td>Width of the outlines of <code>.chart-radar-lines</code>.</td></tr>
+            <tr><td><code>--sb-chart-dot-size</code></td><td>8px</td><td>Size of the dots.</td></tr>
           </tbody>
         </table>
       </div>

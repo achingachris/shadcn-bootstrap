@@ -4,16 +4,46 @@
   "type": "registry:block",
   "title": "Period Area Chart",
   "description": "An area chart comparing this period with the last.",
-  "categories": ["charts"],
-  "registryDependencies": ["card", "chart", "grid"],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "640px" },
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart",
+    "grid"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "640px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
       "type": "page",
       "framework": "react",
       "target": "app/charts/chart-02/page.tsx"
+    },
+    {
+      "path": "vue/pages/charts/chart-02/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/charts/chart-02/index.vue"
+    },
+    {
+      "path": "angular/app/charts/chart-02/chart-02-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/charts/chart-02/chart-02-page.ts"
     },
     {
       "path": "html/chart-02.html",

@@ -6,19 +6,14 @@ description: Set up a React, Next.js, Vue, Angular or plain HTML project and cop
 import Terminal from "../../components/Terminal.astro";
 import CodeBlock from "../../components/CodeBlock.astro";
 import FrameworkTabs from "../../components/FrameworkTabs.astro";
-import { next, react, vue, angular } from "../../lib/framework-snippets";
-import { bootstrap, CLI_VERSION, CLI_RELEASED } from "../../lib/build-info";
-import { addOutput, listOutput } from "../../lib/cli-output";
+import { next, react, vue, angular, htmlInit } from "../../lib/framework-snippets";
+import { bootstrap, CLI_VERSION, CLI_RELEASED, V5_RELEASED, V5_VERSION } from "../../lib/build-info";
+import { stopOutput, switchTo5Output } from "../../lib/bootstrap5";
+import { addBlockOutput, addOutput, listOutput } from "../../lib/cli-output";
+import { blocks } from "../../lib/blocks";
 
-export const snippet1 = `✔ Detected: Plain HTML
-? Base color: zinc
-✔ Created css/tokens.css
-✔ Created css/bridge.css
-✔ Created css/components/index.css
-✔ Wrote components.json
-✔ Updated index.html
+export const login01 = blocks.find((b) => b.name === "login-01").manifest;
 
-Next: npx shadcn-bootstrap add button card`;
 export const snippet2 = `{
   "$schema": "https://cdn.jsdelivr.net/npm/shadcn-bootstrap@${CLI_VERSION}/dist/registry/schema.json#/$defs/config",
   "registry": "https://cdn.jsdelivr.net/npm/shadcn-bootstrap@${CLI_VERSION}/dist/registry",
@@ -97,7 +92,7 @@ Every edit checks first, so running `init` again changes nothing that's already 
 | `angular.json` or `@angular/core` | Angular | `src/app/ui/*.ts` | `src/styles/` | `styles` in `angular.json`, and `afterNextRender(() => import("bootstrap"))` in the root component |
 | none of these | Plain HTML | none (classes only) | `css/` | `index.html`: the `<link>` tags (Bootstrap's with SRI) and Bootstrap's `<script type="module">` |
 
-Detection checks `package.json` and config files in this order: Next.js, Nuxt, Angular, React, Vue, then plain HTML. With Next.js's Pages Router (no `app/layout`), `init` adds the CSS imports to `pages/_app.tsx` and loads Bootstrap's JavaScript there, guarded by `typeof window`. If your `package.json` already lists another Bootstrap (such as 5.x), `init` says so and installs the version shadcn-bootstrap needs.
+Detection checks `package.json` and config files in this order: Next.js, Nuxt, Angular, React, Vue, then plain HTML. With Next.js's Pages Router (no `app/layout`), `init` adds the CSS imports to `pages/_app.tsx` and loads Bootstrap's JavaScript there, guarded by `typeof window`. If your `package.json` lists another version of Bootstrap, `init` says so and installs the one shadcn-bootstrap needs. If that version is Bootstrap 5, it [asks which one you want](#bootstrap-53) first.
 
 In Next.js the paths follow your `@/*` alias, so a `src/` project gets `src/components/ui/` and `src/styles/`. Nuxt 4 puts everything under `app/`. Without an `@/*` alias (a fresh Vite React project), the files the CLI copies import each other through relative paths instead.
 
@@ -108,7 +103,7 @@ In Next.js the paths follow your `@/*` alias, so a `src/` project gets `src/comp
   </Fragment>
   <Terminal slot="vue" title="Vue project" command="npx shadcn-bootstrap init" output={vue.init} planned />
   <Terminal slot="angular" title="Angular project" command="npx shadcn-bootstrap init" output={angular.init} planned />
-  <Terminal slot="html" title="Plain HTML project" command="npx shadcn-bootstrap init" output={snippet1} planned />
+  <Terminal slot="html" title="Plain HTML project" command="npx shadcn-bootstrap init" output={htmlInit} planned />
 </FrameworkTabs>
 
 `init` writes this config (Next.js project shown, after `add button`). `files` and `installed` hold a hash of every file as the CLI wrote it, which is how it tells your edits from upstream changes:
@@ -119,13 +114,36 @@ In Next.js the paths follow your `@/*` alias, so a `src/` project gets `src/comp
   code={snippet2}
 />
 
+### Bootstrap 5.3
+
+{!V5_RELEASED && <blockquote><p><code>--bootstrap</code> ships in shadcn-bootstrap <strong>{V5_VERSION}</strong>.</p></blockquote>}
+
+`init` sets up Bootstrap 6. `init --bootstrap 5` sets up Bootstrap 5.3 instead, writes that version to `bootstrap` in `components.json`, and `add`, `diff` and `list` follow it. The [Bootstrap 5.3 docs](/docs/v5/) cover what you get.
+
+In a project that already uses Bootstrap 5, `init` without the flag stops rather than guess. It looks in `package.json` and, in plain HTML, at the Bootstrap links in `index.html`:
+
+<Terminal command="npx shadcn-bootstrap init" output={stopOutput} planned={V5_VERSION} title="Next.js project" />
+
+To switch a project that's already set up, in either direction, add `--overwrite`. `init` replaces the files it copied (`tokens.css`, `bridge.css`, `lib/utils.ts`, your edits included), moves Bootstrap to the other version and prints the `add` command that copies your components again. Files of components and blocks the other version doesn't have stay where they are, for you to replace and delete, along with their `@import` in `components/index.css`:
+
+<Terminal command="npx shadcn-bootstrap init --bootstrap 5 --overwrite" output={switchTo5Output} planned={V5_VERSION} title="Plain HTML project" />
+
+If `components.json` pins a release from before {V5_VERSION}, its registry has nothing for Bootstrap 5. `init` says so and prints the `--registry` URL to pass.
+
 ## add
 
 Copies components and blocks, and everything they depend on. For each component it writes its CSS to `<styles>/components/` and adds an `@import` for it to `components/index.css`, the file `init` already connected, so there's nothing to import by hand. Framework projects also get the component source (`components/ui/checkbox.tsx` in Next.js, `src/components/ui/checkbox.tsx` in React with Vite, `src/components/ui/checkbox/Checkbox.vue`, `src/app/ui/checkbox.ts`).
 
 <Terminal command="npx shadcn-bootstrap add checkbox" output={addOutput(["checkbox"], "react")} planned title="Next.js project" />
 
-Blocks work the same way. `add login-01` copies the components the block uses, writes its page to `app/login/page.tsx` and its parts to `components/`, then installs any npm packages it imports (`sidebar-07`, for one, needs `lucide-react`). Blocks that share a file (`app/dashboard/page.tsx`, `components/app-sidebar.tsx`) don't overwrite each other: `add` stops and names the block the file belongs to, and `--overwrite` hands it over. In a plain HTML project it writes the block's page, `login.html`, which links everything from the CDN. Blocks ship for React and plain HTML so far; in a Vue or Angular project `add` says so before it copies anything.
+Blocks work the same way. `add login-01` copies the components the block uses, writes its page to `app/login/page.tsx` and its parts to `components/`, then installs any npm packages it imports (`sidebar-07`, for one, needs `lucide-react`). Blocks that share a file (`app/dashboard/page.tsx`, `components/app-sidebar.tsx`) don't overwrite each other: `add` stops and names the block the file belongs to, and `--overwrite` hands it over (a block left with no files is no longer listed as installed). In a Vue project it writes the page to `src/pages/login/index.vue` (`app/pages/` in Nuxt 4 and `pages/` in Nuxt 3, which route it for you) and its parts to `src/components/`, and installs `@lucide/vue` for the blocks with icons. In an Angular project the page is a standalone component, `src/app/login/login-page.ts`, its parts go to `src/app/components/`, and the blocks with icons install `@lucide/angular`; add the page to your routes. In a plain HTML project it writes the block's page, `login.html`, which links everything from the CDN. Every block ships for React, Vue, Angular and plain HTML; [the npm packages blocks install](/docs/blocks/#packages) are listed on the UI Blocks page.
+
+<FrameworkTabs label="add login-01">
+  <Terminal slot="react" title="Next.js project" command="npx shadcn-bootstrap add login-01" output={addBlockOutput(login01, "react")} planned />
+  <Terminal slot="vue" title="Vue project" command="npx shadcn-bootstrap add login-01" output={addBlockOutput(login01, "vue")} planned />
+  <Terminal slot="angular" title="Angular project" command="npx shadcn-bootstrap add login-01" output={addBlockOutput(login01, "angular")} planned />
+  <Terminal slot="html" title="Plain HTML project" command="npx shadcn-bootstrap add login-01" output={addBlockOutput(login01, "html")} planned />
+</FrameworkTabs>
 
 A component you name is never overwritten once you've edited it:
 
@@ -169,12 +187,13 @@ Lists the components and blocks and marks the ones you've installed.
 | --- | --- | --- |
 | `-y`, `--yes` | `init` | Takes the defaults (zinc) and asks nothing. Also the default when there's no terminal to ask in |
 | `--base <color>` | `init` | Base color: `zinc`, `slate`, `gray`, `neutral` or `stone` |
+| `--bootstrap <5\|6>` | `init` | Bootstrap version: `6` (default) or `5` for [Bootstrap 5.3](#bootstrap-53) |
 | `--framework <name>` | `init` | Skips detection: `next`, `react`, `vue`, `nuxt`, `angular` or `html` |
-| `--overwrite` | `init`, `add` | Replaces files even if you've changed them |
+| `--overwrite` | `init`, `add` | Replaces files even if you've changed them. With `init --bootstrap`, switches a project to the other version |
 | `--no-install` | `init`, `add` | Prints the install command instead of running it |
 | `--registry <url>` | all | Reads another registry for this run |
 | `--cwd <dir>` | all | Runs in another folder |
 
 ## Custom registries
 
-Point `registry` in `components.json` at your own URL (the folder that holds `registry.json`), or pass `--registry` for one run. Unlike shadcn/ui's namespaced registries, it replaces the default one rather than adding to it, so it needs everything `init` and `add` read: `bootstrap`, `styles`, `lib`, and every component and block. The CLI refuses any file path or block target in it that is absolute or climbs out with `..`. The format is the JSON Schema at `dist/registry/schema.json`, which also describes `components.json` (`$defs/config`).
+Point `registry` in `components.json` at your own URL (the folder that holds `registry.json`), or pass `--registry` for one run. Unlike shadcn/ui's namespaced registries, it replaces the default one rather than adding to it, so it needs everything `init` and `add` read: `bootstrap`, `styles`, `lib`, and every component and block. The components for Bootstrap 5.3 are a second registry of the same shape in its `v5/` folder, which you only need for `--bootstrap 5` projects. The CLI refuses any file path or block target in it that is absolute or climbs out with `..`. The format is the JSON Schema at `dist/registry/schema.json`, which also describes `components.json` (`$defs/config`).

@@ -37,7 +37,8 @@ export class SbItemSeparator {}
 
 /**
  * <sb-item variant="outline" size="sm">, or <a sbItem href="…"> for a link item.
- * Inside <sb-item-group> (role="list") <sb-item> gets role="listitem"; a link item keeps its link role.
+ * Inside <sb-item-group> (role="list") <sb-item> gets role="listitem"; a link item keeps its link role,
+ * so wrap it in <div role="listitem" class="d-contents">, and the list holds only listitems.
  */
 @Component({
   selector: "sb-item, a[sbItem]",

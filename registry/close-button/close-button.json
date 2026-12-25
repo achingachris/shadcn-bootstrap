@@ -32,6 +32,10 @@
       "type": "vue"
     },
     {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
       "path": "angular/close-button.ts",
       "type": "angular"
     }

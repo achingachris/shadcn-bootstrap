@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-radar-grid-circle-fill",
+  "type": "registry:block",
+  "title": "Radar chart: grid circle filled",
+  "description": "Radar Chart - Grid Circle Filled: Desktop visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "radar/grid-circle-filled",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-radar-grid-circle-fill.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "vue/ChartRadarGridCircleFill.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-radar-grid-circle-fill.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
+      "path": "html/chart-radar-grid-circle-fill.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-radar-grid-circle-fill.html"
+    }
+  ]
+}

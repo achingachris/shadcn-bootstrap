@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-radar-radius",
+  "type": "registry:block",
+  "title": "Radar chart: radius axis",
+  "description": "Radar Chart - Radius Axis: Desktop and mobile visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "radar/radius-axis",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-radar-radius.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "vue/ChartRadarRadius.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-radar-radius.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
+      "path": "html/chart-radar-radius.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-radar-radius.html"
+    }
+  ]
+}

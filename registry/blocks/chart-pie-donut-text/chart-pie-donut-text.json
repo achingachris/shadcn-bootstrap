@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-pie-donut-text",
+  "type": "registry:block",
+  "title": "Pie chart: donut with text",
+  "description": "Pie Chart - Donut with Text: Visitors by browser.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "pie/donut-with-text",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-pie-donut-text.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "vue/ChartPieDonutText.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-pie-donut-text.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
+      "path": "html/chart-pie-donut-text.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-pie-donut-text.html"
+    }
+  ]
+}

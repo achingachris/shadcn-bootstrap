@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "popover",
+  "title": "Popover",
+  "description": "Displays rich content in a floating panel, triggered by a button.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".popover",
+      ".popover-header",
+      ".popover-title",
+      ".popover-description",
+      ".popover-body"
+    ],
+    "js": false
+  },
+  "files": [
+    {
+      "path": "popover.css",
+      "type": "css"
+    },
+    {
+      "path": "popover.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/popover.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/Popover.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/PopoverContent.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/PopoverDescription.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/PopoverHeader.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/PopoverTitle.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/PopoverTrigger.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/utils.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/popover.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--popover",
+    "--popover-foreground",
+    "--muted-foreground",
+    "--border",
+    "--radius"
+  ]
+}

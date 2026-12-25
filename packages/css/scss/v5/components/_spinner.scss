@@ -1,0 +1,19 @@
+// Spinner: shadcn's spinning lucide loader-circle icon. Bootstrap 5 has no .spinner-rotate, so it is
+// defined here on Bootstrap's own keyframes. .spinner-border gets the icon's line width.
+@use "../../components/spinner";
+
+.spinner-rotate {
+  animation: spinner-border 1s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 2s;
+  }
+}
+
+.spinner-border {
+  --bs-spinner-border-width: 0.1875em;
+}
+
+.spinner-border-sm {
+  --bs-spinner-border-width: 0.125em;
+}

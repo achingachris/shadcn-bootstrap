@@ -87,8 +87,8 @@ const COMPONENTS: Record<string, ComponentInfo> = {
   Switch: { module: "switch", angular: { element: "sb-switch" }, angularImport: "SbSwitch" },
   Textarea: { module: "textarea", angular: { directive: "sbTextarea" }, angularImport: "SbTextarea" },
   NativeSelect: { module: "native-select", angular: { directive: "sbNativeSelect" }, angularImport: "SbNativeSelect" },
-  NativeSelectOption: { module: "native-select", angular: { plain: true }, angularImport: "" },
-  NativeSelectOptGroup: { module: "native-select", angular: { plain: true }, angularImport: "" },
+  NativeSelectOption: { module: "native-select", angular: { directive: "sbNativeSelectOption" }, angularImport: "SbNativeSelectOption" },
+  NativeSelectOptGroup: { module: "native-select", angular: { directive: "sbNativeSelectOptGroup" }, angularImport: "SbNativeSelectOptGroup" },
   RadioGroup: { module: "radio-group", angular: { directive: "sbRadioGroup" }, angularImport: "SbRadioGroup" },
   RadioGroupItem: { module: "radio-group", angular: { directive: "sbRadioGroupItem" }, angularImport: "SbRadioGroupItem" },
   Slider: { module: "slider", angular: { element: "sb-slider" }, angularImport: "SbSlider" },
@@ -104,6 +104,10 @@ const COMPONENTS: Record<string, ComponentInfo> = {
   FieldError: { module: "field", angular: { element: "sb-field-error" }, angularImport: "SbFieldError" },
   InputGroup: { module: "input-group", angular: { element: "sb-input-group" }, angularImport: "SbInputGroup" },
   InputGroupAddon: { module: "input-group", angular: { element: "sb-input-group-addon" }, angularImport: "SbInputGroupAddon" },
+  InputGroupButton: { module: "input-group", angular: { directive: "sbInputGroupButton" }, angularImport: "SbInputGroupButton" },
+  InputGroupText: { module: "input-group", angular: { directive: "sbInputGroupText" }, angularImport: "SbInputGroupText" },
+  InputGroupInput: { module: "input-group", angular: { directive: "sbInputGroupInput" }, angularImport: "SbInputGroupInput" },
+  InputGroupTextarea: { module: "input-group", angular: { directive: "sbInputGroupTextarea" }, angularImport: "SbInputGroupTextarea" },
   Toggle: { module: "toggle", angular: { directive: "sbToggle" }, angularImport: "SbToggle" },
   ToggleGroup: { module: "toggle-group", angular: { element: "sb-toggle-group" }, angularImport: "SbToggleGroup" },
   ToggleGroupItem: { module: "toggle-group", angular: { directive: "sbToggleGroupItem" }, angularImport: "SbToggleGroupItem" },
@@ -200,7 +204,7 @@ const RULES: Rule[] = [
   // Avatar
   { comp: "Avatar", module: "avatar", cls: "avatar", angular: el_("sb-avatar"), props: { "avatar-sm": ["size", "sm"], "avatar-lg": ["size", "lg"] } },
   { comp: "AvatarImage", module: "avatar", cls: "avatar-img", tag: "img", angular: dir_("sbAvatarImage") },
-  { comp: "AvatarFallback", module: "avatar", cls: "avatar-fallback", angular: el_("sb-avatar-fallback") },
+  { comp: "AvatarFallback", module: "avatar", cls: "avatar-fallback", angular: el_("sb-avatar-fallback"), drop: ["aria-hidden"] },
   { comp: "AvatarBadge", module: "avatar", cls: "avatar-status", angular: el_("sb-avatar-badge") },
   { comp: "AvatarGroup", module: "avatar", cls: "avatar-stack", angular: el_("sb-avatar-group") },
   { comp: "AvatarGroupCount", module: "avatar", cls: "avatar-group-count", angular: el_("sb-avatar-group-count") },
@@ -782,7 +786,7 @@ function map(el: El, parent: El | null = null): Mapped | null {
     });
   }
   // Chip: a <span>, a link (asChild / as="a"), an action <button> (asChild / as="button"), or a
-  // selectable <button aria-pressed> (defaultPressed; Angular [pressed]).
+  // selectable <button aria-pressed> (defaultPressed; Angular has [defaultPressed] too, where Toggle takes [pressed]).
   if ((el.tag === "span" || el.tag === "a" || el.tag === "button") && has("chip")) {
     reg("Chip", "chip", dir_("sbChip"));
     const pressed = attr(el, "aria-pressed");
@@ -793,7 +797,6 @@ function map(el: El, parent: El | null = null): Mapped | null {
       bools: selectable && pressed === "true" ? ["defaultPressed"] : [],
       exprProps: selectable && pressed === "false" ? [["defaultPressed", "false"]] : [],
       asChild: el.tag === "a" || (el.tag === "button" && !selectable),
-      ng: { exprProps: selectable && pressed === "false" ? [["pressed", "false"]] : [] },
     });
   }
   // aria-label="Remove" is ChipRemove's default; the X is built in.
@@ -904,11 +907,30 @@ function map(el: El, parent: El | null = null): Mapped | null {
   // Input Group
   if (has("input-group")) return base("InputGroup", ["input-group"], { attrs: without(el.attrs, "role") });
   if (has("input-group-text")) {
-    const align = has("input-group-text-block-start") ? "block-start" : has("input-group-text-block-end") ? "block-end" : null;
+    // An addon's align places it whatever its DOM order, so one after the input is inline-end.
+    const afterControl = parent ? childEls(parent).slice(0, childEls(parent).indexOf(el)).some((c) => classesOf(c).includes("form-control")) : false;
+    const align = attr(el, "data-align")
+      ?? (has("input-group-text-block-start") ? "block-start" : has("input-group-text-block-end") ? "block-end" : afterControl ? "inline-end" : null);
     return base("InputGroupAddon", ["input-group-text", "input-group-text-block-start", "input-group-text-block-end"], {
-      props: align ? [["align", align]] : [],
+      props: align && align !== "inline-start" ? [["align", align]] : [],
+      attrs: without(el.attrs, "data-align"),
     });
   }
+  if (el.tag === "button" && has("btn") && parentHas("input-group-text")) {
+    const variant = has("btn-outline") ? "outline" : has("btn-text") ? "ghost" : has("btn-link") ? "link"
+      : has("theme-secondary") ? "secondary" : has("theme-danger") ? "destructive" : "default";
+    const size = attr(el, "data-size") ?? (has("btn-icon") ? "icon-xs" : "xs");
+    const props: [string, string][] = [];
+    if (variant !== "ghost") props.push(["variant", variant]);
+    if (size !== "xs") props.push(["size", size]);
+    return base("InputGroupButton", ["btn", "btn-solid", "btn-outline", "btn-text", "btn-link", "btn-icon", "btn-sm", "theme-primary", "theme-secondary", "theme-danger"], {
+      props,
+      attrs: without(el.attrs, "data-size").filter(([n, v]) => !(n === "type" && v === "button")),
+    });
+  }
+  if (el.tag === "span" && has("input-group-label")) return base("InputGroupText", ["input-group-label"]);
+  if (el.tag === "input" && has("form-control") && parentHas("input-group")) return base("InputGroupInput", ["form-control"]);
+  if (el.tag === "textarea" && has("form-control") && parentHas("input-group")) return base("InputGroupTextarea", ["form-control"]);
 
   // Field
   if (el.tag === "fieldset" && has("field-set")) return base("FieldSet", ["field-set"]);
@@ -2183,9 +2205,9 @@ function componentElement(m: Mapped, fw: "react" | "vue", used: Set<string>, nod
   }
   const as = m.asChild ? ` as="${m.tag}"` : "";
   // An initial value is defaultValue in React (a bare `value` makes the field read-only without onChange).
-  const formField = ["Input", "Textarea", "NativeSelect", "CommandInput", "DatePicker"].includes(m.comp);
+  const formField = ["Input", "Textarea", "InputGroupInput", "InputGroupTextarea", "NativeSelect", "CommandInput", "DatePicker"].includes(m.comp);
   // Vue's Input, Textarea and DatePicker bind the value themselves, so an initial value is default-value.
-  const vueDefault = fw === "vue" && ["Input", "Textarea", "DatePicker"].includes(m.comp);
+  const vueDefault = fw === "vue" && ["Input", "Textarea", "InputGroupInput", "InputGroupTextarea", "DatePicker"].includes(m.comp);
   const ownAttrs: Attr[] = vueDefault ? m.attrs.map(([n, v]) => [n === "value" ? "default-value" : n, v]) : m.attrs;
   const attrs = attrString([...classAttr(m.classes), ...ownAttrs], fw, formField);
   const open = `<${m.comp}${props}${exprs}${as}${attrs}${bools}${checked}`;
@@ -2196,7 +2218,7 @@ function angularElement(m: Mapped, used: Set<string>, node: El): string {
   const info = COMPONENTS[m.comp];
   const props = (m.ng?.props ?? m.props).map(([k, v]) => ` ${k}="${v}"`).join("");
   const exprs = (m.ng?.exprProps ?? m.exprProps ?? []).map(([k, v]) => ` [${k === "defaultValue" ? "value" : k}]="${v.replace(/"/g, "'")}"`).join("");
-  const bools = (m.ng?.bools ?? m.bools ?? []).map((b) => ` [${b === "defaultPressed" ? "pressed" : b}]="true"`).join("");
+  const bools = (m.ng?.bools ?? m.bools ?? []).map((b) => ` [${b === "defaultPressed" && m.comp !== "Chip" ? "pressed" : b}]="true"`).join("");
   const attrs0 = m.ng?.attrs ?? m.attrs;
   const classes = m.ng?.classes ?? m.classes;
   const children = m.rawChildren ? m.rawChildren("angular", used)

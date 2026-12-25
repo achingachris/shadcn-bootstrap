@@ -1,29 +1,32 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
-import { bootstrap, VERSION } from "../../lib/build-info";
+import { bootstrap, V5_RELEASED, V5_VERSION, VERSION } from "../../lib/build-info";
 import { builtComponents, isReleased } from "../../lib/catalog";
 import { blocks } from "../../lib/blocks";
 import { changelogEntries } from "../../lib/changelog";
+import { releaseNotes } from "../../lib/release-notes";
+import ReleaseNotes from "../../components/ReleaseNotes.astro";
 
 const publishedVersions = new Set(changelogEntries.map((e) => e.version));
-const pendingComponents = builtComponents.filter((c) => !isReleased(c, VERSION));
-/** Earliest semver those pending components are marked for (null once every built component is released). */
+/** Every release something on this branch is waiting for: components, blocks and Bootstrap 5.3 support. */
+const pendingReleases = [
+  ...builtComponents.filter((c) => !isReleased(c, VERSION)).map((c) => c.release),
+  ...blocks.filter((b) => !isReleased({ status: "built", release: b.release } as never, VERSION)).map((b) => b.release),
+  ...(V5_RELEASED ? [] : [V5_VERSION]),
+];
+/** The earliest of them (null once everything built is released). */
 const nextRelease =
-  pendingComponents
-    .map((c) => c.release)
+  pendingReleases
     .filter((r) => /^\d+\.\d+\.\d+$/.test(r))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))[0] ?? null;
 /** Draft notes stay under Unreleased until that version appears in CHANGELOG.md. */
 const showUnreleased = Boolean(nextRelease) && !publishedVersions.has(nextRelease!);
-const pendingBlocks = blocks.filter((b) => !isReleased({ status: "built", release: b.release } as never, VERSION));
+const nextNotes = nextRelease ? releaseNotes[nextRelease] : undefined;
 
 const headings = [
   ...(showUnreleased
     ? [
         { depth: 2, slug: "unreleased", text: "Unreleased" },
-        { depth: 3, slug: "components", text: "Components" },
-        { depth: 3, slug: "blocks", text: "Blocks" },
-        { depth: 3, slug: "docs-changes", text: "Docs" },
       ]
     : []),
   ...changelogEntries.map((e) => ({ depth: 2, slug: e.version, text: e.version })),
@@ -49,65 +52,9 @@ const headings = [
       <p>
         Draft notes for <strong>{nextRelease}</strong>: work on the default branch that is not in
         the published package (<code>{VERSION}</code>) yet. When <code>{nextRelease}</code> ships,
-        release-please writes that version below and this section goes away.
+        these notes move to their own section below.
       </p>
-
-      <p>Nothing here needs an edit in a project that upgrades: every change is additive.</p>
-
-      <h3 id="components">Components</h3>
-      <ul>
-        <li>
-          <strong>Image.</strong> Bootstrap 6's <code>.img-fluid</code>, <code>.img-thumbnail</code>,{" "}
-          <code>.figure</code> and <code>.figure-caption</code> as a component for React, Vue and Angular:{" "}
-          <code>Image</code>, <code>Figure</code>, <code>FigureCaption</code> and <code>Picture</code>. In
-          Next.js, pass <code>next/image</code> through <code>asChild</code> (see the{" "}
-          <a href="/docs/frameworks/next/">Next.js guide</a>). A round thumbnail (
-          <code>img-thumbnail rounded-circle</code>) gets a full circle and a thinner frame.
-        </li>
-        <li>
-          <strong>Navbar and Footer.</strong> <code>.navbar-floating</code> and{" "}
-          <code>.footer-floating</code> inset the bar from the page edges with a border, radius and
-          shadow, and keep it stuck to the top or bottom of the page.
-        </li>
-      </ul>
-
-      <h3 id="blocks">Blocks</h3>
-      <ul>
-        <li>
-          <strong>{pendingBlocks.length} new blocks for React and Next.js</strong>, in every category on{" "}
-          <a href="/docs/blocks/">UI Blocks</a>: navigation, headers, marketing, footers, auth, app
-          shells, data display, charts, forms, settings, ecommerce, finance, communication, AI,
-          productivity, overlays, content, mobile and utility. Six of them (two navbars, two footers, and
-          the forgot and reset password pages) also come as plain HTML.
-        </li>
-        <li>
-          <strong>Images in blocks</strong> go through the Image component, so blocks that show one list{" "}
-          <code>image</code> in <code>registryDependencies</code>. That includes login-04 and signup-04
-          from <code>{VERSION}</code>: copy <code>image</code> when you update them.
-        </li>
-      </ul>
-
-      <h3 id="docs-changes">Docs</h3>
-      <ul>
-        <li>
-          <strong>Customize.</strong> Which Sass token overrides survive our CSS and which theme colors
-          must stay (<a href="/docs/customize/sass/">Sass</a>), text and background pairings
-          (<a href="/docs/customize/colors/">Colors</a>), custom color modes on a subtree
-          (<a href="/docs/dark-mode/">Dark mode</a>), your own component on the theme tokens
-          (<a href="/docs/customize/components/">Components</a>) and a Content Security Policy note
-          (<a href="/docs/customize/optimize/">Optimize</a>). The{" "}
-          <a href="/docs/utilities/color/">Color utilities</a> page covers opacity on subtle fills,
-          color scheme and theme colors set on a container.
-        </li>
-        <li>
-          <strong>Mode toggle.</strong> The toggle in the framework guides and skills offers Light, Dark
-          and System. System removes <code>data-bs-theme</code> and the saved choice.
-        </li>
-        <li>
-          <strong>Navigation.</strong> The docs sidebar collapses, keeps one section open at a time and
-          opens the current page's section on load.
-        </li>
-      </ul>
+      {nextNotes && <ReleaseNotes notes={nextNotes} />}
     </>
   ) : null}
 
@@ -117,6 +64,7 @@ const headings = [
         {entry.href ? <a href={entry.href}>{entry.version}</a> : entry.version}
         {entry.date ? <span class="fg-3 fw-normal"> · {entry.date}</span> : null}
       </h2>
+      {releaseNotes[entry.version] && <ReleaseNotes notes={releaseNotes[entry.version]} />}
       {entry.sections.map((section) => (
         <>
           {section.heading ? <h3>{section.heading}</h3> : null}

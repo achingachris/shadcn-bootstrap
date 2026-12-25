@@ -27,6 +27,18 @@
       "target": "app/product/recommendations/page.tsx"
     },
     {
+      "path": "vue/pages/product/recommendations/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/product/recommendations/index.vue"
+    },
+    {
+      "path": "angular/app/product/recommendations/recommendations-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/product/recommendations/recommendations-page.ts"
+    },
+    {
       "path": "html/ecommerce-31.html",
       "type": "page",
       "framework": "html",

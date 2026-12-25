@@ -36,7 +36,5 @@
     }
   ],
   "registryDependencies": [],
-  "cssVars": [
-    "--foreground"
-  ]
+  "cssVars": []
 }

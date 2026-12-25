@@ -19,15 +19,15 @@
 
 @layer custom {
   .data-table {
-    --bs-data-table-gap: 1rem;
-    --bs-data-table-content-border-color: var(--border);
-    --bs-data-table-content-border-radius: var(--bs-radius-6);
-    --bs-data-table-empty-color: var(--muted-foreground);
-    --bs-data-table-column-header-hover: var(--foreground);
+    --sb-data-table-gap: 1rem;
+    --sb-data-table-content-border-color: var(--border);
+    --sb-data-table-content-border-radius: var(--bs-radius-6);
+    --sb-data-table-empty-color: var(--muted-foreground);
+    --sb-data-table-column-header-hover: var(--foreground);
 
     display: flex;
     flex-direction: column;
-    gap: var(--bs-data-table-gap);
+    gap: var(--sb-data-table-gap);
     width: 100%;
   }
 
@@ -39,9 +39,10 @@
   }
 
   .data-table-content {
+    display: block; // Angular's <sb-data-table-content> host is a custom element, inline by default
     overflow: hidden;
-    border: var(--bs-border-width) solid var(--bs-data-table-content-border-color);
-    border-radius: var(--bs-data-table-content-border-radius);
+    border: var(--bs-border-width) solid var(--sb-data-table-content-border-color);
+    border-radius: var(--sb-data-table-content-border-radius);
 
     // The scroll wrapper is flush with the border; avoid a second radius.
     > .table-container {
@@ -67,7 +68,7 @@
     border-radius: var(--bs-radius-4);
 
     &:hover {
-      color: var(--bs-data-table-column-header-hover);
+      color: var(--sb-data-table-column-header-hover);
     }
 
     &:focus-visible {
@@ -95,7 +96,7 @@
 
   .data-table-empty {
     height: 6rem;
-    color: var(--bs-data-table-empty-color);
+    color: var(--sb-data-table-empty-color);
     text-align: center;
     vertical-align: middle;
   }

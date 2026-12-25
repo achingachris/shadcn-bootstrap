@@ -34,6 +34,8 @@ npx shadcn-bootstrap init -y
 
 `init` (shadcn-bootstrap 0.0.8+) does Step 3 for you: it writes `components.json`, copies `tokens.css`, `bridge.css` and an empty `components/index.css` into `src/styles/`, writes `src/lib/utils.ts`, installs Bootstrap, and adds the CSS imports and `import "bootstrap";` to `src/main.tsx`, above the template's own CSS import. It's idempotent; `--base slate` picks another base color, `--no-install` prints the install command instead of running it. Where the by-hand steps below load the bundle (`shadcn-bootstrap`), `init` loads its own copies instead: `tokens.css`, `bridge.css` and `components/index.css`, which `add` fills with each component's CSS. Then do Step 2 and go to Step 4.
 
+From 0.0.9, `init` stops when `package.json` has Bootstrap 5. Ask the user, then pass `--bootstrap 6` (moves the project, as this skill describes) or `--bootstrap 5` (stays on 5.3: follow https://shadcn-bootstrap.pages.dev/docs/v5/ for its class names and setup).
+
 Without the CLI, install both packages and do Steps 2 and 3 by hand:
 
 ```sh
@@ -115,6 +117,8 @@ npx shadcn-bootstrap add button card input label
 ```
 
 `add` copies each component and its `registryDependencies` into `src/components/ui/`, their CSS into `src/styles/components/` (imported from `src/styles/components/index.css`), and won't overwrite a file you edited unless you pass `--overwrite`. `npx shadcn-bootstrap diff` lists your changes against the registry.
+
+Blocks install the same way (CLI, shadcn-bootstrap 0.0.8+): `npx shadcn-bootstrap add login-01`. They're written as Next.js App Router pages, so in a Vite app the page lands in `src/app/login/page.tsx` and its parts in `src/components/`; import the page's default export into a route of your router. Blocks use no `next/*` API. `add` installs the npm packages a block imports (`lucide-react`). Images point at `/placeholder.svg`: add one to `public/` or replace them. Blocks that write the same file (login-01 to login-05) need `--overwrite` to replace each other.
 
 Without the CLI, copy by hand from the package:
 

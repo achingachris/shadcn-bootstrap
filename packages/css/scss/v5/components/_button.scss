@@ -1,0 +1,163 @@
+// Button: shadcn variants on Bootstrap 5's .btn.
+//
+//   default      .btn.btn-primary
+//   secondary    .btn.btn-secondary
+//   destructive  .btn.btn-danger
+//   outline      .btn.btn-outline-secondary (neutral, not gray text)
+//   ghost        .btn.btn-text
+//   link         .btn.btn-link
+//   sizes        .btn-xs, .btn-sm, .btn-lg, .btn-icon (square; combine with a size)
+// Bootstrap's other colors (.btn-success, .btn-outline-danger…) follow the same recipes.
+@use "../mixins" as *;
+
+.btn {
+  --bs-btn-padding-x: 1rem;
+  --bs-btn-padding-y: calc(0.5rem - var(--bs-btn-border-width));
+  --bs-btn-font-size: 0.875rem;
+  --bs-btn-font-weight: 500;
+  --bs-btn-line-height: 1.25rem;
+  --bs-btn-disabled-opacity: 0.5;
+  --bs-btn-focus-box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--sb-btn-focus-ring, var(--bs-focus-ring-color));
+  --sb-btn-gap: 0.5rem;
+  --sb-btn-height: calc(var(--bs-btn-line-height) + 2 * (var(--bs-btn-padding-y) + var(--bs-btn-border-width)));
+
+  display: inline-flex;
+  gap: var(--sb-btn-gap);
+  align-items: center;
+  justify-content: center;
+  min-height: var(--sb-btn-height);
+
+  // An invalid button, such as a menu trigger used as a select: shadcn's aria-invalid border and ring.
+  &[aria-invalid="true"],
+  &.is-invalid {
+    --sb-btn-focus-ring: var(--bs-danger-focus-ring);
+
+    border-color: var(--destructive);
+  }
+
+  // Icons inside buttons: shadcn's [&_svg]:size-4
+  svg {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    pointer-events: none;
+  }
+
+  .badge {
+    top: 0;
+  }
+}
+
+// Bootstrap 6's extra small button, 1.5rem high.
+.btn-xs {
+  --bs-btn-padding-x: 0.5rem;
+  --bs-btn-padding-y: calc(0.25rem - var(--bs-btn-border-width));
+  --bs-btn-font-size: 0.75rem;
+  --bs-btn-line-height: 1rem;
+  --sb-btn-gap: 0.25rem;
+}
+
+.btn-sm,
+.btn-group-sm > .btn {
+  --bs-btn-padding-x: 0.75rem;
+  --bs-btn-padding-y: calc(0.375rem - var(--bs-btn-border-width));
+  --bs-btn-border-radius: var(--bs-border-radius);
+  --sb-btn-gap: 0.375rem;
+}
+
+.btn-lg,
+.btn-group-lg > .btn {
+  --bs-btn-padding-x: 1.5rem;
+  --bs-btn-padding-y: calc(0.625rem - var(--bs-btn-border-width));
+  --bs-btn-border-radius: var(--bs-border-radius);
+}
+
+// Flat fills, hover at 90% (80% for secondary).
+@each $theme in $themes {
+  $strength: if(sass($theme == "secondary"): 80%; else: 90%);
+  $hover: color-mix(in oklch, var(--bs-#{$theme}-bg) $strength, transparent);
+
+  .btn-#{$theme} {
+    --bs-btn-color: var(--bs-#{$theme}-contrast);
+    --bs-btn-bg: var(--bs-#{$theme}-bg);
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: var(--bs-#{$theme}-contrast);
+    --bs-btn-hover-bg: #{$hover};
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-color: var(--bs-#{$theme}-contrast);
+    --bs-btn-active-bg: #{$hover};
+    --bs-btn-active-border-color: transparent;
+    --bs-btn-disabled-color: var(--bs-#{$theme}-contrast);
+    --bs-btn-disabled-bg: var(--bs-#{$theme}-bg);
+    --bs-btn-disabled-border-color: transparent;
+    --sb-btn-focus-ring: var(--bs-#{$theme}-focus-ring);
+
+    box-shadow: $shadow-xs;
+  }
+
+  // Colored outlines fill on hover, as in Bootstrap.
+  @if $theme != "secondary" {
+    .btn-outline-#{$theme} {
+      --bs-btn-color: var(--bs-#{$theme}-fg);
+      --bs-btn-border-color: #{color-mix(in oklab, var(--bs-#{$theme}-fg) 40%, transparent)};
+      --bs-btn-hover-color: var(--bs-#{$theme}-contrast);
+      --bs-btn-hover-bg: var(--bs-#{$theme}-bg);
+      --bs-btn-hover-border-color: transparent;
+      --bs-btn-active-color: var(--bs-#{$theme}-contrast);
+      --bs-btn-active-bg: #{$hover};
+      --bs-btn-active-border-color: transparent;
+      --bs-btn-disabled-color: var(--bs-btn-color);
+      --bs-btn-disabled-border-color: var(--bs-btn-border-color);
+      --sb-btn-focus-ring: var(--bs-#{$theme}-focus-ring);
+    }
+  }
+}
+
+// The neutral outline button. In .btn-check groups the checked one gets the accent fill.
+.btn-outline-secondary {
+  --bs-btn-color: var(--foreground);
+  --bs-btn-bg: light-dark(var(--background), color-mix(in oklch, var(--input) 30%, transparent));
+  --bs-btn-border-color: light-dark(var(--border), var(--input));
+  --bs-btn-hover-color: var(--accent-foreground);
+  --bs-btn-hover-bg: light-dark(var(--accent), color-mix(in oklch, var(--input) 50%, transparent));
+  --bs-btn-hover-border-color: var(--bs-btn-border-color);
+  --bs-btn-active-color: var(--bs-btn-hover-color);
+  --bs-btn-active-bg: var(--bs-btn-hover-bg);
+  --bs-btn-active-border-color: var(--bs-btn-border-color);
+  --bs-btn-disabled-color: var(--bs-btn-color);
+  --bs-btn-disabled-bg: var(--bs-btn-bg);
+  --bs-btn-disabled-border-color: var(--bs-btn-border-color);
+
+  box-shadow: $shadow-xs;
+}
+
+// Ghost
+.btn-text {
+  --bs-btn-hover-color: var(--accent-foreground);
+  --bs-btn-hover-bg: light-dark(var(--accent), color-mix(in oklch, var(--accent) 50%, transparent));
+  --bs-btn-active-color: var(--bs-btn-hover-color);
+  --bs-btn-active-bg: var(--bs-btn-hover-bg);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--bs-btn-color);
+  --bs-btn-disabled-border-color: transparent;
+}
+
+// Link: primary text, underline on hover only.
+.btn-link {
+  --bs-btn-font-weight: 500;
+  --bs-btn-disabled-color: var(--bs-btn-color);
+
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+// Icon buttons: square at every size.
+.btn-icon {
+  flex-shrink: 0;
+  width: var(--sb-btn-height);
+  padding: 0;
+}

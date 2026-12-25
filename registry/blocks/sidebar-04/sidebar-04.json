@@ -7,10 +7,15 @@
   "categories": ["sidebar", "dashboard"],
   "registryDependencies": ["sidebar", "breadcrumb", "separator", "grid"],
   "dependencies": ["lucide-react"],
+  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "800px", "shadcn": "sidebar-04" },
   "files": [
     { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
     { "path": "react/components/app-sidebar.tsx", "type": "component", "framework": "react" },
+    { "path": "vue/pages/dashboard/index.vue", "type": "page", "framework": "vue", "target": "pages/dashboard/index.vue" },
+    { "path": "vue/components/AppSidebar.vue", "type": "component", "framework": "vue" },
+    { "path": "angular/app/dashboard/dashboard-page.ts", "type": "page", "framework": "angular", "target": "app/dashboard/dashboard-page.ts" },
+    { "path": "angular/components/app-sidebar.ts", "type": "component", "framework": "angular" },
     { "path": "html/sidebar-04.html", "type": "page", "framework": "html", "target": "dashboard.html" }
   ]
 }

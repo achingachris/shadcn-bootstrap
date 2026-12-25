@@ -9,9 +9,33 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels that PR's run in progress: only the latest commit's result
+# matters. Runs on main and dev always finish.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Each job has its own runner, so the run takes as long as its slowest job.
 jobs:
-  build:
+  typecheck:
+    strategy:
+      fail-fast: false
+      matrix:
+        framework: [react, vue, angular]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck -- ${{ matrix.framework }}
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,6 +44,44 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npm run typecheck
+      # Builds the CSS, registry and CLI, then runs Vitest.
       - run: npm test
+
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Highlighted code blocks, one file per block named by its content: a stale entry is never
+      # used. Pull requests read dev's; only pushes save, since a PR's copy helps no other branch.
+      - uses: actions/cache/restore@v4
+        with:
+          path: node_modules/.cache/docs-highlight
+          key: docs-highlight-${{ github.sha }}
+          restore-keys: docs-highlight-
       - run: npm run docs:build
+      - uses: actions/cache/save@v4
+        if: github.event_name == 'push'
+        with:
+          path: node_modules/.cache/docs-highlight
+          key: docs-highlight-${{ github.sha }}
+
+  # "build" is the required status check on dev: keep the job's name. It passes only when every
+  # other job did. always() matters: GitHub counts a skipped required check as passed.
+  build:
+    if: always()
+    needs: [typecheck, test, docs]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "typecheck, test, docs: $RESULTS"
+          [ "$RESULTS" = "success success success" ]

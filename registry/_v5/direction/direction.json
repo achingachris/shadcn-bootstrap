@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "direction",
+  "title": "Direction",
+  "description": "A provider component that sets the text direction for your application.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".direction"
+    ]
+  },
+  "files": [
+    {
+      "path": "direction.css",
+      "type": "css",
+      "shared": true
+    },
+    {
+      "path": "direction.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/direction.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/DirectionProvider.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/utils.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/direction.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [],
+  "notes": [
+    "<code>dir</code> mirrors the CSS of everything inside the provider. Bootstrap's JavaScript reads the direction of <code>&lt;html&gt;</code> only, for dropdown, tooltip and popover placement and the Carousel's slide direction. Inside a right-to-left provider on a left-to-right page, those are placed and driven as on the page, not mirrored. For a fully right-to-left page, set <code>dir</code> on <code>&lt;html&gt;</code>; see <a href=\"/docs/v5/customize/rtl/\">RTL</a>."
+  ]
+}

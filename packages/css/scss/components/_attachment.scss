@@ -31,27 +31,27 @@
   }
 
   .attachment {
-    --bs-attachment-bg: var(--card);
-    --bs-attachment-color: var(--card-foreground);
-    --bs-attachment-border-color: var(--border);
-    --bs-attachment-border-radius: var(--bs-radius-4);
-    --bs-attachment-padding: 0.75rem;
-    --bs-attachment-gap: 0.75rem;
-    --bs-attachment-media-size: 2.5rem;
-    --bs-attachment-min-width: 14rem;
+    --sb-attachment-bg: var(--card);
+    --sb-attachment-color: var(--card-foreground);
+    --sb-attachment-border-color: var(--border);
+    --sb-attachment-border-radius: var(--bs-radius-4);
+    --sb-attachment-padding: 0.75rem;
+    --sb-attachment-gap: 0.75rem;
+    --sb-attachment-media-size: 2.5rem;
+    --sb-attachment-min-width: 14rem;
 
     position: relative;
     display: flex;
     flex-shrink: 0;
-    gap: var(--bs-attachment-gap);
+    gap: var(--sb-attachment-gap);
     align-items: center;
-    min-width: var(--bs-attachment-min-width);
+    min-width: var(--sb-attachment-min-width);
     max-width: 20rem;
-    padding: var(--bs-attachment-padding);
-    color: var(--bs-attachment-color);
-    background-color: var(--bs-attachment-bg);
-    border: var(--bs-border-width) solid var(--bs-attachment-border-color);
-    border-radius: var(--bs-attachment-border-radius);
+    padding: var(--sb-attachment-padding);
+    color: var(--sb-attachment-color);
+    background-color: var(--sb-attachment-bg);
+    border: var(--bs-border-width) solid var(--sb-attachment-border-color);
+    border-radius: var(--sb-attachment-border-radius);
     scroll-snap-align: start;
   }
 
@@ -63,32 +63,32 @@
   }
 
   .attachment-sm {
-    --bs-attachment-padding: 0.5rem;
-    --bs-attachment-gap: 0.5rem;
-    --bs-attachment-media-size: 2rem;
-    --bs-attachment-min-width: 12rem;
+    --sb-attachment-padding: 0.5rem;
+    --sb-attachment-gap: 0.5rem;
+    --sb-attachment-media-size: 2rem;
+    --sb-attachment-min-width: 12rem;
   }
 
   .attachment-xs {
-    --bs-attachment-padding: 0.375rem;
-    --bs-attachment-gap: 0.5rem;
-    --bs-attachment-media-size: 1.75rem;
-    --bs-attachment-min-width: 10rem;
+    --sb-attachment-padding: 0.375rem;
+    --sb-attachment-gap: 0.5rem;
+    --sb-attachment-media-size: 1.75rem;
+    --sb-attachment-min-width: 10rem;
   }
 
   .attachment-idle {
-    --bs-attachment-bg: color-mix(in oklch, var(--muted) 40%, transparent);
+    --sb-attachment-bg: color-mix(in oklch, var(--muted) 40%, transparent);
   }
 
   .attachment-uploading,
   .attachment-processing {
-    --bs-attachment-border-color: color-mix(in oklch, var(--primary) 35%, var(--border));
+    --sb-attachment-border-color: color-mix(in oklch, var(--primary) 35%, var(--border));
   }
 
   .attachment-error {
-    --bs-attachment-bg: color-mix(in oklch, var(--destructive) 8%, transparent);
-    --bs-attachment-border-color: color-mix(in oklch, var(--destructive) 40%, var(--border));
-    --bs-attachment-color: var(--destructive);
+    --sb-attachment-bg: color-mix(in oklch, var(--destructive) 8%, transparent);
+    --sb-attachment-border-color: color-mix(in oklch, var(--destructive) 40%, var(--border));
+    --sb-attachment-color: var(--destructive);
   }
 
   .attachment-media {
@@ -96,8 +96,8 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: var(--bs-attachment-media-size);
-    height: var(--bs-attachment-media-size);
+    width: var(--sb-attachment-media-size);
+    height: var(--sb-attachment-media-size);
     color: var(--muted-foreground);
     background-color: var(--muted);
     border: var(--bs-border-width) solid var(--border);

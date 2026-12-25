@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema.json#/$defs/block",
+  "name": "chart-line-multiple",
+  "type": "registry:block",
+  "title": "Line chart: multiple",
+  "description": "Line Chart - Multiple: Desktop and mobile visitors, January to June 2024.",
+  "categories": [
+    "charts"
+  ],
+  "registryDependencies": [
+    "card",
+    "chart"
+  ],
+  "dependencies": [],
+  "meta": {
+    "chart": "line/multiple",
+    "previewWidth": "32rem"
+  },
+  "files": [
+    {
+      "path": "react/chart-line-multiple.tsx",
+      "type": "component",
+      "framework": "react"
+    },
+    {
+      "path": "vue/ChartLineMultiple.vue",
+      "type": "component",
+      "framework": "vue"
+    },
+    {
+      "path": "angular/chart-line-multiple.ts",
+      "type": "component",
+      "framework": "angular"
+    },
+    {
+      "path": "html/chart-line-multiple.html",
+      "type": "page",
+      "framework": "html",
+      "target": "chart-line-multiple.html"
+    }
+  ]
+}

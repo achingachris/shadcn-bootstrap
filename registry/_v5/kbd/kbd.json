@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema.json#/$defs/manifest",
+  "name": "kbd",
+  "title": "Kbd",
+  "description": "Used to display textual user input from keyboard.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".kbd",
+      ".kbd-group"
+    ]
+  },
+  "files": [
+    {
+      "path": "kbd.css",
+      "type": "css",
+      "shared": true
+    },
+    {
+      "path": "kbd.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/kbd.tsx",
+      "type": "react",
+      "shared": true
+    },
+    {
+      "path": "vue/Kbd.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/KbdGroup.vue",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue",
+      "shared": true
+    },
+    {
+      "path": "angular/kbd.ts",
+      "type": "angular",
+      "shared": true
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--muted",
+    "--muted-foreground",
+    "--background",
+    "--radius"
+  ]
+}

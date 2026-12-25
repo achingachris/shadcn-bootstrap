@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { avatarSizes, type AvatarSize } from ".";
+import { provide, ref } from "vue";
+import { avatarImageLoadedKey, avatarSizes, type AvatarSize } from "./utils";
 
 const props = withDefaults(defineProps<{ size?: AvatarSize }>(), { size: "default" });
+provide(avatarImageLoadedKey, ref(false));
 </script>
 
 <template>

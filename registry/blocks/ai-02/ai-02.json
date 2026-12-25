@@ -4,7 +4,9 @@
   "type": "registry:block",
   "title": "Streaming Message",
   "description": "Streaming message with a stop button and a caret.",
-  "categories": ["ai"],
+  "categories": [
+    "ai"
+  ],
   "registryDependencies": [
     "avatar",
     "button",
@@ -13,8 +15,20 @@
     "message-scroller",
     "textarea"
   ],
-  "dependencies": ["lucide-react"],
-  "meta": { "iframeHeight": "720px" },
+  "dependencies": [
+    "lucide-react"
+  ],
+  "frameworkDependencies": {
+    "vue": [
+      "@lucide/vue"
+    ],
+    "angular": [
+      "@lucide/angular"
+    ]
+  },
+  "meta": {
+    "iframeHeight": "720px"
+  },
   "files": [
     {
       "path": "react/page.tsx",
@@ -27,6 +41,18 @@
       "type": "file",
       "framework": "react",
       "target": "app/ai/streaming/page.module.css"
+    },
+    {
+      "path": "vue/pages/ai/streaming/index.vue",
+      "type": "page",
+      "framework": "vue",
+      "target": "pages/ai/streaming/index.vue"
+    },
+    {
+      "path": "angular/app/ai/streaming/streaming-page.ts",
+      "type": "page",
+      "framework": "angular",
+      "target": "app/ai/streaming/streaming-page.ts"
     },
     {
       "path": "html/ai-02.html",
