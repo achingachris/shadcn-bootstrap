@@ -229,6 +229,7 @@ Release-please only bumps numbers. When a release changes what's true (the packa
 - `README.md`: the **Status** paragraph, install sections, "planned for" notes.
 - Docs: the note at the top of `docs/src/pages/docs/installation.mdx`. If the CLI's first release goes out under a number other than `CLI_VERSION`, correct `CLI_VERSION`; the same goes for `V5_VERSION` and Bootstrap 5.3 support.
 - `release` in `registry/catalog.json`: when a component is built, set it to the version it will ship in (the next patch before 1.0, e.g. `0.0.9` after `0.0.8`). The docs show "Built · unreleased" until `package.json` reaches that version, then "Built". If a release goes out under a different number, correct `release` for the components it shipped. Planned components keep their target milestone (`1.0.0`, `1.1.0`, `1.x`).
+- `docs/src/lib/release-notes.ts`: the hand-written highlights and upgrade steps on `/docs/changelog/`, keyed by version. Write the next version's entry before `dev` goes to `main`, with everything an existing project has to change. If a release goes out under a different number, rename its key.
 - Then check with `npm view shadcn-bootstrap versions` and a jsDelivr URL that the version you're describing is really published.
 
 Never edit `version` in `package.json`, `.release-please-manifest.json` or `CHANGELOG.md` by hand, never run `npm version` or `npm publish` yourself, and keep the workflow file named `publish.yml` (npm's trusted publisher is registered for that name).
