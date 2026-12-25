@@ -16,14 +16,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "680px"
   },
@@ -33,18 +25,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/forum/page.tsx"
-    },
-    {
-      "path": "vue/pages/communication/forum/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/communication/forum/index.vue"
-    },
-    {
-      "path": "angular/app/communication/forum/forum-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/communication/forum/forum-page.ts"
     },
     {
       "path": "html/communication-10.html",

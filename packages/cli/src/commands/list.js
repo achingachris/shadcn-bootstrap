@@ -30,10 +30,10 @@ export async function list(cwd, flags) {
     info(bold("Blocks"));
     const fits = (b) => !source || b.frameworks.includes(source) || installed[b.name];
     for (const b of registry.index.blocks.filter(fits)) row(b, true);
-    // The rest in one line, not one "not for Vue yet" row per block.
+    // The rest in one line, not one "not for React yet" row per block.
     const rest = registry.index.blocks.filter((b) => !fits(b));
     if (rest.length) {
-      const names = { react: "React", html: "plain HTML", vue: "Vue", angular: "Angular" };
+      const names = { react: "React", html: "plain HTML" };
       const ships = [...new Set(rest.flatMap((b) => b.frameworks))].map((f) => names[f] ?? f).join(" and ");
       const label = FRAMEWORKS[config.framework].label;
       info(dim(`  ${rest.length === registry.index.blocks.length ? "None" : `${rest.length} more`} for ${label} yet: ${rest.length === 1 ? "it ships" : "they ship"} for ${ships}.`));

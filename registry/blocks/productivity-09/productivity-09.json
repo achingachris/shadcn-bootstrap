@@ -17,14 +17,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "580px"
   },
@@ -34,18 +26,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/productivity/reports/page.tsx"
-    },
-    {
-      "path": "vue/pages/productivity/reports/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/productivity/reports/index.vue"
-    },
-    {
-      "path": "angular/app/productivity/reports/reports-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/productivity/reports/reports-page.ts"
     },
     {
       "path": "html/productivity-09.html",

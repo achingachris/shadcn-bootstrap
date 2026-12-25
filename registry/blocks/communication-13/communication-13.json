@@ -17,14 +17,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "560px"
   },
@@ -34,18 +26,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/notifications-menu/page.tsx"
-    },
-    {
-      "path": "vue/pages/communication/notifications-menu/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/communication/notifications-menu/index.vue"
-    },
-    {
-      "path": "angular/app/communication/notifications-menu/notifications-menu-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/communication/notifications-menu/notifications-menu-page.ts"
     },
     {
       "path": "html/communication-13.html",

@@ -96,7 +96,7 @@ Change the version in every jsDelivr URL, for Bootstrap and for shadcn-bootstrap
 
 ## Step 6: Merge changes into copied components
 
-The files in `components/ui/` (or `src/app/ui/` in Angular) are yours, and may hold your edits. If you installed them with the CLI (`components.json`, or `shadcn-bootstrap.json` next to shadcn/ui's, has an `installed` list), `npx shadcn-bootstrap diff` lists the files that differ from the registry `components.json` pins, and `npx shadcn-bootstrap diff <name>` shows the changes, each file marked `your edits` or `changed in the registry`; pass `--registry <new version's URL>` to compare against it, then point `registry` in `components.json` at that URL. Unedited files can simply be re-added with `npx shadcn-bootstrap add <name>`: `add` updates the files you haven't changed and stops at the ones you have. Don't reach for `--overwrite` here: it also replaces the edited components that `<name>` depends on. For each edited one, merge what changed upstream between the old and new registry into your copy:
+The files in `components/ui/` are yours, and may hold your edits. If you installed them with the CLI (`components.json`, or `shadcn-bootstrap.json` next to shadcn/ui's, has an `installed` list), `npx shadcn-bootstrap diff` lists the files that differ from the registry `components.json` pins, and `npx shadcn-bootstrap diff <name>` shows the changes, each file marked `your edits` or `changed in the registry`; pass `--registry <new version's URL>` to compare against it, then point `registry` in `components.json` at that URL. Unedited files can simply be re-added with `npx shadcn-bootstrap add <name>`: `add` updates the files you haven't changed and stops at the ones you have. Don't reach for `--overwrite` here: it also replaces the edited components that `<name>` depends on. For each edited one, merge what changed upstream between the old and new registry into your copy:
 
 ```sh
 # git merge-file <your file> <old upstream> <new upstream>: writes the merge into your file
@@ -107,7 +107,7 @@ git merge-file components/ui/button.tsx \
 
 - A file you never edited ends up identical to the new upstream file.
 - Where both changed the same lines, `git merge-file` leaves conflict markers. Resolve them like a git conflict, keeping your intent and the new upstream markup.
-- Vue components are in `vue/` (one folder per component), Angular in `angular/`, and React in `react/`. Do the same for `lib/utils.ts` against `registry/lib/utils.ts`, and for any component CSS you copied.
+- Do the same for `lib/utils.ts` against `registry/lib/utils.ts`, and for any component CSS you copied.
 - Check each manifest (`registry/<name>/<name>.json`) for new `registryDependencies` and copy any you don't have yet.
 
 To see whether you need to merge at all, compare the old and new upstream first:

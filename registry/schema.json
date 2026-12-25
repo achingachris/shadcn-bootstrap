@@ -80,11 +80,9 @@
                 "enum": [
                   "css",
                   "example",
-                  "react",
-                  "vue",
-                  "angular"
+                  "react"
                 ],
-                "description": "css: copied for every framework. example: docs reference markup. react/vue/angular: component source copied for that framework (React into components/ui/, Vue into components/ui/<name>/, Angular into ui/)."
+                "description": "css: copied for every framework. example: docs reference markup. react: component source, copied into components/ui/."
               },
               "shared": {
                 "const": true,
@@ -186,15 +184,6 @@
           },
           "description": "npm packages the block's React files import (lucide-react…). `add` installs them in React and Next.js projects."
         },
-        "frameworkDependencies": {
-          "type": "object",
-          "additionalProperties": false,
-          "description": "npm packages the block's Vue or Angular files import (@lucide/vue, @lucide/angular). `add` installs the list for the project's framework instead of `dependencies`.",
-          "properties": {
-            "vue": { "type": "array", "items": { "type": "string", "minLength": 1 } },
-            "angular": { "type": "array", "items": { "type": "string", "minLength": 1 } }
-          }
-        },
         "meta": {
           "type": "object",
           "additionalProperties": false,
@@ -241,13 +230,11 @@
                   "component",
                   "file"
                 ],
-                "description": "page: the route's page, needs a target (app/login/page.tsx, pages/login.vue, app/login/login-page.ts). component: goes into components/ (app/components/ in Angular). file: data or assets, needs a target."
+                "description": "page: the route's page, needs a target (app/login/page.tsx). component: goes into components/. file: data or assets, needs a target."
               },
               "framework": {
                 "enum": [
                   "react",
-                  "vue",
-                  "angular",
                   "html"
                 ]
               },
@@ -418,26 +405,10 @@
                 "additionalProperties": false,
                 "required": [
                   "react",
-                  "vue",
-                  "angular",
                   "html"
                 ],
                 "properties": {
                   "react": {
-                    "enum": [
-                      "built",
-                      "in-progress",
-                      "planned"
-                    ]
-                  },
-                  "vue": {
-                    "enum": [
-                      "built",
-                      "in-progress",
-                      "planned"
-                    ]
-                  },
-                  "angular": {
                     "enum": [
                       "built",
                       "in-progress",
@@ -485,9 +456,6 @@
           "enum": [
             "next",
             "react",
-            "vue",
-            "nuxt",
-            "angular",
             "html"
           ]
         },
@@ -504,11 +472,11 @@
             },
             "components": {
               "type": "string",
-              "description": "Folder for component sources (React, Vue, Angular)."
+              "description": "Folder for component sources (React)."
             },
             "utils": {
               "type": "string",
-              "description": "Path of the cn() helper, without extension (React, Vue)."
+              "description": "Path of the cn() helper, without extension (React)."
             }
           },
           "required": [

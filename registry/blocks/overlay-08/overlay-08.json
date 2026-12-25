@@ -7,7 +7,6 @@
   "categories": ["overlays"],
   "registryDependencies": ["button", "button-group", "kbd", "tooltip"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "520px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/overlays/toolbar-tooltips/page.tsx"
-    },
-    {
-      "path": "vue/pages/overlays/toolbar-tooltips/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/overlays/toolbar-tooltips/index.vue"
-    },
-    {
-      "path": "angular/app/overlays/toolbar-tooltips/toolbar-tooltips-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/overlays/toolbar-tooltips/toolbar-tooltips-page.ts"
     },
     {
       "path": "html/overlay-08.html",

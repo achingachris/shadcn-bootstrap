@@ -26,22 +26,6 @@
     {
       "path": "react/toggle.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Toggle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/toggle.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

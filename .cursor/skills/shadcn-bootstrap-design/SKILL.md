@@ -34,7 +34,7 @@ The same folders are linked from `.claude/skills/` for Claude Code. This skill i
    - When a design-system result fights the tokens, follow the style search. Minimalism and Swiss style (hairline rules, type hierarchy, spacious layout, one inverted surface) fits the tokens and both color modes.
    - The shadcn stack notes are about labels, focus, and form structure. Implement them with this repo's components and Bootstrap 6 classes, not Tailwind or Radix.
 
-4. Build the section so it is not the same card as the one next to it. Vary the composition: a type lockup, a hairline list, a split, a full-bleed band, a table, an inverted surface. One CSS file still serves every framework, so the classes stay the same across React, Vue, and Angular.
+4. Build the section so it is not the same card as the one next to it. Vary the composition: a type lockup, a hairline list, a split, a full-bleed band, a table, an inverted surface. One CSS file serves React and plain HTML, so the classes stay the same in both.
 
 5. Check the page in `npm run docs:dev` at `/view/<name>/`: light, dark, `dir="rtl"`, a 375px width, keyboard focus, and any control the section has (a switch, a form, a tab).
 

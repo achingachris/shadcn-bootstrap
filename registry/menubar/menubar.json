@@ -26,30 +26,6 @@
     {
       "path": "react/menubar.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Menubar.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/MenubarMenu.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/MenubarTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/menubar.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

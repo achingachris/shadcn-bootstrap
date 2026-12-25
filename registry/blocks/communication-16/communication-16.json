@@ -33,18 +33,6 @@
       "target": "app/communication/profile/page.module.css"
     },
     {
-      "path": "vue/pages/communication/profile/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/communication/profile/index.vue"
-    },
-    {
-      "path": "angular/app/communication/profile/profile-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/communication/profile/profile-page.ts"
-    },
-    {
       "path": "html/communication-16.html",
       "type": "page",
       "framework": "html",

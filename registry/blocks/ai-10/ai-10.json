@@ -20,14 +20,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "760px"
   },
@@ -43,18 +35,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/ai/citations/page.module.css"
-    },
-    {
-      "path": "vue/pages/ai/citations/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/ai/citations/index.vue"
-    },
-    {
-      "path": "angular/app/ai/citations/citations-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/ai/citations/citations-page.ts"
     },
     {
       "path": "html/ai-10.html",

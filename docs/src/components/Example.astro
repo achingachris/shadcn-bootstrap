@@ -9,7 +9,7 @@
 // - `base`: which shadcn-bootstrap CSS the iframe loads before `css` ("none" = stock Bootstrap).
 // - `depsCss`: CSS the iframe loads after `base` and before `css` without showing it
 //   (the CSS of the components `css` depends on).
-// - `frameworks`: show the snippet as component usage for React / Next.js, Vue and Angular
+// - `frameworks`: show the snippet as component usage for React and Next.js
 //   (converted from the HTML: <Button variant="outline">…), with the HTML for plain projects.
 //   One tab choice applies to every example on the site.
 // - `js`: load Bootstrap 6's JavaScript in the preview frame.
@@ -18,7 +18,7 @@
 import CodeBlock from "./CodeBlock.astro";
 import { frameDoc } from "../lib/build-info";
 import FrameworkTabs from "./FrameworkTabs.astro";
-import { toFrameworks, type FrameworkSnippets } from "../lib/frameworks";
+import { toReact, type ReactSnippet } from "../lib/frameworks";
 
 interface Props {
   code: string;
@@ -37,7 +37,7 @@ interface Props {
   frameworks?: boolean;
   js?: boolean;
   srcdoc?: string;
-  usage?: FrameworkSnippets | null;
+  usage?: ReactSnippet | null;
 }
 
 const {
@@ -62,7 +62,7 @@ const source = code.replace(/^\n+|\s+$/g, "");
 const previewHtml = (preview ?? source).trim();
 const useFrame = Astro.props.frame ?? (Boolean(css) || Boolean(Astro.props.srcdoc) || document || js || base !== "bundle" || lang !== "html");
 const srcdoc = Astro.props.srcdoc ?? (useFrame ? frameDoc({ html: previewHtml, css, base, depsCss, document, js }) : undefined);
-const fw = frameworks ? toFrameworks(source) : usage;
+const fw = frameworks ? toReact(source) : usage;
 ---
 <figure class="docs-example" data-example>
   <div class="docs-example-bar">
@@ -83,8 +83,6 @@ const fw = frameworks ? toFrameworks(source) : usage;
     {fw ? (
       <FrameworkTabs label="Code">
         <CodeBlock slot="react" code={fw.react} lang="tsx" label="TSX" />
-        <CodeBlock slot="vue" code={fw.vue} lang="vue" label="Vue" />
-        <CodeBlock slot="angular" code={fw.angular} lang="html" label="Angular template" />
         <CodeBlock slot="html" code={source} lang={lang} label="HTML (no framework)" />
       </FrameworkTabs>
     ) : (

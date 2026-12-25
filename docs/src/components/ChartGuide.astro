@@ -83,7 +83,7 @@ const sectors = ["pie", "radial"].includes(type);
 
   <p>
     The charts use the <a href={v5 ? "/docs/v5/components/chart/" : "/docs/components/chart/"}>Chart</a> component's CSS and nothing else. In React,
-    Vue or Angular, render the markup from your data: one element per {type === "radar" ? "axis" : sectors ? "sector" : "point"},
+    render the markup from your data: one element per {type === "radar" ? "axis" : sectors ? "sector" : "point"},
     with its values in the <code>style</code> attribute. In plain HTML, a server template or a build script does the same.
   </p>
 

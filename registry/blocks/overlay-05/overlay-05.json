@@ -7,7 +7,6 @@
   "categories": ["overlays"],
   "registryDependencies": ["button", "field", "grid", "input", "sheet", "textarea"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "700px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/overlays/side-sheet/page.tsx"
-    },
-    {
-      "path": "vue/pages/overlays/side-sheet/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/overlays/side-sheet/index.vue"
-    },
-    {
-      "path": "angular/app/overlays/side-sheet/side-sheet-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/overlays/side-sheet/side-sheet-page.ts"
     },
     {
       "path": "html/overlay-05.html",

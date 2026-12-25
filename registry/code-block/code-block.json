@@ -41,50 +41,6 @@
     {
       "path": "react/code-block.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/CodeBlock.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CodeBlockActions.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CodeBlockContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CodeBlockCopyButton.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CodeBlockFooter.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CodeBlockHeader.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CodeBlockLine.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CodeBlockTitle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/code-block.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

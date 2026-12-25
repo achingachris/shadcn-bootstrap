@@ -16,18 +16,6 @@
       "target": "app/account/phone/page.tsx"
     },
     {
-      "path": "vue/pages/account/phone/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/account/phone/index.vue"
-    },
-    {
-      "path": "angular/app/account/phone/phone-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/account/phone/phone-page.ts"
-    },
-    {
       "path": "html/form-27.html",
       "type": "page",
       "framework": "html",

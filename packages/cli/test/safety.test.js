@@ -34,7 +34,7 @@ describe("blockTarget and componentTarget", () => {
   it("place files under the project", () => {
     expect(blockTarget(config, { path: "react/page.tsx", framework: "react", target: "app/login/page.tsx" })).toBe("app/login/page.tsx");
     expect(blockTarget(config, { path: "html/login-01.html", framework: "html", target: "login.html" })).toBe("login.html");
-    expect(componentTarget(config, "button", { path: "vue/Button.vue", type: "vue" })).toBe("components/ui/button/Button.vue");
+    expect(componentTarget(config, "button", { path: "react/button.tsx", type: "react" })).toBe("components/ui/button.tsx");
   });
 
   it("refuse a target that climbs out of the project", () => {

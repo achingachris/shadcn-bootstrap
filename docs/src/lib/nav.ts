@@ -26,8 +26,6 @@ export const gettingStarted: NavItem[] = [
 export const frameworkNav: NavItem[] = [
   { title: "React", href: "/docs/frameworks/react/" },
   { title: "Next.js", href: "/docs/frameworks/next/" },
-  { title: "Vue", href: "/docs/frameworks/vue/" },
-  { title: "Angular", href: "/docs/frameworks/angular/" },
   { title: "HTML", href: "/docs/frameworks/html/" },
 ];
 

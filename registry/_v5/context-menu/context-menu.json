@@ -34,29 +34,6 @@
     {
       "path": "react/context-menu.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/ContextMenu.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ContextMenuTrigger.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/context-menu.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [
@@ -65,6 +42,6 @@
   "cssVars": [],
   "notes": [
     "It opens on the browser's <code>contextmenu</code> event: a right click on desktop, a long press on Android. Safari on iPhone and iPad fires no <code>contextmenu</code> event for a long press, so there it doesn't open. Give touch users another way to the same actions, such as a <a href=\"/docs/v5/components/dropdown-menu/\">Dropdown Menu</a> button.",
-    "Bootstrap's dropdown can't open at the pointer from markup alone. The React, Vue and Angular components move a hidden toggle to the pointer and click it; in plain HTML add the script below, which does the same."
+    "Bootstrap's dropdown can't open at the pointer from markup alone. The React component moves a hidden toggle to the pointer and clicks it; in plain HTML add the script below, which does the same."
   ]
 }

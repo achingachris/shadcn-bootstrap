@@ -17,14 +17,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "620px"
   },
@@ -40,18 +32,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/session-expired/page.module.css"
-    },
-    {
-      "path": "vue/pages/session-expired/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/session-expired/index.vue"
-    },
-    {
-      "path": "angular/app/session-expired/session-expired-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/session-expired/session-expired-page.ts"
     },
     {
       "path": "html/auth-07.html",

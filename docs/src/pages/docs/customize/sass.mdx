@@ -75,7 +75,7 @@ Without it nothing errors, and nothing matches: Bootstrap reads `--theme-bg` whi
 
 Import the compiled `css/bootstrap.css` where you would import Bootstrap's CSS, then `shadcn-bootstrap`, as in [Installation](/docs/installation/). The order is what matters.
 
-Run only Bootstrap's file through the prefixer. shadcn's tokens (`--primary`, `--background`, `--radius`) have no prefix on purpose, and prefixing them breaks every component. For the same reason, don't `@use` shadcn-bootstrap's CSS in the Sass file you prefix, and if your bundler (Vite, Next.js, Angular) runs PostCSS over every stylesheet, keep this plugin out of its config: compile and prefix Bootstrap as its own script, and import the result.
+Run only Bootstrap's file through the prefixer. shadcn's tokens (`--primary`, `--background`, `--radius`) have no prefix on purpose, and prefixing them breaks every component. For the same reason, don't `@use` shadcn-bootstrap's CSS in the Sass file you prefix, and if your bundler (Vite, Next.js) runs PostCSS over every stylesheet, keep this plugin out of its config: compile and prefix Bootstrap as its own script, and import the result.
 
 ## Layer order
 

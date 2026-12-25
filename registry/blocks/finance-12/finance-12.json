@@ -7,10 +7,6 @@
   "categories": ["finance"],
   "registryDependencies": ["button", "card"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": {
-    "vue": ["@lucide/vue"],
-    "angular": ["@lucide/angular"]
-  },
   "meta": { "iframeHeight": "460px" },
   "files": [
     {
@@ -24,18 +20,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/finance/paywall/page.module.css"
-    },
-    {
-      "path": "vue/pages/finance/paywall/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/finance/paywall/index.vue"
-    },
-    {
-      "path": "angular/app/finance/paywall/paywall-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/finance/paywall/paywall-page.ts"
     },
     {
       "path": "html/finance-12.html",

@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/DocsLayout.astro
 title: CLI
-description: Set up a React, Next.js, Vue, Angular or plain HTML project on Bootstrap 5.3 and copy components and their CSS into it.
+description: Set up a React, Next.js or plain HTML project on Bootstrap 5.3 and copy components and their CSS into it.
 ---
 import Terminal from "../../../components/Terminal.astro";
 import CodeBlock from "../../../components/CodeBlock.astro";
@@ -86,7 +86,7 @@ The CLI is the `bin` of the `shadcn-bootstrap` npm package, so `npx` runs it wit
 
 1. Detects your framework and writes `components.json`.
 2. Asks for a base color and copies `tokens.css` and `bridge.css`, plus an empty `components/index.css` that `add` fills with `@import`s.
-3. In React and Vue projects, copies `lib/utils.ts`, the `cn` helper the components use.
+3. In React and Next.js projects, copies `lib/utils.ts`, the `cn` helper the components use.
 4. Installs Bootstrap {bootstrap5.version} and `@popperjs/core`, which Bootstrap 5's JavaScript needs, with your package manager (npm, pnpm, Yarn or Bun, from the lockfile). TypeScript projects also get `@types/bootstrap`. Plain HTML links Bootstrap from the CDN instead, with Popper in the bundle.
 5. Wires it all into your entry file: Bootstrap's CSS, then `tokens.css`, `bridge.css` and `components/index.css`, ahead of your own stylesheets so they still win, and Bootstrap's JavaScript, loaded in the browser only.
 
@@ -98,22 +98,19 @@ Every edit checks first, so running `init` again changes nothing that's already 
 | --- | --- | --- | --- | --- |
 | `react` in `package.json` | React (Vite) | `src/components/ui/*.tsx` | `src/styles/` | `src/main.tsx`: CSS imports and `import "bootstrap"` |
 | `next.config.*` or `next` | Next.js (App Router) | `components/ui/*.tsx` | `styles/` | `app/layout.tsx`: CSS imports and `<BootstrapClient />`, a client component it creates in `components/` |
-| `vue` in `package.json` | Vue (Vite) | `src/components/ui/<name>/*.vue` | `src/styles/` | `src/main.ts`: CSS imports and `import "bootstrap"` |
-| `nuxt.config.*` or `nuxt` | Nuxt | `components/ui/<name>/*.vue` | `assets/css/` | `css` in `nuxt.config.ts`, a `components` entry that keeps Nuxt from also registering each component's `index.ts`, and a `plugins/bootstrap.client.ts` it creates |
-| `angular.json` or `@angular/core` | Angular | `src/app/ui/*.ts` | `src/styles/` | `styles` in `angular.json`, and `afterNextRender(() => import("bootstrap"))` in the root component |
 | none of these | Plain HTML | none (classes only) | `css/` | `index.html`: the `<link>` tags (Bootstrap's with SRI) and Bootstrap's `<script>` |
 
-Detection checks `package.json` and config files in this order: Next.js, Nuxt, Angular, React, Vue, then plain HTML. With Next.js's Pages Router (no `app/layout`), `init` adds the CSS imports to `pages/_app.tsx` and loads Bootstrap's JavaScript there, guarded by `typeof window`. In plain HTML, a page that links another version of Bootstrap is moved to {bootstrap5.version}, and one that links `bootstrap.rtl.css` keeps the right-to-left file.
+Detection checks `package.json` and config files in this order: Next.js, React, then plain HTML. With Next.js's Pages Router (no `app/layout`), `init` adds the CSS imports to `pages/_app.tsx` and loads Bootstrap's JavaScript there, guarded by `typeof window`. In plain HTML, a page that links another version of Bootstrap is moved to {bootstrap5.version}, and one that links `bootstrap.rtl.css` keeps the right-to-left file.
 
-In Next.js the paths follow your `@/*` alias, so a `src/` project gets `src/components/ui/` and `src/styles/`. Nuxt 4 puts everything under `app/`. Without an `@/*` alias (a fresh Vite React project), the files the CLI copies import each other through relative paths instead.
+In Next.js the paths follow your `@/*` alias, so a `src/` project gets `src/components/ui/` and `src/styles/`. Without an `@/*` alias (a fresh Vite React project), the files the CLI copies import each other through relative paths instead.
+
+Vue, Nuxt and Angular are no longer supported. In a project that uses one, every command stops without changing anything and names the last version with those components: `npx shadcn-bootstrap@0.0.9`.
 
 <FrameworkTabs label="Project type">
   <Fragment slot="react">
     <Terminal title="Next.js project" command="npx shadcn-bootstrap init --bootstrap 5" output={init.next} planned={V5_VERSION} />
     <Terminal title="React project (Vite)" command="npx shadcn-bootstrap init --bootstrap 5" output={init.react} planned={V5_VERSION} />
   </Fragment>
-  <Terminal slot="vue" title="Vue project" command="npx shadcn-bootstrap init --bootstrap 5" output={init.vue} planned={V5_VERSION} />
-  <Terminal slot="angular" title="Angular project" command="npx shadcn-bootstrap init --bootstrap 5" output={init.angular} planned={V5_VERSION} />
   <Terminal slot="html" title="Plain HTML project" command="npx shadcn-bootstrap init --bootstrap 5" output={init.html} planned={V5_VERSION} />
 </FrameworkTabs>
 
@@ -137,12 +134,10 @@ If `components.json` pins a release from before {V5_VERSION}, its registry has n
 
 ## add
 
-Copies components and everything they depend on. For each one it writes its CSS to `<styles>/components/` and adds an `@import` for it to `components/index.css`, the file `init` already connected, so there's nothing to import by hand. Framework projects also get the component source (`components/ui/checkbox.tsx` in Next.js, `src/components/ui/checkbox.tsx` in React with Vite, `src/components/ui/checkbox/Checkbox.vue`, `src/app/ui/checkbox.ts`).
+Copies components and everything they depend on. For each one it writes its CSS to `<styles>/components/` and adds an `@import` for it to `components/index.css`, the file `init` already connected, so there's nothing to import by hand. Framework projects also get the component source (`components/ui/checkbox.tsx` in Next.js, `src/components/ui/checkbox.tsx` in React with Vite).
 
 <FrameworkTabs label="add checkbox">
   <Terminal slot="react" command="npx shadcn-bootstrap add checkbox" output={addOutput(["checkbox"], "react", 5)} planned={V5_VERSION} title="Next.js project" />
-  <Terminal slot="vue" command="npx shadcn-bootstrap add checkbox" output={addOutput(["checkbox"], "vue", 5)} planned={V5_VERSION} title="Vue project" />
-  <Terminal slot="angular" command="npx shadcn-bootstrap add checkbox" output={addOutput(["checkbox"], "angular", 5)} planned={V5_VERSION} title="Angular project" />
   <Terminal slot="html" command="npx shadcn-bootstrap add checkbox" output={addOutput(["checkbox"], "html", 5)} planned={V5_VERSION} title="Plain HTML project" />
 </FrameworkTabs>
 
@@ -179,7 +174,7 @@ Lists the components for Bootstrap 5.3 and marks the ones you've installed, then
 | `--bootstrap 5` | `init` | Sets the project up for Bootstrap 5.3 |
 | `-y`, `--yes` | `init` | Takes the defaults (zinc) and asks nothing. Also the default when there's no terminal to ask in |
 | `--base <color>` | `init` | Base color: `zinc`, `slate`, `gray`, `neutral` or `stone` |
-| `--framework <name>` | `init` | Skips detection: `next`, `react`, `vue`, `nuxt`, `angular` or `html` |
+| `--framework <name>` | `init` | Skips detection: `next`, `react` or `html` |
 | `--overwrite` | `init`, `add` | Replaces files even if you've changed them. With `init --bootstrap 5`, switches a project that's set up for the other version |
 | `--no-install` | `init`, `add` | Prints the install commands instead of running them |
 | `--registry <url>` | all | Reads another registry for this run |

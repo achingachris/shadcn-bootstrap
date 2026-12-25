@@ -29,42 +29,6 @@
     {
       "path": "react/toast.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Toast.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ToastAction.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ToastClose.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ToastDescription.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ToastTitle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/Toaster.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/toast.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

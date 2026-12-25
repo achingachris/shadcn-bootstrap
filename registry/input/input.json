@@ -21,18 +21,6 @@
     {
       "path": "react/input.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Input.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/input.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

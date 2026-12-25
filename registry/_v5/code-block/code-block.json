@@ -43,61 +43,6 @@
       "path": "react/code-block.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/CodeBlock.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CodeBlockActions.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CodeBlockContent.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CodeBlockCopyButton.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CodeBlockFooter.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CodeBlockHeader.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CodeBlockLine.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CodeBlockTitle.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/code-block.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [

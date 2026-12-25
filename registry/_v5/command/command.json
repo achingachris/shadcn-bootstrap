@@ -40,60 +40,6 @@
       "path": "react/command.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Command.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CommandDialog.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CommandEmpty.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CommandGroup.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CommandInput.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CommandItem.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CommandList.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CommandSeparator.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CommandShortcut.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/command.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

@@ -69,15 +69,16 @@ describe("build-registry", () => {
     const files = [
       { path: "alert.example.html", type: "example" },
       { path: "react/alert.tsx", type: "react" },
-      { path: "vue/Alert.vue", type: "vue", shared: true },
+      { path: "react/alert-title.tsx", type: "react", shared: true },
     ];
     write(dir, {
       "registry/_v5/unsupported.json": JSON.stringify({ alert: "Use card.", nope: "Use alert." }),
       "registry/_v5/alert/alert.json": JSON.stringify({ ...json(root, "registry/alert/alert.json"), files, registryDependencies: ["select", "missing"], variants: [{ name: "x", classes: "alert theme-info" }] }),
       "registry/_v5/alert/alert.example.html": `<div class="alert md:d-flex d-md-flex" id="btn-outline">Text</div>\n`,
       "registry/_v5/alert/react/alert.tsx": `export const a = <a data-slot="menu-item" className={cn("alert", on ? "btn-solid" : "btn-primary")} />; // menu-divider\n`,
-      "registry/_v5/alert/vue/Alert.vue": "<template></template>\n",
-      "registry/_v5/alert/vue/index.ts": "export {};\n",
+      "registry/alert/react/alert-title.tsx": `export const b = <b className="theme-danger" />;\n`,
+      "registry/_v5/alert/react/alert-title.tsx": "export {};\n",
+      "registry/_v5/alert/react/extra.ts": "export {};\n",
     });
     const { status, stderr } = spawnSync(process.execPath, [join(dir, "scripts/build-registry.mjs")], { encoding: "utf8" });
     expect(status).toBe(1);
@@ -85,11 +86,11 @@ describe("build-registry", () => {
     const expected = [
       `alert: registryDependency "select" has no Bootstrap 5 version`,
       `alert: unknown registryDependency "missing"`,
-      `alert: "vue/Alert.vue" is marked "shared" but has its own copy`,
-      `alert: vue/index.ts isn't listed in alert.json`,
+      `alert: "react/alert-title.tsx" is marked "shared" but has its own copy`,
+      `alert: react/extra.ts isn't listed in alert.json`,
       `alert: alert.example.html uses .md:d-flex, which only Bootstrap 6 defines`,
       `alert: react/alert.tsx uses .btn-solid, which only Bootstrap 6 defines`,
-      `alert: vue/Alert.vue uses .theme-danger, which only Bootstrap 6 defines`,
+      `alert: react/alert-title.tsx uses .theme-danger, which only Bootstrap 6 defines`,
       `alert: alert.json variants uses .theme-info, which only Bootstrap 6 defines`,
       `unsupported.json: "alert" has a Bootstrap 5 version`,
       `unsupported.json: "nope" isn't a component`,

@@ -17,14 +17,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "580px"
   },
@@ -34,18 +26,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/verify-email/page.tsx"
-    },
-    {
-      "path": "vue/pages/verify-email/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/verify-email/index.vue"
-    },
-    {
-      "path": "angular/app/verify-email/verify-email-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/verify-email/verify-email-page.ts"
     },
     {
       "path": "html/auth-03.html",

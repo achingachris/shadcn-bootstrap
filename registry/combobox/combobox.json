@@ -41,58 +41,6 @@
     {
       "path": "react/combobox.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Combobox.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxEmpty.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxInput.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxList.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxControl.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxControlInput.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxControlItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxControlList.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/combobox.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

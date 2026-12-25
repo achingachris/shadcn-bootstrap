@@ -1,14 +1,14 @@
 ---
 name: shadcn-bootstrap-install
-description: Add shadcn-bootstrap to a plain HTML or server-rendered project from the jsDelivr CDN or npm. Covers the stylesheet order (Bootstrap first, then shadcn-bootstrap), loading Bootstrap 6's ESM JavaScript, base color theme files, and writing Bootstrap 6 markup that picks up the shadcn look. Use when installing shadcn-bootstrap, adding it to a static site or server templates (Django, Rails, Laravel, PHP), linking it from a CDN, importing its CSS from npm without a framework, or when buttons and cards look like stock Bootstrap instead of shadcn. For React, Next.js, Vue or Angular, use the matching framework skill instead.
+description: Add shadcn-bootstrap to a plain HTML or server-rendered project from the jsDelivr CDN or npm. Covers the stylesheet order (Bootstrap first, then shadcn-bootstrap), loading Bootstrap 6's ESM JavaScript, base color theme files, and writing Bootstrap 6 markup that picks up the shadcn look. Use when installing shadcn-bootstrap, adding it to a static site or server templates (Django, Rails, Laravel, PHP), linking it from a CDN, importing its CSS from npm without a framework, or when buttons and cards look like stock Bootstrap instead of shadcn. For React or Next.js, use the matching framework skill instead.
 guide: /docs/installation/
 ---
 
 # Install shadcn-bootstrap (plain HTML)
 
-shadcn-bootstrap targets Bootstrap 6 (`6.0.0-alpha.2`). It ships CSS in three layers on top of stock Bootstrap: **tokens** (shadcn's `--background`, `--primary`, `--ring`, `--radius`…), a **bridge** that maps them onto Bootstrap's `--bs-*` variables, and **component CSS**. Plain HTML projects use the CSS and write Bootstrap 6 markup directly; the React, Vue and Angular components are for framework projects.
+shadcn-bootstrap targets Bootstrap 6 (`6.0.0-alpha.2`). It ships CSS in three layers on top of stock Bootstrap: **tokens** (shadcn's `--background`, `--primary`, `--ring`, `--radius`…), a **bridge** that maps them onto Bootstrap's `--bs-*` variables, and **component CSS**. Plain HTML projects use the CSS and write Bootstrap 6 markup directly; the React components are for React and Next.js projects.
 
-Using a framework? Use `shadcn-bootstrap-react`, `shadcn-bootstrap-next`, `shadcn-bootstrap-vue` or `shadcn-bootstrap-angular` instead.
+Using React or Next.js? Use `shadcn-bootstrap-react` or `shadcn-bootstrap-next` instead.
 
 ## Workflow
 

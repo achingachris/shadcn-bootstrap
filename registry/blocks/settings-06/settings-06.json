@@ -7,7 +7,6 @@
   "categories": ["settings"],
   "registryDependencies": ["badge", "button", "table"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "720px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/settings/billing/page.tsx"
-    },
-    {
-      "path": "vue/pages/settings/billing/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/settings/billing/index.vue"
-    },
-    {
-      "path": "angular/app/settings/billing/billing-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/settings/billing/billing-page.ts"
     },
     {
       "path": "html/settings-06.html",

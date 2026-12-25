@@ -27,22 +27,6 @@
     {
       "path": "react/button.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Button.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/button.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

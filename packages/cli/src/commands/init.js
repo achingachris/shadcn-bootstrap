@@ -1,11 +1,11 @@
 // init: detect the framework, settle the Bootstrap version (6, or 5.3 with --bootstrap 5), write
-// components.json, copy tokens.css, bridge.css, an empty components/index.css and (React, Vue)
+// components.json, copy tokens.css, bridge.css, an empty components/index.css and (React)
 // lib/utils.ts, install Bootstrap and wire it all into the app's entry file.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { installPackages, placeFile, report, rewriteImports } from "../files.js";
 import {
-  CONFIG, FRAMEWORKS, OWN_CONFIG, aliasRoot, bootstrapMajor, configFile, defaultPaths, detectFramework, findBootstrap5, readConfig,
+  CONFIG, FRAMEWORKS, OWN_CONFIG, aliasRoot, bootstrapMajor, checkFramework, configFile, defaultPaths, detectFramework, findBootstrap5, readConfig,
   usesTypeScript, writeConfig,
 } from "../project.js";
 import { openRegistry, registryUrl } from "../registry.js";
@@ -67,7 +67,8 @@ export async function init(cwd, flags) {
   const raw = existsSync(join(cwd, file)) ? readJson(join(cwd, file)) : null;
   if (existsSync(join(cwd, file)) && !raw) throw new CliError(`${file} is not valid JSON.`);
   const existing = raw?.framework ? readConfig(cwd) : null;
-  let framework = flags.framework ?? existing?.framework ?? detectFramework(cwd);
+  const framework = flags.framework ?? existing?.framework ?? detectFramework(cwd);
+  checkFramework(framework);
   if (!FRAMEWORKS[framework]) throw new CliError(`Unknown framework "${framework}". Use one of: ${Object.keys(FRAMEWORKS).join(", ")}.`);
   ok(`${flags.framework || existing ? "Framework" : "Detected"}: ${FRAMEWORKS[framework].label}`);
 
@@ -121,7 +122,7 @@ export async function init(cwd, flags) {
   if (!existsSync(join(cwd, `${styles}/components/index.css`))) put(`${styles}/components/index.css`, INDEX_HEADER);
 
   const source = FRAMEWORKS[framework].source;
-  if (source === "react" || source === "vue") {
+  if (source === "react") {
     const lib = registry.index.lib.find((l) => l.frameworks.includes(source));
     const dest = `${config.paths.utils}.ts`;
     put(dest, rewriteImports(await registry.read(lib.path, lib.sha256), dest, cwd, config));
@@ -138,7 +139,7 @@ export async function init(cwd, flags) {
   }
   wire(cwd, config, { major, bootstrap });
 
-  if ((source === "react" || source === "vue") && framework !== "nuxt" && !aliasRoot(cwd, framework).alias) {
+  if (source === "react" && !aliasRoot(cwd, framework).alias) {
     info();
     info(dim(`No "@/*" path alias found in tsconfig.json, so components import each other through relative paths.`));
   }

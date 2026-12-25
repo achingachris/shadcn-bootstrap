@@ -16,7 +16,7 @@ Usage: npx shadcn-bootstrap <command> [options]
 
 Commands
   init                 Set up the project: components.json, tokens.css, bridge.css,
-                       lib/utils.ts (React, Vue), Bootstrap (npm, or CDN links in
+                       lib/utils.ts (React), Bootstrap (npm, or CDN links in
                        plain HTML), and the imports in your entry file
   add <names…>         Copy components or blocks (and what they need) into the project
   diff [names…]        Compare your copies with the registry ("init" for the files
@@ -28,7 +28,7 @@ Options
   --bootstrap <5|6>    init: the Bootstrap version to set up (default 6). Every other command
                        follows the version init chose; 5 is Bootstrap 5.3
   --base <color>       init: base color (zinc, slate, gray, neutral, stone)
-  --framework <name>   init: skip detection (next, react, vue, nuxt, angular, html)
+  --framework <name>   init: skip detection (next, react, html)
   --registry <url>     Use another registry (default: this version's on jsDelivr)
   --overwrite          Replace files even if you've changed them; with init --bootstrap,
                        switch a project that's already set up to the other version

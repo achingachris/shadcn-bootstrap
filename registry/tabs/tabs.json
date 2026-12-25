@@ -28,34 +28,6 @@
     {
       "path": "react/tabs.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Tabs.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TabsContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TabsList.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TabsTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/tabs.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

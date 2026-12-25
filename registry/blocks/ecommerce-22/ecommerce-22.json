@@ -16,18 +16,6 @@
       "target": "app/checkout/payment/page.tsx"
     },
     {
-      "path": "vue/pages/checkout/payment/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/checkout/payment/index.vue"
-    },
-    {
-      "path": "angular/app/checkout/payment/payment-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/checkout/payment/payment-page.ts"
-    },
-    {
       "path": "html/ecommerce-22.html",
       "type": "page",
       "framework": "html",

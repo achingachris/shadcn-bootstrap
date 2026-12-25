@@ -29,51 +29,6 @@
       "path": "react/empty.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Empty.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/EmptyContent.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/EmptyDescription.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/EmptyHeader.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/EmptyMedia.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/EmptyTitle.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/empty.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],

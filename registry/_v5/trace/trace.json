@@ -36,61 +36,6 @@
       "path": "react/trace.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Trace.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TraceLine.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TraceIcon.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TraceTitle.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TraceDescription.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TraceCollapsible.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TraceCollapsibleTrigger.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TraceCollapsibleContent.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/trace.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [

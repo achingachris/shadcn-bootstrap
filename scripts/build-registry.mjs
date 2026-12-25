@@ -143,7 +143,7 @@ async function writeComponents(list, to, contentsOf) {
       title: m.title,
       description: m.description,
       tier: m.tier,
-      frameworks: [...new Set(m.files.map((f) => f.type).filter((t) => ["react", "vue", "angular"].includes(t)))],
+      frameworks: [...new Set(m.files.map((f) => f.type).filter((t) => t === "react"))],
       registryDependencies: m.registryDependencies,
     });
   }
@@ -176,7 +176,7 @@ for (const b of blocks) {
   });
 }
 
-// Shared helpers the React and Vue components import from "@/lib/utils".
+// Shared helpers the React components import from "@/lib/utils".
 const libSource = await readFile(join(registryDir, "_lib/utils.ts"), "utf8");
 const cssDir = join(dist, "css");
 const stripMap = (css) => css.replace(/\n?\/\*# sourceMappingURL=[^*]+\*\/\s*$/, "\n");
@@ -209,7 +209,7 @@ async function writeRegistry(to, { bootstrap, bridge, header, ...contents }) {
     version: pkg.version,
     bootstrap: await bootstrapInfo(bootstrap),
     styles,
-    lib: [{ path: "lib/utils.ts", sha256: sha256(libSource), frameworks: ["react", "vue"] }],
+    lib: [{ path: "lib/utils.ts", sha256: sha256(libSource), frameworks: ["react"] }],
     ...contents,
   };
   await write(join(to, "registry.json"), JSON.stringify(registry, null, 2) + "\n");
@@ -302,8 +302,8 @@ function classesIn(sheets) {
 }
 
 /**
- * The class names a source writes out. In class="…", :class="…", className="…", cn("…") and
- * Angular's `class: "…"` that is every word. In any other JavaScript string (variant maps,
+ * The class names a source writes out. In class="…", className="…" and cn("…") that is
+ * every word. In any other JavaScript string (variant maps,
  * conditionals) only words with a "-" or ":" are taken, since "menu" may be a role. Other
  * attributes and data-* values, which often share a class's name, are skipped.
  */
@@ -313,7 +313,7 @@ function classNames(source) {
   for (const m of code.matchAll(/"([^"]*)"|'([^'\n]*)'|`([^`"'\n]*)`/g)) {
     const before = code.slice(Math.max(0, m.index - 60), m.index);
     const attribute = before.match(/([\w:.\][-]+)=\{?$/)?.[1] ?? before.match(/([\w-]+)["']?:\s*$/)?.[1];
-    const isClass = /^:?(class|className)$/.test(attribute) || /\bcn\(\s*$/.test(before);
+    const isClass = /^(class|className)$/.test(attribute) || /\bcn\(\s*$/.test(before);
     if (!isClass && (/=\{?$/.test(before) || /^(data|aria|role|id|selector)\b/.test(attribute))) continue;
     const words = (m[1] ?? m[2] ?? m[3]).split(/\s+/).map((w) => w.replace(/^\W+|\W+$/g, ""));
     found.push(...words.filter((w) => w && (isClass || /[-:]/.test(w))));

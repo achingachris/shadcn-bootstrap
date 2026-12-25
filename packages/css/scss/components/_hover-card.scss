@@ -14,7 +14,7 @@
 // positioned against the trigger and does not flip at the viewport edge; choose data-side.
 //
 // data-dismissed on .hover-card hides an open card (WCAG 1.4.13, Content on Hover or Focus).
-// The React, Vue and Angular components set it on Escape and remove it when the pointer comes
+// The React component sets it on Escape and removes it when the pointer comes
 // back or focus moves in from outside. Plain HTML needs the same small handler for Escape.
 @layer custom {
   .hover-card {

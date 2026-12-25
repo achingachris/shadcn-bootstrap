@@ -7,7 +7,6 @@
   "categories": ["ecommerce"],
   "registryDependencies": ["button", "separator"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "440px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/checkout/confirmation/page.tsx"
-    },
-    {
-      "path": "vue/pages/checkout/confirmation/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/checkout/confirmation/index.vue"
-    },
-    {
-      "path": "angular/app/checkout/confirmation/confirmation-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/checkout/confirmation/confirmation-page.ts"
     },
     {
       "path": "html/ecommerce-23.html",

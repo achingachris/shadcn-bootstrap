@@ -25,33 +25,6 @@
     {
       "path": "react/collapsible.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Collapsible.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CollapsibleContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CollapsibleTrigger.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/collapsible.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

@@ -1,12 +1,12 @@
 ---
 name: shadcn-bootstrap-component
-description: Change or review a component in the shadcn-bootstrap repository. Every catalog component is already built (shadcn/ui's 66, the Bootstrap 6 components shadcn/ui has no counterpart for, and the Footer block part). Covers confirming what Bootstrap 6 already ships (including Alpha 2 pieces such as combobox-control and dialog-2xl) before writing anything new, the @layer custom SCSS partial (Bootstrap --bs-* tokens first, properties second), React, Vue and Angular sources that render identical classes, the registry manifest and example.html, catalog release targets, teaching the docs converter (COMPONENTS and RULES in docs/src/lib/frameworks.ts) the markup, the Bootstrap 5.3 version in registry/_v5, and the checks. Use when fixing or extending a registry component, aligning with a Bootstrap 6 alpha, updating frameworks.ts, or reviewing a component pull request here. Not for using components in an app (shadcn-bootstrap-components).
+description: Change or review a component in the shadcn-bootstrap repository. Every catalog component is already built (shadcn/ui's 66, the Bootstrap 6 components shadcn/ui has no counterpart for, and the Footer block part). Covers confirming what Bootstrap 6 already ships (including Alpha 2 pieces such as combobox-control and dialog-2xl) before writing anything new, the @layer custom SCSS partial (Bootstrap --bs-* tokens first, properties second), a React source that renders the same classes as the HTML, the registry manifest and example.html, catalog release targets, teaching the docs converter (COMPONENTS and RULES in docs/src/lib/frameworks.ts) the markup, the Bootstrap 5.3 version in registry/_v5, and the checks. Use when fixing or extending a registry component, aligning with a Bootstrap 6 alpha, updating frameworks.ts, or reviewing a component pull request here. Not for using components in an app (shadcn-bootstrap-components).
 guide: /docs/
 ---
 
 # Contribute a component to shadcn-bootstrap
 
-shadcn-bootstrap targets Bootstrap 6 (`6.0.0-alpha.2`). Every component in `registry/catalog.json` is built: shadcn/ui's 66, Bootstrap 6 components shadcn/ui has no counterpart for (`origin: "bootstrap"`, such as Chip, Navbar and Stepper, designed the shadcn/ui way), and Footer (`origin: "project"`, `section: "blocks"`, listed under UI Blocks). A component here is: one SCSS partial that restyles Bootstrap 6 markup, thin React, Vue and Angular sources that map shadcn's props to those Bootstrap classes, a registry manifest, and reference markup the docs turn into four framework tabs. Behavior always comes from Bootstrap's JavaScript (`data-bs-*`), never from the components. Most work now is fixing, extending or restyling an existing entry, or catching up when Bootstrap's alpha changes names.
+shadcn-bootstrap targets Bootstrap 6 (`6.0.0-alpha.2`). Every component in `registry/catalog.json` is built: shadcn/ui's 66, Bootstrap 6 components shadcn/ui has no counterpart for (`origin: "bootstrap"`, such as Chip, Navbar and Stepper, designed the shadcn/ui way), and Footer (`origin: "project"`, `section: "blocks"`, listed under UI Blocks). A component here is: one SCSS partial that restyles Bootstrap 6 markup, a thin React source that maps shadcn's props to those Bootstrap classes, a registry manifest, and reference markup the docs turn into React and HTML tabs. Behavior always comes from Bootstrap's JavaScript (`data-bs-*`), never from the components. Most work now is fixing, extending or restyling an existing entry, or catching up when Bootstrap's alpha changes names.
 
 Read `AGENTS.md` at the repo root first. This skill follows its "Adding a component" section step by step; when they differ, `AGENTS.md` wins. Use `button`, `card`, `switch` (tier 1) and `dialog`, `tabs`, `combobox` (tier 2) as models.
 
@@ -14,7 +14,7 @@ Read `AGENTS.md` at the repo root first. This skill follows its "Adding a compon
 
 - [ ] Step 1: Find what Bootstrap 6 already ships
 - [ ] Step 2: Write the SCSS partial
-- [ ] Step 3: Write the React, Vue and Angular sources
+- [ ] Step 3: Write the React source
 - [ ] Step 4: Add the manifest, example markup and catalog status
 - [ ] Step 5: Teach the docs converter the markup
 - [ ] Step 6: Build, lint and build the docs
@@ -79,21 +79,22 @@ Create `packages/css/scss/components/_<name>.scss`:
 
 ---
 
-## Step 3: Write the React, Vue and Angular sources
+## Step 3: Write the React source
 
-Keep them thin: map props to Bootstrap classes, add `data-slot`, wire ids and `data-bs-*` attributes, no behavior. All three must render the **same classes** so one CSS file serves them.
+Keep them thin: map props to Bootstrap classes, add `data-slot`, wire ids and `data-bs-*` attributes, no behavior. It must render the **same classes** as the example HTML, so one CSS file serves both.
 
-| | React `registry/<name>/react/<name>.tsx` | Vue `registry/<name>/vue/*.vue` + `index.ts` | Angular `registry/<name>/angular/<name>.ts` |
-| --- | --- | --- | --- |
-| Style | function components, React 19 ref as prop, no `forwardRef` | `<script setup lang="ts">` SFCs | standalone, signal `input()` / `model()` |
-| Props | `variant`, `size`, `className`; `xVariants()` helper | same props, `class` | same inputs, `sb` prefix |
-| Polymorphism | `asChild` (clone the child) | `as` | directive on the native element (`button[sbButton], a[sbButton]`) |
-| Form values | `checked`/`onCheckedChange`, `value`/`onValueChange` | `v-model`, `default-checked` | `model()`, works with `ngModel` on directives |
-| Helpers | `import { cn } from "@/lib/utils"` | `cn` from `@/lib/utils`; variant helpers, injection keys and types go in `utils.ts`, which the SFCs import (`from "./utils"`, never `from "."`: `index.ts` re-exports the SFCs, so that import is circular); `index.ts` exports the parts and `export * from "./utils"` | no `cn`; import siblings from `./button` |
+`registry/<name>/react/<name>.tsx`:
 
-- Composite parts in Angular are elements (`sb-card-header`); native elements get directives (`<input sbInput>`). Export an `Sb<Name>Imports` array when there are several parts.
-- Start a React file with `"use client"` when it uses state, context or effects.
-- Cross-component imports use `@/components/ui/<dep>` in React and Vue and `./<dep>` in Angular; list each dependency in the manifest.
+| | |
+| --- | --- |
+| Style | function components, React 19 ref as prop, no `forwardRef` |
+| Props | `variant`, `size`, `className`; `xVariants()` helper |
+| Polymorphism | `asChild` (clone the child) |
+| Form values | `checked`/`onCheckedChange`, `value`/`onValueChange` |
+| Helpers | `import { cn } from "@/lib/utils"` |
+
+- Start the file with `"use client"` when it uses state, context or effects.
+- Cross-component imports use `@/components/ui/<dep>`; list each dependency in the manifest.
 - Mirror shadcn's API names and parts (check ui.shadcn.com); document deliberate differences in a comment at the top of the file, as `dialog.tsx` and `dropdown-menu.tsx` do.
 
 ---
@@ -113,11 +114,7 @@ Keep them thin: map props to Bootstrap classes, add `data-slot`, wire ids and `d
   "files": [
     { "path": "widget.css", "type": "css" },
     { "path": "widget.example.html", "type": "example" },
-    { "path": "react/widget.tsx", "type": "react" },
-    { "path": "vue/Widget.vue", "type": "vue" },
-    { "path": "vue/index.ts", "type": "vue" },
-    { "path": "vue/utils.ts", "type": "vue" },
-    { "path": "angular/widget.ts", "type": "angular" }
+    { "path": "react/widget.tsx", "type": "react" }
   ],
   "registryDependencies": [],
   "cssVars": ["--card", "--card-foreground", "--radius"],
@@ -135,13 +132,12 @@ Keep them thin: map props to Bootstrap classes, add `data-slot`, wire ids and `d
 
 ## Step 5: Teach the docs converter the markup
 
-The React / Vue / Angular tabs on every docs page are generated from the HTML by `docs/src/lib/frameworks.ts`; never hand-write framework snippets. Extend `map()`:
+The React tab on every docs page is generated from the HTML by `docs/src/lib/frameworks.ts`; never hand-write framework snippets. Extend `map()`:
 
-- Simple parts that map one class to one component go in the declarative `RULES` array: `{ comp: "WidgetHeader", module: "widget", cls: "widget-header", angular: el_("sb-widget-header") }`, with `props` (class to prop), `bools`, `attrProps`, `drop` (attributes the component renders itself, such as `role`, `aria-*`, `data-bs-*`), `asChildTags` and `noChildren` as needed.
+- Simple parts that map one class to one component go in the declarative `RULES` array: `{ comp: "WidgetHeader", module: "widget", cls: "widget-header" }`, with `props` (class to prop), `bools`, `attrProps`, `drop` (attributes the component renders itself, such as `role`, `aria-*`, `data-bs-*`), `asChildTags` and `noChildren` as needed.
 - Root components whose props come from classes (variants, sizes) go in `COMPONENTS` plus a branch in `map()`; parts that depend on siblings, children or styles go in `mapComposite()`.
-- Angular uses `dir_("sbWidget")` for directives and `el_("sb-widget")` for elements.
 
-Then open the page and read all four tabs: every example should produce idiomatic component usage with correct imports, and nothing should fall back to raw classes.
+Then open the page and read both tabs: every example should produce idiomatic component usage with correct imports, and nothing should fall back to raw classes.
 
 ---
 
@@ -150,7 +146,7 @@ Then open the page and read all four tabs: every example should produce idiomati
 ```sh
 npm run build       # dist/css, validates and builds dist/registry, regenerates the plan
 npm run lint        # stylelint over packages/css/**/*.scss
-npm run typecheck   # React, Vue and Angular sources (Step 7)
+npm run typecheck   # the React sources (Step 7)
 npm run docs:build  # build, then the static docs into docs/dist
 ```
 
@@ -160,10 +156,10 @@ npm run docs:build  # build, then the static docs into docs/dist
 
 ## Step 7: Type-check the sources
 
-`npm run typecheck` (`scripts/typecheck-registry.mjs`) copies the sources into the layout the CLI installs them in, under `typecheck/.stage/` (`components/ui/` for React, `components/ui/<name>/` for Vue, one flat folder for Angular, `registry/_lib/utils.ts` as `@/lib/utils`), then runs `tsc` (React 19), `vue-tsc` (Vue 3) and `ngc` with `strictTemplates` (Angular 20), all `strict`. Errors point at the `registry/` files. CI runs it on every pull request.
+`npm run typecheck` (`scripts/typecheck-registry.mjs`) copies the sources into the layout the CLI installs them in, under `typecheck/.stage/` (`components/ui/`, `registry/_lib/utils.ts` as `@/lib/utils`), then runs `tsc` in `strict` mode against React 19. Errors point at the `registry/` files. CI runs it on every pull request.
 
-- Pass `react`, `vue` or `angular` to check only those: `npm run typecheck react`.
-- React blocks are checked one at a time, each staged at its install paths.
+- Pass `--component <name>` to check one component and its dependencies: `npm run typecheck -- --component button`.
+- Blocks are checked one at a time, each staged at its install paths.
 - The compiler versions live in `typecheck/package.json`; bump them there when the supported framework versions change.
 
 ---

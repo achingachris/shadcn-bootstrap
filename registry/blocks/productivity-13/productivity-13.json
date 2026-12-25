@@ -7,7 +7,6 @@
   "categories": ["productivity"],
   "registryDependencies": ["badge", "button", "grid", "table", "textarea"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "620px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/productivity/sql/page.tsx"
-    },
-    {
-      "path": "vue/pages/productivity/sql/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/productivity/sql/index.vue"
-    },
-    {
-      "path": "angular/app/productivity/sql/sql-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/productivity/sql/sql-page.ts"
     },
     {
       "path": "html/productivity-13.html",

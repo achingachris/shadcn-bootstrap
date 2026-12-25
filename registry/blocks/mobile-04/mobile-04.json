@@ -15,14 +15,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "800px"
   },
@@ -38,18 +30,6 @@
       "type": "file",
       "target": "app/mobile/segmented/page.module.css",
       "framework": "react"
-    },
-    {
-      "path": "vue/pages/mobile/segmented/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/mobile/segmented/index.vue"
-    },
-    {
-      "path": "angular/app/mobile/segmented/segmented-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/mobile/segmented/segmented-page.ts"
     },
     {
       "path": "html/mobile-04.html",

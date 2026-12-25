@@ -33,33 +33,6 @@
     {
       "path": "react/menubar.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Menubar.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/MenubarMenu.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/MenubarTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/menubar.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

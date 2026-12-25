@@ -37,50 +37,6 @@
     {
       "path": "react/command.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Command.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CommandDialog.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CommandEmpty.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CommandGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CommandInput.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CommandItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CommandList.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CommandSeparator.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CommandShortcut.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/command.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

@@ -26,26 +26,6 @@
       "path": "react/aspect-ratio.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/AspectRatio.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/aspect-ratio.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],

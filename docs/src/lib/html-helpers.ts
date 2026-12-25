@@ -1,4 +1,4 @@
-// The script a plain-HTML page adds for behavior the React, Vue and Angular components carry
+// The script a plain-HTML page adds for behavior the React components carry
 // themselves, as the Bootstrap 6 and 5.3 component pages show it. The docs run the same functions
 // on every page and preview.
 import { installContextMenuHelper } from "./context-menu-helper";

@@ -26,18 +26,6 @@
       "target": "app/shop/page.tsx"
     },
     {
-      "path": "vue/pages/shop/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/shop/index.vue"
-    },
-    {
-      "path": "angular/app/shop/shop-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/shop/shop-page.ts"
-    },
-    {
       "path": "html/ecommerce-01.html",
       "type": "page",
       "framework": "html",

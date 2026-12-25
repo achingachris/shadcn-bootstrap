@@ -16,18 +16,6 @@
       "target": "app/settings/appearance/page.tsx"
     },
     {
-      "path": "vue/pages/settings/appearance/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/settings/appearance/index.vue"
-    },
-    {
-      "path": "angular/app/settings/appearance/appearance-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/settings/appearance/appearance-page.ts"
-    },
-    {
       "path": "html/settings-05.html",
       "type": "page",
       "framework": "html",

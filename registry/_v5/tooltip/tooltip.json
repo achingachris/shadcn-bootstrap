@@ -28,42 +28,6 @@
     {
       "path": "react/tooltip.tsx",
       "type": "react"
-    },
-    {
-      "path": "tooltip-behavior.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/Tooltip.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TooltipContent.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TooltipProvider.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TooltipTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "tooltip-behavior.ts",
-      "type": "angular"
-    },
-    {
-      "path": "angular/tooltip.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

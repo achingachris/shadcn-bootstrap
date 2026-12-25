@@ -24,26 +24,6 @@
       "path": "react/message-scroller.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/MessageScroller.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/MessageScrollerContent.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/message-scroller.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [

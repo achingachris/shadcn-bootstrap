@@ -1,7 +1,7 @@
 {
   "name": "shadcn-bootstrap",
   "version": "0.0.9",
-  "description": "Unofficial community port of shadcn/ui for Bootstrap 6: shadcn-style components for React, Next.js, Vue and Angular, plus the CSS that styles them (works with plain HTML too).",
+  "description": "shadcn/ui-style components for React, Next.js and plain HTML, on Bootstrap 6 and Bootstrap 5.3. Copy them into your project with the CLI and own the code.",
   "keywords": [
     "bootstrap",
     "bootstrap6",
@@ -12,8 +12,9 @@
     "components",
     "react",
     "nextjs",
-    "vue",
-    "angular"
+    "html",
+    "bootstrap5",
+    "cli"
   ],
   "license": "MIT",
   "author": "Chris Achinga",

@@ -6,11 +6,22 @@ import { CliError, joinPath, readJson, readText, writeText } from "./util.js";
 export const FRAMEWORKS = {
   next: { label: "Next.js", source: "react" },
   react: { label: "React (Vite)", source: "react" },
-  vue: { label: "Vue (Vite)", source: "vue" },
-  nuxt: { label: "Nuxt", source: "vue" },
-  angular: { label: "Angular", source: "angular" },
   html: { label: "Plain HTML", source: "html" },
 };
+
+/** Frameworks earlier versions supported. Still detected, so their projects aren't taken for plain HTML. */
+export const RETIRED = { vue: "Vue", nuxt: "Nuxt", angular: "Angular" };
+const LAST_WITH_RETIRED = "0.0.9";
+
+/** Stops at a framework this version has no components for, naming the last version that does. */
+export function checkFramework(name) {
+  if (!Object.hasOwn(RETIRED, name)) return;
+  throw new CliError(
+    `${RETIRED[name]} isn't supported anymore: shadcn-bootstrap ${LAST_WITH_RETIRED} is the last version with ${RETIRED[name]} components.\n` +
+      `  Use it by name: npx shadcn-bootstrap@${LAST_WITH_RETIRED} <command>\n` +
+      `  Nothing was changed.`,
+  );
+}
 
 const has = (cwd, ...names) => names.some((n) => existsSync(join(cwd, n)));
 const hasToolConfig = (cwd, base) => {
@@ -86,10 +97,6 @@ export function detectFramework(cwd) {
  * exists. Without it, the CLI rewrites `@/` imports in the files it copies to relative paths.
  */
 export function aliasRoot(cwd, framework) {
-  if (framework === "nuxt") {
-    // Nuxt defines `@` itself as its source folder: app/ in Nuxt 4, the project root before.
-    return { base: has(cwd, "app/app.vue") ? "app" : "", alias: true };
-  }
   for (const file of ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"]) {
     const target = readJson(join(cwd, file))?.compilerOptions?.paths?.["@/*"]?.[0];
     if (target) return { base: target.replace(/^\.\/?/, "").replace(/\/?\*$/, ""), alias: true };
@@ -104,10 +111,6 @@ export function defaultPaths(cwd, framework) {
   switch (framework) {
     case "html":
       return { styles: "css" };
-    case "angular":
-      return { styles: "src/styles", components: "src/app/ui" };
-    case "nuxt":
-      return { styles: joinPath(base, "assets/css"), components: joinPath(base, "components/ui"), utils: joinPath(base, "lib/utils") };
     default:
       return { styles: joinPath(base, "styles"), components: joinPath(base, "components/ui"), utils: joinPath(base, "lib/utils") };
   }
@@ -115,17 +118,11 @@ export function defaultPaths(cwd, framework) {
 
 /**
  * Where a block's files go, worked out from the components folder: `root` is what a file's
- * target is relative to, `parts` the folder for files without a target. React and Vue:
- * components/ui gives root "" and parts components (src/ in Vite, app/ in Nuxt 4), so
- * app/login/page.tsx and pages/login/index.vue land beside components/. Angular: src/app/ui gives
- * root src (targets read app/login/login-page.ts) and parts src/app/components, next to ui/.
+ * target is relative to, `parts` the folder for files without a target. components/ui gives root
+ * "" and parts components (src/ in Vite), so app/login/page.tsx lands beside components/.
  */
 export function blockDirs(config) {
   const ui = config.paths.components ?? "components/ui";
-  if (config.framework === "angular") {
-    const app = ui.replace(/\/?[^/]+$/, "");
-    return { root: app.replace(/\/?[^/]+$/, ""), parts: joinPath(app, "components") };
-  }
   return { root: ui.replace(/\/?components\/ui$/, ""), parts: ui.replace(/\/ui$/, "") };
 }
 
@@ -172,6 +169,7 @@ export function readConfig(cwd) {
     throw new CliError(`${file} is not valid JSON: ${err.message}`);
   }
   if (!config.framework) throw new CliError(`${file} has no "framework". Run "npx shadcn-bootstrap init" to set it up.`);
+  checkFramework(config.framework);
   if (!FRAMEWORKS[config.framework]) throw new CliError(`${file} has an unknown framework "${config.framework}".`);
   config.paths ??= defaultPaths(cwd, config.framework);
   config.installed ??= {};

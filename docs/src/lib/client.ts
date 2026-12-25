@@ -161,7 +161,7 @@ document.querySelector(".docs-sidebar")?.addEventListener("toggle", (event) => {
 // Code syntax: one choice for every example on the site, remembered across pages.
 // Tabs only some groups have (the component pages' "AI prompt") switch their own group.
 const SYNTAX_KEY = "sb-syntax";
-const SHARED_SYNTAX = ["react", "vue", "angular", "html"];
+const SHARED_SYNTAX = ["react", "html"];
 function setSyntax(syntax: string, save = true, only?: HTMLElement) {
   const groups = only && !SHARED_SYNTAX.includes(syntax) ? [only] : document.querySelectorAll<HTMLElement>("[data-syntax-group]");
   groups.forEach((group) => {
@@ -182,7 +182,7 @@ function setSyntax(syntax: string, save = true, only?: HTMLElement) {
 function applySavedSyntax() {
   try {
     const saved = localStorage.getItem(SYNTAX_KEY);
-    if (saved && saved !== "react" && ["vue", "angular", "html"].includes(saved)) setSyntax(saved, false);
+    if (saved === "html") setSyntax(saved, false);
   } catch {}
 }
 applySavedSyntax();

@@ -24,18 +24,6 @@
       "target": "app/data/list/page.tsx"
     },
     {
-      "path": "vue/pages/data/list/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/data/list/index.vue"
-    },
-    {
-      "path": "angular/app/data/list/list-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/data/list/list-page.ts"
-    },
-    {
       "path": "html/data-08.html",
       "type": "page",
       "framework": "html",

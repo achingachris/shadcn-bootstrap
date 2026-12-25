@@ -217,4 +217,4 @@ grep -rnoE '\b(btn-(primary|secondary|success|danger|warning|info|light|dark)|bt
 3. Pages look right in light and dark mode (`data-bs-theme` on `<html>`) and at each breakpoint; a layout that stays stacked usually means a `col-md-*` was missed.
 4. The browser console shows no errors from Bootstrap's JavaScript.
 
-To adopt shadcn-style components in React, Next.js, Vue or Angular next, follow the matching framework skill and `shadcn-bootstrap-components`.
+To adopt shadcn-style components in React or Next.js next, follow the matching framework skill and `shadcn-bootstrap-components`.

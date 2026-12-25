@@ -23,18 +23,6 @@
       "target": "app/legal/terms/page.tsx"
     },
     {
-      "path": "vue/pages/legal/terms/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/legal/terms/index.vue"
-    },
-    {
-      "path": "angular/app/legal/terms/terms-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/legal/terms/terms-page.ts"
-    },
-    {
       "path": "html/content-06.html",
       "type": "page",
       "framework": "html",

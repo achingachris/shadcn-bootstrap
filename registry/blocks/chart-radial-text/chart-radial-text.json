@@ -23,16 +23,6 @@
       "framework": "react"
     },
     {
-      "path": "vue/ChartRadialText.vue",
-      "type": "component",
-      "framework": "vue"
-    },
-    {
-      "path": "angular/chart-radial-text.ts",
-      "type": "component",
-      "framework": "angular"
-    },
-    {
       "path": "html/chart-radial-text.html",
       "type": "page",
       "framework": "html",

@@ -4,7 +4,7 @@
 import { bootstrap, bootstrap5, VERSION } from "./build-info";
 import { addBlockOutput, addOutput } from "./cli-output";
 import login01 from "../../../registry/blocks/login-01/login-01.json";
-import { toFrameworks } from "./frameworks";
+import { toReact } from "./frameworks";
 
 const indent = (s: string, n: number) => s.split("\n").map((l) => (l.trim() ? " ".repeat(n) + l : l)).join("\n");
 
@@ -29,7 +29,7 @@ export const demoHtml = `<div class="card" style="width: 22rem">
   </div>
 </div>`;
 
-const demo = toFrameworks(demoHtml).parts;
+const demo = toReact(demoHtml);
 
 /** Uses Bootstrap's data API, so it only works once Bootstrap's JavaScript is loaded. */
 export const jsDemoHtml = `<div style="width: 20rem">
@@ -82,7 +82,7 @@ export const modeToggleHtml = `<div role="group" aria-label="Color mode" class="
   show(root.getAttribute("data-bs-theme") ?? "system");
 </script>`;
 
-/** The `choose()` body shared by the framework ModeToggles. */
+/** The body of the ModeToggle's `choose()`. */
 const chooseBody = (n: number) =>
   indent(
     `const root = document.documentElement;
@@ -196,11 +196,11 @@ export function BootstrapClient() {
   }, []);
   return null;
 }`,
-  page: `${demo.reactImports.join("\n")}
+  page: `${demo.imports.join("\n")}
 
 export default function Page() {
   return (
-${indent(demo.reactMarkup, 4)}
+${indent(demo.markup, 4)}
   );
 }`,
   modeToggle: reactModeToggle(true),
@@ -236,174 +236,14 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>,
 );`,
-  app: `${demo.reactImports.join("\n")}
+  app: `${demo.imports.join("\n")}
 
 export default function App() {
   return (
-${indent(demo.reactMarkup, 4)}
+${indent(demo.markup, 4)}
   );
 }`,
   modeToggle: reactModeToggle(false),
-};
-
-// --- Vue --------------------------------------------------------------------
-
-export const vue = {
-  init: initOutput("Vue (Vite)", "src/styles", "src/lib/utils.ts", ["✔ Updated src/main.ts"]),
-  add: addOutput(["button", "card", "input", "label"], "vue"),
-  main: `import { createApp } from "vue";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "./styles/tokens.css";
-import "./styles/bridge.css";
-import "./styles/components/index.css";
-import "bootstrap";
-import App from "./App.vue";
-
-createApp(App).mount("#app");`,
-  app: `<script setup lang="ts">
-import { ref } from "vue";
-${demo.vueImports.join("\n")}
-
-const name = ref("");
-</script>
-
-<template>
-${indent(demo.vueMarkup.replace('placeholder="Name of your project" />', 'placeholder="Name of your project" v-model="name" />'), 2)}
-</template>`,
-  modeToggle: `<script setup lang="ts">
-import { onMounted, ref } from "vue";
-import { Button } from "@/components/ui/button";
-
-type Mode = "light" | "dark" | "system";
-
-const modes: { value: Mode; label: string }[] = [
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
-  { value: "system", label: "System" },
-];
-
-const mode = ref<Mode>("system");
-
-onMounted(() => {
-  const saved = localStorage.getItem("color-mode");
-  if (saved === "light" || saved === "dark") mode.value = saved;
-});
-
-function choose(next: Mode) {
-${chooseBody(2)}
-  mode.value = next;
-}
-</script>
-
-<template>
-  <div role="group" aria-label="Color mode" class="d-flex gap-1">
-    <Button
-      v-for="{ value, label } in modes"
-      :key="value"
-      size="sm"
-      :variant="mode === value ? 'secondary' : 'ghost'"
-      :aria-pressed="mode === value"
-      @click="choose(value)"
-    >
-      {{ label }}
-    </Button>
-  </div>
-</template>`,
-  nuxtConfig: `export default defineNuxtConfig({
-  // Each component's index.ts would otherwise register under the same name as its .vue file.
-  components: [{ path: "~/components", ignore: ["ui/**/index.ts"] }],
-  css: [
-    "bootstrap/dist/css/bootstrap.min.css",
-    "~/assets/css/tokens.css",
-    "~/assets/css/bridge.css",
-    "~/assets/css/components/index.css",
-  ],
-});`,
-  nuxtPlugin: `export default defineNuxtPlugin(async () => {
-  await import("bootstrap");
-});`,
-};
-
-// --- Angular ----------------------------------------------------------------
-
-export const angular = {
-  init: initOutput("Angular", "src/styles", null, ["✔ Updated angular.json (styles)", "✔ Updated src/app/app.ts"]),
-  add: addOutput(["button", "card", "input", "label"], "angular"),
-  styles: `"styles": [
-  "node_modules/bootstrap/dist/css/bootstrap.min.css",
-  "src/styles/tokens.css",
-  "src/styles/bridge.css",
-  "src/styles/components/index.css",
-  "src/styles.css"
-]`,
-  app: `import { Component, afterNextRender } from "@angular/core";
-import { RouterOutlet } from "@angular/router";
-
-@Component({
-  selector: "app-root",
-  imports: [RouterOutlet],
-  template: \`<router-outlet />\`,
-})
-export class App {
-  constructor() {
-    afterNextRender(() => import("bootstrap"));
-  }
-}`,
-  createProject: `import { Component } from "@angular/core";
-${demo.angularImports.join("\n")}
-
-@Component({
-  selector: "app-create-project",
-  imports: [${demo.angularNames.join(", ")}],
-  template: \`
-${indent(demo.angularMarkup, 4)}
-  \`,
-})
-export class CreateProject {}`,
-  modeToggle: `import { Component, afterNextRender, signal } from "@angular/core";
-import { SbButton } from "./ui/button";
-
-type Mode = "light" | "dark" | "system";
-
-@Component({
-  selector: "app-mode-toggle",
-  imports: [SbButton],
-  template: \`
-    <div role="group" aria-label="Color mode" class="d-flex gap-1">
-      @for (m of modes; track m.value) {
-        <button
-          sbButton
-          size="sm"
-          [variant]="mode() === m.value ? 'secondary' : 'ghost'"
-          [attr.aria-pressed]="mode() === m.value"
-          (click)="choose(m.value)"
-        >
-          {{ m.label }}
-        </button>
-      }
-    </div>
-  \`,
-})
-export class ModeToggle {
-  readonly modes: { value: Mode; label: string }[] = [
-    { value: "light", label: "Light" },
-    { value: "dark", label: "Dark" },
-    { value: "system", label: "System" },
-  ];
-  readonly mode = signal<Mode>("system");
-
-  constructor() {
-    afterNextRender(() => {
-      const saved = localStorage.getItem("color-mode");
-      if (saved === "light" || saved === "dark") this.mode.set(saved);
-    });
-  }
-
-  choose(next: Mode) {
-${chooseBody(4)}
-    this.mode.set(next);
-  }
-}`,
 };
 
 // --- Plain HTML and Bootstrap 5.3 -------------------------------------------
@@ -439,7 +279,6 @@ const onBootstrap5 = (output: string) =>
 
 export const initV5 = {
   next: onBootstrap5(next.init),
-  vue: onBootstrap5(vue.init),
-  angular: onBootstrap5(angular.init),
+  react: onBootstrap5(react.init),
   html: onBootstrap5(htmlInit),
 };

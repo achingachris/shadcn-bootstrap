@@ -15,14 +15,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "580px"
   },
@@ -32,18 +24,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/invite/page.tsx"
-    },
-    {
-      "path": "vue/pages/invite/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/invite/index.vue"
-    },
-    {
-      "path": "angular/app/invite/invite-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/invite/invite-page.ts"
     },
     {
       "path": "html/auth-08.html",

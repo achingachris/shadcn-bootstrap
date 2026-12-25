@@ -142,7 +142,7 @@ const groups = (appShellGroups ?? dashboardGroups ?? dataGroups ?? authGroups ??
 {entry ? (
   <ComponentPage entry={entry} />
 ) : (
-  <DocsLayout title={`${title} blocks`} description={`${leads[category]} For React, Next.js, Vue, Angular and plain HTML.`} eyebrow="UI Blocks" wide>
+  <DocsLayout title={`${title} blocks`} description={`${leads[category]} For React, Next.js and plain HTML.`} eyebrow="UI Blocks" wide>
     <BlocksNav slot="header" current={category} />
     {unreleased.length > 0 && (
       <div class="alert mb-5" role="status">

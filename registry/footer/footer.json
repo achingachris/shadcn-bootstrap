@@ -31,58 +31,6 @@
     {
       "path": "react/footer.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Footer.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FooterBottom.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FooterBrand.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FooterContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FooterCopyright.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FooterDescription.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FooterGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FooterGroupLabel.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FooterLink.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FooterList.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FooterNav.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/footer.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

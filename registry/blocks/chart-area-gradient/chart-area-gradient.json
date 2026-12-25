@@ -23,16 +23,6 @@
       "framework": "react"
     },
     {
-      "path": "vue/ChartAreaGradient.vue",
-      "type": "component",
-      "framework": "vue"
-    },
-    {
-      "path": "angular/chart-area-gradient.ts",
-      "type": "component",
-      "framework": "angular"
-    },
-    {
       "path": "html/chart-area-gradient.html",
       "type": "page",
       "framework": "html",

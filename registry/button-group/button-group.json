@@ -24,26 +24,6 @@
     {
       "path": "react/button-group.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/ButtonGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ButtonGroupSeparator.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ButtonGroupText.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/button-group.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

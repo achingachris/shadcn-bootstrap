@@ -22,21 +22,6 @@
       "path": "react/skeleton.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Skeleton.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/skeleton.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],

@@ -24,18 +24,6 @@
     {
       "path": "react/floating-label.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/FloatingLabel.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/floating-label.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

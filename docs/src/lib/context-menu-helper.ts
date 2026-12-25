@@ -1,7 +1,7 @@
 // Opens a Context Menu at the pointer in plain HTML. Bootstrap's menu can't open at pointer
 // coordinates from markup, so each .context-menu holds a hidden 0x0 toggle
-// (.context-menu-anchor) that this moves to the pointer and clicks. The React, Vue and
-// Angular ContextMenuTrigger do the same themselves. It's the snippet the Context Menu page
+// (.context-menu-anchor) that this moves to the pointer and clicks. The React
+// ContextMenuTrigger does the same itself. It's the snippet the Context Menu page
 // tells plain-HTML users to add; the docs load it so the examples and previews work.
 // Self-contained (no imports, no outer references): frameDoc() embeds it with toString().
 export function installContextMenuHelper(doc: Document): void {

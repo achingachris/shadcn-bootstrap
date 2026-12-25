@@ -22,22 +22,6 @@
     {
       "path": "react/kbd.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Kbd.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/KbdGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/kbd.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

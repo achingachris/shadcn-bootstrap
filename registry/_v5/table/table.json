@@ -27,56 +27,6 @@
       "path": "react/table.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Table.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TableBody.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TableCaption.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TableCell.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TableFooter.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TableHead.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TableHeader.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TableRow.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/table.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],

@@ -34,48 +34,6 @@
     {
       "path": "react/toast.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Toast.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/ToastAction.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/ToastClose.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/ToastDescription.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/ToastTitle.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/Toaster.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/toast.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

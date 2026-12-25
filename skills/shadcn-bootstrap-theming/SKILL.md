@@ -167,7 +167,7 @@ To avoid a flash of the wrong mode, apply the saved value in an inline script in
 <script>try{const m=localStorage.getItem("color-mode");if(m)document.documentElement.setAttribute("data-bs-theme",m)}catch(e){}</script>
 ```
 
-With no saved value the attribute stays unset and the OS decides. The framework skills show the toggle as a React, Vue and Angular component; in Next.js add `suppressHydrationWarning` to `<html>`.
+With no saved value the attribute stays unset and the OS decides. The framework skills show the toggle as a React component; in Next.js add `suppressHydrationWarning` to `<html>`.
 
 ---
 

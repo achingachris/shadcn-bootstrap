@@ -7,7 +7,6 @@
   "categories": ["productivity"],
   "registryDependencies": ["badge", "button", "checkbox", "input"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "640px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/productivity/tasks/page.tsx"
-    },
-    {
-      "path": "vue/pages/productivity/tasks/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/productivity/tasks/index.vue"
-    },
-    {
-      "path": "angular/app/productivity/tasks/tasks-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/productivity/tasks/tasks-page.ts"
     },
     {
       "path": "html/productivity-01.html",

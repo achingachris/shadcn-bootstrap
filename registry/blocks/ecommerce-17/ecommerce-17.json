@@ -24,18 +24,6 @@
       "target": "app/checkout/summary/page.tsx"
     },
     {
-      "path": "vue/pages/checkout/summary/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/checkout/summary/index.vue"
-    },
-    {
-      "path": "angular/app/checkout/summary/summary-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/checkout/summary/summary-page.ts"
-    },
-    {
       "path": "html/ecommerce-17.html",
       "type": "page",
       "framework": "html",

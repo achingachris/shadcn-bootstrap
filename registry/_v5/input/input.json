@@ -26,21 +26,6 @@
       "path": "react/input.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Input.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/input.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [

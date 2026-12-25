@@ -20,18 +20,6 @@
       "target": "app/page.tsx"
     },
     {
-      "path": "vue/pages/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/index.vue"
-    },
-    {
-      "path": "angular/app/home/home-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/home/home-page.ts"
-    },
-    {
       "path": "html/marketing-05.html",
       "type": "page",
       "framework": "html",

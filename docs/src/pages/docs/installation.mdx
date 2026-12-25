@@ -12,7 +12,7 @@ import BootstrapRef from "../../components/BootstrapRef.astro";
 
 > The current release is **{VERSION}**, on [npm](https://www.npmjs.com/package/shadcn-bootstrap) and [jsDelivr](https://www.jsdelivr.com/package/npm/shadcn-bootstrap). Bootstrap 6 is still in alpha and so is this port, so pin exact versions.
 
-Using a framework? Follow its guide instead: [React](/docs/frameworks/react/), [Next.js](/docs/frameworks/next/), [Vue](/docs/frameworks/vue/) or [Angular](/docs/frameworks/angular/). They cover the CLI, the components, CSS imports, loading Bootstrap's JavaScript on the client, and dark mode. This page covers plain HTML projects and the parts every setup shares.
+Using a framework? Follow its guide instead: [React](/docs/frameworks/react/) or [Next.js](/docs/frameworks/next/). They cover the CLI, the components, CSS imports, loading Bootstrap's JavaScript on the client, and dark mode. This page covers plain HTML projects and the parts every setup shares.
 
 ## Requirements
 
@@ -97,7 +97,7 @@ export const importCss = `@import "bootstrap/dist/css/bootstrap.css";
 
 ## CLI
 
-The CLI copies files into your project instead of linking a bundle, so you can edit them: CSS for every project, plus React, Vue or Angular components in framework projects. It's the shadcn workflow, and it's part of the package from {CLI_VERSION}, so `npx` runs it with no install. In a plain HTML project, `init` copies `tokens.css`, `bridge.css` and an empty `components/index.css` into `css/`, and adds Bootstrap's CDN files (with SRI) and those stylesheets to `index.html` (it prints the tags when there's no `index.html`). `add` copies each component's CSS into `css/components/` and imports it from `index.css`, so the page needs no new `<link>` tags:
+The CLI copies files into your project instead of linking a bundle, so you can edit them: CSS for every project, plus React components in React and Next.js projects. It's the shadcn workflow, and it's part of the package from {CLI_VERSION}, so `npx` runs it with no install. In a plain HTML project, `init` copies `tokens.css`, `bridge.css` and an empty `components/index.css` into `css/`, and adds Bootstrap's CDN files (with SRI) and those stylesheets to `index.html` (it prints the tags when there's no `index.html`). `add` copies each component's CSS into `css/components/` and imports it from `index.css`, so the page needs no new `<link>` tags:
 
 <Terminal
   command="npx shadcn-bootstrap init"
@@ -109,6 +109,6 @@ The CLI copies files into your project instead of linking a bundle, so you can e
 
 See [CLI](/docs/cli/) for every command.
 
-Prefer to copy by hand? Every component released in the version you installed is in the npm package under `node_modules/shadcn-bootstrap/dist/registry/<name>/` (CSS, plus `react/`, `vue/` and `angular/` folders). The React and Vue components import `cn` from `@/lib/utils`, so also copy `node_modules/shadcn-bootstrap/dist/registry/lib/utils.ts` to where `@/lib/utils` resolves: `src/lib/utils.ts` in a Vite project (React, Vue), `lib/utils.ts` in Next.js.
+Prefer to copy by hand? Every component released in the version you installed is in the npm package under `node_modules/shadcn-bootstrap/dist/registry/<name>/` (CSS, plus a `react/` folder). The components import `cn` from `@/lib/utils`, so also copy `node_modules/shadcn-bootstrap/dist/registry/lib/utils.ts` to where `@/lib/utils` resolves: `src/lib/utils.ts` in a Vite project, `lib/utils.ts` in Next.js.
 
 <BootstrapRef />

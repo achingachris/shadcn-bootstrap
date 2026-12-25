@@ -17,7 +17,5 @@ const fw = usageFromV6(code)!;
 ---
 <FrameworkTabs label="Code">
   <CodeBlock slot="react" code={fw.react} lang="tsx" label="TSX" />
-  <CodeBlock slot="vue" code={fw.vue} lang="vue" label="Vue" />
-  <CodeBlock slot="angular" code={fw.angular} lang="html" label="Angular template" />
   <CodeBlock slot="html" code={toV5(code)!} lang="html" label="HTML (no framework)" />
 </FrameworkTabs>

@@ -26,26 +26,6 @@
     {
       "path": "react/chip.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Chip.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ChipRemove.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/chip.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

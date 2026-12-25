@@ -71,7 +71,7 @@ Compile it with `node_modules` on the load path:
 
 <Terminal command="npx sass --load-path=node_modules --quiet-deps scss/main.scss css/main.css" />
 
-Bootstrap 5.3's Sass uses syntax that newer Sass versions warn about (`@import`, global color functions). `--quiet-deps` hides those warnings; the output is right. Vite, Next.js and Angular compile Sass themselves once the package is installed: import `main.scss` in place of Bootstrap's and shadcn-bootstrap's CSS, and set `quietDeps` in their Sass options.
+Bootstrap 5.3's Sass uses syntax that newer Sass versions warn about (`@import`, global color functions). `--quiet-deps` hides those warnings; the output is right. Vite and Next.js compile Sass themselves once the package is installed: import `main.scss` in place of Bootstrap's and shadcn-bootstrap's CSS, and set `quietDeps` in their Sass options.
 
 If the [CLI](/docs/v5/cli/) copied the CSS into your project, leave the second `@use` out and import your compiled file before `tokens.css`, `bridge.css` and `components/index.css`. The order is what matters: Bootstrap 5 has no cascade layers, so a component rule of Bootstrap's that loads after ours wins.
 

@@ -41,62 +41,6 @@
     {
       "path": "react/card.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Card.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CardAction.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CardContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CardDescription.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CardFooter.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CardGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CardHeader.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CardImage.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CardImageOverlay.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CardSubtitle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CardText.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CardTitle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/card.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

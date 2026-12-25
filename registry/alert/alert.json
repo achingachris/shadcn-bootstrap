@@ -24,26 +24,6 @@
     {
       "path": "react/alert.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Alert.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AlertDescription.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AlertTitle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/alert.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

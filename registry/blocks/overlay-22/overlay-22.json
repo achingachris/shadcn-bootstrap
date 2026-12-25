@@ -13,7 +13,6 @@
     "dialog"
   ],
   "dependencies": ["bootstrap", "lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue", "bootstrap"], "angular": ["@lucide/angular", "bootstrap"] },
   "meta": {
     "iframeHeight": "700px"
   },
@@ -23,18 +22,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/overlays/whats-new/page.tsx"
-    },
-    {
-      "path": "vue/pages/overlays/whats-new/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/overlays/whats-new/index.vue"
-    },
-    {
-      "path": "angular/app/overlays/whats-new/whats-new-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/overlays/whats-new/whats-new-page.ts"
     },
     {
       "path": "html/overlay-22.html",

@@ -27,18 +27,6 @@
       "target": "app/settings/flags/page.tsx"
     },
     {
-      "path": "vue/pages/settings/flags/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/settings/flags/index.vue"
-    },
-    {
-      "path": "angular/app/settings/flags/flags-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/settings/flags/flags-page.ts"
-    },
-    {
       "path": "html/settings-15.html",
       "type": "page",
       "framework": "html",

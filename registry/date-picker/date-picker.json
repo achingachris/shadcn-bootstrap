@@ -25,26 +25,6 @@
     {
       "path": "react/date-picker.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/DatePicker.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DatePickerTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/date-picker.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

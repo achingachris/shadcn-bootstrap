@@ -22,46 +22,6 @@
     {
       "path": "react/table.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Table.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TableBody.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TableCaption.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TableCell.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TableFooter.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TableHead.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TableHeader.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TableRow.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/table.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

@@ -3,18 +3,14 @@ import { blockPackages, installPath, type BlockManifest } from "./blocks";
 import { getManifestV5 } from "./bootstrap5";
 import { catalog, getManifest } from "./catalog";
 
-export type CliFramework = "react" | "vue" | "angular" | "html";
+export type CliFramework = "react" | "html";
 
 const COMPONENT_DIR: Record<CliFramework, string> = {
   react: "components/ui",
-  vue: "src/components/ui",
-  angular: "src/app/ui",
   html: "",
 };
 const CSS_DIR: Record<CliFramework, string> = {
   react: "styles/components",
-  vue: "src/styles/components",
-  angular: "src/styles/components",
   html: "css/components",
 };
 
@@ -39,14 +35,11 @@ export function addedFiles(name: string, framework: CliFramework, major: Major =
   const files = manifestOf(name, major)?.files ?? [];
   const sources = files
     .filter((f) => f.type === framework)
-    .map((f) => {
-      const file = f.path.split("/").at(-1)!;
-      return framework === "vue" ? `${COMPONENT_DIR.vue}/${name}/${file}` : `${COMPONENT_DIR[framework]}/${file}`;
-    });
+    .map((f) => `${COMPONENT_DIR[framework]}/${f.path.split("/").at(-1)!}`);
   return hasCss(name, major) ? [...sources, `${CSS_DIR[framework]}/${name}.css`] : sources;
 }
 
-const LABEL: Record<CliFramework, string> = { react: "Next.js", vue: "Vue (Vite)", angular: "Angular", html: "Plain HTML" };
+const LABEL: Record<CliFramework, string> = { react: "Next.js", html: "Plain HTML" };
 
 /** The lines `add` prints for each component's files: its CSS first, as the manifest lists it. */
 function createdLines(names: string[], framework: CliFramework, major: Major, requested: string[] = []): string[] {
@@ -82,7 +75,7 @@ export function listOutput(version: string, rows: { components: [string, string?
   return [`Components (shadcn-bootstrap ${version})`, ...rows.components.map(row), "    …", "", "Blocks", ...rows.blocks.map(row), "    …"].join("\n");
 }
 
-/** What `add <block>` prints: its components first, then the block's own files, packages and a note on routing. */
+/** What `add <block>` prints: its components first, then the block's own files, and packages. */
 export function addBlockOutput(block: BlockManifest, framework: CliFramework = "react"): string {
   const own = block.files.filter((f) => f.framework === framework);
   if (framework === "html") {
@@ -96,16 +89,6 @@ export function addBlockOutput(block: BlockManifest, framework: CliFramework = "
   const packages = blockPackages(block, framework);
   if (packages.length) {
     lines.push("", `$ npm install ${packages.join(" ")}`, `✔ Installed ${packages.join(", ")}`);
-  }
-  if (framework === "vue") {
-    lines.push("", "Block pages go in src/pages/ (Nuxt's layout). Add each to your vue-router routes, or let a file-based router such as unplugin-vue-router pick them up.");
-  }
-  const page = own.find((f) => f.type === "page");
-  if (framework === "angular" && page) {
-    // src/app/login/login-page.ts -> { path: "login", component: LoginPage } from "./login/login-page".
-    const [folder, file] = installPath(page).replace(/\.ts$/, "").split("/").slice(-2);
-    const component = file.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase());
-    lines.push("", `Block pages are standalone components. Add each to your routes (app.routes.ts): { path: "${folder === "home" ? "" : folder}", component: ${component} }, imported from "./${folder}/${file}".`);
   }
   return lines.join("\n");
 }

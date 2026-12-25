@@ -27,10 +27,10 @@ The rules must name real paths, so read them from the project instead of guessin
 
 | What | Where to look |
 | --- | --- |
-| Framework | `package.json` dependencies: `next`, `react` (Vite), `vue` or `nuxt`, `@angular/core`; none means plain HTML |
-| Components folder | `components/ui/` (Next.js), `src/components/ui/` (React, Vue), `src/app/ui/` (Angular), or `components.json` |
-| CSS entry | The file importing `bootstrap/dist/css/bootstrap.css` and `shadcn-bootstrap` (or `angular.json` `styles`, or the `<link>` tags) |
-| Bootstrap's JavaScript | The client-only import of `bootstrap` (a client component, a Nuxt client plugin, `afterNextRender`, or a `type="module"` script) |
+| Framework | `package.json` dependencies: `next`, `react` (Vite); none means plain HTML |
+| Components folder | `components/ui/` (Next.js), `src/components/ui/` (React with Vite), or `components.json` |
+| CSS entry | The file importing `bootstrap/dist/css/bootstrap.css` and `shadcn-bootstrap` (or the `<link>` tags) |
+| Bootstrap's JavaScript | The client-only import of `bootstrap` (a client component, the Vite entry file, or a `type="module"` script) |
 | Bootstrap version | `bootstrap` in `components.json` (or `package.json`): `6.x`, or `5.3.x` for a Bootstrap 5 project |
 | Token overrides | The CSS that sets `--primary`, `--radius`… after shadcn-bootstrap, if any |
 | Versions | `npm ls bootstrap shadcn-bootstrap` |
@@ -103,7 +103,7 @@ Add a pointer for each agent the team uses, not a second copy of the rules: copi
   ```md
   ---
   description: shadcn-bootstrap and Bootstrap 6 rules for UI code
-  globs: "**/*.{tsx,jsx,vue,html,css}"
+  globs: "**/*.{tsx,jsx,html,css}"
   alwaysApply: false
   ---
   Follow the "UI: shadcn-bootstrap" section of AGENTS.md.

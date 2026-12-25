@@ -1,5 +1,5 @@
 // Makes a Code Block's copy button work in plain HTML. The button only carries
-// data-code-block-copy (the React, Vue and Angular parts leave the click to your own handler),
+// data-code-block-copy (the React parts leave the click to your own handler),
 // so this one delegated listener writes the text to the clipboard: the attribute's value when
 // it has one, else the code of the button's .code-block. It briefly swaps the icon for a check.
 // Self-contained (no imports, no outer references): frameDoc() embeds it with toString().

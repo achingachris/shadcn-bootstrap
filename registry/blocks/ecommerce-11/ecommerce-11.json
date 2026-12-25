@@ -16,14 +16,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "780px"
   },
@@ -33,18 +25,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/product/review/new/page.tsx"
-    },
-    {
-      "path": "vue/pages/product/review/new/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/product/review/new/index.vue"
-    },
-    {
-      "path": "angular/app/product/review/new/new-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/product/review/new/new-page.ts"
     },
     {
       "path": "html/ecommerce-11.html",

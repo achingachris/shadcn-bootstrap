@@ -24,34 +24,6 @@
     {
       "path": "react/image.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Image.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/Figure.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FigureCaption.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/Picture.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/image.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

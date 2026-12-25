@@ -11,7 +11,7 @@
 // registry/catalog.json `blocks` are kept in step here too.
 import { readdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
-import { toFrameworks } from "../docs/src/lib/frameworks.ts";
+import { toReact } from "../docs/src/lib/frameworks.ts";
 import { pkg, root, write } from "./lib.mjs";
 
 // ------------------------------------------------------------------------------------------
@@ -800,37 +800,11 @@ ${pad(code, 6)}
 
 /** The React component: the docs' conversion of the same markup, in a named export. */
 function reactComponent(name, code) {
-  const { parts } = toFrameworks(code);
-  const markup = parts.reactMarkup;
-  const imports = [...(markup.includes("React.") ? ['import * as React from "react";', ""] : []), ...parts.reactImports];
+  const { markup, imports: uiImports } = toReact(code);
+  const imports = [...(markup.includes("React.") ? ['import * as React from "react";', ""] : []), ...uiImports];
   const component = `export function ${pascal(name)}() {\n  return (\n${pad(markup, 4)}\n  );\n}\n`;
-  const deps = parts.reactImports.map((l) => l.match(/@\/components\/ui\/([\w-]+)"/)[1]);
+  const deps = uiImports.map((l) => l.match(/@\/components\/ui\/([\w-]+)"/)[1]);
   return { source: `${imports.join("\n")}\n\n${component}`, deps };
-}
-
-/** The Vue component: the docs' conversion of the same markup, a <script setup> SFC. */
-const vueComponent = (code) => `${toFrameworks(code).vue}\n`;
-
-/** The Angular component: the same conversion, a standalone component with the Sb* imports. */
-function angularComponent(name, code) {
-  const { parts } = toFrameworks(code);
-  const imports = parts.angularImports.map((l) => l.replace('from "./ui/', 'from "@/components/ui/'));
-  const markup = parts.angularMarkup.replace(/[`\\]|\$\{/g, (m) => `\\${m}`);
-  return `import { ChangeDetectionStrategy, Component } from "@angular/core";
-${imports.join("\n")}
-
-// d-contents: the host element adds no box, so the card lays out as the React and HTML versions do.
-@Component({
-  selector: "app-${name}",
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [${parts.angularNames.join(", ")}],
-  host: { class: "d-contents" },
-  template: \`
-${pad(markup, 4)}
-  \`,
-})
-export class ${pascal(name)} {}
-`;
 }
 
 const chartBlocks = [];
@@ -855,16 +829,12 @@ for (const [type, examples] of Object.entries(galleries)) {
       meta: { chart: `${type}/${slug}`, previewWidth: width },
       files: [
         { path: `react/${name}.tsx`, type: "component", framework: "react" },
-        { path: `vue/${pascal(name)}.vue`, type: "component", framework: "vue" },
-        { path: `angular/${name}.ts`, type: "component", framework: "angular" },
         { path: `html/${name}.html`, type: "page", framework: "html", target: `${name}.html` },
       ],
     };
     const dir = join(root, "registry/blocks", name);
     await write(join(dir, `${name}.json`), `${JSON.stringify(manifest, null, 2)}\n`);
     await write(join(dir, `react/${name}.tsx`), react.source);
-    await write(join(dir, `vue/${pascal(name)}.vue`), vueComponent(code));
-    await write(join(dir, `angular/${name}.ts`), angularComponent(name, code));
     await write(join(dir, `html/${name}.html`), htmlPage({ title: cardTitle, code, width, release }));
     chartBlocks.push({ name, title: manifest.title, release });
   }
@@ -889,7 +859,7 @@ const entryText = (b) => `    {
       "title": ${JSON.stringify(b.title)},
       "category": "charts",
       "release": "${b.release}",
-      "frameworks": { "react": "built", "vue": "built", "angular": "built", "html": "built" }
+      "frameworks": { "react": "built", "html": "built" }
     }`;
 const lastChart = [...catalogText.matchAll(ENTRY)].filter((m) => /"category": "charts"/.test(m[0])).at(-1);
 if (!lastChart) throw new Error("registry/catalog.json: no \"charts\" block to put the chart blocks after");

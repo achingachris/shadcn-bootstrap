@@ -16,14 +16,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "520px"
   },
@@ -33,18 +25,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/bubbles/page.tsx"
-    },
-    {
-      "path": "vue/pages/communication/bubbles/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/communication/bubbles/index.vue"
-    },
-    {
-      "path": "angular/app/communication/bubbles/bubbles-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/communication/bubbles/bubbles-page.ts"
     },
     {
       "path": "html/communication-02.html",

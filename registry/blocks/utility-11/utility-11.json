@@ -15,14 +15,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "820px"
   },
@@ -38,18 +30,6 @@
       "type": "file",
       "target": "app/utility/print-view/page.module.css",
       "framework": "react"
-    },
-    {
-      "path": "vue/pages/utility/print-view/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/utility/print-view/index.vue"
-    },
-    {
-      "path": "angular/app/utility/print-view/print-view-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/utility/print-view/print-view-page.ts"
     },
     {
       "path": "html/utility-11.html",
