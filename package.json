@@ -80,6 +80,7 @@
     "lint": "stylelint \"packages/css/**/*.scss\"",
     "test": "npm run build:css && npm run build:registry && npm run build:cli && vitest run",
     "typecheck": "node scripts/typecheck-registry.mjs",
+    "typecheck:changed": "node scripts/typecheck-registry.mjs --changed",
     "docs:dev": "npm run dev -w docs",
     "docs:build": "npm run build && npm run build -w docs",
     "build:plan": "node scripts/build-plan.mjs",

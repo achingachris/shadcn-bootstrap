@@ -16,6 +16,8 @@
 //        [--v5]                  only the Bootstrap 5.3 components
 //        [--component <name>]…   only those components and their registryDependencies (6, or 5.3 with --v5)
 //        [--block <name>]…       only those blocks, and not the shared component runs
+//        [--changed [base]]      only what the changes since `base` (default origin/dev) and the
+//                                uncommitted ones can affect (npm run typecheck:changed)
 // The compilers come from the `typecheck` workspace (typecheck/package.json).
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -29,6 +31,7 @@ const REGISTRY = join(ROOT, "registry");
 const WORKSPACE = join(ROOT, "typecheck");
 const FRAMEWORKS = ["react", "vue", "angular"];
 
+const changedBase = takeChanged(process.argv.slice(2));
 const { values: flags, positionals: wanted } = readArgs();
 const onlyBlocks = flags.block;
 const onlyComponents = flags.component;
@@ -37,12 +40,31 @@ for (const fw of wanted) {
   if (!FRAMEWORKS.includes(fw)) usage(`Unknown framework "${fw}". Expected any of: ${FRAMEWORKS.join(", ")}.`);
 }
 const frameworks = wanted.length ? wanted : FRAMEWORKS;
+if (changedBase !== undefined) {
+  if (flags.v5 || onlyComponents.length || onlyBlocks.length) usage("--changed can't be combined with --v5, --component or --block.");
+  process.exit(runChanged(changedBase));
+}
 // Everything by default, so CI covers both Bootstrap versions. Blocks need every v6 component.
 const majors = flags.v5 ? [5] : onlyBlocks.length || onlyComponents.length ? [6] : [6, 5];
 
 function usage(message) {
   console.error(message);
   process.exit(2);
+}
+
+/**
+ * Takes `--changed`, `--changed <base>` or `--changed=<base>` out of the arguments, since its
+ * value is optional. Returns the base (origin/dev when none is given), or undefined without it.
+ */
+function takeChanged(args) {
+  const i = args.findIndex((a) => a === "--changed" || a.startsWith("--changed="));
+  if (i === -1) return undefined;
+  let found = args[i].startsWith("--changed=") ? args[i].slice("--changed=".length) : "";
+  const next = args[i + 1];
+  const takesNext = !found && next !== undefined && !next.startsWith("-") && !FRAMEWORKS.includes(next);
+  if (takesNext) found = next;
+  process.argv.splice(2 + i, takesNext ? 2 : 1);
+  return found || "origin/dev";
 }
 
 function readArgs() {
@@ -56,6 +78,108 @@ function readArgs() {
   } catch (err) {
     return usage(err.message);
   }
+}
+
+/** Files changed since `base` (committed, merge-base diff) and in the working tree, repo-relative. */
+function changedFiles(base) {
+  const git = (args) => {
+    const result = spawnSync("git", args, { cwd: ROOT, encoding: "utf8" });
+    if (result.status !== 0) usage(`git ${args.join(" ")} failed:\n${(result.stderr || result.error?.message || "").trim()}`);
+    return result.stdout;
+  };
+  const files = new Set(git(["diff", "--name-only", `${base}...HEAD`]).split("\n").filter(Boolean));
+  for (const line of git(["status", "--porcelain", "--untracked-files=all"]).split("\n").filter(Boolean)) {
+    // "XY path" or "XY old -> new" for a rename: both sides count.
+    for (const path of line.slice(3).split(" -> ")) files.add(path.replace(/^"|"$/g, ""));
+  }
+  return [...files];
+}
+
+/**
+ * Works out which runs the changed files need, runs them (each as its own invocation of this
+ * script) and returns the exit code. A component change also checks the components that depend
+ * on it and the blocks that use any of those; shared inputs mean a full run.
+ */
+function runChanged(base) {
+  const files = changedFiles(base);
+  const self = fileURLToPath(import.meta.url);
+  const FULL = [/^registry\/_lib\//, /^typecheck\//, /^scripts\/typecheck-registry\.mjs$/, /^package(-lock)?\.json$/];
+  const full = files.filter((f) => FULL.some((re) => re.test(f)));
+  const run = (args) => spawnSync(process.execPath, [self, ...args], { cwd: ROOT, stdio: "inherit" }).status ?? 1;
+  if (full.length) {
+    console.log(`--changed: ${full[0]} changed, so everything is checked.`);
+    return run(wanted);
+  }
+
+  const manifest = (path) => (existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null);
+  const componentNames = (dir) =>
+    existsSync(dir)
+      ? readdirSync(dir, { withFileTypes: true })
+          .filter((e) => e.isDirectory() && !e.name.startsWith("_") && e.name !== "blocks" && existsSync(join(dir, e.name, `${e.name}.json`)))
+          .map((e) => e.name)
+      : [];
+  const v6 = componentNames(REGISTRY);
+  const v5 = componentNames(join(REGISTRY, "_v5"));
+  const deps = new Map(v6.map((name) => [name, manifest(join(REGISTRY, name, `${name}.json`)).registryDependencies ?? []]));
+  const blockNames = existsSync(join(REGISTRY, "blocks"))
+    ? readdirSync(join(REGISTRY, "blocks")).filter((name) => existsSync(join(REGISTRY, "blocks", name, `${name}.json`)))
+    : [];
+  const blockDeps = new Map(blockNames.map((name) => [name, manifest(join(REGISTRY, "blocks", name, `${name}.json`)).registryDependencies ?? []]));
+
+  // Per framework: v6 components, v5 components, blocks.
+  const want = Object.fromEntries(frameworks.map((fw) => [fw, { v6: new Set(), v5: new Set(), blocks: new Set() }]));
+  // `seg` is what follows the component or block folder: a framework folder checks that framework,
+  // the manifest checks all of them, anything else (html/, *.example.html) isn't type-checked.
+  const add = (kind, name, seg) => {
+    const fws = FRAMEWORKS.includes(seg) ? [seg] : seg === `${name}.json` ? frameworks : [];
+    for (const f of fws) want[f]?.[kind].add(name);
+  };
+  for (const file of files) {
+    const parts = file.split("/");
+    if (parts[0] !== "registry") continue;
+    if (parts[1] === "blocks") {
+      if (blockNames.includes(parts[2])) add("blocks", parts[2], parts[3]);
+    } else if (parts[1] === "_v5") {
+      if (v5.includes(parts[2])) add("v5", parts[2], parts[3]);
+    } else if (v6.includes(parts[1])) {
+      add("v6", parts[1], parts[2]);
+      // A v5 manifest may share this file ("shared": true).
+      if (v5.includes(parts[1])) add("v5", parts[1], parts[2]);
+    }
+  }
+  // Components that depend on a changed one (directly or not), and the blocks that use them.
+  for (const fw of frameworks) {
+    const { v6: comps, blocks } = want[fw];
+    for (let grew = true; grew; ) {
+      grew = false;
+      for (const [name, list] of deps) {
+        if (!comps.has(name) && list.some((d) => comps.has(d))) {
+          comps.add(name);
+          grew = true;
+        }
+      }
+    }
+    for (const [name, list] of blockDeps) if (list.some((d) => comps.has(d))) blocks.add(name);
+  }
+
+  const runs = [];
+  for (const fw of frameworks) {
+    const { v6: comps, v5: comps5, blocks } = want[fw];
+    const each = (flag, names) => [...names].sort().flatMap((n) => [flag, n]);
+    if (comps.size) runs.push([fw, ...each("--component", comps)]);
+    if (comps5.size) runs.push([fw, "--v5", ...each("--component", comps5)]);
+    if (blocks.size) runs.push([fw, ...each("--block", blocks)]);
+  }
+  if (!runs.length) {
+    console.log(`--changed: nothing to type-check in ${files.length} changed file(s) since ${base}.`);
+    return 0;
+  }
+  let status = 0;
+  for (const args of runs) {
+    console.log(`\n--changed: typecheck-registry ${args.join(" ")}`);
+    if (run(args) !== 0) status = 1;
+  }
+  return status;
 }
 
 // Resolve each compiler's bin script from the typecheck workspace (hoisted or not).
