@@ -7,7 +7,8 @@
 // install targets, with `@/components/ui/*` and `@/lib/*` pointing at that framework's shared stage.
 // Two blocks may both ship components/login-form.tsx, so a block's own `@/…` imports are rewritten
 // to relative paths inside its folder; that lets one compiler run check many blocks at once
-// (TYPECHECK_BLOCKS_PER_RUN per run, default 100) instead of starting a compiler per block:
+// (TYPECHECK_BLOCKS_PER_RUN per run, default 200) instead of starting a compiler per block. The runs go in
+// parallel, one per CPU (TYPECHECK_JOBS):
 //   React   app/…/page.tsx, components/*          (tsc)
 //   Vue     pages/*.vue, components/*.vue          (vue-tsc)
 //   Angular app/…/*-page.ts, app/components/*.ts   (ngc, strictTemplates)
@@ -21,9 +22,10 @@
 //        [--changed [base]]      only what the changes since `base` (default origin/dev) and the
 //                                uncommitted ones can affect (npm run typecheck:changed)
 // The compilers come from the `typecheck` workspace (typecheck/package.json).
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { availableParallelism, totalmem } from "node:os";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs, stripVTControlCharacters } from "node:util";
@@ -362,7 +364,7 @@ function localImports(fw, blockDir, file) {
 }
 
 const parsedPerRun = Number.parseInt(process.env.TYPECHECK_BLOCKS_PER_RUN ?? "", 10);
-const BLOCKS_PER_RUN = parsedPerRun > 0 ? parsedPerRun : 100;
+const BLOCKS_PER_RUN = parsedPerRun > 0 ? parsedPerRun : 200;
 // Next.js declares CSS modules in next-env.d.ts; declare them the same way here, once per framework.
 const CSS_MODULES = 'declare module "*.module.css" {\n  const classes: { readonly [key: string]: string };\n  export default classes;\n}\n';
 
@@ -404,25 +406,55 @@ const toSource = (text) => staged.reduce((out, key) => out.split(key).join(sourc
 
 const runs = onlyBlocks.length ? blockRuns : [...componentRuns, ...blockRuns];
 
+// Compilers are single-threaded, so run one per CPU (TYPECHECK_JOBS overrides), but no more than
+// memory allows: a run of 200 blocks peaks at about 1 GB, so count 1.5 GB for each.
+const parsedJobs = Number.parseInt(process.env.TYPECHECK_JOBS ?? "", 10);
+const JOBS = parsedJobs > 0 ? parsedJobs : Math.max(1, Math.min(availableParallelism(), Math.floor(totalmem() / 2 ** 30 / 1.5)));
+// Colour only on a terminal: plain `file(line,col): error TS…` lines let CI annotate the sources.
+// ngc colours its diagnostics regardless of --pretty, so strip them too.
+const tty = Boolean(process.stdout.isTTY);
+
+const children = new Set();
+process.on("exit", () => children.forEach((child) => child.kill()));
+
+/** Runs one compiler and resolves to its exit status and combined output. */
+function compile({ compiler, config }) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, [compiler(), "-p", config, "--pretty", String(tty)], { cwd: RUN });
+    children.add(child);
+    const out = [];
+    const err = [];
+    child.stdout.on("data", (chunk) => out.push(chunk));
+    child.stderr.on("data", (chunk) => err.push(chunk));
+    child.on("error", (error) => err.push(Buffer.from(`${error.message}\n`)));
+    child.on("close", (status) => {
+      children.delete(child);
+      resolve({ status, raw: Buffer.concat([...out, ...err]).toString("utf8") });
+    });
+  });
+}
+
 let failed = false;
-for (const { label: fw, compiler, config, prefixes } of runs) {
+function report({ label, prefixes }, { status, raw }) {
   const count = [...sources.keys()].filter((key) => prefixes.some((p) => key.startsWith(p)) && !key.includes(`${sep}lib${sep}`)).length;
-  console.log(`\n== ${fw} (${count} files)`);
-  // Colour only on a terminal: plain `file(line,col): error TS…` lines let CI annotate the sources.
-  // ngc colours its diagnostics regardless of --pretty, so strip them too.
-  const tty = Boolean(process.stdout.isTTY);
-  const args = [compiler(), "-p", config, "--pretty", String(tty)];
-  const result = spawnSync(process.execPath, args, { cwd: RUN, encoding: "utf8" });
-  const raw = `${result.stdout ?? ""}${result.stderr ?? ""}`;
+  console.log(`\n== ${label} (${count} files)`);
   const output = toSource(tty ? raw : stripVTControlCharacters(raw)).trim();
   if (output) console.log(output);
-  if (result.error) console.error(result.error.message);
-  if (result.status !== 0) {
-    failed = true;
-    console.log(`✗ ${fw}`);
-  } else {
-    console.log(`✓ ${fw}`);
-  }
+  if (status !== 0) failed = true;
+  console.log(`${status === 0 ? "✓" : "✗"} ${label}`);
 }
+
+// Results print in the order of `runs`, whichever finishes first.
+const results = runs.map(() => Promise.withResolvers());
+let next = 0;
+const worker = async () => {
+  while (next < runs.length) {
+    const i = next++;
+    results[i].resolve(await compile(runs[i]));
+  }
+};
+const workers = Array.from({ length: Math.min(JOBS, runs.length) }, worker);
+for (const [i, run] of runs.entries()) report(run, await results[i].promise);
+await Promise.all(workers);
 
 process.exitCode = failed ? 1 : 0;
