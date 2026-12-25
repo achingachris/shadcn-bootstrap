@@ -1,0 +1,11 @@
+---
+// Hand-written notes for one release on /docs/changelog/ (src/lib/release-notes.ts).
+import type { ReleaseNotes } from "../lib/release-notes";
+
+interface Props { notes: ReleaseNotes }
+const { notes } = Astro.props;
+---
+<h3>Highlights</h3>
+<ul>{notes.highlights.map((item) => <li set:html={item} />)}</ul>
+<h3>Upgrading</h3>
+<ul>{notes.upgrade.map((item) => <li set:html={item} />)}</ul>
