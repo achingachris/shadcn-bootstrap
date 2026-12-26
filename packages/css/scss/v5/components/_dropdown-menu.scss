@@ -28,11 +28,6 @@ $breakpoints: ("": 0, "-sm": 576px, "-md": 768px, "-lg": 992px, "-xl": 1200px, "
   }
 }
 
-// Angular's sub-menu hosts are custom elements, inline by default.
-.submenu {
-  display: block;
-}
-
 .dropdown-menu {
   --bs-dropdown-min-width: 8rem;
   --bs-dropdown-padding-x: 0.25rem;

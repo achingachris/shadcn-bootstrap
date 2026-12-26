@@ -29,7 +29,8 @@
   .hover-card > .hover-card-content {
     position: absolute;
     inset-block-start: 100%;
-    left: 50%; // with translate, centers in either direction
+    // stylelint-disable-next-line property-disallowed-list -- centered with translate, in either direction
+    left: 50%;
     width: 16rem;
     padding: 1rem;
     margin-block-start: var(--sb-hover-card-offset);
@@ -51,12 +52,14 @@
     }
 
     &[data-align="start"] {
+      // stylelint-disable-next-line property-disallowed-list -- undoes the centering above
       left: auto;
       inset-inline-start: 0;
       translate: none;
     }
 
     &[data-align="end"] {
+      // stylelint-disable-next-line property-disallowed-list -- undoes the centering above
       left: auto;
       inset-inline-end: 0;
       translate: none;
@@ -74,6 +77,7 @@
 
     &:is([data-side="right"], [data-side="left"]) {
       inset-block-start: 50%;
+      // stylelint-disable-next-line property-disallowed-list -- undoes the centering above
       left: auto;
       margin-block: 0;
       translate: 0 -50%;

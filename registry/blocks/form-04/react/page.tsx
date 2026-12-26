@@ -8,7 +8,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Col, Row } from "@/components/ui/grid";
@@ -30,7 +29,7 @@ export default function Page() {
     <main className="p-4 md:p-7 mx-auto" style={{ maxWidth: "36rem" }}>
       <Card>
         <CardHeader>
-          <CardTitle>Billing details</CardTitle>
+          <h1 data-slot="card-title" className="card-title">Billing details</h1>
           <CardDescription>Shown on invoices and tax receipts.</CardDescription>
         </CardHeader>
         <CardContent>

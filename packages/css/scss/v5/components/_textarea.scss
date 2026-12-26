@@ -2,7 +2,6 @@
 // (border, ring, invalid, disabled) and grows with its content.
 //
 //   <textarea class="form-control" placeholder="…"></textarea>
-// stylelint-disable-next-line selector-no-qualifying-type
 textarea.form-control {
   --sb-input-height: 4rem;
   --sb-input-padding-y: 0.5rem;

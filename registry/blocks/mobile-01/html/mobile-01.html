@@ -73,9 +73,9 @@
 </head>
 <body>
   <main class="min-vh-100 d-flex align-items-center justify-content-center p-4 bg-1">
-    <div class="frame" aria-label="Phone preview">
-      <div class="map" aria-hidden="true">
-        <div class="pin">
+    <div class="frame" role="group" aria-label="Phone preview">
+      <div class="map">
+        <div class="pin" aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
         </div>
         <div class="position-absolute top-0 start-0 end-0 p-3 d-flex justify-content-between gap-2">
@@ -85,7 +85,7 @@
           </button>
         </div>
       </div>
-      <section class="sheet" aria-label="Nearby places" aria-expanded="true">
+      <section class="sheet" aria-label="Nearby places">
         <div class="handle" aria-hidden="true"></div>
         <div class="px-3 pb-2 d-flex align-items-center justify-content-between gap-2">
           <div>

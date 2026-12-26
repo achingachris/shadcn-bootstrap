@@ -19,8 +19,11 @@
     --bs-btn-disabled-opacity: 0.5;
     --bs-btn-transition-property: color, background-color, border-color, box-shadow, outline-color;
 
+    // Bootstrap reads --bs-theme-focus-ring alone, which is undefined without a theme class.
     &:focus-visible {
       --bs-focus-ring-offset: 0;
+
+      outline-color: var(--bs-theme-focus-ring, var(--bs-focus-ring-color));
     }
 
     // An invalid button, such as a Combobox or Date Picker trigger: shadcn's aria-invalid border and ring.
@@ -68,10 +71,10 @@
   // Outline without a theme class = shadcn's neutral outline button.
   .btn-outline:not([class*="theme-"]) {
     --bs-btn-color: var(--foreground);
-    --bs-btn-bg: light-dark(var(--background), color-mix(in oklch, var(--input) 30%, transparent));
-    --bs-btn-border-color: light-dark(var(--border), var(--input));
+    --bs-btn-bg: light-dark(var(--background), #{fill(4.5%)});
+    --bs-btn-border-color: var(--input);
     --bs-btn-hover-color: var(--accent-foreground);
-    --bs-btn-hover-bg: light-dark(var(--accent), color-mix(in oklch, var(--input) 50%, transparent));
+    --bs-btn-hover-bg: #{$input-fill-hover};
     --bs-btn-hover-border-color: var(--bs-btn-border-color);
     --bs-btn-active-color: var(--bs-btn-hover-color);
     --bs-btn-active-bg: var(--bs-btn-hover-bg);

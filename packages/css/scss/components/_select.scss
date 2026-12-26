@@ -63,7 +63,7 @@
     }
 
     &:hover:not(:disabled, .disabled) {
-      --bs-control-bg: light-dark(transparent, color-mix(in oklch, var(--input) 50%, transparent));
+      --bs-control-bg: light-dark(transparent, #{fill(7.5%)});
     }
 
     .combobox-value {

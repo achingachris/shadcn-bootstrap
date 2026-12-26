@@ -9,7 +9,7 @@ export default function Page() {
   const [reveal, setReveal] = useState(50);
 
   return (
-    <section className="px-7 py-11">
+    <main className="px-7 py-11">
       <div className="mx-auto d-flex flex-column gap-4" style={{ maxWidth: "48rem" }}>
         <header>
           <h1 className="h2 mb-2" style={{ letterSpacing: "-0.03em" }}>
@@ -45,6 +45,6 @@ export default function Page() {
           />
         </div>
       </div>
-    </section>
+    </main>
   );
 }

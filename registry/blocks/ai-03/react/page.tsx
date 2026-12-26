@@ -168,7 +168,7 @@ export default function Page() {
         </ScrollArea>
       </aside>
 
-      <section className="d-flex flex-column min-vh-100" style={{ minHeight: 0 }}>
+      <main className="d-flex flex-column min-vh-100" style={{ minHeight: 0 }}>
         <header className="px-4 py-3 border-bottom d-flex align-items-center justify-content-between gap-3">
           <div>
             <h2 className="h5 mb-0" style={{ letterSpacing: "-0.03em" }}>
@@ -226,7 +226,7 @@ export default function Page() {
             placeholder="Continue this thread..."
           />
         </div>
-      </section>
+      </main>
     </div>
   );
 }

@@ -104,7 +104,6 @@
   }
 
   // Steps that link to their page (Bootstrap's "with anchors").
-  // stylelint-disable-next-line selector-no-qualifying-type
   a.stepper-item {
     text-decoration: none;
     border-radius: var(--bs-radius-5);

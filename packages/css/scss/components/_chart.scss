@@ -31,6 +31,7 @@
 //                     [data-chart-active="n"]
 @use "sass:list";
 @use "sass:string";
+@use "../mixins" as *;
 
 // Radar charts and controls handle up to this many axes and options.
 $chart-max-axes: 12;
@@ -89,6 +90,12 @@ $chart-max-axes: 12;
     color: var(--foreground);
     white-space: nowrap;
     pointer-events: none;
+  }
+
+  // On a bar or a sector: white or black, whichever reads at 4.5:1 on the series color. They
+  // meet at an oklch lightness of 0.57.
+  .chart-label-inside {
+    --_on-series: oklch(from var(--chart-color, var(--chart-1)) clamp(0, (0.57 - l) * 1000, 1) 0 0);
   }
 
   // ---------------------------------------------------------------------------------------
@@ -590,7 +597,8 @@ $chart-max-axes: 12;
       width: 100cqi;
       background-color: transparent;
       border-radius: var(--bs-radius-3);
-      box-shadow: inset 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+
+      @include focus-ring(calc(-1 * var(--bs-focus-ring-width)));
     }
   }
 
@@ -649,7 +657,7 @@ $chart-max-axes: 12;
     > .chart-label-inside {
       inset-block-start: 0;
       margin-block-start: var(--sb-chart-label-offset);
-      color: var(--background);
+      color: var(--_on-series);
       translate: none;
     }
   }
@@ -753,6 +761,8 @@ $chart-max-axes: 12;
       padding-inline-end: 0.625rem;
     }
   }
+
+  // stylelint-disable property-disallowed-list -- polar geometry: angles turn the same way in RTL
 
   // ---------------------------------------------------------------------------------------
   // Pie, radial and radar charts: a square, up to --sb-chart-polar-size wide. Radii are
@@ -981,7 +991,7 @@ $chart-max-axes: 12;
   .chart-pie .chart-label-inside {
     --_r: calc((var(--_ri) + var(--_ro)) / 2);
 
-    color: var(--background);
+    color: var(--_on-series);
     translate: -50% -50%;
   }
 
@@ -1240,7 +1250,7 @@ $chart-max-axes: 12;
     }
 
     &:focus-visible::before {
-      background-color: color-mix(in oklch, var(--bs-focus-ring-color) 25%, transparent);
+      background-color: color-mix(in oklch, var(--bs-focus-ring-color) 12.5%, transparent);
     }
 
     > .chart-tooltip {
@@ -1292,6 +1302,8 @@ $chart-max-axes: 12;
       translate: -50% -50%;
     }
   }
+
+  // stylelint-enable property-disallowed-list
 
   // ---------------------------------------------------------------------------------------
   // Controls: no JavaScript, only :has() on the card (or the .chart) around them.
@@ -1376,7 +1388,8 @@ $chart-max-axes: 12;
 
     &:has(> input:focus-visible) {
       z-index: 1;
-      box-shadow: inset 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+
+      @include focus-ring(calc(-1 * var(--bs-focus-ring-width)));
     }
   }
 

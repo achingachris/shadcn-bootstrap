@@ -54,7 +54,8 @@ export default function Page() {
         >
           <span>{body}</span>
           {suggestion ? (
-            <span className={styles.ghost} aria-label="Suggested continuation">
+            <span className={styles.ghost}>
+              <span className="visually-hidden"> Suggested continuation: </span>
               {suggestion}
             </span>
           ) : null}

@@ -37,7 +37,7 @@ export default function Page() {
 
       <Field>
         <FieldLabel id="rating-label">Your rating</FieldLabel>
-        <div className={styles.stars} role="slider" aria-valuemin={0} aria-valuemax={5} aria-valuenow={rating} aria-labelledby="rating-label" tabIndex={0}
+        <div className={styles.stars} role="slider" aria-valuemin={0} aria-valuemax={5} aria-valuenow={rating} aria-valuetext={`${rating} of 5, ${labels[rating]}`} aria-labelledby="rating-label" tabIndex={0}
           onKeyDown={(event) => {
             if (event.key === "ArrowRight" || event.key === "ArrowUp") {
               event.preventDefault();
@@ -58,20 +58,14 @@ export default function Page() {
                 <span className={styles.fill} style={{ width: `${fill * 100}%` }}>
                   <Star fill="currentColor" />
                 </span>
-                <button
-                  type="button"
+                <span
                   className={styles.halfHit}
-                  aria-label={`${star - 0.5} stars`}
                   onMouseEnter={() => setHover(star - 0.5)}
-                  onFocus={() => setHover(star - 0.5)}
                   onClick={() => setRating(star - 0.5)}
                 />
-                <button
-                  type="button"
+                <span
                   className={styles.fullHit}
-                  aria-label={`${star} stars`}
                   onMouseEnter={() => setHover(star)}
-                  onFocus={() => setHover(star)}
                   onClick={() => setRating(star)}
                 />
               </span>

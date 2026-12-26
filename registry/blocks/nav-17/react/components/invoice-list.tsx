@@ -41,7 +41,7 @@ export function InvoiceList() {
   }
 
   return (
-    <div className="d-flex min-vh-100 flex-column gap-4 p-7">
+    <main className="d-flex min-vh-100 flex-column gap-4 p-7">
       <div>
         <h1 className="h3 mb-2">Invoices</h1>
         <p className="fg-3 mb-0">Page {page} of {pageCount}. The current page is in the middle of the list when it can be.</p>
@@ -83,6 +83,6 @@ export function InvoiceList() {
           </PaginationItem>
         </PaginationContent>
       </Pagination>
-    </div>
+    </main>
   );
 }

@@ -15,7 +15,8 @@
   </style>
 </head>
 <body>
-  <div class="d-flex align-items-center justify-content-center" style="height: 100svh">
+  <main class="d-flex align-items-center justify-content-center" style="height: 100svh">
+    <h1 class="visually-hidden">Dashboard</h1>
     <button type="button" class="btn btn-solid theme-primary btn-sm" data-bs-toggle="dialog" data-bs-target="#settings-dialog" aria-haspopup="dialog" aria-controls="settings-dialog">Open Dialog</button>
     <dialog class="dialog overflow-hidden p-0 settings" id="settings-dialog" open aria-labelledby="settings-title" aria-describedby="settings-desc">
       <h2 class="visually-hidden" id="settings-title">Settings</h2>
@@ -32,7 +33,7 @@
             </div>
           </div>
         </div>
-        <main class="d-flex flex-grow-1 flex-column overflow-hidden" style="height: 30rem">
+        <div class="d-flex flex-grow-1 flex-column overflow-hidden" style="height: 30rem">
           <header class="d-flex flex-shrink-0 align-items-center gap-3" style="height: 4rem">
             <div class="d-flex align-items-center gap-3 px-5">
               <nav aria-label="breadcrumb"><ol class="breadcrumb">
@@ -43,11 +44,11 @@
             </div>
           </header>
           <div class="d-flex flex-grow-1 flex-column gap-5 overflow-y-auto p-5 pt-0"><div class="bg-1 rounded-7" style="aspect-ratio: 16 / 9; max-width: 48rem"></div><div class="bg-1 rounded-7" style="aspect-ratio: 16 / 9; max-width: 48rem"></div><div class="bg-1 rounded-7" style="aspect-ratio: 16 / 9; max-width: 48rem"></div><div class="bg-1 rounded-7" style="aspect-ratio: 16 / 9; max-width: 48rem"></div><div class="bg-1 rounded-7" style="aspect-ratio: 16 / 9; max-width: 48rem"></div><div class="bg-1 rounded-7" style="aspect-ratio: 16 / 9; max-width: 48rem"></div><div class="bg-1 rounded-7" style="aspect-ratio: 16 / 9; max-width: 48rem"></div><div class="bg-1 rounded-7" style="aspect-ratio: 16 / 9; max-width: 48rem"></div><div class="bg-1 rounded-7" style="aspect-ratio: 16 / 9; max-width: 48rem"></div><div class="bg-1 rounded-7" style="aspect-ratio: 16 / 9; max-width: 48rem"></div></div>
-        </main>
+        </div>
       </div>
       <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
     </dialog>
-  </div>
+  </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
 </body>

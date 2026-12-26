@@ -11,7 +11,8 @@
     "avatar",
     "badge",
     "button",
-    "dropdown-menu",
+    "popover",
+    "separator",
     "tabs"
   ],
   "dependencies": [

@@ -36,7 +36,7 @@ export default function Page() {
               <CardDescription>Initiatives plotted with a fitted trend</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className={styles.plot} role="img" aria-label="Scatter plot of effort versus impact with trend line">
+              <div className={styles.plot} role="group" aria-label="Scatter plot of effort versus impact with trend line">
                 <span className={`${styles.quad} ${styles.tl}`}>High impact · low effort</span>
                 <span className={`${styles.quad} ${styles.tr}`}>High impact · high effort</span>
                 <span className={`${styles.quad} ${styles.bl}`}>Low impact · low effort</span>

@@ -50,7 +50,7 @@ export default function Page() {
   });
 
   return (
-    <section className="px-7 py-11">
+    <main className="px-7 py-11">
       <div className="mx-auto d-flex flex-column gap-5" style={{ maxWidth: "64rem" }}>
         <header style={{ maxWidth: "40rem" }}>
           <Badge variant="outline" className="mb-2">
@@ -104,6 +104,6 @@ export default function Page() {
           })}
         </Row>
       </div>
-    </section>
+    </main>
   );
 }

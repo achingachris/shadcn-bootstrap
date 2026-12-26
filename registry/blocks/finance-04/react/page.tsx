@@ -80,12 +80,11 @@ export default function Page() {
       </Tabs>
 
       <div className="text-center py-2">
-        <p className="fg-3 small mb-1" id="amount-label">
+        <p className="fg-3 small mb-1">
           Amount (USD)
         </p>
         <p
           className="mb-0 fw-semibold"
-          aria-labelledby="amount-label"
           style={{
             fontSize: "clamp(2.5rem, 8vw, 3.25rem)",
             letterSpacing: "-0.05em",

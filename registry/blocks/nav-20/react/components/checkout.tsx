@@ -18,7 +18,7 @@ export function Checkout() {
   const current = steps[step - 1];
 
   return (
-    <div className="d-flex min-vh-100 flex-column gap-5 p-7">
+    <main className="d-flex min-vh-100 flex-column gap-5 p-7">
       <div style={{ maxWidth: "40rem" }}>
         <h1 className="h3 mb-4">Checkout</h1>
         <Stepper value={step} orientation="horizontal" className="w-100">
@@ -49,6 +49,6 @@ export function Checkout() {
           <Button type="submit">{step === steps.length ? "Place order" : "Continue"}</Button>
         </div>
       </form>
-    </div>
+    </main>
   );
 }

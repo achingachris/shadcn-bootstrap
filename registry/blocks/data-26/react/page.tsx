@@ -48,6 +48,7 @@ export default function Page() {
 
   return (
     <main className="p-4 md:p-7 mx-auto" style={{ maxWidth: "60rem" }}>
+      <h1 className="visually-hidden">Production console</h1>
       <section className="border overflow-hidden" style={{ borderRadius: "var(--radius)" }}>
         <header className="px-4 py-2 border-bottom bg-1 d-flex align-items-center justify-content-between gap-2">
           <span className="d-inline-flex align-items-center gap-2 font-monospace small fw-medium">

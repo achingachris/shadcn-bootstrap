@@ -18,7 +18,7 @@ export default function Page() {
         {quotes.map(([text, name, role]) => (
           <Col key={name} span={12} lg={4}>
             <figure className="d-flex flex-column gap-4 h-100 border-top pt-4 mb-0">
-              <div className="d-flex gap-1" aria-label="5 out of 5">
+              <div className="d-flex gap-1" role="img" aria-label="5 out of 5">
                 {Array.from({ length: 5 }, (_, index) => (
                   <Star key={index} size={14} fill="currentColor" aria-hidden="true" />
                 ))}

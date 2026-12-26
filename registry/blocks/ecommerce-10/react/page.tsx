@@ -58,7 +58,7 @@ const average = breakdown.reduce((sum, row) => sum + row.stars * row.count, 0) /
 
 function Stars({ value }: { value: number }) {
   return (
-    <span className="d-inline-flex gap-1" aria-label={`${value} out of 5 stars`}>
+    <span className="d-inline-flex gap-1" role="img" aria-label={`${value} out of 5 stars`}>
       {Array.from({ length: 5 }, (_, index) => (
         <Star
           key={index}

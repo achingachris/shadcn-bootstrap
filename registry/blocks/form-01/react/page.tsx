@@ -10,7 +10,6 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -41,7 +40,7 @@ export default function Page() {
     <main className="p-4 md:p-7 mx-auto" style={{ maxWidth: "28rem" }}>
       <Card>
         <CardHeader>
-          <CardTitle>Change password</CardTitle>
+          <h1 data-slot="card-title" className="card-title">Change password</h1>
           <CardDescription>Pick a new password you do not use anywhere else.</CardDescription>
         </CardHeader>
         <CardContent>

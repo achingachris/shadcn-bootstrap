@@ -5,13 +5,17 @@
 
 // A floated legend is an ordinary flex item, so the gap and the description's margin apply to it.
 .questionnaire-title {
-  float: left;
+  float: inline-start;
 }
 
 .questionnaire-choice {
   &:has(> .form-check-input:checked) {
     background-color: var(--sb-questionnaire-choice-checked-bg);
     border-color: var(--sb-questionnaire-choice-checked-border);
+
+    .questionnaire-choice-description {
+      color: var(--bs-fg-2);
+    }
   }
 
   &:has(> .form-check-input:focus-visible) {

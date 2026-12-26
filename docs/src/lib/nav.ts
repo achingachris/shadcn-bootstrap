@@ -17,6 +17,7 @@ export const gettingStarted: NavItem[] = [
   { title: "Migrate from shadcn/ui", href: "/docs/migration/" },
   { title: "CLI", href: "/docs/cli/" },
   { title: "Accessibility", href: "/docs/accessibility/" },
+  { title: "Support", href: "/docs/support/" },
   { title: "Bootstrap coverage", href: "/docs/bootstrap/" },
   { title: "Changelog", href: "/docs/changelog/" },
   { title: "AI", href: "/docs/ai/" },

@@ -19,6 +19,7 @@
   .context-menu-anchor {
     position: fixed;
     top: 0;
+    // stylelint-disable-next-line property-disallowed-list -- the helper sets it from clientX
     left: 0;
     width: 0;
     height: 0;

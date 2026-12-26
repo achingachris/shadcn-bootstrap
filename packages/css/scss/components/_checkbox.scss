@@ -4,7 +4,7 @@
 @layer custom {
   .check {
     --bs-check-size: 1rem;
-    --bs-check-bg: light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent));
+    --bs-check-bg: #{$input-fill};
     --bs-check-border-color: var(--input);
     --bs-check-checked-bg: var(--primary);
     --bs-check-checked-border-color: var(--primary);

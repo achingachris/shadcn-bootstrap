@@ -114,7 +114,7 @@ export default function Page() {
           type="button"
           size="lg"
           aria-expanded={open}
-          aria-label={open ? "Hide support widget" : "Open support widget"}
+          aria-label="Help and support"
           onClick={() => setOpen((value) => !value)}
         >
           <LifeBuoy size={18} aria-hidden="true" />

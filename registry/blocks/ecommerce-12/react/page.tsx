@@ -35,6 +35,7 @@ export default function Page() {
 
   return (
     <main className="p-4 md:p-7 mx-auto" style={{ maxWidth: "40rem" }}>
+      <h1 className="visually-hidden">Shop</h1>
       <header className="d-flex align-items-center justify-content-between border-bottom pb-3 mb-4">
         <span className="fw-semibold">Acme</span>
         <Sheet id="cart-drawer">
