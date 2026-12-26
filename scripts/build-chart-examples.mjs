@@ -767,12 +767,13 @@ const previewWidth = (type, slug) => (slug === "interactive" && type !== "pie" ?
 const pascal = (name) => name.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
 
-// Blocks ship in the release they were added in (catalog `release`); a new one in the next patch.
+// Blocks ship in the release they were added in (catalog `release`); a new one in the next minor,
+// since a block is a feature. The first minor after 0.0.x is 0.2.0: npm already has a 0.1.0.
 const catalogFile = join(root, "registry/catalog.json");
 let catalogText = await readFile(catalogFile, "utf8");
 const catalogBlocks = JSON.parse(catalogText).blocks ?? [];
-const [major, minor, patch] = pkg.version.split(".").map(Number);
-const nextRelease = `${major}.${minor}.${patch + 1}`;
+const [major, minor] = pkg.version.split(".").map(Number);
+const nextRelease = major ? `${major}.${minor + 1}.0` : `0.${Math.max(minor + 1, 2)}.0`;
 const releaseOf = (name) => catalogBlocks.find((b) => b.name === name)?.release ?? nextRelease;
 
 /** The plain HTML page: Bootstrap and shadcn-bootstrap from the CDN, the card centered. */
