@@ -65,7 +65,7 @@
 
     // The input drops its outline (as in shadcn); the wrapper's bottom border shows focus.
     &:has(> .command-input:focus-visible) {
-      border-block-end-color: var(--ring);
+      @include search-focus;
     }
 
     > svg {
@@ -115,6 +115,7 @@
   }
 
   .command-group {
+    flex-shrink: 0; // the list scrolls; groups keep their height
     overflow: hidden;
     padding: 0.25rem;
     color: var(--foreground);

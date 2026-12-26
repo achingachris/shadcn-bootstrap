@@ -1,9 +1,8 @@
 {
   "extends": [
-    "stylelint-config-standard-scss"
+    "stylelint-config-standard-scss",
+    "./stylelint-logical.json"
   ],
-  "reportNeedlessDisables": true,
-  "reportDescriptionlessDisables": true,
   "rules": {
     "custom-property-pattern": null,
     "selector-class-pattern": null,
@@ -19,25 +18,6 @@
     "hue-degree-notation": null,
     "lightness-notation": null,
     "color-function-alias-notation": null,
-    "scss/comment-no-empty": null,
-    "property-disallowed-list": [
-      [
-        "/(^|-)(left|right)(-|$)/"
-      ],
-      {
-        "message": "Use the logical property (inset-inline-start, margin-inline-end…) so right-to-left pages mirror. When a side is physical on purpose (centering, chart geometry, a named position), disable the rule there and say why."
-      }
-    ],
-    "declaration-property-value-disallowed-list": [
-      {
-        "/^(text-align|float|clear|justify-(content|items|self))$/": [
-          "left",
-          "right"
-        ]
-      },
-      {
-        "message": "Use start or end (inline-start, inline-end for float) so right-to-left pages mirror. When a side is physical on purpose (centering, chart geometry, a named position), disable the rule there and say why."
-      }
-    ]
+    "scss/comment-no-empty": null
   }
 }

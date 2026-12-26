@@ -44,6 +44,8 @@
     &:has(> input:focus-visible) {
       z-index: 3; // the ring stays above the neighbors
       box-shadow: var(--bs-btn-focus-box-shadow);
+
+      @include forced-focus-ring;
     }
 
     &:has(> input:disabled) {

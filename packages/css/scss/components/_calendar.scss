@@ -119,6 +119,12 @@
     opacity: 1;
   }
 
+  [data-vc-date-selected] [data-vc-date-btn],
+  [data-vc-months-month-selected],
+  [data-vc-years-year-selected] {
+    @include forced-selected;
+  }
+
   [data-vc-months-month],
   [data-vc-years-year] {
     border-radius: var(--bs-radius-5);

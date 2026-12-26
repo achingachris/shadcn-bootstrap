@@ -89,6 +89,8 @@
     color: var(--bs-theme-bg, var(--bs-stepper-active-bg));
     background-color: var(--sb-stepper-indicator-bg);
     border-color: var(--bs-theme-bg, var(--bs-stepper-active-bg));
+
+    @include forced-selected;
   }
 
   .stepper-title {

@@ -47,7 +47,7 @@ export const focus = `<div class="d-flex flex-wrap gap-3 align-items-center">
 
 The ring is solid where shadcn/ui draws it at 50%, and `--ring` is a little darker: it has at least 3:1 against `--background` and `--card` in every base color, light and dark (WCAG 2.2 AA; shadcn/ui's is about 1.5:1 in light mode). So have the red, green, amber and blue rings of invalid and themed controls. An accent that is too light for it, such as yellow in light mode, keeps the base color's ring when it comes from the [theme generator](/themes/). If you set `--ring` yourself, check it against both surfaces.
 
-The ring is an `outline`, which forced colors mode keeps and recolors, so focus stays visible there too.
+The ring is an `outline`, which forced colors mode keeps and recolors, so focus stays visible there too. A test presses Tab through every example, in light, dark and forced colors, and fails when a control doesn't show its focus at 3:1.
 
 In menus, Select, Combobox and Command, the item you reach with the keyboard has the `--accent` fill and a 2px ring inside its edge, at least 3:1 against the fill and the menu. Pointing at an item only fills it. shadcn/ui shows the fill alone: the "shadcn/ui" contrast setting does the same, or set `--sb-menu-ring-opacity` to `0%`.
 
@@ -82,7 +82,21 @@ The default tokens meet WCAG 2.2 AA in all five base colors, light and dark. A t
 
 That is why inputs and rings look heavier than shadcn/ui's. To get shadcn/ui's lighter values back, set Contrast to "shadcn/ui" in the [theme generator](/themes/) and use the CSS it writes. Dividers and card edges (`--border`) are decorative and keep shadcn/ui's color.
 
-When you change tokens, with the generator or by hand, check the pairs you changed. The generator picks the text color on a custom accent and keeps the ring at 3:1; the other pairs are up to you. Text on a button in some of the named accents is under 4.5:1: green in light mode is 3.1:1 and orange in dark mode 2.7:1.
+When you change tokens, with the generator or by hand, check the pairs you changed. The generator picks the text color on a custom accent and keeps the ring at 3:1; the other pairs are up to you.
+
+Text on a solid button in six of the seven named accents is under 4.5:1 in one of the modes or both. Violet and blue pass in light mode, green in dark mode, and yellow in both:
+
+| Accent | Light | Dark |
+| --- | --- | --- |
+| Blue | 4.8:1 | **3.5:1** |
+| Green | **3.1:1** | 6.7:1 |
+| Orange | **3.4:1** | **2.7:1** |
+| Red | **4.4:1** | **3.5:1** |
+| Rose | **4.1:1** | **3.4:1** |
+| Violet | 5.4:1 | **4.0:1** |
+| Yellow | 5.5:1 | 4.5:1 |
+
+If you need AA for button text, use yellow or no accent, or darken `--primary` in the mode that is short.
 
 Three places need care:
 
@@ -104,7 +118,7 @@ When someone asks their system for more contrast (`prefers-contrast: more`), bor
 
 ## Forced colors
 
-In forced colors mode (Windows high contrast themes), the browser replaces page colors with a few system colors. Bootstrap keeps parts drawn only with a background (progress bars, sliders, close buttons) visible with transparent outlines, and shadcn-bootstrap's borders and focus outlines stay visible because they are borders and outlines. Pressed toggles and the current page of a pagination take the system selection colors, and charts keep their own series colors. Check custom components that rely on background colors alone.
+In forced colors mode (Windows high contrast themes), the browser replaces page colors with a few system colors. Bootstrap keeps parts drawn only with a background (progress bars, sliders, close buttons) visible with transparent outlines, and shadcn-bootstrap's borders and focus outlines stay visible because they are borders and outlines. Selected and current items (tabs, nav links, sidebar and list group items, the current step, calendar days, pressed toggles, the current page of a pagination) take the system selection colors, and charts keep their own series colors. Check custom components that rely on background colors alone.
 
 ## Print
 
@@ -114,11 +128,22 @@ Printed pages use the light colors even in dark mode, since browsers leave out b
 
 `dir="rtl"` mirrors every component. See [RTL](/docs/customize/rtl/).
 
+## Screen reader tests
+
+No component has been tested with a screen reader yet. The automated checks (axe, keyboard and focus tests in Firefox) can't tell how a component sounds, so this table is empty on purpose, and no component is marked [stable](/docs/support/) until it has a row here.
+
+| Component | NVDA with Firefox | VoiceOver with Safari | Version tested | Date | Result |
+| --- | --- | --- | --- | --- | --- |
+| All components | Not tested | Not tested | None | None | No pass has been done yet |
+
+If you test one, [open an issue](https://github.com/achingachris/shadcn-bootstrap/issues) with the component, the screen reader and browser versions, and what you heard.
+
 ## Test your pages
 
 - Use the keyboard alone: Tab through every control, open and close every overlay, and check the focus ring is always visible.
 - Use a screen reader: VoiceOver on macOS and iOS, NVDA on Windows, TalkBack on Android.
 - Run an automated check (Lighthouse, axe) for missing labels and low contrast. It catches some problems, not all.
+- Turn on forced colors (a contrast theme in Windows, or `forced-colors` in the browser's developer tools) and check that focus and the selected item still show.
 - Zoom to 200% and narrow the window to 320px: nothing should be cut off.
 
 <BootstrapRef />

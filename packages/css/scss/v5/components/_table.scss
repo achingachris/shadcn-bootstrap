@@ -114,4 +114,9 @@
     margin-bottom: 0;
     white-space: nowrap;
   }
+
+  // It scrolls sideways when the table is wider, and takes focus then. Inside, so nothing clips the ring.
+  &:focus-visible {
+    @include focus-ring(-3px);
+  }
 }

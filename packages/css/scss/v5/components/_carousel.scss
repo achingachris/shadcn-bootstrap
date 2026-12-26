@@ -85,6 +85,12 @@ $arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBo
 @mixin end {
   pointer-events: none;
   opacity: 0.5;
+
+  // Still in the tab order. Faded, its ring would be too light.
+  &:focus-visible {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
 }
 
 .carousel[data-bs-wrap="false"] {
@@ -172,7 +178,7 @@ $arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBo
   }
 
   &:focus-visible > span:first-child {
-    @include focus-ring;
+    @include two-tone-focus-ring;
   }
 }
 
@@ -221,8 +227,15 @@ $arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBo
   border: 0.5rem solid transparent;
   border-radius: 9999px;
 
+  // Bootstrap fades the other slides' buttons, which would fade the ring too: fade the dot alone.
   &:focus-visible {
-    @include focus-ring(2px);
+    opacity: 1;
+
+    @include two-tone-focus-ring;
+  }
+
+  &:not(.active):focus-visible {
+    background-color: color-mix(in srgb, var(--bs-carousel-indicator-active-bg) 50%, transparent);
   }
 }
 

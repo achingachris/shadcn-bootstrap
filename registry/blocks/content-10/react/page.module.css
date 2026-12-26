@@ -28,6 +28,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
+    /* stylelint-disable-next-line property-disallowed-list -- follows the images, which don't mirror */
     left: var(--reveal, 50%);
     width: 2px;
     background: var(--foreground);
@@ -39,6 +40,7 @@
     content: "";
     position: absolute;
     top: 50%;
+    /* stylelint-disable-next-line property-disallowed-list -- centered with translate */
     left: 50%;
     width: 2.5rem;
     height: 2.5rem;
@@ -62,10 +64,12 @@
   }
 
   .labelBefore {
+    /* stylelint-disable-next-line property-disallowed-list -- names the image on this side */
     left: 0.75rem;
   }
 
   .labelAfter {
+    /* stylelint-disable-next-line property-disallowed-list -- names the image on this side */
     right: 0.75rem;
   }
 

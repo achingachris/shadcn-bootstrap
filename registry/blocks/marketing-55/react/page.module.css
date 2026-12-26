@@ -12,6 +12,7 @@
   .mark {
     position: absolute;
     top: 38%;
+    /* stylelint-disable-next-line property-disallowed-list -- a place on the picture */
     left: 64%;
     width: 0.85rem;
     height: 0.85rem;

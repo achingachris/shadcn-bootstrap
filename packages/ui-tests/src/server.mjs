@@ -5,7 +5,7 @@
 //   /react/6/?c=select&e=Form    the example rendered by the React components (react-app.mjs)
 //
 // Query: example=<title> (that section alone), theme=light|dark, dir=rtl, freeze (fixed clock and
-// random numbers, no motion), axe (axe-core and the overlay helpers).
+// random numbers, no motion), axe (axe-core and the overlay helpers), client (the helpers alone).
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
@@ -33,7 +33,8 @@ const FREEZE = `<script>(() => {
 })()</script>`;
 // Scrollbars fade in and out, and scroll anchoring moves the page, on a schedule of their own.
 const STILL = `<style>* { scrollbar-width: none !important; overflow-anchor: none !important } *, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important; scroll-behavior: auto !important }</style>`;
-const SCAN = `<script src="/axe.min.js"></script><script src="/client.js"></script>`;
+const CLIENT = `<script src="/client.js"></script>`;
+const SCAN = `<script src="/axe.min.js"></script>${CLIENT}`;
 
 /** Points a page's external files at local ones, so tests need no network and always use this build. */
 const localize = (html, origin) =>
@@ -87,7 +88,7 @@ export async function startServer(roots = { head: ROOT }) {
       html = html.replace(/<html\b([^>]*)>/, (_, rest) => `<html${rest.replace(new RegExp(` ${name}="[^"]*"`), "")} ${name}="${escapeHtml(value)}">`);
     }
     const head = ERRORS + FONT_FACES + (query.has("freeze") ? FREEZE + STILL : "");
-    return html.replace(/<head>/, () => `<head>${head}`).replace("</head>", () => `${query.has("axe") ? SCAN : ""}</head>`);
+    return html.replace(/<head>/, () => `<head>${head}`).replace("</head>", () => `${query.has("axe") ? SCAN : query.has("client") ? CLIENT : ""}</head>`);
   };
 
   async function respond(request, response) {

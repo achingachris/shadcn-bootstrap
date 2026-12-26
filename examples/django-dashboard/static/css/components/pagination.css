@@ -15,9 +15,9 @@
   }
   @media (forced-colors: active) {
     .pagination .btn[aria-current=page] {
+      --bs-focus-ring-color: CanvasText;
       color: HighlightText;
       background-color: Highlight;
-      outline-color: CanvasText;
       forced-color-adjust: none;
     }
   }

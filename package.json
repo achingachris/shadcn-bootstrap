@@ -79,7 +79,7 @@
     "build:registry": "node scripts/build-registry.mjs",
     "build:cli": "node scripts/build-cli.mjs",
     "build": "npm run build:css && npm run build:registry && npm run build:cli && npm run build:plan",
-    "lint": "stylelint \"packages/css/**/*.scss\"",
+    "lint": "stylelint \"packages/css/**/*.scss\" \"registry/blocks/**/*.css\"",
     "test": "npm run build:css && npm run build:registry && npm run build:cli && vitest run",
     "test:browser": "npm run build:css && npm run build:registry && vitest run --config packages/ui-tests/vitest.config.js",
     "test:visual": "npm run build:css && npm run build:registry && node packages/ui-tests/visual/run.mjs",

@@ -46,6 +46,13 @@
 
     &.active {
       font-weight: 500;
+
+      @include forced-selected;
+
+      // The ring is inside the item.
+      @media (forced-colors: active) {
+        --bs-focus-ring-color: HighlightText;
+      }
     }
 
     &[aria-disabled="true"] {
