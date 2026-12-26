@@ -21,7 +21,7 @@ import { connectMenu } from "@/components/ui/dropdown-menu-behavior";
 
 // The menu is dropdown-menu's. ContextMenu renders a hidden 0x0 toggle
 // (.context-menu-anchor); on right click, ContextMenuTrigger moves it to the pointer
-// and clicks it, so Bootstrap's Dropdown opens the menu there.
+// (or to the focused element, for the keyboard) and clicks it, so Bootstrap's Dropdown opens the menu there.
 
 // Children passed from a Server Component can arrive as a lazy reference instead of an element
 // (Next.js does this in development). asChild unwraps it before merging props into it.
@@ -32,9 +32,15 @@ function resolveChild(child: React.ReactNode): React.ReactNode {
     : child;
 }
 
+const anchorOf = (trigger: Element) =>
+  trigger.closest(".context-menu")?.querySelector<HTMLElement>(":scope > .context-menu-anchor");
+
+// What gets focus back when the menu closes: the trigger, or what had focus inside it.
+let returnTo: HTMLElement | undefined;
+
 /** Move the anchor to the pointer and open (or reopen) the menu there. */
 function openContextMenu(trigger: Element, x: number, y: number) {
-  const anchor = trigger.closest(".context-menu")?.querySelector<HTMLElement>(":scope > .context-menu-anchor");
+  const anchor = anchorOf(trigger);
   if (!anchor) return false;
   anchor.style.left = "0px";
   anchor.style.top = "0px";
@@ -42,14 +48,59 @@ function openContextMenu(trigger: Element, x: number, y: number) {
   anchor.style.left = `${x - origin.left}px`;
   anchor.style.top = `${y - origin.top}px`;
   if (anchor.getAttribute("aria-expanded") === "true") anchor.click(); // close, then reopen at the new point
+  returnTo = trigger as HTMLElement;
   anchor.click();
   return true;
+}
+
+/** Shift+F10 or the Menu key: open the menu over the focused element, on its first item. */
+function openFromKeyboard(trigger: Element, focused: HTMLElement) {
+  const anchor = anchorOf(trigger);
+  if (!anchor) return false;
+  const box = focused.getBoundingClientRect();
+  const top = Math.max(box.top, 0);
+  const bottom = Math.min(box.bottom, window.innerHeight);
+  anchor.addEventListener(
+    "shown.bs.dropdown",
+    () => trigger.closest(".context-menu")?.querySelector<HTMLElement>(".dropdown-item:not(.disabled, :disabled)")?.focus(),
+    { once: true },
+  );
+  openContextMenu(trigger, box.left + box.width / 2, (top + bottom) / 2);
+  returnTo = focused;
+  // Some browsers also send contextmenu for these keys, on Windows only once the key is up. It would
+  // now reach the menu's item and open the browser's own menu on top.
+  const controller = new AbortController();
+  const options = { capture: true, signal: controller.signal };
+  window.addEventListener("contextmenu", (event) => (event.preventDefault(), event.stopPropagation()), options);
+  window.addEventListener("keyup", () => setTimeout(() => controller.abort(), 100), options);
+  return true;
+}
+
+/** Bootstrap leaves focus on the hidden anchor when the menu closes. Move it back to where it was. */
+function restoreFocus(root: HTMLElement): () => void {
+  const controller = new AbortController();
+  const { signal } = controller;
+  const anchor = root.querySelector<HTMLElement>(":scope > .context-menu-anchor");
+  let inside = false;
+  anchor?.addEventListener("hide.bs.dropdown", (event) => {
+    if (event.target === anchor) inside = !!document.activeElement?.closest(".dropdown-menu") || document.activeElement === anchor;
+  }, { signal });
+  anchor?.addEventListener("hidden.bs.dropdown", (event) => {
+    if (event.target !== anchor) return;
+    requestAnimationFrame(() => {
+      const active = document.activeElement;
+      const lost = !active || active === document.body || active === anchor || !!active.closest(".dropdown-menu");
+      if (inside && lost && anchor.getAttribute("aria-expanded") !== "true") returnTo?.focus({ preventScroll: true });
+    });
+  }, { signal });
+  return () => controller.abort();
 }
 
 function ContextMenu({ className, children, ref, ...props }: React.ComponentProps<"div">) {
   const root = React.useRef<HTMLDivElement>(null);
   React.useImperativeHandle(ref, () => root.current!);
   React.useEffect(() => connectMenu(root.current!), []);
+  React.useEffect(() => restoreFocus(root.current!), []);
   return (
     <div ref={root} data-slot="context-menu" className={cn("context-menu", className)} {...props}>
       <button
@@ -72,22 +123,45 @@ type ContextMenuTriggerProps = React.ComponentProps<"div"> & {
   disabled?: boolean;
 };
 
-function ContextMenuTrigger({ className, asChild = false, disabled, onContextMenu, children, ...props }: ContextMenuTriggerProps) {
+/**
+ * The area the menu belongs to. It takes focus, and Shift+F10 or the Menu key opens the menu there,
+ * so give it an aria-label that says what it is ("Photo"). With asChild the child keeps its own role.
+ */
+function ContextMenuTrigger({ className, asChild = false, disabled, onContextMenu, onKeyDown, children, ...props }: ContextMenuTriggerProps) {
   const handler = (event: React.MouseEvent<HTMLElement>) => {
     onContextMenu?.(event as React.MouseEvent<HTMLDivElement>);
     if (disabled || event.defaultPrevented) return;
     if (openContextMenu(event.currentTarget, event.clientX, event.clientY)) event.preventDefault();
   };
-  const attrs = { "data-slot": "context-menu-trigger", "data-disabled": disabled || undefined, ...props, onContextMenu: handler };
+  const keyHandler = (event: React.KeyboardEvent<HTMLElement>) => {
+    onKeyDown?.(event as React.KeyboardEvent<HTMLDivElement>);
+    if (disabled || event.defaultPrevented) return;
+    if (event.key !== "ContextMenu" && !(event.key === "F10" && event.shiftKey)) return;
+    if (openFromKeyboard(event.currentTarget, event.target as HTMLElement)) event.preventDefault();
+  };
+  const attrs = {
+    "data-slot": "context-menu-trigger",
+    "data-disabled": disabled || undefined,
+    ...(disabled ? {} : { tabIndex: 0, "aria-keyshortcuts": "Shift+F10" }),
+    ...props,
+    onContextMenu: handler,
+    onKeyDown: keyHandler,
+  };
   if (asChild) children = resolveChild(children);
-  if (asChild && React.isValidElement<{ className?: string }>(children)) {
+  if (asChild && React.isValidElement<React.ComponentProps<"div">>(children)) {
+    const child = children.props;
     return React.cloneElement(children, {
       ...attrs,
-      className: cn("context-menu-trigger", className, children.props.className),
-    } as React.Attributes & { className: string });
+      ...(child.tabIndex !== undefined && { tabIndex: child.tabIndex }),
+      onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => {
+        child.onKeyDown?.(event);
+        keyHandler(event);
+      },
+      className: cn("context-menu-trigger", className, child.className),
+    } as React.ComponentProps<"div">);
   }
   return (
-    <div className={cn("context-menu-trigger", className)} {...attrs}>
+    <div role="group" className={cn("context-menu-trigger", className)} {...attrs}>
       {children}
     </div>
   );
