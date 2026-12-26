@@ -2,7 +2,8 @@
 // children of .menu: options in groups (.select-group), or a list under a search field
 // (.combobox-list). Bootstrap 6 alpha.2's menu takes these keys on document in the capture phase
 // and only looks at direct children, so focus never leaves the first option. It also gives the
-// listbox role to the whole popup, search field included; this puts it back on the list. Once
+// listbox role to the whole popup, search field included; this puts it back on the list. Enter
+// in the search field no longer submits the form around it. Once
 // Bootstrap handles nested options, this does the same and is safe to keep or remove. The React
 // Select does the same itself. It's the snippet the Select and Combobox pages tell plain-HTML
 // users to add; the docs load it so the examples and previews work.
@@ -29,7 +30,9 @@ export function installComboboxHelper(doc: Document): void {
 
   // On window, so it runs before Bootstrap's handler on document.
   doc.defaultView?.addEventListener("keydown", (event) => {
-    if (event.defaultPrevented || event.isComposing || !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+    if (event.defaultPrevented || event.isComposing) return;
+    if (event.key === "Enter" && (event.target as Element).matches?.(".menu .combobox-search-input")) event.preventDefault();
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
     const current = (event.target as Element).closest?.<HTMLElement>(".menu-item[data-bs-value]");
     const menu = current?.closest(".menu");
     if (!current || !menu) return;

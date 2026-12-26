@@ -84,7 +84,7 @@ export const pageOutput = (major: Major) => `<div>
   <button type="button" class="btn ${outline(major)}">Export</button>
 </div>`;
 
-export const table = `{% include "ui/table.html" with columns=columns rows=rows caption="Your invoices" %}`;
+export const table = `{% include "ui/table.html" with columns=columns rows=rows caption="Your invoices" only %}`;
 export const tableView = `def invoices(request):
     return render(request, "invoices.html", {
         "columns": [
@@ -109,7 +109,7 @@ export const tableOutput = `<div class="table-container" style="width: 24rem">
   </table>
 </div>`;
 
-export const dialog = `{% include "ui/dialog.html" with id="delete" trigger="Delete" title="Delete this invoice?" description="You can't undo this." body="invoices/_delete.html" submit="Delete" submit_variant="destructive" form_id="delete-form" %}`;
+export const dialog = `{% include "ui/dialog.html" with id="delete" trigger="Delete" title="Delete this invoice?" description="You can't undo this." body="invoices/_delete.html" submit="Delete" submit_variant="destructive" form_id="delete-form" invoice=invoice csrf_token=csrf_token only %}`;
 export const dialogBody = `<form method="post" action="{% url 'invoice-delete' invoice.pk %}" id="delete-form">{% csrf_token %}</form>`;
 export const dialogOutput = (major: Major) =>
   major === 5
@@ -158,12 +158,12 @@ export const formTemplate = `<form method="post">
   {% include "ui/button.html" with label="Send" type="submit" class="mt-4" only %}
 </form>`;
 
-/** The form after an empty email, no plan and unchecked terms were sent. */
+/** The form after an incomplete email, no plan and unchecked terms were sent. */
 export const formOutput = (major: Major) => {
   const [radio, check] = major === 5 ? ["form-check-input", "form-check-input"] : ["radio", "check"];
   const error = (id: string, text = "This field is required.") => `<div class="field-error errorlist" role="alert" id="${id}_error">${text}</div>`;
   return `<form novalidate style="width: 24rem">
-  <div class="field-group ${major === 5 ? "gap-4" : "gap-7"}">
+  <div class="field-group">
     <div class="form-field" role="group" data-invalid="true">
       <label class="form-label" for="id_email">Email</label>
       <input type="email" name="email" value="ada@" class="form-control" required aria-invalid="true" aria-describedby="id_email_helptext id_email_error" id="id_email">
@@ -200,12 +200,12 @@ export const formOutput = (major: Major) => {
 </form>`;
 };
 
-export const messages = `<section class="toast-container" aria-label="Notifications" aria-live="polite" aria-relevant="additions text">
+export const messages = `<section class="toast-container" data-position="bottom-right" aria-label="Notifications" aria-live="polite" aria-relevant="additions text">
   {% for message in messages %}<div class="toast show">
     <div class="toast-title">{{ message }}</div>
   </div>{% endfor %}
 </section>`;
-export const messagesOutput = `<section class="toast-container" aria-label="Notifications" aria-live="polite" aria-relevant="additions text">
+export const messagesOutput = `<section class="toast-container" data-position="bottom-right" aria-label="Notifications" aria-live="polite" aria-relevant="additions text">
   <div class="toast show">
     <div class="toast-title">The invoice was sent.</div>
   </div>

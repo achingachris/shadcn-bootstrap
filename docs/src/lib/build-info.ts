@@ -9,7 +9,7 @@ import { installTooltipHelper } from "./tooltip-helper";
 import * as sass from "sass";
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 import { renderTheme, DEFAULT_THEME } from "../../../packages/css/themes/themes.mjs";
 
 function findRoot(): string {
@@ -56,6 +56,8 @@ export const CLI_RELEASED = atLeast(VERSION, CLI_VERSION);
 export const V5_RELEASED = atLeast(VERSION, V5_VERSION);
 /** Whether the published package supports Django and has the `theme` command. */
 export const DJANGO_RELEASED = atLeast(VERSION, DJANGO_VERSION);
+/** The release the "Update your copies" sections move a project to. */
+export const UPDATE_VERSION = DJANGO_RELEASED ? VERSION : DJANGO_VERSION;
 /** The package version to install for Bootstrap 5.3: the published one, once it has the support. */
 export const V5_PACKAGE = V5_RELEASED ? VERSION : V5_VERSION;
 
@@ -98,10 +100,9 @@ function compile(source: string): string {
 export const tokensCss = () => renderTheme(DEFAULT_THEME, { header: false });
 export const bridgeCss = () => compile('@use "entries/bridge";');
 /** tokens + bridge + every component: what dist/css/shadcn-bootstrap.css contains. */
-export const bundleCss = () => `${tokensCss()}\n${compile('@use "entries/shadcn-bootstrap";')}`;
+const bundleCss = () => `${tokensCss()}\n${compile('@use "entries/shadcn-bootstrap";')}`;
 /** One component's CSS exactly as the registry ships it (minus the banner). */
 export const componentCss = (name: string) => compile(`@use "layers";\n@use "components/${name}";`).trim();
-export const componentScssExists = (name: string) => existsSync(join(scssDir, "components", `_${name}.scss`));
 
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">';
 

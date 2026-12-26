@@ -32,7 +32,7 @@ function freePort() {
 const capabilities = (firefox) => ({
   browserName: "firefox",
   webSocketUrl: true,
-  // WebDriver Classic: the tests need no BiDi socket, and one connection less can drop.
+  // Commands go over WebDriver Classic. Only the viewport needs BiDi, on a socket browser.mjs opens.
   "wdio:enforceWebDriverClassic": true,
   "moz:firefoxOptions": {
     binary: firefox,

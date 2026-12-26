@@ -49,6 +49,9 @@
     "--accent-foreground",
     "--muted-foreground",
     "--destructive",
+    "--ring",
+    "--foreground",
+    "--sb-menu-ring-opacity",
     "--radius"
   ],
   "variants": [

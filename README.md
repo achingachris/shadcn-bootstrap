@@ -61,7 +61,7 @@ npx shadcn-bootstrap add button card
 | Plain HTML | Bootstrap's CDN files and the three stylesheets in `index.html` |
 | Django | Nothing in your templates: it copies the stylesheets to `static/css/` and prints the tags for your base template |
 
-Running it again changes nothing. `add` copies each component (and the ones it depends on) for your project, with its CSS imported from `components/index.css`, and won't overwrite a file you've edited unless you pass `--overwrite`. `diff` compares your copies with the registry, `list` shows what's available. Blocks install the same way: `npx shadcn-bootstrap add login-01`. Pass `-y` to accept the defaults and `--no-install` to print install commands instead of running them. The [CLI docs](https://shadcn-bootstrap.pages.dev/docs/cli/) cover every option.
+Running it again changes nothing. `add` copies each component (and the ones it depends on) for your project, with its CSS imported from `components/index.css`, and won't overwrite a file you've edited unless you pass `--overwrite`. `diff` compares your copies with the registry of the release your project was set up with; in a project on an older release, `npx shadcn-bootstrap@latest diff` prints the command that [moves it to the new one](https://shadcn-bootstrap.pages.dev/docs/cli/#update-your-copies). `list` shows what's available. Blocks install the same way: `npx shadcn-bootstrap add login-01`. Pass `-y` to accept the defaults and `--no-install` to print install commands instead of running them. The [CLI docs](https://shadcn-bootstrap.pages.dev/docs/cli/) cover every option.
 
 In a Django project (5.2 or later), run it next to `manage.py`. `add button card dialog table django-forms` copies templates to `templates/ui/` and a form mixin that renders Django's forms, errors included, in shadcn's style. The [Django guide](https://shadcn-bootstrap.pages.dev/docs/frameworks/django/) has the steps, and [examples/django-dashboard](https://github.com/achingachris/shadcn-bootstrap/tree/main/examples/django-dashboard) is a complete app.
 
@@ -107,7 +107,7 @@ npx shadcn-bootstrap init --bootstrap 5
 npx shadcn-bootstrap add button card
 ```
 
-`add`, `diff` and `list` follow the version `init` set up. To import the bundle instead, use `shadcn-bootstrap/v5` after Bootstrap's CSS, or `dist/css/v5/shadcn-bootstrap.min.css` from the CDN. A few components that rely on Bootstrap 6's JavaScript (Select, Combobox, Calendar and others) and the UI Blocks need Bootstrap 6. The [Bootstrap 5.3 guide](https://shadcn-bootstrap.pages.dev/docs/v5/) lists what's supported and how to move to Bootstrap 6 later.
+Every other command follows the version `init` set up. To import the bundle instead, use `shadcn-bootstrap/v5` after Bootstrap's CSS, or `dist/css/v5/shadcn-bootstrap.min.css` from the CDN. A few components that rely on Bootstrap 6's JavaScript (Select, Combobox, Calendar and others) and the UI Blocks need Bootstrap 6. The [Bootstrap 5.3 guide](https://shadcn-bootstrap.pages.dev/docs/v5/) lists what's supported and how to move to Bootstrap 6 later.
 
 ## Theming
 
@@ -141,9 +141,9 @@ npm run docs:dev
 
 | Script | What it does |
 | --- | --- |
-| `npm run build` | Builds `dist/css` and validates and builds `dist/registry` |
+| `npm run build` | Builds `dist/css`, validates and builds `dist/registry`, and copies the CLI to `dist/bin` |
 | `npm run lint` | Stylelint over the Sass sources |
-| `npm test` | Builds the package, then runs the CLI and registry tests |
+| `npm test` | Builds the package, then runs the tests that need no browser: the CLI, color contrast and the scripts in HTML blocks |
 | `npm run size` | Checks the gzipped size of the CSS against its budget |
 | `npm run typecheck` | Type-checks the React component sources |
 | `npm run docs:dev` | Docs site at http://localhost:4321 |

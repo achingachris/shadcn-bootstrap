@@ -1,5 +1,5 @@
 // Bootstrap 5.3 projects: init --bootstrap 5, and what add, diff and list do in one.
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HTML, NEXT, json, project, read, root, run } from "./helpers.js";
@@ -237,6 +237,17 @@ describe("switching a set-up project", () => {
     const up = run(dir, ["init", "-y", "--bootstrap", "6", "--overwrite"]);
     expect(up.out).toContain("add button login-01 --overwrite");
     expect(json(dir, "components.json").bootstrap).toMatch(/^6\./);
+  });
+
+  it("names the files a component no longer has, and leaves them", () => {
+    const dir = setUp(NEXT, "5", "dialog");
+    const helper = "components/ui/dialog-behavior.ts";
+    expect(existsSync(join(dir, helper))).toBe(true);
+    expect(run(dir, ["init", "-y", "--no-install", "--bootstrap", "6", "--overwrite"]).status).toBe(0);
+    const { status, out } = run(dir, ["add", "dialog", "--overwrite", "--no-install"]);
+    expect(status).toBe(0);
+    expect(out).toContain(`${helper} isn't part of dialog anymore`);
+    expect(existsSync(join(dir, helper))).toBe(true);
   });
 
   it("reads a components.json without a version as Bootstrap 6", () => {

@@ -1,10 +1,11 @@
 // add <names…>: components (with their registryDependencies) and blocks. Copies each one's
 // sources for the project's framework plus its CSS, @imports the CSS from
 // <styles>/components/index.css, and records a hash per file in components.json.
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { FRAMEWORKS, blockDirs, bootstrapMajor, fileTypes, readConfig, templatesDir, writeConfig } from "../project.js";
 import { addCssImport, installPackages, report, rewriteImports } from "../files.js";
-import { openRegistry } from "../registry.js";
+import { notePinned, openRegistry } from "../registry.js";
 import { CliError, dim, info, joinPath, ok, readText, registryName, registryPath, sha256, warn, writeText } from "../util.js";
 
 /**
@@ -137,6 +138,7 @@ function djangoNotes(config, work, hadTemplates) {
 export async function add(cwd, names, flags) {
   if (!names.length) throw new CliError(`Name at least one component or block: "npx shadcn-bootstrap add button card".`);
   const config = readConfig(cwd);
+  notePinned(config, flags);
   const registry = await openRegistry(flags.registry ?? config.registry, bootstrapMajor(config));
   const source = FRAMEWORKS[config.framework].source;
   const label = FRAMEWORKS[config.framework].label;
@@ -184,6 +186,7 @@ export async function add(cwd, names, flags) {
   const hadTemplates = Object.values(config.installed).some((e) => Object.keys(e.files ?? {}).some(isTemplate(config)));
   const packages = new Set();
   const imported = [];
+  const leftOver = [];
   const indexCss = `${config.paths.styles}/components/index.css`;
   const owned = owners(config);
   // Read everything first, so a refusal leaves the project untouched.
@@ -247,6 +250,8 @@ export async function add(cwd, names, flags) {
       }
       if (f.type === "css" && status !== "foreign" && addCssImport(cwd, indexCss, f.dest)) imported.push(f.dest.split("/").at(-1));
     }
+    // Files the item had here and no longer has: another release or Bootstrap version split it differently.
+    leftOver.push(...Object.keys(recorded).filter((dest) => !planned.some((f) => f.dest === dest) && existsSync(join(cwd, dest))).map((dest) => ({ name, dest })));
     const deps = p.kind === "block" ? blockPackages(p.manifest, source) : p.manifest.dependencies ?? [];
     for (const dep of deps) packages.add(dep);
     // A component whose files were already there from elsewhere (shadcn/ui's button.tsx) isn't ours to record.
@@ -264,6 +269,8 @@ export async function add(cwd, names, flags) {
   }
   writeConfig(cwd, config);
   if (imported.length) ok(`Imported ${imported.join(", ")} from ${indexCss}`);
+
+  for (const { name, dest } of leftOver) warn(`${dest} isn't part of ${name} anymore. Delete it if nothing of yours uses it.`);
 
   // Bootstrap is pinned to the version the registry was built against; a bare "bootstrap" in a
   // block's dependencies would otherwise install npm's latest, which is Bootstrap 5.

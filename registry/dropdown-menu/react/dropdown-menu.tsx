@@ -127,13 +127,12 @@ function DropdownMenuItem({ className, inset, variant = "default", asChild = fal
   const classes = cn("menu-item", inset && "menu-item-inset", variant === "destructive" && "theme-danger", className);
   const attrs = { "data-slot": "dropdown-menu-item", "data-inset": inset || undefined, "data-variant": variant, role: "menuitem", ...props };
   if (asChild) {
-    // A link can't be :disabled: .disabled + aria-disabled style it and make
-    // Bootstrap's keyboard navigation skip it. Other elements get `disabled`.
+    // A link can't be :disabled: .disabled + aria-disabled style it and make Bootstrap's keyboard
+    // navigation skip it. A component gets both, since it may render either (Next.js's <Link>).
     children = resolveChild(children);
-    const isLink = React.isValidElement(children) && children.type === "a";
-    const child = isLink
-      ? asChildElement(children, { ...attrs, "aria-disabled": disabled || undefined }, cn(classes, disabled && "disabled"))
-      : asChildElement(children, { ...attrs, disabled }, classes);
+    const type = React.isValidElement(children) ? children.type : undefined;
+    const state = disabled ? { ...(type !== "a" && { disabled }), ...(type !== "button" && { "aria-disabled": true }) } : {};
+    const child = asChildElement(children, { ...attrs, ...state }, cn(classes, disabled && type !== "button" && "disabled"));
     if (child) return child;
   }
   return (

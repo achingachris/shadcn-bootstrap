@@ -57,9 +57,12 @@ function connectCombobox(root: HTMLElement, listId: string): () => void {
   window.addEventListener(
     "keydown",
     (event) => {
-      if (event.defaultPrevented || event.isComposing || !NAVIGATION_KEYS.includes(event.key)) return;
-      const current = (event.target as Element).closest?.<HTMLElement>(".menu-item[data-bs-value]");
-      if (!current || !menu.contains(current)) return;
+      if (event.defaultPrevented || event.isComposing || !menu.contains(event.target as Node)) return;
+      // Enter in the search field would submit the form around it.
+      if (event.key === "Enter" && (event.target as Element).matches(".combobox-search-input")) event.preventDefault();
+      if (!NAVIGATION_KEYS.includes(event.key)) return;
+      const current = (event.target as Element).closest<HTMLElement>(".menu-item[data-bs-value]");
+      if (!current) return;
       event.preventDefault();
       event.stopPropagation();
       const items = [...menu.querySelectorAll<HTMLElement>(".menu-item[data-bs-value]:not(.disabled, :disabled)")].filter(
@@ -85,6 +88,20 @@ function connectCombobox(root: HTMLElement, listId: string): () => void {
   };
 }
 
+/** Selects the option with `value` in Bootstrap's list, when it isn't the one selected there. */
+function selectOption(root: HTMLElement, value: string | undefined) {
+  let changed = false;
+  for (const item of root.querySelectorAll<HTMLElement>(".menu-item[data-bs-value]")) {
+    const selected = item.dataset.bsValue === value;
+    if (item.classList.contains("selected") === selected) continue;
+    item.classList.toggle("selected", selected);
+    item.setAttribute("aria-selected", String(selected));
+    changed = true;
+  }
+  const trigger = root.querySelector('[data-bs-toggle="combobox"]');
+  if (changed && trigger) void import("bootstrap").then(({ Combobox }) => Combobox.getInstance(trigger)?.update());
+}
+
 type SelectProps = Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"> & {
   value?: string;
   defaultValue?: string;
@@ -97,9 +114,11 @@ type SelectProps = Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"
 function Select({ className, value, defaultValue, onValueChange, name, disabled, ref, children, ...props }: SelectProps) {
   const [uncontrolled, setUncontrolled] = React.useState(defaultValue);
   const [label, setLabel] = React.useState<string>();
+  const [, refresh] = React.useReducer((count: number) => count + 1, 0);
   const current = value ?? uncontrolled;
   const contentId = React.useId();
   const root = React.useRef<HTMLDivElement | null>(null);
+  const initial = React.useRef(defaultValue);
 
   const setRef = React.useCallback(
     (node: HTMLDivElement | null) => {
@@ -119,20 +138,41 @@ function Select({ className, value, defaultValue, onValueChange, name, disabled,
       if (typeof next !== "string") return;
       setUncontrolled(next);
       onValueChange?.(next);
+      refresh(); // Bootstrap has selected it already: undo that when a controlled `value` stays the same.
     };
     el.addEventListener("change.bs.combobox", onChange);
     return () => el.removeEventListener("change.bs.combobox", onChange);
   }, [onValueChange]);
 
+  // Resetting the form goes back to the first value. Bootstrap does it to its list in a timeout of its own, before this one.
+  React.useEffect(() => {
+    let timeout: number | undefined;
+    const onReset = (event: Event) => {
+      if (!root.current || root.current.closest("form") !== event.target) return;
+      timeout = window.setTimeout(() => {
+        if (event.defaultPrevented) return;
+        setUncontrolled(initial.current);
+        refresh();
+      });
+    };
+    document.addEventListener("reset", onReset);
+    return () => {
+      window.clearTimeout(timeout);
+      document.removeEventListener("reset", onReset);
+    };
+  }, []);
+
   // After the trigger's own effect, which adds data-bs-toggle.
   React.useEffect(() => (root.current ? connectCombobox(root.current, contentId) : undefined), [contentId]);
 
-  // The trigger shows the selected option's text, read from the rendered option.
+  // The trigger shows the selected option's text, read from the rendered option. On every render, since
+  // the options can arrive or change after the value.
   React.useLayoutEffect(() => {
+    if (root.current) selectOption(root.current, current);
     const item =
       current === undefined ? null : root.current?.querySelector(`.menu-item[data-bs-value="${CSS.escape(current)}"]`);
     setLabel(item?.textContent?.trim() || undefined);
-  }, [current]);
+  });
 
   return (
     <SelectContext value={{ value: current, label, disabled, contentId }}>

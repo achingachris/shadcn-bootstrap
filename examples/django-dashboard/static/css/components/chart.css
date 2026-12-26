@@ -949,121 +949,121 @@
     color: var(--foreground);
     translate: -50% -50%;
   }
-  :is(.card, .chart):has(.chart-range > :nth-child(1):checked) .chart-tick[data-chart-ticks]:not([data-chart-ticks~="1"]) {
+  :is(.card, .chart):has(.chart-range > option:nth-child(1):checked) .chart-tick[data-chart-ticks]:not([data-chart-ticks~="1"]) {
     display: none;
   }
-  :is(.card, .chart):has(.chart-range > :nth-child(2):checked) :is(.chart-segment, .chart-point):has(~ [data-chart-range="2"]) {
+  :is(.card, .chart):has(.chart-range > option:nth-child(2):checked) :is(.chart-segment, .chart-point):has(~ [data-chart-range="2"]) {
     display: none;
   }
-  :is(.card, .chart):has(.chart-range > :nth-child(2):checked) .chart-point[data-chart-range="2"] {
+  :is(.card, .chart):has(.chart-range > option:nth-child(2):checked) .chart-point[data-chart-range="2"] {
     flex-grow: 0.5;
     justify-content: flex-start;
   }
-  :is(.card, .chart):has(.chart-range > :nth-child(2):checked) .chart-tick[data-chart-ticks]:not([data-chart-ticks~="2"]) {
+  :is(.card, .chart):has(.chart-range > option:nth-child(2):checked) .chart-tick[data-chart-ticks]:not([data-chart-ticks~="2"]) {
     display: none;
   }
-  :is(.card, .chart):has(.chart-range > :nth-child(3):checked) :is(.chart-segment, .chart-point):has(~ [data-chart-range="3"]) {
+  :is(.card, .chart):has(.chart-range > option:nth-child(3):checked) :is(.chart-segment, .chart-point):has(~ [data-chart-range="3"]) {
     display: none;
   }
-  :is(.card, .chart):has(.chart-range > :nth-child(3):checked) .chart-point[data-chart-range="3"] {
+  :is(.card, .chart):has(.chart-range > option:nth-child(3):checked) .chart-point[data-chart-range="3"] {
     flex-grow: 0.5;
     justify-content: flex-start;
   }
-  :is(.card, .chart):has(.chart-range > :nth-child(3):checked) .chart-tick[data-chart-ticks]:not([data-chart-ticks~="3"]) {
+  :is(.card, .chart):has(.chart-range > option:nth-child(3):checked) .chart-tick[data-chart-ticks]:not([data-chart-ticks~="3"]) {
     display: none;
   }
-  :is(.card, .chart):has(.chart-range > :nth-child(4):checked) :is(.chart-segment, .chart-point):has(~ [data-chart-range="4"]) {
+  :is(.card, .chart):has(.chart-range > option:nth-child(4):checked) :is(.chart-segment, .chart-point):has(~ [data-chart-range="4"]) {
     display: none;
   }
-  :is(.card, .chart):has(.chart-range > :nth-child(4):checked) .chart-point[data-chart-range="4"] {
+  :is(.card, .chart):has(.chart-range > option:nth-child(4):checked) .chart-point[data-chart-range="4"] {
     flex-grow: 0.5;
     justify-content: flex-start;
   }
-  :is(.card, .chart):has(.chart-range > :nth-child(4):checked) .chart-tick[data-chart-ticks]:not([data-chart-ticks~="4"]) {
+  :is(.card, .chart):has(.chart-range > option:nth-child(4):checked) .chart-tick[data-chart-ticks]:not([data-chart-ticks~="4"]) {
     display: none;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(1), .chart-tabs > :nth-child(1) > input):checked) [data-chart-show]:not([data-chart-show="1"]),
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(1), .chart-tabs > :nth-child(1) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="1"]) {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(1), .chart-tabs > .chart-tab:nth-child(1) > input):checked) [data-chart-show]:not([data-chart-show="1"]),
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(1), .chart-tabs > .chart-tab:nth-child(1) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="1"]) {
     display: none;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(1), .chart-tabs > :nth-child(1) > input):checked) [data-chart-active="1"] {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(1), .chart-tabs > .chart-tab:nth-child(1) > input):checked) [data-chart-active="1"] {
     --_active: 1;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(2), .chart-tabs > :nth-child(2) > input):checked) [data-chart-show]:not([data-chart-show="2"]),
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(2), .chart-tabs > :nth-child(2) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="2"]) {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(2), .chart-tabs > .chart-tab:nth-child(2) > input):checked) [data-chart-show]:not([data-chart-show="2"]),
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(2), .chart-tabs > .chart-tab:nth-child(2) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="2"]) {
     display: none;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(2), .chart-tabs > :nth-child(2) > input):checked) [data-chart-active="2"] {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(2), .chart-tabs > .chart-tab:nth-child(2) > input):checked) [data-chart-active="2"] {
     --_active: 1;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(3), .chart-tabs > :nth-child(3) > input):checked) [data-chart-show]:not([data-chart-show="3"]),
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(3), .chart-tabs > :nth-child(3) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="3"]) {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(3), .chart-tabs > .chart-tab:nth-child(3) > input):checked) [data-chart-show]:not([data-chart-show="3"]),
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(3), .chart-tabs > .chart-tab:nth-child(3) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="3"]) {
     display: none;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(3), .chart-tabs > :nth-child(3) > input):checked) [data-chart-active="3"] {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(3), .chart-tabs > .chart-tab:nth-child(3) > input):checked) [data-chart-active="3"] {
     --_active: 1;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(4), .chart-tabs > :nth-child(4) > input):checked) [data-chart-show]:not([data-chart-show="4"]),
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(4), .chart-tabs > :nth-child(4) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="4"]) {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(4), .chart-tabs > .chart-tab:nth-child(4) > input):checked) [data-chart-show]:not([data-chart-show="4"]),
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(4), .chart-tabs > .chart-tab:nth-child(4) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="4"]) {
     display: none;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(4), .chart-tabs > :nth-child(4) > input):checked) [data-chart-active="4"] {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(4), .chart-tabs > .chart-tab:nth-child(4) > input):checked) [data-chart-active="4"] {
     --_active: 1;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(5), .chart-tabs > :nth-child(5) > input):checked) [data-chart-show]:not([data-chart-show="5"]),
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(5), .chart-tabs > :nth-child(5) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="5"]) {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(5), .chart-tabs > .chart-tab:nth-child(5) > input):checked) [data-chart-show]:not([data-chart-show="5"]),
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(5), .chart-tabs > .chart-tab:nth-child(5) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="5"]) {
     display: none;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(5), .chart-tabs > :nth-child(5) > input):checked) [data-chart-active="5"] {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(5), .chart-tabs > .chart-tab:nth-child(5) > input):checked) [data-chart-active="5"] {
     --_active: 1;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(6), .chart-tabs > :nth-child(6) > input):checked) [data-chart-show]:not([data-chart-show="6"]),
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(6), .chart-tabs > :nth-child(6) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="6"]) {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(6), .chart-tabs > .chart-tab:nth-child(6) > input):checked) [data-chart-show]:not([data-chart-show="6"]),
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(6), .chart-tabs > .chart-tab:nth-child(6) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="6"]) {
     display: none;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(6), .chart-tabs > :nth-child(6) > input):checked) [data-chart-active="6"] {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(6), .chart-tabs > .chart-tab:nth-child(6) > input):checked) [data-chart-active="6"] {
     --_active: 1;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(7), .chart-tabs > :nth-child(7) > input):checked) [data-chart-show]:not([data-chart-show="7"]),
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(7), .chart-tabs > :nth-child(7) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="7"]) {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(7), .chart-tabs > .chart-tab:nth-child(7) > input):checked) [data-chart-show]:not([data-chart-show="7"]),
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(7), .chart-tabs > .chart-tab:nth-child(7) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="7"]) {
     display: none;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(7), .chart-tabs > :nth-child(7) > input):checked) [data-chart-active="7"] {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(7), .chart-tabs > .chart-tab:nth-child(7) > input):checked) [data-chart-active="7"] {
     --_active: 1;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(8), .chart-tabs > :nth-child(8) > input):checked) [data-chart-show]:not([data-chart-show="8"]),
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(8), .chart-tabs > :nth-child(8) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="8"]) {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(8), .chart-tabs > .chart-tab:nth-child(8) > input):checked) [data-chart-show]:not([data-chart-show="8"]),
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(8), .chart-tabs > .chart-tab:nth-child(8) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="8"]) {
     display: none;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(8), .chart-tabs > :nth-child(8) > input):checked) [data-chart-active="8"] {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(8), .chart-tabs > .chart-tab:nth-child(8) > input):checked) [data-chart-active="8"] {
     --_active: 1;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(9), .chart-tabs > :nth-child(9) > input):checked) [data-chart-show]:not([data-chart-show="9"]),
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(9), .chart-tabs > :nth-child(9) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="9"]) {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(9), .chart-tabs > .chart-tab:nth-child(9) > input):checked) [data-chart-show]:not([data-chart-show="9"]),
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(9), .chart-tabs > .chart-tab:nth-child(9) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="9"]) {
     display: none;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(9), .chart-tabs > :nth-child(9) > input):checked) [data-chart-active="9"] {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(9), .chart-tabs > .chart-tab:nth-child(9) > input):checked) [data-chart-active="9"] {
     --_active: 1;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(10), .chart-tabs > :nth-child(10) > input):checked) [data-chart-show]:not([data-chart-show="10"]),
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(10), .chart-tabs > :nth-child(10) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="10"]) {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(10), .chart-tabs > .chart-tab:nth-child(10) > input):checked) [data-chart-show]:not([data-chart-show="10"]),
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(10), .chart-tabs > .chart-tab:nth-child(10) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="10"]) {
     display: none;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(10), .chart-tabs > :nth-child(10) > input):checked) [data-chart-active="10"] {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(10), .chart-tabs > .chart-tab:nth-child(10) > input):checked) [data-chart-active="10"] {
     --_active: 1;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(11), .chart-tabs > :nth-child(11) > input):checked) [data-chart-show]:not([data-chart-show="11"]),
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(11), .chart-tabs > :nth-child(11) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="11"]) {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(11), .chart-tabs > .chart-tab:nth-child(11) > input):checked) [data-chart-show]:not([data-chart-show="11"]),
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(11), .chart-tabs > .chart-tab:nth-child(11) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="11"]) {
     display: none;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(11), .chart-tabs > :nth-child(11) > input):checked) [data-chart-active="11"] {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(11), .chart-tabs > .chart-tab:nth-child(11) > input):checked) [data-chart-active="11"] {
     --_active: 1;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(12), .chart-tabs > :nth-child(12) > input):checked) [data-chart-show]:not([data-chart-show="12"]),
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(12), .chart-tabs > :nth-child(12) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="12"]) {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(12), .chart-tabs > .chart-tab:nth-child(12) > input):checked) [data-chart-show]:not([data-chart-show="12"]),
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(12), .chart-tabs > .chart-tab:nth-child(12) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="12"]) {
     display: none;
   }
-  :is(.card, .chart):has(:is(.chart-select > :nth-child(12), .chart-tabs > :nth-child(12) > input):checked) [data-chart-active="12"] {
+  :is(.card, .chart):has(:is(.chart-select > option:nth-child(12), .chart-tabs > .chart-tab:nth-child(12) > input):checked) [data-chart-active="12"] {
     --_active: 1;
   }
   .chart-tabs {

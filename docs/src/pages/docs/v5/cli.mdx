@@ -8,7 +8,7 @@ import CodeBlock from "../../../components/CodeBlock.astro";
 import FrameworkTabs from "../../../components/FrameworkTabs.astro";
 import { bootstrap5, DJANGO_VERSION, V5_VERSION } from "../../../lib/build-info";
 import { refusedOutput, stopOutput, switchTo5Output, v5Alternative, v5Components, v6OnlyComponents } from "../../../lib/bootstrap5";
-import { addOutput } from "../../../lib/cli-output";
+import { addOutput, updateCommand, updateOutput } from "../../../lib/cli-output";
 import { djangoInit } from "../../../lib/django-snippets";
 import { init } from "../../../lib/v5-snippets";
 import { themeCommand, themeFile, themeOutput, themeStdout } from "../../../lib/theme-snippets";
@@ -51,7 +51,7 @@ export const keptOutput = `✔ Resolved checkbox (+ label)
 export const diffOutput = `styles/components/button.css: your edits
 --- button.css (${V5_VERSION})
 +++ styles/components/button.css (yours)
-@@ -60,7 +60,7 @@
+@@ -66,7 +66,7 @@
    --bs-btn-bg: var(--bs-primary-bg);
    --bs-btn-border-color: transparent;
    --bs-btn-hover-color: var(--bs-primary-contrast);
@@ -80,7 +80,7 @@ export const listOutput = [
 
 The CLI is the `bin` of the `shadcn-bootstrap` npm package, so `npx` runs it with no install. It has no dependencies and needs Node 18+. It reads the registry of its own version from the package itself, and fetches any other version (the one `components.json` pins) from jsDelivr, cached in `~/.cache/shadcn-bootstrap/`.
 
-`--bootstrap 5` goes on `init` only. `init` writes the version to `components.json`, and `add`, `diff` and `list` follow it.
+`--bootstrap 5` goes on `init` only. `init` writes the version to `components.json`, and every other command follows it.
 
 ## init
 
@@ -127,7 +127,7 @@ A Django project gets the CSS in `static/css/`, and the tags to add to its base 
 
 ### Without the flag
 
-In a project that already uses Bootstrap 5, `init` without `--bootstrap` stops rather than guess. It looks in `package.json` and, in plain HTML, at the Bootstrap links in `index.html`:
+In a project that already uses Bootstrap 5, `init` without `--bootstrap` stops rather than guess. It looks in `package.json` and at the Bootstrap links in plain HTML's `index.html` or Django's `templates/base.html`:
 
 <Terminal command="npx shadcn-bootstrap init" output={stopOutput} planned={V5_VERSION} title="Next.js project" />
 
@@ -164,9 +164,29 @@ A dependency you've edited is kept as it is, and `add` carries on:
 
 ## diff
 
-Compares your copies with the registry. With no name it lists the installed components whose files differ, and `init` when `tokens.css`, `bridge.css` or `lib/utils.ts` do; with a name (`button`, or `init` for those three) it prints the changes. Each file says why it differs: `your edits`, or `changed in the registry` when your copy is still the one the CLI wrote and the registry has moved on (after you point `registry` at a newer version). It exits with 1 when anything differs, so a CI step can check that nobody edited the copies.
+Compares your copies with the registry. With no name it lists the installed components whose files differ, and `init` when `tokens.css`, `bridge.css` or `lib/utils.ts` do; with a name (`button`, or `init` for those three) it prints the changes. Each file says why it differs: `your edits`, or `changed in the registry` when your copy is still the one the CLI wrote and the registry has moved on (after you [move the project to a newer release](#update-your-copies)). It exits with 1 when anything differs, so a CI step can check that nobody edited the copies.
 
 <Terminal command="npx shadcn-bootstrap diff button" output={diffOutput} planned={V5_VERSION} />
+
+## Update your copies
+
+A project stays on the release it was set up with (`registry` in `components.json`), whichever version of the CLI you run. So updating takes two steps: move the project, then update the components. In a project on an older release, every command names the newer one and prints the command that moves it:
+
+<Terminal command="npx shadcn-bootstrap@latest diff" output={updateOutput(5).check} planned={DJANGO_VERSION} title="Plain HTML project" />
+
+Commit your work, then run the command it prints. `init` points `components.json` at the new release and updates the files it copied (`tokens.css`, `bridge.css`, `lib/utils.ts`), except those you've edited. It doesn't touch your components:
+
+<Terminal command={updateCommand} output={updateOutput(5).move} planned={DJANGO_VERSION} title="Plain HTML project" />
+
+Now `diff` compares with the new release:
+
+<Terminal command="npx shadcn-bootstrap diff" output={updateOutput(5).changed} planned={DJANGO_VERSION} title="Plain HTML project" />
+
+`diff button` shows what changed, and `add button` updates it, along with the components it needs:
+
+<Terminal command="npx shadcn-bootstrap add button" output={updateOutput(5).add} planned={DJANGO_VERSION} title="Plain HTML project" />
+
+`add` stops at a component you've edited. Copy the changes `diff card` shows into your file by hand, or run `add card --overwrite` to replace it with the new one. `--overwrite` also replaces your edits in the components it depends on. Each release's notes say what else to change.
 
 ## list
 
@@ -189,7 +209,7 @@ Each color becomes one `light-dark()` pair. `--stdout` prints the result instead
 <Terminal command={`${themeCommand} --stdout`} output={themeStdout(5)} planned={DJANGO_VERSION} />
 
 - It reads OKLCH, `hsl()` and the bare HSL channels of older themes (`262 83% 58%`), which it wraps in `hsl()`. Everything besides `:root` and `.dark` (Tailwind's `@theme`, your own rules) is left out.
-- `light-dark()` only takes colors, so a shadow or a radius with another value in dark mode gets a rule of its own. The command names each one, along with values it can't read.
+- `light-dark()` only takes colors, so a shadow or a radius with another value in dark mode gets a rule of its own. The command names each one, along with dark values it can't read and tokens inside `@media` rules, which it skips.
 - If you've edited `tokens.css`, it stops and asks for `--overwrite`. After that, `init` keeps your theme, and `diff` doesn't compare `tokens.css` with the registry any more.
 
 ## Options
@@ -203,7 +223,7 @@ Each color becomes one `light-dark()` pair. `--stdout` prints the result instead
 | `--overwrite` | `init`, `add`, `theme` | Replaces files even if you've changed them. With `init --bootstrap 5`, switches a project that's set up for the other version |
 | `--no-install` | `init`, `add` | Prints the install commands instead of running them |
 | `--stdout` | `theme` | Prints the converted theme instead of writing it |
-| `--registry <url>` | all | Reads another registry for this run |
+| `--registry <url>` | all | Reads another registry for this run. `init` saves it in `components.json` |
 | `--cwd <dir>` | all | Runs in another folder |
 
 ## Custom registries

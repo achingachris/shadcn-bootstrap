@@ -42,12 +42,15 @@
     scale: 0.95;
     transform-origin: top center;
 
-    // Bridges the gap to the trigger so the pointer can cross it.
+    // Bridges the gap to the trigger so the pointer can cross it. The box starts inside the card's
+    // border, so it covers that too.
     &::before {
+      --_bridge: calc(var(--sb-hover-card-offset) + var(--bs-popover-border-width, var(--bs-border-width)));
+
       position: absolute;
       inset-block-end: 100%;
       inset-inline: 0;
-      height: var(--sb-hover-card-offset);
+      height: var(--_bridge);
       content: "";
     }
 
@@ -85,7 +88,7 @@
 
       &::before {
         inset-block: 0;
-        width: var(--sb-hover-card-offset);
+        width: var(--_bridge);
         height: auto;
       }
 

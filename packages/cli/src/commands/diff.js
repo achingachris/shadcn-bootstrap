@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { rewriteImports } from "../files.js";
 import { FRAMEWORKS, bootstrapMajor, readConfig } from "../project.js";
-import { openRegistry } from "../registry.js";
+import { notePinned, openRegistry } from "../registry.js";
 import { CliError, dim, info, ok, readText, sha256, unifiedDiff, warn } from "../util.js";
 import { owners, plan, upstream } from "./add.js";
 
@@ -14,19 +14,22 @@ const INIT = "init";
 
 /**
  * One file against the registry. `recorded` is the hash the CLI wrote: when your copy still
- * has it, the difference is the registry's (a newer version); otherwise it's your edit.
+ * has it, the difference is the registry's (a newer version); otherwise it's your edit, and
+ * `moved` says whether the registry has changed the file since, too.
  */
 function compare(cwd, dest, theirs, label, recorded, added = false) {
   const mine = readText(join(cwd, dest));
   if (mine == null) return { dest, missing: true, added };
   if (mine === theirs) return null;
   const upstream = recorded != null && sha256(mine) === recorded;
-  return { dest, upstream, added, diff: unifiedDiff(theirs, mine, label, `${dest} (yours)`) };
+  const moved = recorded != null && sha256(theirs) !== recorded;
+  return { dest, upstream, moved, added, diff: unifiedDiff(theirs, mine, label, `${dest} (yours)`) };
 }
 
 function why(f) {
   if (f.missing) return f.added ? "new in the registry" : "missing";
-  return f.upstream ? "changed in the registry" : "your edits";
+  if (f.upstream) return "changed in the registry";
+  return f.moved ? "your edits, and changed in the registry" : "your edits";
 }
 
 async function changes(registry, config, cwd, name) {
@@ -79,6 +82,7 @@ const hasInitFiles = (config) => Object.keys(config.files ?? {}).length > 0;
 
 export async function diff(cwd, names, flags) {
   const config = readConfig(cwd);
+  notePinned(config, flags);
   const registry = await openRegistry(flags.registry ?? config.registry, bootstrapMajor(config));
   const installed = Object.keys(config.installed);
   // What an upgraded or downgraded project still records but this registry doesn't have.

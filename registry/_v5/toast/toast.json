@@ -70,5 +70,8 @@
       "name": "error",
       "classes": "toast show toast-danger"
     }
+  ],
+  "notes": [
+    "In plain HTML, a container without <code>data-position</code> sits in the page's flow, as in these examples. To pin the toasts to a corner of the window, wherever the page is scrolled, add <code>data-position=\"bottom-right\"</code> (or <code>top-</code> and <code>bottom-</code> with <code>left</code>, <code>center</code> or <code>right</code>). The React <code>Toaster</code> is at the bottom right by default; <code>position=\"static\"</code> puts it in the flow."
   ]
 }

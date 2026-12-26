@@ -51,7 +51,7 @@ export function installContextMenuHelper(doc: Document): void {
   // handlers run, so whatever they focus keeps it, and a dialog they open gives focus back here.
   // On window, since Bootstrap opens an item's dialog in document's capture phase.
   win.addEventListener("click", (event) => {
-    const item = event.detail === 0 && (event.target as Element).closest<HTMLElement>(".context-menu :is(.menu-item, .dropdown-item)");
+    const item = event.detail === 0 && (event.target as Element).closest<HTMLElement>(".context-menu > :is(.menu, .dropdown-menu) :is(.menu-item, .dropdown-item)");
     if (!item || item.matches(".submenu > *") || !item.contains(doc.activeElement)) return;
     if (item.closest(".context-menu")!.contains(returnTo ?? null)) returnTo!.focus({ preventScroll: true });
   }, true);
@@ -61,7 +61,8 @@ export function installContextMenuHelper(doc: Document): void {
     const anchor = event.target as HTMLElement;
     if (!anchor.matches("[data-focus-first]")) return;
     anchor.removeAttribute("data-focus-first");
-    anchor.parentElement?.querySelector<HTMLElement>(":is(.menu-item, .dropdown-item):not(.disabled, :disabled)")?.focus();
+    // The area can hold a menu of its own, such as a Dropdown Menu: only look in the one after it.
+    anchor.parentElement?.querySelector<HTMLElement>(":scope > :is(.menu, .dropdown-menu) :is(.menu-item, .dropdown-item):not(.disabled, :disabled)")?.focus();
   };
   const onHide = (event: Event) => {
     const anchor = event.target as HTMLElement;

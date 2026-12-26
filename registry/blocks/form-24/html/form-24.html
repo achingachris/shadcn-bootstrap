@@ -69,7 +69,11 @@
       });
       // On window, so it runs before Bootstrap's handler on document.
       doc.defaultView?.addEventListener("keydown", (event) => {
-        if (event.defaultPrevented || event.isComposing || !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key))
+        if (event.defaultPrevented || event.isComposing)
+          return;
+        if (event.key === "Enter" && event.target.matches?.(".menu .combobox-search-input"))
+          event.preventDefault();
+        if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key))
           return;
         const current = event.target.closest?.(".menu-item[data-bs-value]");
         const menu = current?.closest(".menu");

@@ -58,8 +58,10 @@ export async function buildReactApp(major) {
       routes.push([`${name}/${title}`, file]);
     }
   }
-  // Written by hand: what no example shows.
+  // Written by hand: what no example shows. One that uses a component without a 5.3 version is for Bootstrap 6 alone.
   for (const file of readdirSync(join(PACKAGE, "fixtures"))) {
+    const uses = [...readFileSync(join(PACKAGE, "fixtures", file), "utf8").matchAll(/"@\/components\/ui\/([\w-]+)"/g)].map((m) => m[1]);
+    if (!uses.every((name) => installed.has(name))) continue;
     cpSync(join(PACKAGE, "fixtures", file), join(dir, "examples", file));
     routes.push([`fixture/${file.replace(".tsx", "")}`, file.replace(".tsx", "")]);
   }

@@ -175,7 +175,7 @@ From shadcn-bootstrap `0.0.9`, a project can stay on Bootstrap 5.3 (not 5.2 or e
 
 - **CDN:** link Bootstrap `5.3.9`'s `bootstrap.min.css`, then `https://cdn.jsdelivr.net/npm/shadcn-bootstrap@<version>/dist/css/v5/shadcn-bootstrap.min.css`, then the project's own CSS. Bootstrap 5's `bootstrap.bundle.min.js` is a classic script: no `type="module"`.
 - **npm:** `npm install --save-exact bootstrap@5.3.9 @popperjs/core shadcn-bootstrap`, then import `bootstrap/dist/css/bootstrap.css` and `shadcn-bootstrap/v5`. `tokens.css` and the theme files are the ones Bootstrap 6 uses.
-- **CLI:** `npx shadcn-bootstrap init --bootstrap 5`; `add`, `diff` and `list` follow it.
+- **CLI:** `npx shadcn-bootstrap init --bootstrap 5`; every other command follows it.
 - **Order matters more.** Bootstrap 5 has no cascade layers, so the project's own stylesheets must load after shadcn-bootstrap's.
 - **Markup** uses Bootstrap 5 names: `btn btn-primary`, `btn btn-outline-secondary` (outline), `btn btn-text` (ghost), `badge text-bg-primary`, `form-check`, `modal`, `d-md-flex`, `text-body-secondary`. Reference markup is in `node_modules/shadcn-bootstrap/dist/registry/v5/<name>/<name>.example.html`.
 - **Dark mode** doesn't follow the OS: set `data-bs-theme="dark"`.

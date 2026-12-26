@@ -3,6 +3,7 @@
 import hints from "../../../registry/_v5/unsupported.json";
 import { bootstrap, bootstrap5, shadcnBootstrapCdn, V5_PACKAGE } from "./build-info";
 import { catalog, components, getExamples, getManifest, PAGE_SECTION_IDS, splitExamples, type CatalogEntry, type ExampleSection, type Manifest } from "./catalog";
+import { lightDarkNote, nextBrowserslist } from "./framework-snippets";
 
 const modules = import.meta.glob<Manifest>("../../../registry/_v5/*/*.json", { eager: true, import: "default" });
 const manifests = new Map(Object.values(modules).map((m) => [m.name, m]));
@@ -77,6 +78,7 @@ export const switchTo6Output = `✔ Framework: Next.js
 $ npm install --save-exact bootstrap@${bootstrap.version}
 ✔ Installed bootstrap@${bootstrap.version}
 ✔ Updated components/bootstrap-client.tsx
+${lightDarkNote("Next.js", "package.json", nextBrowserslist).join("\n")}
 
 Next: copy your components for Bootstrap 6: npx shadcn-bootstrap add button card --overwrite`;
 
