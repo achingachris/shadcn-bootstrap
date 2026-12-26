@@ -35,8 +35,7 @@
   }
 
   &:focus-visible {
-    outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
-    outline-offset: 0;
+    @include focus-ring;
   }
 
   // .text-bg-* and .bg-* read the opacity variable; the plain badge has no utility.

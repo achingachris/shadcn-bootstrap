@@ -11,7 +11,7 @@
 // reads (--bs-box-shadow-lg for .hover-lift).
 //
 // .focus-ring already draws shadcn's ring through the bridge (--bs-focus-ring-width: 3px,
-// --bs-focus-ring-color: --ring at 50%, or the theme's ring under a .theme-* class).
+// --bs-focus-ring-color: --ring, or the theme's ring under a .theme-* class).
 // .stretched-link (an invisible overlay) and .vr (1px in --bs-border-color, which the bridge
 // maps to --border) need no changes.
 @use "../mixins" as *;
@@ -51,7 +51,7 @@
   // Bootstrap lifts onto var(--bs-box-shadow-lg); give that variable shadcn's shadow-lg on the
   // element itself (helpers doesn't set it there, so this wins and nothing else changes).
   .hover-lift {
-    --bs-box-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+    --bs-box-shadow-lg: #{$shadow-lg};
   }
 
   // shadcn's ring sits flush against the element.

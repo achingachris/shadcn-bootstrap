@@ -56,8 +56,8 @@
 
     &:focus-visible {
       z-index: 3;
-      outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
-      outline-offset: calc(-1 * var(--bs-focus-ring-width));
+      
+      @include focus-ring(calc(-1 * var(--bs-focus-ring-width)));
     }
   }
 

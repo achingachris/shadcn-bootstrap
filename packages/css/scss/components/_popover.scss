@@ -17,6 +17,8 @@
 //
 // Popovers Bootstrap's JS builds (data-bs-toggle="popover", text from data-bs-title /
 // data-bs-content) get the same look: the header is the title, the body the description.
+@use "../mixins" as *;
+
 @layer custom {
   .popover {
     --bs-popover-max-width: calc(100vw - 1rem);
@@ -25,7 +27,7 @@
     --bs-popover-border-color: var(--border);
     --bs-popover-border-radius: var(--bs-radius-4);
     --bs-popover-inner-border-radius: calc(var(--bs-radius-4) - 1px);
-    --bs-popover-box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+    --bs-popover-box-shadow: #{$shadow-md};
     --bs-popover-header-padding-x: 1rem;
     --bs-popover-header-padding-y: 1rem;
     --bs-popover-header-font-size: 0.875rem;

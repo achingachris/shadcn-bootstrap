@@ -4,6 +4,8 @@
 //   secondary    .badge.theme-secondary
 //   destructive  .badge.theme-danger
 //   outline      .badge.badge-outline
+@use "../mixins" as *;
+
 @layer custom {
   .badge {
     --bs-badge-gap: 0.25rem;
@@ -29,8 +31,7 @@
     }
 
     &:focus-visible {
-      outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
-      outline-offset: 0;
+      @include focus-ring;
     }
   }
 
