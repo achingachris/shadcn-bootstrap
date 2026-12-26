@@ -1,0 +1,25 @@
+name: Component, block or feature request
+description: Something shadcn-bootstrap should have.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need, and what for?
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: References
+      description: A shadcn/ui or Bootstrap page, a design, or the markup you write today.
+  - type: dropdown
+    id: bootstrap
+    attributes:
+      label: Bootstrap version
+      options:
+        - Both
+        - Bootstrap 6
+        - Bootstrap 5.3
+    validations:
+      required: true

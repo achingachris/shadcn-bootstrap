@@ -1,0 +1,68 @@
+name: Bug report
+description: Something looks wrong, doesn't work, or the CLI fails.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a security problem, use the [private report](https://github.com/achingachris/shadcn-bootstrap/security/advisories/new) instead.
+  - type: input
+    id: version
+    attributes:
+      label: shadcn-bootstrap version
+      description: "`npm ls shadcn-bootstrap`, the number in the CDN URL, or `npx shadcn-bootstrap --version`."
+    validations:
+      required: true
+  - type: dropdown
+    id: bootstrap
+    attributes:
+      label: Bootstrap version
+      options:
+        - "6.0.0-alpha.2"
+        - "5.3.x"
+        - Another version (say which below)
+    validations:
+      required: true
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Framework
+      options:
+        - React (Vite)
+        - Next.js
+        - Plain HTML
+        - Django
+        - Something else (say which below)
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      description: For a CLI bug, your operating system and Node version instead.
+      placeholder: Firefox 147 on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: A link to a small project, or the smallest markup or command that shows it. Without one we may not be able to help.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen, and what happens instead
+      description: Paste error messages as text. Add a screenshot if it's about how something looks.
+    validations:
+      required: true
+  - type: checkboxes
+    id: where
+    attributes:
+      label: Where it happens
+      options:
+        - label: Light mode
+        - label: Dark mode
+        - label: Right to left (`dir="rtl"`)
+        - label: With the keyboard or a screen reader
