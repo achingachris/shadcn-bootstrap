@@ -2114,17 +2114,3 @@ export function componentsIn(html: string): string[] {
   serialize(parse(html.trim()), used, null);
   return [...new Set([...used].map((c) => COMPONENTS[c].module))];
 }
-
-/** Plain JSX (no component mapping), for snippets that aren't component examples. */
-export function htmlToJsx(html: string): string {
-  const plain = (nodes: Node[]): string =>
-    nodes
-      .map((n) => {
-        if (n.type === "text") return jsxText(n.value);
-        if (n.type === "comment") return `{/*${n.value}*/}`;
-        const attrs = attrString(n.attrs, ["input", "select", "textarea"].includes(n.tag));
-        return VOID.has(n.tag.toLowerCase()) ? `<${n.tag}${attrs} />` : `<${n.tag}${attrs}>${plain(n.children)}</${n.tag}>`;
-      })
-      .join("");
-  return plain(parse(html.trim()));
-}
