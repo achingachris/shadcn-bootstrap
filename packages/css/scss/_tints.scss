@@ -5,6 +5,8 @@
 // Part of bridge.css too, because .theme-subtle and Bootstrap's components work without our partials.
 // Bootstrap 5 already puts its emphasis colors on tints: see v5/_bridge.scss for the exception.
 
+@use "mixins" as *;
+
 // What paints --bs-theme-bg-subtle behind --bs-theme-fg. A destructive alert stays on --card.
 $tints: ".theme-subtle, .badge-subtle, .btn-subtle, .avatar-subtle, .chip, .alert:not(.theme-danger), .list-group-item";
 $tints: "#{$tints}, .table, .table :is(tr, td, th), .accordion-item[open] > .accordion-header, .nav-link.active";
@@ -14,7 +16,15 @@ $tints: "#{$tints}, .btn-text:is(:hover, :active, .active, .btn-check:has(input:
 $subtle: "danger", "success";
 $muted: "danger", "success", "info", "accent";
 
+// Solid fills that fade on hover, letting the page through. White on green would drop to 4:1.
+$fills: ".btn-solid, .badge, .chip";
+
 @layer custom {
+  .theme-success:is(#{$fills}),
+  .theme-success :is(#{$fills}):not([class*="theme-"]) {
+    --sb-fill-fade: #{$success-fade};
+  }
+
   // Bootstrap sets --bs-theme-fg in a higher layer, from the variable changed here.
   @each $theme in $subtle {
     .theme-#{$theme}:is(#{$tints}),

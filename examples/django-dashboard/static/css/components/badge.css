@@ -32,7 +32,7 @@
     outline-offset: 0;
   }
   a.badge:hover {
-    background-color: color-mix(in oklch, var(--bs-theme-bg, var(--bs-badge-bg)) 90%, transparent);
+    background-color: color-mix(in oklab, var(--bs-theme-bg, var(--bs-badge-bg)) 90%, var(--sb-fill-fade, transparent));
   }
   a.badge.theme-secondary:hover {
     background-color: color-mix(in oklch, var(--bs-theme-bg) 80%, transparent);
