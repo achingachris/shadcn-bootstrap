@@ -50,6 +50,7 @@
     "--accent",
     "--accent-foreground",
     "--border",
+    "--sb-menu-ring-opacity",
     "--radius",
     "--ring"
   ]

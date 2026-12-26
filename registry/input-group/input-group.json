@@ -37,6 +37,7 @@
     "--ring",
     "--muted-foreground",
     "--destructive",
+    "--foreground",
     "--radius"
   ]
 }

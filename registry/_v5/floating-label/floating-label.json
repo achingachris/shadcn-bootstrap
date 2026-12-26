@@ -37,6 +37,7 @@
     "--destructive",
     "--background",
     "--input",
-    "--card"
+    "--card",
+    "--foreground"
   ]
 }
