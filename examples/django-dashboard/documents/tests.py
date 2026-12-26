@@ -35,6 +35,11 @@ class LoginTests(TestCase):
         self.assertContains(response, 'class="alert theme-danger')
         self.assertContains(response, "Please enter a correct username and password")
 
+    def test_the_card_passes_on_what_the_form_needs(self):
+        response = self.client.get(reverse("login"), {"next": "/new/"})
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
+        self.assertContains(response, 'name="next" value="/new/"')
+
     def test_log_in_and_out(self):
         response = self.client.post(reverse("login"), {"username": "ada", "password": "correct horse", "next": "/new/"})
         self.assertRedirects(response, "/new/")
@@ -83,6 +88,8 @@ class DocumentTests(TestCase):
     def test_create_shows_a_toast(self):
         response = self.client.post(reverse("documents:create"), VALID | {"title": "Bud<get>"}, follow=True)
         self.assertRedirects(response, reverse("documents:list"))
+        # Without data-position the toasts sit in the page's flow, below a long list.
+        self.assertContains(response, '<section class="toast-container" data-position="bottom-right"')
         self.assertContains(response, 'class="toast show theme-success"')
         self.assertContains(response, "Bud&lt;get&gt; was created.")
 
@@ -99,11 +106,13 @@ class DocumentTests(TestCase):
     def test_edit_and_delete(self):
         document = Document.objects.get(title="Pricing")
         url = document.get_absolute_url()
-        self.assertContains(self.client.get(url), 'id="delete-document"')
+        response = self.client.get(url)
+        self.assertContains(response, 'id="delete-document"')
+        delete = reverse("documents:delete", args=[document.pk])
+        self.assertContains(response, f'action="{delete}" id="delete-form"><input type="hidden" name="csrfmiddlewaretoken"')
         self.client.post(url, VALID | {"title": "Prices"})
         document.refresh_from_db()
         self.assertEqual(document.title, "Prices")
-        delete = reverse("documents:delete", args=[document.pk])
         self.assertEqual(self.client.get(delete).status_code, 405)
         self.assertContains(self.client.post(delete, follow=True), "Prices was deleted.")
         self.assertFalse(Document.objects.filter(pk=document.pk).exists())

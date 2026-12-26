@@ -9,7 +9,7 @@ import FrameworkTabs from "../../components/FrameworkTabs.astro";
 import { next, react, htmlInit } from "../../lib/framework-snippets";
 import { bootstrap, CLI_VERSION, CLI_RELEASED, DJANGO_VERSION, V5_RELEASED, V5_VERSION } from "../../lib/build-info";
 import { stopOutput, switchTo5Output } from "../../lib/bootstrap5";
-import { addBlockOutput, addOutput, listOutput } from "../../lib/cli-output";
+import { addBlockOutput, addOutput, listOutput, updateCommand, updateOutput } from "../../lib/cli-output";
 import { blocks } from "../../lib/blocks";
 import { djangoInit } from "../../lib/django-snippets";
 import { themeCommand, themeFile, themeOutput, themeStdout } from "../../lib/theme-snippets";
@@ -165,13 +165,33 @@ A dependency you've edited is kept as it is, and `add` carries on:
 
 ## diff
 
-Compares your copies with the registry. With no name it lists the installed components whose files differ, and `init` when `tokens.css`, `bridge.css` or `lib/utils.ts` do; with a name (`button`, or `init` for those three) it prints the changes. Each file says why it differs: `your edits`, or `changed in the registry` when your copy is still the one the CLI wrote and the registry has moved on (after you point `registry` at a newer version). It exits with 1 when anything differs, so a CI step can check that nobody edited the copies.
+Compares your copies with the registry. With no name it lists the installed components whose files differ, and `init` when `tokens.css`, `bridge.css` or `lib/utils.ts` do; with a name (`button`, or `init` for those three) it prints the changes. Each file says why it differs: `your edits`, or `changed in the registry` when your copy is still the one the CLI wrote and the registry has moved on (after you [move the project to a newer release](#update-your-copies)). It exits with 1 when anything differs, so a CI step can check that nobody edited the copies.
 
 <Terminal
   command="npx shadcn-bootstrap diff button"
   output={snippet4}
   planned
 />
+
+## Update your copies
+
+A project stays on the release it was set up with (`registry` in `components.json`), whichever version of the CLI you run. So updating takes two steps: move the project, then update the components. In a project on an older release, every command names the newer one and prints the command that moves it:
+
+<Terminal command="npx shadcn-bootstrap@latest diff" output={updateOutput().check} planned={DJANGO_VERSION} title="Plain HTML project" />
+
+Commit your work, then run the command it prints. `init` points `components.json` at the new release and updates the files it copied (`tokens.css`, `bridge.css`, `lib/utils.ts`), except those you've edited. It doesn't touch your components:
+
+<Terminal command={updateCommand} output={updateOutput().move} planned={DJANGO_VERSION} title="Plain HTML project" />
+
+Now `diff` compares with the new release:
+
+<Terminal command="npx shadcn-bootstrap diff" output={updateOutput().changed} planned={DJANGO_VERSION} title="Plain HTML project" />
+
+`diff button` shows what changed, and `add button` updates it, along with the components it needs:
+
+<Terminal command="npx shadcn-bootstrap add button" output={updateOutput().add} planned={DJANGO_VERSION} title="Plain HTML project" />
+
+`add` stops at a component you've edited. Copy the changes `diff card` shows into your file by hand, or run `add card --overwrite` to replace it with the new one. `--overwrite` also replaces your edits in the components it depends on. The [changelog](/docs/changelog/) says what else to change for each release.
 
 ## list
 

@@ -1,6 +1,7 @@
 // What the CLI prints (packages/cli/src), for <Terminal planned>. Keep it in step with the CLI.
 import { blockPackages, installPath, type BlockManifest } from "./blocks";
 import { getManifestV5 } from "./bootstrap5";
+import { UPDATE_VERSION, V5_VERSION, bootstrap5 } from "./build-info";
 import { catalog, getManifest, type Manifest } from "./catalog";
 import djangoForms from "../../../registry/_django/django-forms.json";
 
@@ -114,3 +115,41 @@ export function addBlockOutput(block: BlockManifest, framework: CliFramework = "
   }
   return lines.join("\n");
 }
+
+// --- Update your copies -------------------------------------------------------
+
+const updateRegistry = `https://cdn.jsdelivr.net/npm/shadcn-bootstrap@${UPDATE_VERSION}/dist/registry`;
+const diffHint = `Run "npx shadcn-bootstrap diff <name>" for the changes.`;
+
+/** Moves a project to UPDATE_VERSION. Any command prints it in a project on an older release. */
+export const updateCommand = `npx shadcn-bootstrap@${UPDATE_VERSION} init --registry ${updateRegistry}`;
+
+/** What the commands of an update print, in a plain HTML project with button and an edited card. */
+export const updateOutput = (major: Major = 6) => ({
+  check: [
+    `! This project reads shadcn-bootstrap ${V5_VERSION}, the release in its settings. This is ${UPDATE_VERSION}. To move it here:`,
+    `    ${updateCommand}`,
+    "card",
+    "  css/components/card.css (your edits)",
+    "",
+    diffHint,
+  ].join("\n"),
+  move: [
+    "✔ Framework: Plain HTML",
+    ...(major === 5 ? [`✔ Bootstrap: ${bootstrap5.version}`] : []),
+    "✔ Updated css/tokens.css",
+    "✔ Updated css/bridge.css",
+    "✔ Updated components.json",
+    "",
+    "Next: npx shadcn-bootstrap diff lists the components that changed, and add <name> updates one.",
+  ].join("\n"),
+  changed: [
+    "button",
+    "  css/components/button.css (changed in the registry)",
+    "card",
+    "  css/components/card.css (your edits, and changed in the registry)",
+    "",
+    diffHint,
+  ].join("\n"),
+  add: ["✔ Resolved button", "✔ Updated css/components/button.css"].join("\n"),
+});

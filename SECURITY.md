@@ -9,7 +9,11 @@
 
 Before 1.0 there are no maintenance branches. A fix ships as a new patch release.
 
-`shadcn-bootstrap` copies files into your project, so updating the package doesn't change the components you already have. When a fix touches a component, the release notes name it: run `npx shadcn-bootstrap diff <name>` to see the change and `npx shadcn-bootstrap add <name> --overwrite` to take it.
+`shadcn-bootstrap` copies files into your project, so updating the package doesn't change the components you already have. When a fix touches a component, the release notes name it. To take it:
+
+1. Run `npx shadcn-bootstrap@latest diff <name>`. Your project stays on the release it was set up with, so this prints the `init --registry` command that moves it to the latest one.
+2. Commit your work, then run that command. It updates the tokens and the bridge, not your components.
+3. Run `npx shadcn-bootstrap@latest diff <name>` again to see the change, and `npx shadcn-bootstrap@latest add <name>` to take it. If you've edited the component, `add` stops: copy the change into your file, or pass `--overwrite` to replace it.
 
 ## Report a vulnerability
 

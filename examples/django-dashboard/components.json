@@ -20,21 +20,21 @@
       "version": "0.0.9",
       "files": {
         "static/css/components/card.css": "78c4680bb02446832c1e318afa53f8d00fada29d428d68757ec91ab806fbb5ff",
-        "templates/ui/card.html": "111f316473e5cef42aa58ef13b895173677ce0a8f64cc8ea9e8c809a435b3116"
+        "templates/ui/card.html": "8f802a2c14ce718497a905451dfcce3b4e6f36b4d6ae7d31f4d918d5735d398c"
       }
     },
     "dialog": {
       "version": "0.0.9",
       "files": {
         "static/css/components/dialog.css": "29861aad44fe92fe2ddb1283242f29e5de16f79ebae152b80067205cd0f63b12",
-        "templates/ui/dialog.html": "ffd66ce0ab054eb01516673da7c98890af5b6a02499c3f2e131219cd687fd822"
+        "templates/ui/dialog.html": "7ccb8f20b1c40edf5c4c6770f1e6941f0e5ed73b3ce7257ef397eafcc6c90b47"
       }
     },
     "table": {
       "version": "0.0.9",
       "files": {
         "static/css/components/table.css": "d5c9dbf00b24f0c0ed2d65984e3bfda73dabcd1ba03251f0acae5a8fb1bc79d8",
-        "templates/ui/table.html": "f754e9d2041df918e1ae49b62bdcf80f9f48ffb7dfd3491af1a5937326a7295e"
+        "templates/ui/table.html": "9c5038e2ec17c3d5d6635841ce1e6789a9543ee57ad117f14b7d1dafbf68f209"
       }
     },
     "label": {

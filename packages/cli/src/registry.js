@@ -5,13 +5,35 @@ import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CliError, registryPath, sha256, writeText } from "./util.js";
+import { CliError, info, registryPath, sha256, warn, writeText } from "./util.js";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
 const pkg = JSON.parse(readFileSync(join(here, "../../package.json"), "utf8"));
 
 export const VERSION = pkg.version;
 export const registryUrl = (version = VERSION) => `https://cdn.jsdelivr.net/npm/shadcn-bootstrap@${version}/dist/registry`;
+
+/** The release a jsDelivr registry URL of ours names, such as "0.0.9". Null for any other registry. */
+const pinnedRelease = (url) => url?.match(/\/npm\/shadcn-bootstrap@(\d+\.\d+\.\d+[^/]*)\/dist\/registry\/*$/)?.[1] ?? null;
+
+/** Whether release `a` comes before `b`. A pre-release (0.3.0-beta.1) comes before its release. */
+export function isOlder(a, b) {
+  const parse = (v) => [...v.split("-")[0].split(".").map(Number), v.includes("-") ? 0 : 1];
+  const [x, y] = [parse(a), parse(b)];
+  const at = x.findIndex((n, i) => n !== y[i]);
+  return at >= 0 ? x[at] < y[at] : a.localeCompare(b, "en", { numeric: true }) < 0;
+}
+
+/**
+ * A project keeps reading the release it was set up with, whichever version of the CLI runs. Says so
+ * when that release is older than this one, with the command that moves the project. Never moves it.
+ */
+export function notePinned(config, flags) {
+  const release = pinnedRelease(config?.registry);
+  if (flags.registry || !release || !isOlder(release, VERSION)) return;
+  warn(`This project reads shadcn-bootstrap ${release}, the release in its settings. This is ${VERSION}. To move it here:`);
+  info(`    npx shadcn-bootstrap@${VERSION} init --registry ${registryUrl()}`);
+}
 
 const localDir = join(here, "../registry");
 const TIMEOUT = 30_000;
