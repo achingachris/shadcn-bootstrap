@@ -21,7 +21,7 @@ export default function Page() {
       <h2 className="mb-4" style={{ letterSpacing: "-0.03em" }}>
         Acme, beside the usual suite
       </h2>
-      <Table className="align-middle mb-0">
+      <Table aria-label="Acme, beside the usual suite" className="align-middle mb-0">
         <TableHeader>
           <TableRow>
             <TableHead scope="col"> </TableHead>

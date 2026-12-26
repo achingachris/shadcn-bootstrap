@@ -42,7 +42,7 @@ export default function Page() {
               <CardDescription>Monthly recurring revenue with a 7-point sparkline</CardDescription>
             </CardHeader>
             <CardContent className="p-0">
-              <Table>
+              <Table aria-label="Account trends">
                 <TableHeader>
                   <TableRow>
                     <TableHead>Account</TableHead>

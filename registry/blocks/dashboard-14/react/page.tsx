@@ -78,7 +78,7 @@ export default function Page() {
       </Row>
 
       <div className="border" style={{ borderRadius: "var(--radius)" }}>
-        <Table>
+        <Table aria-label="Leaderboard">
           <TableHeader>
             <TableRow>
               <TableHead style={{ width: "3.5rem" }}>Rank</TableHead>
