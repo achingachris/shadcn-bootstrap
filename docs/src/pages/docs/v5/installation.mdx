@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/DocsLayout.astro
 title: Installation
-description: Load shadcn-bootstrap for Bootstrap 5.3 from a CDN, install it from npm, or copy components into your project with the CLI.
+description: Copy components for Bootstrap 5.3 into your project with the CLI, load shadcn-bootstrap from a CDN, or install it from npm.
 ---
 import Example from "../../../components/Example.astro";
 import Terminal from "../../../components/Terminal.astro";
@@ -12,13 +12,17 @@ import { installOutput } from "../../../lib/framework-snippets";
 import { v5Frame } from "../../../lib/v5-frame";
 import { init, installCommand, typesCommand } from "../../../lib/v5-snippets";
 
-Using a framework? Follow its guide instead: [React](/docs/v5/frameworks/react/) or [Next.js](/docs/v5/frameworks/next/). They cover the CLI, the components, CSS imports, loading Bootstrap's JavaScript on the client, and dark mode. This page covers plain HTML projects and the parts every setup shares.
+Using a framework? Follow its guide instead: [React](/docs/v5/frameworks/react/) or [Next.js](/docs/v5/frameworks/next/). They cover the CLI, the components, CSS imports, loading Bootstrap's JavaScript on the client, and dark mode. This page covers plain HTML projects and the parts every setup shares. In a Django project, follow the HTML steps: the CLI puts the files in your static folder.
+
+**Use the [CLI](#cli) if you can.** It copies only the CSS of the components you add, and you can edit it. The [CDN](#cdn) and [npm](#npm) bundle has the CSS of every component, up to 42 KB gzipped on top of Bootstrap, whether a page uses it or not. It's the quickest way to try things out.
 
 ## Requirements
 
 - Bootstrap **5.3** (tested with `{bootstrap5.version}`). 5.2 and earlier don't have `data-bs-theme` or the variables the CSS sets.
 - Popper, `@popperjs/core`, which Bootstrap 5's JavaScript positions dropdowns, tooltips and popovers with. The CDN bundle has it built in.
 - Browsers: Chrome and Edge 138+, Firefox 147+, Safari 26+. See [Browser support](#browser-support).
+
+[Support](/docs/v5/support/) has the frameworks, the stability of each component and the version policy.
 
 ## Browser support
 
@@ -43,7 +47,7 @@ Browsers built on the same engines (Brave, Opera, Vivaldi, Arc) work at the same
 | CSS anchor positioning | Placing Popover next to its trigger, Chart tooltips | Chrome 125, Firefox 147, Safari 26: the newest feature in use, and the reason the floor sits where it does |
 | `field-sizing: content` | Textarea growing with its text | Chrome 123, Firefox 152, Safari 26.2. Below those, Textarea keeps its height and can be resized by hand |
 
-If you have to support older browsers, stay on Bootstrap 5.3's own look: without `light-dark()` and `oklch()` the tokens have no colors at all.
+Most of the CSS works in somewhat older browsers: [Support](/docs/v5/support/#older-browsers) says what we measured in Firefox 128 and 140. Below the versions that have `light-dark()`, the tokens have no colors at all, so stay on Bootstrap 5.3's own look there.
 
 ## CDN
 

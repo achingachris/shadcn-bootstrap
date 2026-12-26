@@ -1,0 +1,81 @@
+---
+layout: ../../layouts/DocsLayout.astro
+title: Support
+description: The frameworks, browsers and Bootstrap versions shadcn-bootstrap supports, how settled each component is, and what a new version can change.
+---
+import SupportTable from "../../components/SupportTable.astro";
+import { bootstrap, bootstrap5 } from "../../lib/build-info";
+import { stabilityCount, supportRows } from "../../lib/support";
+
+## Frameworks
+
+| Framework | What you get |
+| --- | --- |
+| [React](/docs/frameworks/react/) 19, with Vite | Components, blocks and the CLI |
+| [Next.js](/docs/frameworks/next/) 15 and later (React 19), App Router | Components, blocks and the CLI |
+| [Plain HTML](/docs/frameworks/html/) | Bootstrap markup with the same CSS, an HTML page for every block, and the CLI |
+| Django | The plain HTML files, copied into your static folder by the CLI |
+
+The CLI needs Node 18 or later. Other server frameworks can use the plain HTML files too, but the CLI doesn't detect them and nothing is tested there. Vue, Nuxt and Angular are [no longer supported](/docs/cli/#init).
+
+## Bootstrap
+
+| Bootstrap | Supported versions | Tested with |
+| --- | --- | --- |
+| 6 (the default) | Exactly `{bootstrap.version}` | `{bootstrap.version}` |
+| 5.3 | 5.3.0 and later 5.3 releases | `{bootstrap5.version}` |
+
+Bootstrap 6 is in alpha, and each alpha renames classes and tokens. So one release of shadcn-bootstrap works with one of them, and npm refuses to install it next to another. A new alpha is supported in a new minor release, after its changes have been checked against the components.
+
+Bootstrap 5.3 stays supported as long as the Bootstrap team maintains it. 5.2 and earlier don't have the color modes the CSS builds on.
+
+## Browsers
+
+<SupportTable of="browsers" />
+
+These are the browsers Bootstrap 6 supports, and the Bootstrap 5.3 build has the same minimums. [Installation](/docs/installation/#browser-support) lists the features behind them.
+
+## Components
+
+All {supportRows.length} components work on Bootstrap 6, in React, Next.js and plain HTML. {supportRows.filter((r) => r.v5).length} of them also work on Bootstrap 5.3. [UI Blocks](/docs/blocks/) need Bootstrap 6.
+
+Each one has a stability level:
+
+- **Stable**: it has behavior tests, automated accessibility checks and screenshots, and a person has tested it with a screen reader. A breaking change gets a deprecation first.
+- **Beta**: ready to use, and built on a Bootstrap component or on markup that's settled. Something in the list above is still missing.
+- **Experimental**: Bootstrap has no base for it, so the markup, props and class names are our own and can change in any minor release.
+
+{stabilityCount("stable")} are stable, {stabilityCount("beta")} beta and {stabilityCount("experimental")} experimental.{stabilityCount("stable") === 0 ? " None is stable yet, because the screen reader pass hasn't been recorded for any of them." : ""}
+
+<SupportTable of="components" />
+
+## Versions
+
+shadcn-bootstrap follows [semantic versioning](https://semver.org/). Versions are `major.minor.patch`, and each part is a whole number, so a tenth patch comes after the ninth.
+
+| Change | Before 1.0 | From 1.0 |
+| --- | --- | --- |
+| Bug, accessibility or style fix | Patch | Patch |
+| New component, block or CLI option | Minor | Minor |
+| Breaking change | Minor | Major |
+
+**Breaking** means that something you use is renamed or removed (a class, token, prop, `data-slot`, CLI option or registry path), or that a new version of Bootstrap is required. A fix can change how a component looks without being breaking.
+
+Before 1.0, any minor release can break something, so pin the exact version, or a range that only takes patches (`~`). The [changelog](/docs/changelog/) lists what to change for each release.
+
+Components you've copied with the CLI are yours: a new version never changes them until you run `add` with `--overwrite`. Pre-releases go out under npm's `next` tag, never `latest`.
+
+## Deprecations
+
+A name that's going away is deprecated first, whenever both can work side by side:
+
+1. The release notes name it and its replacement, and the old one keeps working.
+2. It's removed in a later minor release before 1.0, and in the next major release from 1.0.
+
+When Bootstrap itself renames or drops something, the old name can go in the same release. The release notes say so.
+
+## What 1.0 needs
+
+- A stable Bootstrap 6.
+- Every component marked stable meets the definition [above](#components).
+- The policies on this page, followed for the releases before it.
