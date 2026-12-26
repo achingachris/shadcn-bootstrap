@@ -85,7 +85,7 @@ When you change tokens, with the generator or by hand, check the pairs you chang
 
 Three places need care:
 
-- **Status colors.** `--success` and `--info` pass AA as text on `--background`; `--warning` (amber) is a fill color, so the bridge darkens it when it is used as text in light mode. `accent` keeps Bootstrap's indigo (see [Colors](/docs/customize/colors/)): check it against your background before using it for text.
+- **Status colors.** `--success` and `--info` pass AA as text on `--background`; `--warning` (amber) is a fill color, so the bridge darkens it when it is used as text in light mode. On their own tint (`.theme-subtle`, `.badge-subtle`), `success` and `danger` text is 4.2:1 to 4.3:1 in light mode: use `.theme-muted` for small text. `accent` keeps Bootstrap's indigo (see [Colors](/docs/customize/colors/)): check it against your background before using it for text.
 - **Destructive in dark mode.** `--destructive-foreground` (white) on `--destructive` is 4.8:1 in light mode but only 2.9:1 in dark mode, where `--destructive` is a lighter red. Buttons, badges and bubbles use `--bs-danger-bg` instead, which dims the red in dark mode (shadcn's `dark:bg-destructive/60`): 6.5:1 on the page, 5.9:1 on a card. If you need a destructive fill yourself, use that variable.
 - **Color alone.** Don't let color be the only signal. An invalid field has a red border and an error message; a destructive button says what it does.
 
