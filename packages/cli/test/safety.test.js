@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 const bin = join(dirname(fileURLToPath(import.meta.url)), "../../../dist/bin");
 const { registryName, registryPath, unifiedDiff } = await import(join(bin, "util.js"));
-const { blockTarget } = await import(join(bin, "commands/add.js"));
+const { blockTarget, componentTarget } = await import(join(bin, "commands/add.js"));
 const { openRegistry } = await import(join(bin, "registry.js"));
 
 const sha256 = (s) => createHash("sha256").update(s).digest("hex");
@@ -25,10 +25,11 @@ describe("registryName", () => {
   });
 });
 
-describe("blockTarget", () => {
-  it("refuses a target that climbs out of the project", () => {
+describe("blockTarget and componentTarget", () => {
+  it("refuse a target that climbs out of the project", () => {
     expect(() => blockTarget(config, { path: "html/x.html", framework: "html", target: "../../escaped.html" })).toThrow(/unsafe path/);
     expect(() => blockTarget(config, { path: "react/page.tsx", framework: "react", target: "../app/page.tsx" })).toThrow(/unsafe path/);
+    expect(() => componentTarget(config, "button", { path: "react/../../x.tsx", type: "react" })).toThrow(/unsafe path/);
   });
 });
 
