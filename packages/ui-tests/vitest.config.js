@@ -2,6 +2,18 @@
 // the root config, which needs no browser.
 import { availableParallelism } from "node:os";
 import { defineConfig } from "vitest/config";
+import { BaseSequencer } from "vitest/node";
+
+/**
+ * Behavior first, then axe, always in the same order. Vitest would start with the files that took longest
+ * last time. After hundreds of pages Firefox can pause for seconds, and tests that measure time failed on it.
+ */
+class BehaviorFirst extends BaseSequencer {
+  sort(files) {
+    const key = ({ moduleId }) => (moduleId.includes("/behavior/") ? "0" : "1") + moduleId;
+    return [...files].sort((a, b) => (key(a) < key(b) ? -1 : 1));
+  }
+}
 
 export const browserTests = {
   root: import.meta.dirname,
@@ -10,7 +22,7 @@ export const browserTests = {
   // spreading files over more processes would add nothing but a slow file at the end.
   fileParallelism: false,
   isolate: false,
-  sequence: { concurrent: true },
+  sequence: { concurrent: true, sequencer: BehaviorFirst },
   maxConcurrency: Number(process.env.FIREFOX_COUNT) || Math.max(2, availableParallelism()),
   // A shard (src/pages.mjs) can leave a small file without tests.
   passWithNoTests: Boolean(process.env.SHARD),
