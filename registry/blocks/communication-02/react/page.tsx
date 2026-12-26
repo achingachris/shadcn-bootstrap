@@ -1,5 +1,3 @@
-"use client";
-
 import { Check, CheckCheck, CornerUpLeft } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";

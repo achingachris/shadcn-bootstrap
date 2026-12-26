@@ -9,7 +9,8 @@
   ],
   "registryDependencies": [
     "button",
-    "progress"
+    "progress",
+    "radio-group"
   ],
   "dependencies": [],
   "meta": {

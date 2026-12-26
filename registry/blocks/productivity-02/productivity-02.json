@@ -5,7 +5,7 @@
   "title": "Task detail",
   "description": "A task detail view with properties, subtasks, and an activity feed.",
   "categories": ["productivity"],
-  "registryDependencies": ["avatar", "badge", "button", "checkbox", "field", "grid", "input", "separator", "textarea"],
+  "registryDependencies": ["avatar", "badge", "button", "checkbox", "field", "grid", "input", "native-select", "separator", "textarea"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "720px" },
   "files": [

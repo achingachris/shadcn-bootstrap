@@ -5,7 +5,7 @@
   "title": "Payment method selector",
   "description": "Payment method selector for card, PayPal, and M-Pesa.",
   "categories": ["ecommerce"],
-  "registryDependencies": ["button", "field", "input", "label", "radio-group"],
+  "registryDependencies": ["button", "field", "input", "radio-group"],
   "dependencies": [],
   "meta": { "iframeHeight": "720px" },
   "files": [

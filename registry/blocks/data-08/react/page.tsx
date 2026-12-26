@@ -28,11 +28,11 @@ export default function Page() {
           </h1>
         </div>
         <div className="d-flex flex-wrap gap-2">
-          <Button type="button" size="sm" variant={showAvatars ? "secondary" : "outline"} onClick={() => setShowAvatars((v) => !v)}>
-            {showAvatars ? "Avatars: On" : "Avatars: Off"}
+          <Button type="button" size="sm" variant={showAvatars ? "secondary" : "outline"} aria-pressed={showAvatars} onClick={() => setShowAvatars((v) => !v)}>
+            Avatars
           </Button>
-          <Button type="button" size="sm" variant={compact ? "secondary" : "outline"} onClick={() => setCompact((v) => !v)}>
-            {compact ? "Compact" : "Comfortable"}
+          <Button type="button" size="sm" variant={compact ? "secondary" : "outline"} aria-pressed={compact} onClick={() => setCompact((v) => !v)}>
+            Compact
           </Button>
         </div>
       </header>

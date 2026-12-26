@@ -97,22 +97,22 @@ export default function Page() {
             <h2 className="h5 mb-3">Show notes</h2>
             <ol className="d-flex flex-column gap-3 ps-4 mb-0">
               <li>
-                <button type="button" className="btn btn-text btn-sm p-0 align-baseline" onClick={() => setPosition(90)}>
+                <Button type="button" variant="ghost" size="sm" className="p-0 align-baseline" onClick={() => setPosition(90)}>
                   <span className="font-tabular-nums me-2">1:30</span>
                   Why line length still matters on wide screens
-                </button>
+                </Button>
               </li>
               <li>
-                <button type="button" className="btn btn-text btn-sm p-0 align-baseline" onClick={() => setPosition(760)}>
+                <Button type="button" variant="ghost" size="sm" className="p-0 align-baseline" onClick={() => setPosition(760)}>
                   <span className="font-tabular-nums me-2">12:40</span>
                   Captions that work as a table of figures
-                </button>
+                </Button>
               </li>
               <li>
-                <button type="button" className="btn btn-text btn-sm p-0 align-baseline" onClick={() => setPosition(1680)}>
+                <Button type="button" variant="ghost" size="sm" className="p-0 align-baseline" onClick={() => setPosition(1680)}>
                   <span className="font-tabular-nums me-2">28:00</span>
                   Footnotes versus sidebars
-                </button>
+                </Button>
               </li>
             </ol>
             <Separator className="my-4" />

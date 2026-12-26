@@ -4,6 +4,7 @@ import { useState } from "react";
 import { BookOpen } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 import styles from "./page.module.css";
 
@@ -45,11 +46,13 @@ export default function Page() {
                   const active = page === item;
                   return (
                     <li key={item}>
-                      <button
+                      <Button
                         type="button"
                         onClick={() => setPage(item)}
                         aria-current={active ? "page" : undefined}
-                        className="btn btn-text btn-sm w-100 justify-content-start px-2"
+                        variant="ghost"
+                        size="sm"
+                        className="w-100 justify-content-start px-2"
                         style={
                           active
                             ? {
@@ -61,7 +64,7 @@ export default function Page() {
                         }
                       >
                         {item}
-                      </button>
+                      </Button>
                     </li>
                   );
                 })}

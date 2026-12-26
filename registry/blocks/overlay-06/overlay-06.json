@@ -5,7 +5,7 @@
   "title": "Bottom drawer stepper",
   "description": "Bottom drawer with a handle and a multi-step invite flow.",
   "categories": ["overlays"],
-  "registryDependencies": ["button", "drawer", "field", "grid", "input", "stepper"],
+  "registryDependencies": ["button", "drawer", "field", "input", "radio-group", "stepper"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "720px" },
   "files": [

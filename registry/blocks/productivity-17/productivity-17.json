@@ -5,7 +5,7 @@
   "title": "Incident page",
   "description": "An incident page with impact summary, a timeline, and status updates.",
   "categories": ["productivity"],
-  "registryDependencies": ["badge", "button", "field", "grid", "textarea"],
+  "registryDependencies": ["badge", "button", "field", "grid", "native-select", "textarea"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "720px" },
   "files": [

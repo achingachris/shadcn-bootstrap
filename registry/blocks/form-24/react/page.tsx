@@ -18,6 +18,7 @@ import {
   ComboboxValue,
 } from "@/components/ui/combobox";
 import { Field, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 
 const people = {
   Engineering: [
@@ -99,8 +100,7 @@ export default function Page() {
             setGuestName("");
           }}
         >
-          <input
-            className="form-control"
+          <Input
             aria-label="Guest name"
             placeholder="Guest name"
             value={guestName}

@@ -53,7 +53,7 @@ export default function Page() {
           <Search
             size={14}
             className="position-absolute top-50 translate-middle-y fg-3"
-            style={{ left: "0.75rem" }}
+            style={{ insetInlineStart: "0.75rem" }}
             aria-hidden="true"
           />
           <Input

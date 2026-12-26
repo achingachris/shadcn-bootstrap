@@ -5,7 +5,7 @@
   "title": "Nav 27",
   "description": "A skip-to-content link.",
   "categories": ["nav"],
-  "registryDependencies": [],
+  "registryDependencies": ["button"],
   "dependencies": [],
   "meta": { "iframeHeight": "480px" },
   "files": [

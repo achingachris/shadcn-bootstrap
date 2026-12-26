@@ -5,7 +5,7 @@
   "title": "People Combobox",
   "description": "Combobox with avatars, grouped people, and a create option.",
   "categories": ["forms"],
-  "registryDependencies": ["avatar", "button", "combobox", "field"],
+  "registryDependencies": ["avatar", "button", "combobox", "field", "input"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "560px" },
   "files": [

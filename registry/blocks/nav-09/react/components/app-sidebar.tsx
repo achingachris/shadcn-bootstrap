@@ -79,7 +79,7 @@ export function AppSidebar() {
                     {group.items.map((item) => (
                       <SidebarMenuSubItem key={item.title}>
                         <SidebarMenuSubButton href={item.href} isActive={item.active}>
-                          {item.title}
+                          <span>{item.title}</span>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>
                     ))}

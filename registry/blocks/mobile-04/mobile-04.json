@@ -9,7 +9,6 @@
   ],
   "registryDependencies": [
     "badge",
-    "button",
     "toggle-group"
   ],
   "dependencies": [

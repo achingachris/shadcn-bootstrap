@@ -31,19 +31,24 @@ export default function Page() {
   };
 
   const preview = useMemo(() => {
-    if (!ran) return [];
-    return raw.map((row) => ({
-      keys: dims.map((dim) => {
+    if (!ran || dims.length === 0 || meas.length === 0) return [];
+    const groups = new Map<string, { keys: string[]; values: number[] }>();
+    for (const row of raw) {
+      const keys = dims.map((dim) => {
         if (dim === "Project") return row.project;
         if (dim === "Owner") return row.owner;
         return row.week;
-      }),
-      values: meas.map((measure) => {
+      });
+      const values = meas.map((measure) => {
         if (measure === "Hours") return row.hours;
         if (measure === "Tasks closed") return row.tasks;
         return row.incidents;
-      }),
-    }));
+      });
+      const group = groups.get(keys.join("|"));
+      if (group) group.values = group.values.map((value, i) => value + values[i]);
+      else groups.set(keys.join("|"), { keys, values });
+    }
+    return [...groups.values()];
   }, [dims, meas, ran]);
 
   return (
@@ -108,13 +113,13 @@ export default function Page() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {preview.map((row, index) => (
-                    <TableRow key={index}>
+                  {preview.map((row) => (
+                    <TableRow key={row.keys.join("|")}>
                       {row.keys.map((key, i) => (
-                        <TableCell key={`${index}-k-${i}`}>{key}</TableCell>
+                        <TableCell key={dims[i]}>{key}</TableCell>
                       ))}
                       {row.values.map((value, i) => (
-                        <TableCell key={`${index}-v-${i}`} className="text-end font-monospace small">
+                        <TableCell key={meas[i]} className="text-end font-monospace small">
                           {value}
                         </TableCell>
                       ))}

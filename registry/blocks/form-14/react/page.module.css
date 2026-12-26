@@ -9,7 +9,7 @@
 
   .dropzoneActive {
     border-color: var(--foreground);
-    background: var(--bg-1);
+    background: var(--bs-bg-1);
   }
 
   @media (prefers-reduced-motion: reduce) {

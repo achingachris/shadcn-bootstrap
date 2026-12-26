@@ -5,7 +5,7 @@
   "title": "Transaction detail",
   "description": "Transaction detail with status timeline, receipt fields, and actions.",
   "categories": ["finance"],
-  "registryDependencies": ["badge", "button", "card", "grid", "separator"],
+  "registryDependencies": ["badge", "button", "card", "grid"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "620px" },
   "files": [

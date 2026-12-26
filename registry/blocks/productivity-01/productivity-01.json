@@ -5,7 +5,7 @@
   "title": "Task list",
   "description": "A sectioned task list with priorities and a quick-add field.",
   "categories": ["productivity"],
-  "registryDependencies": ["badge", "button", "checkbox", "input"],
+  "registryDependencies": ["badge", "button", "checkbox", "input", "native-select"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "640px" },
   "files": [

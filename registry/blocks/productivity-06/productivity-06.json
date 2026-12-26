@@ -13,7 +13,8 @@
     "button",
     "field",
     "grid",
-    "input"
+    "input",
+    "native-select"
   ],
   "dependencies": [
     "lucide-react"

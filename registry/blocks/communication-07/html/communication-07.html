@@ -18,8 +18,8 @@
         <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Discussion</h1>
       </div>
       <div class="d-flex gap-2" role="group" aria-label="Sort comments">
-        <button type="button" class="btn btn-solid theme-primary btn-sm">Newest</button>
-        <button type="button" class="btn btn-outline btn-sm">Oldest</button>
+        <button type="button" class="btn btn-solid theme-primary btn-sm" aria-pressed="true">Newest</button>
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="false">Oldest</button>
       </div>
     </header>
     <form class="d-flex flex-column gap-2">
@@ -29,6 +29,16 @@
     </form>
     <div class="separator" role="none"></div>
     <ul class="list-unstyled d-flex flex-column gap-4 mb-0">
+      <li>
+        <div class="d-flex gap-3">
+          <span class="avatar"><span class="avatar-fallback">ML</span></span>
+          <div class="min-w-0 flex-grow-1">
+            <div class="d-flex gap-2 align-items-baseline mb-1"><span class="fw-medium">Mei Lin</span><span class="fg-3 small">45m</span></div>
+            <p class="mb-2" style="line-height: 1.55">Dark mode contrast on the inverted band needs a pass.</p>
+            <button type="button" class="btn btn-text btn-sm">Reply</button>
+          </div>
+        </div>
+      </li>
       <li>
         <div class="d-flex gap-3">
           <span class="avatar"><span class="avatar-fallback">EV</span></span>
@@ -45,16 +55,6 @@
                 </div>
               </li>
             </ul>
-          </div>
-        </div>
-      </li>
-      <li>
-        <div class="d-flex gap-3">
-          <span class="avatar"><span class="avatar-fallback">ML</span></span>
-          <div class="min-w-0 flex-grow-1">
-            <div class="d-flex gap-2 align-items-baseline mb-1"><span class="fw-medium">Mei Lin</span><span class="fg-3 small">45m</span></div>
-            <p class="mb-2" style="line-height: 1.55">Dark mode contrast on the inverted band needs a pass.</p>
-            <button type="button" class="btn btn-text btn-sm">Reply</button>
           </div>
         </div>
       </li>

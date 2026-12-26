@@ -5,6 +5,7 @@ import { Check, Sparkles, X } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
 import styles from "./page.module.css";
@@ -44,9 +45,9 @@ export default function Page() {
       </header>
 
       <div className="border p-4 d-flex flex-column gap-3" style={{ borderRadius: "var(--radius)" }}>
-        <label htmlFor="ai-08-doc" className="form-label mb-0">
+        <Label htmlFor="ai-08-doc" className="mb-0">
           Brief body
-        </label>
+        </Label>
         <div
           className="border-0"
           style={{ fontSize: "1.0625rem", lineHeight: 1.7, whiteSpace: "pre-wrap" }}

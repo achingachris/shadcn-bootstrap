@@ -5,7 +5,7 @@
   "title": "Destructive type-the-name dialog",
   "description": "Destructive dialog that asks you to type the resource name before deleting.",
   "categories": ["overlays"],
-  "registryDependencies": ["button", "card", "dialog", "field", "grid", "input"],
+  "registryDependencies": ["button", "card", "dialog", "field", "input"],
   "dependencies": ["bootstrap", "lucide-react"],
   "meta": { "iframeHeight": "640px" },
   "files": [

@@ -24,7 +24,7 @@ const seed: Comment[] = [
     initials: "EV",
     body: "The hierarchy on the first viewport is clearer after dropping the stat strip.",
     time: "2h",
-    createdAt: 3,
+    createdAt: 1,
     replies: [
       {
         id: "c1a",
@@ -42,7 +42,7 @@ const seed: Comment[] = [
     initials: "ML",
     body: "Dark mode contrast on the inverted band needs a pass.",
     time: "45m",
-    createdAt: 1,
+    createdAt: 3,
   },
 ];
 
@@ -59,16 +59,18 @@ export default function Page() {
     return copy;
   }, [comments, sort]);
 
+  const count = comments.reduce((total, c) => total + 1 + (c.replies?.length ?? 0), 0);
+
   return (
     <main className="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style={{ maxWidth: "40rem" }}>
       <header className="d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
-          <p className="fg-3 small mb-1">{comments.length + 1} comments</p>
+          <p className="fg-3 small mb-1">{count} comments</p>
           <h1 className="h3 mb-0" style={{ letterSpacing: "-0.03em" }}>Discussion</h1>
         </div>
         <div className="d-flex gap-2" role="group" aria-label="Sort comments">
-          <Button type="button" size="sm" variant={sort === "newest" ? "default" : "outline"} onClick={() => setSort("newest")}>Newest</Button>
-          <Button type="button" size="sm" variant={sort === "oldest" ? "default" : "outline"} onClick={() => setSort("oldest")}>Oldest</Button>
+          <Button type="button" size="sm" variant={sort === "newest" ? "default" : "outline"} aria-pressed={sort === "newest"} onClick={() => setSort("newest")}>Newest</Button>
+          <Button type="button" size="sm" variant={sort === "oldest" ? "default" : "outline"} aria-pressed={sort === "oldest"} onClick={() => setSort("oldest")}>Oldest</Button>
         </div>
       </header>
 

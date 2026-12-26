@@ -53,6 +53,7 @@ export default function Page() {
                     type="button"
                     size="sm"
                     variant={date === d ? "default" : "outline"}
+                    aria-pressed={date === d}
                     onClick={() => {
                       setDate(d);
                       setConfirmed(false);
@@ -73,6 +74,7 @@ export default function Page() {
                     type="button"
                     size="sm"
                     variant={slot === s ? "default" : "outline"}
+                    aria-pressed={slot === s}
                     onClick={() => {
                       setSlot(s);
                       setConfirmed(false);

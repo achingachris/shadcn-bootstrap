@@ -21,7 +21,7 @@
     }
     .dropzone-active {
       border-color: var(--foreground);
-      background: var(--bg-1);
+      background: var(--bs-bg-1);
     }
     @media (prefers-reduced-motion: reduce) {
       .dropzone { transition: none; }
@@ -41,7 +41,7 @@
       <p class="mb-2 fw-medium">Drop files to upload</p>
       <p class="small fg-3 mb-3">PNG, JPG, PDF up to 10 MB</p>
       <button type="button" class="btn btn-outline">Browse files</button>
-      <input type="file" class="d-none" multiple>
+      <input type="file" class="d-none" accept="image/png,image/jpeg,application/pdf" multiple>
     </div>
     <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
       <li class="border p-3" style="border-radius: var(--radius)">
