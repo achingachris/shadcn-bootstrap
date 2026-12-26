@@ -1,5 +1,5 @@
 // axe-core on every component example (Bootstrap 6 and 5.3) and every HTML block, in light and dark:
-// the page as it loads, then each thing it can open. A trigger that opens nothing fails too, so an
+// the page as it loads, at 1280px and on a phone, then each thing it can open. A trigger that opens nothing fails too, so an
 // overlay can't drop out of the suite unseen.
 import { describe, expect } from "vitest";
 import { test } from "../src/browser.mjs";
@@ -17,10 +17,9 @@ async function scanPage(page, name, exceptions, report) {
     report(state, found, used, errors);
   };
   const pending = new Map(); // shape -> label, for triggers nothing has opened yet
-  let sizes = [undefined];
 
-  for (let i = 0; i < sizes.length; i++) {
-    const size = sizes[i];
+  // Every page as it loads at both widths, then what it opens: at 375px, only what didn't at 1280px.
+  for (const size of [undefined, PHONE]) {
     const at = size ? "375px" : "";
     await page.open(url, size);
     const triggers = await page.run(() => window.uiTests.triggers());
@@ -53,7 +52,6 @@ async function scanPage(page, name, exceptions, report) {
       // Depth first, from the state already on screen.
       paths.unshift(...result.inside.map((id) => triggers[id]).filter(usable).map((t) => [...path, t]));
     }
-    if (!size && pending.size) sizes = [undefined, PHONE];
   }
   return [...pending.values()];
 }
