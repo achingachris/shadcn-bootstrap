@@ -32,7 +32,7 @@ npx shadcn-bootstrap init -y
 npx shadcn-bootstrap add alert-dialog
 ```
 
-`add` resolves `registryDependencies`, copies the sources for the framework in `components.json` plus each CSS file, imports the CSS from `<styles>/components/index.css`, and records a hash per file. It refuses to overwrite a file you edited unless you pass `--overwrite`; `npx shadcn-bootstrap diff <name>` shows your changes against the registry. Then go to Step 5.
+`add` resolves `registryDependencies`, copies the sources for the framework in `components.json` plus each CSS file, imports the CSS from `<styles>/components/index.css`, and records a hash per file. It refuses to overwrite a file you edited unless you pass `--overwrite`; `npx shadcn-bootstrap diff <name>` shows your changes against the registry. In a Django project it copies `templates/ui/<name>.html` for Button, Card, Dialog and Table, and `add django-forms` brings `BootstrapFormMixin` (`shadcn-bootstrap-install`, "Django"). Then go to Step 5.
 
 Copying by hand instead (no CLI, or an older package), everything is in the npm package:
 
@@ -73,6 +73,7 @@ Copy every `react` file from the manifest's `files`, for the component and each 
 | Framework | Source in `dist/registry/<name>/` | Destination |
 | --- | --- | --- |
 | React, Next.js | `react/*.tsx` | `components/ui/` (`src/components/ui/` in Vite) |
+| Django | `django/*.html` (Button, Card, Dialog, Table) | `templates/ui/` |
 | All | `<name>.css` | your styles folder, only if you don't load the bundle |
 
 They also need `dist/registry/lib/utils.ts` at `lib/utils.ts` behind the `@/` alias (`src/lib/utils.ts` in Vite).

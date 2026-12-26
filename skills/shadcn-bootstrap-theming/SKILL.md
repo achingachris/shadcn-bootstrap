@@ -33,6 +33,7 @@ So you change tokens, never `--bs-*` values one by one. All three are in the bun
 | --- | --- |
 | Tweak one or two tokens | Override them after shadcn-bootstrap loads (Step 2) |
 | Another neutral palette | Load a base color theme file (Step 3) |
+| A theme made for shadcn/ui (`:root` and `.dark`) | `npx shadcn-bootstrap theme theme.css` (from 0.2.0): converts it and writes `tokens.css`; `--stdout` prints it |
 | Brand accent, radius and font | Generate a block at `/themes/` (Step 4) |
 | A color Bootstrap uses but shadcn lacks | Map new tokens onto `--bs-<color>-*` (Step 5) |
 | Different theme in one region | `[data-sb-theme]` (Step 6) |

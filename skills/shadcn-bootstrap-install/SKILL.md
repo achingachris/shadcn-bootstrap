@@ -1,6 +1,6 @@
 ---
 name: shadcn-bootstrap-install
-description: Add shadcn-bootstrap to a plain HTML or server-rendered project from the jsDelivr CDN or npm. Covers the stylesheet order (Bootstrap first, then shadcn-bootstrap), loading Bootstrap 6's ESM JavaScript, base color theme files, and writing Bootstrap 6 markup that picks up the shadcn look. Use when installing shadcn-bootstrap, adding it to a static site or server templates (Django, Rails, Laravel, PHP), linking it from a CDN, importing its CSS from npm without a framework, or when buttons and cards look like stock Bootstrap instead of shadcn. For React or Next.js, use the matching framework skill instead.
+description: Add shadcn-bootstrap to a plain HTML or server-rendered project from the jsDelivr CDN or npm. Covers the stylesheet order (Bootstrap first, then shadcn-bootstrap), loading Bootstrap 6's ESM JavaScript, base color theme files, and writing Bootstrap 6 markup that picks up the shadcn look. Use when installing shadcn-bootstrap, adding it to a static site or server templates (Django, Rails, Laravel, PHP), linking it from a CDN, importing its CSS from npm without a framework, or when buttons and cards look like stock Bootstrap instead of shadcn. For Django it also covers `npx shadcn-bootstrap init`, the `templates/ui/` partials and `BootstrapFormMixin`. For React or Next.js, use the matching framework skill instead.
 guide: /docs/installation/
 ---
 
@@ -8,7 +8,7 @@ guide: /docs/installation/
 
 shadcn-bootstrap targets Bootstrap 6 (`6.0.0-alpha.2`). It ships CSS in three layers on top of stock Bootstrap: **tokens** (shadcn's `--background`, `--primary`, `--ring`, `--radius`…), a **bridge** that maps them onto Bootstrap's `--bs-*` variables, and **component CSS**. Plain HTML projects use the CSS and write Bootstrap 6 markup directly; the React components are for React and Next.js projects.
 
-Using React or Next.js? Use `shadcn-bootstrap-react` or `shadcn-bootstrap-next` instead.
+Using React or Next.js? Use `shadcn-bootstrap-react` or `shadcn-bootstrap-next` instead. Using Django? Go to [Django](#django).
 
 ## Workflow
 
@@ -146,6 +146,26 @@ Behavior comes from Bootstrap's data API: `data-bs-toggle="dialog"`, `"drawer"`,
 3. Toggle the OS between light and dark mode. The page follows it (Bootstrap 6 sets `color-scheme: light dark`). `<html data-bs-theme="dark">` forces dark.
 4. Click a `data-bs-toggle="collapse"` trigger to confirm Bootstrap's JavaScript runs, and check the console for module errors (a missing `type="module"` is the usual cause).
 5. Add `dir="rtl"` to `<html>` and confirm the layout mirrors.
+
+---
+
+## Django
+
+From shadcn-bootstrap `0.2.0` the CLI knows Django projects (Django 5.2 or later), on Bootstrap 6 or 5.3. Run it next to `manage.py`:
+
+```sh
+npx shadcn-bootstrap init -y                # add --bootstrap 5 for Bootstrap 5.3
+npx shadcn-bootstrap add button card dialog table django-forms
+```
+
+1. `init` copies the CSS to `static/css/` and prints the tags for the base template. It edits no template and no setting: paste the tags (Bootstrap's CSS first) and the script yourself.
+2. In `settings.py`, `STATICFILES_DIRS` needs `BASE_DIR / "static"` and `TEMPLATES[0]["DIRS"]` needs `BASE_DIR / "templates"`.
+3. Use the templates: `{% include "ui/button.html" with label="Save" type="submit" only %}`. The comment at the top of each file lists its parameters. End a button's include with `only`.
+4. Put `BootstrapFormMixin` (from `bootstrap_forms`) before `Form` or `ModelForm`, then render `{{ form }}`. Fields get their classes, errors, `aria-invalid` and `aria-describedby`. Don't set `FORM_RENDERER`: the mixin brings its own renderer, so the admin stays as it is.
+5. Every other component is markup: `add <name>` for its CSS, then copy the HTML from its docs page.
+6. Check: `python manage.py check`, then post an invalid form and look for the error under the field.
+
+Guide: https://shadcn-bootstrap.pages.dev/docs/frameworks/django/.
 
 ---
 
