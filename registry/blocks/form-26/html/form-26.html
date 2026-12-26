@@ -10,27 +10,29 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
+    @layer custom {
 
-  .stars { display: inline-flex; gap: 0.15rem; }
-  .star-button {
-    position: relative;
-    width: 1.75rem;
-    height: 1.75rem;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--border);
-    cursor: pointer;
-  }
-  .star-button svg { width: 1.75rem; height: 1.75rem; }
-  .star-fill {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    color: var(--foreground);
-    pointer-events: none;
-  }
+    .stars { display: inline-flex; gap: 0.15rem; }
+    .star-button {
+      position: relative;
+      width: 1.75rem;
+      height: 1.75rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--border);
+      cursor: pointer;
+    }
+    .star-button svg { width: 1.75rem; height: 1.75rem; }
+    .star-fill {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      color: var(--foreground);
+      pointer-events: none;
+    }
 
+    }
   </style>
 </head>
 <body>

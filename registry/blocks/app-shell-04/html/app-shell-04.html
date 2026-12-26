@@ -10,17 +10,19 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .layout {
-      display: grid;
-      grid-template-columns: 11.5rem 16rem minmax(0, 1fr);
-      min-height: 100vh;
-      background: var(--background);
-    }
-    .rail { background: var(--muted); border-inline-end: 1px solid var(--border); }
-    .list { border-inline-end: 1px solid var(--border); }
-    @media (max-width: 767.98px) {
-      .layout { grid-template-columns: 1fr; }
-      .rail, .list { border-inline-end: 0; border-bottom: 1px solid var(--border); }
+    @layer custom {
+      .layout {
+        display: grid;
+        grid-template-columns: 11.5rem 16rem minmax(0, 1fr);
+        min-height: 100vh;
+        background: var(--background);
+      }
+      .rail { background: var(--muted); border-inline-end: 1px solid var(--border); }
+      .list { border-inline-end: 1px solid var(--border); }
+      @media (max-width: 767.98px) {
+        .layout { grid-template-columns: 1fr; }
+        .rail, .list { border-inline-end: 0; border-bottom: 1px solid var(--border); }
+      }
     }
   </style>
 </head>

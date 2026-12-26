@@ -10,10 +10,12 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .banner {
-      background:
-        radial-gradient(circle at 100% 0%, oklch(0.55 0.14 250 / 28%), transparent 42%),
-        linear-gradient(180deg, var(--muted), transparent);
+    @layer custom {
+      .banner {
+        background:
+          radial-gradient(circle at 100% 0%, oklch(0.55 0.14 250 / 28%), transparent 42%),
+          linear-gradient(180deg, var(--muted), transparent);
+      }
     }
   </style>
 </head>

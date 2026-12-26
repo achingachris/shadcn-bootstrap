@@ -10,22 +10,24 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
+    @layer custom {
 
-  .dropzone {
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-    padding: 2.5rem 1.5rem;
-    text-align: center;
-    transition: border-color 150ms ease, background-color 150ms ease;
-  }
-  .dropzone-active {
-    border-color: var(--foreground);
-    background: var(--bg-1);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .dropzone { transition: none; }
-  }
+    .dropzone {
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .dropzone-active {
+      border-color: var(--foreground);
+      background: var(--bg-1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dropzone { transition: none; }
+    }
 
+    }
   </style>
 </head>
 <body>

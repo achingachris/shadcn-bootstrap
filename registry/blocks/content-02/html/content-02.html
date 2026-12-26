@@ -10,26 +10,28 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .pull {
-      margin-block: 2.5rem;
-      padding-block: 1.5rem;
-      border-block: 1px solid var(--border);
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.25;
-      text-wrap: balance;
-    }
-    .pull-cite {
-      display: block;
-      margin-top: 0.75rem;
-      font-size: 0.875rem;
-      font-weight: 400;
-      letter-spacing: 0;
-      color: var(--bs-fg-3);
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .pull { transition: border-color 150ms ease; }
+    @layer custom {
+      .pull {
+        margin-block: 2.5rem;
+        padding-block: 1.5rem;
+        border-block: 1px solid var(--border);
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.25;
+        text-wrap: balance;
+      }
+      .pull-cite {
+        display: block;
+        margin-top: 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 400;
+        letter-spacing: 0;
+        color: var(--bs-fg-3);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .pull { transition: border-color 150ms ease; }
+      }
     }
   </style>
 </head>

@@ -10,9 +10,11 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .locked { filter: blur(5px); user-select: none; pointer-events: none; }
-    @media (prefers-reduced-motion: reduce) { .locked { filter: blur(3px); } }
-    .scrim { background: color-mix(in oklch, var(--background) 72%, transparent); }
+    @layer custom {
+      .locked { filter: blur(5px); user-select: none; pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) { .locked { filter: blur(3px); } }
+      .scrim { background: color-mix(in oklch, var(--background) 72%, transparent); }
+    }
   </style>
 </head>
 <body>

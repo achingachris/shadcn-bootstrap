@@ -10,56 +10,58 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .wrap {
-      overflow-x: auto;
-    }
+    @layer custom {
+      .wrap {
+        overflow-x: auto;
+      }
 
-    .graph {
-      display: grid;
-      grid-auto-flow: column;
-      grid-template-rows: repeat(7, 0.7rem);
-      grid-auto-columns: 0.7rem;
-      gap: 0.2rem;
-      width: max-content;
-    }
+      .graph {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(7, 0.7rem);
+        grid-auto-columns: 0.7rem;
+        gap: 0.2rem;
+        width: max-content;
+      }
 
-    .cell {
-      width: 0.7rem;
-      height: 0.7rem;
-      border-radius: 0.125rem;
-    }
+      .cell {
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 0.125rem;
+      }
 
-    .wrap:focus-visible {
-      outline: 2px solid var(--ring);
-      outline-offset: 2px;
-    }
+      .wrap:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
 
-    .months {
-      display: flex;
-      gap: 0;
-      margin-block-end: 0.35rem;
-      font-size: 0.7rem;
-      color: var(--bs-secondary-color, var(--muted-foreground));
-      width: max-content;
-    }
+      .months {
+        display: flex;
+        gap: 0;
+        margin-block-end: 0.35rem;
+        font-size: 0.7rem;
+        color: var(--bs-secondary-color, var(--muted-foreground));
+        width: max-content;
+      }
 
-    .month {
-      width: calc(4 * 0.9rem);
-    }
+      .month {
+        width: calc(4 * 0.9rem);
+      }
 
-    .legend {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      margin-block-start: 0.85rem;
-      font-size: 0.75rem;
-      color: var(--bs-secondary-color, var(--muted-foreground));
-    }
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        margin-block-start: 0.85rem;
+        font-size: 0.75rem;
+        color: var(--bs-secondary-color, var(--muted-foreground));
+      }
 
-    .swatch {
-      width: 0.7rem;
-      height: 0.7rem;
-      border-radius: 0.125rem;
+      .swatch {
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 0.125rem;
+      }
     }
   </style>
 </head>

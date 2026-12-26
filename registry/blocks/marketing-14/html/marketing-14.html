@@ -10,19 +10,21 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .steps {
-      display: grid;
-      gap: 1.5rem;
-    }
-    @media (min-width: 992px) {
+    @layer custom {
       .steps {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0;
+        display: grid;
+        gap: 1.5rem;
       }
-      .step { padding-inline-end: 2rem; }
-      .step + .step {
-        padding-inline-start: 2rem;
-        border-left: 1px solid var(--border);
+      @media (min-width: 992px) {
+        .steps {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 0;
+        }
+        .step { padding-inline-end: 2rem; }
+        .step + .step {
+          padding-inline-start: 2rem;
+          border-left: 1px solid var(--border);
+        }
       }
     }
   </style>
