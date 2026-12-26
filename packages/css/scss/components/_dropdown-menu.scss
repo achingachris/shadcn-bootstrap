@@ -42,6 +42,8 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
     --bs-menu-item-color: var(--popover-foreground);
     --bs-menu-item-hover-color: var(--accent-foreground);
     --bs-menu-item-hover-bg: var(--accent);
+    --bs-menu-item-focus-color: var(--accent-foreground);
+    --bs-menu-item-focus-bg: var(--accent);
     --bs-menu-item-active-color: var(--accent-foreground);
     --bs-menu-item-active-bg: var(--accent);
     --bs-menu-item-disabled-color: var(--popover-foreground);
@@ -93,23 +95,32 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
     padding-inline-start: 2rem;
   }
 
-  // Destructive (shadcn variant="destructive"): red text, red-tinted highlight.
+  // Destructive (shadcn variant="destructive"): red text, red-tinted highlight. On the tint the
+  // text is a darker red (lighter in dark mode), for 4.5:1.
   .menu-item.theme-danger {
     color: var(--destructive);
 
     svg {
-      color: var(--destructive);
+      color: inherit;
     }
 
     &:hover,
     &:focus,
     &:active,
     &.active {
-      color: var(--destructive);
+      color: var(--bs-danger-fg-emphasis);
       background-color: light-dark(
         color-mix(in oklch, var(--destructive) 10%, transparent),
         color-mix(in oklch, var(--destructive) 20%, transparent)
       );
+    }
+
+    // Bootstrap turns forced-color-adjust off here, so set the system highlight it uses.
+    @media (forced-colors: active) {
+      &:focus-visible {
+        color: HighlightText;
+        background-color: Highlight;
+      }
     }
   }
 

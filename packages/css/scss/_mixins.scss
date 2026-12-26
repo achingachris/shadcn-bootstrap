@@ -18,3 +18,15 @@ $shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 5%);
 
 $input-fill: light-dark(transparent, fill(4.5%));
 $input-fill-hover: light-dark(var(--accent), fill(7.5%));
+
+// Lists of checks, radios and switches sit closer together than other fields. A form that has one
+// checkbox among its inputs isn't such a list: every field has to hold only these controls and text.
+@mixin field-check-list($controls) {
+  $other: ".form-field > :not(#{$controls}, .form-label, .field-title, .form-field-content, .form-text, .field-error)";
+  $sibling: ":not(.form-field, .field-separator)";
+
+  .field-group:has(> .form-field > :is(#{$controls})):not(:has(> #{$sibling}, > #{$other})),
+  .field-set:has(> .field-group > .form-field > :is(#{$controls})):not(:has(> .field-group > #{$sibling}, > .field-group > #{$other})) {
+    gap: 0.75rem;
+  }
+}

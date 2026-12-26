@@ -48,7 +48,7 @@
       "version": "0.0.9",
       "dependency": true,
       "files": {
-        "static/css/components/field.css": "e9e4b1232fe24090f5b6304fa13718f9abca046fe499fcddf2676f66e35e9ae7"
+        "static/css/components/field.css": "56201da1c11762d645c60650f776526ca82035d38e12bd9abd73fc2c5cc931cd"
       }
     },
     "input": {
@@ -97,7 +97,7 @@
       "version": "0.0.9",
       "files": {
         "bootstrap_forms.py": "de0e15e148387f6f62737161dab712a54e1985b90b16d4ba151a5dd190068aed",
-        "templates/ui/form.html": "e6854db0f658e0c5c35c095e2f8d6ff910187fb9b3741e4a6d5cb7d2873478b9",
+        "templates/ui/form.html": "bcc8d2a599034756ee5cfcf419266b81d978bbe746b3d1f648860e62f8adbe49",
         "templates/ui/field.html": "d8c32fd3f6db2536e353785614d730fa5872391a93e5136977feb4e1eff635dd",
         "templates/ui/choices.html": "60461906049691ea19864b0054e48008ed80c27a8fa97a03b353c1bfeedecd4b",
         "templates/ui/errors.html": "c77fa0de5c89c2771e8fcd43ab33f82137f8db4eb4c7520e4156636aeb8cde3c"
