@@ -86,6 +86,8 @@
       &.active {
         border-color: light-dark(transparent, fill(15%));
         box-shadow: var(--bs-box-shadow-sm);
+
+        @include forced-selected;
       }
 
       &.disabled,

@@ -7,6 +7,8 @@ Three suites that need a real browser. They run in headless Firefox through Webd
 | `npm run test:browser` | `behavior/` and `a11y/`, after building the CSS and the registry |
 | `npm run test:browser -- behavior` | Keyboard and focus behavior: Dialog, Sheet, Drawer, Dropdown Menu, Menubar, Context Menu, Select, Combobox, Tabs, Toast, Tooltip, Hover Card. React components and plain HTML, Bootstrap 6 and 5.3 |
 | `npm run test:browser -- a11y` | axe-core on every `*.example.html` (6 and 5.3) and every HTML block, light and dark, as loaded at 1280px and 375px and with each overlay open |
+| `npm run test:browser -- focus` | Every control in every `*.example.html` (6 and 5.3) shows a focus indicator of 3:1 or more: with a real Tab key in light, dark and forced colors and at 375px, then inside each menu, dialog and panel in forced colors |
+| `npm run test:browser -- forced` | The selected item of each component takes the system's selection colors in forced colors |
 | `npm run test:visual` | Screenshots of this checkout against those of a base build |
 
 Add `-t <text>` to run some tests: `npm run test:browser -- a11y -t 6/select`, `npm run test:visual -- -t blocks/login-03`.
@@ -36,6 +38,12 @@ Rules tagged `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22a` and `wcag22aa
 On each page the test finds everything that opens something (`src/client.js`): menus and submenus, dialogs, drawers, tooltips, popovers, hover cards, context menus, comboboxes, date pickers, collapses, tabs, `<details>`. It opens them one by one, including those inside others, and scans what appeared. Triggers with the same markup are opened once. Then the page is scanned again at 375px, where a table can scroll or text wrap, and whatever couldn't be opened at 1280px is tried there, which covers drawers only phones have. A trigger that opens nothing fails the page, so an overlay can't drop out of the suite unnoticed. So does a script error, at load or later.
 
 `a11y/exceptions.js` holds results axe gets wrong (`violations`: pages, one rule, a selector and the reason) and triggers that rightly open nothing (`unopened`). An entry that a page no longer needs fails that page.
+
+### Focus and forced colors
+
+`a11y/focus.test.js` compares pixels, not styles: two pictures of each control, with and without focus. A control passes when enough of them differ by 3:1, so a ring that something clips (a mask, `overflow: hidden`), fades or covers fails like a missing one. It looks at one control of each kind per page and mode.
+
+Firefox has no command for forced colors, so `page.open(path, { forcedColors: true })` sets the preference behind its "Contrast Control" setting. That needs system access, which `src/firefox.mjs` asks for through `MOZ_REMOTE_ALLOW_SYSTEM_ACCESS`.
 
 ## Visual
 

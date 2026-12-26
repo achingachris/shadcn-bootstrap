@@ -6,6 +6,10 @@
     width: 100%;
     overflow-x: auto;
   }
+  .table-container:focus-visible {
+    outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+    outline-offset: -3px;
+  }
   .table {
     --bs-table-cell-padding-y: 0.5rem;
     --bs-table-cell-padding-x: 0.5rem;

@@ -40,6 +40,8 @@
 // (.collapsible) around its button and action; the item rules below see through both. .sidebar-icon-hidden hides anything (a group, a
 // card) while the sidebar is collapsed to icons, like shadcn's group-data-[collapsible=icon]:hidden.
 
+@use "../mixins" as *;
+
 $desktop: 768px; // Bootstrap's md, which .md:drawer switches at.
 $duration: 0.2s;
 $icon: '.sidebar[data-state="collapsed"][data-collapsible="icon"]';
@@ -82,6 +84,11 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
     display: flex;
     flex-direction: column;
     color: var(--sidebar-foreground);
+
+    // Firefox lets Tab stop on a <dialog> that the desktop layout shows without opening it.
+    &:focus-visible > .sidebar-inner {
+      @include focus-ring(calc(-1 * var(--bs-focus-ring-width)));
+    }
   }
 
   // Sets the drawer's properties, not its --bs-drawer-* tokens, like _drawer.scss (alpha.1
@@ -495,6 +502,8 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
     &[aria-current="page"] {
       color: var(--sidebar-accent-foreground);
       background-color: var(--sidebar-accent);
+
+      @include forced-selected;
     }
 
     &:disabled,

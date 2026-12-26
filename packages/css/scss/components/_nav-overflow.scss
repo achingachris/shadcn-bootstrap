@@ -50,6 +50,11 @@
         background-color: var(--bs-nav-link-hover-bg);
       }
 
+      &.active,
+      &.active:hover {
+        @include forced-selected;
+      }
+
       &:focus:not(:hover, :focus-visible, [aria-expanded="true"]) {
         background-color: transparent;
       }

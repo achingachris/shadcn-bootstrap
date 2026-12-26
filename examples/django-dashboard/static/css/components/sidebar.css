@@ -18,6 +18,10 @@
     flex-direction: column;
     color: var(--sidebar-foreground);
   }
+  .sidebar:focus-visible > .sidebar-inner {
+    outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+    outline-offset: calc(-1 * var(--bs-focus-ring-width));
+  }
   @media (width < 768px) {
     .sidebar[class*=":drawer"] {
       inset-block: 0;
@@ -368,6 +372,16 @@
   .sidebar-menu-sub-button[aria-current=page] {
     color: var(--sidebar-accent-foreground);
     background-color: var(--sidebar-accent);
+  }
+  @media (forced-colors: active) {
+    .sidebar-menu-button.active, .sidebar-menu-button[aria-current=page],
+    .sidebar-menu-sub-button.active,
+    .sidebar-menu-sub-button[aria-current=page] {
+      --bs-focus-ring-color: CanvasText;
+      color: HighlightText;
+      background-color: Highlight;
+      forced-color-adjust: none;
+    }
   }
   .sidebar-menu-button:disabled, .sidebar-menu-button.disabled, .sidebar-menu-button[aria-disabled=true],
   .sidebar-menu-sub-button:disabled,

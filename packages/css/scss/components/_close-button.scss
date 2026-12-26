@@ -38,22 +38,14 @@
     height: var(--sb-close-button-size);
     color: var(--bs-btn-close-color);
     cursor: pointer;
-    background-color: transparent;
     border-radius: var(--bs-radius-5);
-    mask-image: none;
     transition: color 0.15s, background-color 0.15s, opacity 0.15s;
 
     @media (prefers-reduced-motion: reduce) {
       transition: none;
     }
 
-    &::before {
-      width: var(--bs-btn-close-size);
-      height: var(--bs-btn-close-size);
-      content: "";
-      background-color: currentcolor;
-      mask: var(--bs-btn-close-icon) center / contain no-repeat;
-    }
+    @include close-icon;
 
     &:hover {
       color: var(--accent-foreground);
@@ -62,16 +54,6 @@
 
     &:focus-visible {
       @include focus-ring;
-    }
-
-    // Bootstrap paints the button itself in CanvasText here; paint only the icon.
-    @media (forced-colors: active) {
-      background-color: transparent;
-
-      &::before {
-        forced-color-adjust: none;
-        background-color: ButtonText;
-      }
     }
   }
 

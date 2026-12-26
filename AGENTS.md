@@ -30,10 +30,10 @@ npm install
 | --- | --- |
 | `npm run build` | Builds `dist/css`, validates and builds `dist/registry`, copies the CLI to `dist/bin`, regenerates `agents/IMPLEMENTATION_PLAN.md` |
 | `npm run build:css -- --v5` | Rebuilds only `dist/css/v5` (the Bootstrap 5.3 bundle and bridge) |
-| `npm run lint` | Stylelint over `packages/css/**/*.scss` |
+| `npm run lint` | Stylelint over `packages/css/**/*.scss`, and the rule for logical properties (`stylelint-logical.json`) over the blocks' CSS modules |
 | `npm test` | Builds the CSS, registry and CLI, then runs the Vitest suites that need no browser: the CLI (`packages/cli/test/`), the CSS (`packages/css/test/`: contrast in the built CSS of both bundles) and the helper scripts copied into HTML blocks (`packages/ui-tests/test/`) |
 | `npm run size` | Checks the gzipped CSS in `dist/` against its budget (`scripts/check-size.mjs`): 35 KB for the Bootstrap 6 bundle, 42 KB for 5.3, 4 KB for Bootstrap 6's tokens and bridge |
-| `npm run test:browser` | Keyboard and focus behavior (`-- behavior`) and axe on every example and HTML block (`-- a11y`), in headless Firefox, about 4 minutes. Add `-t 6/select` for one page. Needs Firefox and geckodriver on the `PATH`, or `FIREFOX_BIN` and `GECKODRIVER_PATH` |
+| `npm run test:browser` | Keyboard and focus behavior (`-- behavior`) and axe on every example and HTML block, plus focus indicators and forced colors on every example (`-- a11y`), in headless Firefox, about 6 minutes. Add `-t 6/select` for one page. Needs Firefox and geckodriver on the `PATH`, or `FIREFOX_BIN` and `GECKODRIVER_PATH` |
 | `npm run test:install` | Installs the packed tarball in fresh Next.js, Vite, plain HTML and Django projects, on Bootstrap 6 and 5.3, and builds or checks them. `-- --framework next --bootstrap 5` runs one project. Django needs Python 3 and PyPI |
 | `npm run example:sync` | Copies the CLI's files into `examples/django-dashboard` again from `dist/`: run `npm run build` first. `npm test` fails while they are behind |
 | `npm run test:visual` | Compares screenshots of this checkout with a build of `origin/dev` (`-- --base <ref>` for another), in Firefox. No baselines are stored; the diffs are in `packages/ui-tests/.visual/report/index.html`. Run it after a Bootstrap bump |

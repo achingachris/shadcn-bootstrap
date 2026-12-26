@@ -146,6 +146,11 @@
         background-color: var(--bs-nav-link-hover-bg);
       }
 
+      &.active,
+      &.active:hover {
+        @include forced-selected;
+      }
+
       // Bootstrap highlights :focus; shadcn's ghost buttons only show focus from the keyboard.
       &:focus:not(:hover, :focus-visible) {
         background-color: transparent;
@@ -211,20 +216,7 @@
 
     // Close X, top end (as in Sheet).
     > .btn-close {
-      --bs-btn-close-size: 1rem;
-      --bs-btn-close-icon: #{$close-icon};
-      --bs-btn-close-opacity: 0.7;
-      --bs-btn-close-hover-opacity: 1;
-      --bs-btn-close-focus-opacity: 1;
-
-      position: absolute;
-      inset-block-start: 1rem;
-      inset-inline-end: 1rem;
-      border-radius: 0.125rem;
-
-      &:focus-visible {
-        @include focus-ring(2px);
-      }
+      @include corner-close;
     }
   }
 
@@ -232,6 +224,11 @@
   // the drawer header.
   .navbar-content:not([open]) > .btn-close {
     display: none;
+  }
+
+  // Firefox lets Tab stop on a <dialog> that is shown inline without being open.
+  .navbar-content:not([open]):focus-visible {
+    @include focus-ring;
   }
 
   @media (prefers-reduced-motion: reduce) {

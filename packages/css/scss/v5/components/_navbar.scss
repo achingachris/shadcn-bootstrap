@@ -194,6 +194,8 @@ $open-panel: ".navbar .offcanvas:is(.showing, .show, .hiding)";
 
     &.active:hover {
       background-color: var(--sb-navbar-hover-bg);
+
+      @include forced-selected;
     }
 
     svg {

@@ -61,7 +61,9 @@ export async function launch() {
   const { firefox, geckodriver } = executables();
   const [port, marionette, websocket] = [await freePort(), await freePort(), await freePort()];
   const args = ["--port", `${port}`, "--marionette-port", `${marionette}`, "--websocket-port", `${websocket}`];
-  const driver = spawn(geckodriver, args, { stdio: ["ignore", "ignore", "pipe"] });
+  // Forced colors have no WebDriver command in Firefox, only a preference that needs system access.
+  const env = { ...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: "1" };
+  const driver = spawn(geckodriver, args, { env, stdio: ["ignore", "ignore", "pipe"] });
   let log = "";
   driver.stderr.on("data", (chunk) => (log = (log + chunk).slice(-4000)));
   const kill = () => driver.kill();

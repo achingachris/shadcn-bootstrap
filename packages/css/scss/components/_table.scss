@@ -12,11 +12,18 @@
 // only scrolls below a breakpoint (and drives .table-stacked). shadcn's Table always
 // renders a relative wrapper that scrolls at every width, so .table-container mirrors
 // that. Wrap the Table in .table-responsive if you want .table-stacked.
+@use "../mixins" as *;
+
 @layer custom {
   .table-container {
     position: relative;
     width: 100%;
     overflow-x: auto;
+
+    // It scrolls sideways when the table is wider, and takes focus then. Inside, so nothing clips the ring.
+    &:focus-visible {
+      @include focus-ring(-3px);
+    }
   }
 
   .table {

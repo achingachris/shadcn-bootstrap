@@ -46,6 +46,25 @@
     inset-block-start: 1rem;
     inset-inline-end: 1rem;
     border-radius: 0.125rem;
+    background-color: transparent;
+    mask-image: none;
+  }
+  .dialog > .btn-close::before {
+    display: block;
+    width: var(--bs-btn-close-size);
+    height: var(--bs-btn-close-size);
+    content: "";
+    background-color: currentcolor;
+    mask: var(--bs-btn-close-icon) center/contain no-repeat;
+  }
+  @media (forced-colors: active) {
+    .dialog > .btn-close {
+      background-color: transparent;
+    }
+    .dialog > .btn-close::before {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
   }
   .dialog > .btn-close:focus-visible {
     outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);

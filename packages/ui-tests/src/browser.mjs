@@ -40,10 +40,24 @@ async function connect({ port, sessionId, capabilities }) {
   const context = await browser.getWindowHandle();
   let viewport = "";
   let pointerUsed = false;
+  let forced = false;
+
+  /** Forced colors mode (Windows contrast themes), as Firefox's "Contrast Control" setting turns it on. */
+  const setForcedColors = async (on) => {
+    await browser.setMozContext("chrome");
+    try {
+      // 2: always the browser's own colors. 0: only when the system has a contrast theme.
+      await browser.execute((use) => Services.prefs.setIntPref("browser.display.document_color_use", use), on ? 2 : 0);
+    } finally {
+      await browser.setMozContext("content");
+    }
+    forced = on;
+  };
 
   const page = {
     browser,
-    async open(path, { width = 1280, height = 900 } = {}) {
+    async open(path, { width = 1280, height = 900, forcedColors = false } = {}) {
+      if (forced !== forcedColors) await setForcedColors(forcedColors);
       if (viewport !== `${width}x${height}`) {
         // On an empty page: a component's resize handlers would otherwise run on the page being left.
         await browser.url(`${inject("server")}/blank`);
@@ -109,6 +123,18 @@ async function connect({ port, sessionId, capabilities }) {
       pointerUsed = true;
       const actions = points.flatMap(({ x, y }) => [{ type: "pointerMove", duration: 0, x: Math.round(x), y: Math.round(y) }, { type: "pause", duration: 20 }]);
       await browser.performActions([{ type: "pointer", id: "mouse", parameters: { pointerType: "mouse" }, actions }]);
+    },
+    /**
+     * A PNG of part of the viewport, in a few milliseconds: a screenshot of an empty box laid over it.
+     * Not BiDi's clipped one, because Firefox closes a session's connection after about 4000 commands.
+     */
+    async clip(rect) {
+      const box = await browser.execute(({ x, y, width, height }) => {
+        window.clipBox ??= document.documentElement.appendChild(document.createElement("div"));
+        window.clipBox.style.cssText = `position: fixed; inset: ${y}px auto auto ${x}px; width: ${width}px; height: ${height}px; pointer-events: none`;
+        return window.clipBox;
+      }, rect);
+      return Buffer.from(await browser.takeElementScreenshot(Object.values(box)[0]), "base64");
     },
     screenshot: async ({ full = true } = {}) => Buffer.from(await (full ? browser.fullPageScreenshot() : browser.takeScreenshot()), "base64"),
   };

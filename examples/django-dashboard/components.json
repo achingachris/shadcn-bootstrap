@@ -26,14 +26,14 @@
     "dialog": {
       "version": "0.0.9",
       "files": {
-        "static/css/components/dialog.css": "29861aad44fe92fe2ddb1283242f29e5de16f79ebae152b80067205cd0f63b12",
+        "static/css/components/dialog.css": "96a0c3f580955953583fffb037dcea47036831570259a6d3008d72d9ed75372b",
         "templates/ui/dialog.html": "7ccb8f20b1c40edf5c4c6770f1e6941f0e5ed73b3ce7257ef397eafcc6c90b47"
       }
     },
     "table": {
       "version": "0.0.9",
       "files": {
-        "static/css/components/table.css": "d5c9dbf00b24f0c0ed2d65984e3bfda73dabcd1ba03251f0acae5a8fb1bc79d8",
+        "static/css/components/table.css": "10a0d6f615b8907a112d2ec17ecec1153ebc4d66d24701a3cf688235cbed656d",
         "templates/ui/table.html": "3715a7b8a03e02e6bcae37b0c6192bc4095ad9783cc2d38605b339baffb7fb9c"
       }
     },
@@ -118,7 +118,7 @@
     "pagination": {
       "version": "0.0.9",
       "files": {
-        "static/css/components/pagination.css": "c91763c6243741083dc26581fae0e9c1dbebf7b168ecb68f24c8e6c6ecad2141"
+        "static/css/components/pagination.css": "9d27f545ca7e6a04ae5df5283a61c3c09769de0192ead312e74263175ab3ac82"
       }
     },
     "separator": {
@@ -138,7 +138,7 @@
     "sidebar": {
       "version": "0.0.9",
       "files": {
-        "static/css/components/sidebar.css": "e52ce0efd503a82413e78d4ee2870f92451cae23cd4496850c24900c4d963de2"
+        "static/css/components/sidebar.css": "6e882b636d327efb70aa12d0c894607d0541188d07df2ef6ffe0984e20c40fcf"
       }
     },
     "toast": {
