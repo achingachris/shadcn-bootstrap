@@ -102,7 +102,7 @@ The others are built on JavaScript only Bootstrap 6 has. UI Blocks, the ready-ma
 - **RTL needs Bootstrap's RTL file for its own utilities.** Our components mirror with either stylesheet. Bootstrap 5's directional utilities (`.ms-3`, `.float-end`, `.text-start`) only do with `bootstrap.rtl.css`. If your page already links that file, `init` keeps it. See [RTL](/docs/v5/customize/rtl/).
 - **Slider in plain HTML, right to left.** The filled part of a `.form-range` track doesn't show in Chrome and Edge until you set it: `style="--sb-slider-fill: 0.5"`. The components always set it.
 - **Drawer** has no swipe to dismiss, which Bootstrap 5's offcanvas doesn't offer.
-- **Submenus and `data-bs-placement` on a dropdown** come from the Dropdown Menu component. In plain HTML, Bootstrap 5 opens one level and places it with `.dropup`, `.dropend` and `.dropstart`.
+- **Submenus and `data-bs-placement` on a dropdown** come from the Dropdown Menu component. In plain HTML, submenus and their arrow keys need the script on [its page](/docs/v5/components/dropdown-menu/#notes), and Bootstrap 5 places a menu with `.dropup`, `.dropend` and `.dropstart`.
 
 ## Move to Bootstrap 6
 

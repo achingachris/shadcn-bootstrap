@@ -14,7 +14,7 @@ shadcn/ui builds on Radix, which handles focus, keyboard and ARIA in JavaScript.
 | Component | What you get |
 | --- | --- |
 | Dialog, Alert Dialog, Sheet, Drawer | Bootstrap's Modal and Offcanvas: Tab stays inside, Escape closes, focus returns to the trigger, `role="dialog"` and `aria-modal` while open |
-| Dropdown Menu, Menubar | Arrow keys, Escape closes. The components add Home, End and submenus that open with the arrow key. There is no type-to-jump (typeahead) |
+| Dropdown Menu, Menubar | Arrow keys, Home and End, submenus that open and close with the arrow keys, Escape closes (plain HTML needs the script on [the Dropdown Menu page](/docs/v5/components/dropdown-menu/#notes) for Home, End and submenus). There is no type-to-jump (typeahead) |
 | Context Menu | The same keys as Dropdown Menu. Shift+F10 or the Menu key opens it on its first item, and focus returns to the trigger when it closes (plain HTML needs the script on [its page](/docs/v5/components/context-menu/#notes)) |
 | Navigation Menu | Tab moves through the triggers and links, Enter or Space opens a trigger, Escape closes the panel. The arrow keys do not move between links: they aren't `.dropdown-item`s, which Bootstrap's keyboard handling works on |
 | Native Select | The browser's own `<select>`: keyboard, typeahead and the phone's picker |
@@ -34,7 +34,7 @@ Each component page's examples show the attributes it needs. Keep them when you 
 In plain HTML, three things the components do are yours:
 
 - **Focus in dialogs.** Bootstrap focuses the dialog itself when it opens. To start on a field, focus it in a `shown.bs.modal` (or `shown.bs.offcanvas`) listener.
-- **Submenus**, and Home and End in menus.
+- **Submenus**, and Home and End in menus: add the script on [the Dropdown Menu page](/docs/v5/components/dropdown-menu/#notes).
 - **Starting tooltips**, as in the [HTML guide](/docs/v5/frameworks/html/#interactive-components). One that isn't started shows nothing.
 
 ## Focus

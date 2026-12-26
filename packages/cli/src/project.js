@@ -46,6 +46,37 @@ export function dependencies(cwd) {
   return { ...pkg.dependencies, ...pkg.devDependencies, ...pkg.peerDependencies };
 }
 
+/** The major version of an npm package a project uses, from package.json or the installed copy. Null when neither says. */
+function packageMajor(cwd, name) {
+  const declared = dependencies(cwd)[name] ?? "";
+  const version = /\d/.test(declared) ? declared : readJson(join(cwd, "node_modules", name, "package.json"))?.version;
+  return Number(version?.match(/\d+/)?.[0]) || null;
+}
+
+/**
+ * The setting that makes a project's production build keep light-dark(), when the build rewrites it
+ * and the project doesn't set it yet. Vite 8 and Next.js 16 (Turbopack) minify CSS with Lightning
+ * CSS, which by default turns light-dark() into a pair of variables read once, on the root: an
+ * element with its own data-bs-theme then keeps the page's colors. Earlier versions leave it alone.
+ */
+export function lightDarkSetting(cwd, framework) {
+  if (framework === "react") {
+    const config = ["ts", "js", "mts", "mjs", "cts", "cjs"].map((ext) => `vite.config.${ext}`).find((f) => has(cwd, f));
+    if (!dependencies(cwd).vite || (packageMajor(cwd, "vite") ?? 8) < 8) return null;
+    if (config && /\bcss(?:Target|Minify)\b/.test(readText(join(cwd, config)))) return null;
+    return { file: config ?? "vite.config.ts", tool: "Vite", setting: `build: { cssTarget: ["chrome123", "firefox120", "safari17.5"] }` };
+  }
+  if (framework === "next") {
+    const pkg = packageJson(cwd) ?? {};
+    const build = pkg.scripts?.build ?? "";
+    const turbopack = /--turbo/.test(build) || ((packageMajor(cwd, "next") ?? 16) >= 16 && !/--webpack\b/.test(build));
+    if (!turbopack) return null;
+    if (pkg.browserslist || has(cwd, ".browserslistrc", "browserslist")) return null;
+    return { file: "package.json", tool: "Next.js", setting: `"browserslist": ["chrome 123", "firefox 120", "safari 17.5"]` };
+  }
+  return null;
+}
+
 /** The Bootstrap major version a project was set up for (components.json's `bootstrap`). */
 export const bootstrapMajor = (config) => (/^\D*5\b/.test(config?.bootstrap ?? "") ? 5 : 6);
 

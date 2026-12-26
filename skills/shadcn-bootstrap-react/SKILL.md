@@ -231,6 +231,8 @@ To restore the saved mode without a flash, add this to `index.html`'s `<head>`, 
 <script>try{const m=localStorage.getItem("color-mode");if(m)document.documentElement.setAttribute("data-bs-theme",m)}catch(e){}</script>
 ```
 
+To set a mode on part of a page (`<section data-bs-theme="dark">`), add `build: { cssTarget: ["chrome123", "firefox120", "safari17.5"] }` to `vite.config.ts`. Without it Vite 8's production build rewrites `light-dark()` and the section keeps the page's colors. A mode on `<html>` needs nothing.
+
 ---
 
 ## Step 7: Verify
