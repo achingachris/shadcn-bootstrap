@@ -1,6 +1,6 @@
 # Browser tests
 
-Three suites that need a real browser. They run in headless Firefox through WebdriverIO, one test per Firefox at a time and several Firefoxes at once. No other browser is used or downloaded. `npm test` at the root doesn't run them.
+Three suites that need a real browser. They run in headless Firefox through WebdriverIO, one test per Firefox at a time and several Firefoxes at once. No other browser is used or downloaded. `npm test` at the root doesn't run them; the one test here it does run, `test/`, needs no browser and checks that HTML blocks carry the docs' current helper scripts.
 
 | Command | What it checks |
 | --- | --- |
@@ -33,9 +33,9 @@ Keys and pointer moves are real browser input, except for the context menu key: 
 
 Rules tagged `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22a` and `wcag22aa`, plus `target-size`, which axe leaves off by default. Any violation fails.
 
-On each page the test finds everything that opens something (`src/client.js`): menus and submenus, dialogs, drawers, tooltips, popovers, hover cards, context menus, comboboxes, date pickers, collapses, tabs, `<details>`. It opens them one by one, including those inside others, and scans what appeared. Triggers with the same markup are opened once. Whatever can't be opened at 1280px is tried again at 375px, which covers drawers only phones have. A trigger that opens nothing fails the page, so an overlay can't drop out of the suite unnoticed.
+On each page the test finds everything that opens something (`src/client.js`): menus and submenus, dialogs, drawers, tooltips, popovers, hover cards, context menus, comboboxes, date pickers, collapses, tabs, `<details>`. It opens them one by one, including those inside others, and scans what appeared. Triggers with the same markup are opened once. Whatever can't be opened at 1280px is tried again at 375px, which covers drawers only phones have. A trigger that opens nothing fails the page, so an overlay can't drop out of the suite unnoticed. So does a script error, at load or later.
 
-`a11y/exceptions.js` holds results axe gets wrong. Each entry names its pages, one rule, a selector and the reason. An entry that a page no longer needs fails that page.
+`a11y/exceptions.js` holds results axe gets wrong (`violations`: pages, one rule, a selector and the reason) and triggers that rightly open nothing (`unopened`). An entry that a page no longer needs fails that page.
 
 ## Visual
 
