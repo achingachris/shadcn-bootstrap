@@ -71,12 +71,10 @@ export async function startServer(roots = { head: ROOT }) {
         ? `<script src="${origin}/npm/bootstrap@5/dist/js/bootstrap.bundle.min.js"></script>
 <script>for (const name of ["Tooltip", "Popover"]) document.querySelectorAll('[data-bs-toggle="' + name.toLowerCase() + '"]').forEach((el) => new bootstrap[name](el));</script>`
         : `<script type="module" src="${origin}/npm/bootstrap@6/dist/js/bootstrap.bundle.min.js"></script>`;
-    // After the markup: with them in <head>, Firefox matches the :has() rules again for each piece it
-    // parses, which takes 10 to 20 times as long on the chart galleries (dozens of charts on one page).
     const styles = `<link rel="stylesheet" href="${origin}/npm/bootstrap@${major}/dist/css/${css}">
 <link rel="stylesheet" href="${origin}/npm/shadcn-bootstrap/dist/css/${major === 5 ? "v5/" : ""}shadcn-bootstrap.min.css">`;
-    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name}</title></head>
-<body><main class="p-4">${localize(html, origin)}</main>${styles}${script}${helpers[major]}</body></html>`;
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name}</title>${styles}</head>
+<body><main class="p-4">${localize(html, origin)}</main>${script}${helpers[major]}</body></html>`;
   };
 
   /** The page as the query asks for it. */
