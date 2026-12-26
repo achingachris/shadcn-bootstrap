@@ -70,6 +70,8 @@
   }
 
   .range {
+    /* The images don\'t mirror in right-to-left text, so the slider over them doesn\'t either. */
+    direction: ltr;
     position: absolute;
     inset: 0;
     width: 100%;

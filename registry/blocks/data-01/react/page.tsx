@@ -87,11 +87,11 @@ export default function Page() {
           </h1>
         </div>
         <div className="d-flex flex-wrap align-items-center gap-2">
-          <Button type="button" size="sm" variant={showOwner ? "secondary" : "outline"} onClick={() => setShowOwner((v) => !v)}>
+          <Button type="button" size="sm" variant={showOwner ? "secondary" : "outline"} aria-pressed={showOwner} onClick={() => setShowOwner((v) => !v)}>
             <Columns3 size={14} aria-hidden="true" />
             Owner
           </Button>
-          <Button type="button" size="sm" variant={showRegion ? "secondary" : "outline"} onClick={() => setShowRegion((v) => !v)}>
+          <Button type="button" size="sm" variant={showRegion ? "secondary" : "outline"} aria-pressed={showRegion} onClick={() => setShowRegion((v) => !v)}>
             <Columns3 size={14} aria-hidden="true" />
             Region
           </Button>
@@ -156,19 +156,19 @@ export default function Page() {
               </TableHead>
               <TableHead>ID</TableHead>
               <TableHead>
-                <button type="button" onClick={() => toggleSort("name")} className="btn btn-sm btn-text p-0 d-inline-flex align-items-center gap-1 fw-medium">
+                <Button type="button" onClick={() => toggleSort("name")} variant="ghost" size="sm" className="p-0 d-inline-flex align-items-center gap-1 fw-medium">
                   Account
                   <ArrowUpDown size={13} aria-hidden="true" />
-                </button>
+                </Button>
               </TableHead>
               {showOwner ? <TableHead>Owner</TableHead> : null}
               {showRegion ? <TableHead>Region</TableHead> : null}
               <TableHead>Status</TableHead>
               <TableHead className="text-end">
-                <button type="button" onClick={() => toggleSort("mrr")} className="btn btn-sm btn-text p-0 d-inline-flex align-items-center gap-1 fw-medium">
+                <Button type="button" onClick={() => toggleSort("mrr")} variant="ghost" size="sm" className="p-0 d-inline-flex align-items-center gap-1 fw-medium">
                   MRR
                   <ArrowUpDown size={13} aria-hidden="true" />
-                </button>
+                </Button>
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -191,7 +191,7 @@ export default function Page() {
                 <TableCell>
                   <Badge variant={row.status === "Active" ? "secondary" : row.status === "Review" ? "default" : "outline"}>{row.status}</Badge>
                 </TableCell>
-                <TableCell className="text-end font-monospace">${row.mrr.toLocaleString()}</TableCell>
+                <TableCell className="text-end font-monospace">${row.mrr.toLocaleString("en-US")}</TableCell>
               </TableRow>
             ))}
           </TableBody>

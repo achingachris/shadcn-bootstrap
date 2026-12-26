@@ -28,6 +28,7 @@ export default function Page() {
             type="button"
             size="sm"
             variant={outcome === "success" ? "secondary" : "outline"}
+            aria-pressed={outcome === "success"}
             onClick={() => setOutcome("success")}
           >
             Success
@@ -36,6 +37,7 @@ export default function Page() {
             type="button"
             size="sm"
             variant={outcome === "failure" ? "secondary" : "outline"}
+            aria-pressed={outcome === "failure"}
             onClick={() => setOutcome("failure")}
           >
             Failure
@@ -57,7 +59,7 @@ export default function Page() {
               Ref TX-9910-44
             </p>
             <div className="d-flex flex-wrap justify-content-center gap-2 pt-2">
-              <Button type="button" asChild>
+              <Button asChild>
                 <a href="#">Back to invoices</a>
               </Button>
               <Button type="button" variant="outline">

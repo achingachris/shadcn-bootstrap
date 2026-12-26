@@ -166,8 +166,9 @@ export default function Page() {
         <footer className="border-top pt-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
           {confirmed ? (
             <p role="status" className="mb-0 fw-medium">
-              Selected {activePlan.name} (${activePrice} {yearly ? "yearly" : "monthly"}). No card charged during the
-              14-day trial.
+              {activePlan.monthly === 0
+                ? `Selected ${activePlan.name}. It stays free.`
+                : `Selected ${activePlan.name} ($${activePrice} ${yearly ? "yearly" : "monthly"}). No card charged during the 14-day trial.`}
             </p>
           ) : (
             <p className="fg-3 small mb-0">

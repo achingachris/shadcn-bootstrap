@@ -29,8 +29,7 @@
 
   .mapCard {
     position: absolute;
-    left: 1rem;
-    right: 1rem;
+    inset-inline: 1rem;
     bottom: 1rem;
     padding: 0.875rem 1rem;
     border-radius: var(--radius);

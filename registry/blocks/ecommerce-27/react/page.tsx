@@ -94,7 +94,7 @@ export default function Page() {
 
         <div>
           <p className="h6 mb-2">Resolution</p>
-          <RadioGroup value={method} onValueChange={setMethod} className="d-flex flex-column gap-2">
+          <RadioGroup value={method} onValueChange={setMethod} aria-label="Resolution" className="d-flex flex-column gap-2">
             <div className="radio-group-item">
               <RadioGroupItem value="refund" id="method-refund" />
               <Label htmlFor="method-refund">Refund to original payment</Label>

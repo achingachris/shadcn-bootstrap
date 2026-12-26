@@ -83,6 +83,7 @@ export default function Page() {
           ref={inputRef}
           type="file"
           className="d-none"
+          accept="image/png,image/jpeg,application/pdf"
           multiple
           onChange={(e) => {
             addFiles(e.target.files);

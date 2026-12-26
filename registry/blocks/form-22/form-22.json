@@ -3,7 +3,7 @@
   "name": "form-22",
   "type": "registry:block",
   "title": "Color Picker",
-  "description": "Swatches and hex input with a contrast check against the page.",
+  "description": "Swatches and hex input with a contrast check for white and black text.",
   "categories": ["forms"],
   "registryDependencies": ["button", "field", "input"],
   "dependencies": [],

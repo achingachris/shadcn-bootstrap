@@ -10,7 +10,8 @@
   "registryDependencies": [
     "button",
     "card",
-    "grid"
+    "grid",
+    "input"
   ],
   "dependencies": [],
   "meta": {

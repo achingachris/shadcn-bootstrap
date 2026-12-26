@@ -57,7 +57,7 @@ export default function Page() {
           </div>
           <Separator />
           <Tabs defaultValue="all" className="px-2 pb-2 pt-2">
-            <TabsList className="w-100">
+            <TabsList aria-label="Notifications" className="w-100">
               <TabsTrigger value="all">All</TabsTrigger>
               <TabsTrigger value="mentions">Mentions</TabsTrigger>
             </TabsList>

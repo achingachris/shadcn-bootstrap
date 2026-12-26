@@ -19,6 +19,10 @@
     color: var(--foreground);
   }
 
+  [dir="rtl"] .bubble {
+    translate: 50% 50%;
+  }
+
   .bubble:nth-child(2) {
     background: color-mix(in oklab, var(--chart-2) 55%, transparent);
     border-color: var(--chart-2);

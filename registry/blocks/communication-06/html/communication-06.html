@@ -37,7 +37,7 @@
         </div>
         <div class="form-field" role="group">
           <label class="form-label" for="email-body">Message</label>
-          <div class="btn-group mb-2" role="group">
+          <div class="btn-group mb-2" role="group" aria-label="Formatting">
             <button type="button" class="btn btn-outline btn-icon btn-sm" aria-label="Bold"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/></svg></button>
             <button type="button" class="btn btn-outline btn-icon btn-sm" aria-label="Italic"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/></svg></button>
             <button type="button" class="btn btn-outline btn-icon btn-sm" aria-label="Underline"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" x2="20" y1="20" y2="20"/></svg></button>
@@ -49,8 +49,8 @@
 </textarea>
         </div>
       </div>
-      <div class="d-flex flex-wrap gap-2" role="group" aria-label="Attachments">
-        <div class="border px-2 py-1 d-flex align-items-center gap-2" style="border-radius: var(--radius)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.379a6 6 0 1 0 8.485 8.485l8.379-8.379"/></svg> <span class="small mb-0">friday-note.md</span></div>
+      <div class="d-flex flex-wrap gap-2 attachment-group" role="group" aria-label="Attachments">
+        <div class="border px-2 py-1 d-flex align-items-center gap-2 attachment attachment-sm" style="border-radius: var(--radius)"><div class="attachment-media"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.379a6 6 0 1 0 8.485 8.485l8.379-8.379"/></svg></div><div class="attachment-content"><div class="attachment-title small mb-0">friday-note.md</div></div></div>
         <button type="button" class="btn btn-outline btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.379a6 6 0 1 0 8.485 8.485l8.379-8.379"/></svg> Attach</button>
       </div>
       <div class="d-flex flex-wrap gap-2">

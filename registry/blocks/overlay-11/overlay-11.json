@@ -5,7 +5,7 @@
   "title": "Context menu file row",
   "description": "Context menu on a file row inside a simple file list.",
   "categories": ["overlays"],
-  "registryDependencies": ["context-menu", "dropdown-menu"],
+  "registryDependencies": ["context-menu"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "560px" },
   "files": [

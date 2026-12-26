@@ -6,7 +6,7 @@ import { Chip, ChipRemove } from "@/components/ui/chip";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
-const suggestions = ["forms", "accessibility", "bootstrap", "charts", "blocks", "theming", "react", "vue"];
+const suggestions = ["forms", "accessibility", "bootstrap", "charts", "blocks", "theming", "react", "tokens"];
 
 export default function Page() {
   const [tags, setTags] = useState(["forms", "accessibility"]);

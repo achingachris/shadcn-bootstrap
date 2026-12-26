@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Col, Row } from "@/components/ui/grid";
+import { Input } from "@/components/ui/input";
 
 import styles from "./page.module.css";
 
@@ -56,9 +57,9 @@ export default function Page() {
           <label className="visually-hidden" htmlFor="tour-search">
             Search
           </label>
-          <input
+          <Input
             id="tour-search"
-            className={`form-control ${running && step.id === "search" ? styles.spotlight : ""}`}
+            className={running && step.id === "search" ? styles.spotlight : undefined}
             placeholder="Search projects, people, settings"
             readOnly
           />
@@ -124,7 +125,7 @@ export default function Page() {
         ) : null}
 
         {running && step.id === "actions" ? (
-          <Card className={styles.coach} style={{ right: 0 }}>
+          <Card className={styles.coach} style={{ insetInlineEnd: 0 }}>
             <CardHeader>
               <CardTitle>
                 Step {active + 1} of {steps.length}

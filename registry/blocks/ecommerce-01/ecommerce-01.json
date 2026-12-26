@@ -10,6 +10,7 @@
   "registryDependencies": [
     "badge",
     "button",
+    "field",
     "grid",
     "image",
     "native-select"

@@ -5,7 +5,7 @@
   "title": "Markdown Editor",
   "description": "Markdown source with a live split preview.",
   "categories": ["forms"],
-  "registryDependencies": ["grid", "textarea"],
+  "registryDependencies": ["grid", "label", "textarea"],
   "dependencies": [],
   "meta": { "iframeHeight": "720px" },
   "files": [

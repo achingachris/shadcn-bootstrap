@@ -40,9 +40,9 @@ export default function Page() {
       <h1 className="visually-hidden">Workspace files</h1>
       <header className="d-flex flex-wrap align-items-center justify-content-between gap-3 border-bottom pb-3">
         <nav aria-label="Breadcrumb" className="d-flex align-items-center gap-2 small">
-          <button type="button" onClick={() => setCwd("root")} className="btn btn-sm btn-text p-0 fw-medium">
+          <Button type="button" onClick={() => setCwd("root")} variant="ghost" size="sm" className="p-0 fw-medium">
             Workspace files
-          </button>
+          </Button>
           {cwd !== "root" ? (
             <>
               <span className="fg-3">/</span>
@@ -52,10 +52,10 @@ export default function Page() {
         </nav>
 
         <div className="d-inline-flex border p-1 gap-1" style={{ borderRadius: "var(--radius)" }}>
-          <Button type="button" size="icon-sm" variant={view === "list" ? "secondary" : "ghost"} onClick={() => setView("list")} aria-label="List view">
+          <Button type="button" size="icon-sm" variant={view === "list" ? "secondary" : "ghost"} aria-pressed={view === "list"} onClick={() => setView("list")} aria-label="List view">
             <List size={14} aria-hidden="true" />
           </Button>
-          <Button type="button" size="icon-sm" variant={view === "grid" ? "secondary" : "ghost"} onClick={() => setView("grid")} aria-label="Grid view">
+          <Button type="button" size="icon-sm" variant={view === "grid" ? "secondary" : "ghost"} aria-pressed={view === "grid"} onClick={() => setView("grid")} aria-label="Grid view">
             <LayoutGrid size={14} aria-hidden="true" />
           </Button>
         </div>
@@ -69,6 +69,7 @@ export default function Page() {
                 <li key={entry.id} className={idx > 0 ? "border-top" : ""}>
                   <button
                     type="button"
+                    aria-current={selected?.id === entry.id ? "true" : undefined}
                     onClick={() => (entry.kind === "folder" ? setCwd(entry.name) : setSelectedId(entry.id))}
                     className={`w-100 text-start border-0 px-3 py-3 d-flex align-items-center justify-content-between gap-3 small ${
                       selected?.id === entry.id ? "bg-1" : "bg-transparent"
@@ -90,6 +91,7 @@ export default function Page() {
                 <Col key={entry.id} span={6} sm={4}>
                   <button
                     type="button"
+                    aria-current={selected?.id === entry.id ? "true" : undefined}
                     onClick={() => (entry.kind === "folder" ? setCwd(entry.name) : setSelectedId(entry.id))}
                     className={`w-100 text-start border p-3 d-flex flex-column gap-3 ${selected?.id === entry.id ? "bg-1" : "bg-body"}`}
                     style={{ borderRadius: "var(--radius)", cursor: "pointer" }}

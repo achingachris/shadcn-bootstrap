@@ -19,9 +19,11 @@ export default function Page() {
           <h2 className="h2 mb-0">How to open a section</h2>
           <p className="fg-3 mb-0">An eyebrow, a title, a sentence, and a link that leads to the rest. Use it between parts of a long page.</p>
         </div>
-        <Button variant="ghost" className="gap-2">
-          See all notes
-          <ArrowRight />
+        <Button variant="ghost" className="gap-2" asChild>
+          <a href="#">
+            See all notes
+            <ArrowRight />
+          </a>
         </Button>
       </header>
       <Row gutter={4}>

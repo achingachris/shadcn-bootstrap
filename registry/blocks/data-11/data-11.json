@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "badge",
+    "button",
     "input",
     "input-group",
     "native-select"

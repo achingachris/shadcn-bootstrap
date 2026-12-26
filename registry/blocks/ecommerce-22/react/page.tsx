@@ -5,7 +5,6 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const methods = [
@@ -47,9 +46,9 @@ export default function Page() {
               <RadioGroupItem value={item.id} id={`pay-${item.id}`} />
             </div>
             <div>
-              <Label htmlFor={`pay-${item.id}`} className="fw-medium">
+              <span className="form-label fw-medium">
                 {item.title}
-              </Label>
+              </span>
               <p className="fg-3 small mb-0">{item.detail}</p>
             </div>
           </label>

@@ -88,12 +88,12 @@ export default function Page() {
                           <TraceIcon>
                             <Terminal size={14} />
                           </TraceIcon>
-                          <TraceTitle>Ran `pnpm build --filter docs`</TraceTitle>
+                          <TraceTitle>Ran <code>pnpm build --filter docs</code></TraceTitle>
                           <TraceDescription>14s</TraceDescription>
                         </TraceLine>
                       </TraceCollapsibleTrigger>
                       <TraceCollapsibleContent>
-                        <pre className="mb-0 font-monospace small p-2 bg-1 border" style={{ borderRadius: "var(--radius)" }}>
+                        <pre dir="ltr" className="mb-0 font-monospace small p-2 bg-1 border" style={{ borderRadius: "var(--radius)" }}>
 {`$ pnpm build --filter docs
 error: cache key mismatch for docs:dist
 hint: clear .turbo and retry`}
@@ -137,7 +137,7 @@ hint: clear .turbo and retry`}
 
               <Bubble variant="secondary">
                 <BubbleContent>
-                  The cache key for `docs:dist` changed after the theme token rename, but the remote cache still served the previous key. Clear `.turbo` or bump the cache namespace, then redeploy.
+                  The cache key for <code>docs:dist</code> changed after the theme token rename, but the remote cache still served the previous key. Clear <code>.turbo</code> or bump the cache namespace, then redeploy.
                 </BubbleContent>
               </Bubble>
             </MessageContent>

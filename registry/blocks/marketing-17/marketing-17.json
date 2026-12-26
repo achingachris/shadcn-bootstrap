@@ -7,7 +7,7 @@
   "categories": [
     "marketing"
   ],
-  "registryDependencies": [],
+  "registryDependencies": ["table"],
   "dependencies": [
     "lucide-react"
   ],

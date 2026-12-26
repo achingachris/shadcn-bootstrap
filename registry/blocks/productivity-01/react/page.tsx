@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 
 type Priority = "High" | "Medium" | "Low";
 
@@ -67,19 +68,18 @@ export default function Page() {
             className="flex-grow-1"
             style={{ minWidth: "12rem" }}
           />
-          <select
-            className="form-control"
+          <NativeSelect
             value={section}
             onChange={(e) => setSection(e.target.value)}
             aria-label="Section"
             style={{ width: "8.5rem" }}
           >
             {sections.map((s) => (
-              <option key={s} value={s}>
+              <NativeSelectOption key={s} value={s}>
                 {s}
-              </option>
+              </NativeSelectOption>
             ))}
-          </select>
+          </NativeSelect>
           <Button type="submit" size="sm">
             <Plus size={14} aria-hidden="true" />
             Add

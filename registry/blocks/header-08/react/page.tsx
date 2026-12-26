@@ -34,9 +34,11 @@ export default function Page() {
             <p className="fg-3 mb-0" style={{ maxWidth: "32rem", fontSize: "1.0625rem", lineHeight: 1.6 }}>
               A short sample beside the headline. Useful when the reader came to see how little they have to write.
             </p>
-            <Button size="lg" className="gap-2">
-              Copy the starter
-              <ArrowRight />
+            <Button size="lg" className="gap-2" asChild>
+              <a href="#">
+                Copy the starter
+                <ArrowRight />
+              </a>
             </Button>
           </div>
         </Col>
@@ -50,7 +52,7 @@ export default function Page() {
               </span>
               hero.tsx
             </div>
-            <pre className={styles.code}>
+            <pre dir="ltr" className={styles.code} role="region" aria-label="Code sample" tabIndex={0}>
               <code>{snippet}</code>
             </pre>
           </div>

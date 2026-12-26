@@ -10,7 +10,6 @@
   "registryDependencies": [
     "button",
     "checkbox",
-    "field",
     "grid",
     "image",
     "label",

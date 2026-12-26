@@ -10,7 +10,6 @@
   "registryDependencies": [
     "button",
     "dialog",
-    "field",
     "grid",
     "image",
     "label",

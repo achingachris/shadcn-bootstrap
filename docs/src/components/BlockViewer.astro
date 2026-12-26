@@ -23,6 +23,13 @@ const pinCurrent = (source: string) =>
 const htmlFiles = blockFiles(block, "html").map((f) => ({ ...f, source: pinCurrent(f.source) }));
 const hasHtml = block.frameworks.html === "built" && htmlFiles.length > 0;
 const htmlPage = htmlFiles.find((f) => f.type === "page") ?? htmlFiles[0];
+// The HTML page is the block's first state: what React keeps in state needs the project's own script there,
+// unless the page brings one. The menu focus helper isn't one: it only returns focus to a menu's button.
+const usesState = reactFiles.some((f) => /\buse(State|Reducer)\b/.test(f.source));
+const ownScripts = [...(htmlPage?.source ?? "").matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].filter(
+  ([, code]) => code.trim() && !code.includes("installMenuFocusHelper"),
+);
+const needsScript = usesState && ownScripts.length === 0;
 const height = manifest.meta?.iframeHeight ?? "800px";
 const widths = [
   { value: "100%", landscape: "", label: "Desktop", icon: "monitor" },
@@ -120,6 +127,12 @@ const aiPrompt = blockPrompt({
       {hasHtml && (
         <div slot="html" class="block-viewer-framework">
           <Terminal title="Plain HTML project" command={`npx shadcn-bootstrap add ${name}`} output={addBlockOutput(manifest, "html")} planned />
+          {needsScript && (
+            <p class="docs-ai-note">
+              This page shows the block's first state. Menus, dialogs and other <code>data-bs-*</code> parts work. What the
+              React version keeps in state (filters, toggles, form results) needs your own script.
+            </p>
+          )}
           <div class="block-viewer-html-actions">
             <ul class="block-viewer-files" aria-label="Files">
               {htmlFiles.map((f) => <li><code>{f.install}</code></li>)}

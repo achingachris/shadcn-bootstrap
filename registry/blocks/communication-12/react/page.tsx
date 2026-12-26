@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 import styles from "./page.module.css";
 
@@ -38,7 +39,7 @@ export default function Page() {
             setVoted(true);
           }}
         >
-          <div role="radiogroup" aria-label="Poll options" className="d-flex flex-column gap-2">
+          <RadioGroup name="poll" value={choice ?? ""} onValueChange={setChoice} aria-label="Poll options" className="d-flex flex-column gap-2">
             {options.map((opt) => (
               <label
                 key={opt.id}
@@ -49,18 +50,11 @@ export default function Page() {
                   cursor: "pointer",
                 }}
               >
-                <input
-                  type="radio"
-                  className="radio"
-                  name="poll"
-                  value={opt.id}
-                  checked={choice === opt.id}
-                  onChange={() => setChoice(opt.id)}
-                />
+                <RadioGroupItem value={opt.id} />
                 <span className="fw-medium">{opt.label}</span>
               </label>
             ))}
-          </div>
+          </RadioGroup>
           <Button type="submit" disabled={!choice} className="align-self-start">Submit vote</Button>
         </form>
       ) : (

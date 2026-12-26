@@ -20,7 +20,7 @@
       margin-inline: auto;
       overflow: hidden;
       border-radius: var(--radius);
-      background: var(--bg-1);
+      background: var(--bs-bg-1);
       border: 1px solid var(--border);
     }
     .stage-image {
@@ -49,12 +49,12 @@
       <p class="fg-3 mb-0">Crop with the circle, then zoom before saving.</p>
     </header>
     <div class="stage">
-      <img class="stage-image img-fluid" src="https://shadcn-bootstrap.pages.dev/placeholder.svg" alt="">
+      <img class="stage-image img-fluid" src="https://shadcn-bootstrap.pages.dev/placeholder.svg" alt="" style="transform: scale(1.1)">
       <div class="frame" aria-hidden="true"></div>
     </div>
     <div class="form-field" role="group">
       <label class="form-label" for="zoom">Zoom (1.1x)</label>
-      <div class="form-range">
+      <div class="form-range" style="--bs-range-fill: 0.1">
         <input type="range" class="form-range-input" id="zoom" min="1" max="2" step="0.05" value="1.1">
       </div>
     </div>

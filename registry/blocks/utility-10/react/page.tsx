@@ -91,7 +91,7 @@ export default function Page() {
           </label>
 
           {includeDiagnostics ? (
-            <pre className={`${styles.diagnostics} mb-0`} aria-label="Diagnostics preview">
+            <pre dir="ltr" className={`${styles.diagnostics} mb-0`} role="region" aria-label="Diagnostics preview">
               {diagnostics}
             </pre>
           ) : null}
