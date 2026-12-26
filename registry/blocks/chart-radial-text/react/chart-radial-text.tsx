@@ -13,16 +13,16 @@ export function ChartRadialText() {
       <CardContent>
         <ChartContainer>
           <div className="chart-plot" role="group" aria-label="Safari visitors">
-            <div className="chart-radial" style={{ "--chart-max": "200", "--chart-end-angle": "250" } as React.CSSProperties}>
-              <div className="chart-ring" style={{ "--chart-inner": "0.64", "--chart-outer": "0.72" } as React.CSSProperties}></div>
+            <div className="chart-radial" style={{ "--sb-chart-max": "200", "--sb-chart-end-angle": "250" } as React.CSSProperties}>
+              <div className="chart-ring" style={{ "--sb-chart-inner": "0.64", "--sb-chart-outer": "0.72" } as React.CSSProperties}></div>
               <div className="chart-points" role="list">
-                <div className="chart-point" role="listitem" style={{ "--chart-to": "200", "--chart-inner": "0.64", "--chart-outer": "0.72", "--chart-corner": "0.08", "--chart-color": "var(--chart-2)" } as React.CSSProperties}>
+                <div className="chart-point" role="listitem" style={{ "--sb-chart-to": "200", "--sb-chart-inner": "0.64", "--sb-chart-outer": "0.72", "--sb-chart-corner": "0.08", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}>
                   <span className="chart-track"></span>
                   <span className="chart-sector" tabIndex={0} role="img" aria-label="Safari: 200"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Safari</span>
                         <span className="chart-tooltip-value">200</span>
                       </div>

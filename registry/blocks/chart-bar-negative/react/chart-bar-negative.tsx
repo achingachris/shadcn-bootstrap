@@ -13,11 +13,11 @@ export function ChartBarNegative() {
       <CardContent>
         <ChartContainer>
           <div className="chart-plot" role="group" aria-label="Change in visitors per month, January to June 2024">
-            <div className="chart-bars" style={{ "--chart-min": "-240", "--chart-max": "240", "--sb-chart-bar-radius": "0", marginBlock: "1.25rem" } as React.CSSProperties}>
+            <div className="chart-bars" style={{ "--sb-chart-min": "-240", "--sb-chart-max": "240", "--sb-chart-bar-radius": "0", marginBlock: "1.25rem" } as React.CSSProperties}>
               <div className="chart-grid"></div>
               <div className="chart-points" role="list">
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "186" } as React.CSSProperties}>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "186" } as React.CSSProperties}>
                     <span className="chart-label">January</span>
                   </span>
                   <ChartTooltip>
@@ -30,7 +30,7 @@ export function ChartBarNegative() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "205" } as React.CSSProperties}>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "205" } as React.CSSProperties}>
                     <span className="chart-label">February</span>
                   </span>
                   <ChartTooltip>
@@ -43,7 +43,7 @@ export function ChartBarNegative() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "-207", "--chart-color": "var(--chart-2)" } as React.CSSProperties}>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "-207", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}>
                     <span className="chart-label">March</span>
                   </span>
                   <ChartTooltip>
@@ -56,7 +56,7 @@ export function ChartBarNegative() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "173" } as React.CSSProperties}>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "173" } as React.CSSProperties}>
                     <span className="chart-label">April</span>
                   </span>
                   <ChartTooltip>
@@ -69,7 +69,7 @@ export function ChartBarNegative() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "-209", "--chart-color": "var(--chart-2)" } as React.CSSProperties}>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "-209", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}>
                     <span className="chart-label">May</span>
                   </span>
                   <ChartTooltip>
@@ -82,7 +82,7 @@ export function ChartBarNegative() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "214" } as React.CSSProperties}>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "214" } as React.CSSProperties}>
                     <span className="chart-label">June</span>
                   </span>
                   <ChartTooltip>

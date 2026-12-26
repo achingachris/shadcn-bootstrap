@@ -1163,7 +1163,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     let style = attr(el, "style") ?? "";
     const counter = takeStyle(style, "counter-reset");
     const start = numbered ? counter.value?.match(/^line\s+(-?\d+)$/) : null;
-    if (start) style = takeStyle(counter.rest, "--code-block-gutter").rest;
+    if (start) style = takeStyle(counter.rest, "--sb-code-block-gutter").rest;
     return base("CodeBlockContent", ["code-block-content", "code-block-numbered", "code-block-wrap"], {
       bools: [...(numbered ? ["lineNumbers"] : []), ...(has("code-block-wrap") ? ["wrap"] : [])],
       exprProps: start ? [["startLine", String(Number(start[1]) + 1)]] : [],

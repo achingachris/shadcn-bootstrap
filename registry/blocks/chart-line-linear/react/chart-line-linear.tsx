@@ -13,23 +13,23 @@ export function ChartLineLinear() {
       <CardContent>
         <ChartContainer>
           <div className="chart-plot" role="group" aria-label="Desktop visitors, January to June 2024">
-            <div className="chart-line" style={{ "--chart-max": "320" } as React.CSSProperties}>
+            <div className="chart-line" style={{ "--sb-chart-max": "320" } as React.CSSProperties}>
               <div className="chart-grid"></div>
-              <div className="chart-series" style={{ "--chart-color": "var(--chart-1)" } as React.CSSProperties}>
-                <span className="chart-segment" style={{ "--chart-from": "186", "--chart-to": "305" } as React.CSSProperties}></span>
-                <span className="chart-segment" style={{ "--chart-from": "305", "--chart-to": "237" } as React.CSSProperties}></span>
-                <span className="chart-segment" style={{ "--chart-from": "237", "--chart-to": "73" } as React.CSSProperties}></span>
-                <span className="chart-segment" style={{ "--chart-from": "73", "--chart-to": "209" } as React.CSSProperties}></span>
-                <span className="chart-segment" style={{ "--chart-from": "209", "--chart-to": "214" } as React.CSSProperties}></span>
+              <div className="chart-series" style={{ "--sb-chart-series-color": "var(--chart-1)" } as React.CSSProperties}>
+                <span className="chart-segment" style={{ "--sb-chart-from": "186", "--sb-chart-to": "305" } as React.CSSProperties}></span>
+                <span className="chart-segment" style={{ "--sb-chart-from": "305", "--sb-chart-to": "237" } as React.CSSProperties}></span>
+                <span className="chart-segment" style={{ "--sb-chart-from": "237", "--sb-chart-to": "73" } as React.CSSProperties}></span>
+                <span className="chart-segment" style={{ "--sb-chart-from": "73", "--sb-chart-to": "209" } as React.CSSProperties}></span>
+                <span className="chart-segment" style={{ "--sb-chart-from": "209", "--sb-chart-to": "214" } as React.CSSProperties}></span>
               </div>
               <div className="chart-points" role="list">
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-dot" style={{ "--chart-value": "186", "--chart-color": "var(--chart-1)" } as React.CSSProperties}></span>
+                  <span className="chart-dot" style={{ "--sb-chart-value": "186", "--sb-chart-series-color": "var(--chart-1)" } as React.CSSProperties}></span>
                   <span className="chart-tick">Jan</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">186</span>
                       </div>
@@ -37,12 +37,12 @@ export function ChartLineLinear() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-dot" style={{ "--chart-value": "305", "--chart-color": "var(--chart-1)" } as React.CSSProperties}></span>
+                  <span className="chart-dot" style={{ "--sb-chart-value": "305", "--sb-chart-series-color": "var(--chart-1)" } as React.CSSProperties}></span>
                   <span className="chart-tick">Feb</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">305</span>
                       </div>
@@ -50,12 +50,12 @@ export function ChartLineLinear() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-dot" style={{ "--chart-value": "237", "--chart-color": "var(--chart-1)" } as React.CSSProperties}></span>
+                  <span className="chart-dot" style={{ "--sb-chart-value": "237", "--sb-chart-series-color": "var(--chart-1)" } as React.CSSProperties}></span>
                   <span className="chart-tick">Mar</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">237</span>
                       </div>
@@ -63,12 +63,12 @@ export function ChartLineLinear() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-dot" style={{ "--chart-value": "73", "--chart-color": "var(--chart-1)" } as React.CSSProperties}></span>
+                  <span className="chart-dot" style={{ "--sb-chart-value": "73", "--sb-chart-series-color": "var(--chart-1)" } as React.CSSProperties}></span>
                   <span className="chart-tick">Apr</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">73</span>
                       </div>
@@ -76,12 +76,12 @@ export function ChartLineLinear() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-dot" style={{ "--chart-value": "209", "--chart-color": "var(--chart-1)" } as React.CSSProperties}></span>
+                  <span className="chart-dot" style={{ "--sb-chart-value": "209", "--sb-chart-series-color": "var(--chart-1)" } as React.CSSProperties}></span>
                   <span className="chart-tick">May</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">209</span>
                       </div>
@@ -89,12 +89,12 @@ export function ChartLineLinear() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-dot" style={{ "--chart-value": "214", "--chart-color": "var(--chart-1)" } as React.CSSProperties}></span>
+                  <span className="chart-dot" style={{ "--sb-chart-value": "214", "--sb-chart-series-color": "var(--chart-1)" } as React.CSSProperties}></span>
                   <span className="chart-tick">Jun</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">214</span>
                       </div>

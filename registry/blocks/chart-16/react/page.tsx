@@ -39,21 +39,21 @@ export default function Page() {
                   <div
                     className="chart-radial"
                     style={vars({
-                      "--chart-max": max,
-                      "--chart-end-angle": 250,
+                      "--sb-chart-max": max,
+                      "--sb-chart-end-angle": 250,
                     })}
                   >
-                    <div className="chart-ring" style={vars({ "--chart-inner": 0.64, "--chart-outer": 0.72 })} />
+                    <div className="chart-ring" style={vars({ "--sb-chart-inner": 0.64, "--sb-chart-outer": 0.72 })} />
                     {/* threshold band hint via a faint sector to target */}
                     <div className="chart-points" role="list">
                       <div
                         className="chart-point"
                         role="listitem"
                         style={vars({
-                          "--chart-to": target,
-                          "--chart-inner": 0.64,
-                          "--chart-outer": 0.72,
-                          "--chart-color": "var(--chart-3)",
+                          "--sb-chart-to": target,
+                          "--sb-chart-inner": 0.64,
+                          "--sb-chart-outer": 0.72,
+                          "--sb-chart-series-color": "var(--chart-3)",
                           "--sb-chart-fill-opacity": 0.2,
                         })}
                       >
@@ -64,11 +64,11 @@ export default function Page() {
                         className="chart-point"
                         role="listitem"
                         style={vars({
-                          "--chart-to": value,
-                          "--chart-inner": 0.64,
-                          "--chart-outer": 0.72,
-                          "--chart-corner": 0.08,
-                          "--chart-color": value >= target ? "var(--chart-1)" : "var(--chart-4)",
+                          "--sb-chart-to": value,
+                          "--sb-chart-inner": 0.64,
+                          "--sb-chart-outer": 0.72,
+                          "--sb-chart-corner": 0.08,
+                          "--sb-chart-series-color": value >= target ? "var(--chart-1)" : "var(--chart-4)",
                         })}
                       >
                         <span className="chart-track" />

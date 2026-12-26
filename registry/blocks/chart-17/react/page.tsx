@@ -34,8 +34,8 @@ const vars = (values: Record<string, number | string | undefined>) => values as 
 const max = 100;
 
 export default function Page() {
-  const youVars = Object.fromEntries(axes.map((a, i) => [`--chart-v${i + 1}`, a.you]));
-  const peerVars = Object.fromEntries(axes.map((a, i) => [`--chart-v${i + 1}`, a.peer]));
+  const youVars = Object.fromEntries(axes.map((a, i) => [`--sb-chart-v${i + 1}`, a.you]));
+  const peerVars = Object.fromEntries(axes.map((a, i) => [`--sb-chart-v${i + 1}`, a.peer]));
 
   return (
     <section className="px-7 py-11">
@@ -49,7 +49,7 @@ export default function Page() {
             <CardContent>
               <ChartContainer>
                 <div className="chart-plot" role="group" aria-label="Radar comparing your plan to peer average">
-                  <div className="chart-radar" style={vars({ "--chart-axes": 6, "--chart-max": max })}>
+                  <div className="chart-radar" style={vars({ "--sb-chart-axes": 6, "--sb-chart-max": max })}>
                     <div className="chart-radar-grid">
                       <span />
                       <span />
@@ -58,10 +58,10 @@ export default function Page() {
                       <span />
                       <span />
                     </div>
-                    <div className="chart-series" style={vars({ "--chart-color": series[0].color, ...youVars })} />
+                    <div className="chart-series" style={vars({ "--sb-chart-series-color": series[0].color, ...youVars })} />
                     <div
                       className="chart-series"
-                      style={vars({ "--chart-color": series[1].color, "--sb-chart-fill-opacity": 0.35, ...peerVars })}
+                      style={vars({ "--sb-chart-series-color": series[1].color, "--sb-chart-fill-opacity": 0.35, ...peerVars })}
                     />
                     <div className="chart-points" role="list">
                       {axes.map((axis) => (
@@ -74,7 +74,7 @@ export default function Page() {
                                 <div key={s.key} className="chart-tooltip-item">
                                   <span
                                     className="chart-tooltip-indicator chart-tooltip-indicator-line"
-                                    style={vars({ "--chart-indicator": s.color })}
+                                    style={vars({ "--sb-chart-indicator": s.color })}
                                   />
                                   <span className="chart-tooltip-name">{s.label}</span>
                                   <span className="chart-tooltip-value">{axis[s.key]}</span>

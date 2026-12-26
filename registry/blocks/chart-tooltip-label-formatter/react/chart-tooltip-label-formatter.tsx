@@ -13,22 +13,22 @@ export function ChartTooltipLabelFormatter() {
       <CardContent>
         <ChartContainer>
           <div className="chart-plot" role="group" aria-label="Running and swimming calories, July 15 to 20, 2024">
-            <div className="chart-bars chart-bars-stacked" style={{ "--chart-max": "1000", "--sb-chart-bar-radius": "4px" } as React.CSSProperties}>
+            <div className="chart-bars chart-bars-stacked" style={{ "--sb-chart-max": "1000", "--sb-chart-bar-radius": "4px" } as React.CSSProperties}>
               <div className="chart-points" role="list">
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "450" } as React.CSSProperties}></span>
-                  <span className="chart-bar" style={{ "--chart-value": "300", "--chart-color": "var(--chart-2)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "450" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "300", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}></span>
                   <span className="chart-tick" aria-hidden="true">Mon</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-label">July 15, 2024</div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Running</span>
                         <span className="chart-tooltip-value">450</span>
                       </div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Swimming</span>
                         <span className="chart-tooltip-value">300</span>
                       </div>
@@ -36,19 +36,19 @@ export function ChartTooltipLabelFormatter() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point active" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "380" } as React.CSSProperties}></span>
-                  <span className="chart-bar" style={{ "--chart-value": "420", "--chart-color": "var(--chart-2)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "380" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "420", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}></span>
                   <span className="chart-tick" aria-hidden="true">Tue</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-label">July 16, 2024</div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Running</span>
                         <span className="chart-tooltip-value">380</span>
                       </div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Swimming</span>
                         <span className="chart-tooltip-value">420</span>
                       </div>
@@ -56,19 +56,19 @@ export function ChartTooltipLabelFormatter() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "520" } as React.CSSProperties}></span>
-                  <span className="chart-bar" style={{ "--chart-value": "120", "--chart-color": "var(--chart-2)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "520" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "120", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}></span>
                   <span className="chart-tick" aria-hidden="true">Wed</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-label">July 17, 2024</div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Running</span>
                         <span className="chart-tooltip-value">520</span>
                       </div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Swimming</span>
                         <span className="chart-tooltip-value">120</span>
                       </div>
@@ -76,19 +76,19 @@ export function ChartTooltipLabelFormatter() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "140" } as React.CSSProperties}></span>
-                  <span className="chart-bar" style={{ "--chart-value": "550", "--chart-color": "var(--chart-2)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "140" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "550", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}></span>
                   <span className="chart-tick" aria-hidden="true">Thu</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-label">July 18, 2024</div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Running</span>
                         <span className="chart-tooltip-value">140</span>
                       </div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Swimming</span>
                         <span className="chart-tooltip-value">550</span>
                       </div>
@@ -96,19 +96,19 @@ export function ChartTooltipLabelFormatter() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "600" } as React.CSSProperties}></span>
-                  <span className="chart-bar" style={{ "--chart-value": "350", "--chart-color": "var(--chart-2)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "600" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "350", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}></span>
                   <span className="chart-tick" aria-hidden="true">Fri</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-label">July 19, 2024</div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Running</span>
                         <span className="chart-tooltip-value">600</span>
                       </div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Swimming</span>
                         <span className="chart-tooltip-value">350</span>
                       </div>
@@ -116,19 +116,19 @@ export function ChartTooltipLabelFormatter() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "480" } as React.CSSProperties}></span>
-                  <span className="chart-bar" style={{ "--chart-value": "400", "--chart-color": "var(--chart-2)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "480" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "400", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}></span>
                   <span className="chart-tick" aria-hidden="true">Sat</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-label">July 20, 2024</div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Running</span>
                         <span className="chart-tooltip-value">480</span>
                       </div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Swimming</span>
                         <span className="chart-tooltip-value">400</span>
                       </div>

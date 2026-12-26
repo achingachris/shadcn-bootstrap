@@ -49,7 +49,7 @@ export default function Page() {
                 </div>
                 <ChartContainer style={vars({ "--sb-chart-aspect-ratio": "auto", "--sb-chart-min-height": "16rem" })}>
                   <div className="chart-plot" role="group" aria-label="Tickets closed per weekday with average line">
-                    <div className="chart-bars" style={vars({ "--chart-max": max, "--sb-chart-bar-radius": "4px" })}>
+                    <div className="chart-bars" style={vars({ "--sb-chart-max": max, "--sb-chart-bar-radius": "4px" })}>
                       <div className="chart-grid" />
                       <div className="chart-points" role="list">
                         {data.map((point) => {
@@ -59,8 +59,8 @@ export default function Page() {
                               <span
                                 className={`chart-bar${active ? "" : ` ${styles.muted}`}`}
                                 style={vars({
-                                  "--chart-value": point.value,
-                                  "--chart-color": active ? "var(--chart-1)" : "var(--chart-2)",
+                                  "--sb-chart-value": point.value,
+                                  "--sb-chart-series-color": active ? "var(--chart-1)" : "var(--chart-2)",
                                 })}
                               />
                               <span className="chart-tick" aria-hidden="true">
@@ -72,7 +72,7 @@ export default function Page() {
                                   <div className="chart-tooltip-item">
                                     <span
                                       className="chart-tooltip-indicator chart-tooltip-indicator-dot"
-                                      style={vars({ "--chart-indicator": "var(--chart-1)" })}
+                                      style={vars({ "--sb-chart-indicator": "var(--chart-1)" })}
                                     />
                                     <span className="chart-tooltip-name">Closed</span>
                                     <span className="chart-tooltip-value">{point.value}</span>

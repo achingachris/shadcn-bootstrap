@@ -49,23 +49,23 @@ export default function Page() {
             <CardContent>
               <ChartContainer style={vars({ "--sb-chart-aspect-ratio": "auto", "--sb-chart-min-height": "16rem" })}>
                 <div className="chart-plot" role="group" aria-label="Revenue this week versus last week">
-                  <div className="chart-area chart-smooth chart-gradient" style={vars({ "--chart-max": max })}>
+                  <div className="chart-area chart-smooth chart-gradient" style={vars({ "--sb-chart-max": max })}>
                     <div className="chart-grid" />
                     {series.map((s) => (
                       <div
                         key={s.key}
                         className="chart-series"
-                        style={vars({ "--chart-color": s.color, "--sb-chart-fill-opacity": s.fillOpacity })}
+                        style={vars({ "--sb-chart-series-color": s.color, "--sb-chart-fill-opacity": s.fillOpacity })}
                       >
                         {data.slice(1).map((_, i) => (
                           <span
                             key={i}
                             className="chart-segment"
                             style={vars({
-                              "--chart-prev": data[i - 1]?.[s.key],
-                              "--chart-from": data[i][s.key],
-                              "--chart-to": data[i + 1][s.key],
-                              "--chart-next": data[i + 2]?.[s.key],
+                              "--sb-chart-prev": data[i - 1]?.[s.key],
+                              "--sb-chart-from": data[i][s.key],
+                              "--sb-chart-to": data[i + 1][s.key],
+                              "--sb-chart-next": data[i + 2]?.[s.key],
                             })}
                           />
                         ))}
@@ -78,7 +78,7 @@ export default function Page() {
                             <span
                               key={s.key}
                               className="chart-dot"
-                              style={vars({ "--chart-value": point[s.key], "--chart-color": s.color })}
+                              style={vars({ "--sb-chart-value": point[s.key], "--sb-chart-series-color": s.color })}
                             />
                           ))}
                           <span className="chart-tick" aria-hidden="true">
@@ -91,7 +91,7 @@ export default function Page() {
                                 <div key={s.key} className="chart-tooltip-item">
                                   <span
                                     className="chart-tooltip-indicator chart-tooltip-indicator-dot"
-                                    style={vars({ "--chart-indicator": s.color })}
+                                    style={vars({ "--sb-chart-indicator": s.color })}
                                   />
                                   <span className="chart-tooltip-name">{s.label}</span>
                                   <span className="chart-tooltip-value">

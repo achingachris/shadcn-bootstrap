@@ -129,7 +129,7 @@ function tooltip({ label, rows, indicator = "dot", hideLabel = false, width, tot
       ? r.icon
       : indicator === "none"
         ? ""
-        : `<span class="chart-tooltip-indicator chart-tooltip-indicator-${indicator}" style="--chart-indicator: ${r.color}"></span>`;
+        : `<span class="chart-tooltip-indicator chart-tooltip-indicator-${indicator}" style="--sb-chart-indicator: ${r.color}"></span>`;
     const name = nest ? `<span class="chart-tooltip-name"><span class="chart-tooltip-label">${label}</span><span>${r.name}</span></span>` : `<span class="chart-tooltip-name">${r.name}</span>`;
     return `<div class="chart-tooltip-item"${attrs({ "data-chart-show": r.show })}>\n${pad([mark, name, value(r.value)].filter(Boolean).join("\n"), 2)}\n</div>`;
   };
@@ -248,19 +248,19 @@ function xy(o) {
   const smooth = curve === "smooth";
   const seg = (s, i) => {
     const v = (j, offset = 0) => tops[j]?.[s - offset];
-    const vars = [`--chart-from: ${v(i)}`, `--chart-to: ${v(i + 1)}`];
-    if (smooth && i > 0) vars.unshift(`--chart-prev: ${v(i - 1)}`);
-    if (smooth && i + 2 < data.length) vars.push(`--chart-next: ${v(i + 2)}`);
+    const vars = [`--sb-chart-from: ${v(i)}`, `--sb-chart-to: ${v(i + 1)}`];
+    if (smooth && i > 0) vars.unshift(`--sb-chart-prev: ${v(i - 1)}`);
+    if (smooth && i + 2 < data.length) vars.push(`--sb-chart-next: ${v(i + 2)}`);
     if (stacked && s > 0) {
-      if (smooth && i > 0) vars.push(`--chart-base-prev: ${v(i - 1, 1)}`);
-      vars.push(`--chart-base-from: ${v(i, 1)}`, `--chart-base-to: ${v(i + 1, 1)}`);
-      if (smooth && i + 2 < data.length) vars.push(`--chart-base-next: ${v(i + 2, 1)}`);
+      if (smooth && i > 0) vars.push(`--sb-chart-base-prev: ${v(i - 1, 1)}`);
+      vars.push(`--sb-chart-base-from: ${v(i, 1)}`, `--sb-chart-base-to: ${v(i + 1, 1)}`);
+      if (smooth && i + 2 < data.length) vars.push(`--sb-chart-base-next: ${v(i + 2, 1)}`);
     }
     return `<span class="chart-segment"${attrs({ "data-chart-range": o.ranges?.[i] })} style="${vars.join("; ")}"></span>`;
   };
   const color = (k) => o.lineColor ?? SERIES[k].color;
   const series = keys
-    .map((k, s) => `<div class="chart-series"${attrs({ "data-chart-show": o.show?.[k] })} style="--chart-color: ${color(k)}">\n${data.slice(1).map((_, i) => "  " + seg(s, i)).join("\n")}\n</div>`)
+    .map((k, s) => `<div class="chart-series"${attrs({ "data-chart-show": o.show?.[k] })} style="--sb-chart-series-color: ${color(k)}">\n${data.slice(1).map((_, i) => "  " + seg(s, i)).join("\n")}\n</div>`)
     .join("\n");
   const point = (d, i) => {
     const tick = tickFor(o, d, i);
@@ -269,7 +269,7 @@ function xy(o) {
       .map((k, s) => {
         const dotColor = o.dotColors ? d.color : color(k);
         const inner = o.dotIcon ? `\n  ${o.dotIcon}\n` : o.labels?.[k] ? `<span class="chart-label">${o.labels[k](d)}</span>` : "";
-        return `<span class="chart-dot"${attrs({ "data-chart-show": o.show?.[k] })} style="--chart-value: ${tops[i][keys.indexOf(k)]}; --chart-color: ${dotColor}">${inner}</span>`;
+        return `<span class="chart-dot"${attrs({ "data-chart-show": o.show?.[k] })} style="--sb-chart-value: ${tops[i][keys.indexOf(k)]}; --sb-chart-series-color: ${dotColor}">${inner}</span>`;
       });
     const rows = keys.map((k) => ({
       name: o.rowName ?? SERIES[k].name,
@@ -290,7 +290,7 @@ ${pad([...dots, tick].filter(Boolean).join("\n"), 2)}${tip ? "\n" + pad(tip, 2) 
     o.cursor && "chart-cursor",
   ].filter(Boolean).join(" ");
   const yAxis = o.yTicks ? `\n<div class="chart-axis-y" aria-hidden="true">\n${o.yTicks.map((t) => `  <span>${t}</span>`).join("\n")}\n</div>` : "";
-  const plot = `<div class="${cls}" style="${style(`--chart-max: ${max}`, o.gridLines && `--sb-chart-grid-lines: ${o.gridLines}`, o.plotStyle)}">
+  const plot = `<div class="${cls}" style="${style(`--sb-chart-max: ${max}`, o.gridLines && `--sb-chart-grid-lines: ${o.gridLines}`, o.plotStyle)}">
   <div class="chart-grid"></div>${pad(yAxis, 2)}
 ${pad(series, 2)}
   <div class="chart-points" role="list">
@@ -320,7 +320,7 @@ function bars(o) {
       const labels = (o.labels ?? []).filter((l) => !l.key || l.key === k)
         .map((l) => `<span class="chart-label${l.inside ? " chart-label-inside" : ""}">${l.text(d, k)}</span>`);
       const cls = ["chart-bar", o.active === i && "active"].filter(Boolean).join(" ");
-      return `<span class="${cls}"${attrs({ "data-chart-show": o.show?.[k] })} style="${style(`--chart-value: ${d[k]}`, color !== "var(--chart-1)" && `--chart-color: ${color}`)}">${labels.length ? "\n" + pad(labels.join("\n"), 2) + "\n" : ""}</span>`;
+      return `<span class="${cls}"${attrs({ "data-chart-show": o.show?.[k] })} style="${style(`--sb-chart-value: ${d[k]}`, color !== "var(--chart-1)" && `--sb-chart-series-color: ${color}`)}">${labels.length ? "\n" + pad(labels.join("\n"), 2) + "\n" : ""}</span>`;
     });
     const tick = tickFor(o, d, i);
     const rows = keys.map((k) => ({
@@ -337,7 +337,7 @@ ${pad([...barsHtml, tick].filter(Boolean).join("\n"), 2)}${tip ? "\n" + pad(tip,
 </div>`;
   };
   const grid = o.grid === false ? "" : `  <div class="chart-grid"></div>\n`;
-  const plot = `<div class="${cls}" style="${style(min != null && `--chart-min: ${min}`, `--chart-max: ${max}`, o.gridLines && `--sb-chart-grid-lines: ${o.gridLines}`, o.plotStyle)}">
+  const plot = `<div class="${cls}" style="${style(min != null && `--sb-chart-min: ${min}`, `--sb-chart-max: ${max}`, o.gridLines && `--sb-chart-grid-lines: ${o.gridLines}`, o.plotStyle)}">
 ${grid}  <div class="chart-points" role="list">
 ${pad(data.map(point).join("\n"), 4)}
   </div>
@@ -359,12 +359,12 @@ function polar(o) {
   const cls = [`chart-${type}`, o.labelLines && "chart-label-lines", o.grid && "chart-radial-grid"].filter(Boolean).join(" ");
   const point = (s) => {
     const vars = style(
-      s.from != null && `--chart-from: ${s.from}`,
-      `--chart-to: ${s.to}`,
-      s.inner != null && `--chart-inner: ${s.inner}`,
-      s.outer != null && `--chart-outer: ${s.outer}`,
-      s.corner && `--chart-corner: ${s.corner}`,
-      `--chart-color: ${s.color}`,
+      s.from != null && `--sb-chart-from: ${s.from}`,
+      `--sb-chart-to: ${s.to}`,
+      s.inner != null && `--sb-chart-inner: ${s.inner}`,
+      s.outer != null && `--sb-chart-outer: ${s.outer}`,
+      s.corner && `--sb-chart-corner: ${s.corner}`,
+      `--sb-chart-series-color: ${s.color}`,
     );
     const label = s.label ? `\n  <span class="chart-label${s.labelInside ? " chart-label-inside" : ""}">${s.label}</span>` : "";
     const track = o.track ? `\n  <span class="chart-track"></span>` : "";
@@ -373,9 +373,9 @@ function polar(o) {
   <span class="${["chart-sector", s.active && "active"].filter(Boolean).join(" ")}"${o.bare ? "" : ' tabindex="0"'} role="img" aria-label="${s.aria ?? `${s.name}: ${fmt(s.value)}`}"></span>${label}${tip ? "\n" + pad(tip, 2) : ""}
 </div>`;
   };
-  const ring = (o.rings ?? []).map((r) => `<div class="chart-ring" style="--chart-inner: ${r[0]}; --chart-outer: ${r[1]}"></div>`).join("\n");
+  const ring = (o.rings ?? []).map((r) => `<div class="chart-ring" style="--sb-chart-inner: ${r[0]}; --sb-chart-outer: ${r[1]}"></div>`).join("\n");
   const center = o.center ? `\n<div class="chart-center"${attrs({ style: o.centerStyle })}>\n${pad(o.center, 2)}\n</div>` : "";
-  const plot = `<div class="${cls}" style="${style(o.min != null && `--chart-min: ${o.min}`, `--chart-max: ${o.max}`, o.start != null && `--chart-start-angle: ${o.start}`, o.end != null && `--chart-end-angle: ${o.end}`, o.plotStyle)}">${ring ? "\n" + pad(ring, 2) : ""}
+  const plot = `<div class="${cls}" style="${style(o.min != null && `--sb-chart-min: ${o.min}`, `--sb-chart-max: ${o.max}`, o.start != null && `--sb-chart-start-angle: ${o.start}`, o.end != null && `--sb-chart-end-angle: ${o.end}`, o.plotStyle)}">${ring ? "\n" + pad(ring, 2) : ""}
   <div class="chart-points" role="list">
 ${pad(sectors.map(point).join("\n"), 4)}
   </div>${pad(center, 2)}
@@ -407,12 +407,12 @@ function radar(o) {
   const { data, keys, max, grid = "polygon", spokes = true, indicator = "dot", hideLabel = false } = o;
   const gcls = ["chart-radar-grid", grid.includes("circle") && "chart-radar-grid-circle", grid.includes("fill") && "chart-radar-grid-fill", !spokes && "chart-radar-grid-no-spokes"].filter(Boolean).join(" ");
   const gridHtml = grid === "none" ? "" : `\n  <div class="${gcls}"${attrs({ style: o.gridStyle })}>\n${data.map(() => "    <span></span>").join("\n")}\n  </div>`;
-  const series = keys.map((k) => `  <div class="chart-series" style="${style(`--chart-color: ${SERIES[k].color}`, o.opacity?.[k] != null && `--sb-chart-fill-opacity: ${o.opacity[k]}`, ...data.map((d, i) => `--chart-v${i + 1}: ${d[k]}`))}"></div>`).join("\n");
+  const series = keys.map((k) => `  <div class="chart-series" style="${style(`--sb-chart-series-color: ${SERIES[k].color}`, o.opacity?.[k] != null && `--sb-chart-fill-opacity: ${o.opacity[k]}`, ...data.map((d, i) => `--sb-chart-v${i + 1}: ${d[k]}`))}"></div>`).join("\n");
   const radius = o.radiusTicks
-    ? `\n  <div class="chart-axis-radius" style="--chart-angle: ${o.radiusAngle}" aria-hidden="true">\n${o.radiusTicks.map((t) => `    <span style="--chart-value: ${t}">${t}</span>`).join("\n")}\n  </div>`
+    ? `\n  <div class="chart-axis-radius" style="--sb-chart-angle: ${o.radiusAngle}" aria-hidden="true">\n${o.radiusTicks.map((t) => `    <span style="--sb-chart-value: ${t}">${t}</span>`).join("\n")}\n  </div>`
     : "";
   const point = (d, i) => {
-    const dots = o.dots ? keys.map((k) => `<span class="chart-dot" style="--chart-value: ${d[k]}; --chart-color: ${SERIES[k].color}"></span>`) : [];
+    const dots = o.dots ? keys.map((k) => `<span class="chart-dot" style="--sb-chart-value: ${d[k]}; --sb-chart-series-color: ${SERIES[k].color}"></span>`) : [];
     const tick = o.ticks === false ? "" : `<span class="chart-tick"${attrs({ style: o.tickStyle?.(i) })}>${o.ticks ? o.ticks(d) : d.label}</span>`;
     const rows = keys.map((k) => ({ name: SERIES[k].name, value: d[k], color: SERIES[k].color }));
     const tip = o.bare ? "" : tooltip({ label: o.noTooltipLabel ? null : d.label, rows, indicator, hideLabel });
@@ -421,7 +421,7 @@ ${pad([...dots, tick].filter(Boolean).join("\n"), 2)}${tip ? "\n" + pad(tip, 2) 
 </div>`;
   };
   const cls = ["chart-radar", o.dots && "chart-dots", o.lines && "chart-radar-lines"].filter(Boolean).join(" ");
-  const plot = `<div class="${cls}" style="${style(`--chart-axes: ${data.length}`, `--chart-max: ${max}`, o.plotStyle)}">${gridHtml}
+  const plot = `<div class="${cls}" style="${style(`--sb-chart-axes: ${data.length}`, `--sb-chart-max: ${max}`, o.plotStyle)}">${gridHtml}
 ${series}${radius}
   <div class="chart-points" role="list">
 ${pad(data.map(point).join("\n"), 4)}
@@ -627,7 +627,7 @@ const radarChart = [
   ["Dots", radarCard("Radar Chart - Dots", radar({ data: radarSix, keys: ["desktop"], max: 320, dots: true, label: visitors("Desktop") }))],
   ["Lines only", radarCard("Radar Chart - Lines Only", radar({ data: radarLines, keys: ["desktop", "mobile"], max: 240, lines: true, spokes: false, indicator: "line", label: visitors("Desktop and mobile") }))],
   ["Custom label", radarCard("Radar Chart - Custom Label", radar({
-    data: radarTwo, keys: ["desktop", "mobile"], max: 320, indicator: "line", opacity: { mobile: 1 }, plotStyle: "--chart-radius: 0.736",
+    data: radarTwo, keys: ["desktop", "mobile"], max: 320, indicator: "line", opacity: { mobile: 1 }, plotStyle: "--sb-chart-radius: 0.736",
     ticks: (d) => `<span class="fw-medium" style="font-size: 0.8125rem; color: var(--foreground)">${d.desktop}<span class="fg-3">/</span>${d.mobile}</span>\n<span>${d.label}</span>`,
     tickStyle: (i) => (i === 0 ? "margin-block-start: -0.625rem" : null),
     label: visitors("Desktop and mobile"),
@@ -661,7 +661,7 @@ const radialSectors = (inner, outer, extra = () => ({})) =>
 const radial = [
   ["Simple", radialCard("Radial Chart", polar({ type: "radial", max: 275, track: true, sectors: radialSectors(0.24, 0.88), label: "Visitors by browser" }))],
   ["Label", radialCard("Radial Chart - Label", polar({ type: "radial", max: 275, start: -90, end: 380, track: true, sectors: radialSectors(0.24, 0.88, (r) => ({ label: r.key })), label: "Visitors by browser" }).replace(/class="chart-label"/g, 'class="chart-label text-capitalize"'))],
-  ["Grid", radialCard("Radial Chart - Grid", polar({ type: "radial", max: 275, grid: true, plotStyle: "--chart-inner: 0.24; --chart-outer: 0.8", sectors: radialSectors(0.24, 0.8), label: "Visitors by browser" }))],
+  ["Grid", radialCard("Radial Chart - Grid", polar({ type: "radial", max: 275, grid: true, plotStyle: "--sb-chart-inner: 0.24; --sb-chart-outer: 0.8", sectors: radialSectors(0.24, 0.8), label: "Visitors by browser" }))],
   ["Text", radialCard("Radial Chart - Text", polar({
     type: "radial", max: 200, end: 250, track: true, rings: [[0.64, 0.72]],
     sectors: [{ inner: 0.64, outer: 0.72, corner: 0.08, to: 200, color: "var(--chart-2)", name: "Safari", value: 200 }],

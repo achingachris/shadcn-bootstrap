@@ -53,7 +53,7 @@
     pointer-events: none;
   }
   .chart-label-inside {
-    --_on-series: oklch(from var(--chart-color, var(--chart-1)) clamp(0, (0.57 - l) * 1000, 1) 0 0);
+    --_on-series: oklch(from var(--sb-chart-series-color, var(--chart-1)) clamp(0, (0.57 - l) * 1000, 1) 0 0);
   }
   :is(.chart-area, .chart-line, .chart-bars) {
     --sb-chart-padding-x: 0.75rem;
@@ -112,7 +112,7 @@
     white-space: nowrap;
   }
   .chart-series {
-    --chart-color: var(--chart-1);
+    --sb-chart-series-color: var(--chart-1);
     position: absolute;
     inset: 0;
     pointer-events: none;
@@ -122,16 +122,16 @@
     isolation: isolate;
   }
   .chart-segment {
-    --_min: var(--chart-min, 0);
-    --_span: calc(var(--chart-max, 100) - var(--_min));
-    --_from: var(--chart-from, 0);
-    --_to: var(--chart-to, 0);
-    --_prev: var(--chart-prev, var(--_from));
-    --_next: var(--chart-next, var(--_to));
-    --_base-from: var(--chart-base-from, var(--_min));
-    --_base-to: var(--chart-base-to, var(--_min));
-    --_base-prev: var(--chart-base-prev, var(--_base-from));
-    --_base-next: var(--chart-base-next, var(--_base-to));
+    --_min: var(--sb-chart-min, 0);
+    --_span: calc(var(--sb-chart-max, 100) - var(--_min));
+    --_from: var(--sb-chart-from, 0);
+    --_to: var(--sb-chart-to, 0);
+    --_prev: var(--sb-chart-prev, var(--_from));
+    --_next: var(--sb-chart-next, var(--_to));
+    --_base-from: var(--sb-chart-base-from, var(--_min));
+    --_base-to: var(--sb-chart-base-to, var(--_min));
+    --_base-prev: var(--sb-chart-base-prev, var(--_base-from));
+    --_base-next: var(--sb-chart-base-next, var(--_base-to));
     --_y0: calc(100% - (var(--_from) - var(--_min)) / var(--_span) * 100%);
     --_y1: calc(100% - (var(--_to) - var(--_min)) / var(--_span) * 100%);
     --_b0: calc(100% - (var(--_base-from) - var(--_min)) / var(--_span) * 100%);
@@ -147,20 +147,20 @@
     container-type: size;
   }
   .chart-segment:dir(rtl) {
-    --_from: var(--chart-to, 0);
-    --_to: var(--chart-from, 0);
-    --_prev: var(--chart-next, var(--_from));
-    --_next: var(--chart-prev, var(--_to));
-    --_base-from: var(--chart-base-to, var(--_min));
-    --_base-to: var(--chart-base-from, var(--_min));
-    --_base-prev: var(--chart-base-next, var(--_base-from));
-    --_base-next: var(--chart-base-prev, var(--_base-to));
+    --_from: var(--sb-chart-to, 0);
+    --_to: var(--sb-chart-from, 0);
+    --_prev: var(--sb-chart-next, var(--_from));
+    --_next: var(--sb-chart-prev, var(--_to));
+    --_base-from: var(--sb-chart-base-to, var(--_min));
+    --_base-to: var(--sb-chart-base-from, var(--_min));
+    --_base-prev: var(--sb-chart-base-next, var(--_base-from));
+    --_base-next: var(--sb-chart-base-prev, var(--_base-to));
   }
   .chart-segment::before, .chart-segment::after {
     position: absolute;
     inset-block: 0;
     content: "";
-    background-color: var(--chart-color);
+    background-color: var(--sb-chart-series-color);
   }
   .chart-segment::before {
     z-index: 0;
@@ -212,7 +212,7 @@
     }
   }
   .chart-gradient .chart-segment::before {
-    background: linear-gradient(to bottom, color-mix(in srgb, var(--chart-color) 80%, transparent) 5%, color-mix(in srgb, var(--chart-color) 10%, transparent) 95%);
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--sb-chart-series-color) 80%, transparent) 5%, color-mix(in srgb, var(--sb-chart-series-color) 10%, transparent) 95%);
   }
   .chart-points {
     position: absolute;
@@ -278,16 +278,16 @@
   .chart-points:has(> .chart-point:is(:hover, :focus-visible, :has(:focus-visible))) > .chart-point.active:not(:hover, :focus-visible, :has(:focus-visible)) > .chart-tooltip {
     opacity: 0;
   }
-  @supports (anchor-scope: --chart-point) and (position-area: center) {
+  @supports (anchor-scope: --sb-chart-point) and (position-area: center) {
     :is(.chart-area, .chart-line, .chart-bars) .chart-point {
-      anchor-scope: --chart-point;
+      anchor-scope: --sb-chart-point;
     }
     :is(.chart-area, .chart-line, .chart-bars) .chart-point::before {
-      anchor-name: --chart-point;
+      anchor-name: --sb-chart-point;
     }
     :is(.chart-area, .chart-line, .chart-bars) .chart-point > .chart-tooltip {
       margin-inline: 0.75rem;
-      position-anchor: --chart-point;
+      position-anchor: --sb-chart-point;
       position-area: center inline-end;
       position-try-fallbacks: flip-inline;
     }
@@ -325,7 +325,7 @@
     width: var(--_size);
     height: var(--_size);
     content: "";
-    background-color: var(--chart-color, var(--chart-1));
+    background-color: var(--sb-chart-series-color, var(--chart-1));
     border-radius: 50%;
   }
   .chart-dot:has(> svg)::before {
@@ -335,7 +335,7 @@
     flex-shrink: 0;
     width: 1.5rem;
     height: 1.5rem;
-    color: var(--chart-color, var(--chart-1));
+    color: var(--sb-chart-series-color, var(--chart-1));
     fill: var(--background);
   }
   .chart-dot > .chart-label {
@@ -344,19 +344,19 @@
     margin-block-end: var(--sb-chart-label-offset, 0.75rem);
   }
   :is(.chart-area, .chart-line) .chart-dot {
-    inset-block-start: calc((var(--chart-max, 100) - var(--chart-value, 0)) / (var(--chart-max, 100) - var(--chart-min, 0)) * 100%);
+    inset-block-start: calc((var(--sb-chart-max, 100) - var(--sb-chart-value, 0)) / (var(--sb-chart-max, 100) - var(--sb-chart-min, 0)) * 100%);
   }
   :is(.chart-area, .chart-line) .chart-dot:nth-child(2 of .chart-dot) {
-    --chart-color: var(--chart-2);
+    --sb-chart-series-color: var(--chart-2);
   }
   :is(.chart-area, .chart-line) .chart-dot:nth-child(3 of .chart-dot) {
-    --chart-color: var(--chart-3);
+    --sb-chart-series-color: var(--chart-3);
   }
   :is(.chart-area, .chart-line) .chart-dot:nth-child(4 of .chart-dot) {
-    --chart-color: var(--chart-4);
+    --sb-chart-series-color: var(--chart-4);
   }
   :is(.chart-area, .chart-line) .chart-dot:nth-child(5 of .chart-dot) {
-    --chart-color: var(--chart-5);
+    --sb-chart-series-color: var(--chart-5);
   }
   .chart-dots .chart-dot {
     --_size: var(--sb-chart-dot-size, 6px);
@@ -388,11 +388,11 @@
     outline-offset: calc(-1 * var(--bs-focus-ring-width));
   }
   .chart-bar {
-    --_min: var(--chart-min, 0);
-    --_max: var(--chart-max, 100);
+    --_min: var(--sb-chart-min, 0);
+    --_max: var(--sb-chart-max, 100);
     --_span: calc(var(--_max) - var(--_min));
-    --_v: var(--chart-value, 0);
-    --_base: var(--chart-base, clamp(var(--_min), 0, var(--_max)));
+    --_v: var(--sb-chart-value, 0);
+    --_base: var(--sb-chart-base, clamp(var(--_min), 0, var(--_max)));
     --_lo: min(var(--_base), var(--_base) + var(--_v));
     --_g: calc(var(--sb-chart-bar-category-gap) * 100%);
     --_ms: 0;
@@ -403,7 +403,7 @@
     min-width: 0;
     height: calc(max(var(--_v), -1 * var(--_v)) / var(--_span) * 100%);
     margin-inline: var(--_ms) var(--_me);
-    background-color: var(--chart-color, var(--chart-1));
+    background-color: var(--sb-chart-series-color, var(--chart-1));
     border-radius: var(--sb-chart-bar-radius);
   }
   .chart-bar:nth-child(1 of .chart-bar), .chart-bar[data-chart-show] {
@@ -413,8 +413,8 @@
     --_me: var(--_g);
   }
   .chart-bar.active {
-    background-color: color-mix(in oklch, var(--chart-color, var(--chart-1)) 80%, transparent);
-    outline: 2px dashed var(--chart-color, var(--chart-1));
+    background-color: color-mix(in oklch, var(--sb-chart-series-color, var(--chart-1)) 80%, transparent);
+    outline: 2px dashed var(--sb-chart-series-color, var(--chart-1));
     outline-offset: -1px;
   }
   .chart-bar > .chart-label {
@@ -535,28 +535,28 @@
     --sb-chart-sector-gap: 0px;
     --sb-chart-active-offset: 0.08;
     --sb-chart-active-ring: 0;
-    --_dir: clamp(-1, (var(--chart-end-angle, 360) - var(--chart-start-angle, 0)) * 1000, 1);
+    --_dir: clamp(-1, (var(--sb-chart-end-angle, 360) - var(--sb-chart-start-angle, 0)) * 1000, 1);
   }
   .chart-pie {
     --sb-chart-sector-gap: 1px;
   }
   :is(.chart-pie, .chart-radial) :is(.chart-point, .chart-track) {
-    --_min: var(--chart-min, 0);
-    --_max: var(--chart-max, 100);
-    --_a0: calc(var(--chart-start-angle, 0) * 1deg);
-    --_a1: calc(var(--chart-end-angle, 360) * 1deg);
-    --_a: calc(var(--_a0) + (var(--chart-from, var(--_min)) - var(--_min)) / (var(--_max) - var(--_min)) * (var(--_a1) - var(--_a0)));
-    --_b: calc(var(--_a0) + (var(--chart-to, var(--_max)) - var(--_min)) / (var(--_max) - var(--_min)) * (var(--_a1) - var(--_a0)));
+    --_min: var(--sb-chart-min, 0);
+    --_max: var(--sb-chart-max, 100);
+    --_a0: calc(var(--sb-chart-start-angle, 0) * 1deg);
+    --_a1: calc(var(--sb-chart-end-angle, 360) * 1deg);
+    --_a: calc(var(--_a0) + (var(--sb-chart-from, var(--_min)) - var(--_min)) / (var(--_max) - var(--_min)) * (var(--_a1) - var(--_a0)));
+    --_b: calc(var(--_a0) + (var(--sb-chart-to, var(--_max)) - var(--_min)) / (var(--_max) - var(--_min)) * (var(--_a1) - var(--_a0)));
     --_m: calc((var(--_a) + var(--_b)) / 2);
     --_lo: min(var(--_a), var(--_b));
     --_hi: max(var(--_a), var(--_b));
-    --_ri: var(--chart-inner, 0);
-    --_ro: var(--chart-outer, 0.8);
+    --_ri: var(--sb-chart-inner, 0);
+    --_ro: var(--sb-chart-outer, 0.8);
   }
   :is(.chart-pie, .chart-radial) .chart-track {
-    --chart-from: var(--chart-min, 0);
-    --chart-to: var(--chart-max, 100);
-    --chart-color: var(--muted);
+    --sb-chart-from: var(--sb-chart-min, 0);
+    --sb-chart-to: var(--sb-chart-max, 100);
+    --sb-chart-series-color: var(--muted);
   }
   :is(.chart-sector, .chart-track) {
     --_act: var(--_active, 0);
@@ -568,11 +568,11 @@
     --_gd: calc(var(--sb-chart-sector-gap) / 2 * var(--_dir));
     --_rp: calc(max(var(--_out), var(--_h2)) * 54.2%);
     --_rq: calc(var(--_ri) * 50%);
-    --_c: min(var(--chart-corner, 0), (var(--_ro) - var(--_ri)) / 2);
+    --_c: min(var(--sb-chart-corner, 0), (var(--_ro) - var(--_ri)) / 2);
     --_rm: calc((var(--_ri) + var(--_ro)) / 2);
     --_t: calc(var(--_c) / max(var(--_rm), 0.001) * 1rad);
     --_trim: calc(var(--_t) - 1deg + min(1deg, var(--_c) * 100000deg));
-    --_color: var(--chart-color, var(--chart-1));
+    --_color: var(--sb-chart-series-color, var(--chart-1));
     position: absolute;
     inset: 0;
     background: conic-gradient(from calc(90deg - var(--_hi) + var(--_trim)), var(--_color) 0 calc(var(--_hi) - var(--_lo) - 2 * var(--_trim)), rgba(0, 0, 0, 0) 0);
@@ -621,15 +621,15 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background-color: var(--chart-color, var(--muted));
-    mask: radial-gradient(circle closest-side, rgba(0, 0, 0, 0) calc(var(--chart-inner, 0) * 100% - 0.5px), #000 calc(var(--chart-inner, 0) * 100% + 0.5px), #000 calc(var(--chart-outer, 0.8) * 100% - 0.5px), rgba(0, 0, 0, 0) calc(var(--chart-outer, 0.8) * 100% + 0.5px));
+    background-color: var(--sb-chart-series-color, var(--muted));
+    mask: radial-gradient(circle closest-side, rgba(0, 0, 0, 0) calc(var(--sb-chart-inner, 0) * 100% - 0.5px), #000 calc(var(--sb-chart-inner, 0) * 100% + 0.5px), #000 calc(var(--sb-chart-outer, 0.8) * 100% - 0.5px), rgba(0, 0, 0, 0) calc(var(--sb-chart-outer, 0.8) * 100% + 0.5px));
   }
   .chart-radial-grid::before {
     position: absolute;
     inset: 0;
     content: "";
     background: linear-gradient(var(--border) 0 0) 50% 50%/1px 100% no-repeat, linear-gradient(var(--border) 0 0) 50% 50%/100% 1px no-repeat;
-    mask: radial-gradient(circle closest-side, rgba(0, 0, 0, 0) calc(var(--chart-inner, 0) * 100%), #000 calc(var(--chart-inner, 0) * 100%) calc(var(--chart-outer, 0.8) * 100%), rgba(0, 0, 0, 0) calc(var(--chart-outer, 0.8) * 100%));
+    mask: radial-gradient(circle closest-side, rgba(0, 0, 0, 0) calc(var(--sb-chart-inner, 0) * 100%), #000 calc(var(--sb-chart-inner, 0) * 100%) calc(var(--sb-chart-outer, 0.8) * 100%), rgba(0, 0, 0, 0) calc(var(--sb-chart-outer, 0.8) * 100%));
   }
   .chart-radial-grid .chart-point::before {
     position: absolute;
@@ -661,7 +661,7 @@
     height: 1px;
     margin-top: -0.5px;
     content: "";
-    background-color: var(--chart-color, var(--chart-1));
+    background-color: var(--sb-chart-series-color, var(--chart-1));
     transform: rotate(calc(-1 * var(--_m))) translateX(calc(var(--_ro) * 50cqmin));
     transform-origin: 0 50%;
   }
@@ -714,8 +714,8 @@
     --sb-chart-fill-opacity: 0.6;
     --sb-chart-stroke-width: 2px;
     --sb-chart-dot-size: 8px;
-    --_n: var(--chart-axes, 6);
-    --_r: var(--chart-radius, 0.8);
+    --_n: var(--sb-chart-axes, 6);
+    --_r: var(--sb-chart-radius, 0.8);
     --_g: calc(var(--_r) * var(--sb-chart-grid-size));
     --_x0: sin(min(0, var(--_n)) / var(--_n) * 1turn);
     --_y0: cos(min(0, var(--_n)) / var(--_n) * 1turn);
@@ -816,7 +816,7 @@
   }
   .chart-radar-grid-fill {
     --sb-chart-grid-color: color-mix(in oklch, var(--border) 20%, transparent);
-    background-color: color-mix(in oklch, var(--chart-color, var(--chart-1)) 20%, transparent);
+    background-color: color-mix(in oklch, var(--sb-chart-series-color, var(--chart-1)) 20%, transparent);
     clip-path: polygon(calc(50% + var(--_g) * 50% * var(--_x0)) calc(50% - var(--_g) * 50% * var(--_y0)), calc(50% + var(--_g) * 50% * var(--_x1)) calc(50% - var(--_g) * 50% * var(--_y1)), calc(50% + var(--_g) * 50% * var(--_x2)) calc(50% - var(--_g) * 50% * var(--_y2)), calc(50% + var(--_g) * 50% * var(--_x3)) calc(50% - var(--_g) * 50% * var(--_y3)), calc(50% + var(--_g) * 50% * var(--_x4)) calc(50% - var(--_g) * 50% * var(--_y4)), calc(50% + var(--_g) * 50% * var(--_x5)) calc(50% - var(--_g) * 50% * var(--_y5)), calc(50% + var(--_g) * 50% * var(--_x6)) calc(50% - var(--_g) * 50% * var(--_y6)), calc(50% + var(--_g) * 50% * var(--_x7)) calc(50% - var(--_g) * 50% * var(--_y7)), calc(50% + var(--_g) * 50% * var(--_x8)) calc(50% - var(--_g) * 50% * var(--_y8)), calc(50% + var(--_g) * 50% * var(--_x9)) calc(50% - var(--_g) * 50% * var(--_y9)), calc(50% + var(--_g) * 50% * var(--_x10)) calc(50% - var(--_g) * 50% * var(--_y10)), calc(50% + var(--_g) * 50% * var(--_x11)) calc(50% - var(--_g) * 50% * var(--_y11)));
   }
   .chart-radar-grid-fill > *::after {
@@ -832,25 +832,25 @@
     content: none;
   }
   .chart-radar-grid-circle.chart-radar-grid-fill {
-    background: color-mix(in oklch, var(--chart-color, var(--chart-1)) 20%, transparent);
+    background: color-mix(in oklch, var(--sb-chart-series-color, var(--chart-1)) 20%, transparent);
   }
   .chart-radar-grid-no-spokes > *::before {
     content: none;
   }
   .chart-radar .chart-series {
-    --_v0: calc(var(--chart-v1, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
-    --_v1: calc(var(--chart-v2, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
-    --_v2: calc(var(--chart-v3, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
-    --_v3: calc(var(--chart-v4, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
-    --_v4: calc(var(--chart-v5, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
-    --_v5: calc(var(--chart-v6, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
-    --_v6: calc(var(--chart-v7, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
-    --_v7: calc(var(--chart-v8, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
-    --_v8: calc(var(--chart-v9, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
-    --_v9: calc(var(--chart-v10, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
-    --_v10: calc(var(--chart-v11, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
-    --_v11: calc(var(--chart-v12, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
-    background-color: var(--chart-color);
+    --_v0: calc(var(--sb-chart-v1, var(--sb-chart-v1, 0)) / var(--sb-chart-max, 100) * var(--_r) * 50%);
+    --_v1: calc(var(--sb-chart-v2, var(--sb-chart-v1, 0)) / var(--sb-chart-max, 100) * var(--_r) * 50%);
+    --_v2: calc(var(--sb-chart-v3, var(--sb-chart-v1, 0)) / var(--sb-chart-max, 100) * var(--_r) * 50%);
+    --_v3: calc(var(--sb-chart-v4, var(--sb-chart-v1, 0)) / var(--sb-chart-max, 100) * var(--_r) * 50%);
+    --_v4: calc(var(--sb-chart-v5, var(--sb-chart-v1, 0)) / var(--sb-chart-max, 100) * var(--_r) * 50%);
+    --_v5: calc(var(--sb-chart-v6, var(--sb-chart-v1, 0)) / var(--sb-chart-max, 100) * var(--_r) * 50%);
+    --_v6: calc(var(--sb-chart-v7, var(--sb-chart-v1, 0)) / var(--sb-chart-max, 100) * var(--_r) * 50%);
+    --_v7: calc(var(--sb-chart-v8, var(--sb-chart-v1, 0)) / var(--sb-chart-max, 100) * var(--_r) * 50%);
+    --_v8: calc(var(--sb-chart-v9, var(--sb-chart-v1, 0)) / var(--sb-chart-max, 100) * var(--_r) * 50%);
+    --_v9: calc(var(--sb-chart-v10, var(--sb-chart-v1, 0)) / var(--sb-chart-max, 100) * var(--_r) * 50%);
+    --_v10: calc(var(--sb-chart-v11, var(--sb-chart-v1, 0)) / var(--sb-chart-max, 100) * var(--_r) * 50%);
+    --_v11: calc(var(--sb-chart-v12, var(--sb-chart-v1, 0)) / var(--sb-chart-max, 100) * var(--_r) * 50%);
+    background-color: var(--sb-chart-series-color);
     opacity: var(--sb-chart-fill-opacity);
     clip-path: polygon(calc(50% + var(--_v0) * var(--_x0)) calc(50% - var(--_v0) * var(--_y0)), calc(50% + var(--_v1) * var(--_x1)) calc(50% - var(--_v1) * var(--_y1)), calc(50% + var(--_v2) * var(--_x2)) calc(50% - var(--_v2) * var(--_y2)), calc(50% + var(--_v3) * var(--_x3)) calc(50% - var(--_v3) * var(--_y3)), calc(50% + var(--_v4) * var(--_x4)) calc(50% - var(--_v4) * var(--_y4)), calc(50% + var(--_v5) * var(--_x5)) calc(50% - var(--_v5) * var(--_y5)), calc(50% + var(--_v6) * var(--_x6)) calc(50% - var(--_v6) * var(--_y6)), calc(50% + var(--_v7) * var(--_x7)) calc(50% - var(--_v7) * var(--_y7)), calc(50% + var(--_v8) * var(--_x8)) calc(50% - var(--_v8) * var(--_y8)), calc(50% + var(--_v9) * var(--_x9)) calc(50% - var(--_v9) * var(--_y9)), calc(50% + var(--_v10) * var(--_x10)) calc(50% - var(--_v10) * var(--_y10)), calc(50% + var(--_v11) * var(--_x11)) calc(50% - var(--_v11) * var(--_y11)));
   }
@@ -917,7 +917,7 @@
     translate: -50% -50%;
   }
   .chart-radar .chart-dot {
-    --_d: calc(var(--chart-value, 0) / var(--chart-max, 100) * var(--_r) * 50%);
+    --_d: calc(var(--sb-chart-value, 0) / var(--sb-chart-max, 100) * var(--_r) * 50%);
     top: calc(50% - var(--_d) * var(--_ay));
     left: calc(50% + var(--_d) * var(--_ax));
   }
@@ -935,13 +935,13 @@
     display: block;
   }
   .chart-axis-radius {
-    --_at: calc(90deg - var(--chart-angle, 90) * 1deg);
+    --_at: calc(90deg - var(--sb-chart-angle, 90) * 1deg);
     position: absolute;
     inset: 0;
     pointer-events: none;
   }
   .chart-axis-radius > * {
-    --_d: calc(var(--chart-value, 0) / var(--chart-max, 100) * var(--_r) * 50%);
+    --_d: calc(var(--sb-chart-value, 0) / var(--sb-chart-max, 100) * var(--_r) * 50%);
     position: absolute;
     top: calc(50% - var(--_d) * cos(var(--_at)));
     left: calc(50% + var(--_d) * sin(var(--_at)));
@@ -1234,10 +1234,10 @@
     color: var(--muted-foreground);
   }
   .chart-tooltip-indicator {
-    --chart-indicator: var(--chart-1);
+    --sb-chart-indicator: var(--chart-1);
     flex-shrink: 0;
-    background-color: var(--chart-indicator);
-    border: var(--bs-border-width) solid var(--chart-indicator);
+    background-color: var(--sb-chart-indicator);
+    border: var(--bs-border-width) solid var(--sb-chart-indicator);
     border-radius: 2px;
   }
   .chart-tooltip-indicator-dot {
