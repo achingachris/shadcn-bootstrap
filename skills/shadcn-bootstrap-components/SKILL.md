@@ -90,6 +90,7 @@ The files are yours now: edit them freely. Upstream changes won't reach them unl
 
 - **CSS**: `import "shadcn-bootstrap"` already contains every component's CSS in your version. If you copied the CSS files instead, import each `<name>.css` after `tokens.css` and `bridge.css`, dependencies' CSS included.
 - **JavaScript**: Dialog, Alert Dialog, Drawer, Sheet, Dropdown Menu, Context Menu, Menubar, Navigation Menu, Select, Combobox, Tabs, Tooltip, Toast, Toggle, Slider, Sidebar, Collapsible, Carousel, Input OTP, Calendar, Date Picker, Navbar (its drawer), Nav Overflow, Scrollspy, Password Strength, Command (its dialog), Breadcrumb (its dropdown), Code Block (its wrap toggle) and Trace (its collapsible rows) rely on Bootstrap's plugins (29 components in all). Close Button only renders `data-bs-dismiss`, which needs the plugin of whatever it closes (Dialog, Drawer, Toast or Alert). The manifest's `bootstrap.js: true` is the authoritative list; `data-bs-` in `<name>.example.html` is not, because some components start the plugin themselves. Bootstrap's JS is ESM and reads `document`, so load it client-side only: `import "bootstrap"` in a Vite entry, `useEffect(() => { import("bootstrap") }, [])` in a Next.js client component.
+- **Plain HTML scripts**: Select with groups, Combobox, Context Menu and Hover Card need the short script shown under Notes on their docs page (keyboard support the React components have built in).
 
 ---
 
