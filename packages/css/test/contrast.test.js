@@ -15,6 +15,24 @@ const bundles = {
   "Bootstrap 6": {
     ...readCss(join(css, "shadcn-bootstrap.css")),
     rings: ["primary", "secondary", "danger", "success", "warning", "info", "inverse"],
+    // The theme classes set these for the element; .theme-success also changes what its fill fades to.
+    hovered: (theme, { declares, declared }) => {
+      const fade = ".theme-success:is(.btn-solid, .badge, .chip)";
+      const fill = `var(--bs-${theme}-bg)`;
+      return {
+        own: {
+          "--bs-theme-bg": fill,
+          "--bs-chip-selected-bg": fill,
+          ...(theme === "success" && declares(fade, "--sb-fill-fade") && { "--sb-fill-fade": declared(fade, "--sb-fill-fade") }),
+        },
+        fills: [
+          [theme === "secondary" ? ".btn-solid.theme-secondary:hover" : ".btn-solid:hover", "--bs-btn-hover-bg"],
+          [theme === "secondary" ? ".btn-solid.theme-secondary:active" : ".btn-solid:active", "--bs-btn-active-bg"],
+          [theme === "secondary" ? "a.badge.theme-secondary:hover" : "a.badge:hover", "background-color"],
+          ['.chip:is(.active, [aria-pressed=true]):where(a, button, [role=button], .combobox-control > *):where(:not(:disabled, .disabled, [aria-disabled=true])):hover', "background-color"],
+        ],
+      };
+    },
     tints: (theme) => [`.bg-subtle-${theme}`, `.bg-muted-${theme}`],
     destructiveItem: { fill: [".menu-item.theme-danger:hover", "background-color"], text: [".menu-item.theme-danger:hover", "color"] },
     menuItems: [
@@ -37,6 +55,16 @@ const bundles = {
   "Bootstrap 5.3": {
     ...readCss(join(css, "v5/shadcn-bootstrap.css")),
     rings: ["primary", "secondary", "danger", "success", "warning", "info", "light", "dark"],
+    hovered: (theme) => {
+      const badge = ".badge:is(a):hover:is(.text-bg-success, .bg-success)";
+      return {
+        fills: [
+          [`.btn-${theme}`, "--bs-btn-hover-bg"],
+          [`.btn-${theme}`, "--bs-btn-active-bg"],
+          ...(theme === "success" ? [[badge, "--bs-success-bg"]] : []),
+        ],
+      };
+    },
     tints: (theme) => [`.bg-${theme}-subtle`],
     destructiveItem: { fill: [".dropdown-item.text-danger", "--bs-dropdown-link-hover-bg"], text: [".dropdown-item.text-danger:hover", "--bs-danger-fg"] },
     menuItems: [
@@ -114,6 +142,18 @@ describe.each(cases)("%s, %s, %s", (name, palette, mode) => {
       }
       const bubble = { fill: declared(".bubble-destructive", "--sb-bubble-bg"), text: declared(".bubble-destructive", "--sb-bubble-color") };
       expect(ratio(bubble.text, surface, bubble.fill), `destructive bubble on ${surface}`).toBeGreaterThanOrEqual(TEXT);
+    }
+  });
+
+  test("solid fills on hover and while pressed", () => {
+    for (const theme of bundle.rings) {
+      const { own = {}, fills } = bundle.hovered(theme, bundle);
+      const hovered = scoped(own);
+      for (const [selector, prop] of fills) {
+        for (const surface of ["--background", "--card", "--popover"]) {
+          expect(hovered(`--bs-${theme}-contrast`, surface, declared(selector, prop)), `${theme}, ${selector} on ${surface}`).toBeGreaterThanOrEqual(TEXT);
+        }
+      }
     }
   });
 

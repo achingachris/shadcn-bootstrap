@@ -84,7 +84,8 @@
 // Flat fills, hover at 90% (80% for secondary).
 @each $theme in $themes {
   $strength: if(sass($theme == "secondary"): 80%; else: 90%);
-  $hover: color-mix(in oklch, var(--bs-#{$theme}-bg) $strength, transparent);
+  $fade: if(sass($theme == "success"): $success-fade; else: transparent);
+  $hover: color-mix(in oklab, var(--bs-#{$theme}-bg) $strength, $fade);
 
   .btn-#{$theme} {
     --bs-btn-color: var(--bs-#{$theme}-contrast);

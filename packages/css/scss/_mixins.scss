@@ -50,6 +50,9 @@ $input-fill-hover: light-dark(var(--accent), fill(7.5%));
   }
 }
 
+// What a green fill mixes with on hover instead of transparent, which is too light under white text.
+$success-fade: light-dark(oklch(0 0 0), transparent);
+
 // Browsers leave out backgrounds in print. This keeps the ones that carry meaning: a checked box, a
 // bar in a chart.
 @mixin print-exact {

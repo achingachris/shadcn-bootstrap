@@ -538,6 +538,10 @@
   }
 }
 @layer custom {
+  .theme-success:is(.btn-solid, .badge, .chip),
+  .theme-success :is(.btn-solid, .badge, .chip):not([class*=theme-]) {
+    --sb-fill-fade: light-dark(oklch(0% 0 0deg), transparent);
+  }
   .theme-danger:is(.theme-subtle, .badge-subtle, .btn-subtle, .avatar-subtle, .chip, .alert:not(.theme-danger), .list-group-item, .table, .table :is(tr, td, th), .accordion-item[open] > .accordion-header, .nav-link.active, .btn-text:is(:hover, :active, .active, .btn-check:has(input:checked)), a.badge-outline:hover),
   .bg-subtle-danger {
     --bs-danger-fg: var(--bs-danger-fg-emphasis);
