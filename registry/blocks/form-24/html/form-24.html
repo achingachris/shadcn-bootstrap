@@ -43,5 +43,47 @@
     <p class="small fg-3 mb-0" role="status">Selected value: <span class="fw-medium">cira</span></p>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+  <script>
+    // Arrow keys for options in groups, and the listbox role on the list instead of the whole popup.
+    (function installComboboxHelper(doc) {
+      // Bootstrap writes both attributes again on every update, so once a popup has opened, watch them.
+      const watched = new WeakSet();
+      doc.addEventListener("show.bs.combobox", (event) => {
+        const trigger = event.target;
+        const menu = trigger.parentElement?.querySelector(":scope > .menu");
+        const list = menu?.querySelector('[role="listbox"]');
+        if (!menu || !list || watched.has(menu))
+          return;
+        watched.add(menu);
+        list.id ||= `${menu.id}-list`;
+        const nameList = () => {
+          if (menu.getAttribute("role") === "listbox")
+            menu.removeAttribute("role");
+          if (trigger.getAttribute("aria-controls") !== list.id)
+            trigger.setAttribute("aria-controls", list.id);
+        };
+        nameList();
+        const observer = new MutationObserver(nameList);
+        observer.observe(menu, { attributes: true, attributeFilter: ["role"] });
+        observer.observe(trigger, { attributes: true, attributeFilter: ["aria-controls"] });
+      });
+      // On window, so it runs before Bootstrap's handler on document.
+      doc.defaultView?.addEventListener("keydown", (event) => {
+        if (event.defaultPrevented || event.isComposing || !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key))
+          return;
+        const current = event.target.closest?.(".menu-item[data-bs-value]");
+        const menu = current?.closest(".menu");
+        if (!current || !menu)
+          return;
+        event.preventDefault();
+        event.stopPropagation();
+        const items = [...menu.querySelectorAll(".menu-item[data-bs-value]:not(.disabled, :disabled)")].filter((item) => item.getClientRects().length > 0);
+        const index = items.indexOf(current);
+        const last = items.length - 1;
+        const next = event.key === "Home" ? 0 : event.key === "End" ? last : event.key === "ArrowDown" ? (index < last ? index + 1 : 0) : index > 0 ? index - 1 : last;
+        items[next]?.focus();
+      }, true);
+    })(document);
+  </script>
 </body>
 </html>

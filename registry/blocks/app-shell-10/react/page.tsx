@@ -1,7 +1,7 @@
 import { FileText, Plus, Upload } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia } from "@/components/ui/empty";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 
 export default function Page() {
   return (
@@ -11,7 +11,9 @@ export default function Page() {
           <EmptyMedia variant="icon">
             <FileText size={20} aria-hidden="true" />
           </EmptyMedia>
-          <h1 data-slot="empty-title" className="empty-title">No project briefs yet</h1>
+          <EmptyTitle asChild>
+            <h1>No project briefs yet</h1>
+          </EmptyTitle>
           <EmptyDescription>
             Start with one plain brief or import Markdown notes from your team. You can invite reviewers once the first
             draft is ready.
