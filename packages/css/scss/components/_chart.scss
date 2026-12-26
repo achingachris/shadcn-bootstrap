@@ -64,6 +64,23 @@ $chart-max-axes: 12;
     min-width: 0;
     font-size: var(--sb-chart-font-size);
     color: var(--sb-chart-color);
+
+    @include print-exact;
+
+    @media print {
+      break-inside: avoid;
+    }
+
+    // Forced colors would drop the series colors, so nothing of the chart would show.
+    @media (forced-colors: active) {
+      :is(.chart-bar, .chart-series, .chart-segment, .chart-sector, .chart-dot, .chart-legend-swatch, .chart-tooltip-indicator) {
+        forced-color-adjust: none;
+      }
+
+      .chart-label:not(.chart-label-inside) {
+        forced-color-adjust: auto;
+      }
+    }
   }
 
   .chart-plot {
@@ -609,8 +626,9 @@ $chart-max-axes: 12;
     --_v: var(--chart-value, 0);
     --_base: var(--chart-base, clamp(var(--_min), 0, var(--_max)));
     --_lo: min(var(--_base), var(--_base) + var(--_v));
-    // Category gap: a share of the band on both sides of the group.
-    --_g: calc(var(--sb-chart-bar-category-gap) * 100cqi);
+    // Category gap: a share of the band on both sides of the group. Not in cqi: Firefox gets
+    // container units wrong in print, and the bars would have no width.
+    --_g: calc(var(--sb-chart-bar-category-gap) * 100%);
     --_ms: 0;
     --_me: 0;
 
@@ -736,6 +754,11 @@ $chart-max-axes: 12;
       height: auto;
       margin-block: var(--_ms) var(--_me);
       margin-inline: 0;
+
+      // A percentage margin is always a share of the width, so print gets a fixed gap instead.
+      @media print {
+        --_g: 0.125rem;
+      }
 
       > .chart-label {
         inset-block: 0;

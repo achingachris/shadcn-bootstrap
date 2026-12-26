@@ -33,6 +33,8 @@
 
     box-shadow: $shadow-xs;
 
+    @include print-exact;
+
     // The dot is drawn in currentcolor: shadcn fills it with --primary. A .theme-* radio keeps
     // Bootstrap's filled circle (--bs-theme-bg), so its dot takes the theme's contrast color.
     &:checked {

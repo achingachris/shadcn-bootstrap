@@ -68,6 +68,13 @@
       background-color: var(--sb-switch-thumb-checked-bg);
     }
 
+    @media (forced-colors: active) {
+      &::before,
+      &:checked::before {
+        background-color: CanvasText;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       transition: none;
 

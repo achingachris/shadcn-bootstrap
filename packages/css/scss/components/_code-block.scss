@@ -274,7 +274,7 @@
     background-color: color-mix(in oklch, var(--destructive) 10%, transparent);
 
     &::after {
-      color: var(--destructive);
+      color: var(--bs-danger-fg-emphasis);
       content: "\2212"; // minus sign
     }
   }

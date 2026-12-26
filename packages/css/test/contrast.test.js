@@ -93,6 +93,10 @@ describe.each(cases)("%s, %s, %s", (name, palette, mode) => {
     const error = { bg: declared(".attachment-error", "--sb-attachment-bg"), text: declared(".attachment-error", "--sb-attachment-color") };
     expect(ratio(error.text, "--background", error.bg), "failed attachment").toBeGreaterThanOrEqual(TEXT);
 
+    // The highlighted destructive item of a menu: a tint of --destructive on the popover.
+    const tint = mode === "light" ? "10%" : "20%";
+    expect(ratio("--bs-danger-fg-emphasis", "--popover", `color-mix(in oklch, var(--destructive) ${tint}, transparent)`), "destructive menu item").toBeGreaterThanOrEqual(TEXT);
+
     const choice = (state) => declared(".questionnaire", `--sb-questionnaire-choice-${state}`);
     for (const state of ["bg", "hover-bg"]) {
       expect(ratio("--muted-foreground", "--background", choice(state)), `questionnaire ${state}`).toBeGreaterThanOrEqual(TEXT);

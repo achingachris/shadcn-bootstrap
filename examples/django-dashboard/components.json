@@ -48,7 +48,7 @@
       "version": "0.0.9",
       "dependency": true,
       "files": {
-        "static/css/components/field.css": "e9e4b1232fe24090f5b6304fa13718f9abca046fe499fcddf2676f66e35e9ae7"
+        "static/css/components/field.css": "56201da1c11762d645c60650f776526ca82035d38e12bd9abd73fc2c5cc931cd"
       }
     },
     "input": {
@@ -76,14 +76,14 @@
       "version": "0.0.9",
       "dependency": true,
       "files": {
-        "static/css/components/checkbox.css": "d53565c452201981b5a46d4b5df3a02dccc241de5e5471b721de7ec3d16aecda"
+        "static/css/components/checkbox.css": "43b6d4745cfd247c291bd99a3a2a91dc92949543237930972c7376c1fa2915c5"
       }
     },
     "radio-group": {
       "version": "0.0.9",
       "dependency": true,
       "files": {
-        "static/css/components/radio-group.css": "3efe91254bc2c3209aa0191ee44ffc70cfaac44ab8f35983aae67eafa7bfd83d"
+        "static/css/components/radio-group.css": "9a9514d970a32f89c43ca872ad2e968f58270feb01102588ae2ef5d5409a331a"
       }
     },
     "alert": {
@@ -97,7 +97,7 @@
       "version": "0.0.9",
       "files": {
         "bootstrap_forms.py": "de0e15e148387f6f62737161dab712a54e1985b90b16d4ba151a5dd190068aed",
-        "templates/ui/form.html": "e6854db0f658e0c5c35c095e2f8d6ff910187fb9b3741e4a6d5cb7d2873478b9",
+        "templates/ui/form.html": "bcc8d2a599034756ee5cfcf419266b81d978bbe746b3d1f648860e62f8adbe49",
         "templates/ui/field.html": "d8c32fd3f6db2536e353785614d730fa5872391a93e5136977feb4e1eff635dd",
         "templates/ui/choices.html": "60461906049691ea19864b0054e48008ed80c27a8fa97a03b353c1bfeedecd4b",
         "templates/ui/errors.html": "c77fa0de5c89c2771e8fcd43ab33f82137f8db4eb4c7520e4156636aeb8cde3c"
@@ -112,13 +112,13 @@
     "chart": {
       "version": "0.0.9",
       "files": {
-        "static/css/components/chart.css": "3973567904ea64e32ae6c1b6b34d63b6b4d2097869b55c10a2eaf7c61ba57646"
+        "static/css/components/chart.css": "ee1080d63534d55087eeab1c8fa1283a0ca0c57f5cc3bc13e575d985a7cc5d77"
       }
     },
     "pagination": {
       "version": "0.0.9",
       "files": {
-        "static/css/components/pagination.css": "ff67f32d96098ad8e36e902a811db54f30a0dc97ed3b6fab504f3f096ab762bf"
+        "static/css/components/pagination.css": "c91763c6243741083dc26581fae0e9c1dbebf7b168ecb68f24c8e6c6ecad2141"
       }
     },
     "separator": {

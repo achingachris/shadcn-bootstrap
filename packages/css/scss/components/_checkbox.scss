@@ -13,6 +13,8 @@
     border-radius: 4px;
     box-shadow: $shadow-xs;
 
+    @include print-exact;
+
     &:focus-visible {
       border-color: var(--ring);
 

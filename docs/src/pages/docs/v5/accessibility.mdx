@@ -14,7 +14,8 @@ shadcn/ui builds on Radix, which handles focus, keyboard and ARIA in JavaScript.
 | Component | What you get |
 | --- | --- |
 | Dialog, Alert Dialog, Sheet, Drawer | Bootstrap's Modal and Offcanvas: Tab stays inside, Escape closes, focus returns to the trigger, `role="dialog"` and `aria-modal` while open |
-| Dropdown Menu, Context Menu, Menubar | Arrow keys, Escape closes. The components add Home, End and submenus that open with the arrow key. There is no type-to-jump (typeahead) |
+| Dropdown Menu, Menubar | Arrow keys, Escape closes. The components add Home, End and submenus that open with the arrow key. There is no type-to-jump (typeahead) |
+| Context Menu | The same keys as Dropdown Menu. Shift+F10 or the Menu key opens it on its first item, and focus returns to the trigger when it closes (plain HTML needs the script on [its page](/docs/v5/components/context-menu/#notes)) |
 | Navigation Menu | Tab moves through the triggers and links, Enter or Space opens a trigger, Escape closes the panel. The arrow keys do not move between links: they aren't `.dropdown-item`s, which Bootstrap's keyboard handling works on |
 | Native Select | The browser's own `<select>`: keyboard, typeahead and the phone's picker |
 | Tabs | `role="tablist"`, arrow keys, Home and End between tabs, the panel linked with `aria-controls` |
@@ -56,6 +57,8 @@ export const focusV6 = `<div class="d-flex flex-wrap gap-3 align-items-center">
 <V5Example title="Press Tab to move through these" code={focus} v6={focusV6} minHeight="7rem" />
 
 The ring is solid where shadcn/ui draws it at 50%, and `--ring` is a little darker: it has at least 3:1 against `--background` and `--card` in every base color, light and dark (WCAG 2.2 AA; shadcn/ui's is about 1.5:1 in light mode). So have the red, green, amber and blue rings of invalid and themed controls. An accent that is too light for it, such as yellow in light mode, keeps the base color's ring when it comes from the [theme generator](/docs/v5/themes/). If you set `--ring` yourself, check it against both surfaces.
+
+Items in menus, Select and Command mark the focused one with the `--accent` fill instead of a ring, as in shadcn/ui. That fill is faint (about 1.1:1 against the menu), so set a stronger `--accent` if your users need one.
 
 ## Labels and names
 
@@ -110,11 +113,11 @@ When someone asks their system for more contrast (`prefers-contrast: more`), bor
 
 ## Forced colors
 
-In forced colors mode (Windows high contrast themes), the browser replaces page colors with a few system colors and drops shadows. Borders and the focus rings drawn as an `outline` stay. Buttons draw their ring as a `box-shadow`, as Bootstrap 5.3 does, so they get an `outline` in this mode instead. Check custom components that rely on background colors or shadows alone.
+In forced colors mode (Windows high contrast themes), the browser replaces page colors with a few system colors and drops shadows. Borders and the focus rings drawn as an `outline` stay. Buttons draw their ring as a `box-shadow`, as Bootstrap 5.3 does, so they get an `outline` in this mode instead. Pressed toggles and the current page of a pagination take the system selection colors, and charts keep their own series colors. Check custom components that rely on background colors or shadows alone.
 
 ## Print
 
-Printed pages use the light colors even in dark mode, since browsers leave out backgrounds. The Sidebar, its trigger and toasts stay off paper. Hide other controls with `d-print-none`.
+Printed pages use the light colors even in dark mode, since browsers leave out backgrounds. Checked boxes, switches, sliders, progress bars and charts keep theirs, so their values still show. The Sidebar, its trigger and toasts stay off paper. Hide other controls with `d-print-none`.
 
 ## Right to left
 

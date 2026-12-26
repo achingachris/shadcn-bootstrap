@@ -13,6 +13,14 @@
     align-items: center;
     margin-block-end: 0;
   }
+  @media (forced-colors: active) {
+    .pagination .btn[aria-current=page] {
+      color: HighlightText;
+      background-color: Highlight;
+      outline-color: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
   .pagination-previous,
   .pagination-next {
     --bs-btn-padding-x: 0.625rem;

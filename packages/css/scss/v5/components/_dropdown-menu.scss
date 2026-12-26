@@ -102,7 +102,8 @@ $breakpoints: ("": 0, "-sm": 576px, "-md": 768px, "-lg": 992px, "-xl": 1200px, "
     opacity: 0.5;
   }
 
-  // Destructive (shadcn variant="destructive"): red text, red-tinted highlight.
+  // Destructive (shadcn variant="destructive"): red text, red-tinted highlight. On the tint the
+  // text is a darker red (lighter in dark mode), for 4.5:1.
   &.text-danger {
     --bs-dropdown-link-hover-bg: light-dark(
       color-mix(in oklch, var(--destructive) 10%, transparent),
@@ -112,6 +113,14 @@ $breakpoints: ("": 0, "-sm": 576px, "-md": 768px, "-lg": 992px, "-xl": 1200px, "
 
     svg {
       color: inherit;
+    }
+
+    // .text-danger reads this variable.
+    &:hover,
+    &:focus,
+    &:active,
+    &.active {
+      --bs-danger-fg: var(--bs-danger-fg-emphasis);
     }
   }
 }
