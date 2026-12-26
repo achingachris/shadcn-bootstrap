@@ -46,15 +46,15 @@ export default function Page() {
       </header>
 
       <Field>
-        <FieldLabel>Owner</FieldLabel>
+        <FieldLabel id="owner-label">Owner</FieldLabel>
         <Combobox value={value} onValueChange={setValue}>
-          <ComboboxTrigger className="w-100 justify-content-between">
+          <ComboboxTrigger aria-labelledby="owner-label" className="w-100 justify-content-between">
             <ComboboxValue placeholder="Select a person" />
           </ComboboxTrigger>
           <ComboboxContent>
             <ComboboxInput placeholder="Search people" />
             <ComboboxEmpty>No people found.</ComboboxEmpty>
-            <ComboboxList>
+            <ComboboxList aria-label="People">
               {Object.entries(people).map(([group, members]) => (
                 <ComboboxGroup key={group}>
                   <ComboboxLabel>{group}</ComboboxLabel>

@@ -148,7 +148,7 @@ export default function Page() {
           Back
         </Button>
 
-        <div className="d-flex align-items-center gap-2" role="group" aria-label="Tour slides">
+        <div className="d-flex align-items-center" role="group" aria-label="Tour slides">
           {slides.map((item, i) => {
             const current = !finished && i === index;
             return (
@@ -161,16 +161,18 @@ export default function Page() {
                   setFinished(false);
                   setIndex(i);
                 }}
-                style={{
-                  width: current ? "1.75rem" : "0.5rem",
-                  height: "0.5rem",
-                  padding: 0,
-                  border: 0,
-                  borderRadius: "999px",
-                  background: current ? "var(--foreground)" : "var(--border)",
-                  cursor: "pointer",
-                }}
-              />
+                className="d-inline-flex align-items-center justify-content-center p-0 border-0 bg-transparent"
+                style={{ minWidth: "1.5rem", height: "1.5rem", cursor: "pointer" }}
+              >
+                <span
+                  style={{
+                    width: current ? "1.75rem" : "0.5rem",
+                    height: "0.5rem",
+                    borderRadius: "999px",
+                    background: current ? "var(--foreground)" : "var(--border)",
+                  }}
+                />
+              </button>
             );
           })}
         </div>

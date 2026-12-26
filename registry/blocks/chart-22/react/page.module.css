@@ -16,13 +16,11 @@
     width: 0.7rem;
     height: 0.7rem;
     border-radius: 0.125rem;
-    border: 0;
-    padding: 0;
   }
 
-  .cell:focus-visible {
+  .wrap:focus-visible {
     outline: 2px solid var(--ring);
-    outline-offset: 1px;
+    outline-offset: 2px;
   }
 
   .months {

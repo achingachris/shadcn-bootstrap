@@ -29,7 +29,7 @@ export default function Page() {
   const [expanded, setExpanded] = useState(true);
 
   return (
-    <div className="min-vh-100 d-flex flex-column bg-body">
+    <main className="min-vh-100 d-flex flex-column bg-body">
       <header className="px-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-3">
         <div>
           <p className="small fg-3 mb-0">Agent turn</p>
@@ -83,7 +83,7 @@ export default function Page() {
                     </TraceLine>
 
                     <TraceCollapsible defaultOpen>
-                      <TraceCollapsibleTrigger asChild>
+                      <TraceCollapsibleTrigger>
                         <TraceLine>
                           <TraceIcon>
                             <Terminal size={14} />
@@ -109,7 +109,7 @@ hint: clear .turbo and retry`}
                     </TraceLine>
 
                     <TraceCollapsible>
-                      <TraceCollapsibleTrigger asChild>
+                      <TraceCollapsibleTrigger>
                         <TraceLine>
                           <TraceIcon>
                             <Wrench size={14} />
@@ -144,6 +144,6 @@ hint: clear .turbo and retry`}
           </Message>
         </MessageScrollerContent>
       </MessageScroller>
-    </div>
+    </main>
   );
 }

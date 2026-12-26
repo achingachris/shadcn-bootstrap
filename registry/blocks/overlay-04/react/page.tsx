@@ -26,6 +26,8 @@ const sections = [
   ["Risks", "Known gaps, workarounds, and support macros."],
 ];
 
+const slug = (text: string) => text.toLowerCase().replace(/\W+/g, "-");
+
 export default function Page() {
   return (
     <main className="min-vh-100 px-7 py-9">
@@ -70,8 +72,8 @@ export default function Page() {
                       </Field>
                       {sections.map(([label, hint]) => (
                         <Field key={label}>
-                          <FieldLabel htmlFor={`section-${label}`}>{label}</FieldLabel>
-                          <Textarea id={`section-${label}`} rows={5} placeholder={hint} />
+                          <FieldLabel htmlFor={`section-${slug(label)}`}>{label}</FieldLabel>
+                          <Textarea id={`section-${slug(label)}`} rows={5} placeholder={hint} />
                         </Field>
                       ))}
                     </FieldGroup>

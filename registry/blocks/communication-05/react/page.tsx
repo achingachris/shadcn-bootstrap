@@ -81,7 +81,7 @@ export default function Page() {
         ))}
       </div>
 
-      <AttachmentGroup aria-label="Attachments" className="d-flex flex-column gap-2">
+      <AttachmentGroup role="group" aria-label="Attachments" className="d-flex flex-column gap-2">
         <Attachment className="border p-3 d-flex align-items-center gap-3" style={{ borderRadius: "var(--radius)" }}>
           <AttachmentMedia>
             <Paperclip size={16} aria-hidden="true" />

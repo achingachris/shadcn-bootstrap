@@ -45,7 +45,7 @@ export function NavUser({
             <DropdownMenuLabel className="p-0 fw-normal">
               <div className="d-flex align-items-center gap-3 px-1 py-2 text-start fs-sm">
                 <Avatar className="rounded-6">
-                  <AvatarImage src={user.avatar} alt={user.name} />
+                  <AvatarImage src={user.avatar} alt="" />
                   <AvatarFallback className="rounded-6">CN</AvatarFallback>
                 </Avatar>
                 <div className="d-grid flex-grow-1 text-start fs-sm lh-sm" style={{ minWidth: 0 }}>

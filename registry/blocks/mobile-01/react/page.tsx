@@ -28,9 +28,9 @@ export default function Page() {
 
   return (
     <main className="min-vh-100 d-flex align-items-center justify-content-center p-4 bg-1">
-      <div className={styles.frame} aria-label="Phone preview">
-        <div className={styles.map} aria-hidden="true">
-          <div className={styles.pin}>
+      <div className={styles.frame} role="group" aria-label="Phone preview">
+        <div className={styles.map}>
+          <div className={styles.pin} aria-hidden="true">
             <MapPin size={16} />
           </div>
           <div className="position-absolute top-0 start-0 end-0 p-3 d-flex justify-content-between gap-2">
@@ -44,7 +44,6 @@ export default function Page() {
         <section
           className={`${styles.sheet} ${snapClass[snap]}`}
           aria-label="Nearby places"
-          aria-expanded={snap !== "peek"}
         >
           <div className={styles.handle} aria-hidden="true" />
           <div className="px-3 pb-2 d-flex align-items-center justify-content-between gap-2">

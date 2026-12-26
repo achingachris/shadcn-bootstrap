@@ -100,9 +100,9 @@ export default function Page() {
                 onClick={() => setIndex((value) => (value - 1 + images.length) % images.length)}
               >
                 <ChevronLeft size={15} aria-hidden="true" />
-                Prev
+                Previous
               </Button>
-              <div className={styles.thumbs} role="tablist" aria-label="Thumbnails">
+              <div className={styles.thumbs} role="group" aria-label="Thumbnails">
                 {images.map((image, imageIndex) => (
                   <button
                     key={image.caption}

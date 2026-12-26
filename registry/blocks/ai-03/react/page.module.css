@@ -15,11 +15,6 @@
     color: var(--accent-foreground);
   }
 
-  .active :global(.fg-3) {
-    color: inherit;
-    opacity: 0.75;
-  }
-
   @media (max-width: 767.98px) {
     .shell {
       grid-template-columns: 1fr;

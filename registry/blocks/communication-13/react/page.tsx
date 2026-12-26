@@ -6,13 +6,8 @@ import { Bell } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
+import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 type Item = { id: string; name: string; initials: string; text: string; time: string; unread: boolean; kind: "all" | "mentions" };
@@ -33,19 +28,23 @@ export default function Page() {
 
   return (
     <main className="p-4 md:p-7 d-flex justify-content-center">
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild data-bs-placement="bottom-end" data-bs-strategy="fixed">
-          <Button type="button" variant="outline" className="position-relative" aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`}>
+      <h1 className="visually-hidden">Notifications</h1>
+      <Popover id="notifications">
+        <PopoverTrigger asChild>
+          <Button type="button" variant="outline">
             <Bell size={16} aria-hidden="true" />
             Notifications
             {unread > 0 ? (
-              <Badge className="ms-1">{unread}</Badge>
+              <Badge className="ms-1">
+                {unread}
+                <span className="visually-hidden"> unread</span>
+              </Badge>
             ) : null}
           </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent className="p-0" style={{ width: "22rem" }}>
+        </PopoverTrigger>
+        <PopoverContent align="end" className="p-0" style={{ width: "22rem" }} aria-label="Notifications">
           <div className="px-3 py-2 d-flex align-items-center justify-content-between">
-            <DropdownMenuLabel className="p-0">Notifications</DropdownMenuLabel>
+            <PopoverTitle>Notifications</PopoverTitle>
             <Button
               type="button"
               size="sm"
@@ -56,7 +55,7 @@ export default function Page() {
               Mark all read
             </Button>
           </div>
-          <DropdownMenuSeparator className="my-0" />
+          <Separator />
           <Tabs defaultValue="all" className="px-2 pb-2 pt-2">
             <TabsList className="w-100">
               <TabsTrigger value="all">All</TabsTrigger>
@@ -91,8 +90,8 @@ export default function Page() {
               </TabsContent>
             ))}
           </Tabs>
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </PopoverContent>
+      </Popover>
     </main>
   );
 }

@@ -40,7 +40,7 @@ export default function Page() {
               <CardDescription>1,284 activities in the last year</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className={styles.wrap}>
+              <div className={styles.wrap} role="region" aria-label="Contributions by day" tabIndex={0}>
                 <div className={styles.months} aria-hidden="true">
                   {months.map((m) => (
                     <span key={m} className={styles.month}>
@@ -48,15 +48,13 @@ export default function Page() {
                     </span>
                   ))}
                 </div>
-                <div className={styles.graph} role="img" aria-label="Contribution graph for the past year">
+                <div className={styles.graph} role="img" aria-label="Contribution graph for the past year, 1,284 activities">
                   {cells.map((c) => (
-                    <button
+                    <span
                       key={c.key}
-                      type="button"
                       className={styles.cell}
                       style={{ background: colors[c.level] }}
                       title={`Week ${c.week + 1}, day ${c.day + 1}: level ${c.level}`}
-                      aria-label={`Week ${c.week + 1}, weekday ${c.day + 1}, intensity ${c.level} of 4`}
                     />
                   ))}
                 </div>

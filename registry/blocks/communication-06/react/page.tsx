@@ -97,7 +97,7 @@ export default function Page() {
           </Field>
         </FieldGroup>
 
-        <AttachmentGroup aria-label="Attachments" className="d-flex flex-wrap gap-2">
+        <AttachmentGroup role="group" aria-label="Attachments" className="d-flex flex-wrap gap-2">
           <Attachment size="sm" className="border px-2 py-1 d-flex align-items-center gap-2" style={{ borderRadius: "var(--radius)" }}>
             <AttachmentMedia><Paperclip size={14} aria-hidden="true" /></AttachmentMedia>
             <AttachmentContent><AttachmentTitle className="small mb-0">friday-note.md</AttachmentTitle></AttachmentContent>
