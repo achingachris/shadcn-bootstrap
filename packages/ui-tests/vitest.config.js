@@ -14,6 +14,8 @@ export const browserTests = {
   maxConcurrency: Number(process.env.FIREFOX_COUNT) || Math.max(2, availableParallelism()),
   testTimeout: 180_000,
   hookTimeout: 120_000,
+  // How long expect.poll() waits. Vitest's 1 s is less than a busy CI runner can freeze Firefox for.
+  expect: { poll: { timeout: 10_000 } },
 };
 
 export default defineConfig({

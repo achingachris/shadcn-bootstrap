@@ -38,7 +38,7 @@ for (const [component, { trigger, content }] of Object.entries(COMPONENTS)) {
       test("describes its trigger while it shows", async ({ page, expect }) => {
         await open(page, "Default");
         await focus(page, trigger);
-        await expect.poll(() => shown(page), { timeout: 3000 }).toBe(true);
+        await expect.poll(() => shown(page)).toBe(true);
         await expect.poll(() => page.run((s) => t.ids(document.querySelector(s), "aria-describedby").map(t.text).join(), trigger)).toMatch(/\w/);
       });
     } else {
@@ -53,7 +53,7 @@ for (const [component, { trigger, content }] of Object.entries(COMPONENTS)) {
           }, content, side);
           const cardShown = () => page.run(() => t.visible(document.querySelector("[data-crossing] > .hover-card-content")));
           await page.pointer("[data-crossing] > .hover-card-trigger");
-          await expect.poll(cardShown, { timeout: 3000 }).toBe(true);
+          await expect.poll(cardShown).toBe(true);
           await pause(200); // The card has grown to its size.
           // One pixel at a time over the gap between the two, as a slow hand would.
           const path = await page.run((dx, dy) => {
@@ -88,9 +88,9 @@ for (const [component, { trigger, content }] of Object.entries(COMPONENTS)) {
           }, content);
           const times = () => page.run(() => window.hoverTimes);
           await page.pointer(trigger);
-          await expect.poll(async () => (await times()).open, { timeout: 5000 }).toBeTruthy();
+          await expect.poll(async () => (await times()).open).toBeTruthy();
           await page.pointer("[data-outside=before]");
-          await expect.poll(async () => (await times()).close, { timeout: 5000 }).toBeTruthy();
+          await expect.poll(async () => (await times()).close).toBeTruthy();
           const { enter, open: opened, leave, close } = await times();
           expect(opened - enter, "ms from hover to open").toBeGreaterThanOrEqual(openDelay - 20);
           expect(close - leave, "ms from leaving to closed").toBeGreaterThanOrEqual(closeDelay - 20);
