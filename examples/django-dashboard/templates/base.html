@@ -17,7 +17,7 @@
 <body>
   {% block body %}{% endblock %}
 
-  <section class="toast-container" aria-label="Notifications" aria-live="polite" aria-relevant="additions text">
+  <section class="toast-container" data-position="bottom-right" aria-label="Notifications" aria-live="polite" aria-relevant="additions text">
     {% for message in messages %}<div class="toast show {% if message.level_tag == 'error' %}theme-danger{% else %}theme-success{% endif %}">
       <div class="toast-title">{{ message }}</div>
       <button type="button" class="toast-close" data-bs-dismiss="toast" aria-label="Close">

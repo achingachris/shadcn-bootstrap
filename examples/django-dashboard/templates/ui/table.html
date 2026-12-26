@@ -1,14 +1,17 @@
 {% comment %}
 Table.
 
-  {% include "ui/table.html" with columns=columns rows=rows caption="Your invoices" %}
-  {% include "ui/table.html" with columns=columns rows=page_obj row="invoices/_row.html" %}
+  {% include "ui/table.html" with columns=columns rows=rows caption="Your invoices" only %}
+  {% include "ui/table.html" with columns=columns rows=page_obj row="invoices/_row.html" only %}
 
 columns: a list of labels, or of dicts: label, class, url (makes the header a link that sorts) and
   sort ("ascending" or "descending" on the sorted one)
 rows: a list of lists of cells. With row, any list: the template named in row gets each one as
   item, and writes its <tr>.
 caption, class, empty (what to say with no rows)
+
+End with "only", so a variable of the page with one of these names (caption, class) stays out. A row's
+template then sees only what you pass here.
 {% endcomment %}<div class="table-container">
   <table class="table{% if class %} {{ class }}{% endif %}">
     {% if caption %}<caption>{{ caption }}</caption>{% endif %}

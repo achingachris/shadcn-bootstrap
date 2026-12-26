@@ -1,12 +1,16 @@
 {% comment %}
 Card.
 
-  {% include "ui/card.html" with title="Invoices" description="Last 30 days" body="invoices/_summary.html" %}
+  {% include "ui/card.html" with title="Invoices" description="Last 30 days" body="invoices/_summary.html" invoices=invoices only %}
 
 title, description, heading (the title's tag, h3 by default), class
 text: a paragraph for the body
-body, action, footer: names of templates to include there. They see the page's variables, and none
-  of the names above, so a card inside a card starts clean.
+body, action, footer: names of templates to include there. They see what you pass here besides the
+  names above, such as invoices.
+
+End with "only", so a variable of the page with one of these names (action, footer, text) stays out.
+A form in the body needs csrf_token=csrf_token too. Without "only" the templates see every variable
+of the page, and so does the card.
 {% endcomment %}<div class="card{% if class %} {{ class }}{% endif %}">
   {% if title or description or action %}<div class="card-header">
     {% if title %}<{{ heading|default:'h3' }} class="card-title">{{ title }}</{{ heading|default:'h3' }}>{% endif %}

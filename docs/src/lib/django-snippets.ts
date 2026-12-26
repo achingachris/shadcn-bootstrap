@@ -84,7 +84,7 @@ export const pageOutput = (major: Major) => `<div>
   <button type="button" class="btn ${outline(major)}">Export</button>
 </div>`;
 
-export const table = `{% include "ui/table.html" with columns=columns rows=rows caption="Your invoices" %}`;
+export const table = `{% include "ui/table.html" with columns=columns rows=rows caption="Your invoices" only %}`;
 export const tableView = `def invoices(request):
     return render(request, "invoices.html", {
         "columns": [
@@ -109,7 +109,7 @@ export const tableOutput = `<div class="table-container" style="width: 24rem">
   </table>
 </div>`;
 
-export const dialog = `{% include "ui/dialog.html" with id="delete" trigger="Delete" title="Delete this invoice?" description="You can't undo this." body="invoices/_delete.html" submit="Delete" submit_variant="destructive" form_id="delete-form" %}`;
+export const dialog = `{% include "ui/dialog.html" with id="delete" trigger="Delete" title="Delete this invoice?" description="You can't undo this." body="invoices/_delete.html" submit="Delete" submit_variant="destructive" form_id="delete-form" invoice=invoice csrf_token=csrf_token only %}`;
 export const dialogBody = `<form method="post" action="{% url 'invoice-delete' invoice.pk %}" id="delete-form">{% csrf_token %}</form>`;
 export const dialogOutput = (major: Major) =>
   major === 5
@@ -200,12 +200,12 @@ export const formOutput = (major: Major) => {
 </form>`;
 };
 
-export const messages = `<section class="toast-container" aria-label="Notifications" aria-live="polite" aria-relevant="additions text">
+export const messages = `<section class="toast-container" data-position="bottom-right" aria-label="Notifications" aria-live="polite" aria-relevant="additions text">
   {% for message in messages %}<div class="toast show">
     <div class="toast-title">{{ message }}</div>
   </div>{% endfor %}
 </section>`;
-export const messagesOutput = `<section class="toast-container" aria-label="Notifications" aria-live="polite" aria-relevant="additions text">
+export const messagesOutput = `<section class="toast-container" data-position="bottom-right" aria-label="Notifications" aria-live="polite" aria-relevant="additions text">
   <div class="toast show">
     <div class="toast-title">The invoice was sent.</div>
   </div>

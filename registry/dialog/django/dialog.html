@@ -1,15 +1,18 @@
 {% comment %}
 Dialog: a button and the dialog it opens.
 
-  {% include "ui/dialog.html" with id="delete" trigger="Delete" title="Delete this invoice?" body="invoices/_delete.html" submit="Delete" form_id="delete-form" %}
+  {% include "ui/dialog.html" with id="delete" trigger="Delete" title="Delete this invoice?" body="invoices/_delete.html" submit="Delete" form_id="delete-form" invoice=invoice csrf_token=csrf_token only %}
 
 id (required), title (required), description
 trigger: the label of the button that opens it. Leave it out and write your own, with
   data-bs-toggle="dialog" data-bs-target="#<id>"
 trigger_variant, submit_variant: a variant of ui/button.html
-body: the name of a template to include. It sees the page's variables, and none of the names here.
+body: the name of a template to include. It sees what you pass here besides these names, such as
+  invoice. A form in it needs csrf_token.
 submit: the label of the button that sends the <form> whose id is form_id (it can be in body)
 cancel: the label of the button that closes the dialog, "Cancel" by default
+
+End with "only", so a variable of the page with one of these names (body, description) stays out.
 {% endcomment %}{% if trigger %}<button type="button" class="btn {% if trigger_variant == 'default' %}btn-solid theme-primary{% elif trigger_variant == 'secondary' %}btn-solid theme-secondary{% elif trigger_variant == 'destructive' %}btn-solid theme-danger{% elif trigger_variant == 'ghost' %}btn-text{% elif trigger_variant == 'link' %}btn-link{% else %}btn-outline{% endif %}" data-bs-toggle="dialog" data-bs-target="#{{ id }}" aria-haspopup="dialog" aria-controls="{{ id }}">{{ trigger }}</button>{% endif %}
 <dialog class="dialog" id="{{ id }}" aria-labelledby="{{ id }}-title"{% if description %} aria-describedby="{{ id }}-description"{% endif %}>
   <div class="dialog-header">

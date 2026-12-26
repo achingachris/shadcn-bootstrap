@@ -11,6 +11,6 @@
   </div>
 </form>
 {% if object %}<div class="form-page border-top pt-5">
-  {% include "ui/dialog.html" with id="delete-document" trigger="Delete document" trigger_variant="destructive" title="Delete this document?" description="You can't undo this." body="documents/_delete.html" submit="Delete" submit_variant="destructive" form_id="delete-form" %}
+  {% include "ui/dialog.html" with id="delete-document" trigger="Delete document" trigger_variant="destructive" title="Delete this document?" description="You can't undo this." body="documents/_delete.html" submit="Delete" submit_variant="destructive" form_id="delete-form" object=object csrf_token=csrf_token only %}
 </div>{% endif %}
 {% endblock %}

@@ -45,7 +45,7 @@ Include them and pass what they need. A comment at the top of each file lists it
 
 <Example code={dj.page} lang="jinja-html" label="templates/invoices.html" title="Two buttons" srcdoc={v5Frame(dj.pageOutput(5))} minHeight="8rem" />
 
-End the button's tag with `only`. Without it, an include sees every variable of the page, and one named `value` or `class` would end up on the button.
+End the tag with `only`. Without it, an include sees every variable of the page, and one named `value` or `class` would end up on the button, one named `action` or `footer` in the card. With `only`, a template you name in `body` sees no page variables either, so pass what it uses: `with body="invoices/_form.html" form=form csrf_token=csrf_token only`.
 
 | Template | Parameters |
 | --- | --- |
@@ -113,6 +113,6 @@ If you send a Content Security Policy, allow `cdn.jsdelivr.net` in `style-src` a
 
 ## Update the copies
 
-`npx shadcn-bootstrap diff` lists the files that differ from the registry, templates included, and `add <name> --overwrite` replaces one. Your edits are safe otherwise: `add` never overwrites a file you've changed.
+Your project stays on the release it was set up with. `npx shadcn-bootstrap@latest diff` prints the command that moves it to the latest one. After that, `npx shadcn-bootstrap diff` lists the files that differ, templates included, and `add <name>` updates one. `add` stops at a file you've changed: `--overwrite` replaces it. [Update your copies](/docs/v5/cli/#update-your-copies) shows each step.
 
 Blocks need Bootstrap 6, so there are none to add here. The [Django guide for Bootstrap 6](/docs/frameworks/django/) links a complete example app.
