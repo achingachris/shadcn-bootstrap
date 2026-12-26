@@ -80,6 +80,8 @@
     "build": "npm run build:css && npm run build:registry && npm run build:cli && npm run build:plan",
     "lint": "stylelint \"packages/css/**/*.scss\"",
     "test": "npm run build:css && npm run build:registry && npm run build:cli && vitest run",
+    "test:browser": "npm run build:css && npm run build:registry && vitest run --config packages/ui-tests/vitest.config.js",
+    "test:visual": "npm run build:css && npm run build:registry && node packages/ui-tests/visual/run.mjs",
     "typecheck": "node scripts/typecheck-registry.mjs",
     "typecheck:changed": "node scripts/typecheck-registry.mjs --changed",
     "docs:dev": "npm run dev -w docs",
@@ -89,16 +91,21 @@
     "build:charts": "node scripts/build-chart-examples.mjs"
   },
   "devDependencies": {
+    "@fontsource-variable/geist": "6.0.0",
+    "@fontsource-variable/geist-mono": "6.0.0",
     "ajv": "8.20.0",
     "autoprefixer": "10.7.0",
+    "axe-core": "4.14.1",
     "bootstrap": "6.0.0-alpha.2",
     "bootstrap5": "npm:bootstrap@5.3.9",
     "cssnano": "9.9.0",
+    "pixelmatch": "8.0.0",
     "postcss": "8.5.33",
     "sass": "1.108.2",
     "sharp": "0.35.5",
     "stylelint": "18.1.0",
     "stylelint-config-standard-scss": "18.0.0",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "webdriverio": "10.2.0"
   }
 }
