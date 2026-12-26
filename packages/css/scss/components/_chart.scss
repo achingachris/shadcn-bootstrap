@@ -1330,13 +1330,17 @@ $chart-max-axes: 12;
 
   // ---------------------------------------------------------------------------------------
   // Controls: no JavaScript, only :has() on the card (or the .chart) around them.
+  //
+  // Name the element before :nth-child() (option, .chart-tab). With a bare one, every element
+  // added to a page counts as a possible option, and Firefox restyles the cards around it each
+  // time: a page of charts took seconds to load.
   // ---------------------------------------------------------------------------------------
 
   // Range: a <select class="chart-range">. Choosing its nth option hides the segments and
   // points before the ones marked data-chart-range="n" (the first option shows everything),
   // and the ticks whose data-chart-ticks doesn't list n.
   @for $i from 1 through 4 {
-    :is(.card, .chart):has(.chart-range > :nth-child(#{$i}):checked) {
+    :is(.card, .chart):has(.chart-range > option:nth-child(#{$i}):checked) {
       @if $i > 1 {
         :is(.chart-segment, .chart-point):has(~ [data-chart-range="#{$i}"]) {
           display: none;
@@ -1358,7 +1362,7 @@ $chart-max-axes: 12;
   // elements marked data-chart-show="n" (and hides the other marked ones) and activates
   // data-chart-active="n": a pie sector pushed out, a center value shown.
   @for $i from 1 through $chart-max-axes {
-    :is(.card, .chart):has(:is(.chart-select > :nth-child(#{$i}), .chart-tabs > :nth-child(#{$i}) > input):checked) {
+    :is(.card, .chart):has(:is(.chart-select > option:nth-child(#{$i}), .chart-tabs > .chart-tab:nth-child(#{$i}) > input):checked) {
       [data-chart-show]:not([data-chart-show="#{$i}"]),
       .chart-center > [data-chart-active]:not([data-chart-active="#{$i}"]) {
         display: none;
