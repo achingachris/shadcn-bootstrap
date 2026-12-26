@@ -36,7 +36,6 @@
     "--muted-foreground",
     "--foreground",
     "--background",
-    "--input",
     "--ring",
     "--radius"
   ],
