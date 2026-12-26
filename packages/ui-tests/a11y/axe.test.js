@@ -8,15 +8,19 @@ import { componentPages, distinctBlockPages, shard } from "../src/pages.mjs";
 import { unopened, violations } from "./exceptions.js";
 
 const PHONE = { width: 375, height: 812 };
-// dashboard-01 has 75 triggers and loads again for most of them: 150 s or more on a busy CI runner.
+// dashboard-01 has 75 triggers and loads again for most of them: 150 s or more on a busy CI runner when no
+// other Firefox is free to help.
 const PAGE_TIMEOUT = 360_000;
 const pages = [...componentPages(), ...distinctBlockPages()];
 
-/** Opens everything on the page and scans each state. Calls `report` for each axe result. */
-async function scanPage(page, name, exceptions, report) {
+/**
+ * Opens everything on the page and scans each state. Calls `report` for each axe result. Each trigger
+ * starts from the page as it loads, so Firefoxes that have nothing else to do take some of them (`borrow`).
+ */
+async function scanPage(page, borrow, name, exceptions, report) {
   const url = `/head/${name}?freeze&axe`;
-  const scan = async (state) => {
-    const { found, used, errors } = await page.run((list) => window.uiTests.scan(list), exceptions);
+  const scan = async (on, state) => {
+    const { found, used, errors } = await on.run((list) => window.uiTests.scan(list), exceptions);
     report(state, found, used, errors);
   };
   const pending = new Map(); // shape -> label, for triggers nothing has opened yet
@@ -30,43 +34,70 @@ async function scanPage(page, name, exceptions, report) {
       for (const t of triggers) if (!t.disabled) pending.set(t.shape, t.label);
       for (const t of triggers) if (t.open) pending.delete(t.shape);
     }
-    await scan(at);
+    await scan(page, at);
 
     // Paths of triggers to use one after the other: a submenu needs its menu open first.
     const usable = (t) => !t.disabled && pending.has(t.shape);
     // Togglers first: a sidebar's tooltips only show once it is collapsed to icons.
     const first = triggers.filter((t) => t.visible && usable(t)).sort((a, b) => (b.kind === "toggler") - (a.kind === "toggler"));
     const paths = first.map((t) => [t]);
-    let dirty = false;
-    while (paths.length) {
-      const path = paths.shift();
-      const last = path.at(-1);
-      if (!usable(last)) continue; // one with the same markup has been opened
-      if (dirty) {
-        await page.open(url, size);
-        await page.run(() => window.uiTests.triggers());
+    const trying = new Map(); // shape -> the promise of the Firefox that is on it
+
+    const follow = async (on, path, fresh) => {
+      if (!fresh) {
+        await on.open(url, size);
+        await on.run(() => window.uiTests.triggers());
       }
-      dirty = true;
       let result;
-      for (const step of path) result = await page.run((id) => window.uiTests.open(id), step.id);
-      if (!result.opened) continue; // stays pending
-      pending.delete(last.shape);
-      await scan([at, ...path.map((t) => t.label)].filter(Boolean).join(" > "));
-      // Depth first, from the state already on screen.
+      for (const step of path) result = await on.run((id) => window.uiTests.open(id), step.id);
+      if (!result.opened) return; // stays pending
+      pending.delete(path.at(-1).shape);
+      await scan(on, [at, ...path.map((t) => t.label)].filter(Boolean).join(" > "));
+      // Depth first, before what is left of the page's own triggers.
       paths.unshift(...result.inside.map((id) => triggers[id]).filter(usable).map((t) => [...path, t]));
-    }
+    };
+    /** Takes paths until none is left, or `wanted()`. */
+    const work = async (on, { fresh = false, wanted = () => false, help = () => {} } = {}) => {
+      while (!wanted()) {
+        // One with the same markup has been opened: done. One is being tried: wait, it may not open.
+        for (let i = paths.length; i--; ) if (!usable(paths[i].at(-1))) paths.splice(i, 1);
+        const next = paths.findIndex((path) => !trying.has(path.at(-1).shape));
+        if (next < 0) {
+          if (!trying.size) return;
+          await Promise.race(trying.values());
+          continue;
+        }
+        const [path] = paths.splice(next, 1);
+        const { shape } = path.at(-1);
+        const done = follow(on, path, fresh).finally(() => trying.delete(shape));
+        trying.set(shape, done);
+        fresh = false;
+        if (paths.length) help();
+        await done;
+      }
+    };
+    const helpers = [];
+    const help = () => {
+      const helper = borrow((other, wanted) => work(other, { wanted }));
+      if (!helper) return;
+      helper.catch(() => {}); // Promise.all below reports it
+      helpers.push(helper);
+    };
+    const own = await work(page, { fresh: true, help }).then(() => null, (error) => ({ error }));
+    await Promise.all(helpers);
+    if (own) throw own.error;
   }
   return [...pending.values()];
 }
 
 describe("axe", () => {
-  test.for(shard(pages))("%s", { timeout: PAGE_TIMEOUT }, async (name, { page }) => {
+  test.for(shard(pages))("%s", { timeout: PAGE_TIMEOUT }, async (name, { page, borrow }) => {
     const exceptions = violations.filter((e) => e.pages.includes(name));
     const allowed = unopened.filter((e) => e.pages.includes(name));
     const needed = new Set();
     const results = new Map();
     const scriptErrors = new Set();
-    const left = await scanPage(page, name, exceptions, (state, found, used, errors) => {
+    const left = await scanPage(page, borrow, name, exceptions, (state, found, used, errors) => {
       for (const error of errors) scriptErrors.add(error);
       for (const index of used) needed.add(index);
       for (const { rule, target, mode, html, why, shape } of found) {

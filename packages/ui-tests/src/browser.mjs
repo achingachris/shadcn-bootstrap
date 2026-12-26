@@ -146,18 +146,24 @@ const connections = sessions.map(() => null);
 const free = sessions.map((_, i) => i);
 const queue = [];
 
+async function useSlot(slot, use) {
+  try {
+    connections[slot] ??= connect(sessions[slot]);
+    const page = await connections[slot];
+    await page.browser.releaseActions();
+    await use(page);
+  } finally {
+    const next = queue.shift();
+    if (next) next(slot);
+    else free.push(slot);
+  }
+}
+
 export const test = base.extend({
-  page: async ({}, use) => {
-    const slot = free.pop() ?? (await new Promise((resolve) => queue.push(resolve)));
-    try {
-      connections[slot] ??= connect(sessions[slot]);
-      const page = await connections[slot];
-      await page.browser.releaseActions();
-      await use(page);
-    } finally {
-      const next = queue.shift();
-      if (next) next(slot);
-      else free.push(slot);
-    }
-  },
+  page: async ({}, use) => useSlot(free.pop() ?? (await new Promise((resolve) => queue.push(resolve))), use),
+  /**
+   * Runs `work(page, wanted)` on a second Firefox, or returns null when none is idle. The work stops once
+   * `wanted()` says another test waits for that Firefox. The test awaits what this returns.
+   */
+  borrow: async ({}, use) => use((work) => (free.length ? useSlot(free.pop(), (page) => work(page, () => queue.length > 0)) : null)),
 });

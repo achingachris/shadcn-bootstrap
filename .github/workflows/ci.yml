@@ -76,7 +76,8 @@ jobs:
 
   # Behavior and accessibility in Firefox. The runner image has Firefox and geckodriver on the PATH;
   # the suites start one Firefox per CPU (packages/ui-tests/README.md). They are the slowest job by far,
-  # so several runners share them: to add one, add its number to the list.
+  # so several runners share them: to add one, add its number to the list. GitHub runs 20 jobs at a
+  # time on the free plan, which is what a pull request has now.
   browser:
     name: browser (${{ matrix.shard }})
     runs-on: ubuntu-latest
@@ -84,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6]
     env:
       SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
     steps:
@@ -104,8 +105,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        framework: [next, react, html, django]
-        bootstrap: [6, 5]
+        framework: [next, react]
+        bootstrap: ["6", "5"]
+        # Quick enough to share a runner.
+        include:
+          - { framework: html, bootstrap: "6,5" }
+          - { framework: django, bootstrap: "6,5" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -148,7 +153,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4]
     env:
       SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
     steps:
