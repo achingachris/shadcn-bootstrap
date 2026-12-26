@@ -101,6 +101,8 @@ window.uiTests = (() => {
       else layers = [...document.querySelectorAll(LAYERS)].filter((layer) => visible(layer) && !before.has(layer));
     }
     await settle(30); // Floating UI positions a menu one frame after it shows.
+    // Where the page ends up scrolled depends on whether another panel closed before or after this one opened.
+    if (["collapse", "details", "tab"].includes(kind)) el.scrollIntoView({ block: "center" });
     layers = layers.filter((layer) => layer.isConnected && !layers.some((other) => other !== layer && other.contains(layer)));
     opened = layers.length ? [...layers, el] : [];
     const inside = [...document.querySelectorAll("[data-ui-trigger]")].filter((t) => visible(t) && layers.some((layer) => layer.contains(t)));
