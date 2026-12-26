@@ -1,0 +1,69 @@
+/*! shadcn-bootstrap v0.0.9 | MIT | shadcn/ui-style CSS for Bootstrap 6 */
+@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;
+@layer custom {
+  .table-container {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+  .table {
+    --bs-table-cell-padding-y: 0.5rem;
+    --bs-table-cell-padding-x: 0.5rem;
+    --bs-table-cell-vertical-align: middle;
+    --bs-table-color: currentcolor;
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--border);
+    --sb-table-hover-bg: color-mix(in oklch, var(--muted) 50%, transparent);
+    --sb-table-active-bg: var(--muted);
+    width: 100%;
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    caption-side: bottom;
+  }
+  .table > :not(caption) > tr > * {
+    white-space: nowrap;
+    vertical-align: middle;
+    transition: box-shadow 0.15s ease-in-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .table > :not(caption) > tr > * {
+      transition: none;
+    }
+  }
+  .table > :not(caption) > tr > th {
+    height: 2.5rem;
+    padding-block: 0;
+    font-weight: 500;
+    color: var(--foreground);
+    text-align: start;
+  }
+  .table > :not(caption) > tr > :has(> .check, > [role=checkbox]) {
+    padding-inline-end: 0;
+  }
+  .table > :not(caption) > tr > :has(> .check, > [role=checkbox]) > .check,
+  .table > :not(caption) > tr > :has(> .check, > [role=checkbox]) > [role=checkbox] {
+    translate: 0 2px;
+  }
+  .table > :not(caption) > tr:hover > * {
+    --bs-table-bg-state: var(--sb-table-hover-bg);
+  }
+  .table > :not(caption) > tr[data-state=selected] > * {
+    --bs-table-bg-state: var(--sb-table-active-bg);
+  }
+  .table > tfoot {
+    font-weight: 500;
+  }
+  .table > tfoot > tr > * {
+    --bs-table-accent-bg: color-mix(in oklch, var(--muted) 50%, transparent);
+  }
+  .table > :is(tbody, tfoot):not(:has(~ tbody, ~ tfoot)) > tr:last-child > * {
+    border-block-end-width: 0;
+  }
+  .table > caption {
+    padding-block: 0;
+    margin-block-start: 1rem;
+    color: var(--muted-foreground);
+    text-align: center;
+  }
+}

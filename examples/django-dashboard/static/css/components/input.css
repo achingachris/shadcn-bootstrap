@@ -1,0 +1,62 @@
+/*! shadcn-bootstrap v0.0.9 | MIT | shadcn/ui-style CSS for Bootstrap 6 */
+@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;
+@layer custom {
+  .form-control {
+    --bs-control-min-height: 2.25rem;
+    --bs-control-padding-y: 0.25rem;
+    --bs-control-padding-x: 0.75rem;
+    --bs-control-font-size: 1rem;
+    --bs-control-line-height: 1.5rem;
+    --bs-control-fg: var(--foreground);
+    --bs-control-bg: light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent));
+    --bs-control-border-color: var(--input);
+    --bs-control-border-radius: var(--bs-radius-5);
+    --bs-control-placeholder-color: var(--muted-foreground);
+    --bs-control-disabled-bg: var(--bs-control-bg);
+    --bs-control-transition-property: color, border-color, box-shadow, outline-color;
+    min-width: 0;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  }
+  @media (width >= 768px) {
+    .form-control {
+      --bs-control-font-size: 0.875rem;
+      --bs-control-line-height: 1.25rem;
+    }
+  }
+  .form-control::selection {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+  }
+  .form-control:focus-visible, .form-control:focus-within {
+    border-color: var(--ring);
+    outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+    outline-offset: 0;
+  }
+  .form-control:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .form-control[aria-invalid=true], .form-control.is-invalid, [data-bs-validate] .form-control:user-invalid {
+    border-color: var(--destructive);
+  }
+  .form-control[aria-invalid=true]:focus-visible, .form-control[aria-invalid=true]:focus-within, .form-control.is-invalid:focus-visible, .form-control.is-invalid:focus-within, [data-bs-validate] .form-control:user-invalid:focus-visible, [data-bs-validate] .form-control:user-invalid:focus-within {
+    outline-color: var(--bs-danger-focus-ring);
+  }
+  .form-control[type=file] {
+    padding-block: 0;
+    line-height: calc(var(--bs-control-min-height) - 2px);
+  }
+  .form-control::file-selector-button {
+    display: inline-flex;
+    min-height: 0;
+    height: 1.75rem;
+    padding: 0;
+    margin: 0;
+    margin-inline-end: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+    background-color: transparent;
+    border: 0;
+  }
+}
