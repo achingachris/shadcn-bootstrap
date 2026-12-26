@@ -14,7 +14,7 @@ label: names the table for screen readers when there is no caption. A table wide
 
 End with "only", so a variable of the page with one of these names (caption, class) stays out. A row's
 template then sees only what you pass here.
-{% endcomment %}<div class="table-container" tabindex="0" role="group" aria-label="{{ caption|default:label|default:'Table' }}">
+{% endcomment %}<div class="table-container" tabindex="0" role="group" aria-label="{% firstof caption label 'Table' %}">
   <table class="table{% if class %} {{ class }}{% endif %}">
     {% if caption %}<caption>{{ caption }}</caption>{% endif %}
     <thead>
