@@ -5,7 +5,7 @@ import { RotateCcw, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Chip, ChipRemove } from "@/components/ui/chip";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia } from "@/components/ui/empty";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 
 export default function Page() {
   const [filters, setFilters] = useState(["Status: Archived", "Owner: Mei Lin", "Query: \"quarterly\""]);
@@ -33,9 +33,11 @@ export default function Page() {
             <EmptyMedia variant="icon">
               <Search size={20} aria-hidden="true" />
             </EmptyMedia>
-            <h1 data-slot="empty-title" className="empty-title">
-              {filters.length === 0 ? "Filters cleared" : "No matching records"}
-            </h1>
+            <EmptyTitle asChild>
+              <h1>
+                {filters.length === 0 ? "Filters cleared" : "No matching records"}
+              </h1>
+            </EmptyTitle>
             <EmptyDescription>
               {filters.length === 0
                 ? "All 42 project briefs are now visible again."

@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
@@ -8,7 +8,9 @@ export function ForgotPasswordForm() {
   return (
     <Card>
       <CardHeader>
-        <h1 data-slot="card-title" className="card-title">Forgot your password</h1>
+        <CardTitle asChild>
+          <h1>Forgot your password</h1>
+        </CardTitle>
         <CardDescription>Enter your email and we will send you a link to reset it.</CardDescription>
       </CardHeader>
       <CardContent>
