@@ -122,6 +122,12 @@
     }
   }
 
+  @keyframes sb-trace-pulse {
+    50% {
+      color: var(--foreground);
+    }
+  }
+
   .trace-icon {
     display: flex;
     flex-shrink: 0;

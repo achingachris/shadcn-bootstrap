@@ -193,9 +193,9 @@
   }
 }
 
-// A scrim keeps the text readable on any image.
+// A scrim keeps white text readable (4.5:1) on any image.
 .card-img-overlay {
-  --sb-card-img-overlay-bg: rgb(0 0 0 / 45%);
+  --sb-card-img-overlay-bg: rgb(0 0 0 / 55%);
   --sb-card-img-overlay-color: #fff;
   --bs-card-subtitle-color: currentcolor;
 
