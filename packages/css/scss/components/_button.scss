@@ -86,6 +86,21 @@
     box-shadow: $shadow-xs;
   }
 
+  // Bootstrap dims the text along with the solid fill under it, which costs contrast.
+  :is(.btn-solid, .btn-outline)[class*="theme-"] {
+    &:hover {
+      --bs-btn-hover-color: var(--bs-theme-contrast);
+    }
+
+    &:is(:active, .active, .btn-check:has(input:checked)) {
+      --bs-btn-active-color: var(--bs-theme-contrast);
+    }
+  }
+
+  .btn-text.theme-secondary:is(:active, .active, .btn-check:has(input:checked)) {
+    --bs-btn-active-color: var(--bs-theme-fg);
+  }
+
   // Text without a theme class = shadcn's ghost button.
   .btn-text:not([class*="theme-"]) {
     --bs-btn-color: var(--foreground);

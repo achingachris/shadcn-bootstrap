@@ -68,6 +68,15 @@
     --bs-btn-disabled-border-color: var(--bs-btn-border-color);
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   }
+  :is(.btn-solid, .btn-outline)[class*=theme-]:hover {
+    --bs-btn-hover-color: var(--bs-theme-contrast);
+  }
+  :is(.btn-solid, .btn-outline)[class*=theme-]:is(:active, .active, .btn-check:has(input:checked)) {
+    --bs-btn-active-color: var(--bs-theme-contrast);
+  }
+  .btn-text.theme-secondary:is(:active, .active, .btn-check:has(input:checked)) {
+    --bs-btn-active-color: var(--bs-theme-fg);
+  }
   .btn-text:not([class*=theme-]) {
     --bs-btn-color: var(--foreground);
     --bs-btn-bg: transparent;

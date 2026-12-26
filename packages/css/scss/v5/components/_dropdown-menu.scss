@@ -123,6 +123,11 @@
       --bs-danger-fg: var(--bs-danger-fg-emphasis);
     }
   }
+
+  // Green on --accent is a hair under 4.5:1.
+  &.text-success:is(:hover, :focus, :active, .active) {
+    --bs-success-fg: var(--bs-success-fg-emphasis);
+  }
 }
 
 // Inset: line the text up with items that carry an icon or indicator.

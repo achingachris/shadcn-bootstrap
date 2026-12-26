@@ -70,7 +70,7 @@ The variables are made to be used in pairs. The [style classes](#theme-classes) 
 | `fg-emphasis` | `bg-muted` | `.theme-muted` |
 | `border` | `bg-subtle` or `bg-muted` | `.theme-border` |
 
-`contrast` on `bg` and `fg-emphasis` on `bg-muted` reach WCAG AA's 4.5:1 for small text in light and dark mode. `fg` on `bg-subtle` is softer: in light mode `danger` is 4.2:1 and `success` 4.3:1, enough for large text and icons only. Use `.theme-muted` for a sentence in those two colors.
+The style classes reach WCAG AA's 4.5:1 for small text in light and dark mode. `danger` and `success` need a darker text for that on their own subtle tint, so there `.theme-subtle`, subtle badges and buttons, alerts and chips use `fg-emphasis`. If you write `--bs-danger-bg-subtle` in your own CSS, pair it with `--bs-danger-fg-emphasis`.
 
 `fg` also reads on the page background, which is how links and colored text use it. To try values for every token at once, in both modes, use the [theme generator](/themes/).
 
@@ -94,9 +94,9 @@ export const styles = `<div class="d-grid gap-3" style="width: 22rem">
     <p class="fw-medium mb-1">theme-primary theme-subtle</p>
     <p class="mb-0">Muted surface, primary text.</p>
   </div>
-  <div class="theme-danger theme-muted theme-border rounded-5 p-4 small">
-    <p class="fw-medium mb-1">theme-danger theme-muted</p>
-    <p class="mb-0">Stronger destructive tint, darker destructive text.</p>
+  <div class="theme-danger theme-subtle theme-border rounded-5 p-4 small">
+    <p class="fw-medium mb-1">theme-danger theme-subtle</p>
+    <p class="mb-0">Destructive at 10%, darker destructive text.</p>
   </div>
   <div class="theme-primary theme-contrast rounded-5 p-4 small">
     <p class="fw-medium mb-1">theme-primary theme-contrast</p>

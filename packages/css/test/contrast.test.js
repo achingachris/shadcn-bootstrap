@@ -15,6 +15,7 @@ const bundles = {
   "Bootstrap 6": {
     ...readCss(join(css, "shadcn-bootstrap.css")),
     rings: ["primary", "secondary", "danger", "success", "warning", "info", "inverse"],
+    tints: (theme) => [`.bg-subtle-${theme}`, `.bg-muted-${theme}`],
     destructiveItem: { fill: [".menu-item.theme-danger:hover", "background-color"], text: [".menu-item.theme-danger:hover", "color"] },
     menuItems: [
       [".menu-item:focus-visible", "--accent"],
@@ -36,6 +37,7 @@ const bundles = {
   "Bootstrap 5.3": {
     ...readCss(join(css, "v5/shadcn-bootstrap.css")),
     rings: ["primary", "secondary", "danger", "success", "warning", "info", "light", "dark"],
+    tints: (theme) => [`.bg-${theme}-subtle`],
     destructiveItem: { fill: [".dropdown-item.text-danger", "--bs-dropdown-link-hover-bg"], text: [".dropdown-item.text-danger:hover", "--bs-danger-fg"] },
     menuItems: [
       [".dropdown-item:focus-visible", "--accent"],
@@ -123,6 +125,21 @@ describe.each(cases)("%s, %s, %s", (name, palette, mode) => {
     const { fill, text } = bundle.destructiveItem;
     expect(ratio(declared(...text), "--popover", declared(...fill)), "destructive menu item").toBeGreaterThanOrEqual(TEXT);
 
+    // Status colors on their own tints: .theme-subtle, .badge-subtle, .btn-subtle, themed alerts, chips,
+    // list items, .bg-subtle-danger.fg-danger. The text is the theme's color, or what the tint makes it.
+    for (const theme of ["danger", "success", "warning", "info"]) {
+      const onTint = (utility) => {
+        const color = `--bs-${theme}-fg`;
+        return bundle.declares(utility, color) ? declared(utility, color) : color;
+      };
+      const [subtle, muted] = bundle.tints(theme);
+      expect(ratio(onTint(subtle), "--background", `--bs-${theme}-bg-subtle`), `${theme} text on ${subtle}`).toBeGreaterThanOrEqual(TEXT);
+      if (muted) expect(ratio(onTint(muted), "--background", `--bs-${theme}-bg-muted`), `${theme} text on ${muted}`).toBeGreaterThanOrEqual(TEXT);
+      for (const step of ["subtle", "muted"]) {
+        expect(ratio(`--bs-${theme}-fg-emphasis`, "--background", `--bs-${theme}-bg-${step}`), `${theme} emphasis text on its ${step} tint`).toBeGreaterThanOrEqual(TEXT);
+      }
+    }
+
     const choice = (state) => declared(".questionnaire", `--sb-questionnaire-choice-${state}`);
     for (const state of ["bg", "hover-bg"]) {
       expect(ratio("--muted-foreground", "--background", choice(state)), `questionnaire ${state}`).toBeGreaterThanOrEqual(TEXT);
@@ -144,6 +161,18 @@ describe.each(cases)("%s, %s, %s", (name, palette, mode) => {
   });
 
   test("prefers-contrast: more", () => {
+    // Someone's own request for contrast also wins over a theme with shadcn/ui's lighter ring.
+    const { tokens, ringOpacity, menuRingOpacity } = resolveTheme({ base: palette, contrast: "shadcn" });
+    const shadcn = Object.fromEntries(Object.entries(tokens).map(([token, [light, dark]]) => [`--${token}`, `light-dark(${light}, ${dark})`]));
+    const asked = measure({ ...vars, ...shadcn, "--sb-ring-opacity": ringOpacity, "--sb-menu-ring-opacity": menuRingOpacity, ...bundle.contrastMore }, mode);
+    const menu = declared(bundle.menuItems[0][0], "outline").replace(/^2px solid /, "");
+    for (const surface of ["--background", "--card", "--popover"]) {
+      expect(asked("--bs-focus-ring-color", surface), `ring on ${surface}`).toBeGreaterThanOrEqual(EDGE);
+      expect(asked(menu, surface), `menu ring on ${surface}`).toBeGreaterThanOrEqual(EDGE);
+    }
+    expect(asked(menu, "--accent"), "menu ring on its fill").toBeGreaterThanOrEqual(EDGE);
+    expect(asked("--sidebar-ring", "--sidebar"), "sidebar ring").toBeGreaterThanOrEqual(EDGE);
+
     const more = measure({ ...vars, ...bundle.contrastMore }, mode);
     for (const surface of ["--background", "--card"]) {
       expect(more("--border", surface), `border on ${surface}`).toBeGreaterThanOrEqual(EDGE);
