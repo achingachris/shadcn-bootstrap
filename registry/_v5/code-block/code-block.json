@@ -67,5 +67,8 @@
       "name": "destructive",
       "classes": "code-block code-block-destructive"
     }
+  ],
+  "notes": [
+    "The copy button has no behavior of its own. In React, give <code>CodeBlockCopyButton</code> an <code>onClick</code> that writes the code to the clipboard. In plain HTML add the script below: it copies the button's <code>data-code-block-copy</code> value, or the block's code when that is empty."
   ]
 }
