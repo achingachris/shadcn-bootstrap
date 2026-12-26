@@ -64,8 +64,40 @@ function DropdownMenuTrigger({ className, asChild = false, children, ...props }:
   );
 }
 
-function DropdownMenuContent({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="dropdown-menu-content" role="menu" className={cn("menu", className)} {...props} />;
+/**
+ * Choosing an item with the keyboard closes the menu, and Bootstrap leaves focus in the hidden menu.
+ * This moves it to `home` first. It runs before the item's own handlers, so whatever they focus
+ * keeps it, and a dialog they open gives focus back to `home`. Returns the cleanup.
+ */
+function returnFocus(menu: HTMLElement, home: () => HTMLElement | null | undefined): () => void {
+  const listener = (event: MouseEvent) => {
+    // No detail: Enter, Space or a screen reader, not the pointer.
+    const item = event.detail === 0 && (event.target as Element).closest<HTMLElement>(".menu-item");
+    if (!item || item.matches(".submenu > *") || !menu.contains(item) || !item.contains(document.activeElement)) return;
+    const target = home();
+    target?.focus();
+    // Still open (data-bs-auto-close="outside"): back to the item.
+    setTimeout(() => {
+      if (target && document.activeElement === target && item.checkVisibility()) item.focus();
+    });
+  };
+  // On window: Bootstrap opens a data-bs-toggle="dialog" item's dialog in document's capture phase.
+  window.addEventListener("click", listener, true);
+  return () => window.removeEventListener("click", listener, true);
+}
+
+function DropdownMenuContent({ className, ref, ...props }: React.ComponentProps<"div">) {
+  const menu = React.useRef<HTMLDivElement>(null);
+  React.useImperativeHandle(ref, () => menu.current!);
+  React.useEffect(() => {
+    // Read now: with data-bs-container, Bootstrap moves the open menu away from its trigger.
+    const root = menu.current!.parentElement;
+    return returnFocus(menu.current!, () => {
+      const trigger = root?.querySelector<HTMLElement>('[data-bs-toggle="menu"][aria-expanded="true"]');
+      return trigger && trigger.tabIndex >= 0 ? trigger : null; // Context Menu's hidden toggle: it has its own
+    });
+  }, []);
+  return <div ref={menu} data-slot="dropdown-menu-content" role="menu" className={cn("menu", className)} {...props} />;
 }
 
 /** Groups items for readability; renders no element (see the note at the top). */
@@ -95,13 +127,12 @@ function DropdownMenuItem({ className, inset, variant = "default", asChild = fal
   const classes = cn("menu-item", inset && "menu-item-inset", variant === "destructive" && "theme-danger", className);
   const attrs = { "data-slot": "dropdown-menu-item", "data-inset": inset || undefined, "data-variant": variant, role: "menuitem", ...props };
   if (asChild) {
-    // A link can't be :disabled: .disabled + aria-disabled style it and make
-    // Bootstrap's keyboard navigation skip it. Other elements get `disabled`.
+    // A link can't be :disabled: .disabled + aria-disabled style it and make Bootstrap's keyboard
+    // navigation skip it. A component gets both, since it may render either (Next.js's <Link>).
     children = resolveChild(children);
-    const isLink = React.isValidElement(children) && children.type === "a";
-    const child = isLink
-      ? asChildElement(children, { ...attrs, "aria-disabled": disabled || undefined }, cn(classes, disabled && "disabled"))
-      : asChildElement(children, { ...attrs, disabled }, classes);
+    const type = React.isValidElement(children) ? children.type : undefined;
+    const state = disabled ? { ...(type !== "a" && { disabled }), ...(type !== "button" && { "aria-disabled": true }) } : {};
+    const child = asChildElement(children, { ...attrs, ...state }, cn(classes, disabled && type !== "button" && "disabled"));
     if (child) return child;
   }
   return (
@@ -261,4 +292,5 @@ export {
   DropdownMenuSub,
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
+  returnFocus,
 };

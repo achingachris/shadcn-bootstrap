@@ -22,18 +22,6 @@
       "target": "app/overlays/progress/page.module.css"
     },
     {
-      "path": "vue/pages/overlays/progress/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/overlays/progress/index.vue"
-    },
-    {
-      "path": "angular/app/overlays/progress/progress-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/overlays/progress/progress-page.ts"
-    },
-    {
       "path": "html/overlay-17.html",
       "type": "page",
       "framework": "html",

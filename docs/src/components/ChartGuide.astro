@@ -25,30 +25,30 @@ const sectors = ["pie", "radial"].includes(type);
     <p>
       A <code>.chart-series</code> is a row of <code>.chart-segment</code> elements, one between each pair of
       neighboring points, so six points make five segments. A segment reads the values at its two ends from
-      <code>--chart-from</code> and <code>--chart-to</code> and clips itself to that slice of the area; the line along
-      the top is part of it. <code>--chart-max</code> on <code>.chart-area</code> is the value at the top of the chart.
+      <code>--sb-chart-from</code> and <code>--sb-chart-to</code> and clips itself to that slice of the area; the line along
+      the top is part of it. <code>--sb-chart-max</code> on <code>.chart-area</code> is the value at the top of the chart.
     </p>
   )}
   {type === "line" && (
     <p>
       A line chart is an area chart without the fill: the same <code>.chart-series</code> of
       <code>.chart-segment</code> elements, one between each pair of neighboring points, each reading the values at
-      its two ends from <code>--chart-from</code> and <code>--chart-to</code>. On <code>.chart-line</code> a segment
-      draws only the line. <code>--chart-max</code> is the value at the top of the chart.
+      its two ends from <code>--sb-chart-from</code> and <code>--sb-chart-to</code>. On <code>.chart-line</code> a segment
+      draws only the line. <code>--sb-chart-max</code> is the value at the top of the chart.
     </p>
   )}
   {type === "bar" && (
     <p>
       Each <code>.chart-point</code> is one band of the chart and holds a <code>.chart-bar</code> per series. A bar's
-      height is its <code>--chart-value</code> on the scale from <code>--chart-min</code> (0) to
-      <code>--chart-max</code> on <code>.chart-bars</code>, and its color is <code>--chart-color</code>
+      height is its <code>--sb-chart-value</code> on the scale from <code>--sb-chart-min</code> (0) to
+      <code>--sb-chart-max</code> on <code>.chart-bars</code>, and its color is <code>--sb-chart-series-color</code>
       (<code>var(--chart-1)</code> when you leave it out). Bars in a point stand side by side.
     </p>
   )}
   {type === "pie" && (
     <p>
       A pie is a list of sectors. Each <code>.chart-point</code> holds a <code>.chart-sector</code> that runs from
-      <code>--chart-from</code> to <code>--chart-to</code> on the scale of <code>--chart-max</code>, the total. Give
+      <code>--sb-chart-from</code> to <code>--sb-chart-to</code> on the scale of <code>--sb-chart-max</code>, the total. Give
       each sector the running total: the first runs from 0 to its value, the next from there on. The sector is
       clipped to its wedge in CSS, so it takes the pointer and the keyboard focus on its own shape.
     </p>
@@ -56,16 +56,16 @@ const sectors = ["pie", "radial"].includes(type);
   {type === "radial" && (
     <p>
       A radial chart is a pie whose sectors are rings. Each <code>.chart-point</code> sets its ring's radii with
-      <code>--chart-inner</code> and <code>--chart-outer</code> (shares of half the chart's width) and its length with
-      <code>--chart-to</code>, on the scale of <code>--chart-max</code>. Add a <code>.chart-track</code> before the
+      <code>--sb-chart-inner</code> and <code>--sb-chart-outer</code> (shares of half the chart's width) and its length with
+      <code>--sb-chart-to</code>, on the scale of <code>--sb-chart-max</code>. Add a <code>.chart-track</code> before the
       sector to draw the whole ring behind it.
     </p>
   )}
   {type === "radar" && (
     <p>
-      A radar chart has <code>--chart-axes</code> axes (up to 12), clockwise from the top. A
-      <code>.chart-series</code> lists its value on each axis as <code>--chart-v1</code>, <code>--chart-v2</code> and
-      on, on the scale of <code>--chart-max</code>, and is clipped to the polygon through them. The grid is one empty
+      A radar chart has <code>--sb-chart-axes</code> axes (up to 12), clockwise from the top. A
+      <code>.chart-series</code> lists its value on each axis as <code>--sb-chart-v1</code>, <code>--sb-chart-v2</code> and
+      on, on the scale of <code>--sb-chart-max</code>, and is clipped to the polygon through them. The grid is one empty
       <code>&lt;span&gt;</code> per axis inside <code>.chart-radar-grid</code>.
     </p>
   )}
@@ -83,7 +83,7 @@ const sectors = ["pie", "radial"].includes(type);
 
   <p>
     The charts use the <a href={v5 ? "/docs/v5/components/chart/" : "/docs/components/chart/"}>Chart</a> component's CSS and nothing else. In React,
-    Vue or Angular, render the markup from your data: one element per {type === "radar" ? "axis" : sectors ? "sector" : "point"},
+    render the markup from your data: one element per {type === "radar" ? "axis" : sectors ? "sector" : "point"},
     with its values in the <code>style</code> attribute. In plain HTML, a server template or a build script does the same.
   </p>
 
@@ -96,12 +96,12 @@ const sectors = ["pie", "radial"].includes(type);
         <table class="docs-table">
           <thead><tr><th>Custom property</th><th>On</th><th>What it is</th></tr></thead>
           <tbody>
-            <tr><td><code>--chart-max</code>, <code>--chart-min</code></td><td class="text-nowrap"><code>.chart-{type}</code></td><td>Values at the top and bottom of the chart. Default 100 and 0. Leave some room above your highest value.</td></tr>
-            <tr><td><code>--chart-color</code></td><td class="text-nowrap"><code>.chart-series</code></td><td>The series color, <code>var(--chart-1)</code> to <code>var(--chart-5)</code>.</td></tr>
-            <tr><td><code>--chart-from</code>, <code>--chart-to</code></td><td class="text-nowrap"><code>.chart-segment</code></td><td>Values at the segment's two points.</td></tr>
-            <tr><td><code>--chart-prev</code>, <code>--chart-next</code></td><td class="text-nowrap"><code>.chart-segment</code></td><td>Values of the point before and the point after, for smooth curves. Leave them out at the two ends of the series.</td></tr>
-            {type === "area" && <tr><td><code>--chart-base-from</code>, <code>--chart-base-to</code>, <code>--chart-base-prev</code>, <code>--chart-base-next</code></td><td class="text-nowrap"><code>.chart-segment</code></td><td>Where the area starts instead of the bottom of the chart: the same four values of the series underneath, for a stacked series.</td></tr>}
-            <tr><td><code>--chart-value</code></td><td class="text-nowrap"><code>.chart-dot</code></td><td>The dot's value, the same as the series' value at that point.</td></tr>
+            <tr><td><code>--sb-chart-max</code>, <code>--sb-chart-min</code></td><td class="text-nowrap"><code>.chart-{type}</code></td><td>Values at the top and bottom of the chart. Default 100 and 0. Leave some room above your highest value.</td></tr>
+            <tr><td><code>--sb-chart-series-color</code></td><td class="text-nowrap"><code>.chart-series</code></td><td>The series color, <code>var(--chart-1)</code> to <code>var(--chart-5)</code>.</td></tr>
+            <tr><td><code>--sb-chart-from</code>, <code>--sb-chart-to</code></td><td class="text-nowrap"><code>.chart-segment</code></td><td>Values at the segment's two points.</td></tr>
+            <tr><td><code>--sb-chart-prev</code>, <code>--sb-chart-next</code></td><td class="text-nowrap"><code>.chart-segment</code></td><td>Values of the point before and the point after, for smooth curves. Leave them out at the two ends of the series.</td></tr>
+            {type === "area" && <tr><td><code>--sb-chart-base-from</code>, <code>--sb-chart-base-to</code>, <code>--sb-chart-base-prev</code>, <code>--sb-chart-base-next</code></td><td class="text-nowrap"><code>.chart-segment</code></td><td>Where the area starts instead of the bottom of the chart: the same four values of the series underneath, for a stacked series.</td></tr>}
+            <tr><td><code>--sb-chart-value</code></td><td class="text-nowrap"><code>.chart-dot</code></td><td>The dot's value, the same as the series' value at that point.</td></tr>
           </tbody>
         </table>
       </div>
@@ -115,11 +115,11 @@ const sectors = ["pie", "radial"].includes(type);
 
       <h3 id="dots">Dots and labels</h3>
       <p>
-        A point can hold one <code>.chart-dot</code> per series, at its <code>--chart-value</code>. Dots show on the
+        A point can hold one <code>.chart-dot</code> per series, at its <code>--sb-chart-value</code>. Dots show on the
         hovered or focused point, like Recharts' active dot; add <code>.chart-dots</code> to the chart to show them all
         the time. A dot sits in its point, not in its series, so it can't inherit the series' color: the first dot of a
         point is <code>var(--chart-1)</code>, the second <code>var(--chart-2)</code> and on, matching the default series
-        colors. Set <code>--chart-color</code> on the dot when its series uses another color. An SVG inside it
+        colors. Set <code>--sb-chart-series-color</code> on the dot when its series uses another color. An SVG inside it
         replaces the circle. A <code>.chart-label</code> inside a dot sits above it.
       </p>
     </Fragment>
@@ -142,8 +142,8 @@ const sectors = ["pie", "radial"].includes(type);
         </table>
       </div>
       <p>
-        Negative values hang below zero: set <code>--chart-min</code> below 0 and give the bar a negative
-        <code>--chart-value</code>. Its label moves below it too.
+        Negative values hang below zero: set <code>--sb-chart-min</code> below 0 and give the bar a negative
+        <code>--sb-chart-value</code>. Its label moves below it too.
       </p>
 
       <h3 id="tokens">Tokens</h3>
@@ -205,12 +205,12 @@ const sectors = ["pie", "radial"].includes(type);
         <table class="docs-table">
           <thead><tr><th>Custom property</th><th>On</th><th>What it is</th></tr></thead>
           <tbody>
-            <tr><td><code>--chart-max</code>, <code>--chart-min</code></td><td class="text-nowrap"><code>.chart-{type}</code></td><td>The scale. {type === "pie" ? "For a pie, the total of its values." : "Default 100 and 0."}</td></tr>
-            <tr><td><code>--chart-start-angle</code>, <code>--chart-end-angle</code></td><td class="text-nowrap"><code>.chart-{type}</code></td><td>Where the scale starts and ends, in degrees counterclockwise from three o'clock, as in Recharts. Default 0 and 360.</td></tr>
-            <tr><td><code>--chart-from</code>, <code>--chart-to</code></td><td class="text-nowrap"><code>.chart-point</code></td><td>Where the sector starts and ends on the scale. <code>--chart-from</code> defaults to <code>--chart-min</code>.</td></tr>
-            <tr><td><code>--chart-inner</code>, <code>--chart-outer</code></td><td class="text-nowrap"><code>.chart-point</code></td><td>The sector's radii as shares of half the chart's width. Default 0 and 0.8; an inner radius makes a donut.</td></tr>
-            <tr><td><code>--chart-corner</code></td><td class="text-nowrap"><code>.chart-point</code></td><td>Rounded ends, on the same scale as the radii.</td></tr>
-            <tr><td><code>--chart-color</code></td><td class="text-nowrap"><code>.chart-point</code></td><td>The sector's color.</td></tr>
+            <tr><td><code>--sb-chart-max</code>, <code>--sb-chart-min</code></td><td class="text-nowrap"><code>.chart-{type}</code></td><td>The scale. {type === "pie" ? "For a pie, the total of its values." : "Default 100 and 0."}</td></tr>
+            <tr><td><code>--sb-chart-start-angle</code>, <code>--sb-chart-end-angle</code></td><td class="text-nowrap"><code>.chart-{type}</code></td><td>Where the scale starts and ends, in degrees counterclockwise from three o'clock, as in Recharts. Default 0 and 360.</td></tr>
+            <tr><td><code>--sb-chart-from</code>, <code>--sb-chart-to</code></td><td class="text-nowrap"><code>.chart-point</code></td><td>Where the sector starts and ends on the scale. <code>--sb-chart-from</code> defaults to <code>--sb-chart-min</code>.</td></tr>
+            <tr><td><code>--sb-chart-inner</code>, <code>--sb-chart-outer</code></td><td class="text-nowrap"><code>.chart-point</code></td><td>The sector's radii as shares of half the chart's width. Default 0 and 0.8; an inner radius makes a donut.</td></tr>
+            <tr><td><code>--sb-chart-corner</code></td><td class="text-nowrap"><code>.chart-point</code></td><td>Rounded ends, on the same scale as the radii.</td></tr>
+            <tr><td><code>--sb-chart-series-color</code></td><td class="text-nowrap"><code>.chart-point</code></td><td>The sector's color.</td></tr>
           </tbody>
         </table>
       </div>
@@ -220,12 +220,12 @@ const sectors = ["pie", "radial"].includes(type);
         <table class="docs-table">
           <thead><tr><th>Class</th><th>What it is</th></tr></thead>
           <tbody>
-            <tr><td><code>.chart-sector</code></td><td>The sector, in its point. Give it <code>tabindex="0"</code> and an <code>aria-label</code> with its value. <code>.active</code> pushes it out.</td></tr>
+            <tr><td><code>.chart-sector</code></td><td>The sector, in its point. Give it <code>tabindex="0"</code>, <code>role="img"</code> and an <code>aria-label</code> with its value. <code>.active</code> pushes it out.</td></tr>
             <tr><td><code>.chart-track</code></td><td>The sector's whole range in <code>var(--muted)</code>, behind it.</td></tr>
-            <tr><td><code>.chart-ring</code></td><td>A full ring behind the chart, between its own <code>--chart-inner</code> and <code>--chart-outer</code>.</td></tr>
+            <tr><td><code>.chart-ring</code></td><td>A full ring behind the chart, between its own <code>--sb-chart-inner</code> and <code>--sb-chart-outer</code>.</td></tr>
             <tr><td><code>.chart-label</code></td><td>{type === "pie" ? <Fragment>A label outside the sector, at its middle. <code>.chart-label-inside</code> puts it on the sector, and <code>.chart-label-lines</code> on the chart draws a line out to each label.</Fragment> : "A label along the ring, from its start."}</td></tr>
             <tr><td><code>.chart-center</code></td><td>Text in the middle: a <code>.chart-center-value</code> and a <code>.chart-center-label</code> under it.</td></tr>
-            {type === "radial" && <tr><td><code>.chart-radial-grid</code></td><td>On the chart: a circle through each ring and the two axes, behind the bars. Set <code>--chart-inner</code> and <code>--chart-outer</code> on the chart to the rings' extent.</td></tr>}
+            {type === "radial" && <tr><td><code>.chart-radial-grid</code></td><td>On the chart: a circle through each ring and the two axes, behind the bars. Set <code>--sb-chart-inner</code> and <code>--sb-chart-outer</code> on the chart to the rings' extent.</td></tr>}
           </tbody>
         </table>
       </div>
@@ -266,12 +266,12 @@ const sectors = ["pie", "radial"].includes(type);
         <table class="docs-table">
           <thead><tr><th>Custom property</th><th>On</th><th>What it is</th></tr></thead>
           <tbody>
-            <tr><td><code>--chart-axes</code></td><td class="text-nowrap"><code>.chart-radar</code></td><td>Number of axes, 3 to 12. Default 6.</td></tr>
-            <tr><td><code>--chart-max</code></td><td class="text-nowrap"><code>.chart-radar</code></td><td>The value at the outer ring.</td></tr>
-            <tr><td><code>--chart-radius</code></td><td class="text-nowrap"><code>.chart-radar</code></td><td>The outer ring's radius as a share of half the chart's width. Default 0.8.</td></tr>
-            <tr><td><code>--chart-v1</code> to <code>--chart-v12</code></td><td class="text-nowrap"><code>.chart-series</code></td><td>The series' value on each axis.</td></tr>
-            <tr><td><code>--chart-color</code></td><td class="text-nowrap"><code>.chart-series</code></td><td>The series color.</td></tr>
-            <tr><td><code>--chart-value</code></td><td class="text-nowrap"><code>.chart-dot</code></td><td>A dot's value on its point's axis.</td></tr>
+            <tr><td><code>--sb-chart-axes</code></td><td class="text-nowrap"><code>.chart-radar</code></td><td>Number of axes, 3 to 12. Default 6.</td></tr>
+            <tr><td><code>--sb-chart-max</code></td><td class="text-nowrap"><code>.chart-radar</code></td><td>The value at the outer ring.</td></tr>
+            <tr><td><code>--sb-chart-radius</code></td><td class="text-nowrap"><code>.chart-radar</code></td><td>The outer ring's radius as a share of half the chart's width. Default 0.8.</td></tr>
+            <tr><td><code>--sb-chart-v1</code> to <code>--sb-chart-v12</code></td><td class="text-nowrap"><code>.chart-series</code></td><td>The series' value on each axis.</td></tr>
+            <tr><td><code>--sb-chart-series-color</code></td><td class="text-nowrap"><code>.chart-series</code></td><td>The series color.</td></tr>
+            <tr><td><code>--sb-chart-value</code></td><td class="text-nowrap"><code>.chart-dot</code></td><td>A dot's value on its point's axis.</td></tr>
           </tbody>
         </table>
       </div>
@@ -286,7 +286,7 @@ const sectors = ["pie", "radial"].includes(type);
             <tr><td><code>.chart-radar-grid-no-spokes</code></td><td class="text-nowrap"><code>.chart-radar-grid</code></td><td>Rings only, no lines from the center.</td></tr>
             <tr><td><code>.chart-radar-lines</code></td><td class="text-nowrap"><code>.chart-radar</code></td><td>Draws the series as outlines, without fill.</td></tr>
             <tr><td><code>.chart-dots</code></td><td class="text-nowrap"><code>.chart-radar</code></td><td>Shows each point's <code>.chart-dot</code> elements.</td></tr>
-            <tr><td><code>.chart-axis-radius</code></td><td class="text-nowrap">in <code>.chart-radar</code></td><td>Labels along one axis at <code>--chart-angle</code> (degrees, as in Recharts), each at its <code>--chart-value</code>.</td></tr>
+            <tr><td><code>.chart-axis-radius</code></td><td class="text-nowrap">in <code>.chart-radar</code></td><td>Labels along one axis at <code>--sb-chart-angle</code> (degrees, as in Recharts), each at its <code>--sb-chart-value</code>.</td></tr>
           </tbody>
         </table>
       </div>
@@ -324,7 +324,7 @@ const sectors = ["pie", "radial"].includes(type);
           <tbody>
             <tr><td><code>.chart-tooltip-label</code></td><td>The heading, usually the point's name or date. Leave it out to hide the label.</td></tr>
             <tr><td><code>.chart-tooltip-item</code></td><td>One row per series: an indicator, a <code>.chart-tooltip-name</code> and a <code>.chart-tooltip-value</code>.</td></tr>
-            <tr><td><code>.chart-tooltip-indicator</code></td><td>The series color from <code>--chart-indicator</code>, as a <code>-dot</code>, <code>-line</code> or <code>-dashed</code>. Leave it out for no indicator, or put an icon in its place.</td></tr>
+            <tr><td><code>.chart-tooltip-indicator</code></td><td>The series color from <code>--sb-chart-indicator</code>, as a <code>-dot</code>, <code>-line</code> or <code>-dashed</code>. Leave it out for no indicator, or put an icon in its place.</td></tr>
             <tr><td><code>.chart-tooltip-unit</code></td><td>A unit after the value, inside <code>.chart-tooltip-value</code>.</td></tr>
             <tr><td><code>.chart-tooltip-total</code></td><td>A last row above a rule, for a total.</td></tr>
           </tbody>

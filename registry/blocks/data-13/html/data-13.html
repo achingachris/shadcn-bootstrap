@@ -12,13 +12,14 @@
 </head>
 <body>
   <main class="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style="max-width: 74rem">
+    <h1 class="visually-hidden">Workspace files</h1>
     <header class="d-flex flex-wrap align-items-center justify-content-between gap-3 border-bottom pb-3">
       <nav aria-label="Breadcrumb" class="d-flex align-items-center gap-2 small">
         <button type="button" class="btn btn-sm btn-text p-0 fw-medium">Workspace files</button>
       </nav>
       <div class="d-inline-flex border p-1 gap-1" style="border-radius: var(--radius)">
-        <button type="button" class="btn btn-solid theme-secondary btn-icon btn-sm" aria-label="List view"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg></button>
-        <button type="button" class="btn btn-text btn-icon btn-sm" aria-label="Grid view"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></button>
+        <button type="button" class="btn btn-solid theme-secondary btn-icon btn-sm" aria-pressed="true" aria-label="List view"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg></button>
+        <button type="button" class="btn btn-text btn-icon btn-sm" aria-pressed="false" aria-label="Grid view"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></button>
       </div>
     </header>
     <div class="row g-4">
@@ -37,7 +38,7 @@
             </button>
           </li>
           <li class="border-top">
-            <button type="button" class="w-100 text-start border-0 px-3 py-3 d-flex align-items-center justify-content-between gap-3 small bg-1" style="cursor: pointer">
+            <button type="button" class="w-100 text-start border-0 px-3 py-3 d-flex align-items-center justify-content-between gap-3 small bg-1" aria-current="true" style="cursor: pointer">
               <span class="d-inline-flex align-items-center gap-2 fw-medium"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fg-3" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span class="font-monospace">q2-board-deck.pdf</span></span>
               <span class="fg-3 font-monospace">4.8 MB</span>
             </button>

@@ -86,7 +86,7 @@ export default function Page() {
           </Field>
           <Field>
             <FieldLabel htmlFor="email-body">Message</FieldLabel>
-            <ButtonGroup className="mb-2">
+            <ButtonGroup aria-label="Formatting" className="mb-2">
               <Button type="button" size="icon-sm" variant="outline" aria-label="Bold"><Bold size={14} /></Button>
               <Button type="button" size="icon-sm" variant="outline" aria-label="Italic"><Italic size={14} /></Button>
               <Button type="button" size="icon-sm" variant="outline" aria-label="Underline"><Underline size={14} /></Button>
@@ -97,7 +97,7 @@ export default function Page() {
           </Field>
         </FieldGroup>
 
-        <AttachmentGroup aria-label="Attachments" className="d-flex flex-wrap gap-2">
+        <AttachmentGroup role="group" aria-label="Attachments" className="d-flex flex-wrap gap-2">
           <Attachment size="sm" className="border px-2 py-1 d-flex align-items-center gap-2" style={{ borderRadius: "var(--radius)" }}>
             <AttachmentMedia><Paperclip size={14} aria-hidden="true" /></AttachmentMedia>
             <AttachmentContent><AttachmentTitle className="small mb-0">friday-note.md</AttachmentTitle></AttachmentContent>

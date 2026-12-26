@@ -55,15 +55,17 @@ export default function Page() {
     setOpenIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
 
   const renderNodes = (nodes: TreeNode[], depth = 0) => (
-    <ul role={depth === 0 ? "tree" : "group"} className="list-unstyled mb-0">
+    <ul className="list-unstyled mb-0">
       {nodes.map((node) => {
         const isBranch = Boolean(node.children?.length);
         const isOpen = openIds.includes(node.id);
         const isSelected = selected === node.id;
         return (
-          <li key={node.id} role="treeitem" aria-expanded={isBranch ? isOpen : undefined} aria-selected={isSelected}>
+          <li key={node.id}>
             <button
               type="button"
+              aria-expanded={isBranch ? isOpen : undefined}
+              aria-current={isSelected ? "true" : undefined}
               onClick={() => {
                 setSelected(node.id);
                 if (isBranch) toggle(node.id);

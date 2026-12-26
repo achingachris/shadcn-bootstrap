@@ -5,7 +5,7 @@
   "title": "Markdown Editor",
   "description": "Markdown source with a live split preview.",
   "categories": ["forms"],
-  "registryDependencies": ["grid", "textarea"],
+  "registryDependencies": ["grid", "label", "textarea"],
   "dependencies": [],
   "meta": { "iframeHeight": "720px" },
   "files": [
@@ -14,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/editor/markdown/page.tsx"
-    },
-    {
-      "path": "vue/pages/editor/markdown/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/editor/markdown/index.vue"
-    },
-    {
-      "path": "angular/app/editor/markdown/markdown-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/editor/markdown/markdown-page.ts"
     },
     {
       "path": "html/form-17.html",

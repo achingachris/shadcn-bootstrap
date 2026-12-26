@@ -62,6 +62,7 @@ export default function Page() {
           </article>
         ) : (
           <div className="d-flex flex-column gap-4">
+            <h1 className="visually-hidden">{title}</h1>
             <Input
               aria-label="Document title"
               value={title}

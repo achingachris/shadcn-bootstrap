@@ -42,7 +42,7 @@ export default function Page() {
   const present = new Set(terms.map((entry) => entry.term[0]?.toUpperCase()));
 
   return (
-    <section className="px-7 py-11">
+    <main className="px-7 py-11">
       <div className="mx-auto d-flex flex-column gap-5" style={{ maxWidth: "44rem" }}>
         <header>
           <h1 className="h2 mb-2" style={{ letterSpacing: "-0.03em" }}>
@@ -110,6 +110,6 @@ export default function Page() {
           </dl>
         )}
       </div>
-    </section>
+    </main>
   );
 }

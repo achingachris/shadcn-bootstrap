@@ -1,5 +1,3 @@
-"use client";
-
 import { FilePenLine } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -25,6 +23,8 @@ const sections = [
   ["Rollout", "Channels, dates, and owners for the announcement."],
   ["Risks", "Known gaps, workarounds, and support macros."],
 ];
+
+const slug = (text: string) => text.toLowerCase().replace(/\W+/g, "-");
 
 export default function Page() {
   return (
@@ -70,8 +70,8 @@ export default function Page() {
                       </Field>
                       {sections.map(([label, hint]) => (
                         <Field key={label}>
-                          <FieldLabel htmlFor={`section-${label}`}>{label}</FieldLabel>
-                          <Textarea id={`section-${label}`} rows={5} placeholder={hint} />
+                          <FieldLabel htmlFor={`section-${slug(label)}`}>{label}</FieldLabel>
+                          <Textarea id={`section-${slug(label)}`} rows={5} placeholder={hint} />
                         </Field>
                       ))}
                     </FieldGroup>

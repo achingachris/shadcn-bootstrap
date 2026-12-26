@@ -16,9 +16,9 @@
 
 @layer custom {
   .code-block {
-    --code-block-padding-x: 0.75rem;
-    --code-block-padding-y: 0.75rem;
-    --code-block-gutter: 3ch; // width of the line numbers; widen it for files past line 999
+    --sb-code-block-padding-x: 0.75rem;
+    --sb-code-block-padding-y: 0.75rem;
+    --sb-code-block-gutter: 3ch; // width of the line numbers; widen it for files past line 999
 
     position: relative;
     display: flex;
@@ -28,8 +28,8 @@
     overflow: hidden;
     font-size: 0.875rem;
     color: var(--foreground);
-    background-color: light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent));
-    border: 1px solid var(--input);
+    background-color: $input-fill;
+    border: 1px solid var(--border);
     border-radius: var(--bs-radius-6);
 
     &:has(> .code-block-content:focus-visible) {
@@ -48,8 +48,8 @@
   }
 
   .code-block-sm {
-    --code-block-padding-x: 0.625rem;
-    --code-block-padding-y: 0.625rem;
+    --sb-code-block-padding-x: 0.625rem;
+    --sb-code-block-padding-y: 0.625rem;
 
     font-size: 0.75rem;
   }
@@ -61,12 +61,12 @@
     gap: 0.5rem;
     align-items: center;
     min-width: 0;
-    padding-inline: var(--code-block-padding-x);
+    padding-inline: var(--sb-code-block-padding-x);
     color: var(--muted-foreground);
   }
 
   .code-block-header {
-    padding-block-start: var(--code-block-padding-y);
+    padding-block-start: var(--sb-code-block-padding-y);
 
     // A title wrapped in a link (or any element) still truncates.
     > :has(> .code-block-title) {
@@ -79,7 +79,7 @@
   }
 
   .code-block-footer {
-    padding-block-end: var(--code-block-padding-y);
+    padding-block-end: var(--sb-code-block-padding-y);
   }
 
   .code-block-title {
@@ -167,7 +167,7 @@
   .code-block-content {
     min-width: 0;
     min-height: 0;
-    padding: var(--code-block-padding-y) var(--code-block-padding-x);
+    padding: var(--sb-code-block-padding-y) var(--sb-code-block-padding-x);
     margin: 0;
     overflow: auto;
     font-family: var(--bs-font-mono);
@@ -229,19 +229,19 @@
     position: relative;
     display: block;
     min-height: 1lh;
-    padding-inline: var(--code-block-padding-x);
-    margin-inline: calc(var(--code-block-padding-x) * -1);
+    padding-inline: var(--sb-code-block-padding-x);
+    margin-inline: calc(var(--sb-code-block-padding-x) * -1);
 
     // Line numbers and diff markers are pseudo-elements, so a selection never copies them.
     .code-block-numbered & {
-      padding-inline-start: calc(var(--code-block-padding-x) * 2 + var(--code-block-gutter));
+      padding-inline-start: calc(var(--sb-code-block-padding-x) * 2 + var(--sb-code-block-gutter));
       counter-increment: line;
 
       &::before {
         position: absolute;
         inset-block-start: 0;
-        inset-inline-start: var(--code-block-padding-x);
-        width: var(--code-block-gutter);
+        inset-inline-start: var(--sb-code-block-padding-x);
+        width: var(--sb-code-block-gutter);
         color: var(--muted-foreground);
         text-align: end;
         content: counter(line) / "";
@@ -274,7 +274,7 @@
     background-color: color-mix(in oklch, var(--destructive) 10%, transparent);
 
     &::after {
-      color: var(--destructive);
+      color: var(--bs-danger-fg-emphasis);
       content: "\2212"; // minus sign
     }
   }

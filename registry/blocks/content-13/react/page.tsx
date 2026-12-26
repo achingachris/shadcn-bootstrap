@@ -33,7 +33,7 @@ export default function Page() {
   }
 
   return (
-    <section className="px-7 py-11">
+    <main className="px-7 py-11">
       <div className="mx-auto" style={{ maxWidth: "56rem" }}>
         <Row gutter={6}>
           <Col span={12} lg={5}>
@@ -126,9 +126,10 @@ export default function Page() {
             <ul className="list-unstyled d-flex flex-column mb-0">
               {queue.map((track, index) => (
                 <li key={track.id}>
-                  <button
+                  <Button
                     type="button"
-                    className="btn btn-text w-100 justify-content-between px-2 py-3"
+                    variant="ghost"
+                    className="w-100 justify-content-between px-2 py-3"
                     onClick={() => {
                       setCurrentId(track.id);
                       setPlaying(true);
@@ -144,7 +145,7 @@ export default function Page() {
                       </span>
                     </span>
                     <span className="fg-3 small font-tabular-nums">{track.length}</span>
-                  </button>
+                  </Button>
                   {index < queue.length - 1 ? <Separator /> : null}
                 </li>
               ))}
@@ -152,6 +153,6 @@ export default function Page() {
           </Col>
         </Row>
       </div>
-    </section>
+    </main>
   );
 }

@@ -24,44 +24,8 @@
       "type": "react"
     },
     {
-      "path": "vue/Table.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TableBody.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TableCaption.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TableCell.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TableFooter.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TableHead.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TableHeader.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TableRow.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/table.ts",
-      "type": "angular"
+      "path": "django/table.html",
+      "type": "django"
     }
   ],
   "registryDependencies": [],
@@ -70,5 +34,8 @@
     "--muted",
     "--muted-foreground",
     "--border"
+  ],
+  "notes": [
+    "A table wider than its container scrolls sideways, and someone without a mouse needs focus in it to do that with the arrow keys (Safari doesn't make it focusable itself). The React component measures: while the table is too wide and holds no link, button or field, its container has <code>tabindex=\"0\"</code>, <code>role=\"group\"</code> and the name in the table's <code>aria-label</code> or caption. In plain HTML, write those three on <code>.table-container</code> when the table can get too wide on a phone and nothing in it takes focus, as in the first example. Leave them off otherwise: each one is a stop on the Tab key."
   ]
 }

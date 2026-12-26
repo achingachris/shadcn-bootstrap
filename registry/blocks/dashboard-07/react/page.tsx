@@ -12,7 +12,7 @@ const quarters = {
     { title: "Cut p95 checkout latency under 180ms", owner: "AO", actual: "194 ms", target: "180 ms", progress: 82, status: "On track" },
     { title: "Migrate 100% of enterprise tenants to SSO v2", owner: "PN", actual: "41 / 50", target: "50 tenants", progress: 82, status: "On track" },
     { title: "Raise weekly active retention to 68%", owner: "NK", actual: "61.4%", target: "68.0%", progress: 58, status: "At risk" },
-    { title: "Publish Vue and Angular block parity", owner: "CD", actual: "14 / 15", target: "15 blocks", progress: 93, status: "Ahead" },
+    { title: "Publish HTML pages for every block", owner: "CD", actual: "14 / 15", target: "15 blocks", progress: 93, status: "Ahead" },
   ],
   Q1: [
     { title: "Ship self-serve audit log export", owner: "TK", actual: "100%", target: "GA release", progress: 100, status: "Completed" },
@@ -34,7 +34,7 @@ export default function Page() {
         </div>
         <div className="d-inline-flex border p-1 gap-1" style={{ borderRadius: "var(--radius)" }} role="group" aria-label="Quarter">
           {(["Q2", "Q1"] as (keyof typeof quarters)[]).map((q) => (
-            <Button key={q} type="button" size="sm" variant={quarter === q ? "default" : "ghost"} onClick={() => setQuarter(q)}>
+            <Button key={q} type="button" size="sm" variant={quarter === q ? "default" : "ghost"} aria-pressed={quarter === q} onClick={() => setQuarter(q)}>
               {q} 2026
             </Button>
           ))}

@@ -7,7 +7,6 @@
   "categories": ["overlays"],
   "registryDependencies": ["alert", "button", "card", "field", "grid", "input"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "700px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/overlays/inline-alerts/page.tsx"
-    },
-    {
-      "path": "vue/pages/overlays/inline-alerts/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/overlays/inline-alerts/index.vue"
-    },
-    {
-      "path": "angular/app/overlays/inline-alerts/inline-alerts-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/overlays/inline-alerts/inline-alerts-page.ts"
     },
     {
       "path": "html/overlay-14.html",

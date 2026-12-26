@@ -30,47 +30,6 @@
     {
       "path": "react/navigation-menu.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/NavigationMenu.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/NavigationMenuContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/NavigationMenuItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/NavigationMenuLink.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/NavigationMenuList.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/NavigationMenuTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/navigation-menu.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

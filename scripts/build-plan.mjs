@@ -24,11 +24,11 @@ const tables = [
 
 const blocks = catalog.blocks ?? [];
 const blockTable = [
-  "| Block | Category | Description | React | Vue | Angular | HTML | Release |",
-  "| --- | --- | --- | --- | --- | --- | --- | --- |",
+  "| Block | Category | Description | React | HTML | Release |",
+  "| --- | --- | --- | --- | --- | --- |",
   ...blocks.map((b) => {
     const f = b.frameworks;
-    return `| ${b.name}${b.featured ? " ★" : ""} | ${b.category} | ${b.title} | ${icon(f.react)} | ${icon(f.vue)} | ${icon(f.angular)} | ${icon(f.html)} | ${b.release} |`;
+    return `| ${b.name}${b.featured ? " ★" : ""} | ${b.category} | ${b.title} | ${icon(f.react)} | ${icon(f.html)} | ${b.release} |`;
   }),
 ].join("\n");
 

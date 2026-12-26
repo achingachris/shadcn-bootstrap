@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { supportsV5 } from "./bootstrap5";
 import { ROOT } from "./build-info";
 import { getExamples, type ExampleSection } from "./catalog";
-import { componentsIn, toFrameworks, type FrameworkSnippets } from "./frameworks";
+import { componentsIn, toReact, type ReactSnippet } from "./frameworks";
 
 const css = (path: string) => readFileSync(join(ROOT, path), "utf8").replace(/\/\*[\s\S]*?\*\/|url\([^)]*\)/g, "");
 const classesIn = (text: string) =>
@@ -54,14 +54,14 @@ function toV5Class(name: string): string {
 }
 
 const CLASS_ATTR = /\b(class|className)="([^"]*)"/g;
-// <Row gutter={5}>, :gutter="5", [gutter]="5", and gutterX / gutterY.
-const GUTTER = /(\bgutter(?:-?[XxYy])?\]?)=([{"])(\d+)(?=[}"])/g;
-const V6_ONLY_CODE = /\bgutter(?:-?[XxYy])?\]?=(?:\{\{|"\{)|data-bs-toggle="(?:menu|dialog|drawer|toggler|combobox|datepicker)"|\b(?:sm|md|lg|xl|2xl):/;
+// <Row gutter={5}>, and gutterX / gutterY.
+const GUTTER = /(\bgutter[XY]?)=\{(\d+)(?=\})/g;
+const V6_ONLY_CODE = /\bgutter[XY]?=\{\{|data-bs-toggle="(?:menu|dialog|drawer|toggler|combobox|datepicker)"|\b(?:sm|md|lg|xl|2xl):/;
 
 /** The code with Bootstrap 5's classes, or null when something in it is still Bootstrap 6 only. */
 export function toV5(code: string): string | null {
   let ok = true;
-  const steps = code.replace(GUTTER, (_, prop: string, open: string, n: string) => `${prop}=${open}${SPACE[Number(n)]}`);
+  const steps = code.replace(GUTTER, (_, prop: string, n: string) => `${prop}={${SPACE[Number(n)]}`);
   const out = steps.replace(CLASS_ATTR, (_, attr: string, value: string) => {
     const names = value.split(/\s+/).filter(Boolean).map((c) => (v5Classes.has(c) && !/^(?:[pmg]|gap|row-gap|column-gap|rounded)/.test(c) ? c : toV5Class(c)));
     if (names.some((c) => c.includes(":") || (v6Classes.has(c) && !v5Classes.has(c)))) ok = false;
@@ -74,15 +74,15 @@ export function toV5(code: string): string | null {
 /** An example's words, to tell whether the two versions still show the same thing. */
 const words = (html: string) => html.replace(/<!--[\s\S]*?-->|<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
-export function v5Usage(name: string, example: ExampleSection): FrameworkSnippets | null {
+export function v5Usage(name: string, example: ExampleSection): ReactSnippet | null {
   const twin = getExamples(name).find((e) => e.title === example.title);
   return twin && words(twin.code) === words(example.code) ? usageFromV6(twin.code) : null;
 }
 
 /** Component usage on Bootstrap 5.3, from the Bootstrap 6 markup of the same thing. */
-export function usageFromV6(html: string): FrameworkSnippets | null {
+export function usageFromV6(html: string): ReactSnippet | null {
   if (!componentsIn(html).every(supportsV5)) return null;
-  const v6 = toFrameworks(html);
-  const [react, vue, angular] = [toV5(v6.react), toV5(v6.vue), toV5(v6.angular)];
-  return react && vue && angular ? { ...v6, react, vue, angular } : null;
+  const v6 = toReact(html);
+  const react = toV5(v6.react);
+  return react ? { ...v6, react } : null;
 }

@@ -1,10 +1,11 @@
 // list: the registry's components and blocks, marking what's installed.
 import { FRAMEWORKS, bootstrapMajor, hasConfig, readConfig } from "../project.js";
-import { openRegistry, registryUrl } from "../registry.js";
+import { notePinned, openRegistry, registryUrl } from "../registry.js";
 import { bold, dim, green, info } from "../util.js";
 
 export async function list(cwd, flags) {
   const config = hasConfig(cwd) ? readConfig(cwd) : null;
+  notePinned(config, flags);
   const registry = await openRegistry(flags.registry ?? config?.registry ?? registryUrl(), bootstrapMajor(config));
   const installed = config?.installed ?? {};
   const source = config ? FRAMEWORKS[config.framework].source : null;
@@ -19,6 +20,7 @@ export async function list(cwd, flags) {
 
   info(bold(`Components${registry.major === 5 ? " for Bootstrap 5" : ""} (shadcn-bootstrap ${registry.version})`));
   for (const c of registry.index.components) row(c, true);
+  if (config?.framework === "django") for (const c of registry.index.django ?? []) row(c, true);
   if (registry.major === 5) {
     info();
     info(bold("Bootstrap 6 only"));
@@ -30,10 +32,10 @@ export async function list(cwd, flags) {
     info(bold("Blocks"));
     const fits = (b) => !source || b.frameworks.includes(source) || installed[b.name];
     for (const b of registry.index.blocks.filter(fits)) row(b, true);
-    // The rest in one line, not one "not for Vue yet" row per block.
+    // The rest in one line, not one "not for React yet" row per block.
     const rest = registry.index.blocks.filter((b) => !fits(b));
     if (rest.length) {
-      const names = { react: "React", html: "plain HTML", vue: "Vue", angular: "Angular" };
+      const names = { react: "React", html: "plain HTML" };
       const ships = [...new Set(rest.flatMap((b) => b.frameworks))].map((f) => names[f] ?? f).join(" and ");
       const label = FRAMEWORKS[config.framework].label;
       info(dim(`  ${rest.length === registry.index.blocks.length ? "None" : `${rest.length} more`} for ${label} yet: ${rest.length === 1 ? "it ships" : "they ship"} for ${ships}.`));

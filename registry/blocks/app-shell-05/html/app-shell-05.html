@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
 </head>
 <body>
-  <div class="min-vh-100 d-flex flex-column p-4 md:p-6 gap-3 bg-body">
+  <main class="min-vh-100 d-flex flex-column p-4 md:p-6 gap-3 bg-body">
     <header class="d-flex flex-wrap align-items-center justify-content-between gap-2">
       <div class="d-flex align-items-center gap-2">
         <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="M15 3v18"></path></svg>
@@ -19,9 +19,9 @@
         <span class="badge badge-outline">Balanced 50 / 50</span>
       </div>
       <div class="d-flex flex-wrap gap-2">
-        <button type="button" class="btn btn-solid theme-primary btn-sm">Balanced 50 / 50</button>
-        <button type="button" class="btn btn-outline btn-sm">Focus code 68 / 32</button>
-        <button type="button" class="btn btn-outline btn-sm">Wide preview 35 / 65</button>
+        <button type="button" class="btn btn-solid theme-primary btn-sm" aria-pressed="true">Balanced 50 / 50</button>
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="false">Focus code 68 / 32</button>
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="false">Wide preview 35 / 65</button>
       </div>
     </header>
     <div class="flex-grow-1 border overflow-hidden" style="min-height: 30rem; border-radius: calc(var(--radius) + 4px)">
@@ -31,7 +31,7 @@
             <span class="font-monospace small fw-medium">schema.sql</span>
             <button type="button" class="btn btn-text btn-sm"><svg width="13" height="13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg> Run</button>
           </div>
-          <pre class="mb-0 small font-monospace fg-2" style="white-space: pre-wrap">select workspace_id,
+          <pre dir="ltr" class="mb-0 small font-monospace fg-2" style="white-space: pre-wrap">select workspace_id,
        count(*) as briefs_shipped,
        avg(review_hours) as median_hours
 from project_reviews
@@ -40,7 +40,7 @@ group by 1
 order by 2 desc;</pre>
         </div>
         <div class="resizable-handle" role="separator" aria-orientation="vertical" aria-label="Resize">
-          <div class="resizable-handle-grip" aria-hidden="true"></div>
+          <div class="resizable-handle-grip" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg></div>
         </div>
         <div class="resizable-panel" style="--sb-resizable-panel-size: 50%">
           <div class="resizable-panel-group h-100" data-direction="vertical">
@@ -53,7 +53,7 @@ order by 2 desc;</pre>
               </div>
             </div>
             <div class="resizable-handle" role="separator" aria-orientation="horizontal" aria-label="Resize">
-              <div class="resizable-handle-grip" aria-hidden="true"></div>
+              <div class="resizable-handle-grip" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg></div>
             </div>
             <div class="resizable-panel p-4 bg-1" style="--sb-resizable-panel-size: 35%">
               <p class="fg-3 small mb-1 fw-medium">Console</p>
@@ -63,6 +63,6 @@ order by 2 desc;</pre>
         </div>
       </div>
     </div>
-  </div>
+  </main>
 </body>
 </html>

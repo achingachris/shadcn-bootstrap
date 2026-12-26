@@ -26,18 +26,6 @@
       "target": "app/settings/danger/page.tsx"
     },
     {
-      "path": "vue/pages/settings/danger/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/settings/danger/index.vue"
-    },
-    {
-      "path": "angular/app/settings/danger/danger-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/settings/danger/danger-page.ts"
-    },
-    {
       "path": "html/settings-21.html",
       "type": "page",
       "framework": "html",

@@ -28,7 +28,7 @@ export const forced = `<div class="d-flex flex-wrap gap-3">
 
 ## Add a toggle
 
-A toggle sets `data-bs-theme` on `<html>` and remembers the choice. Give it a **System** option too: it removes the attribute, so the page follows the operating system again. Run the snippet in the preview; it toggles that preview only. Each framework guide has the same toggle as a component: [React](/docs/frameworks/react/#dark-mode), [Next.js](/docs/frameworks/next/#dark-mode), [Vue](/docs/frameworks/vue/#dark-mode), [Angular](/docs/frameworks/angular/#dark-mode).
+A toggle sets `data-bs-theme` on `<html>` and remembers the choice. Give it a **System** option too: it removes the attribute, so the page follows the operating system again. Run the snippet in the preview; it toggles that preview only. The React and Next.js guides have the same toggle as a component: [React](/docs/frameworks/react/#dark-mode), [Next.js](/docs/frameworks/next/#dark-mode).
 
 <Example code={modeToggleHtml} frame title="Light, Dark and System" minHeight="8rem" />
 
@@ -44,15 +44,15 @@ Bootstrap 6 also has three utility classes that set only the CSS `color-scheme` 
 | `.color-scheme-dark` | `color-scheme: dark` | Always dark |
 | `.color-scheme-auto` | `color-scheme: light dark` | Follows the system, inside a forced subtree |
 
-Every token is a `light-dark()` value, and `light-dark()` picks its side from the `color-scheme` of the element that uses it. So these classes switch shadcn-bootstrap's colors for everything inside, along with native parts the browser draws (scrollbars, date pickers, `<select>` lists). Add `.bg-body` or a component with its own background, since the class doesn't paint one.
+Every token is a `light-dark()` value, and `light-dark()` picks its side from the `color-scheme` of the element that uses it. So these classes switch shadcn-bootstrap's colors for everything inside, along with native parts the browser draws (scrollbars, date pickers, `<select>` lists). Add `.bg-body` and `.fg-body`, or a component with its own colors such as a card: the class paints no background, and plain text inherits the page's color.
 
 export const schemes = `<div class="d-flex flex-wrap gap-3">
-  <div class="color-scheme-light bg-body border rounded-7 p-5 d-grid gap-3" style="width: 15rem">
+  <div class="color-scheme-light bg-body fg-body border rounded-7 p-5 d-grid gap-3" style="width: 15rem">
     <p class="mb-0 fw-medium">color-scheme-light</p>
     <input class="form-control" placeholder="Email" aria-label="Email">
     <button type="button" class="btn btn-solid theme-primary btn-sm">Subscribe</button>
   </div>
-  <div class="color-scheme-dark bg-body border rounded-7 p-5 d-grid gap-3" style="width: 15rem">
+  <div class="color-scheme-dark bg-body fg-body border rounded-7 p-5 d-grid gap-3" style="width: 15rem">
     <p class="mb-0 fw-medium">color-scheme-dark</p>
     <input class="form-control" placeholder="Email" aria-label="Email">
     <button type="button" class="btn btn-solid theme-primary btn-sm">Subscribe</button>
@@ -85,7 +85,7 @@ export const midnightCss = `[data-bs-theme="midnight"] {
   --accent: oklch(0.33 0.055 265);
   --accent-foreground: oklch(0.96 0.01 265);
   --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
+  --input: oklch(1 0 0 / 36%);
   --ring: oklch(0.75 0.13 245);
 }`;
 
@@ -113,6 +113,10 @@ A few of Bootstrap's own rules are written for the value `dark` itself (the navb
 ## Sass: `$color-mode-type`
 
 Bootstrap's `color-mode()` mixin writes a rule for one mode: inside `@media (prefers-color-scheme)` with `$color-mode-type: "media-query"` (the default), or under `[data-bs-theme]` with `"data"`. In Alpha 2, none of Bootstrap's own CSS uses it, so the setting only changes what the mixin writes in your Sass. shadcn-bootstrap doesn't use it either: its tokens follow `color-scheme` through `light-dark()`, and `data-bs-theme` sets `color-scheme`. With either setting, the operating system's preference and the attribute both switch shadcn-bootstrap's colors, with or without a Sass build. See [Sass](/docs/customize/sass/).
+
+## Part of a page in production
+
+A nested `data-bs-theme` works as is on a page that links the CSS files. Vite 8 and Next.js 16 rewrite `light-dark()` for older browsers in a production build, and the nested section then keeps the page's colors. One setting stops that: `cssTarget` in [Vite](/docs/frameworks/react/#light-or-dark-on-part-of-a-page), `browserslist` in [Next.js](/docs/frameworks/next/#light-or-dark-on-part-of-a-page). `init` prints it when your project needs it. A mode set on `<html>` works with or without it.
 
 ## Why `light-dark()`
 

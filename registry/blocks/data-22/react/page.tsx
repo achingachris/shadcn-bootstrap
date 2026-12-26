@@ -56,6 +56,7 @@ export default function Page() {
               <li key={store.id} className={idx > 0 ? "border-top" : ""}>
                 <button
                   type="button"
+                  aria-current={selectedId === store.id ? "true" : undefined}
                   onClick={() => setSelectedId(store.id)}
                   className={`w-100 text-start border-0 p-3 d-flex flex-column gap-1 ${selectedId === store.id ? "bg-1" : "bg-transparent"}`}
                   style={{ cursor: "pointer" }}
@@ -86,6 +87,7 @@ export default function Page() {
                 <button
                   key={store.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setSelectedId(store.id)}
                   className="position-absolute border d-inline-flex align-items-center gap-1 px-2 py-1 small"
                   style={{

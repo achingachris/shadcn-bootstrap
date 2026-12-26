@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Field, FieldLabel } from "@/components/ui/field";
 
 function iso(date: Date) {
-  return date.toISOString().slice(0, 10);
+  return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((part) => String(part).padStart(2, "0")).join("-");
 }
 
 function addDays(days: number) {
@@ -25,8 +25,11 @@ const presets = [
 ];
 
 export default function Page() {
-  const [selected, setSelected] = useState(addDays(0));
+  const [selected, setSelected] = useState("");
   const [activePreset, setActivePreset] = useState("today");
+
+  // Today depends on the visitor's time zone, so it's set in the browser, not on the server.
+  useEffect(() => setSelected(addDays(0)), []);
 
   return (
     <main className="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style={{ maxWidth: "28rem" }}>
@@ -44,6 +47,7 @@ export default function Page() {
             type="button"
             size="sm"
             variant={activePreset === preset.id ? "default" : "outline"}
+            aria-pressed={activePreset === preset.id}
             onClick={() => {
               setSelected(preset.value());
               setActivePreset(preset.id);
@@ -60,7 +64,7 @@ export default function Page() {
           id="due-date"
           key={selected}
           defaultValue={selected}
-          defaultSelected={[selected]}
+          defaultSelected={selected ? [selected] : undefined}
           onChange={(event) => {
             setSelected(event.target.value);
             setActivePreset("");

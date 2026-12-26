@@ -16,22 +16,22 @@ export default function Page() {
   useEffect(() => {
     setReady(false);
     setProgress(12);
+    let value = 12;
     const tick = window.setInterval(() => {
-      setProgress((value) => {
-        if (value >= 100) {
-          window.clearInterval(tick);
-          setReady(true);
-          return 100;
-        }
-        return value + 18;
-      });
+      if (value >= 100) {
+        window.clearInterval(tick);
+        setReady(true);
+        return;
+      }
+      value = Math.min(100, value + 18);
+      setProgress(value);
     }, 280);
     return () => window.clearInterval(tick);
   }, [cycle]);
 
   return (
     <main className="min-vh-100 d-flex align-items-center justify-content-center p-4 bg-1">
-      <div className={styles.frame} aria-label="Phone preview">
+      <div className={styles.frame} role="group" aria-label="Phone preview">
         <div
           className={`${styles.splash} ${ready ? styles.splashHidden : ""}`}
           aria-hidden={ready}
@@ -49,7 +49,7 @@ export default function Page() {
             </p>
           </div>
           <div className="w-100" style={{ maxWidth: "12rem" }}>
-            <Progress value={Math.min(progress, 100)} aria-label="Loading progress" />
+            <Progress value={progress} aria-label="Loading progress" />
           </div>
         </div>
 

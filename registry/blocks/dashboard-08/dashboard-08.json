@@ -14,14 +14,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "540px"
   },
@@ -31,18 +23,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/dashboard/notifications/page.tsx"
-    },
-    {
-      "path": "vue/pages/dashboard/notifications/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/dashboard/notifications/index.vue"
-    },
-    {
-      "path": "angular/app/dashboard/notifications/notifications-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/dashboard/notifications/notifications-page.ts"
     },
     {
       "path": "html/dashboard-08.html",

@@ -7,7 +7,7 @@ import CopyButton from "./CopyButton.astro";
 
 interface Props { code: string; lang?: string; label?: string; class?: string }
 const { code, lang = "html", label, class: className } = Astro.props;
-// Shiki colors HTML tags in Markdown only once html-derivative is loaded (Vue blocks load it).
+// Shiki colors HTML tags in Markdown only once html-derivative is loaded (other languages load it).
 // Load it with the first Markdown block, so the output doesn't depend on which blocks this worker rendered before.
 const embedded = lang === "md" ? ["html-derivative"] : [];
 const trimmed = code.replace(/^\n+|\s+$/g, "");

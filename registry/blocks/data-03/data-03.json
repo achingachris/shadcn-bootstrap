@@ -8,7 +8,8 @@
     "data"
   ],
   "registryDependencies": [
-    "badge"
+    "badge",
+    "table"
   ],
   "dependencies": [],
   "meta": {
@@ -20,18 +21,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/virtualized-table/page.tsx"
-    },
-    {
-      "path": "vue/pages/data/virtualized-table/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/data/virtualized-table/index.vue"
-    },
-    {
-      "path": "angular/app/data/virtualized-table/virtualized-table-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/data/virtualized-table/virtualized-table-page.ts"
     },
     {
       "path": "html/data-03.html",

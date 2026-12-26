@@ -68,7 +68,7 @@ export default function Page() {
               <ul className="list-unstyled mb-0">
                 {articles.map((article, index) => (
                   <li key={article.id} className={`py-2 ${index > 0 ? "border-top" : ""}`}>
-                    <a href="#article" className="small">
+                    <a href="#" className="small">
                       {article.title}
                     </a>
                   </li>
@@ -114,7 +114,7 @@ export default function Page() {
           type="button"
           size="lg"
           aria-expanded={open}
-          aria-label={open ? "Hide support widget" : "Open support widget"}
+          aria-label="Help and support"
           onClick={() => setOpen((value) => !value)}
         >
           <LifeBuoy size={18} aria-hidden="true" />

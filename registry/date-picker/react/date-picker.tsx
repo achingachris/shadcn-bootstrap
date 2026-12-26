@@ -74,6 +74,19 @@ function datePickerAttrs({
   };
 }
 
+/**
+ * Bootstrap puts the calendar at the end of <body>, out of React's reach. Without this it would stay
+ * there, even open, once the field is gone. The element is still in the page when Strict Mode runs effects twice.
+ */
+function useRemoveCalendar(field: React.RefObject<HTMLElement | null>) {
+  React.useEffect(() => {
+    const el = field.current;
+    return () => {
+      if (el) void import("bootstrap").then(({ Datepicker }) => !el.isConnected && Datepicker.getInstance(el)?.dispose());
+    };
+  }, [field]);
+}
+
 function formatSelected(dates: string[] | undefined, placeholder: string) {
   if (!dates?.length) return placeholder;
   if (dates.length === 1) return dates[0];
@@ -96,11 +109,18 @@ function DatePicker({
   ref,
   ...props
 }: DatePickerProps) {
+  const inner = React.useRef<HTMLInputElement>(null);
+  React.useImperativeHandle(ref, () => inner.current as HTMLInputElement);
+  useRemoveCalendar(inner);
   return (
     <input
-      ref={ref}
+      ref={inner}
       type="text"
       data-slot="date-picker"
+      // Bootstrap sets aria-expanded on the field, which a plain text field doesn't support.
+      role="combobox"
+      aria-haspopup="dialog"
+      aria-expanded={false}
       placeholder={placeholder}
       autoComplete={autoComplete}
       defaultValue={defaultValue ?? (defaultSelected?.length === 1 ? defaultSelected[0] : undefined)}
@@ -140,6 +160,7 @@ function DatePickerTrigger({
 }: DatePickerTriggerProps) {
   const inner = React.useRef<HTMLButtonElement>(null);
   React.useImperativeHandle(ref, () => inner.current as HTMLButtonElement);
+  useRemoveCalendar(inner);
   // Bootstrap only rewrites the display's text after a pick, so track emptiness from its change event.
   const [empty, setEmpty] = React.useState(!defaultSelected?.length);
   // Reset it when defaultSelected changes. Compare contents, so an inline array doesn't reset it on every render.
@@ -159,14 +180,19 @@ function DatePickerTrigger({
   const label = formatSelected(defaultSelected, placeholder);
 
   if (asChild) children = resolveChild(children);
-  if (asChild && React.isValidElement<{ className?: string }>(children)) {
+  if (asChild && React.isValidElement<{ className?: string; ref?: React.Ref<HTMLButtonElement> }>(children)) {
+    const childRef = children.props.ref;
     return React.cloneElement(children, {
       ...props,
       ...datePickerAttrs({ mode, defaultSelected, dateMin, dateMax, firstWeekday, locale, numberOfMonths }),
       className: cn(children.props.className, className),
       "aria-haspopup": "dialog",
       "data-slot": "date-picker-trigger",
-      ref: inner,
+      ref: (node: HTMLButtonElement | null) => {
+        inner.current = node;
+        if (typeof childRef === "function") childRef(node);
+        else if (childRef) childRef.current = node;
+      },
     } as React.Attributes);
   }
 

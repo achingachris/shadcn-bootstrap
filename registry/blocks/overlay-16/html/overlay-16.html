@@ -10,29 +10,22 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .section-loading {
-      position: relative;
-      min-height: 10rem;
-    }
-    .section-spinner {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      background: color-mix(in oklch, var(--background) 72%, transparent);
-    }
-    .page-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1040;
-      display: grid;
-      place-items: center;
-      background: color-mix(in oklch, var(--background) 70%, transparent);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .page-overlay .spinner-rotate,
-      .section-spinner .spinner-rotate {
-        animation: none;
+    @layer custom {
+      .section-loading {
+        position: relative;
+        min-height: 10rem;
+      }
+      .section-spinner {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: color-mix(in oklch, var(--background) 72%, transparent);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .section-spinner .spinner-rotate {
+          animation: none;
+        }
       }
     }
   </style>

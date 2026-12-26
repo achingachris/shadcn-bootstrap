@@ -49,24 +49,24 @@ export function AreaChart({ data, series, max, gradient = false, label, classNam
   return (
     <ChartContainer className={className} {...props}>
       <div className="chart-plot" role="group" aria-label={label}>
-        <div className={cn("chart-area chart-smooth", gradient && "chart-gradient")} style={vars({ "--chart-max": max })}>
+        <div className={cn("chart-area chart-smooth", gradient && "chart-gradient")} style={vars({ "--sb-chart-max": max })}>
           <div className="chart-grid" />
           {series.map((s, si) => (
-            <div key={s.key} className="chart-series" style={vars({ "--chart-color": s.color, "--sb-chart-fill-opacity": s.fillOpacity })}>
+            <div key={s.key} className="chart-series" style={vars({ "--sb-chart-series-color": s.color, "--sb-chart-fill-opacity": s.fillOpacity })}>
               {data.slice(1).map((_, i) => (
                 <span
                   key={i}
                   className="chart-segment"
                   style={vars({
-                    "--chart-prev": at(i - 1, si),
-                    "--chart-from": at(i, si),
-                    "--chart-to": at(i + 1, si),
-                    "--chart-next": at(i + 2, si),
+                    "--sb-chart-prev": at(i - 1, si),
+                    "--sb-chart-from": at(i, si),
+                    "--sb-chart-to": at(i + 1, si),
+                    "--sb-chart-next": at(i + 2, si),
                     // A series above the first starts where the one below it ends.
-                    "--chart-base-prev": si > 0 ? at(i - 1, si - 1) : undefined,
-                    "--chart-base-from": at(i, si - 1),
-                    "--chart-base-to": at(i + 1, si - 1),
-                    "--chart-base-next": si > 0 ? at(i + 2, si - 1) : undefined,
+                    "--sb-chart-base-prev": si > 0 ? at(i - 1, si - 1) : undefined,
+                    "--sb-chart-base-from": at(i, si - 1),
+                    "--sb-chart-base-to": at(i + 1, si - 1),
+                    "--sb-chart-base-next": si > 0 ? at(i + 2, si - 1) : undefined,
                   })}
                 />
               ))}
@@ -76,7 +76,7 @@ export function AreaChart({ data, series, max, gradient = false, label, classNam
             {data.map((point, i) => (
               <div key={point.label} className="chart-point" role="listitem">
                 {series.map((s, si) => (
-                  <span key={s.key} className="chart-dot" style={vars({ "--chart-value": tops[i][si], "--chart-color": s.color })} />
+                  <span key={s.key} className="chart-dot" style={vars({ "--sb-chart-value": tops[i][si], "--sb-chart-series-color": s.color })} />
                 ))}
                 {point.tick && (
                   <span className="chart-tick" aria-hidden="true">
@@ -88,7 +88,7 @@ export function AreaChart({ data, series, max, gradient = false, label, classNam
                     <div className="chart-tooltip-label">{point.label}</div>
                     {series.map((s) => (
                       <div key={s.key} className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={vars({ "--chart-indicator": s.color })} />
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={vars({ "--sb-chart-indicator": s.color })} />
                         <span className="chart-tooltip-name">{s.label}</span>
                         <span className="chart-tooltip-value">{(point.values[s.key] ?? 0).toLocaleString("en-US")}</span>
                       </div>

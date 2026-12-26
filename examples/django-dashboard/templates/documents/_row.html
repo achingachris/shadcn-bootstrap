@@ -1,0 +1,8 @@
+<tr>
+  <td><a href="{{ item.get_absolute_url }}" class="fw-medium">{{ item.title }}</a>{% if item.urgent %} <span class="badge theme-danger">Urgent</span>{% endif %}</td>
+  <td><span class="badge badge-outline">{{ item.get_kind_display }}</span></td>
+  <td>{{ item.get_status_display }}</td>
+  <td class="text-end">{{ item.target }}</td>
+  <td class="text-end">{{ item.limit }}</td>
+  <td>{{ item.reviewer|default:"Not assigned" }}</td>
+</tr>

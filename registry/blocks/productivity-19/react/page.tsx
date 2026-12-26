@@ -143,6 +143,7 @@ export default function Page() {
                   type="button"
                   size="sm"
                   variant={slot === time ? "secondary" : "outline"}
+                  aria-pressed={slot === time}
                   onClick={() => setSlot(time)}
                 >
                   {time}

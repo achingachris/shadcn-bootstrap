@@ -67,16 +67,16 @@ export default function Page() {
                 <Label className="mb-2 d-block">Size</Label>
                 <div className="d-flex flex-wrap gap-2 mb-3" role="radiogroup" aria-label="Size">
                   {sizes.map((item) => (
-                    <button
+                    <Button
                       key={item}
                       type="button"
                       role="radio"
                       aria-checked={size === item}
-                      className={`btn ${size === item ? "btn-solid" : "btn-outline"}`}
+                      variant={size === item ? "default" : "outline"}
                       onClick={() => setSize(item)}
                     >
                       {item}
-                    </button>
+                    </Button>
                   ))}
                 </div>
                 <p className="fg-3 small mb-0">In stock · ships in 2 days</p>

@@ -31,78 +31,6 @@
     {
       "path": "react/dropdown-menu.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/DropdownMenu.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuCheckboxItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuLabel.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuPortal.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuRadioGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuRadioItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuSeparator.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuShortcut.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuSub.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuSubContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuSubTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/dropdown-menu.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [
@@ -116,6 +44,9 @@
     "--accent-foreground",
     "--muted-foreground",
     "--destructive",
+    "--ring",
+    "--foreground",
+    "--sb-menu-ring-opacity",
     "--radius"
   ],
   "variants": [
@@ -127,5 +58,8 @@
       "name": "destructive",
       "classes": "menu-item theme-danger"
     }
+  ],
+  "notes": [
+    "Choosing an item with Enter or Space closes the menu and gives focus back to its trigger, unless the item moves focus itself. A dialog opened from an item gives focus back to the trigger when it closes. Bootstrap leaves focus in the hidden menu, so in plain HTML add the script below, which does the same as the React component."
   ]
 }

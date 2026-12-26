@@ -1,0 +1,13 @@
+<div class="chart" style="--sb-chart-aspect-ratio: auto; --sb-chart-min-height: 10rem">
+  <div class="chart-plot" role="img" aria-label="Documents per section type: {% for kind in kinds %}{{ kind.label }} {{ kind.count }}{% if not forloop.last %}, {% endif %}{% endfor %}">
+    <div class="chart-bars chart-bars-horizontal" style="--sb-chart-axis-width: 7rem; --sb-chart-max: {{ kinds_max }}; --sb-chart-bar-radius: 5px">
+      <div class="chart-points">
+        {% for kind in kinds %}<div class="chart-point">
+          <span class="chart-bar" style="--sb-chart-value: {{ kind.count }}"></span>
+          <span class="chart-tick">{{ kind.label }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>

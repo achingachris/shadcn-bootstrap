@@ -1,7 +1,7 @@
 {
   "name": "shadcn-bootstrap",
   "version": "0.0.9",
-  "description": "Unofficial community port of shadcn/ui for Bootstrap 6: shadcn-style components for React, Next.js, Vue and Angular, plus the CSS that styles them (works with plain HTML too).",
+  "description": "shadcn/ui-style components for React, Next.js, plain HTML and Django, on Bootstrap 6 and Bootstrap 5.3. Copy them into your project with the CLI and own the code.",
   "keywords": [
     "bootstrap",
     "bootstrap6",
@@ -12,8 +12,10 @@
     "components",
     "react",
     "nextjs",
-    "vue",
-    "angular"
+    "html",
+    "django",
+    "bootstrap5",
+    "cli"
   ],
   "license": "MIT",
   "author": "Chris Achinga",
@@ -55,7 +57,7 @@
     "./dist/*": "./dist/*"
   },
   "peerDependencies": {
-    "bootstrap": "^5.3.0 || ^6.0.0-alpha.2"
+    "bootstrap": "^5.3.0 || 6.0.0-alpha.2"
   },
   "peerDependenciesMeta": {
     "bootstrap": {
@@ -77,8 +79,13 @@
     "build:registry": "node scripts/build-registry.mjs",
     "build:cli": "node scripts/build-cli.mjs",
     "build": "npm run build:css && npm run build:registry && npm run build:cli && npm run build:plan",
-    "lint": "stylelint \"packages/css/**/*.scss\"",
+    "lint": "stylelint \"packages/css/**/*.scss\" \"registry/blocks/**/*.css\"",
     "test": "npm run build:css && npm run build:registry && npm run build:cli && vitest run",
+    "test:browser": "npm run build:css && npm run build:registry && vitest run --config packages/ui-tests/vitest.config.js",
+    "test:visual": "npm run build:css && npm run build:registry && node packages/ui-tests/visual/run.mjs",
+    "size": "node scripts/check-size.mjs",
+    "test:install": "npm run build:css && npm run build:registry && npm run build:cli && node scripts/test-install.mjs",
+    "example:sync": "node scripts/sync-example.mjs",
     "typecheck": "node scripts/typecheck-registry.mjs",
     "typecheck:changed": "node scripts/typecheck-registry.mjs --changed",
     "docs:dev": "npm run dev -w docs",
@@ -88,16 +95,29 @@
     "build:charts": "node scripts/build-chart-examples.mjs"
   },
   "devDependencies": {
+    "@fontsource-variable/geist": "6.0.0",
+    "@fontsource-variable/geist-mono": "6.0.0",
     "ajv": "8.20.0",
     "autoprefixer": "10.7.0",
+    "axe-core": "4.14.1",
     "bootstrap": "6.0.0-alpha.2",
     "bootstrap5": "npm:bootstrap@5.3.9",
     "cssnano": "9.9.0",
+    "pixelmatch": "8.0.0",
     "postcss": "8.5.33",
     "sass": "1.108.2",
     "sharp": "0.35.5",
     "stylelint": "18.1.0",
     "stylelint-config-standard-scss": "18.0.0",
-    "vitest": "5.1.2"
+    "vite": "8.3.8",
+    "vitest": "5.1.2",
+    "webdriverio": "10.2.0"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2",
+    "minimatch": "^11.0.26",
+    "parse5": "^8.1.1"
   }
 }

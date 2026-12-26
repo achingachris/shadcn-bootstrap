@@ -45,7 +45,7 @@ export default function Page() {
         </div>
         <div className="d-inline-flex border p-1 gap-1" style={{ borderRadius: "var(--radius)" }}>
           {(Object.keys(files) as (keyof typeof files)[]).map((name) => (
-            <Button key={name} type="button" size="sm" variant={file === name ? "default" : "ghost"} onClick={() => setFile(name)}>
+            <Button key={name} type="button" size="sm" variant={file === name ? "default" : "ghost"} aria-pressed={file === name} onClick={() => setFile(name)}>
               {name}
             </Button>
           ))}

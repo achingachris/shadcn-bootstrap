@@ -10,73 +10,75 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .frame {
-      width: 100%;
-      max-width: 375px;
-      height: 720px;
-      margin-inline: auto;
-      border: 1px solid var(--border);
-      border-radius: 1.75rem;
-      overflow: hidden;
-      position: relative;
-      background: var(--background);
-      box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent);
-    }
-    .map {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, color-mix(in oklab, var(--primary) 12%, transparent), transparent 42%),
-        repeating-linear-gradient(0deg, transparent, transparent 27px, color-mix(in oklab, var(--border) 70%, transparent) 28px),
-        repeating-linear-gradient(90deg, transparent, transparent 27px, color-mix(in oklab, var(--border) 70%, transparent) 28px),
-        var(--muted);
-    }
-    .pin {
-      position: absolute;
-      top: 38%;
-      left: 52%;
-      transform: translate(-50%, -100%);
-      width: 2.25rem;
-      height: 2.25rem;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      background: var(--foreground);
-      color: var(--background);
-    }
-    .sheet {
-      position: absolute;
-      inset-inline: 0;
-      bottom: 0;
-      display: flex;
-      flex-direction: column;
-      background: var(--background);
-      border-top: 1px solid var(--border);
-      border-radius: 1.25rem 1.25rem 0 0;
-      height: 52%;
-      z-index: 2;
-    }
-    .handle {
-      width: 2.5rem;
-      height: 0.25rem;
-      border-radius: 999px;
-      background: color-mix(in oklab, var(--foreground) 22%, transparent);
-      margin: 0.625rem auto 0.25rem;
-    }
-    .sheet-body {
-      overflow: auto;
-      flex: 1;
-      min-height: 0;
-      overscroll-behavior: contain;
+    @layer custom {
+      .frame {
+        width: 100%;
+        max-width: 375px;
+        height: 720px;
+        margin-inline: auto;
+        border: 1px solid var(--border);
+        border-radius: 1.75rem;
+        overflow: hidden;
+        position: relative;
+        background: var(--background);
+        box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent);
+      }
+      .map {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, color-mix(in oklab, var(--primary) 12%, transparent), transparent 42%),
+          repeating-linear-gradient(0deg, transparent, transparent 27px, color-mix(in oklab, var(--border) 70%, transparent) 28px),
+          repeating-linear-gradient(90deg, transparent, transparent 27px, color-mix(in oklab, var(--border) 70%, transparent) 28px),
+          var(--muted);
+      }
+      .pin {
+        position: absolute;
+        top: 38%;
+        left: 52%;
+        transform: translate(-50%, -100%);
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        background: var(--foreground);
+        color: var(--background);
+      }
+      .phone-sheet {
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        background: var(--background);
+        border-top: 1px solid var(--border);
+        border-radius: 1.25rem 1.25rem 0 0;
+        height: 52%;
+        z-index: 2;
+      }
+      .handle {
+        width: 2.5rem;
+        height: 0.25rem;
+        border-radius: 999px;
+        background: color-mix(in oklab, var(--foreground) 22%, transparent);
+        margin: 0.625rem auto 0.25rem;
+      }
+      .sheet-body {
+        overflow: auto;
+        flex: 1;
+        min-height: 0;
+        overscroll-behavior: contain;
+      }
     }
   </style>
 </head>
 <body>
   <main class="min-vh-100 d-flex align-items-center justify-content-center p-4 bg-1">
-    <div class="frame" aria-label="Phone preview">
-      <div class="map" aria-hidden="true">
-        <div class="pin">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+    <div class="frame" role="group" aria-label="Phone preview">
+      <div class="map">
+        <div class="pin" aria-hidden="true">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
         </div>
         <div class="position-absolute top-0 start-0 end-0 p-3 d-flex justify-content-between gap-2">
           <span class="badge theme-secondary">Live map</span>
@@ -85,7 +87,7 @@
           </button>
         </div>
       </div>
-      <section class="sheet" aria-label="Nearby places" aria-expanded="true">
+      <section class="phone-sheet" aria-label="Nearby places">
         <div class="handle" aria-hidden="true"></div>
         <div class="px-3 pb-2 d-flex align-items-center justify-content-between gap-2">
           <div>

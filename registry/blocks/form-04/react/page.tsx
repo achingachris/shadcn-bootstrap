@@ -30,7 +30,9 @@ export default function Page() {
     <main className="p-4 md:p-7 mx-auto" style={{ maxWidth: "36rem" }}>
       <Card>
         <CardHeader>
-          <CardTitle>Billing details</CardTitle>
+          <CardTitle asChild>
+            <h1>Billing details</h1>
+          </CardTitle>
           <CardDescription>Shown on invoices and tax receipts.</CardDescription>
         </CardHeader>
         <CardContent>

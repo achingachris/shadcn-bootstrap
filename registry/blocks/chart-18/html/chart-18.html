@@ -10,77 +10,87 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .plot {
-      position: relative;
-      height: 18rem;
-      border: 1px solid var(--border);
-      border-radius: var(--bs-border-radius, 0.5rem);
-      background:
-        linear-gradient(to right, transparent calc(50% - 0.5px), color-mix(in oklab, var(--border) 80%, transparent) 50%, transparent calc(50% + 0.5px)),
-        linear-gradient(to top, transparent calc(50% - 0.5px), color-mix(in oklab, var(--border) 80%, transparent) 50%, transparent calc(50% + 0.5px));
-    }
+    @layer custom {
+      .plot {
+        position: relative;
+        height: 18rem;
+        border: 1px solid var(--border);
+        border-radius: var(--bs-border-radius, 0.5rem);
+        background:
+          linear-gradient(to right, transparent calc(50% - 0.5px), color-mix(in oklab, var(--border) 80%, transparent) 50%, transparent calc(50% + 0.5px)),
+          linear-gradient(to top, transparent calc(50% - 0.5px), color-mix(in oklab, var(--border) 80%, transparent) 50%, transparent calc(50% + 0.5px));
+      }
 
-    .quad {
-      position: absolute;
-      font-size: 0.75rem;
-      color: var(--bs-secondary-color, var(--muted-foreground));
-      pointer-events: none;
-    }
+      .quad {
+        position: absolute;
+        font-size: 0.75rem;
+        color: var(--bs-secondary-color, var(--muted-foreground));
+        pointer-events: none;
+      }
 
-    .tl {
-      inset-block-start: 0.75rem;
-      inset-inline-start: 0.75rem;
-    }
+      .tl {
+        inset-block-start: 0.75rem;
+        inset-inline-start: 0.75rem;
+      }
 
-    .tr {
-      inset-block-start: 0.75rem;
-      inset-inline-end: 0.75rem;
-    }
+      .tr {
+        inset-block-start: 0.75rem;
+        inset-inline-end: 0.75rem;
+      }
 
-    .bl {
-      inset-block-end: 0.75rem;
-      inset-inline-start: 0.75rem;
-    }
+      .bl {
+        inset-block-end: 0.75rem;
+        inset-inline-start: 0.75rem;
+      }
 
-    .br {
-      inset-block-end: 0.75rem;
-      inset-inline-end: 0.75rem;
-    }
+      .br {
+        inset-block-end: 0.75rem;
+        inset-inline-end: 0.75rem;
+      }
 
-    .point {
-      position: absolute;
-      width: 0.65rem;
-      height: 0.65rem;
-      border-radius: 999px;
-      background: var(--chart-1);
-      translate: -50% 50%;
-    }
+      .point {
+        position: absolute;
+        width: 0.65rem;
+        height: 0.65rem;
+        border-radius: 999px;
+        background: var(--chart-1);
+        translate: -50% 50%;
+      }
 
-    .point:focus-visible {
-      outline: 2px solid var(--ring);
-      outline-offset: 2px;
-    }
+      [dir="rtl"] .point {
+        translate: 50% 50%;
+      }
 
-    .trend {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
+      .point:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
 
-    .trend line {
-      stroke: var(--chart-3);
-      stroke-width: 1.5;
-      stroke-dasharray: 4 4;
-    }
+      .trend {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
 
-    .axis {
-      display: flex;
-      justify-content: space-between;
-      margin-block-start: 0.5rem;
-      font-size: 0.75rem;
-      color: var(--bs-secondary-color, var(--muted-foreground));
+      [dir="rtl"] .trend {
+        scale: -1 1;
+      }
+
+      .trend line {
+        stroke: var(--chart-3);
+        stroke-width: 1.5;
+        stroke-dasharray: 4 4;
+      }
+
+      .axis {
+        display: flex;
+        justify-content: space-between;
+        margin-block-start: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--bs-secondary-color, var(--muted-foreground));
+      }
     }
   </style>
 </head>
@@ -95,7 +105,7 @@
             <div class="card-description">Initiatives plotted with a fitted trend</div>
           </div>
           <div class="card-body">
-            <div class="plot" role="img" aria-label="Scatter plot of effort versus impact with trend line">
+            <div class="plot" role="group" aria-label="Scatter plot of effort versus impact with trend line">
               <span class="quad tl">High impact · low effort</span>
               <span class="quad tr">High impact · high effort</span>
               <span class="quad bl">Low impact · low effort</span>

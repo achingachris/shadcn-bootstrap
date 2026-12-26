@@ -34,50 +34,6 @@
     {
       "path": "react/trace.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Trace.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TraceLine.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TraceIcon.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TraceTitle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TraceDescription.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TraceCollapsible.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TraceCollapsibleTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TraceCollapsibleContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/trace.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [
@@ -108,5 +64,8 @@
       "name": "pending",
       "classes": "trace-line trace-line-pending"
     }
+  ],
+  "notes": [
+    "In React, <code>TraceCollapsibleTrigger</code> renders a <code>&lt;button&gt;</code> around the line. With <code>asChild</code> and a <code>TraceLine</code>, the line itself becomes the button, so the keyboard reaches it either way."
   ]
 }

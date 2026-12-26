@@ -21,14 +21,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "700px"
   },
@@ -38,18 +30,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/onboarding/workspace/page.tsx"
-    },
-    {
-      "path": "vue/pages/onboarding/workspace/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/onboarding/workspace/index.vue"
-    },
-    {
-      "path": "angular/app/onboarding/workspace/workspace-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/onboarding/workspace/workspace-page.ts"
     },
     {
       "path": "html/onboarding-05.html",

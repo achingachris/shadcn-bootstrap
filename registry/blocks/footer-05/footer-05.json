@@ -27,28 +27,6 @@
       "framework": "react"
     },
     {
-      "path": "vue/pages/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/index.vue"
-    },
-    {
-      "path": "vue/components/SiteFooter.vue",
-      "type": "component",
-      "framework": "vue"
-    },
-    {
-      "path": "angular/app/home/home-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/home/home-page.ts"
-    },
-    {
-      "path": "angular/components/site-footer.ts",
-      "type": "component",
-      "framework": "angular"
-    },
-    {
       "path": "html/footer-05.html",
       "type": "page",
       "framework": "html",

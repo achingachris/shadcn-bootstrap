@@ -26,30 +26,6 @@
     {
       "path": "react/menubar.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Menubar.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/MenubarMenu.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/MenubarTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/menubar.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [
@@ -62,5 +38,8 @@
     "--accent",
     "--accent-foreground",
     "--radius"
+  ],
+  "notes": [
+    "Choosing an item with Enter or Space closes the menu and gives focus back to its trigger, unless the item moves focus itself. A dialog opened from an item gives focus back to the trigger when it closes. Bootstrap leaves focus in the hidden menu, so in plain HTML add the script below, which does the same as the React component."
   ]
 }

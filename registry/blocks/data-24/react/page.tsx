@@ -34,6 +34,7 @@ export default function Page() {
               <li key={rev.id} className={idx > 0 ? "border-top" : ""}>
                 <button
                   type="button"
+                  aria-current={selectedId === rev.id ? "true" : undefined}
                   onClick={() => {
                     setSelectedId(rev.id);
                     setRestored(null);

@@ -67,7 +67,7 @@ export default function Page() {
         <h1 className="h3 mb-1" style={{ letterSpacing: "-0.03em" }}>
           Create a project
         </h1>
-        <p className="fg-3 mb-0">Four short steps, then a review.</p>
+        <p className="fg-3 mb-0">Three short steps, then a review.</p>
       </header>
 
       <Stepper value={step} orientation="horizontal" className="contains-inline">

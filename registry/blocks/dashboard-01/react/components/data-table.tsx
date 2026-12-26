@@ -375,7 +375,7 @@ export function DataTable({ data: initialData }: { data: Item[] }) {
               <SelectItem value="focus-documents">Focus Documents</SelectItem>
             </SelectContent>
           </Select>
-          <TabsList className={styles.tabsList}>
+          <TabsList aria-label="Views" className={styles.tabsList}>
             <TabsTrigger value="outline">Outline</TabsTrigger>
             <TabsTrigger value="past-performance">
               Past Performance <Badge variant="secondary">3</Badge>
@@ -413,7 +413,7 @@ export function DataTable({ data: initialData }: { data: Item[] }) {
                   })}
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" aria-label="Add Section">
               <Plus />
               <span className="d-none lg:d-inline">Add Section</span>
             </Button>

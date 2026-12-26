@@ -28,25 +28,23 @@ const examples = manifest ? getExamplesV5(name) : [];
 const ownCss = manifest?.files.some((f) => f.type === "css");
 const css = ownCss ? readFileSync(join(ROOT, "dist/registry/v5", name, `${name}.css`), "utf8").replace(/^\/\*![\s\S]*?\*\/\s*/, "").trim() : "";
 
-const sources = (fw: "react" | "vue" | "angular") =>
+const sources =
   (manifest?.files ?? [])
-    .filter((f) => f.type === fw)
+    .filter((f) => f.type === "react")
     .map((f, i) => ({
       code: readFileSync(join(ROOT, "registry", f.shared ? "" : "_v5", name, f.path), "utf8"),
-      lang: f.path.endsWith(".vue") ? "vue" : f.path.endsWith(".tsx") ? "tsx" : "ts",
-      label: addedFiles(name, fw, 5)[i],
+      lang: f.path.endsWith(".tsx") ? "tsx" : "ts",
+      label: addedFiles(name, "react", 5)[i],
     }));
 
 const projects: { fw: CliFramework; title: string }[] = [
   { fw: "react", title: "React / Next.js project" },
-  { fw: "vue", title: "Vue project" },
-  { fw: "angular", title: "Angular project" },
   { fw: "html", title: "Plain HTML project" },
 ];
 const command = `npx shadcn-bootstrap add ${name}`;
-const [react, vue, angular, html] = projects.map((p) => ({ title: p.title, command, output: addOutput([name], p.fw, 5), planned: V5_VERSION }));
+const [react, html] = projects.map((p) => ({ title: p.title, command, output: addOutput([name], p.fw, 5), planned: V5_VERSION }));
 const titleOf = (dep: string) => catalog.components.find((c) => c.name === dep)?.title ?? dep;
-const helper = htmlHelper(name);
+const helper = htmlHelper(name, 5);
 
 const headings = manifest
   ? [
@@ -67,8 +65,6 @@ const headings = manifest
       <p>Run <code>npx shadcn-bootstrap init --bootstrap 5</code> once first (<a href="/docs/v5/installation/">setup</a>). <code>add</code> then copies the Bootstrap 5.3 files.</p>
       <FrameworkTabs label="Project type">
         <Terminal slot="react" {...react} />
-        <Terminal slot="vue" {...vue} />
-        <Terminal slot="angular" {...angular} />
         <Terminal slot="html" {...html} />
       </FrameworkTabs>
 
@@ -104,16 +100,14 @@ const headings = manifest
       <h2 id="source">Source</h2>
       <p>What <code>add</code> writes, for copying by hand.</p>
       <FrameworkTabs label="Source">
-        <div slot="react">{sources("react").map((s) => <CodeBlock {...s} />)}</div>
-        <div slot="vue">{sources("vue").map((s) => <CodeBlock {...s} />)}</div>
-        <div slot="angular">{sources("angular").map((s) => <CodeBlock {...s} />)}</div>
+        <div slot="react">{sources.map((s) => <CodeBlock {...s} />)}</div>
         <div slot="html"><p class="docs-tab-note">Plain HTML projects use the classes directly, as the HTML of each example shows.</p></div>
       </FrameworkTabs>
 
       {css && (
         <>
           <h2 id="css">CSS</h2>
-          <p>Every framework uses this file. Load it after Bootstrap 5.</p>
+          <p>React and plain HTML projects both use this file. Load it after Bootstrap 5.</p>
           <CodeBlock code={css} lang="css" label={`${name}.css`} />
         </>
       )}

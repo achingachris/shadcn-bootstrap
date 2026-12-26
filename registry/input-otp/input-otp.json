@@ -31,34 +31,6 @@
     {
       "path": "react/input-otp.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/InputOTP.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/InputOTPGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/InputOTPSeparator.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/InputOTPSlot.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/input-otp.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

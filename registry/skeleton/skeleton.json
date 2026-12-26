@@ -21,18 +21,6 @@
     {
       "path": "react/skeleton.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Skeleton.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/skeleton.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

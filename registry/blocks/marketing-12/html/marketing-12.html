@@ -10,39 +10,41 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .window {
-      overflow: hidden;
-      background: var(--background);
-      border: 1px solid var(--border);
-      border-radius: calc(var(--radius) + 6px);
-    }
-    .chrome {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      height: 2.5rem;
-      padding-inline: 0.875rem;
-      background: var(--muted);
-      border-bottom: 1px solid var(--border);
-    }
-    .dots {
-      display: flex;
-      gap: 0.35rem;
-    }
-    .dots i {
-      width: 0.5rem;
-      height: 0.5rem;
-      background: var(--border);
-      border-radius: 999px;
-    }
-    .url {
-      flex: 1;
-      padding: 0.15rem 0.6rem;
-      font-size: 0.75rem;
-      color: var(--muted-foreground);
-      text-align: center;
-      background: var(--background);
-      border-radius: 999px;
+    @layer custom {
+      .window {
+        overflow: hidden;
+        background: var(--background);
+        border: 1px solid var(--border);
+        border-radius: calc(var(--radius) + 6px);
+      }
+      .chrome {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        height: 2.5rem;
+        padding-inline: 0.875rem;
+        background: var(--muted);
+        border-bottom: 1px solid var(--border);
+      }
+      .dots {
+        display: flex;
+        gap: 0.35rem;
+      }
+      .dots i {
+        width: 0.5rem;
+        height: 0.5rem;
+        background: var(--border);
+        border-radius: 999px;
+      }
+      .url {
+        flex: 1;
+        padding: 0.15rem 0.6rem;
+        font-size: 0.75rem;
+        color: var(--muted-foreground);
+        text-align: center;
+        background: var(--background);
+        border-radius: 999px;
+      }
     }
   </style>
 </head>

@@ -14,14 +14,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "460px"
   },
@@ -31,18 +23,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/comparison/page.tsx"
-    },
-    {
-      "path": "vue/pages/data/comparison/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/data/comparison/index.vue"
-    },
-    {
-      "path": "angular/app/data/comparison/comparison-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/data/comparison/comparison-page.ts"
     },
     {
       "path": "html/data-06.html",

@@ -56,7 +56,7 @@ export default function Page() {
       </header>
 
       {step === 1 ? (
-        <RadioGroup value={role} onValueChange={setRole} className="d-flex flex-column gap-2">
+        <RadioGroup value={role} onValueChange={setRole} aria-label="Role" className="d-flex flex-column gap-2">
           {["Designer", "Engineer", "Founder", "Other"].map((option) => (
             <label
               key={option}

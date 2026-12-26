@@ -99,6 +99,15 @@ function Carousel({ className, id, opts, autoplay, setApi, ref, ...props }: Caro
     };
   }, [loop, center]);
 
+  // The button a keyboard user is on disables itself at the end, and focus with it: move it to the
+  // other button, as Bootstrap 6's carousel does.
+  React.useLayoutEffect(() => {
+    const el = root.current;
+    const focused = document.activeElement;
+    if (!el?.contains(focused) || !focused?.matches("[data-bs-slide]:disabled")) return;
+    el.querySelector<HTMLElement>("[data-bs-slide]:not(:disabled)")?.focus({ preventScroll: true });
+  }, [ends]);
+
   React.useEffect(() => {
     const el = root.current;
     if (!el || !api || !playing) return;

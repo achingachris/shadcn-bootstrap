@@ -19,7 +19,7 @@
       </div>
     </header>
 
-    <ul class="list-unstyled mb-0 border overflow-hidden" style="border-radius: var(--radius)">
+    <ul class="list-unstyled mb-0 border overflow-hidden" id="data-09-items" style="border-radius: var(--radius)">
       <li class="d-flex align-items-stretch justify-content-between">
         <div class="p-3 md:p-4 flex-fill d-flex align-items-center justify-content-between gap-3">
           <div>
@@ -29,8 +29,22 @@
             </div>
             <span class="fg-3 small">Legal · Due today</span>
           </div>
-          <button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Reveal actions for Confirm EU data residency sign-off">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="collapse" data-bs-target="#data-09-actions-1" aria-expanded="false" aria-controls="data-09-actions-1" aria-label="Actions for Confirm EU data residency sign-off">
+            <svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 180deg"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="collapse collapse-horizontal d-flex align-items-center gap-1 px-3 border-start bg-1" id="data-09-actions-1" data-bs-parent="#data-09-items">
+          <button type="button" class="btn btn-text btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+            Unpin
+          </button>
+          <button type="button" class="btn btn-text btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+            Archive
+          </button>
+          <button type="button" class="btn btn-solid theme-danger btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+            Delete
           </button>
         </div>
       </li>
@@ -42,11 +56,11 @@
             </div>
             <span class="fg-3 small">Docs · Updated 1h ago</span>
           </div>
-          <button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="true" aria-label="Hide actions for Publish Bootstrap 6 alpha.2 migration note">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          <button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="collapse" data-bs-target="#data-09-actions-2" aria-expanded="true" aria-controls="data-09-actions-2" aria-label="Actions for Publish Bootstrap 6 alpha.2 migration note">
+            <svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 180deg"><path d="m15 18-6-6 6-6"/></svg>
           </button>
         </div>
-        <div class="d-flex align-items-center gap-1 px-3 border-start bg-1">
+        <div class="collapse collapse-horizontal show d-flex align-items-center gap-1 px-3 border-start bg-1" id="data-09-actions-2" data-bs-parent="#data-09-items">
           <button type="button" class="btn btn-text btn-sm">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
             Pin
@@ -69,8 +83,22 @@
             </div>
             <span class="fg-3 small">Security · Due tomorrow</span>
           </div>
-          <button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Reveal actions for Rotate staging webhook signing key">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="collapse" data-bs-target="#data-09-actions-3" aria-expanded="false" aria-controls="data-09-actions-3" aria-label="Actions for Rotate staging webhook signing key">
+            <svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 180deg"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="collapse collapse-horizontal d-flex align-items-center gap-1 px-3 border-start bg-1" id="data-09-actions-3" data-bs-parent="#data-09-items">
+          <button type="button" class="btn btn-text btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+            Pin
+          </button>
+          <button type="button" class="btn btn-text btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+            Archive
+          </button>
+          <button type="button" class="btn btn-solid theme-danger btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+            Delete
           </button>
         </div>
       </li>
@@ -82,12 +110,27 @@
             </div>
             <span class="fg-3 small">Billing · Draft</span>
           </div>
-          <button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Reveal actions for Send Q2 enterprise usage summary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="collapse" data-bs-target="#data-09-actions-4" aria-expanded="false" aria-controls="data-09-actions-4" aria-label="Actions for Send Q2 enterprise usage summary">
+            <svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 180deg"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="collapse collapse-horizontal d-flex align-items-center gap-1 px-3 border-start bg-1" id="data-09-actions-4" data-bs-parent="#data-09-items">
+          <button type="button" class="btn btn-text btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+            Pin
+          </button>
+          <button type="button" class="btn btn-text btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+            Archive
+          </button>
+          <button type="button" class="btn btn-solid theme-danger btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+            Delete
           </button>
         </div>
       </li>
     </ul>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
 </body>
 </html>

@@ -22,22 +22,6 @@
     {
       "path": "react/scroll-area.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/ScrollArea.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ScrollBar.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/scroll-area.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

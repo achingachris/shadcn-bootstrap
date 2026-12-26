@@ -1,7 +1,7 @@
 ---
 // One block on /docs/blocks/: a one-line caption with the screen-size, code and
 // full-page icons, then the preview flush against the frame. Code panel shows
-// React / Next.js, then Vue, Angular and plain HTML where they're built, and an AI prompt to
+// React / Next.js, then plain HTML where it's built, and an AI prompt to
 // implement the block.
 import CodeBlock from "./CodeBlock.astro";
 import FrameworkTabs from "./FrameworkTabs.astro";
@@ -9,7 +9,7 @@ import Terminal from "./Terminal.astro";
 import { AI_PROVIDERS, blockPrompt } from "../lib/ai";
 import { CLI_VERSION, VERSION } from "../lib/build-info";
 import { addBlockOutput } from "../lib/cli-output";
-import { blockFiles, blockPackages, type Block } from "../lib/blocks";
+import { blockFiles, type Block } from "../lib/blocks";
 import { getManifest, hasCss, versionAtMost } from "../lib/catalog";
 import { REPO } from "../lib/skills";
 
@@ -17,17 +17,19 @@ interface Props { block: Block }
 const { block } = Astro.props;
 const { name, manifest } = block;
 const reactFiles = blockFiles(block, "react");
-// Vue and Angular tabs show up once a block ships for them (catalog `built` and files in the manifest).
-const ports = (["vue", "angular"] as const)
-  .map((fw) => ({ fw, files: blockFiles(block, fw) }))
-  .filter(({ fw, files }) => block.frameworks[fw] === "built" && files.length > 0);
-const PORT_LABEL = { vue: "Vue project", angular: "Angular project" } as const;
 // HTML pages pin shadcn-bootstrap on the CDN; show the published version once it is at least that pin.
 const pinCurrent = (source: string) =>
   source.replace(/shadcn-bootstrap@(\d+\.\d+\.\d+)/g, (pin, v) => (versionAtMost(v, VERSION) ? `shadcn-bootstrap@${VERSION}` : pin));
 const htmlFiles = blockFiles(block, "html").map((f) => ({ ...f, source: pinCurrent(f.source) }));
 const hasHtml = block.frameworks.html === "built" && htmlFiles.length > 0;
 const htmlPage = htmlFiles.find((f) => f.type === "page") ?? htmlFiles[0];
+// The HTML page is the block's first state: what React keeps in state needs the project's own script there,
+// unless the page brings one. The menu focus helper isn't one: it only returns focus to a menu's button.
+const usesState = reactFiles.some((f) => /\buse(State|Reducer)\b/.test(f.source));
+const ownScripts = [...(htmlPage?.source ?? "").matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].filter(
+  ([, code]) => code.trim() && !code.includes("installMenuFocusHelper"),
+);
+const needsScript = usesState && ownScripts.length === 0;
 const height = manifest.meta?.iframeHeight ?? "800px";
 const widths = [
   { value: "100%", landscape: "", label: "Desktop", icon: "monitor" },
@@ -72,8 +74,6 @@ const aiPrompt = blockPrompt({
   cssFiles,
   npmDependencies: manifest.dependencies,
   reactFiles: reactFiles.map((f) => f.install),
-  portFiles: Object.fromEntries(ports.map(({ fw, files }) => [fw, files.map((f) => f.install)])),
-  portPackages: Object.fromEntries(ports.map(({ fw }) => [fw, blockPackages(manifest, fw)])),
   htmlFile: htmlPage?.install,
   usesJs: Boolean(usesJs),
   cliVersion: CLI_VERSION,
@@ -124,18 +124,15 @@ const aiPrompt = blockPrompt({
         </ul>
         {reactFiles.map((f) => <CodeBlock code={f.source} lang={f.lang} label={f.install} />)}
       </div>
-      {ports.map(({ fw, files }) => (
-        <div slot={fw} class="block-viewer-framework">
-          <Terminal title={PORT_LABEL[fw]} command={`npx shadcn-bootstrap add ${name}`} output={addBlockOutput(manifest, fw)} planned />
-          <ul class="block-viewer-files" aria-label="Files">
-            {files.map((f) => <li><code>{f.install}</code></li>)}
-          </ul>
-          {files.map((f) => <CodeBlock code={f.source} lang={f.lang} label={f.install} />)}
-        </div>
-      ))}
       {hasHtml && (
         <div slot="html" class="block-viewer-framework">
           <Terminal title="Plain HTML project" command={`npx shadcn-bootstrap add ${name}`} output={addBlockOutput(manifest, "html")} planned />
+          {needsScript && (
+            <p class="docs-ai-note">
+              This page shows the block's first state. Menus, dialogs and other <code>data-bs-*</code> parts work. What the
+              React version keeps in state (filters, toggles, form results) needs your own script.
+            </p>
+          )}
           <div class="block-viewer-html-actions">
             <ul class="block-viewer-files" aria-label="Files">
               {htmlFiles.map((f) => <li><code>{f.install}</code></li>)}
@@ -148,7 +145,7 @@ const aiPrompt = blockPrompt({
         </div>
       )}
       <div slot="ai" class="block-viewer-framework">
-        <p class="docs-ai-note">Paste this into your coding agent (Claude Code, Cursor, GitHub Copilot, Codex…) or open it in an assistant. It covers React / Next.js{ports.map(({ fw }) => (fw === "vue" ? ", Vue" : ", Angular")).join("")} and plain HTML.</p>
+        <p class="docs-ai-note">Paste this into your coding agent (Claude Code, Cursor, GitHub Copilot, Codex…) or open it in an assistant. It covers React / Next.js and plain HTML.</p>
         <CodeBlock code={aiPrompt} lang="md" label="Prompt" class="docs-code-wrap" />
         <div class="docs-ai-open">
           {AI_PROVIDERS.filter((ai) => !ai.copiesPrompt).map((ai) => (

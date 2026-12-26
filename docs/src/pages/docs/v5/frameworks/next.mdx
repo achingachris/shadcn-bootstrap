@@ -5,6 +5,7 @@ eyebrow: Frameworks
 description: Use shadcn-bootstrap components in a Next.js App Router project on Bootstrap 5.3.
 ---
 import Example from "../../../../components/Example.astro";
+import CodeBlock from "../../../../components/CodeBlock.astro";
 import Terminal from "../../../../components/Terminal.astro";
 import { V5_VERSION } from "../../../../lib/build-info";
 import { addCommand, installOutput, next } from "../../../../lib/framework-snippets";
@@ -105,3 +106,9 @@ Thumbnails are the same pattern: `<Image asChild thumbnail><NextImage … /></Im
 Bootstrap 5.3 is light until `data-bs-theme="dark"` is set. The toggle sets it on `<html>`, and **System** looks the operating system's mode up; the head script in the layout above restores the choice on the next visit.
 
 <Example title="Output: toggles the preview" label="components/mode-toggle.tsx" lang="tsx" code={modeToggle.next} srcdoc={v5Frame(modeToggleHtml)} minHeight="8rem" />
+
+### Light or dark on part of a page
+
+With `data-bs-theme` on `<html>`, there is nothing to set up. To give one section its own mode (`<section data-bs-theme="dark">`), tell Next.js which browsers you build for. Next.js 16 otherwise rewrites the tokens' `light-dark()` for older browsers, in a way that reads the mode once, on the root, so the section keeps the page's colors. These versions are the first with `light-dark()`, all below shadcn-bootstrap's [browser floor](/docs/v5/installation/#browser-support), so you lose none. Add the key to the `package.json` you have:
+
+<CodeBlock code={next.browserslist} lang="json" label="package.json" />

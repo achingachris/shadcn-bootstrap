@@ -7,7 +7,6 @@
   "categories": ["overlays"],
   "registryDependencies": ["button", "dropdown-menu"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "560px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/overlays/dropdown-menu/page.tsx"
-    },
-    {
-      "path": "vue/pages/overlays/dropdown-menu/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/overlays/dropdown-menu/index.vue"
-    },
-    {
-      "path": "angular/app/overlays/dropdown-menu/dropdown-menu-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/overlays/dropdown-menu/dropdown-menu-page.ts"
     },
     {
       "path": "html/overlay-10.html",

@@ -7,7 +7,6 @@
   "categories": ["ecommerce"],
   "registryDependencies": ["alert", "button", "field", "input"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "460px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/checkout/coupon/page.tsx"
-    },
-    {
-      "path": "vue/pages/checkout/coupon/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/checkout/coupon/index.vue"
-    },
-    {
-      "path": "angular/app/checkout/coupon/coupon-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/checkout/coupon/coupon-page.ts"
     },
     {
       "path": "html/ecommerce-15.html",

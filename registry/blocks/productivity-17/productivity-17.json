@@ -5,9 +5,8 @@
   "title": "Incident page",
   "description": "An incident page with impact summary, a timeline, and status updates.",
   "categories": ["productivity"],
-  "registryDependencies": ["badge", "button", "field", "grid", "textarea"],
+  "registryDependencies": ["badge", "button", "field", "grid", "native-select", "textarea"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "720px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/productivity/incident/page.tsx"
-    },
-    {
-      "path": "vue/pages/productivity/incident/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/productivity/incident/index.vue"
-    },
-    {
-      "path": "angular/app/productivity/incident/incident-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/productivity/incident/incident-page.ts"
     },
     {
       "path": "html/productivity-17.html",

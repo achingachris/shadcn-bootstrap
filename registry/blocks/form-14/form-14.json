@@ -14,14 +14,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "500px"
   },
@@ -37,18 +29,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/uploads/page.module.css"
-    },
-    {
-      "path": "vue/pages/uploads/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/uploads/index.vue"
-    },
-    {
-      "path": "angular/app/uploads/uploads-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/uploads/uploads-page.ts"
     },
     {
       "path": "html/form-14.html",

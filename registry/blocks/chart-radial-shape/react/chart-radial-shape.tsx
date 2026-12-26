@@ -13,16 +13,16 @@ export function ChartRadialShape() {
       <CardContent>
         <ChartContainer>
           <div className="chart-plot" role="group" aria-label="Safari visitors">
-            <div className="chart-radial" style={{ "--chart-max": "1260", "--chart-end-angle": "100" } as React.CSSProperties}>
-              <div className="chart-ring" style={{ "--chart-inner": "0.592", "--chart-outer": "0.688" } as React.CSSProperties}></div>
+            <div className="chart-radial" style={{ "--sb-chart-max": "1260", "--sb-chart-end-angle": "100" } as React.CSSProperties}>
+              <div className="chart-ring" style={{ "--sb-chart-inner": "0.592", "--sb-chart-outer": "0.688" } as React.CSSProperties}></div>
               <div className="chart-points" role="list">
-                <div className="chart-point" role="listitem" style={{ "--chart-to": "1260", "--chart-inner": "0.52", "--chart-outer": "0.76", "--chart-color": "var(--chart-2)" } as React.CSSProperties}>
+                <div className="chart-point" role="listitem" style={{ "--sb-chart-to": "1260", "--sb-chart-inner": "0.52", "--sb-chart-outer": "0.76", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}>
                   <span className="chart-track"></span>
-                  <span className="chart-sector" tabIndex={0} aria-label="Safari: 1,260"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Safari: 1,260"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Safari</span>
                         <span className="chart-tooltip-value">1,260</span>
                       </div>

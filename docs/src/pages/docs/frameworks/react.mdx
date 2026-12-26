@@ -5,6 +5,7 @@ eyebrow: Frameworks
 description: Use shadcn-bootstrap components in a React app built with Vite.
 ---
 import Example from "../../../components/Example.astro";
+import CodeBlock from "../../../components/CodeBlock.astro";
 import Terminal from "../../../components/Terminal.astro";
 import { installCommand, installOutput, addCommand, demoHtml, jsDemoHtml, modeToggleHtml, react } from "../../../lib/framework-snippets";
 import BootstrapRef from "../../../components/BootstrapRef.astro";
@@ -49,7 +50,7 @@ Prefer to copy by hand? Install both packages, then copy the files from the pack
 
 ## Import CSS and JavaScript
 
-`main.tsx` imports Bootstrap's CSS, then shadcn-bootstrap's files, then Bootstrap's JavaScript: `init` adds those lines above your app's own CSS import. Without server rendering, Bootstrap's JavaScript can load at the top level. It handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes work in everything React renders later. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar, Nav Overflow, Scrollspy) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
+`main.tsx` imports Bootstrap's CSS, then shadcn-bootstrap's files, then Bootstrap's JavaScript: `init` adds those lines above your app's own CSS import. Without server rendering, Bootstrap's JavaScript can load at the top level. It handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes work in everything React renders later. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow, password strength, scrollspy) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Nav Overflow, Password Strength, Scrollspy, Carousel, Calendar) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
 
 Copying by hand? Those three files aren't in your project: import the bundle instead, with `import "shadcn-bootstrap";` in their place. It holds the tokens, the bridge and the CSS of every component released in the version you installed.
 
@@ -66,5 +67,11 @@ Every component page shows its examples in the **React / Next.js** tab.
 <Example title="Output: toggles the preview" label="src/components/mode-toggle.tsx" lang="tsx" code={react.modeToggle} preview={modeToggleHtml} frame minHeight="8rem" />
 
 To restore the saved mode without a flash, add an inline script to `index.html`'s `<head>` that sets `data-bs-theme` from `localStorage` before the CSS loads.
+
+### Light or dark on part of a page
+
+With `data-bs-theme` on `<html>`, there is nothing to set up. To give one section its own mode (`<section data-bs-theme="dark">`), tell Vite which browsers you build for. Vite 8 otherwise rewrites the tokens' `light-dark()` for older browsers in `npm run build`, in a way that reads the mode once, on the root: the section looks right in development and keeps the page's colors in production. These versions are the first with `light-dark()`, all below Bootstrap 6's own [browser floor](/docs/installation/#browser-support), so you lose none.
+
+<CodeBlock code={react.cssTarget} lang="ts" label="vite.config.ts" />
 
 <BootstrapRef />

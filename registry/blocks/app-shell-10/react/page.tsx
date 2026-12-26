@@ -11,7 +11,9 @@ export default function Page() {
           <EmptyMedia variant="icon">
             <FileText size={20} aria-hidden="true" />
           </EmptyMedia>
-          <EmptyTitle>No project briefs yet</EmptyTitle>
+          <EmptyTitle asChild>
+            <h1>No project briefs yet</h1>
+          </EmptyTitle>
           <EmptyDescription>
             Start with one plain brief or import Markdown notes from your team. You can invite reviewers once the first
             draft is ready.

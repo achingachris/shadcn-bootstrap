@@ -37,54 +37,6 @@
     {
       "path": "react/attachment.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Attachment.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AttachmentAction.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AttachmentActions.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AttachmentContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AttachmentDescription.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AttachmentGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AttachmentMedia.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AttachmentTitle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AttachmentTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/attachment.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

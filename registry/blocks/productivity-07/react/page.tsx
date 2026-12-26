@@ -56,7 +56,7 @@ export default function Page() {
           </h1>
         </div>
         <div className="d-flex flex-wrap gap-2">
-          <ButtonGroup>
+          <ButtonGroup aria-label="Tools">
             <Button
               type="button"
               size="sm"

@@ -1,0 +1,10 @@
+{% comment %}
+The options of RadioSelect and CheckboxSelectMultiple, as in the Radio Group component. The
+<fieldset> around them (ui/field.html) names the group.
+{% endcomment %}<div class="radio-group"{% if widget.attrs.id %} id="{{ widget.attrs.id }}"{% endif %}>{% for group, options, index in widget.optgroups %}{% if group %}
+  <div class="field-title">{{ group }}</div>{% endif %}{% for option in options %}
+  <div class="radio-group-item">
+    <input type="{{ option.type }}" name="{{ option.name }}"{% if option.value != None %} value="{{ option.value|stringformat:'s' }}"{% endif %}{% for attr, setting in option.attrs.items %}{% if setting is not False %} {{ attr }}{% if setting is not True %}="{{ setting|stringformat:'s' }}"{% endif %}{% endif %}{% endfor %}>
+    <label class="form-label mb-0"{% if option.attrs.id %} for="{{ option.attrs.id }}"{% endif %}>{{ option.label }}</label>
+  </div>{% endfor %}{% endfor %}
+</div>

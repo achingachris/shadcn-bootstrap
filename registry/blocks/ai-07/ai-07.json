@@ -11,19 +11,12 @@
     "button",
     "chip",
     "empty",
+    "label",
     "textarea"
   ],
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "640px"
   },
@@ -33,18 +26,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/ai/suggestions/page.tsx"
-    },
-    {
-      "path": "vue/pages/ai/suggestions/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/ai/suggestions/index.vue"
-    },
-    {
-      "path": "angular/app/ai/suggestions/suggestions-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/ai/suggestions/suggestions-page.ts"
     },
     {
       "path": "html/ai-07.html",

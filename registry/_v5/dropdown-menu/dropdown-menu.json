@@ -36,92 +36,6 @@
     {
       "path": "react/dropdown-menu.tsx",
       "type": "react"
-    },
-    {
-      "path": "dropdown-menu-behavior.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenu.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuCheckboxItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuGroup.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/DropdownMenuItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuLabel.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuPortal.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/DropdownMenuRadioGroup.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/DropdownMenuRadioItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuSeparator.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuShortcut.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/DropdownMenuSub.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuSubContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuSubTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DropdownMenuTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "dropdown-menu-behavior.ts",
-      "type": "angular"
-    },
-    {
-      "path": "angular/dropdown-menu.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [
@@ -135,6 +49,9 @@
     "--accent-foreground",
     "--muted-foreground",
     "--destructive",
+    "--ring",
+    "--foreground",
+    "--sb-menu-ring-opacity",
     "--radius"
   ],
   "variants": [
@@ -146,5 +63,9 @@
       "name": "destructive",
       "classes": "dropdown-item text-danger"
     }
+  ],
+  "notes": [
+    "In plain HTML, a trigger whose menu has a submenu takes <code>data-bs-auto-close=\"outside\"</code>, so opening the submenu doesn't close the menu.",
+    "Bootstrap's dropdown knows one level of items and the up and down arrows. The React component adds Home and End, submenus that open and close with the left and right arrows, and a menu that closes once an item is chosen, with focus back on its trigger; in plain HTML add the script below after Bootstrap's, which does the same."
   ]
 }

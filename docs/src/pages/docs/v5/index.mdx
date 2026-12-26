@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/DocsLayout.astro
 title: Introduction
-description: The shadcn/ui look and "own your code" workflow for projects on Bootstrap 5.3.
+description: The shadcn/ui look and "own your code" workflow for React, Next.js, plain HTML and Django projects on Bootstrap 5.3.
 eyebrow: Bootstrap 5.3
 ---
 import Example from "../../../components/Example.astro";
@@ -15,7 +15,7 @@ import { componentHrefV5 } from "../../../lib/versions";
 
 shadcn-bootstrap gives Bootstrap 5.3 projects the [shadcn/ui](https://ui.shadcn.com) look. Bootstrap stays stock, loaded from its CDN or npm. shadcn-bootstrap adds CSS on top, and its [CLI](/docs/v5/cli/) copies that CSS into your project so you can edit it.
 
-In **React, Next.js, Vue and Angular** you also get shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that the CLI copies into your project. They render Bootstrap 5's own classes and use its JavaScript, so plain HTML projects get the same look from Bootstrap markup, and the markup you already have picks it up.
+In **React and Next.js** you also get shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that the CLI copies into your project. They render Bootstrap 5's own classes and use its JavaScript, so plain HTML and Django projects get the same look from Bootstrap markup, and the markup you already have picks it up.
 
 ## Try it
 
@@ -25,8 +25,9 @@ This is Bootstrap {bootstrap5.version} markup in a page of its own, with the Boo
 
 ## Get started
 
-- Set up your framework: [React](/docs/v5/frameworks/react/), [Next.js](/docs/v5/frameworks/next/), [Vue](/docs/v5/frameworks/vue/), [Angular](/docs/v5/frameworks/angular/) or [plain HTML](/docs/v5/frameworks/html/)
-- [Installation](/docs/v5/installation/): CDN, npm or the CLI, browser support and load order
+- Set up your framework: [React](/docs/v5/frameworks/react/), [Next.js](/docs/v5/frameworks/next/), [plain HTML](/docs/v5/frameworks/html/) or [Django](/docs/v5/frameworks/django/)
+- [Installation](/docs/v5/installation/): the CLI, a CDN or npm, browser support and load order
+- [Support](/docs/v5/support/): frameworks, older browsers, and how settled each component is
 - [Theming](/docs/v5/theming/) and [Dark mode](/docs/v5/dark-mode/): tokens, base colors, your own colors, and following the system
 - [Theme generator](/docs/v5/themes/): build a `tokens.css` block visually
 - [Migrate from shadcn/ui](/docs/v5/migration/): move a Radix UI and Tailwind CSS project
@@ -40,13 +41,13 @@ shadcn-bootstrap is three layers of CSS, loaded after Bootstrap, plus a componen
 | Tokens | `tokens.css` | shadcn's variables (`--background`, `--primary`, `--ring`, `--radius`…). Each color is `light-dark(light, dark)`. |
 | Bridge | `bridge.css` | Maps the tokens onto Bootstrap 5.3's `--bs-*` variables. Plain Bootstrap markup already looks close to shadcn with just this. |
 | Component CSS | `button.css`, `card.css`… | Per-component details: variants, spacing, focus rings. Every framework uses the same files. |
-| Components | `button.tsx`, `Button.vue`, `button.ts`… | shadcn-style APIs (`variant`, `size`, `asChild`) that render the Bootstrap classes. Plain HTML projects skip this layer. |
+| Components | `button.tsx`, `card.tsx`… | shadcn-style APIs (`variant`, `size`, `asChild`) that render the Bootstrap classes. Plain HTML projects skip this layer. |
 
 ## Class names
 
 Markup uses Bootstrap 5's class when it has one (`.btn-primary`, `.form-check`, `.modal`, `.d-md-flex`), and shadcn-bootstrap's when it doesn't (`.btn-icon`, `.btn-text`, `.avatar`, `.stepper`). The outline button is `.btn-outline-secondary`, which is neutral here, as in shadcn/ui. Each [component's page](/docs/v5/components/) lists the class behind every variant.
 
-In plain HTML, start tooltips yourself, as the script in [Try it](#try-it) does: Bootstrap 5 doesn't. The React, Vue and Angular components do it for you.
+In plain HTML, start tooltips yourself, as the script in [Try it](#try-it) does: Bootstrap 5 doesn't. The React components do it for you.
 
 ## Open from code
 
@@ -101,7 +102,7 @@ The others are built on JavaScript only Bootstrap 6 has. UI Blocks, the ready-ma
 - **RTL needs Bootstrap's RTL file for its own utilities.** Our components mirror with either stylesheet. Bootstrap 5's directional utilities (`.ms-3`, `.float-end`, `.text-start`) only do with `bootstrap.rtl.css`. If your page already links that file, `init` keeps it. See [RTL](/docs/v5/customize/rtl/).
 - **Slider in plain HTML, right to left.** The filled part of a `.form-range` track doesn't show in Chrome and Edge until you set it: `style="--sb-slider-fill: 0.5"`. The components always set it.
 - **Drawer** has no swipe to dismiss, which Bootstrap 5's offcanvas doesn't offer.
-- **Submenus and `data-bs-placement` on a dropdown** come from the Dropdown Menu component. In plain HTML, Bootstrap 5 opens one level and places it with `.dropup`, `.dropend` and `.dropstart`.
+- **Submenus and `data-bs-placement` on a dropdown** come from the Dropdown Menu component. In plain HTML, submenus and their arrow keys need the script on [its page](/docs/v5/components/dropdown-menu/#notes), and Bootstrap 5 places a menu with `.dropup`, `.dropend` and `.dropstart`.
 
 ## Move to Bootstrap 6
 
@@ -109,7 +110,7 @@ Run `init` with the other version. `--overwrite` is required, because it replace
 
 <Terminal command="npx shadcn-bootstrap init --bootstrap 6 --overwrite" output={switchTo6Output} planned={V5_VERSION} title="Next.js project" />
 
-Then copy your components again, with the command it prints:
+Then copy your components again, with the command it prints. Bootstrap 6's Dialog, Dropdown Menu and Tooltip have no `-behavior.ts` file, so `add` names those for you to delete:
 
 <Terminal command="npx shadcn-bootstrap add button card --overwrite" output={addAgainOutput} planned={V5_VERSION} title="Next.js project" />
 

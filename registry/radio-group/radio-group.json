@@ -23,26 +23,6 @@
     {
       "path": "react/radio-group.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/RadioGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/RadioGroupItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/radio-group.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [
@@ -52,6 +32,7 @@
     "--input",
     "--primary",
     "--ring",
-    "--destructive"
+    "--destructive",
+    "--foreground"
   ]
 }

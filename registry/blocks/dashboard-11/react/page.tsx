@@ -31,7 +31,7 @@ export default function Page() {
       </header>
 
       <div className="border" style={{ borderRadius: "var(--radius)" }}>
-        <Table>
+        <Table aria-label="Team overview">
           <TableHeader>
             <TableRow>
               <TableHead>Member</TableHead>

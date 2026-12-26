@@ -58,57 +58,61 @@ export default function Page() {
       </header>
 
       <Tabs defaultValue="draw">
-        <TabsList>
+        <TabsList aria-label="Signature">
           <TabsTrigger value="draw">Draw</TabsTrigger>
           <TabsTrigger value="type">Type</TabsTrigger>
         </TabsList>
-        <TabsContent value="draw" className="d-flex flex-column gap-3 pt-3">
-          <canvas
-            ref={canvasRef}
-            className={styles.pad}
-            aria-label="Signature pad"
-            onPointerDown={(event) => {
-              const ctx = canvasRef.current?.getContext("2d");
-              if (!ctx) return;
-              drawing.current = true;
-              const { x, y } = point(event);
-              ctx.beginPath();
-              ctx.moveTo(x, y);
-              event.currentTarget.setPointerCapture(event.pointerId);
-            }}
-            onPointerMove={(event) => {
-              if (!drawing.current) return;
-              const ctx = canvasRef.current?.getContext("2d");
-              if (!ctx) return;
-              const { x, y } = point(event);
-              ctx.lineTo(x, y);
-              ctx.stroke();
-              setHasInk(true);
-            }}
-            onPointerUp={() => {
-              drawing.current = false;
-            }}
-          />
-          <Button type="button" variant="outline" className="align-self-start" onClick={clear}>
-            <Eraser size={14} aria-hidden="true" />
-            Clear
-          </Button>
-        </TabsContent>
-        <TabsContent value="type" className="d-flex flex-column gap-3 pt-3">
-          <Field>
-            <FieldLabel htmlFor="typed-name">Full legal name</FieldLabel>
-            <Input
-              id="typed-name"
-              value={typed}
-              onChange={(e) => {
-                setTyped(e.target.value);
-                setSaved(false);
+        <TabsContent value="draw" className="pt-3">
+          <div className="d-flex flex-column gap-3">
+            <canvas
+              ref={canvasRef}
+              className={styles.pad}
+              aria-label="Signature pad"
+              onPointerDown={(event) => {
+                const ctx = canvasRef.current?.getContext("2d");
+                if (!ctx) return;
+                drawing.current = true;
+                const { x, y } = point(event);
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                event.currentTarget.setPointerCapture(event.pointerId);
               }}
-              autoComplete="name"
+              onPointerMove={(event) => {
+                if (!drawing.current) return;
+                const ctx = canvasRef.current?.getContext("2d");
+                if (!ctx) return;
+                const { x, y } = point(event);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+                setHasInk(true);
+              }}
+              onPointerUp={() => {
+                drawing.current = false;
+              }}
             />
-          </Field>
-          <div className={styles.typed} aria-hidden="true">
-            {typed || "Your name"}
+            <Button type="button" variant="outline" className="align-self-start" onClick={clear}>
+              <Eraser size={14} aria-hidden="true" />
+              Clear
+            </Button>
+          </div>
+        </TabsContent>
+        <TabsContent value="type" className="pt-3">
+          <div className="d-flex flex-column gap-3">
+            <Field>
+              <FieldLabel htmlFor="typed-name">Full legal name</FieldLabel>
+              <Input
+                id="typed-name"
+                value={typed}
+                onChange={(e) => {
+                  setTyped(e.target.value);
+                  setSaved(false);
+                }}
+                autoComplete="name"
+              />
+            </Field>
+            <div className={styles.typed} aria-hidden="true">
+              {typed || "Your name"}
+            </div>
           </div>
         </TabsContent>
       </Tabs>

@@ -35,58 +35,6 @@
     {
       "path": "react/item.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Item.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ItemActions.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ItemContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ItemDescription.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ItemFooter.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ItemGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ItemHeader.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ItemMedia.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ItemSeparator.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ItemTitle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/item.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

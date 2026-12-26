@@ -5,9 +5,8 @@
   "title": "API playground",
   "description": "An API playground with a request builder and a response panel.",
   "categories": ["productivity"],
-  "registryDependencies": ["badge", "button", "field", "grid", "input", "tabs", "textarea"],
+  "registryDependencies": ["badge", "button", "field", "grid", "input", "native-select", "tabs", "textarea"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "720px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/productivity/api/page.tsx"
-    },
-    {
-      "path": "vue/pages/productivity/api/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/productivity/api/index.vue"
-    },
-    {
-      "path": "angular/app/productivity/api/api-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/productivity/api/api-page.ts"
     },
     {
       "path": "html/productivity-14.html",

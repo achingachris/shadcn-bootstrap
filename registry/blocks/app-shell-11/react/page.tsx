@@ -33,8 +33,10 @@ export default function Page() {
             <EmptyMedia variant="icon">
               <Search size={20} aria-hidden="true" />
             </EmptyMedia>
-            <EmptyTitle>
-              {filters.length === 0 ? "Filters cleared" : "No matching records"}
+            <EmptyTitle asChild>
+              <h1>
+                {filters.length === 0 ? "Filters cleared" : "No matching records"}
+              </h1>
             </EmptyTitle>
             <EmptyDescription>
               {filters.length === 0

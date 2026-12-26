@@ -25,18 +25,6 @@
       "target": "app/data/diff-viewer/page.tsx"
     },
     {
-      "path": "vue/pages/data/diff-viewer/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/data/diff-viewer/index.vue"
-    },
-    {
-      "path": "angular/app/data/diff-viewer/diff-viewer-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/data/diff-viewer/diff-viewer-page.ts"
-    },
-    {
       "path": "html/data-23.html",
       "type": "page",
       "framework": "html",

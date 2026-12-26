@@ -1,0 +1,156 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.9/dist/registry/schema.json#/$defs/config",
+  "registry": "https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.9/dist/registry",
+  "bootstrap": "6.0.0-alpha.2",
+  "framework": "django",
+  "theme": "zinc",
+  "paths": {
+    "styles": "static/css",
+    "templates": "templates"
+  },
+  "installed": {
+    "button": {
+      "version": "0.0.9",
+      "files": {
+        "static/css/components/button.css": "51250c69ba2c118b77198ed0dea06521dedcd2904fb6a1a50b001d8318363b7b",
+        "templates/ui/button.html": "841390df9c321f4c3bc0bb261d2486e417d9d0e42222800f06ca16cb6775bd91"
+      }
+    },
+    "card": {
+      "version": "0.0.9",
+      "files": {
+        "static/css/components/card.css": "78c4680bb02446832c1e318afa53f8d00fada29d428d68757ec91ab806fbb5ff",
+        "templates/ui/card.html": "8f802a2c14ce718497a905451dfcce3b4e6f36b4d6ae7d31f4d918d5735d398c"
+      }
+    },
+    "dialog": {
+      "version": "0.0.9",
+      "files": {
+        "static/css/components/dialog.css": "96a0c3f580955953583fffb037dcea47036831570259a6d3008d72d9ed75372b",
+        "templates/ui/dialog.html": "7ccb8f20b1c40edf5c4c6770f1e6941f0e5ed73b3ce7257ef397eafcc6c90b47"
+      }
+    },
+    "table": {
+      "version": "0.0.9",
+      "files": {
+        "static/css/components/table.css": "10a0d6f615b8907a112d2ec17ecec1153ebc4d66d24701a3cf688235cbed656d",
+        "templates/ui/table.html": "3715a7b8a03e02e6bcae37b0c6192bc4095ad9783cc2d38605b339baffb7fb9c"
+      }
+    },
+    "label": {
+      "version": "0.0.9",
+      "dependency": true,
+      "files": {
+        "static/css/components/label.css": "0072885ad9d2829c6cf485955e70ba6d188556c1c88562233ff386659bb43472"
+      }
+    },
+    "field": {
+      "version": "0.0.9",
+      "dependency": true,
+      "files": {
+        "static/css/components/field.css": "56201da1c11762d645c60650f776526ca82035d38e12bd9abd73fc2c5cc931cd"
+      }
+    },
+    "input": {
+      "version": "0.0.9",
+      "dependency": true,
+      "files": {
+        "static/css/components/input.css": "2bd13aad0b90b911032d2eae6bf066c25740dc958e23b25445e4f51184d2b765"
+      }
+    },
+    "textarea": {
+      "version": "0.0.9",
+      "dependency": true,
+      "files": {
+        "static/css/components/textarea.css": "6fba8a8357871020dcb78a2a728954a75b3f45347d447b65343ea5f73bab3e94"
+      }
+    },
+    "native-select": {
+      "version": "0.0.9",
+      "dependency": true,
+      "files": {
+        "static/css/components/native-select.css": "ba17fd1aad5be9ca63291c5e1d9ea8f8b2e131ba29bba314598d171e0ef2a291"
+      }
+    },
+    "checkbox": {
+      "version": "0.0.9",
+      "dependency": true,
+      "files": {
+        "static/css/components/checkbox.css": "43b6d4745cfd247c291bd99a3a2a91dc92949543237930972c7376c1fa2915c5"
+      }
+    },
+    "radio-group": {
+      "version": "0.0.9",
+      "dependency": true,
+      "files": {
+        "static/css/components/radio-group.css": "9a9514d970a32f89c43ca872ad2e968f58270feb01102588ae2ef5d5409a331a"
+      }
+    },
+    "alert": {
+      "version": "0.0.9",
+      "dependency": true,
+      "files": {
+        "static/css/components/alert.css": "c776d3f16faf79b22a4d42f5347731d7e5daa2a890a1693bf08bf49b129afdac"
+      }
+    },
+    "django-forms": {
+      "version": "0.0.9",
+      "files": {
+        "bootstrap_forms.py": "de0e15e148387f6f62737161dab712a54e1985b90b16d4ba151a5dd190068aed",
+        "templates/ui/form.html": "bcc8d2a599034756ee5cfcf419266b81d978bbe746b3d1f648860e62f8adbe49",
+        "templates/ui/field.html": "d8c32fd3f6db2536e353785614d730fa5872391a93e5136977feb4e1eff635dd",
+        "templates/ui/choices.html": "60461906049691ea19864b0054e48008ed80c27a8fa97a03b353c1bfeedecd4b",
+        "templates/ui/errors.html": "c77fa0de5c89c2771e8fcd43ab33f82137f8db4eb4c7520e4156636aeb8cde3c"
+      }
+    },
+    "badge": {
+      "version": "0.0.9",
+      "files": {
+        "static/css/components/badge.css": "a377e18ae55e2afe769e49e7b100d1ccef2f90a99679220ebcaa5ebbe9686bcf"
+      }
+    },
+    "chart": {
+      "version": "0.0.9",
+      "files": {
+        "static/css/components/chart.css": "cbe374ca686c58b424bf1337d0c502456a102019b3b754e7fa912a145a2ae794"
+      }
+    },
+    "pagination": {
+      "version": "0.0.9",
+      "files": {
+        "static/css/components/pagination.css": "9d27f545ca7e6a04ae5df5283a61c3c09769de0192ead312e74263175ab3ac82"
+      }
+    },
+    "separator": {
+      "version": "0.0.9",
+      "dependency": true,
+      "files": {
+        "static/css/components/separator.css": "73773c56c7ba8da7dcf0ea3576ea2500ec9946b2a580d17fe68364a73d2758ca"
+      }
+    },
+    "tooltip": {
+      "version": "0.0.9",
+      "dependency": true,
+      "files": {
+        "static/css/components/tooltip.css": "9a14e8cc89849d5073c5db44a4a6c8dd43383f9eb072028a7f57ed3bed2b81c8"
+      }
+    },
+    "sidebar": {
+      "version": "0.0.9",
+      "files": {
+        "static/css/components/sidebar.css": "6e882b636d327efb70aa12d0c894607d0541188d07df2ef6ffe0984e20c40fcf"
+      }
+    },
+    "toast": {
+      "version": "0.0.9",
+      "files": {
+        "static/css/components/toast.css": "75f6e1275dfe05d3688aa2e1cb915b518d2da84f2da2476a1e15d219c1857993"
+      }
+    }
+  },
+  "files": {
+    "static/css/tokens.css": "b24030c7bda13bababeaf58974d9defc36f2858e69d123fff06e6b688a27bfa0",
+    "static/css/bridge.css": "8062478a98d1cbe5d496baee79d27c110823243357529105858296f47b40c197",
+    "static/css/components/index.css": "3cfa2dc13555c2fb47cc47f1f0c4261a4e9ff3e0e68b78fcf472af1721d7f1af"
+  }
+}

@@ -18,6 +18,7 @@ import {
   ComboboxValue,
 } from "@/components/ui/combobox";
 import { Field, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 
 const people = {
   Engineering: [
@@ -46,15 +47,15 @@ export default function Page() {
       </header>
 
       <Field>
-        <FieldLabel>Owner</FieldLabel>
+        <FieldLabel id="owner-label">Owner</FieldLabel>
         <Combobox value={value} onValueChange={setValue}>
-          <ComboboxTrigger className="w-100 justify-content-between">
+          <ComboboxTrigger aria-labelledby="owner-label" className="w-100 justify-content-between">
             <ComboboxValue placeholder="Select a person" />
           </ComboboxTrigger>
           <ComboboxContent>
             <ComboboxInput placeholder="Search people" />
             <ComboboxEmpty>No people found.</ComboboxEmpty>
-            <ComboboxList>
+            <ComboboxList aria-label="People">
               {Object.entries(people).map(([group, members]) => (
                 <ComboboxGroup key={group}>
                   <ComboboxLabel>{group}</ComboboxLabel>
@@ -99,8 +100,7 @@ export default function Page() {
             setGuestName("");
           }}
         >
-          <input
-            className="form-control"
+          <Input
             aria-label="Guest name"
             placeholder="Guest name"
             value={guestName}

@@ -7,7 +7,6 @@
   "categories": ["ecommerce"],
   "registryDependencies": ["button", "separator", "table"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "600px" },
   "files": [
     {
@@ -21,18 +20,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/account/orders/[id]/receipt/page.module.css"
-    },
-    {
-      "path": "vue/pages/account/orders/[id]/receipt/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/account/orders/[id]/receipt/index.vue"
-    },
-    {
-      "path": "angular/app/account/orders/receipt/receipt-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/account/orders/receipt/receipt-page.ts"
     },
     {
       "path": "html/ecommerce-28.html",

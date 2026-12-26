@@ -62,7 +62,7 @@ export default function Page() {
       </header>
 
       <Tabs defaultValue="send" onValueChange={setMode}>
-        <TabsList className="w-100" variant="line">
+        <TabsList aria-label="Transfer" className="w-100" variant="line">
           <TabsTrigger value="send" className="flex-grow-1">
             Send
           </TabsTrigger>
@@ -80,12 +80,11 @@ export default function Page() {
       </Tabs>
 
       <div className="text-center py-2">
-        <p className="fg-3 small mb-1" id="amount-label">
+        <p className="fg-3 small mb-1">
           Amount (USD)
         </p>
         <p
           className="mb-0 fw-semibold"
-          aria-labelledby="amount-label"
           style={{
             fontSize: "clamp(2.5rem, 8vw, 3.25rem)",
             letterSpacing: "-0.05em",
@@ -101,13 +100,14 @@ export default function Page() {
         {recipients.map((person) => {
           const active = person.id === recipient;
           return (
-            <button
+            <Button
               key={person.id}
               type="button"
               role="option"
               aria-selected={active}
               onClick={() => setRecipient(person.id)}
-              className="btn btn-outline d-flex align-items-center gap-3 text-start w-100"
+              variant="outline"
+              className="d-flex align-items-center gap-3 text-start w-100"
               style={{
                 borderColor: active ? "var(--foreground)" : undefined,
                 background: active ? "color-mix(in oklch, var(--foreground) 4%, transparent)" : undefined,
@@ -121,7 +121,7 @@ export default function Page() {
                 <span className="fg-3 small">{person.handle}</span>
               </span>
               {active ? <UserRound size={14} aria-hidden="true" /> : null}
-            </button>
+            </Button>
           );
         })}
       </div>

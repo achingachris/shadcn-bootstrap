@@ -31,18 +31,6 @@
       "target": "app/communication/presence/page.module.css"
     },
     {
-      "path": "vue/pages/communication/presence/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/communication/presence/index.vue"
-    },
-    {
-      "path": "angular/app/communication/presence/presence-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/communication/presence/presence-page.ts"
-    },
-    {
       "path": "html/communication-03.html",
       "type": "page",
       "framework": "html",

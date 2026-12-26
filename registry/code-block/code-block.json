@@ -41,50 +41,6 @@
     {
       "path": "react/code-block.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/CodeBlock.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CodeBlockActions.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CodeBlockContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CodeBlockCopyButton.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CodeBlockFooter.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CodeBlockHeader.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CodeBlockLine.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CodeBlockTitle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/code-block.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [
@@ -97,7 +53,6 @@
     "--muted-foreground",
     "--destructive",
     "--border",
-    "--input",
     "--ring",
     "--radius"
   ],
@@ -110,5 +65,8 @@
       "name": "destructive",
       "classes": "code-block code-block-destructive"
     }
+  ],
+  "notes": [
+    "The copy button has no behavior of its own. In React, give <code>CodeBlockCopyButton</code> an <code>onClick</code> that writes the code to the clipboard. In plain HTML add the script below: it copies the button's <code>data-code-block-copy</code> value, or the block's code when that is empty."
   ]
 }

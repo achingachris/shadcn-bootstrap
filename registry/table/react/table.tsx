@@ -1,9 +1,41 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+const FOCUSABLE = ":is(a[href], button, input, select, textarea, summary, [tabindex]):not(:disabled, [tabindex='-1'])";
+
+/**
+ * Scrolls sideways when it's too wide for its container. The container is then a tab stop, so the arrow
+ * keys can scroll it in every browser, unless something in the table takes focus already. It's named
+ * by the table's aria-label or aria-labelledby, or its caption.
+ */
 function Table({ className, ...props }: React.ComponentProps<"table">) {
+  const container = React.useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = React.useState(false);
+  const [caption, setCaption] = React.useState<string>();
+
+  React.useEffect(() => {
+    const el = container.current;
+    if (!el) return;
+    const measure = () => {
+      setScrolls(el.scrollWidth > el.clientWidth && !el.querySelector(FOCUSABLE));
+      setCaption(el.querySelector("caption")?.textContent?.trim());
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
+    return () => observer.disconnect();
+  }, []);
+
+  const label = props["aria-label"] ?? (props["aria-labelledby"] ? undefined : caption || "Table");
   return (
-    <div data-slot="table-container" className="table-container">
+    <div
+      ref={container}
+      data-slot="table-container"
+      className="table-container"
+      {...(scrolls && { tabIndex: 0, role: "group", "aria-label": label, "aria-labelledby": props["aria-labelledby"] })}
+    >
       <table data-slot="table" className={cn("table", className)} {...props} />
     </div>
   );

@@ -21,6 +21,7 @@ export default function Page() {
 
   return (
     <main className="p-4 md:p-7 mx-auto" style={{ maxWidth: "36rem" }}>
+      <h1 className="visually-hidden">New post</h1>
       <form
         className="border p-4 d-flex flex-column gap-3"
         style={{ borderRadius: "var(--radius)" }}

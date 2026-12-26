@@ -29,48 +29,8 @@
       "type": "react"
     },
     {
-      "path": "vue/Dialog.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DialogClose.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DialogContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DialogDescription.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DialogFooter.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DialogHeader.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DialogTitle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DialogTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/dialog.ts",
-      "type": "angular"
+      "path": "django/dialog.html",
+      "type": "django"
     }
   ],
   "registryDependencies": [

@@ -23,24 +23,6 @@
     {
       "path": "react/badge.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Badge.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/badge.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

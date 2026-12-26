@@ -1,11 +1,16 @@
 // Build-time helpers (run in Node while Astro renders pages).
 import { installCodeBlockCopyHelper } from "./code-block-copy-helper";
+import { installComboboxHelper } from "./combobox-helper";
 import { installContextMenuHelper } from "./context-menu-helper";
+import { installDropdownMenuHelper } from "./dropdown-menu-helper";
 import { installHoverCardHelper } from "./hover-card-helper";
+import { installMenuFocusHelper } from "./menu-focus-helper";
+import { installTabsHelper } from "./tabs-helper";
+import { installTooltipHelper } from "./tooltip-helper";
 import * as sass from "sass";
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 import { renderTheme, DEFAULT_THEME } from "../../../packages/css/themes/themes.mjs";
 
 function findRoot(): string {
@@ -32,6 +37,8 @@ export const VERSION: string = pkg.version;
 export const CLI_VERSION = "0.0.8";
 /** The release Bootstrap 5.3 support ships in. */
 export const V5_VERSION = "0.0.9";
+/** The release Django support and the `theme` command ship in. */
+export const DJANGO_VERSION = "0.2.0";
 
 const versionParts = (v: string) => v.split("-")[0].split(".").map(Number);
 function atLeast(version: string, min: string): boolean {
@@ -48,6 +55,10 @@ function atLeast(version: string, min: string): boolean {
 export const CLI_RELEASED = atLeast(VERSION, CLI_VERSION);
 /** Whether the published package supports Bootstrap 5.3. */
 export const V5_RELEASED = atLeast(VERSION, V5_VERSION);
+/** Whether the published package supports Django and has the `theme` command. */
+export const DJANGO_RELEASED = atLeast(VERSION, DJANGO_VERSION);
+/** The release the "Update your copies" sections move a project to. */
+export const UPDATE_VERSION = DJANGO_RELEASED ? VERSION : DJANGO_VERSION;
 /** The package version to install for Bootstrap 5.3: the published one, once it has the support. */
 export const V5_PACKAGE = V5_RELEASED ? VERSION : V5_VERSION;
 
@@ -90,10 +101,9 @@ function compile(source: string): string {
 export const tokensCss = () => renderTheme(DEFAULT_THEME, { header: false });
 export const bridgeCss = () => compile('@use "entries/bridge";');
 /** tokens + bridge + every component: what dist/css/shadcn-bootstrap.css contains. */
-export const bundleCss = () => `${tokensCss()}\n${compile('@use "entries/shadcn-bootstrap";')}`;
+const bundleCss = () => `${tokensCss()}\n${compile('@use "entries/shadcn-bootstrap";')}`;
 /** One component's CSS exactly as the registry ships it (minus the banner). */
 export const componentCss = (name: string) => compile(`@use "layers";\n@use "components/${name}";`).trim();
-export const componentScssExists = (name: string) => existsSync(join(scssDir, "components", `_${name}.scss`));
 
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">';
 
@@ -102,8 +112,11 @@ const FRAME_CSS = `<style>html,body{background:transparent}body{margin:0;padding
 const FRAME_MODE = `<script>try{const m=parent.document.documentElement.getAttribute("data-bs-theme");const d=document.documentElement;if(m||d.hasAttribute("data-explicit-mode"))d.setAttribute("data-bs-theme",m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>`;
 const FRAME_RESIZE = `<script>new ResizeObserver(()=>parent.postMessage({sbFrame:true,height:document.documentElement.scrollHeight},"*")).observe(document.documentElement)</script>`;
 const FRAME_HELPERS =
+  `<script>(${installComboboxHelper.toString()})(document)</script>` +
   `<script>(${installContextMenuHelper.toString()})(document)</script>` +
   `<script>(${installHoverCardHelper.toString()})(document)</script>` +
+  `<script>(${installMenuFocusHelper.toString()})(document)</script>` +
+  `<script>(${installTabsHelper.toString()})(document)</script>` +
   `<script>(${installCodeBlockCopyHelper.toString()})(document)</script>`;
 
 const frameHtml = (head: string, body: string, attrs = "") =>
@@ -117,7 +130,7 @@ const frameHtml = (head: string, body: string, attrs = "") =>
 export const frameDocV5 = (html: string, urls: { css: string[]; js: string; init: string; style?: string }): string =>
   frameHtml(
     urls.css.map((href) => `<link rel="stylesheet" href="${href}">`).join("") + (urls.style ?? ""),
-    `${html}<script src="${urls.js}"></script>${FRAME_HELPERS}<script>${urls.init}</script>`,
+    `${html}<script src="${urls.js}"></script>${FRAME_HELPERS}<script>(${installDropdownMenuHelper.toString()})(document)</script><script>(${installTooltipHelper.toString()})(document)</script><script>${urls.init}</script>`,
     " data-explicit-mode",
   );
 

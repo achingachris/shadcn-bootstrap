@@ -29,6 +29,8 @@ const seed: Note[] = [
 
 const filters = ["all", "unread", "mention", "message", "system"] as const;
 
+const slug = (text: string) => text.toLowerCase().replace(/\W+/g, "-");
+
 export default function Page() {
   const [items, setItems] = useState(seed);
   const [filter, setFilter] = useState<(typeof filters)[number]>("all");
@@ -105,8 +107,8 @@ export default function Page() {
         <p className="fg-3 text-center py-5 mb-0">No notifications in this filter.</p>
       ) : (
         groups.map((g) => (
-          <section key={g.name} aria-labelledby={`group-${g.name}`}>
-            <h2 id={`group-${g.name}`} className="h6 fg-3 mb-2">{g.name}</h2>
+          <section key={g.name} aria-labelledby={`group-${slug(g.name)}`}>
+            <h2 id={`group-${slug(g.name)}`} className="h6 fg-3 mb-2">{g.name}</h2>
             <ul className="list-unstyled mb-0 border-top">
               {g.items.map((n) => (
                 <li key={n.id} className="border-bottom py-3 d-flex align-items-start gap-3">

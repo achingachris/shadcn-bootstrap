@@ -23,18 +23,6 @@
       "target": "app/data/code-block/page.tsx"
     },
     {
-      "path": "vue/pages/data/code-block/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/data/code-block/index.vue"
-    },
-    {
-      "path": "angular/app/data/code-block/code-block-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/data/code-block/code-block-page.ts"
-    },
-    {
       "path": "html/data-28.html",
       "type": "page",
       "framework": "html",

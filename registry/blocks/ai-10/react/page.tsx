@@ -46,7 +46,7 @@ export default function Page() {
 
   return (
     <div className={styles.shell}>
-      <section className="d-flex flex-column min-vh-100">
+      <main className="d-flex flex-column min-vh-100">
         <header className="px-4 py-3 border-bottom d-flex align-items-center justify-content-between gap-3">
           <div>
             <p className="small fg-3 mb-0">Answer</p>
@@ -91,7 +91,7 @@ export default function Page() {
                     >
                       [1]
                     </a>
-                    . Map shadcn color tokens onto `--bs-*` variables, and leave fonts out of the unlayered block
+                    . Map shadcn color tokens onto <code>--bs-*</code> variables, and leave fonts out of the unlayered block
                     <a
                       href="#source-2"
                       className={styles.cite}
@@ -119,7 +119,7 @@ export default function Page() {
             </Message>
           </MessageScrollerContent>
         </MessageScroller>
-      </section>
+      </main>
 
       <aside className={`${styles.sources} d-flex flex-column bg-1`}>
         <div className="px-3 py-3">
@@ -146,7 +146,7 @@ export default function Page() {
                     </span>
                     {source.title}
                   </p>
-                  <Button type="button" variant="ghost" size="icon-sm" asChild aria-label={`Open ${source.title}`}>
+                  <Button variant="ghost" size="icon-sm" asChild aria-label={`Open ${source.title}`}>
                     <a href={source.href}>
                       <ExternalLink size={14} aria-hidden="true" />
                     </a>

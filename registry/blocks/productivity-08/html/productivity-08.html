@@ -10,31 +10,33 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .board {
-      position: relative;
-      min-height: 26rem;
-      background-color: var(--bg-1);
-      border-radius: var(--radius);
-      overflow: hidden;
+    @layer custom {
+      .board {
+        position: relative;
+        min-height: 26rem;
+        background-color: var(--bs-bg-1);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .edge {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .node {
+        position: absolute;
+        width: 11rem;
+        padding: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--background);
+        cursor: pointer;
+        text-align: start;
+      }
+      .node[data-selected="true"] { border-color: var(--foreground); }
     }
-    .edge {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-    .node {
-      position: absolute;
-      width: 11rem;
-      padding: 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--background);
-      cursor: pointer;
-      text-align: start;
-    }
-    .node[data-selected="true"] { border-color: var(--foreground); }
   </style>
 </head>
 <body>
@@ -51,10 +53,10 @@
             <line x1="49%" y1="28%" x2="68%" y2="28%" stroke="var(--border)" stroke-width="2" />
             <line x1="43.5%" y1="34%" x2="43.5%" y2="58%" stroke="var(--border)" stroke-width="2" stroke-dasharray="4 4" />
           </svg>
-          <button type="button" class="node" style="left: 8%; top: 18%"><span class="badge badge-outline mb-2">Trigger</span><p class="small fw-medium mb-0">Issue opened</p></button>
-          <button type="button" class="node" data-selected="true" style="left: 38%; top: 18%"><span class="badge badge-outline mb-2">Filter</span><p class="small fw-medium mb-0">Label = blocks</p></button>
-          <button type="button" class="node" style="left: 68%; top: 18%"><span class="badge badge-outline mb-2">Action</span><p class="small fw-medium mb-0">Post to Slack</p></button>
-          <button type="button" class="node" style="left: 38%; top: 58%; opacity: 0.55"><span class="badge badge-outline mb-2">Action</span><p class="small fw-medium mb-0">Assign owner</p></button>
+          <button type="button" class="node" aria-pressed="false" style="left: 8%; top: 18%"><span class="badge badge-outline mb-2">Trigger</span><p class="small fw-medium mb-0">Issue opened</p></button>
+          <button type="button" class="node" aria-pressed="true" data-selected="true" style="left: 38%; top: 18%"><span class="badge badge-outline mb-2">Filter</span><p class="small fw-medium mb-0">Label = blocks</p></button>
+          <button type="button" class="node" aria-pressed="false" style="left: 68%; top: 18%"><span class="badge badge-outline mb-2">Action</span><p class="small fw-medium mb-0">Post to Slack</p></button>
+          <button type="button" class="node" aria-pressed="false" style="left: 38%; top: 58%; opacity: 0.55"><span class="badge badge-outline mb-2">Action</span><p class="small fw-medium mb-0">Assign owner</p></button>
         </div>
       </div>
       <div class="lg:col-4">

@@ -27,51 +27,6 @@
       "path": "react/popover.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Popover.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/PopoverContent.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/PopoverDescription.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/PopoverHeader.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/PopoverTitle.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/PopoverTrigger.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/popover.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],

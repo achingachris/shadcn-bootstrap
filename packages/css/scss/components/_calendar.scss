@@ -21,7 +21,7 @@
     --bs-datepicker-border-color: var(--border);
     --bs-datepicker-border-width: 1px;
     --bs-datepicker-border-radius: var(--bs-radius-6);
-    --bs-datepicker-box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+    --bs-datepicker-box-shadow: #{$shadow-md};
     --bs-datepicker-font-size: 0.875rem;
     --bs-datepicker-min-width: 16.5rem;
     --bs-datepicker-header-font-weight: 500;
@@ -40,12 +40,6 @@
     --bs-datepicker-color: var(--popover-foreground);
   }
 
-  // The element Bootstrap draws the calendar into. Angular's <sb-calendar> host is a custom
-  // element, inline by default; Bootstrap's own [data-vc="calendar"] keeps its display: flex.
-  .calendar:not([data-vc]) {
-    display: block;
-  }
-
   // Inline: Bootstrap removes border and padding; restore the shadcn bordered panel.
   .calendar[data-vc="calendar"],
   .calendar [data-vc="calendar"] {
@@ -59,8 +53,8 @@
   // Outline navigation buttons (prev / next).
   [data-vc-arrow] {
     color: var(--foreground);
-    background-color: light-dark(var(--background), color-mix(in oklch, var(--input) 30%, transparent));
-    border: 1px solid light-dark(var(--border), var(--input));
+    background-color: light-dark(var(--background), fill(4.5%));
+    border: 1px solid var(--input);
     border-radius: var(--bs-radius-5);
     box-shadow: $shadow-xs;
 
@@ -75,7 +69,7 @@
 
     &:hover {
       color: var(--accent-foreground);
-      background-color: light-dark(var(--accent), color-mix(in oklch, var(--input) 50%, transparent));
+      background-color: $input-fill-hover;
     }
 
     &:focus-visible {
@@ -123,6 +117,12 @@
     color: var(--primary);
     background-color: color-mix(in oklch, var(--primary) 20%, transparent);
     opacity: 1;
+  }
+
+  [data-vc-date-selected] [data-vc-date-btn],
+  [data-vc-months-month-selected],
+  [data-vc-years-year-selected] {
+    @include forced-selected;
   }
 
   [data-vc-months-month],

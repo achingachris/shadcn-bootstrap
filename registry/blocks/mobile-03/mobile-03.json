@@ -14,14 +14,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "800px"
   },
@@ -37,18 +29,6 @@
       "type": "file",
       "target": "app/mobile/collapsing-title/page.module.css",
       "framework": "react"
-    },
-    {
-      "path": "vue/pages/mobile/collapsing-title/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/mobile/collapsing-title/index.vue"
-    },
-    {
-      "path": "angular/app/mobile/collapsing-title/collapsing-title-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/mobile/collapsing-title/collapsing-title-page.ts"
     },
     {
       "path": "html/mobile-03.html",

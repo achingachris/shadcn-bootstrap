@@ -19,7 +19,7 @@ export default function Page() {
   const preset = presets[presetIndex];
 
   return (
-    <div className="min-vh-100 d-flex flex-column p-4 md:p-6 gap-3 bg-body">
+    <main className="min-vh-100 d-flex flex-column p-4 md:p-6 gap-3 bg-body">
       <header className="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div className="d-flex align-items-center gap-2">
           <Columns3 size={16} aria-hidden="true" />
@@ -33,6 +33,7 @@ export default function Page() {
               type="button"
               size="sm"
               variant={presetIndex === index ? "default" : "outline"}
+              aria-pressed={presetIndex === index}
               onClick={() => setPresetIndex(index)}
             >
               {item.label}
@@ -51,7 +52,7 @@ export default function Page() {
                 Run
               </Button>
             </div>
-            <pre className="mb-0 small font-monospace fg-2" style={{ whiteSpace: "pre-wrap" }}>
+            <pre dir="ltr" className="mb-0 small font-monospace fg-2" style={{ whiteSpace: "pre-wrap" }}>
 {`select workspace_id,
        count(*) as briefs_shipped,
        avg(review_hours) as median_hours
@@ -62,7 +63,7 @@ order by 2 desc;`}
             </pre>
           </ResizablePanel>
 
-          <ResizableHandle withHandle />
+          <ResizableHandle withHandle aria-label="Resize" />
 
           <ResizablePanel style={{ "--sb-resizable-panel-size": `${100 - preset.left}%` } as CSSProperties}>
             <ResizablePanelGroup direction="vertical" className="h-100">
@@ -84,7 +85,7 @@ order by 2 desc;`}
                 </div>
               </ResizablePanel>
 
-              <ResizableHandle withHandle />
+              <ResizableHandle withHandle aria-label="Resize" />
 
               <ResizablePanel style={{ "--sb-resizable-panel-size": `${100 - preset.top}%` } as CSSProperties} className="p-4 bg-1">
                 <p className="fg-3 small mb-1 fw-medium">Console</p>
@@ -94,6 +95,6 @@ order by 2 desc;`}
           </ResizablePanel>
         </ResizablePanelGroup>
       </div>
-    </div>
+    </main>
   );
 }

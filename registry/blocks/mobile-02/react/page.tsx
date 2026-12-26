@@ -24,7 +24,7 @@ export default function Page() {
 
   return (
     <main className="min-vh-100 d-flex align-items-center justify-content-center p-4 bg-1">
-      <div className={styles.frame} aria-label="Phone preview">
+      <div className={styles.frame} role="group" aria-label="Phone preview">
         <header className="px-3 py-3 border-bottom d-flex align-items-center justify-content-between gap-2">
           <div>
             <p className="fg-3 small mb-0">Files</p>

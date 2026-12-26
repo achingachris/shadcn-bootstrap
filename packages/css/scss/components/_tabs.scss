@@ -54,7 +54,7 @@
     --bs-nav-link-hover-color: var(--bs-nav-link-color);
     --bs-nav-link-hover-bg: transparent;
     --bs-nav-link-active-color: var(--foreground);
-    --bs-nav-link-active-bg: light-dark(var(--background), color-mix(in oklch, var(--input) 30%, transparent));
+    --bs-nav-link-active-bg: light-dark(var(--background), #{fill(4.5%)});
     --bs-nav-link-disabled-color: var(--bs-nav-link-color);
     --bs-nav-link-transition-property: color, background-color, border-color, box-shadow;
 
@@ -84,8 +84,10 @@
       }
 
       &.active {
-        border-color: light-dark(transparent, var(--input));
+        border-color: light-dark(transparent, fill(15%));
         box-shadow: var(--bs-box-shadow-sm);
+
+        @include forced-selected;
       }
 
       &.disabled,

@@ -10,73 +10,75 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .plot {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: 1fr;
-      align-items: end;
-      height: 16rem;
-      gap: 1rem;
-      padding-block: 0.5rem 0;
-      border-block-end: 1px solid var(--border);
-    }
+    @layer custom {
+      .plot {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        align-items: end;
+        height: 16rem;
+        gap: 1rem;
+        padding-block: 0.5rem 0;
+        border-block-end: 1px solid var(--border);
+      }
 
-    .col {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      height: 100%;
-    }
+      .plot-col {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        height: 100%;
+      }
 
-    .whisker {
-      position: absolute;
-      width: 1px;
-      background: var(--foreground);
-      opacity: 0.5;
-    }
+      .whisker {
+        position: absolute;
+        width: 1px;
+        background: var(--foreground);
+        opacity: 0.5;
+      }
 
-    .cap {
-      position: absolute;
-      width: 1rem;
-      height: 1px;
-      background: var(--foreground);
-      opacity: 0.5;
-    }
+      .cap {
+        position: absolute;
+        width: 1rem;
+        height: 1px;
+        background: var(--foreground);
+        opacity: 0.5;
+      }
 
-    .box {
-      position: absolute;
-      width: 2.25rem;
-      border: 1px solid var(--border);
-      border-radius: 0.25rem;
-      background: color-mix(in oklab, var(--chart-1) 35%, transparent);
-    }
+      .box {
+        position: absolute;
+        width: 2.25rem;
+        border: 1px solid var(--border);
+        border-radius: 0.25rem;
+        background: color-mix(in oklab, var(--chart-1) 35%, transparent);
+      }
 
-    .median {
-      position: absolute;
-      inset-inline: 0;
-      height: 2px;
-      background: var(--chart-1);
-    }
+      .median {
+        position: absolute;
+        inset-inline: 0;
+        height: 2px;
+        background: var(--chart-1);
+      }
 
-    .ticks {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: 1fr;
-      gap: 1rem;
-      margin-block-start: 0.5rem;
-      font-size: 0.75rem;
-      color: var(--bs-secondary-color, var(--muted-foreground));
-      text-align: center;
-    }
+      .ticks {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: 1rem;
+        margin-block-start: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--bs-secondary-color, var(--muted-foreground));
+        text-align: center;
+      }
 
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.25rem;
-      margin-block-start: 1rem;
-      font-size: 0.8125rem;
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        margin-block-start: 1rem;
+        font-size: 0.8125rem;
+      }
     }
   </style>
 </head>
@@ -91,7 +93,7 @@
           </div>
           <div class="card-body">
             <div class="plot" role="img" aria-label="Box plots of session length by device">
-                <div class="col" title="Mobile: median 78">
+                <div class="plot-col" title="Mobile: median 78">
                   <span class="whisker" style="bottom: 14.285714285714285%; height: 57.142857142857146%"></span>
                   <span class="cap" style="bottom: 14.285714285714285%"></span>
                   <span class="cap" style="bottom: 71.42857142857143%"></span>
@@ -99,7 +101,7 @@
                     <span class="median" style="bottom: 48.484848484848484%"></span>
                   </span>
                 </div>
-                <div class="col" title="Desktop: median 98">
+                <div class="plot-col" title="Desktop: median 98">
                   <span class="whisker" style="bottom: 25%; height: 64.28571428571429%"></span>
                   <span class="cap" style="bottom: 25%"></span>
                   <span class="cap" style="bottom: 89.28571428571429%"></span>
@@ -107,7 +109,7 @@
                     <span class="median" style="bottom: 47.368421052631575%"></span>
                   </span>
                 </div>
-                <div class="col" title="Tablet: median 86">
+                <div class="plot-col" title="Tablet: median 86">
                   <span class="whisker" style="bottom: 20%; height: 58.57142857142857%"></span>
                   <span class="cap" style="bottom: 20%"></span>
                   <span class="cap" style="bottom: 78.57142857142857%"></span>
@@ -115,7 +117,7 @@
                     <span class="median" style="bottom: 47.05882352941176%"></span>
                   </span>
                 </div>
-                <div class="col" title="TV: median 66">
+                <div class="plot-col" title="TV: median 66">
                   <span class="whisker" style="bottom: 7.142857142857142%; height: 57.14285714285715%"></span>
                   <span class="cap" style="bottom: 7.142857142857142%"></span>
                   <span class="cap" style="bottom: 64.28571428571429%"></span>

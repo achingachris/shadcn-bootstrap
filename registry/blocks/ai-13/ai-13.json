@@ -21,14 +21,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "720px"
   },
@@ -38,18 +30,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/ai/feedback/page.tsx"
-    },
-    {
-      "path": "vue/pages/ai/feedback/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/ai/feedback/index.vue"
-    },
-    {
-      "path": "angular/app/ai/feedback/feedback-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/ai/feedback/feedback-page.ts"
     },
     {
       "path": "html/ai-13.html",

@@ -1,14 +1,15 @@
 // init: detect the framework, settle the Bootstrap version (6, or 5.3 with --bootstrap 5), write
-// components.json, copy tokens.css, bridge.css, an empty components/index.css and (React, Vue)
-// lib/utils.ts, install Bootstrap and wire it all into the app's entry file.
+// components.json, copy tokens.css, bridge.css, an empty components/index.css and (React)
+// lib/utils.ts, install Bootstrap and wire it all into the app's entry file. In Django, print the
+// tags for the base template: the CLI never edits a template.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { installPackages, placeFile, report, rewriteImports } from "../files.js";
 import {
-  CONFIG, FRAMEWORKS, OWN_CONFIG, aliasRoot, bootstrapMajor, configFile, defaultPaths, detectFramework, findBootstrap5, readConfig,
-  usesTypeScript, writeConfig,
+  CONFIG, FRAMEWORKS, OWN_CONFIG, RETIRED, aliasRoot, bootstrapMajor, checkFramework, configFile, defaultPaths, detectFramework, findBootstrap5, isDjango,
+  lightDarkSetting, readConfig, usesTypeScript, writeConfig,
 } from "../project.js";
-import { openRegistry, registryUrl } from "../registry.js";
+import { notePinned, openRegistry, registryUrl } from "../registry.js";
 import { CliError, ask, bold, dim, info, joinPath, ok, readJson, readText, relImport, sha256, warn } from "../util.js";
 import { wire } from "../wire.js";
 
@@ -67,13 +68,20 @@ export async function init(cwd, flags) {
   const raw = existsSync(join(cwd, file)) ? readJson(join(cwd, file)) : null;
   if (existsSync(join(cwd, file)) && !raw) throw new CliError(`${file} is not valid JSON.`);
   const existing = raw?.framework ? readConfig(cwd) : null;
-  let framework = flags.framework ?? existing?.framework ?? detectFramework(cwd);
+  const framework = flags.framework ?? existing?.framework ?? detectFramework(cwd);
+  // A Django project with a JavaScript frontend: package.json decides, and this is the way out.
+  const django = !flags.framework && !existing && framework !== "django" && isDjango(cwd);
+  const djangoHint = "There's a manage.py here too. For Django templates, run init with --framework django.";
+  if (django && Object.hasOwn(RETIRED, framework)) warn(djangoHint);
+  checkFramework(framework);
   if (!FRAMEWORKS[framework]) throw new CliError(`Unknown framework "${framework}". Use one of: ${Object.keys(FRAMEWORKS).join(", ")}.`);
   ok(`${flags.framework || existing ? "Framework" : "Detected"}: ${FRAMEWORKS[framework].label}`);
+  if (django) warn(djangoHint);
 
   const major = chooseBootstrap(cwd, framework, existing, flags);
   const switching = existing != null && bootstrapMajor(existing) !== major;
 
+  notePinned(existing, flags);
   const registry = await openRegistry(flags.registry ?? existing?.registry ?? registryUrl(), major);
   const { bootstrap } = registry.index;
   if (major === 5 || switching) ok(`Bootstrap: ${bootstrap.version}`);
@@ -82,6 +90,14 @@ export async function init(cwd, flags) {
   let theme = flags.base ?? existing?.theme;
   if (!theme) theme = flags.yes || !process.stdin.isTTY ? "zinc" : await ask("Base color:", themes, "zinc");
   if (!themes.includes(theme)) throw new CliError(`Unknown base color "${theme}". Use one of: ${themes.join(", ")}.`);
+  // `theme` writes the user's own theme into tokens.css: it stays until --base asks for another.
+  const customTheme = Boolean(existing?.customTheme) && !(flags.base && flags.overwrite);
+  if (customTheme && flags.base) {
+    throw new CliError(`${existing.paths.styles}/tokens.css holds a theme of your own (the theme command wrote it).\n  Pass --overwrite to replace it with the ${theme} tokens. Nothing was changed.`);
+  }
+  if (customTheme && !existsSync(join(cwd, `${existing.paths.styles}/tokens.css`))) {
+    throw new CliError(`${existing.paths.styles}/tokens.css held a theme of your own and is gone.\n  Pass --base ${theme} --overwrite for the ${theme} tokens, then run "npx shadcn-bootstrap theme <file>" again. Nothing was changed.`);
+  }
   if (existing && theme !== existing.theme && !flags.overwrite) {
     // Switching base colors rewrites tokens.css; keeping an edited one would leave
     // components.json naming a theme the file doesn't hold.
@@ -108,6 +124,7 @@ export async function init(cwd, flags) {
     ...(existing?.files ? { files: existing.files } : {}),
   };
   config.files ??= {};
+  if (!customTheme) delete config.customTheme;
 
   const styles = config.paths.styles;
   const put = (path, contents) => {
@@ -116,19 +133,20 @@ export async function init(cwd, flags) {
     report(path, status);
   };
 
-  put(`${styles}/tokens.css`, await registry.read(registry.index.styles.themes[theme]));
+  if (!customTheme) put(`${styles}/tokens.css`, await registry.read(registry.index.styles.themes[theme]));
   put(`${styles}/bridge.css`, await registry.read(registry.index.styles.bridge));
   if (!existsSync(join(cwd, `${styles}/components/index.css`))) put(`${styles}/components/index.css`, INDEX_HEADER);
 
   const source = FRAMEWORKS[framework].source;
-  if (source === "react" || source === "vue") {
+  if (source === "react") {
     const lib = registry.index.lib.find((l) => l.frameworks.includes(source));
     const dest = `${config.paths.utils}.ts`;
     put(dest, rewriteImports(await registry.read(lib.path, lib.sha256), dest, cwd, config));
   }
   if (writeConfig(cwd, config, file)) ok(`${raw ? "Updated" : "Wrote"} ${file}${file === OWN_CONFIG && !raw ? dim(` (${CONFIG} is shadcn/ui's, left as it is)`) : ""}`);
 
-  if (framework !== "html") {
+  // Plain HTML and Django link Bootstrap from the CDN.
+  if (source !== "html") {
     const skip = flags.install === false;
     installPackages(cwd, [`bootstrap@${bootstrap.version}`], { exact: true, skip });
     if (major === 5) {
@@ -138,11 +156,20 @@ export async function init(cwd, flags) {
   }
   wire(cwd, config, { major, bootstrap });
 
-  if ((source === "react" || source === "vue") && framework !== "nuxt" && !aliasRoot(cwd, framework).alias) {
+  if (source === "react" && !aliasRoot(cwd, framework).alias) {
     info();
     info(dim(`No "@/*" path alias found in tsconfig.json, so components import each other through relative paths.`));
   }
+  const keep = lightDarkSetting(cwd, framework);
+  if (keep) {
+    info();
+    info(dim(`Light or dark on part of a page (a nested data-bs-theme) needs one more setting in production: ${keep.tool}'s build rewrites light-dark().`));
+    info(dim(`Add to ${keep.file}: ${keep.setting}`));
+  }
   if (switching && Object.keys(config.installed).length) return reportSwitch(cwd, registry, config);
   info();
+  if (existing && existing.registry !== registry.url && Object.keys(config.installed).length) {
+    return info(`Next: ${bold("npx shadcn-bootstrap diff")} lists the components that changed, and ${bold("add <name>")} updates one.`);
+  }
   info(`Next: ${bold("npx shadcn-bootstrap add button card")}`);
 }

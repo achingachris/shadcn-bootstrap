@@ -15,14 +15,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "600px"
   },
@@ -32,18 +24,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/shell/split-pane/page.tsx"
-    },
-    {
-      "path": "vue/pages/shell/split-pane/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/shell/split-pane/index.vue"
-    },
-    {
-      "path": "angular/app/shell/split-pane/split-pane-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/shell/split-pane/split-pane-page.ts"
     },
     {
       "path": "html/app-shell-05.html",

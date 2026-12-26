@@ -25,13 +25,15 @@
   .radio {
     --bs-radio-size: 1rem;
     --bs-radio-margin-block: 0;
-    --bs-radio-bg: light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent));
+    --bs-radio-bg: #{$input-fill};
     --bs-radio-border-color: var(--input);
     --bs-radio-checked-bg: var(--bs-radio-bg);
     --bs-radio-checked-border-color: var(--input);
     --bs-radio-disabled-bg: var(--bs-radio-bg);
 
     box-shadow: $shadow-xs;
+
+    @include print-exact;
 
     // The dot is drawn in currentcolor: shadcn fills it with --primary. A .theme-* radio keeps
     // Bootstrap's filled circle (--bs-theme-bg), so its dot takes the theme's contrast color.

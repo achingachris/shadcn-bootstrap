@@ -46,7 +46,7 @@ export default function Page() {
     event.preventDefault();
     const clean = title.trim();
     if (!clean) return;
-    setCards((prev) => [{ id: `K-${106 + prev.length}`, title: clean, tag: "Task", stage: "Backlog" }, ...prev]);
+    setCards((prev) => [{ id: `K-${101 + prev.length}`, title: clean, tag: "Task", stage: "Backlog" }, ...prev]);
     setTitle("");
   };
 

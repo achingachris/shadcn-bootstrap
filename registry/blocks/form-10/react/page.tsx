@@ -93,13 +93,14 @@ export default function Page() {
             {recent.map((item) => (
               <li key={item} className="d-flex align-items-center gap-2 border-bottom py-2">
                 <Clock size={14} className="fg-3" aria-hidden="true" />
-                <button
+                <Button
                   type="button"
-                  className="btn btn-link p-0 text-decoration-none flex-grow-1 text-start"
+                  variant="link"
+                  className="p-0 text-decoration-none flex-grow-1 text-start"
                   onClick={() => runSearch(item)}
                 >
                   {item}
-                </button>
+                </Button>
                 <Button
                   type="button"
                   size="sm"

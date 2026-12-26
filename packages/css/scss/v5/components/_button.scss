@@ -46,6 +46,11 @@
   .badge {
     top: 0;
   }
+
+  &:focus-visible,
+  .btn-check:focus-visible + & {
+    @include forced-focus-ring;
+  }
 }
 
 // Bootstrap 6's extra small button, 1.5rem high.
@@ -75,7 +80,8 @@
 // Flat fills, hover at 90% (80% for secondary).
 @each $theme in $themes {
   $strength: if(sass($theme == "secondary"): 80%; else: 90%);
-  $hover: color-mix(in oklch, var(--bs-#{$theme}-bg) $strength, transparent);
+  $fade: if(sass($theme == "success"): $success-fade; else: transparent);
+  $hover: color-mix(in oklab, var(--bs-#{$theme}-bg) $strength, $fade);
 
   .btn-#{$theme} {
     --bs-btn-color: var(--bs-#{$theme}-contrast);
@@ -116,10 +122,10 @@
 // The neutral outline button. In .btn-check groups the checked one gets the accent fill.
 .btn-outline-secondary {
   --bs-btn-color: var(--foreground);
-  --bs-btn-bg: light-dark(var(--background), color-mix(in oklch, var(--input) 30%, transparent));
-  --bs-btn-border-color: light-dark(var(--border), var(--input));
+  --bs-btn-bg: light-dark(var(--background), #{fill(4.5%)});
+  --bs-btn-border-color: var(--input);
   --bs-btn-hover-color: var(--accent-foreground);
-  --bs-btn-hover-bg: light-dark(var(--accent), color-mix(in oklch, var(--input) 50%, transparent));
+  --bs-btn-hover-bg: #{$input-fill-hover};
   --bs-btn-hover-border-color: var(--bs-btn-border-color);
   --bs-btn-active-color: var(--bs-btn-hover-color);
   --bs-btn-active-bg: var(--bs-btn-hover-bg);

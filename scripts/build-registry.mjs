@@ -4,6 +4,7 @@
 // validated and copied to dist/registry/blocks/<name>/ the same way.
 // The Bootstrap 5.3 versions of the components live in registry/_v5/<name>/ and go to
 // dist/registry/v5/, a registry of its own with the same shape.
+// What Django projects get beyond a component's template (registry/_django/) goes along with them.
 import { readFile, readdir, rm, access } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
@@ -23,6 +24,7 @@ ajv.addSchema(schema, "schema");
 const validateManifest = ajv.getSchema("schema#/$defs/manifest");
 const validateCatalog = ajv.getSchema("schema#/$defs/catalog");
 const validateBlock = ajv.getSchema("schema#/$defs/block");
+const validateDjango = ajv.getSchema("schema#/$defs/django");
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
@@ -37,9 +39,11 @@ const sources = {
   6: { dir: registryDir, scss: join(scssDir, "components") },
   5: { dir: join(registryDir, "_v5"), scss: join(scssDir, "v5/components") },
 };
+const DJANGO = "django-forms";
+const folderOf = (name) => (name === DJANGO ? "_django" : name);
 const sourceOf = (major, name, f) => {
   const { dir, scss } = sources[f.shared ? 6 : major];
-  return f.type === "css" ? join(scss, `_${name}.scss`) : join(dir, name, f.path);
+  return f.type === "css" ? join(scss, `_${name}.scss`) : join(dir, folderOf(name), f.path);
 };
 
 /** Reads and validates every manifest in a folder of components. */
@@ -52,14 +56,17 @@ async function readManifests(major) {
     .map((d) => d.name)
     .sort();
   const list = [];
-  for (const name of names) {
-    const file = join(dir, name, `${name}.json`);
-    if (!(await exists(file))) { fail(`${where}${name}/: missing ${name}.json`); continue; }
+  for (const name of [...names, DJANGO]) {
+    const file = join(dir, folderOf(name), `${name}.json`);
+    if (!(await exists(file))) { fail(`${where}${folderOf(name)}/: missing ${name}.json`); continue; }
     const m = await readJson(file);
-    if (!validateManifest(m)) { fail(`${where}${name}/${name}.json: ${ajv.errorsText(validateManifest.errors)}`); continue; }
-    if (m.name !== name) fail(`${where}${name}/${name}.json: name "${m.name}" doesn't match its folder`);
+    const validate = name === DJANGO ? validateDjango : validateManifest;
+    if (!validate(m)) { fail(`${where}${folderOf(name)}/${name}.json: ${ajv.errorsText(validate.errors)}`); continue; }
+    if (m.name !== name) fail(`${where}${folderOf(name)}/${name}.json: name "${m.name}" doesn't match its folder`);
     const entry = catalogByName.get(name);
-    if (!entry) fail(`${where}${name}: not in catalog.json`);
+    if (name === DJANGO) {
+      if (entry) fail(`catalog.json: "${name}" is registry/_django's name, so a component can't have it`);
+    } else if (!entry) fail(`${where}${name}: not in catalog.json`);
     else if (entry.status !== "built") fail(`${where}${name}: has a manifest but catalog.json status is "${entry.status}"`);
     for (const f of m.files) {
       if (f.shared && major === 6) fail(`${name}: file "${f.path}" is marked "shared", which only registry/_v5 manifests use`);
@@ -143,11 +150,13 @@ async function writeComponents(list, to, contentsOf) {
       title: m.title,
       description: m.description,
       tier: m.tier,
-      frameworks: [...new Set(m.files.map((f) => f.type).filter((t) => ["react", "vue", "angular"].includes(t)))],
+      ...(m.framework ? { framework: m.framework } : {}),
+      frameworks: [...new Set(m.files.map((f) => f.type).filter((t) => t === "react" || t === "django"))],
       registryDependencies: m.registryDependencies,
     });
   }
-  return entries;
+  // The Django entry apart: every other framework's list is the components.
+  return { components: entries.filter((e) => !e.framework), django: entries.filter((e) => e.framework === "django") };
 }
 
 await rm(out, { recursive: true, force: true });
@@ -176,7 +185,7 @@ for (const b of blocks) {
   });
 }
 
-// Shared helpers the React and Vue components import from "@/lib/utils".
+// Shared helpers the React components import from "@/lib/utils".
 const libSource = await readFile(join(registryDir, "_lib/utils.ts"), "utf8");
 const cssDir = join(dist, "css");
 const stripMap = (css) => css.replace(/\n?\/\*# sourceMappingURL=[^*]+\*\/\s*$/, "\n");
@@ -209,7 +218,7 @@ async function writeRegistry(to, { bootstrap, bridge, header, ...contents }) {
     version: pkg.version,
     bootstrap: await bootstrapInfo(bootstrap),
     styles,
-    lib: [{ path: "lib/utils.ts", sha256: sha256(libSource), frameworks: ["react", "vue"] }],
+    lib: [{ path: "lib/utils.ts", sha256: sha256(libSource), frameworks: ["react"] }],
     ...contents,
   };
   await write(join(to, "registry.json"), JSON.stringify(registry, null, 2) + "\n");
@@ -219,7 +228,7 @@ await writeRegistry(out, {
   bootstrap: "bootstrap",
   bridge: stripMap(await readFile(join(cssDir, "bridge.css"), "utf8")),
   header: banner,
-  components: index,
+  ...index,
   blocks: blockIndex,
 });
 const outV5 = join(out, "v5");
@@ -227,14 +236,14 @@ await writeRegistry(outV5, {
   bootstrap: "bootstrap5",
   bridge: hoistCharset(`${bannerV5}${v5.bridge}\n`),
   header: bannerV5,
-  components: await writeComponents(v5.manifests, outV5, (m, f) => v5.contents.get(`${m.name}/${f.path}`)),
+  ...(await writeComponents(v5.manifests, outV5, (m, f) => v5.contents.get(`${m.name}/${f.path}`))),
   blocks: [],
   unsupported: v5.unsupported,
 });
 await write(join(out, "catalog.json"), JSON.stringify(catalog, null, 2) + "\n");
 await write(join(out, "schema.json"), JSON.stringify(schema, null, 2) + "\n");
-console.log(`✓ dist/registry: ${index.length} components (catalog: ${catalog.components.length}), ${blockIndex.length} blocks (catalog: ${catalog.blocks?.length ?? 0})`);
-console.log(`✓ dist/registry/v5: ${v5.manifests.length} components, ${Object.keys(v5.unsupported).length} for Bootstrap 6 only`);
+console.log(`✓ dist/registry: ${index.components.length} components (catalog: ${catalog.components.length}), ${blockIndex.length} blocks (catalog: ${catalog.blocks?.length ?? 0})`);
+console.log(`✓ dist/registry/v5: ${v5.manifests.length - 1} components, ${Object.keys(v5.unsupported).length} for Bootstrap 6 only`);
 
 /**
  * Validates registry/_v5 and renders its files, so a mistake is reported before anything is
@@ -247,13 +256,13 @@ async function checkV5() {
   const styled = [compileV5Bridge()];
   for (const m of list) {
     const listed = new Set(m.files.map((f) => f.path));
-    const onDisk = (await readdir(join(sources[5].dir, m.name), { recursive: true, withFileTypes: true }))
+    const onDisk = (await readdir(join(sources[5].dir, folderOf(m.name)), { recursive: true, withFileTypes: true }))
       .filter((e) => e.isFile())
-      .map((e) => join(e.parentPath, e.name).slice(join(sources[5].dir, m.name).length + 1).split("\\").join("/"));
+      .map((e) => join(e.parentPath, e.name).slice(join(sources[5].dir, folderOf(m.name)).length + 1).split("\\").join("/"));
     for (const path of onDisk) {
       if (path === `${m.name}.json`) continue;
       if (!listed.has(path)) fail(`_v5/${m.name}: ${path} isn't listed in ${m.name}.json`);
-      else if (m.files.find((f) => f.path === path).shared) fail(`_v5/${m.name}: "${path}" is marked "shared" but has its own copy in registry/_v5/${m.name}/`);
+      else if (m.files.find((f) => f.path === path).shared) fail(`_v5/${m.name}: "${path}" is marked "shared" but has its own copy in registry/_v5/${folderOf(m.name)}/`);
     }
     for (const f of m.files) {
       if (!(await exists(sourceOf(5, m.name, f)))) continue; // reported by readManifests
@@ -302,18 +311,18 @@ function classesIn(sheets) {
 }
 
 /**
- * The class names a source writes out. In class="…", :class="…", className="…", cn("…") and
- * Angular's `class: "…"` that is every word. In any other JavaScript string (variant maps,
+ * The class names a source writes out. In class="…", className="…" and cn("…") that is
+ * every word. In any other JavaScript string (variant maps,
  * conditionals) only words with a "-" or ":" are taken, since "menu" may be a role. Other
  * attributes and data-* values, which often share a class's name, are skipped.
  */
 function classNames(source) {
-  const code = source.replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "");
+  const code = source.replace(/<!--[\s\S]*?-->|\{% comment %\}[\s\S]*?\{% endcomment %\}|\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "");
   const found = [];
   for (const m of code.matchAll(/"([^"]*)"|'([^'\n]*)'|`([^`"'\n]*)`/g)) {
     const before = code.slice(Math.max(0, m.index - 60), m.index);
     const attribute = before.match(/([\w:.\][-]+)=\{?$/)?.[1] ?? before.match(/([\w-]+)["']?:\s*$/)?.[1];
-    const isClass = /^:?(class|className)$/.test(attribute) || /\bcn\(\s*$/.test(before);
+    const isClass = /^(class|className)$/.test(attribute) || /\bcn\(\s*$/.test(before);
     if (!isClass && (/=\{?$/.test(before) || /^(data|aria|role|id|selector)\b/.test(attribute))) continue;
     const words = (m[1] ?? m[2] ?? m[3]).split(/\s+/).map((w) => w.replace(/^\W+|\W+$/g, ""));
     found.push(...words.filter((w) => w && (isClass || /[-:]/.test(w))));

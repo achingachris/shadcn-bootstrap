@@ -56,7 +56,7 @@ export default function Page() {
                   <div
                     className="chart-pie"
                     style={vars({
-                      "--chart-max": total,
+                      "--sb-chart-max": total,
                       "--sb-chart-sector-gap": "5px",
                       "--sb-chart-active-offset": "0.04",
                     })}
@@ -69,14 +69,15 @@ export default function Page() {
                           role="listitem"
                           data-chart-active={selected === s.key ? "1" : undefined}
                           style={vars({
-                            "--chart-from": s.from || undefined,
-                            "--chart-to": s.to,
-                            "--chart-inner": 0.48,
-                            "--chart-color": s.color,
+                            "--sb-chart-from": s.from || undefined,
+                            "--sb-chart-to": s.to,
+                            "--sb-chart-inner": 0.48,
+                            "--sb-chart-series-color": s.color,
                           })}
                         >
                           <span
                             className={`chart-sector${selected === s.key ? " active" : ""}`}
+                            role="button"
                             tabIndex={0}
                             aria-label={`${s.name}: ${s.value}`}
                             aria-pressed={selected === s.key}
@@ -93,7 +94,7 @@ export default function Page() {
                               <div className="chart-tooltip-item">
                                 <span
                                   className="chart-tooltip-indicator chart-tooltip-indicator-dot"
-                                  style={vars({ "--chart-indicator": s.color })}
+                                  style={vars({ "--sb-chart-indicator": s.color })}
                                 />
                                 <span className="chart-tooltip-name">{s.name}</span>
                                 <span className="chart-tooltip-value">{s.value.toLocaleString("en-US")}</span>
@@ -115,12 +116,11 @@ export default function Page() {
                       <button
                         key={s.key}
                         type="button"
-                        className="chart-legend-item border-0 bg-transparent p-0"
+                        className={`chart-legend-item border-0 bg-transparent p-0${selected === s.key ? "" : " fg-3"}`}
                         aria-pressed={selected === s.key}
                         onClick={() => setSelected(s.key)}
-                        style={{ opacity: selected === s.key ? 1 : 0.55 }}
                       >
-                        <span className="chart-legend-swatch" style={{ backgroundColor: s.color }} />
+                        <span className="chart-legend-swatch" style={{ backgroundColor: s.color, opacity: selected === s.key ? 1 : 0.55 }} />
                         {s.name}
                       </button>
                     ))}

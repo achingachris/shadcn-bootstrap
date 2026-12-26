@@ -22,9 +22,11 @@ export default function Page() {
             <p className="fg-3 mb-0" style={{ maxWidth: "32rem", fontSize: "1.0625rem", lineHeight: 1.6 }}>
               An illustration carries the right side. It is drawn in the page, so it stays sharp and follows the theme.
             </p>
-            <Button size="lg" className="gap-2">
-              Start sketching
-              <ArrowRight />
+            <Button size="lg" className="gap-2" asChild>
+              <a href="#">
+                Start sketching
+                <ArrowRight />
+              </a>
             </Button>
           </div>
         </Col>

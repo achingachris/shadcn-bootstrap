@@ -25,26 +25,6 @@
     {
       "path": "react/date-picker.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/DatePicker.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DatePickerTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/date-picker.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [
@@ -61,5 +41,8 @@
     "--ring",
     "--destructive",
     "--radius"
+  ],
+  "notes": [
+    "The text field has <code>role=\"combobox\"</code> because Bootstrap sets <code>aria-expanded</code> on it, which a plain text field doesn't support. Keep the role in plain HTML."
   ]
 }

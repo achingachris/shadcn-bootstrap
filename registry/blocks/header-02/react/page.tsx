@@ -31,12 +31,14 @@ export default function Page() {
               The claim sits on the left. The proof sits beside it, so the page can be scanned in one glance.
             </p>
             <div className="d-flex flex-wrap gap-2">
-              <Button size="lg" className="gap-2">
-                Start a project
-                <ArrowRight />
+              <Button size="lg" className="gap-2" asChild>
+                <a href="#">
+                  Start a project
+                  <ArrowRight />
+                </a>
               </Button>
-              <Button size="lg" variant="outline">
-                See a sample
+              <Button size="lg" variant="outline" asChild>
+                <a href="#">See a sample</a>
               </Button>
             </div>
           </div>

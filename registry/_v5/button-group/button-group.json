@@ -25,31 +25,6 @@
       "path": "react/button-group.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/ButtonGroup.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/ButtonGroupSeparator.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/ButtonGroupText.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/button-group.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [
@@ -58,7 +33,7 @@
   "cssVars": [
     "--muted",
     "--border",
-    "--input",
+    "--foreground",
     "--radius"
   ]
 }

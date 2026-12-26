@@ -26,18 +26,6 @@
       "target": "app/communication/notifications/page.tsx"
     },
     {
-      "path": "vue/pages/communication/notifications/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/communication/notifications/index.vue"
-    },
-    {
-      "path": "angular/app/communication/notifications/notifications-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/communication/notifications/notifications-page.ts"
-    },
-    {
       "path": "html/communication-24.html",
       "type": "page",
       "framework": "html",

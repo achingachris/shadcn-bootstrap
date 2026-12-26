@@ -1,5 +1,3 @@
-"use client";
-
 import * as React from "react";
 
 import {
@@ -49,7 +47,7 @@ export default function Page() {
             <CardContent>
               <ChartContainer>
                 <div className="chart-plot" role="group" aria-label="Revenue mix pie chart">
-                  <div className="chart-pie" style={vars({ "--chart-max": total })}>
+                  <div className="chart-pie" style={vars({ "--sb-chart-max": total })}>
                     <div className="chart-points" role="list">
                       {slices.map((s) => (
                         <div
@@ -57,18 +55,18 @@ export default function Page() {
                           className="chart-point"
                           role="listitem"
                           style={vars({
-                            "--chart-from": s.from || undefined,
-                            "--chart-to": s.to,
-                            "--chart-color": s.color,
+                            "--sb-chart-from": s.from || undefined,
+                            "--sb-chart-to": s.to,
+                            "--sb-chart-series-color": s.color,
                           })}
                         >
-                          <span className="chart-sector" tabIndex={0} aria-label={`${s.name}: ${s.value}`} />
+                          <span className="chart-sector" role="img" tabIndex={0} aria-label={`${s.name}: ${s.value}`} />
                           <ChartTooltip>
                             <ChartTooltipContent>
                               <div className="chart-tooltip-item">
                                 <span
                                   className="chart-tooltip-indicator chart-tooltip-indicator-dot"
-                                  style={vars({ "--chart-indicator": s.color })}
+                                  style={vars({ "--sb-chart-indicator": s.color })}
                                 />
                                 <span className="chart-tooltip-name">{s.name}</span>
                                 <span className="chart-tooltip-value">

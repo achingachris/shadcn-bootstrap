@@ -3,7 +3,7 @@
   "name": "data-09",
   "type": "registry:block",
   "title": "Data 09",
-  "description": "A list with keyboard-accessible swipe/reveal action trays for pin, archive, and delete.",
+  "description": "A list whose rows reveal pin, archive, and delete actions from a button.",
   "categories": [
     "data"
   ],
@@ -14,14 +14,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "460px"
   },
@@ -31,18 +23,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/action-list/page.tsx"
-    },
-    {
-      "path": "vue/pages/data/action-list/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/data/action-list/index.vue"
-    },
-    {
-      "path": "angular/app/data/action-list/action-list-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/data/action-list/action-list-page.ts"
     },
     {
       "path": "html/data-09.html",

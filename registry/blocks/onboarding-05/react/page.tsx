@@ -27,6 +27,11 @@ function slugify(value: string) {
     .replace(/^-+|-+$/g, "");
 }
 
+/** The same while typing: a hyphen at the end stays, or none could be typed. */
+function typingSlug(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+/, "");
+}
+
 export default function Page() {
   const [name, setName] = useState("Northwind");
   const [slug, setSlug] = useState("northwind");
@@ -111,8 +116,9 @@ export default function Page() {
                         value={slug}
                         onChange={(event) => {
                           setSlugEdited(true);
-                          setSlug(slugify(event.target.value));
+                          setSlug(typingSlug(event.target.value));
                         }}
+                        onBlur={() => setSlug(slugify(slug))}
                       />
                     </InputGroup>
                     <FieldDescription>Lowercase letters, numbers, and hyphens only.</FieldDescription>

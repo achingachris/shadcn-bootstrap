@@ -10,39 +10,40 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .stage {
-      position: relative;
-      min-height: 28rem;
-      background-color: var(--muted);
-      background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 2.5rem 2.5rem;
-    }
-    .mark {
-      position: absolute;
-      top: 38%;
-      left: 64%;
-      width: 0.85rem;
-      height: 0.85rem;
-      background: var(--foreground);
-      border-radius: 999px;
-      box-shadow: 0 0 0 8px color-mix(in oklch, var(--foreground) 18%, transparent);
-    }
-    .address {
-      position: absolute;
-      right: 1.5rem;
-      bottom: 1.5rem;
-      left: 1.5rem;
-      max-width: 18rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--foreground);
+    @layer custom {
+      .stage {
+        position: relative;
+        min-height: 28rem;
+        background-color: var(--muted);
+        background-image:
+          linear-gradient(var(--border) 1px, transparent 1px),
+          linear-gradient(90deg, var(--border) 1px, transparent 1px);
+        background-size: 2.5rem 2.5rem;
+      }
+      .stage-mark {
+        position: absolute;
+        top: 38%;
+        left: 64%;
+        width: 0.85rem;
+        height: 0.85rem;
+        background: var(--foreground);
+        border-radius: 999px;
+        box-shadow: 0 0 0 8px color-mix(in oklch, var(--foreground) 18%, transparent);
+      }
+      .address {
+        position: absolute;
+        inset-inline: 1.5rem;
+        bottom: 1.5rem;
+        max-width: 18rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--foreground);
+      }
     }
   </style>
 </head>
 <body>
   <section class="stage" aria-label="The studio on a simple map">
-    <span class="mark" aria-hidden="true"></span>
+    <span class="stage-mark" aria-hidden="true"></span>
     <div class="address">
       <p class="fg-3 small mb-1">Weekdays, 9 to 5</p>
       <h2 class="h3 mb-2">14 Moi Avenue</h2>

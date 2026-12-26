@@ -3,7 +3,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { HTML_PAGE, aliasRoot, blankComments, bootstrapTags } from "./project.js";
-import { dim, info, joinPath, ok, readJson, readText, relImport, warn, writeText } from "./util.js";
+import { info, joinPath, ok, readText, relImport, warn, writeText } from "./util.js";
 
 const BOOTSTRAP_CSS = "bootstrap/dist/css/bootstrap.min.css";
 
@@ -89,101 +89,6 @@ export function insertBeforeClosingTag(src, tag, child) {
   return `${src.slice(0, openAt + openLen)}\n${body}${src.slice(at)}`;
 }
 
-/** Adds `name` to an existing import from `mod`, or inserts a new import. */
-export function addNamedImport(source, mod, name) {
-  const escaped = mod.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const re = new RegExp(`import\\s+\\{([^}]*)\\}\\s+from\\s+["']${escaped}["']`);
-  const found = source.match(re);
-  if (found) {
-    const names = found[1].split(",").map((s) => s.trim()).filter(Boolean);
-    if (names.includes(name)) return source;
-    const quote = found[0].includes(`'${mod}'`) ? "'" : '"';
-    return source.replace(re, `import { ${[...names, name].join(", ")} } from ${quote}${mod}${quote}`);
-  }
-  return `import { ${name} } from "${mod}";\n${source}`;
-}
-
-const BOOTSTRAP_LOAD = `afterNextRender(() => import("bootstrap"));`;
-
-/**
- * The index just past the `{` that opens the constructor's body, or -1. Walks the parameter
- * list counting parentheses, so `constructor(@Inject(DOCUMENT) doc: Document) {` works.
- */
-function constructorBody(source) {
-  const m = /\bconstructor\s*\(/.exec(source);
-  if (!m) return -1;
-  let depth = 0;
-  for (let i = m.index + m[0].length - 1; i < source.length; i++) {
-    const c = source[i];
-    if (c === '"' || c === "'" || c === "`") {
-      const end = source.indexOf(c, i + 1);
-      if (end < 0) return -1;
-      i = end;
-    } else if (c === "(") depth++;
-    else if (c === ")" && --depth === 0) {
-      const rest = /^\s*(?::\s*[^{]+)?\{/.exec(source.slice(i + 1));
-      return rest ? i + 1 + rest[0].length : -1;
-    }
-  }
-  return -1;
-}
-
-/** Loads Bootstrap's JavaScript from the root component, in the browser only. */
-export function wireAngularRoot(source) {
-  if (/import\s*\(\s*["']bootstrap["']\s*\)/.test(source)) return source;
-  const at = constructorBody(source);
-  if (at >= 0) {
-    const lineStart = source.lastIndexOf("\n", at - 1) + 1;
-    const indent = source.slice(lineStart).match(/^\s*/)[0];
-    const after = source.slice(at);
-    // An empty body (`{}`) gets its closing brace on a line of its own.
-    const empty = /^[ \t]*\}/.test(after);
-    const body = `\n${indent}  ${BOOTSTRAP_LOAD}${empty ? `\n${indent}` : ""}`;
-    return addNamedImport(`${source.slice(0, at)}${body}${empty ? after.replace(/^[ \t]*/, "") : after}`, "@angular/core", "afterNextRender");
-  }
-  // A constructor we can't read is left alone: init prints the line to add instead.
-  if (/\bconstructor\s*\(/.test(source)) return source;
-  const cls = /export (?:default )?class \w+[^{]*\{/.exec(source);
-  if (!cls) return source;
-  const end = cls.index + cls[0].length;
-  const out = `${source.slice(0, end)}\n  constructor() {\n    ${BOOTSTRAP_LOAD}\n  }\n${source.slice(end)}`;
-  return addNamedImport(out, "@angular/core", "afterNextRender");
-}
-
-function resolveFrom(fromFile, spec) {
-  if (!spec.startsWith(".")) return null;
-  const base = joinPath(fromFile.split("/").slice(0, -1).join("/"), spec).replace(/\/\.\//g, "/");
-  const parts = [];
-  for (const part of base.split("/")) {
-    if (part === "..") parts.pop();
-    else if (part && part !== ".") parts.push(part);
-  }
-  return parts.join("/");
-}
-
-/** The root component `main.ts` bootstraps, or the conventional app file. */
-export function angularRootFile(cwd, json) {
-  for (const project of Object.values(json?.projects ?? {})) {
-    const options = (project.architect ?? project.targets)?.build?.options;
-    const main = options?.browser ?? options?.main;
-    const mainSrc = main ? readText(join(cwd, main)) : null;
-    if (!mainSrc) continue;
-    const boot = mainSrc.match(/bootstrapApplication\(\s*([A-Za-z_$][\w$]*)/);
-    if (boot) {
-      const name = boot[1];
-      const named = mainSrc.match(new RegExp(`import\\s+\\{[^}]*\\b${name}\\b[^}]*\\}\\s+from\\s+["']([^"']+)["']`));
-      const bare = mainSrc.match(new RegExp(`import\\s+${name}\\s+from\\s+["']([^"']+)["']`));
-      const spec = named?.[1] ?? bare?.[1];
-      const resolved = spec ? resolveFrom(main, spec) : null;
-      if (resolved) {
-        const file = [`${resolved}.ts`, resolved].find((f) => existsSync(join(cwd, f)));
-        if (file) return file;
-      }
-    }
-  }
-  return first(cwd, ["src/app/app.ts", "src/app/app.component.ts"]);
-}
-
 function printManual(where, lines) {
   warn(`Add these to ${where}:`);
   for (const l of lines) info(`    ${l}`);
@@ -217,12 +122,6 @@ export function appendAfterImports(source, block) {
   const at = last.index + last[0].length;
   return `${source.slice(0, at)}\n\n${block}${source.slice(at)}`;
 }
-
-const nuxtPlugin = (major) => `// ${loadNote(major)}, so it loads in the browser only (.client).
-export default defineNuxtPlugin(async () => {
-  await import("bootstrap");
-});
-`;
 
 /** Creates a file that loads Bootstrap's JavaScript; one that's already there only gets its note corrected. */
 function placeLoader(cwd, path, contents, major) {
@@ -274,9 +173,8 @@ export function wire(cwd, config, ctx) {
     return;
   }
 
-  if (framework === "react" || framework === "vue") {
-    const exts = framework === "react" ? ["tsx", "jsx", "ts", "js"] : ["ts", "js"];
-    const entry = first(cwd, exts.map((ext) => `src/main.${ext}`));
+  if (framework === "react") {
+    const entry = first(cwd, ["tsx", "jsx", "ts", "js"].map((ext) => `src/main.${ext}`));
     const lines = cssImportLines(cwd, framework, entry ?? "src/main.ts", styles);
     // Client-only apps can import Bootstrap's JavaScript at the top level.
     const all = [...lines, `import "bootstrap";`];
@@ -285,109 +183,33 @@ export function wire(cwd, config, ctx) {
     return;
   }
 
-  if (framework === "nuxt") {
-    const { base } = aliasRoot(cwd, framework);
-    const configFile = first(cwd, ["nuxt.config.ts", "nuxt.config.js", "nuxt.config.mjs"]);
-    const entries = [BOOTSTRAP_CSS, ...styleFiles(styles).map((f) => `~/${base ? f.slice(base.length + 1) : f}`)];
-    const pluginPath = joinPath(base, "plugins/bootstrap.client.ts");
-    placeLoader(cwd, pluginPath, nuxtPlugin(major), major);
-    // Nuxt auto-imports .ts files in components/ too: each component's index.ts would resolve to
-    // the same name as its .vue file (UiButton) and warn. The ignore keeps only the .vue files.
-    const uiDir = config.paths.components ?? "";
-    const componentsRoot = joinPath(base, "components");
-    const rel = uiDir.startsWith(`${componentsRoot}/`) ? uiDir.slice(componentsRoot.length + 1) : null;
-    const componentsLine = rel ? `components: [{ path: "~/components", ignore: ["${rel}/**/index.ts"] }],` : null;
-    const cssLine = `css: [${entries.map((e) => `"${e}"`).join(", ")}],`;
-    if (!configFile) return printManual("nuxt.config.ts", [cssLine, ...(componentsLine ? [componentsLine] : [])]);
-    const ignore = rel ? `${rel}/**/index.ts` : null;
-    let manualComponents = false;
-    const addCss = (src) => {
-      const missing = entries.filter((e) => !src.includes(`"${e}"`) && !src.includes(`'${e}'`));
-      if (!missing.length) return src;
-      const items = missing.map((e) => `"${e}"`).join(", ");
-      // Ours go first, so the app's own stylesheets still come after them.
-      if (/\bcss\s*:\s*\[/.test(src)) return src.replace(/\bcss\s*:\s*\[(\s*\])?/, (m, empty) => (empty ? `css: [${items}]` : `css: [${items}, `));
-      if (/defineNuxtConfig\(\s*\{/.test(src)) return src.replace(/defineNuxtConfig\(\s*\{/, (m) => `${m}\n  css: [${items}],`);
-      return src;
-    };
-    const addComponents = (src) => {
-      if (!ignore || src.includes(ignore)) return src;
-      // A components setting of the app's own is left for the user to extend.
-      if (/\bcomponents\s*:/.test(src) || !/defineNuxtConfig\(\s*\{/.test(src)) {
-        manualComponents = true;
-        return src;
-      }
-      return src.replace(/defineNuxtConfig\(\s*\{/, (m) => `${m}\n  ${componentsLine}`);
-    };
-    editFile(cwd, configFile, (src) => addComponents(addCss(src)));
-    if (!entries.every((e) => readText(join(cwd, configFile)).includes(e))) printManual(configFile, [cssLine]);
-    if (manualComponents) printManual(`${configFile}, so Nuxt doesn't also register each component's index.ts`, [componentsLine]);
-    return;
-  }
-
-  if (framework === "angular") {
-    const file = join(cwd, "angular.json");
-    const json = readJson(file);
-    // Rewrite it with the indentation it already uses (Angular's own is two spaces).
-    const indent = readText(file)?.match(/^\{\s*\n([ \t]+)"/)?.[1] ?? 2;
-    const wanted = [`node_modules/${BOOTSTRAP_CSS}`, ...styleFiles(styles)];
-    let changed = false;
-    for (const project of Object.values(json?.projects ?? {})) {
-      const build = (project.architect ?? project.targets)?.build;
-      // Libraries build with ng-packagr, which has no `styles` option and rejects one.
-      if (project.projectType === "library" || /ng-packagr/.test(build?.builder ?? "")) continue;
-      const options = build?.options;
-      if (!options) continue;
-      const list = (options.styles ??= []);
-      const present = (w) => list.some((s) => (typeof s === "string" ? s : s.input) === w);
-      const add = wanted.filter((w) => !present(w));
-      if (add.length) {
-        options.styles = [...add, ...list];
-        changed = true;
-      }
-      // Karma's test target lists styles too; without them component tests run unstyled.
-      const test = (project.architect ?? project.targets)?.test?.options;
-      if (Array.isArray(test?.styles)) {
-        const has = (w) => test.styles.some((s) => (typeof s === "string" ? s : s.input) === w);
-        const missingTest = wanted.filter((w) => !has(w));
-        if (missingTest.length) {
-          test.styles = [...missingTest, ...test.styles];
-          changed = true;
-        }
-      }
-    }
-    if (changed) {
-      writeText(file, JSON.stringify(json, null, indent) + "\n");
-      ok("Updated angular.json (styles)");
-    } else if (!json) printManual("angular.json, build options, styles (Bootstrap first)", wanted.map((w) => `"${w}",`));
-    const root = json ? angularRootFile(cwd, json) : null;
-    if (root) {
-      const before = readText(join(cwd, root));
-      const after = wireAngularRoot(before);
-      if (after !== before) {
-        writeText(join(cwd, root), after);
-        ok(`Updated ${root}`);
-      } else if (!/import\s*\(\s*["']bootstrap["']\s*\)/.test(before ?? "")) {
-        info(dim(`  Bootstrap's JavaScript reads \`document\`: load it from ${root} with`));
-        info(dim(`  afterNextRender(() => import("bootstrap")) (see /docs/frameworks/angular/).`));
-      }
-    } else {
-      info(dim(`  Bootstrap's JavaScript reads \`document\`: load it from your root component with`));
-      info(dim(`  afterNextRender(() => import("bootstrap")) (see /docs/frameworks/angular/).`));
-    }
-    return;
-  }
-
+  if (framework === "django") return printDjango(styles, ctx);
   wireHtml(cwd, styles, ctx);
 }
 
+/** The tags that load Bootstrap from the CDN. */
+const cdnTags = ({ major, bootstrap: { css, js } }) => ({
+  css: `<link rel="stylesheet" href="${css.href}" integrity="${css.integrity}" crossorigin="anonymous">`,
+  // Bootstrap 6's bundle is a module; Bootstrap 5's is a classic script with Popper in it.
+  js: `<script${major === 5 ? "" : ` type="module"`} src="${js.src}" integrity="${js.integrity}" crossorigin="anonymous"></script>`,
+});
+
+/** Django: prints the tags for the base template, and never edits one. */
+function printDjango(styles, ctx) {
+  const cdn = cdnTags(ctx);
+  // static/css is linked as css/…; the folder above it is what STATICFILES_DIRS has to name.
+  const [, folder, name] = styles.match(/^((?:.*\/)?static)\/(.+)$/) ?? [null, styles, ""];
+  const links = styleFiles(name).map((f) => `<link rel="stylesheet" href="{% static '${f.replace(/^\//, "")}' %}">`);
+  info();
+  printManual("the <head> of your base template, Bootstrap first", ["{% load static %}", cdn.css, ...links]);
+  printManual("the end of its <body>, for Bootstrap's JavaScript", [cdn.js]);
+  printManual(`settings.py, unless STATICFILES_DIRS already has ${folder}/`, [`STATICFILES_DIRS = [BASE_DIR / "${folder}"]`]);
+}
+
 /** Plain HTML: links the files from index.html when there is one, else prints the tags. */
-function wireHtml(cwd, styles, { major, bootstrap: { version, css, js } }) {
-  const cdn = {
-    css: `<link rel="stylesheet" href="${css.href}" integrity="${css.integrity}" crossorigin="anonymous">`,
-    // Bootstrap 6's bundle is a module; Bootstrap 5's is a classic script with Popper in it.
-    js: `<script${major === 5 ? "" : ` type="module"`} src="${js.src}" integrity="${js.integrity}" crossorigin="anonymous"></script>`,
-  };
+function wireHtml(cwd, styles, ctx) {
+  const { major, bootstrap: { version } } = ctx;
+  const cdn = cdnTags(ctx);
   const links = styleFiles(styles).map((f) => `<link rel="stylesheet" href="${f}">`);
   if (!existsSync(join(cwd, HTML_PAGE))) {
     printManual("each page's <head>, Bootstrap first", [cdn.css, ...links]);

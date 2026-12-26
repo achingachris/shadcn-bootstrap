@@ -14,14 +14,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "460px"
   },
@@ -31,18 +23,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/dashboard/quick-actions/page.tsx"
-    },
-    {
-      "path": "vue/pages/dashboard/quick-actions/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/dashboard/quick-actions/index.vue"
-    },
-    {
-      "path": "angular/app/dashboard/quick-actions/quick-actions-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/dashboard/quick-actions/quick-actions-page.ts"
     },
     {
       "path": "html/dashboard-09.html",

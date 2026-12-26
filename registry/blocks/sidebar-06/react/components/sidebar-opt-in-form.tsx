@@ -14,7 +14,7 @@ export function SidebarOptInForm() {
       <CardContent className="pt-3">
         <form>
           <div className="d-grid" style={{ gap: "0.625rem" }}>
-            <SidebarInput type="email" placeholder="Email" />
+            <SidebarInput type="email" placeholder="Email" aria-label="Email" />
             {/* The sidebar's primary colors through the button's theme tokens, so hover still darkens them. */}
             <Button
               className="w-100 shadow-none"

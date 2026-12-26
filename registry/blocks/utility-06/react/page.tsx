@@ -86,7 +86,7 @@ export default function Page() {
             </div>
           </div>
           <Separator />
-          <div className="px-4 py-3 overflow-auto" style={{ maxHeight: "20rem" }}>
+          <div className="px-4 py-3 overflow-auto" role="region" aria-label="Shortcuts" tabIndex={0} style={{ maxHeight: "20rem" }}>
             {groups.length === 0 ? (
               <p className="fg-3 small mb-0">No shortcuts match "{query}".</p>
             ) : (

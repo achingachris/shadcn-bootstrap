@@ -22,18 +22,6 @@
     {
       "path": "react/progress.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Progress.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/progress.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

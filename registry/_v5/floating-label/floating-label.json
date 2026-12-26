@@ -26,21 +26,6 @@
       "path": "react/floating-label.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/FloatingLabel.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/floating-label.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [
@@ -52,6 +37,7 @@
     "--destructive",
     "--background",
     "--input",
-    "--card"
+    "--card",
+    "--foreground"
   ]
 }

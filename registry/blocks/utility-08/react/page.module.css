@@ -7,7 +7,7 @@
 
   .panel {
     position: fixed;
-    right: 1.25rem;
+    inset-inline-end: 1.25rem;
     bottom: 5rem;
     width: min(22rem, calc(100vw - 2rem));
     max-height: min(34rem, calc(100vh - 7rem));
@@ -23,7 +23,7 @@
 
   .launcher {
     position: fixed;
-    right: 1.25rem;
+    inset-inline-end: 1.25rem;
     bottom: 1.25rem;
     z-index: 3;
   }

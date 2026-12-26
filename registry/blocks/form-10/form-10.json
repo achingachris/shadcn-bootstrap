@@ -7,7 +7,6 @@
   "categories": ["forms"],
   "registryDependencies": ["button", "input", "input-group", "select"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "520px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/search/page.tsx"
-    },
-    {
-      "path": "vue/pages/search/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/search/index.vue"
-    },
-    {
-      "path": "angular/app/search/search-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/search/search-page.ts"
     },
     {
       "path": "html/form-10.html",

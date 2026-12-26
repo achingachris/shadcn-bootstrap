@@ -16,18 +16,6 @@
       "target": "app/settings/permissions/page.tsx"
     },
     {
-      "path": "vue/pages/settings/permissions/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/settings/permissions/index.vue"
-    },
-    {
-      "path": "angular/app/settings/permissions/permissions-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/settings/permissions/permissions-page.ts"
-    },
-    {
       "path": "html/settings-11.html",
       "type": "page",
       "framework": "html",

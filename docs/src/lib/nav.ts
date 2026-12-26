@@ -17,6 +17,7 @@ export const gettingStarted: NavItem[] = [
   { title: "Migrate from shadcn/ui", href: "/docs/migration/" },
   { title: "CLI", href: "/docs/cli/" },
   { title: "Accessibility", href: "/docs/accessibility/" },
+  { title: "Support", href: "/docs/support/" },
   { title: "Bootstrap coverage", href: "/docs/bootstrap/" },
   { title: "Changelog", href: "/docs/changelog/" },
   { title: "AI", href: "/docs/ai/" },
@@ -26,9 +27,8 @@ export const gettingStarted: NavItem[] = [
 export const frameworkNav: NavItem[] = [
   { title: "React", href: "/docs/frameworks/react/" },
   { title: "Next.js", href: "/docs/frameworks/next/" },
-  { title: "Vue", href: "/docs/frameworks/vue/" },
-  { title: "Angular", href: "/docs/frameworks/angular/" },
   { title: "HTML", href: "/docs/frameworks/html/" },
+  { title: "Django", href: "/docs/frameworks/django/" },
 ];
 
 export { contentNav, customizeNav, formsNav, layoutNav, utilitiesNav };

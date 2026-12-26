@@ -21,22 +21,6 @@
     {
       "path": "react/direction.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/DirectionProvider.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/direction.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

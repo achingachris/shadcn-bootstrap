@@ -48,12 +48,13 @@ export default function Page() {
           {sections.map((item) => {
             const active = section === item;
             return (
-              <button
+              <Button
                 key={item}
                 type="button"
                 aria-current={active ? "page" : undefined}
                 onClick={() => setSection(item)}
-                className="btn btn-text btn-sm"
+                variant="ghost"
+                size="sm"
                 style={
                   active
                     ? { borderBottom: "2px solid var(--foreground)", borderRadius: 0, fontWeight: 600 }
@@ -61,7 +62,7 @@ export default function Page() {
                 }
               >
                 {item}
-              </button>
+              </Button>
             );
           })}
         </nav>

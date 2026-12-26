@@ -57,11 +57,11 @@ Each theme color is nine variables. The bridge sets all nine for every theme col
 | `--bs-{color}-bg-subtle` | Tinted surfaces | `--muted` | `--muted` | `--destructive` at 10% |
 | `--bs-{color}-bg-muted` | Hovered tinted surfaces | `--accent` | `--accent` | `--destructive` at 20% |
 | `--bs-{color}-border` | Borders | `--border` | `--border` | `--destructive` at 40% |
-| `--bs-{color}-focus-ring` | Focus outlines | `--ring` at 50% | `--ring` at 50% | `--destructive` at 20%, 40% in dark mode |
+| `--bs-{color}-focus-ring` | Focus outlines | `--ring` | `--ring` | `--destructive` |
 
 ### Pairings
 
-The variables are made to be used in pairs, which keeps text readable in light and dark mode. The [style classes](#theme-classes) below apply each pair for you:
+The variables are made to be used in pairs. The [style classes](#theme-classes) below apply each pair for you:
 
 | Text | On | Style class |
 | --- | --- | --- |
@@ -69,6 +69,8 @@ The variables are made to be used in pairs, which keeps text readable in light a
 | `fg` | `bg-subtle` | `.theme-subtle` |
 | `fg-emphasis` | `bg-muted` | `.theme-muted` |
 | `border` | `bg-subtle` or `bg-muted` | `.theme-border` |
+
+The style classes reach WCAG AA's 4.5:1 for small text in light and dark mode. `danger` and `success` need a darker text for that on their own subtle tint, so there `.theme-subtle`, subtle badges and buttons, alerts and chips use `fg-emphasis`. If you write `--bs-danger-bg-subtle` in your own CSS, pair it with `--bs-danger-fg-emphasis`.
 
 `fg` also reads on the page background, which is how links and colored text use it. To try values for every token at once, in both modes, use the [theme generator](/themes/).
 
@@ -94,7 +96,7 @@ export const styles = `<div class="d-grid gap-3" style="width: 22rem">
   </div>
   <div class="theme-danger theme-subtle theme-border rounded-5 p-4 small">
     <p class="fw-medium mb-1">theme-danger theme-subtle</p>
-    <p class="mb-0">Destructive at 10%, destructive text.</p>
+    <p class="mb-0">Destructive at 10%, darker destructive text.</p>
   </div>
   <div class="theme-primary theme-contrast rounded-5 p-4 small">
     <p class="fw-medium mb-1">theme-primary theme-contrast</p>
@@ -104,7 +106,7 @@ export const styles = `<div class="d-grid gap-3" style="width: 22rem">
 
 <Example code={styles} title="Theme style classes" minHeight="16rem" />
 
-shadcn's components only use three variants of color: default (`primary`), `secondary` and `destructive` (`danger`). Their React, Vue and Angular versions set those classes from the `variant` prop, so `<Button variant="destructive">` renders `.btn.btn-solid.theme-danger`.
+shadcn's components only use three variants of color: default (`primary`), `secondary` and `destructive` (`danger`). The React components set those classes from the `variant` prop, so `<Button variant="destructive">` renders `.btn.btn-solid.theme-danger`.
 
 ## Surfaces, text and borders
 

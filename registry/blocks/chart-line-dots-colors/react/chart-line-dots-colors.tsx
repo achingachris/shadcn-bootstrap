@@ -13,21 +13,21 @@ export function ChartLineDotsColors() {
       <CardContent>
         <ChartContainer>
           <div className="chart-plot" role="group" aria-label="Visitors by browser, January to June 2024">
-            <div className="chart-line chart-smooth chart-dots" style={{ "--chart-max": "300", "--sb-chart-padding-x": "1.5rem", "--sb-chart-dot-size": "10px", "--sb-chart-active-dot-size": "10px", marginBlockStart: "1.5rem" } as React.CSSProperties}>
+            <div className="chart-line chart-smooth chart-dots" style={{ "--sb-chart-max": "300", "--sb-chart-padding-x": "1.5rem", "--sb-chart-dot-size": "10px", "--sb-chart-active-dot-size": "10px", marginBlockStart: "1.5rem" } as React.CSSProperties}>
               <div className="chart-grid"></div>
-              <div className="chart-series" style={{ "--chart-color": "var(--chart-2)" } as React.CSSProperties}>
-                <span className="chart-segment" style={{ "--chart-from": "275", "--chart-to": "200", "--chart-next": "187" } as React.CSSProperties}></span>
-                <span className="chart-segment" style={{ "--chart-prev": "275", "--chart-from": "200", "--chart-to": "187", "--chart-next": "173" } as React.CSSProperties}></span>
-                <span className="chart-segment" style={{ "--chart-prev": "200", "--chart-from": "187", "--chart-to": "173", "--chart-next": "90" } as React.CSSProperties}></span>
-                <span className="chart-segment" style={{ "--chart-prev": "187", "--chart-from": "173", "--chart-to": "90" } as React.CSSProperties}></span>
+              <div className="chart-series" style={{ "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}>
+                <span className="chart-segment" style={{ "--sb-chart-from": "275", "--sb-chart-to": "200", "--sb-chart-next": "187" } as React.CSSProperties}></span>
+                <span className="chart-segment" style={{ "--sb-chart-prev": "275", "--sb-chart-from": "200", "--sb-chart-to": "187", "--sb-chart-next": "173" } as React.CSSProperties}></span>
+                <span className="chart-segment" style={{ "--sb-chart-prev": "200", "--sb-chart-from": "187", "--sb-chart-to": "173", "--sb-chart-next": "90" } as React.CSSProperties}></span>
+                <span className="chart-segment" style={{ "--sb-chart-prev": "187", "--sb-chart-from": "173", "--sb-chart-to": "90" } as React.CSSProperties}></span>
               </div>
               <div className="chart-points" role="list">
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-dot" style={{ "--chart-value": "275", "--chart-color": "var(--chart-1)" } as React.CSSProperties}></span>
+                  <span className="chart-dot" style={{ "--sb-chart-value": "275", "--sb-chart-series-color": "var(--chart-1)" } as React.CSSProperties}></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Visitors</span>
                         <span className="chart-tooltip-value">275</span>
                       </div>
@@ -35,11 +35,11 @@ export function ChartLineDotsColors() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-dot" style={{ "--chart-value": "200", "--chart-color": "var(--chart-2)" } as React.CSSProperties}></span>
+                  <span className="chart-dot" style={{ "--sb-chart-value": "200", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Visitors</span>
                         <span className="chart-tooltip-value">200</span>
                       </div>
@@ -47,11 +47,11 @@ export function ChartLineDotsColors() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-dot" style={{ "--chart-value": "187", "--chart-color": "var(--chart-3)" } as React.CSSProperties}></span>
+                  <span className="chart-dot" style={{ "--sb-chart-value": "187", "--sb-chart-series-color": "var(--chart-3)" } as React.CSSProperties}></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-3)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--sb-chart-indicator": "var(--chart-3)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Visitors</span>
                         <span className="chart-tooltip-value">187</span>
                       </div>
@@ -59,11 +59,11 @@ export function ChartLineDotsColors() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-dot" style={{ "--chart-value": "173", "--chart-color": "var(--chart-4)" } as React.CSSProperties}></span>
+                  <span className="chart-dot" style={{ "--sb-chart-value": "173", "--sb-chart-series-color": "var(--chart-4)" } as React.CSSProperties}></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-4)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--sb-chart-indicator": "var(--chart-4)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Visitors</span>
                         <span className="chart-tooltip-value">173</span>
                       </div>
@@ -71,11 +71,11 @@ export function ChartLineDotsColors() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-dot" style={{ "--chart-value": "90", "--chart-color": "var(--chart-5)" } as React.CSSProperties}></span>
+                  <span className="chart-dot" style={{ "--sb-chart-value": "90", "--sb-chart-series-color": "var(--chart-5)" } as React.CSSProperties}></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--chart-indicator": "var(--chart-5)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-line" style={{ "--sb-chart-indicator": "var(--chart-5)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Visitors</span>
                         <span className="chart-tooltip-value">90</span>
                       </div>

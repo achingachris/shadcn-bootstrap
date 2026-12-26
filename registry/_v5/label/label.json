@@ -24,21 +24,6 @@
       "path": "react/label.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Label.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/label.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],

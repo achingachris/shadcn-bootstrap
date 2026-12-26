@@ -46,73 +46,8 @@
       "shared": true
     },
     {
-      "path": "vue/Card.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CardAction.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CardContent.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CardDescription.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CardFooter.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CardGroup.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CardHeader.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CardImage.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CardImageOverlay.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CardSubtitle.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CardText.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CardTitle.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/card.ts",
-      "type": "angular",
+      "path": "django/card.html",
+      "type": "django",
       "shared": true
     }
   ],
@@ -124,5 +59,8 @@
     "--muted-foreground",
     "--border",
     "--radius"
+  ],
+  "notes": [
+    "In React, <code>CardTitle</code> renders a <code>&lt;div&gt;</code>, as in shadcn/ui. Where the title is a heading of the page, use <code>asChild</code>: <code>&lt;CardTitle asChild&gt;&lt;h2&gt;Team&lt;/h2&gt;&lt;/CardTitle&gt;</code>. In plain HTML, put <code>.card-title</code> on the heading."
   ]
 }

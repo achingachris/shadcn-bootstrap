@@ -13,22 +13,22 @@ export function ChartBarStacked() {
       <CardContent>
         <ChartContainer>
           <div className="chart-plot" role="group" aria-label="Desktop and mobile visitors, January to June 2024">
-            <div className="chart-bars chart-bars-stacked chart-cursor" style={{ "--chart-max": "600", "--sb-chart-bar-radius": "4px" } as React.CSSProperties}>
+            <div className="chart-bars chart-bars-stacked chart-cursor" style={{ "--sb-chart-max": "600", "--sb-chart-bar-radius": "4px" } as React.CSSProperties}>
               <div className="chart-grid"></div>
               <div className="chart-points" role="list">
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "186" } as React.CSSProperties}></span>
-                  <span className="chart-bar" style={{ "--chart-value": "80", "--chart-color": "var(--chart-2)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "186" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "80", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}></span>
                   <span className="chart-tick">Jan</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">186</span>
                       </div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Mobile</span>
                         <span className="chart-tooltip-value">80</span>
                       </div>
@@ -36,18 +36,18 @@ export function ChartBarStacked() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "305" } as React.CSSProperties}></span>
-                  <span className="chart-bar" style={{ "--chart-value": "200", "--chart-color": "var(--chart-2)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "305" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "200", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}></span>
                   <span className="chart-tick">Feb</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">305</span>
                       </div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Mobile</span>
                         <span className="chart-tooltip-value">200</span>
                       </div>
@@ -55,18 +55,18 @@ export function ChartBarStacked() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "237" } as React.CSSProperties}></span>
-                  <span className="chart-bar" style={{ "--chart-value": "120", "--chart-color": "var(--chart-2)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "237" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "120", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}></span>
                   <span className="chart-tick">Mar</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">237</span>
                       </div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Mobile</span>
                         <span className="chart-tooltip-value">120</span>
                       </div>
@@ -74,18 +74,18 @@ export function ChartBarStacked() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "73" } as React.CSSProperties}></span>
-                  <span className="chart-bar" style={{ "--chart-value": "190", "--chart-color": "var(--chart-2)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "73" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "190", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}></span>
                   <span className="chart-tick">Apr</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">73</span>
                       </div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Mobile</span>
                         <span className="chart-tooltip-value">190</span>
                       </div>
@@ -93,18 +93,18 @@ export function ChartBarStacked() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "209" } as React.CSSProperties}></span>
-                  <span className="chart-bar" style={{ "--chart-value": "130", "--chart-color": "var(--chart-2)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "209" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "130", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}></span>
                   <span className="chart-tick">May</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">209</span>
                       </div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Mobile</span>
                         <span className="chart-tooltip-value">130</span>
                       </div>
@@ -112,18 +112,18 @@ export function ChartBarStacked() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "214" } as React.CSSProperties}></span>
-                  <span className="chart-bar" style={{ "--chart-value": "140", "--chart-color": "var(--chart-2)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "214" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "140", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}></span>
                   <span className="chart-tick">Jun</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">214</span>
                       </div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Mobile</span>
                         <span className="chart-tooltip-value">140</span>
                       </div>

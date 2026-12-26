@@ -1,26 +1,30 @@
 // What the CLI prints (packages/cli/src), for <Terminal planned>. Keep it in step with the CLI.
 import { blockPackages, installPath, type BlockManifest } from "./blocks";
 import { getManifestV5 } from "./bootstrap5";
-import { catalog, getManifest } from "./catalog";
+import { UPDATE_VERSION, V5_VERSION, bootstrap5 } from "./build-info";
+import { catalog, getManifest, type Manifest } from "./catalog";
+import djangoForms from "../../../registry/_django/django-forms.json";
 
-export type CliFramework = "react" | "vue" | "angular" | "html";
+export type CliFramework = "react" | "html" | "django";
 
 const COMPONENT_DIR: Record<CliFramework, string> = {
   react: "components/ui",
-  vue: "src/components/ui",
-  angular: "src/app/ui",
   html: "",
+  django: "templates/ui",
 };
 const CSS_DIR: Record<CliFramework, string> = {
   react: "styles/components",
-  vue: "src/styles/components",
-  angular: "src/styles/components",
   html: "css/components",
+  django: "static/css/components",
 };
 
 /** The Bootstrap version of the project the command runs in. */
 type Major = 5 | 6;
-const manifestOf = (name: string, major: Major) => (major === 5 ? getManifestV5(name) : getManifest(name));
+const manifestOf = (name: string, major: Major) => {
+  if (major === 5) return getManifestV5(name);
+  // Django only, so it isn't in the catalog.
+  return name === djangoForms.name ? (djangoForms as unknown as Manifest) : getManifest(name);
+};
 const hasCss = (name: string, major: Major) => Boolean(manifestOf(name, major)?.files.some((f) => f.type === "css"));
 
 function resolve(names: string[], major: Major): string[] {
@@ -39,14 +43,13 @@ export function addedFiles(name: string, framework: CliFramework, major: Major =
   const files = manifestOf(name, major)?.files ?? [];
   const sources = files
     .filter((f) => f.type === framework)
-    .map((f) => {
-      const file = f.path.split("/").at(-1)!;
-      return framework === "vue" ? `${COMPONENT_DIR.vue}/${name}/${file}` : `${COMPONENT_DIR[framework]}/${file}`;
-    });
+    .map((f) => f.path.split("/").at(-1)!)
+    // A Python module goes next to manage.py.
+    .map((file) => (file.endsWith(".py") ? file : `${COMPONENT_DIR[framework]}/${file}`));
   return hasCss(name, major) ? [...sources, `${CSS_DIR[framework]}/${name}.css`] : sources;
 }
 
-const LABEL: Record<CliFramework, string> = { react: "Next.js", vue: "Vue (Vite)", angular: "Angular", html: "Plain HTML" };
+const LABEL: Record<CliFramework, string> = { react: "Next.js", html: "Plain HTML", django: "Django" };
 
 /** The lines `add` prints for each component's files: its CSS first, as the manifest lists it. */
 function createdLines(names: string[], framework: CliFramework, major: Major, requested: string[] = []): string[] {
@@ -71,7 +74,20 @@ export function addOutput(names: string[], framework: CliFramework = "react", ma
     `✔ Resolved ${names.join(", ")}${extra.length ? ` (+ ${extra.join(", ")})` : ""}`,
     ...createdLines(resolved, framework, major, names),
     ...importedLine(resolved, framework, major),
+    ...(framework === "django" ? djangoNotes(resolved, major) : []),
   ].join("\n");
+}
+
+/** What `add` says after it copied Django's templates. */
+function djangoNotes(names: string[], major: Major): string[] {
+  const notes = [];
+  if (names.some((n) => addedFiles(n, "django", major).some((f) => f.startsWith("templates/")))) {
+    notes.push(`Django finds these templates when DIRS in settings.py's TEMPLATES has BASE_DIR / "templates".`);
+  }
+  if (names.includes(djangoForms.name)) {
+    notes.push("In a form: from bootstrap_forms import BootstrapFormMixin, then class ContactForm(BootstrapFormMixin, forms.Form).");
+  }
+  return notes.length ? ["", ...notes] : [];
 }
 
 /** What `list` prints, with its real column width; `rows` marks the names shown as installed. */
@@ -82,7 +98,7 @@ export function listOutput(version: string, rows: { components: [string, string?
   return [`Components (shadcn-bootstrap ${version})`, ...rows.components.map(row), "    …", "", "Blocks", ...rows.blocks.map(row), "    …"].join("\n");
 }
 
-/** What `add <block>` prints: its components first, then the block's own files, packages and a note on routing. */
+/** What `add <block>` prints: its components first, then the block's own files, and packages. */
 export function addBlockOutput(block: BlockManifest, framework: CliFramework = "react"): string {
   const own = block.files.filter((f) => f.framework === framework);
   if (framework === "html") {
@@ -97,15 +113,43 @@ export function addBlockOutput(block: BlockManifest, framework: CliFramework = "
   if (packages.length) {
     lines.push("", `$ npm install ${packages.join(" ")}`, `✔ Installed ${packages.join(", ")}`);
   }
-  if (framework === "vue") {
-    lines.push("", "Block pages go in src/pages/ (Nuxt's layout). Add each to your vue-router routes, or let a file-based router such as unplugin-vue-router pick them up.");
-  }
-  const page = own.find((f) => f.type === "page");
-  if (framework === "angular" && page) {
-    // src/app/login/login-page.ts -> { path: "login", component: LoginPage } from "./login/login-page".
-    const [folder, file] = installPath(page).replace(/\.ts$/, "").split("/").slice(-2);
-    const component = file.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase());
-    lines.push("", `Block pages are standalone components. Add each to your routes (app.routes.ts): { path: "${folder === "home" ? "" : folder}", component: ${component} }, imported from "./${folder}/${file}".`);
-  }
   return lines.join("\n");
 }
+
+// --- Update your copies -------------------------------------------------------
+
+const updateRegistry = `https://cdn.jsdelivr.net/npm/shadcn-bootstrap@${UPDATE_VERSION}/dist/registry`;
+const diffHint = `Run "npx shadcn-bootstrap diff <name>" for the changes.`;
+
+/** Moves a project to UPDATE_VERSION. Any command prints it in a project on an older release. */
+export const updateCommand = `npx shadcn-bootstrap@${UPDATE_VERSION} init --registry ${updateRegistry}`;
+
+/** What the commands of an update print, in a plain HTML project with button and an edited card. */
+export const updateOutput = (major: Major = 6) => ({
+  check: [
+    `! This project reads shadcn-bootstrap ${V5_VERSION}, the release in its settings. This is ${UPDATE_VERSION}. To move it here:`,
+    `    ${updateCommand}`,
+    "card",
+    "  css/components/card.css (your edits)",
+    "",
+    diffHint,
+  ].join("\n"),
+  move: [
+    "✔ Framework: Plain HTML",
+    ...(major === 5 ? [`✔ Bootstrap: ${bootstrap5.version}`] : []),
+    "✔ Updated css/tokens.css",
+    "✔ Updated css/bridge.css",
+    "✔ Updated components.json",
+    "",
+    "Next: npx shadcn-bootstrap diff lists the components that changed, and add <name> updates one.",
+  ].join("\n"),
+  changed: [
+    "button",
+    "  css/components/button.css (changed in the registry)",
+    "card",
+    "  css/components/card.css (your edits, and changed in the registry)",
+    "",
+    diffHint,
+  ].join("\n"),
+  add: ["✔ Resolved button", "✔ Updated css/components/button.css"].join("\n"),
+});

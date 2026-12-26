@@ -10,6 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Col, Row } from "@/components/ui/grid";
 import { Input } from "@/components/ui/input";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -50,6 +51,7 @@ export default function Page() {
 
   return (
     <main className="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style={{ maxWidth: "72rem" }}>
+      <h1 className="visually-hidden">Task detail</h1>
       <div className="d-flex align-items-center gap-2">
         <Button type="button" variant="ghost" size="icon" aria-label="Back to tasks">
           <ArrowLeft size={16} aria-hidden="true" />
@@ -139,30 +141,28 @@ export default function Page() {
             <h2 className="h6 mb-0">Properties</h2>
             <Field>
               <FieldLabel htmlFor="task-status">Status</FieldLabel>
-              <select
+              <NativeSelect
                 id="task-status"
-                className="form-control"
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
               >
-                <option>Backlog</option>
-                <option>In progress</option>
-                <option>Review</option>
-                <option>Done</option>
-              </select>
+                <NativeSelectOption>Backlog</NativeSelectOption>
+                <NativeSelectOption>In progress</NativeSelectOption>
+                <NativeSelectOption>Review</NativeSelectOption>
+                <NativeSelectOption>Done</NativeSelectOption>
+              </NativeSelect>
             </Field>
             <Field>
               <FieldLabel htmlFor="task-priority">Priority</FieldLabel>
-              <select
+              <NativeSelect
                 id="task-priority"
-                className="form-control"
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
               >
-                <option>High</option>
-                <option>Medium</option>
-                <option>Low</option>
-              </select>
+                <NativeSelectOption>High</NativeSelectOption>
+                <NativeSelectOption>Medium</NativeSelectOption>
+                <NativeSelectOption>Low</NativeSelectOption>
+              </NativeSelect>
             </Field>
             <Field>
               <FieldLabel htmlFor="task-assignee">Assignee</FieldLabel>

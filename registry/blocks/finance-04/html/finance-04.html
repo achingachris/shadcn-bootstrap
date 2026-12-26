@@ -18,7 +18,7 @@
     </header>
 
     <div class="tabs">
-      <div class="nav tabs-list tabs-list-line w-100" role="tablist">
+      <div class="nav tabs-list tabs-list-line w-100" role="tablist" aria-label="Transfer">
         <button type="button" class="nav-link active flex-grow-1" data-value="send" id="transfer-send-tab" data-bs-toggle="tab" data-bs-target="#transfer-send" role="tab" aria-controls="transfer-send" aria-selected="true">Send</button>
         <button type="button" class="nav-link flex-grow-1" data-value="receive" id="transfer-receive-tab" data-bs-toggle="tab" data-bs-target="#transfer-receive" role="tab" aria-controls="transfer-receive" aria-selected="false" tabindex="-1">Receive</button>
       </div>
@@ -31,8 +31,8 @@
     </div>
 
     <div class="text-center py-2">
-      <p class="fg-3 small mb-1" id="amount-label">Amount (USD)</p>
-      <p class="mb-0 fw-semibold" aria-labelledby="amount-label" style="font-size: clamp(2.5rem, 8vw, 3.25rem); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; line-height: 1">$0.00</p>
+      <p class="fg-3 small mb-1">Amount (USD)</p>
+      <p class="mb-0 fw-semibold" style="font-size: clamp(2.5rem, 8vw, 3.25rem); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; line-height: 1">$0.00</p>
     </div>
 
     <div class="d-flex flex-column gap-2" role="listbox" aria-label="Recipient">

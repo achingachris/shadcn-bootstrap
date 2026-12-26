@@ -23,16 +23,6 @@
       "framework": "react"
     },
     {
-      "path": "vue/ChartAreaLegend.vue",
-      "type": "component",
-      "framework": "vue"
-    },
-    {
-      "path": "angular/chart-area-legend.ts",
-      "type": "component",
-      "framework": "angular"
-    },
-    {
       "path": "html/chart-area-legend.html",
       "type": "page",
       "framework": "html",

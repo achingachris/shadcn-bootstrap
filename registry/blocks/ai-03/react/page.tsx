@@ -18,6 +18,7 @@ import { MessageScroller, MessageScrollerContent } from "@/components/ui/message
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 
 import styles from "./page.module.css";
 
@@ -144,17 +145,18 @@ export default function Page() {
                     {group}
                   </p>
                   {items.map((item) => (
-                    <button
+                    <Button
                       key={item.id}
                       type="button"
-                      className={`btn btn-text text-start w-100 px-2 py-2 ${activeId === item.id ? styles.active : ""}`}
+                      variant="ghost"
+                      className={cn("text-start w-100 px-2 py-2", activeId === item.id && styles.active)}
                       style={{ borderRadius: "var(--radius)" }}
                       onClick={() => setActiveId(item.id)}
                       aria-current={activeId === item.id ? "true" : undefined}
                     >
                       <span className="d-block fw-medium text-truncate">{item.title}</span>
                       <span className="d-block small fg-3 text-truncate">{item.preview}</span>
-                    </button>
+                    </Button>
                   ))}
                 </div>
               );
@@ -168,7 +170,7 @@ export default function Page() {
         </ScrollArea>
       </aside>
 
-      <section className="d-flex flex-column min-vh-100" style={{ minHeight: 0 }}>
+      <main className="d-flex flex-column min-vh-100" style={{ minHeight: 0 }}>
         <header className="px-4 py-3 border-bottom d-flex align-items-center justify-content-between gap-3">
           <div>
             <h2 className="h5 mb-0" style={{ letterSpacing: "-0.03em" }}>
@@ -226,7 +228,7 @@ export default function Page() {
             placeholder="Continue this thread..."
           />
         </div>
-      </section>
+      </main>
     </div>
   );
 }

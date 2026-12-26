@@ -13,67 +13,67 @@ export function ChartPieLabel() {
       <CardContent>
         <ChartContainer>
           <div className="chart-plot" role="group" aria-label="Visitors by browser">
-            <div className="chart-pie chart-label-lines" style={{ "--chart-max": "925" } as React.CSSProperties}>
+            <div className="chart-pie chart-label-lines" style={{ "--sb-chart-max": "925" } as React.CSSProperties}>
               <div className="chart-points" role="list">
-                <div className="chart-point" role="listitem" style={{ "--chart-to": "275", "--chart-color": "var(--chart-1)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Chrome: 275"></span>
+                <div className="chart-point" role="listitem" style={{ "--sb-chart-to": "275", "--sb-chart-series-color": "var(--chart-1)" } as React.CSSProperties}>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Chrome: 275"></span>
                   <span className="chart-label">275</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Chrome</span>
                         <span className="chart-tooltip-value">275</span>
                       </div>
                     </ChartTooltipContent>
                   </ChartTooltip>
                 </div>
-                <div className="chart-point" role="listitem" style={{ "--chart-from": "275", "--chart-to": "475", "--chart-color": "var(--chart-2)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Safari: 200"></span>
+                <div className="chart-point" role="listitem" style={{ "--sb-chart-from": "275", "--sb-chart-to": "475", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Safari: 200"></span>
                   <span className="chart-label">200</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Safari</span>
                         <span className="chart-tooltip-value">200</span>
                       </div>
                     </ChartTooltipContent>
                   </ChartTooltip>
                 </div>
-                <div className="chart-point" role="listitem" style={{ "--chart-from": "475", "--chart-to": "662", "--chart-color": "var(--chart-3)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Firefox: 187"></span>
+                <div className="chart-point" role="listitem" style={{ "--sb-chart-from": "475", "--sb-chart-to": "662", "--sb-chart-series-color": "var(--chart-3)" } as React.CSSProperties}>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Firefox: 187"></span>
                   <span className="chart-label">187</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-3)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-3)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Firefox</span>
                         <span className="chart-tooltip-value">187</span>
                       </div>
                     </ChartTooltipContent>
                   </ChartTooltip>
                 </div>
-                <div className="chart-point" role="listitem" style={{ "--chart-from": "662", "--chart-to": "835", "--chart-color": "var(--chart-4)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Edge: 173"></span>
+                <div className="chart-point" role="listitem" style={{ "--sb-chart-from": "662", "--sb-chart-to": "835", "--sb-chart-series-color": "var(--chart-4)" } as React.CSSProperties}>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Edge: 173"></span>
                   <span className="chart-label">173</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-4)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-4)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Edge</span>
                         <span className="chart-tooltip-value">173</span>
                       </div>
                     </ChartTooltipContent>
                   </ChartTooltip>
                 </div>
-                <div className="chart-point" role="listitem" style={{ "--chart-from": "835", "--chart-to": "925", "--chart-color": "var(--chart-5)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Other: 90"></span>
+                <div className="chart-point" role="listitem" style={{ "--sb-chart-from": "835", "--sb-chart-to": "925", "--sb-chart-series-color": "var(--chart-5)" } as React.CSSProperties}>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Other: 90"></span>
                   <span className="chart-label">90</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-5)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-5)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Other</span>
                         <span className="chart-tooltip-value">90</span>
                       </div>

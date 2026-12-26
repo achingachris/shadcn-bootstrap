@@ -7,7 +7,6 @@
   "categories": ["productivity"],
   "registryDependencies": ["badge", "button", "table"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "620px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/productivity/deployments/page.tsx"
-    },
-    {
-      "path": "vue/pages/productivity/deployments/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/productivity/deployments/index.vue"
-    },
-    {
-      "path": "angular/app/productivity/deployments/deployments-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/productivity/deployments/deployments-page.ts"
     },
     {
       "path": "html/productivity-15.html",

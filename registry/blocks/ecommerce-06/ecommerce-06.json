@@ -10,7 +10,6 @@
   "registryDependencies": [
     "button",
     "dialog",
-    "field",
     "grid",
     "image",
     "label",
@@ -20,14 +19,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "980px"
   },
@@ -37,18 +28,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/product/[slug]/page.tsx"
-    },
-    {
-      "path": "vue/pages/product/[slug]/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/product/[slug]/index.vue"
-    },
-    {
-      "path": "angular/app/product/product-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/product/product-page.ts"
     },
     {
       "path": "html/ecommerce-06.html",

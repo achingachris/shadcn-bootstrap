@@ -10,19 +10,12 @@
   "registryDependencies": [
     "badge",
     "button",
+    "label",
     "textarea"
   ],
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "560px"
   },
@@ -38,18 +31,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/ai/inline-suggest/page.module.css"
-    },
-    {
-      "path": "vue/pages/ai/inline-suggest/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/ai/inline-suggest/index.vue"
-    },
-    {
-      "path": "angular/app/ai/inline-suggest/inline-suggest-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/ai/inline-suggest/inline-suggest-page.ts"
     },
     {
       "path": "html/ai-08.html",

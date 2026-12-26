@@ -10,72 +10,76 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .frame {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      aspect-ratio: 16 / 10;
-      background: var(--background);
-      user-select: none;
-      --reveal: 50%;
-    }
-    .layer { position: absolute; inset: 0; }
-    .layer img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .after { clip-path: inset(0 0 0 var(--reveal, 50%)); }
-    .handle {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: var(--reveal, 50%);
-      width: 2px;
-      background: var(--foreground);
-      transform: translateX(-50%);
-      pointer-events: none;
-    }
-    .handle::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 2.5rem;
-      height: 2.5rem;
-      border: 2px solid var(--foreground);
-      border-radius: 999px;
-      background: var(--background);
-      transform: translate(-50%, -50%);
-    }
-    .label {
-      position: absolute;
-      top: 0.75rem;
-      z-index: 1;
-      padding: 0.25rem 0.5rem;
-      border: 1px solid var(--border);
-      background: var(--background);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .label-before { left: 0.75rem; }
-    .label-after { right: 0.75rem; }
-    .range {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      opacity: 0;
-      cursor: ew-resize;
+    @layer custom {
+      .frame {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        aspect-ratio: 16 / 10;
+        background: var(--background);
+        user-select: none;
+        --reveal: 50%;
+      }
+      .layer { position: absolute; inset: 0; }
+      .layer img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .after { clip-path: inset(0 0 0 var(--reveal, 50%)); }
+      .handle {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--reveal, 50%);
+        width: 2px;
+        background: var(--foreground);
+        transform: translateX(-50%);
+        pointer-events: none;
+      }
+      .handle::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 2.5rem;
+        height: 2.5rem;
+        border: 2px solid var(--foreground);
+        border-radius: 999px;
+        background: var(--background);
+        transform: translate(-50%, -50%);
+      }
+      .label {
+        position: absolute;
+        top: 0.75rem;
+        z-index: 1;
+        padding: 0.25rem 0.5rem;
+        border: 1px solid var(--border);
+        background: var(--background);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .label-before { left: 0.75rem; }
+      .label-after { right: 0.75rem; }
+      .range {
+        /* The images don\'t mirror in right-to-left text, so the slider over them doesn\'t either. */
+        direction: ltr;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: ew-resize;
+      }
     }
   </style>
 </head>
 <body>
-  <section class="px-7 py-11">
+  <main class="px-7 py-11">
     <div class="mx-auto d-flex flex-column gap-4" style="max-width: 48rem">
       <header>
         <h1 class="h2 mb-2" style="letter-spacing: -0.03em">Before and after</h1>
@@ -94,6 +98,6 @@
         <input class="range" type="range" min="0" max="100" value="50" aria-label="Compare before and after" aria-valuetext="50% after revealed" oninput="this.parentElement.style.setProperty('--reveal', this.value + '%'); this.setAttribute('aria-valuetext', this.value + '% after revealed')">
       </div>
     </div>
-  </section>
+  </main>
 </body>
 </html>

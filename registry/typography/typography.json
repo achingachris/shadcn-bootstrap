@@ -26,34 +26,6 @@
     {
       "path": "react/typography.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Typography.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TypographyLarge.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TypographyLead.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TypographyMuted.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TypographySmall.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/typography.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

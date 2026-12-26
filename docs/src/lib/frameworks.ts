@@ -1,11 +1,7 @@
-// Turns the registry's HTML examples into component usage for each framework:
-//   React / Next.js  <Button variant="outline" size="sm">   (components/ui/*.tsx)
-//   Vue              <Button variant="outline" size="sm">   (components/ui/*/*.vue)
-//   Angular          <button sbButton variant="outline">    (ui/*.ts)
+// Turns the registry's HTML examples into component usage for React and Next.js:
+//   <Button variant="outline" size="sm">   (components/ui/*.tsx)
 // Plain HTML projects keep the HTML as written. One HTML source per example means the
-// four versions can't drift apart.
-
-export type Framework = "react" | "vue" | "angular";
+// two versions can't drift apart.
 
 type Attr = [name: string, value: string | null];
 type Node =
@@ -53,67 +49,62 @@ function parse(html: string): Node[] {
 
 interface ComponentInfo {
   module: string;
-  /** Angular: attribute directive on the native element, a custom element, or the plain element. */
-  angular: { directive: string } | { element: string } | { plain: true };
-  angularImport: string;
-  /** Angular module, when it differs (Combobox reuses Select's Angular parts). */
-  ngModule?: string;
 }
 
 const COMPONENTS: Record<string, ComponentInfo> = {
-  Button: { module: "button", angular: { directive: "sbButton" }, angularImport: "SbButton" },
-  Badge: { module: "badge", angular: { directive: "sbBadge" }, angularImport: "SbBadge" },
-  Card: { module: "card", angular: { element: "sb-card" }, angularImport: "SbCard" },
-  CardHeader: { module: "card", angular: { element: "sb-card-header" }, angularImport: "SbCardHeader" },
-  CardTitle: { module: "card", angular: { element: "sb-card-title" }, angularImport: "SbCardTitle" },
-  CardDescription: { module: "card", angular: { element: "sb-card-description" }, angularImport: "SbCardDescription" },
-  CardAction: { module: "card", angular: { element: "sb-card-action" }, angularImport: "SbCardAction" },
-  CardContent: { module: "card", angular: { element: "sb-card-content" }, angularImport: "SbCardContent" },
-  CardFooter: { module: "card", angular: { element: "sb-card-footer" }, angularImport: "SbCardFooter" },
-  Container: { module: "grid", angular: { directive: "sbContainer" }, angularImport: "SbContainer" },
-  Row: { module: "grid", angular: { directive: "sbRow" }, angularImport: "SbRow" },
-  Col: { module: "grid", angular: { directive: "sbCol" }, angularImport: "SbCol" },
-  CardSubtitle: { module: "card", angular: { element: "sb-card-subtitle" }, angularImport: "SbCardSubtitle" },
-  CardText: { module: "card", angular: { directive: "sbCardText" }, angularImport: "SbCardText" },
-  CardImage: { module: "card", angular: { directive: "sbCardImage" }, angularImport: "SbCardImage" },
-  CardImageOverlay: { module: "card", angular: { element: "sb-card-image-overlay" }, angularImport: "SbCardImageOverlay" },
-  CardGroup: { module: "card", angular: { element: "sb-card-group" }, angularImport: "SbCardGroup" },
-  Alert: { module: "alert", angular: { element: "sb-alert" }, angularImport: "SbAlert" },
-  AlertTitle: { module: "alert", angular: { element: "sb-alert-title" }, angularImport: "SbAlertTitle" },
-  AlertDescription: { module: "alert", angular: { element: "sb-alert-description" }, angularImport: "SbAlertDescription" },
-  Input: { module: "input", angular: { directive: "sbInput" }, angularImport: "SbInput" },
-  Label: { module: "label", angular: { directive: "sbLabel" }, angularImport: "SbLabel" },
-  Checkbox: { module: "checkbox", angular: { directive: "sbCheckbox" }, angularImport: "SbCheckbox" },
-  Switch: { module: "switch", angular: { element: "sb-switch" }, angularImport: "SbSwitch" },
-  Textarea: { module: "textarea", angular: { directive: "sbTextarea" }, angularImport: "SbTextarea" },
-  NativeSelect: { module: "native-select", angular: { directive: "sbNativeSelect" }, angularImport: "SbNativeSelect" },
-  NativeSelectOption: { module: "native-select", angular: { directive: "sbNativeSelectOption" }, angularImport: "SbNativeSelectOption" },
-  NativeSelectOptGroup: { module: "native-select", angular: { directive: "sbNativeSelectOptGroup" }, angularImport: "SbNativeSelectOptGroup" },
-  RadioGroup: { module: "radio-group", angular: { directive: "sbRadioGroup" }, angularImport: "SbRadioGroup" },
-  RadioGroupItem: { module: "radio-group", angular: { directive: "sbRadioGroupItem" }, angularImport: "SbRadioGroupItem" },
-  Slider: { module: "slider", angular: { element: "sb-slider" }, angularImport: "SbSlider" },
-  FieldSet: { module: "field", angular: { directive: "sbFieldSet" }, angularImport: "SbFieldSet" },
-  FieldLegend: { module: "field", angular: { directive: "sbFieldLegend" }, angularImport: "SbFieldLegend" },
-  FieldGroup: { module: "field", angular: { element: "sb-field-group" }, angularImport: "SbFieldGroup" },
-  Field: { module: "field", angular: { element: "sb-field" }, angularImport: "SbField" },
-  FieldContent: { module: "field", angular: { element: "sb-field-content" }, angularImport: "SbFieldContent" },
-  FieldLabel: { module: "field", angular: { directive: "sbFieldLabel" }, angularImport: "SbFieldLabel" },
-  FieldTitle: { module: "field", angular: { element: "sb-field-title" }, angularImport: "SbFieldTitle" },
-  FieldDescription: { module: "field", angular: { element: "sb-field-description" }, angularImport: "SbFieldDescription" },
-  FieldSeparator: { module: "field", angular: { element: "sb-field-separator" }, angularImport: "SbFieldSeparator" },
-  FieldError: { module: "field", angular: { element: "sb-field-error" }, angularImport: "SbFieldError" },
-  InputGroup: { module: "input-group", angular: { element: "sb-input-group" }, angularImport: "SbInputGroup" },
-  InputGroupAddon: { module: "input-group", angular: { element: "sb-input-group-addon" }, angularImport: "SbInputGroupAddon" },
-  InputGroupButton: { module: "input-group", angular: { directive: "sbInputGroupButton" }, angularImport: "SbInputGroupButton" },
-  InputGroupText: { module: "input-group", angular: { directive: "sbInputGroupText" }, angularImport: "SbInputGroupText" },
-  InputGroupInput: { module: "input-group", angular: { directive: "sbInputGroupInput" }, angularImport: "SbInputGroupInput" },
-  InputGroupTextarea: { module: "input-group", angular: { directive: "sbInputGroupTextarea" }, angularImport: "SbInputGroupTextarea" },
-  Toggle: { module: "toggle", angular: { directive: "sbToggle" }, angularImport: "SbToggle" },
-  ToggleGroup: { module: "toggle-group", angular: { element: "sb-toggle-group" }, angularImport: "SbToggleGroup" },
-  ToggleGroupItem: { module: "toggle-group", angular: { directive: "sbToggleGroupItem" }, angularImport: "SbToggleGroupItem" },
-  ButtonGroup: { module: "button-group", angular: { element: "sb-button-group" }, angularImport: "SbButtonGroup" },
-  ButtonGroupSeparator: { module: "button-group", angular: { element: "sb-button-group-separator" }, angularImport: "SbButtonGroupSeparator" },
-  ButtonGroupText: { module: "button-group", angular: { element: "sb-button-group-text" }, angularImport: "SbButtonGroupText" },
+  Button: { module: "button" },
+  Badge: { module: "badge" },
+  Card: { module: "card" },
+  CardHeader: { module: "card" },
+  CardTitle: { module: "card" },
+  CardDescription: { module: "card" },
+  CardAction: { module: "card" },
+  CardContent: { module: "card" },
+  CardFooter: { module: "card" },
+  Container: { module: "grid" },
+  Row: { module: "grid" },
+  Col: { module: "grid" },
+  CardSubtitle: { module: "card" },
+  CardText: { module: "card" },
+  CardImage: { module: "card" },
+  CardImageOverlay: { module: "card" },
+  CardGroup: { module: "card" },
+  Alert: { module: "alert" },
+  AlertTitle: { module: "alert" },
+  AlertDescription: { module: "alert" },
+  Input: { module: "input" },
+  Label: { module: "label" },
+  Checkbox: { module: "checkbox" },
+  Switch: { module: "switch" },
+  Textarea: { module: "textarea" },
+  NativeSelect: { module: "native-select" },
+  NativeSelectOption: { module: "native-select" },
+  NativeSelectOptGroup: { module: "native-select" },
+  RadioGroup: { module: "radio-group" },
+  RadioGroupItem: { module: "radio-group" },
+  Slider: { module: "slider" },
+  FieldSet: { module: "field" },
+  FieldLegend: { module: "field" },
+  FieldGroup: { module: "field" },
+  Field: { module: "field" },
+  FieldContent: { module: "field" },
+  FieldLabel: { module: "field" },
+  FieldTitle: { module: "field" },
+  FieldDescription: { module: "field" },
+  FieldSeparator: { module: "field" },
+  FieldError: { module: "field" },
+  InputGroup: { module: "input-group" },
+  InputGroupAddon: { module: "input-group" },
+  InputGroupButton: { module: "input-group" },
+  InputGroupText: { module: "input-group" },
+  InputGroupInput: { module: "input-group" },
+  InputGroupTextarea: { module: "input-group" },
+  Toggle: { module: "toggle" },
+  ToggleGroup: { module: "toggle-group" },
+  ToggleGroupItem: { module: "toggle-group" },
+  ButtonGroup: { module: "button-group" },
+  ButtonGroupSeparator: { module: "button-group" },
+  ButtonGroupText: { module: "button-group" },
 };
 
 // Declarative rules for parts that map one class to one component (most of them).
@@ -132,7 +123,6 @@ interface Rule {
   within?: string;
   /** Some ancestor must have this class. */
   inside?: string;
-  angular: ComponentInfo["angular"];
   /** Extra classes the component adds itself. */
   consume?: string[];
   /** class -> [prop, value], e.g. "avatar-lg": ["size", "lg"]. */
@@ -145,364 +135,334 @@ interface Rule {
   attrBools?: Record<string, string>;
   /** Attributes the component renders itself. */
   drop?: string[];
-  /** Dropped attributes that Angular's directive doesn't render, so its usage keeps them (type="button"). */
-  ngKeep?: string[];
   /** The component renders the children itself (icons, hidden labels). */
   noChildren?: boolean;
-  /** Tags the component doesn't render natively: React wraps with asChild, Vue uses `as`. */
+  /** Tags the component doesn't render natively: the usage wraps them with asChild. */
   asChildTags?: string[];
-  /** Angular directive used on those tags (when the component is an element, e.g. `a[sbItem]`). */
-  ngDirective?: string;
 }
-
-const el_ = (element: string) => ({ element });
-const dir_ = (directive: string) => ({ directive });
 
 const RULES: Rule[] = [
   // Breadcrumb (the class-less <nav> is matched in map())
-  { comp: "BreadcrumbList", module: "breadcrumb", cls: "breadcrumb", tag: "ol", angular: dir_("sbBreadcrumbList") },
-  { comp: "BreadcrumbItem", module: "breadcrumb", cls: "breadcrumb-item", tag: "li", angular: dir_("sbBreadcrumbItem") },
-  { comp: "BreadcrumbPage", module: "breadcrumb", cls: "breadcrumb-link", all: ["active"], angular: dir_("sbBreadcrumbPage"), drop: ["role", "aria-disabled", "aria-current"] },
-  { comp: "BreadcrumbLink", module: "breadcrumb", cls: "breadcrumb-link", angular: dir_("sbBreadcrumbLink"), asChildTags: ["button", "span"] },
-  { comp: "BreadcrumbSeparator", module: "breadcrumb", cls: "breadcrumb-divider", angular: dir_("sbBreadcrumbSeparator"), drop: ["role", "aria-hidden"] },
-  { comp: "BreadcrumbEllipsis", module: "breadcrumb", cls: "breadcrumb-ellipsis", angular: dir_("sbBreadcrumbEllipsis"), drop: ["role", "aria-hidden"], noChildren: true },
+  { comp: "BreadcrumbList", module: "breadcrumb", cls: "breadcrumb", tag: "ol" },
+  { comp: "BreadcrumbItem", module: "breadcrumb", cls: "breadcrumb-item", tag: "li" },
+  { comp: "BreadcrumbPage", module: "breadcrumb", cls: "breadcrumb-link", all: ["active"], drop: ["role", "aria-disabled", "aria-current"] },
+  { comp: "BreadcrumbLink", module: "breadcrumb", cls: "breadcrumb-link", asChildTags: ["button", "span"] },
+  { comp: "BreadcrumbSeparator", module: "breadcrumb", cls: "breadcrumb-divider", drop: ["role", "aria-hidden"] },
+  { comp: "BreadcrumbEllipsis", module: "breadcrumb", cls: "breadcrumb-ellipsis", drop: ["role", "aria-hidden"], noChildren: true },
   // Pagination (page links are matched in map(): they derive props from button classes)
-  { comp: "Pagination", module: "pagination", cls: "pagination-nav", tag: "nav", angular: dir_("sbPagination"), drop: ["role", "aria-label"] },
-  { comp: "PaginationContent", module: "pagination", cls: "pagination", tag: "ul", angular: dir_("sbPaginationContent") },
-  { comp: "PaginationItem", module: "pagination", cls: "page-item", tag: "li", angular: dir_("sbPaginationItem") },
-  { comp: "PaginationPrevious", module: "pagination", cls: "pagination-previous", angular: dir_("sbPaginationPrevious"), consume: ["btn", "btn-text"], drop: ["aria-label"], noChildren: true },
-  { comp: "PaginationNext", module: "pagination", cls: "pagination-next", angular: dir_("sbPaginationNext"), consume: ["btn", "btn-text"], drop: ["aria-label"], noChildren: true },
-  { comp: "PaginationEllipsis", module: "pagination", cls: "pagination-ellipsis", angular: dir_("sbPaginationEllipsis"), drop: ["aria-hidden"], noChildren: true },
+  { comp: "Pagination", module: "pagination", cls: "pagination-nav", tag: "nav", drop: ["role", "aria-label"] },
+  { comp: "PaginationContent", module: "pagination", cls: "pagination", tag: "ul" },
+  { comp: "PaginationItem", module: "pagination", cls: "page-item", tag: "li" },
+  { comp: "PaginationPrevious", module: "pagination", cls: "pagination-previous", consume: ["btn", "btn-text"], drop: ["aria-label"], noChildren: true },
+  { comp: "PaginationNext", module: "pagination", cls: "pagination-next", consume: ["btn", "btn-text"], drop: ["aria-label"], noChildren: true },
+  { comp: "PaginationEllipsis", module: "pagination", cls: "pagination-ellipsis", drop: ["aria-hidden"], noChildren: true },
   // Table (the .table-container wrapper is matched in map(); sections carry no classes)
-  { comp: "TableHeader", module: "table", tag: "thead", inside: "table", angular: dir_("sbTableHeader") },
-  { comp: "TableBody", module: "table", tag: "tbody", inside: "table", angular: dir_("sbTableBody") },
-  { comp: "TableFooter", module: "table", tag: "tfoot", inside: "table", angular: dir_("sbTableFooter") },
-  { comp: "TableRow", module: "table", tag: "tr", inside: "table", angular: dir_("sbTableRow") },
-  { comp: "TableHead", module: "table", tag: "th", inside: "table", angular: dir_("sbTableHead") },
+  { comp: "TableHeader", module: "table", tag: "thead", inside: "table" },
+  { comp: "TableBody", module: "table", tag: "tbody", inside: "table" },
+  { comp: "TableFooter", module: "table", tag: "tfoot", inside: "table" },
+  { comp: "TableRow", module: "table", tag: "tr", inside: "table" },
+  { comp: "TableHead", module: "table", tag: "th", inside: "table" },
   // DataTableEmpty before TableCell: both match <td> inside a table.
-  { comp: "DataTableEmpty", module: "data-table", cls: "data-table-empty", tag: "td", angular: dir_("sbDataTableEmpty") },
-  { comp: "TableCell", module: "table", tag: "td", inside: "table", angular: dir_("sbTableCell") },
-  { comp: "TableCaption", module: "table", tag: "caption", inside: "table", angular: dir_("sbTableCaption") },
+  { comp: "DataTableEmpty", module: "data-table", cls: "data-table-empty", tag: "td" },
+  { comp: "TableCell", module: "table", tag: "td", inside: "table" },
+  { comp: "TableCaption", module: "table", tag: "caption", inside: "table" },
   // Dialog, Alert Dialog, Sheet, Drawer parts (Alert Dialog / Sheet first: they reuse dialog / drawer classes)
-  { comp: "AlertDialogHeader", module: "alert-dialog", cls: "dialog-header", inside: "alert-dialog", angular: el_("sb-alert-dialog-header") },
-  { comp: "AlertDialogFooter", module: "alert-dialog", cls: "dialog-footer", inside: "alert-dialog", angular: el_("sb-alert-dialog-footer") },
-  { comp: "AlertDialogTitle", module: "alert-dialog", cls: "dialog-title", inside: "alert-dialog", angular: dir_("sbAlertDialogTitle"), drop: ["id"] },
-  { comp: "AlertDialogDescription", module: "alert-dialog", cls: "dialog-description", inside: "alert-dialog", angular: dir_("sbAlertDialogDescription"), drop: ["id"] },
-  { comp: "DialogHeader", module: "dialog", cls: "dialog-header", inside: "dialog", angular: el_("sb-dialog-header") },
-  { comp: "DialogFooter", module: "dialog", cls: "dialog-footer", inside: "dialog", angular: el_("sb-dialog-footer") },
-  { comp: "DialogTitle", module: "dialog", cls: "dialog-title", inside: "dialog", angular: dir_("sbDialogTitle"), drop: ["id"] },
-  { comp: "DialogDescription", module: "dialog", cls: "dialog-description", inside: "dialog", angular: dir_("sbDialogDescription"), drop: ["id"] },
-  { comp: "SheetHeader", module: "sheet", cls: "drawer-header", inside: "sheet", angular: el_("sb-sheet-header") },
-  { comp: "SheetFooter", module: "sheet", cls: "drawer-footer", inside: "sheet", angular: el_("sb-sheet-footer") },
-  { comp: "SheetTitle", module: "sheet", cls: "drawer-title", inside: "sheet", angular: dir_("sbSheetTitle"), drop: ["id"] },
-  { comp: "SheetDescription", module: "sheet", cls: "drawer-description", inside: "sheet", angular: dir_("sbSheetDescription"), drop: ["id"] },
-  { comp: "DrawerHeader", module: "drawer", cls: "drawer-header", inside: "drawer", angular: el_("sb-drawer-header") },
-  { comp: "DrawerFooter", module: "drawer", cls: "drawer-footer", inside: "drawer", angular: el_("sb-drawer-footer") },
-  { comp: "DrawerTitle", module: "drawer", cls: "drawer-title", inside: "drawer", angular: dir_("sbDrawerTitle"), drop: ["id"] },
-  { comp: "DrawerDescription", module: "drawer", cls: "drawer-description", inside: "drawer", angular: dir_("sbDrawerDescription"), drop: ["id"] },
-  { comp: "AlertDialogMedia", module: "alert-dialog", cls: "alert-dialog-media", inside: "alert-dialog", angular: el_("sb-alert-dialog-media") },
+  { comp: "AlertDialogHeader", module: "alert-dialog", cls: "dialog-header", inside: "alert-dialog" },
+  { comp: "AlertDialogFooter", module: "alert-dialog", cls: "dialog-footer", inside: "alert-dialog" },
+  { comp: "AlertDialogTitle", module: "alert-dialog", cls: "dialog-title", inside: "alert-dialog", drop: ["id"] },
+  { comp: "AlertDialogDescription", module: "alert-dialog", cls: "dialog-description", inside: "alert-dialog", drop: ["id"] },
+  { comp: "DialogHeader", module: "dialog", cls: "dialog-header", inside: "dialog" },
+  { comp: "DialogFooter", module: "dialog", cls: "dialog-footer", inside: "dialog" },
+  { comp: "DialogTitle", module: "dialog", cls: "dialog-title", inside: "dialog", drop: ["id"] },
+  { comp: "DialogDescription", module: "dialog", cls: "dialog-description", inside: "dialog", drop: ["id"] },
+  { comp: "SheetHeader", module: "sheet", cls: "drawer-header", inside: "sheet" },
+  { comp: "SheetFooter", module: "sheet", cls: "drawer-footer", inside: "sheet" },
+  { comp: "SheetTitle", module: "sheet", cls: "drawer-title", inside: "sheet", drop: ["id"] },
+  { comp: "SheetDescription", module: "sheet", cls: "drawer-description", inside: "sheet", drop: ["id"] },
+  { comp: "DrawerHeader", module: "drawer", cls: "drawer-header", inside: "drawer" },
+  { comp: "DrawerFooter", module: "drawer", cls: "drawer-footer", inside: "drawer" },
+  { comp: "DrawerTitle", module: "drawer", cls: "drawer-title", inside: "drawer", drop: ["id"] },
+  { comp: "DrawerDescription", module: "drawer", cls: "drawer-description", inside: "drawer", drop: ["id"] },
+  { comp: "AlertDialogMedia", module: "alert-dialog", cls: "alert-dialog-media", inside: "alert-dialog" },
   // Avatar
-  { comp: "Avatar", module: "avatar", cls: "avatar", angular: el_("sb-avatar"), props: { "avatar-sm": ["size", "sm"], "avatar-lg": ["size", "lg"] } },
-  { comp: "AvatarImage", module: "avatar", cls: "avatar-img", tag: "img", angular: dir_("sbAvatarImage") },
-  { comp: "AvatarFallback", module: "avatar", cls: "avatar-fallback", angular: el_("sb-avatar-fallback"), drop: ["aria-hidden"] },
-  { comp: "AvatarBadge", module: "avatar", cls: "avatar-status", angular: el_("sb-avatar-badge") },
-  { comp: "AvatarGroup", module: "avatar", cls: "avatar-stack", angular: el_("sb-avatar-group") },
-  { comp: "AvatarGroupCount", module: "avatar", cls: "avatar-group-count", angular: el_("sb-avatar-group-count") },
+  { comp: "Avatar", module: "avatar", cls: "avatar", props: { "avatar-sm": ["size", "sm"], "avatar-lg": ["size", "lg"] } },
+  { comp: "AvatarImage", module: "avatar", cls: "avatar-img", tag: "img" },
+  { comp: "AvatarFallback", module: "avatar", cls: "avatar-fallback", drop: ["aria-hidden"] },
+  { comp: "AvatarBadge", module: "avatar", cls: "avatar-status" },
+  { comp: "AvatarGroup", module: "avatar", cls: "avatar-stack" },
+  { comp: "AvatarGroupCount", module: "avatar", cls: "avatar-group-count" },
   // Kbd
-  { comp: "Kbd", module: "kbd", cls: "kbd", tag: "kbd", angular: dir_("sbKbd") },
-  { comp: "KbdGroup", module: "kbd", cls: "kbd-group", tag: "kbd", angular: dir_("sbKbdGroup") },
+  { comp: "Kbd", module: "kbd", cls: "kbd", tag: "kbd" },
+  { comp: "KbdGroup", module: "kbd", cls: "kbd-group", tag: "kbd" },
   // Skeleton
-  { comp: "Skeleton", module: "skeleton", cls: "skeleton", angular: el_("sb-skeleton") },
+  { comp: "Skeleton", module: "skeleton", cls: "skeleton" },
   // Spinner: the icon is built in.
-  { comp: "Spinner", module: "spinner", cls: "spinner", tag: "svg", angular: dir_("sbSpinner"), consume: ["spinner-rotate"], noChildren: true,
+  { comp: "Spinner", module: "spinner", cls: "spinner", tag: "svg", consume: ["spinner-rotate"], noChildren: true,
     drop: ["xmlns", "viewBox", "fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "role", "aria-label", "aria-hidden"] },
   // Item
-  { comp: "Item", module: "item", cls: "item", angular: el_("sb-item"), asChildTags: ["a"], ngDirective: "sbItem", drop: ["role"],
+  { comp: "Item", module: "item", cls: "item", asChildTags: ["a"], drop: ["role"],
     props: { "item-outline": ["variant", "outline"], "item-muted": ["variant", "muted"], "item-sm": ["size", "sm"] } },
-  { comp: "ItemGroup", module: "item", cls: "item-group", angular: el_("sb-item-group"), drop: ["role"] },
-  { comp: "ItemSeparator", module: "item", cls: "item-separator", tag: "hr", angular: dir_("sbItemSeparator"), drop: ["aria-hidden"] },
-  { comp: "ItemMedia", module: "item", cls: "item-media", angular: el_("sb-item-media"), props: { "item-media-icon": ["variant", "icon"], "item-media-image": ["variant", "image"] } },
-  { comp: "ItemContent", module: "item", cls: "item-content", angular: el_("sb-item-content") },
-  { comp: "ItemTitle", module: "item", cls: "item-title", angular: el_("sb-item-title") },
-  { comp: "ItemDescription", module: "item", cls: "item-description", tag: "p", angular: dir_("sbItemDescription") },
-  { comp: "ItemActions", module: "item", cls: "item-actions", angular: el_("sb-item-actions") },
-  { comp: "ItemHeader", module: "item", cls: "item-header", angular: el_("sb-item-header") },
-  { comp: "ItemFooter", module: "item", cls: "item-footer", angular: el_("sb-item-footer") },
+  { comp: "ItemGroup", module: "item", cls: "item-group", drop: ["role"] },
+  { comp: "ItemSeparator", module: "item", cls: "item-separator", tag: "hr", drop: ["aria-hidden"] },
+  { comp: "ItemMedia", module: "item", cls: "item-media", props: { "item-media-icon": ["variant", "icon"], "item-media-image": ["variant", "image"] } },
+  { comp: "ItemContent", module: "item", cls: "item-content" },
+  { comp: "ItemTitle", module: "item", cls: "item-title" },
+  { comp: "ItemDescription", module: "item", cls: "item-description", tag: "p" },
+  { comp: "ItemActions", module: "item", cls: "item-actions" },
+  { comp: "ItemHeader", module: "item", cls: "item-header" },
+  { comp: "ItemFooter", module: "item", cls: "item-footer" },
   // Empty
-  { comp: "Empty", module: "empty", cls: "empty", angular: el_("sb-empty") },
-  { comp: "EmptyHeader", module: "empty", cls: "empty-header", angular: el_("sb-empty-header") },
-  { comp: "EmptyMedia", module: "empty", cls: "empty-media", angular: el_("sb-empty-media"), props: { "empty-media-icon": ["variant", "icon"] } },
-  { comp: "EmptyTitle", module: "empty", cls: "empty-title", angular: el_("sb-empty-title") },
-  { comp: "EmptyDescription", module: "empty", cls: "empty-description", angular: el_("sb-empty-description") },
-  { comp: "EmptyContent", module: "empty", cls: "empty-content", angular: el_("sb-empty-content") },
+  { comp: "Empty", module: "empty", cls: "empty" },
+  { comp: "EmptyHeader", module: "empty", cls: "empty-header" },
+  { comp: "EmptyMedia", module: "empty", cls: "empty-media", props: { "empty-media-icon": ["variant", "icon"] } },
+  { comp: "EmptyTitle", module: "empty", cls: "empty-title" },
+  { comp: "EmptyDescription", module: "empty", cls: "empty-description" },
+  { comp: "EmptyContent", module: "empty", cls: "empty-content" },
   // Footer
-  { comp: "Footer", module: "footer", cls: "footer", tag: "footer", angular: dir_("sbFooter") },
-  { comp: "FooterContent", module: "footer", cls: "footer-content", angular: el_("sb-footer-content") },
-  { comp: "FooterBrand", module: "footer", cls: "footer-brand", angular: el_("sb-footer-brand") },
-  { comp: "FooterDescription", module: "footer", cls: "footer-description", tag: "p", angular: dir_("sbFooterDescription") },
-  { comp: "FooterNav", module: "footer", cls: "footer-nav", tag: "nav", angular: dir_("sbFooterNav"), drop: ["aria-label"] },
-  { comp: "FooterGroup", module: "footer", cls: "footer-group", angular: el_("sb-footer-group") },
-  { comp: "FooterGroupLabel", module: "footer", cls: "footer-group-label", angular: el_("sb-footer-group-label") },
-  { comp: "FooterList", module: "footer", cls: "footer-list", tag: "ul", angular: dir_("sbFooterList") },
-  { comp: "FooterLink", module: "footer", cls: "footer-link", tag: "a", angular: dir_("sbFooterLink") },
-  { comp: "FooterBottom", module: "footer", cls: "footer-bottom", angular: el_("sb-footer-bottom") },
-  { comp: "FooterCopyright", module: "footer", cls: "footer-copyright", tag: "p", angular: dir_("sbFooterCopyright") },
+  { comp: "Footer", module: "footer", cls: "footer", tag: "footer" },
+  { comp: "FooterContent", module: "footer", cls: "footer-content" },
+  { comp: "FooterBrand", module: "footer", cls: "footer-brand" },
+  { comp: "FooterDescription", module: "footer", cls: "footer-description", tag: "p" },
+  { comp: "FooterNav", module: "footer", cls: "footer-nav", tag: "nav", drop: ["aria-label"] },
+  { comp: "FooterGroup", module: "footer", cls: "footer-group" },
+  { comp: "FooterGroupLabel", module: "footer", cls: "footer-group-label" },
+  { comp: "FooterList", module: "footer", cls: "footer-list", tag: "ul" },
+  { comp: "FooterLink", module: "footer", cls: "footer-link", tag: "a" },
+  { comp: "FooterBottom", module: "footer", cls: "footer-bottom" },
+  { comp: "FooterCopyright", module: "footer", cls: "footer-copyright", tag: "p" },
   // Message Scroller before Scroll Area: roots often also carry .scroll-area.
-  { comp: "MessageScroller", module: "message-scroller", cls: "message-scroller", angular: el_("sb-message-scroller"),
-    consume: ["scroll-area"], drop: ["role", "aria-label", "tabindex"] },
-  { comp: "MessageScrollerContent", module: "message-scroller", cls: "message-scroller-content", angular: el_("sb-message-scroller-content"),
-    drop: ["role", "aria-relevant"] },
+  { comp: "MessageScroller", module: "message-scroller", cls: "message-scroller", consume: ["scroll-area"], drop: ["role", "aria-label", "tabindex"] },
+  { comp: "MessageScrollerContent", module: "message-scroller", cls: "message-scroller-content", drop: ["role", "aria-relevant"] },
   // Scroll Area (focusable by default)
-  { comp: "ScrollArea", module: "scroll-area", cls: "scroll-area", angular: el_("sb-scroll-area"), drop: ["tabindex"] },
-  { comp: "ScrollBar", module: "scroll-area", cls: "scroll-area-scrollbar", angular: el_("sb-scroll-bar"), attrProps: { "data-orientation": "orientation" }, noChildren: true },
+  { comp: "ScrollArea", module: "scroll-area", cls: "scroll-area", drop: ["tabindex"] },
+  { comp: "ScrollBar", module: "scroll-area", cls: "scroll-area-scrollbar", attrProps: { "data-orientation": "orientation" }, noChildren: true },
   // Code Block (the content <pre>, lines' container and copy button are matched in map())
-  { comp: "CodeBlock", module: "code-block", cls: "code-block", angular: el_("sb-code-block"),
-    props: { "code-block-destructive": ["variant", "destructive"], "code-block-sm": ["size", "sm"] } },
-  { comp: "CodeBlockHeader", module: "code-block", cls: "code-block-header", angular: el_("sb-code-block-header") },
-  { comp: "CodeBlockTitle", module: "code-block", cls: "code-block-title", angular: el_("sb-code-block-title") },
-  { comp: "CodeBlockActions", module: "code-block", cls: "code-block-actions", angular: el_("sb-code-block-actions") },
-  { comp: "CodeBlockFooter", module: "code-block", cls: "code-block-footer", angular: el_("sb-code-block-footer") },
-  { comp: "CodeBlockLine", module: "code-block", cls: "code-block-line", tag: "span", angular: dir_("sbCodeBlockLine"),
-    props: { "code-block-line-highlighted": ["variant", "highlighted"], "code-block-line-added": ["variant", "added"], "code-block-line-removed": ["variant", "removed"] } },
+  { comp: "CodeBlock", module: "code-block", cls: "code-block", props: { "code-block-destructive": ["variant", "destructive"], "code-block-sm": ["size", "sm"] } },
+  { comp: "CodeBlockHeader", module: "code-block", cls: "code-block-header" },
+  { comp: "CodeBlockTitle", module: "code-block", cls: "code-block-title" },
+  { comp: "CodeBlockActions", module: "code-block", cls: "code-block-actions" },
+  { comp: "CodeBlockFooter", module: "code-block", cls: "code-block-footer" },
+  { comp: "CodeBlockLine", module: "code-block", cls: "code-block-line", tag: "span", props: { "code-block-line-highlighted": ["variant", "highlighted"], "code-block-line-added": ["variant", "added"], "code-block-line-removed": ["variant", "removed"] } },
   // Typography (plain elements inside .prose stay plain)
-  { comp: "Typography", module: "typography", cls: "prose", angular: dir_("sbTypography"), asChildTags: ["article", "section"] },
-  { comp: "TypographyLead", module: "typography", cls: "lead", tag: "p", angular: dir_("sbTypographyLead") },
-  { comp: "TypographyLarge", module: "typography", cls: "text-large", tag: "div", angular: dir_("sbTypographyLarge") },
-  { comp: "TypographySmall", module: "typography", cls: "text-small", tag: "small", angular: dir_("sbTypographySmall") },
-  { comp: "TypographyMuted", module: "typography", cls: "text-muted", tag: "p", angular: dir_("sbTypographyMuted") },
+  { comp: "Typography", module: "typography", cls: "prose", asChildTags: ["article", "section"] },
+  { comp: "TypographyLead", module: "typography", cls: "lead", tag: "p" },
+  { comp: "TypographyLarge", module: "typography", cls: "text-large", tag: "div" },
+  { comp: "TypographySmall", module: "typography", cls: "text-small", tag: "small" },
+  { comp: "TypographyMuted", module: "typography", cls: "text-muted", tag: "p" },
   // Direction
-  { comp: "DirectionProvider", module: "direction", cls: "direction", angular: el_("sb-direction-provider"), attrProps: { dir: "dir" } },
+  { comp: "DirectionProvider", module: "direction", cls: "direction", attrProps: { dir: "dir" } },
   // Accordion (root, items and triggers are matched in map(): values and open state are generated)
-  { comp: "AccordionContent", module: "accordion", cls: "accordion-body", angular: dir_("sbAccordionContent") },
+  { comp: "AccordionContent", module: "accordion", cls: "accordion-body" },
   // Collapsible (the root is matched in map(); the trigger composes with Button)
-  { comp: "CollapsibleContent", module: "collapsible", cls: "collapse", inside: "collapsible", angular: dir_("sbCollapsibleContent"), consume: ["show"], drop: ["id"] },
+  { comp: "CollapsibleContent", module: "collapsible", cls: "collapse", inside: "collapsible", consume: ["show"], drop: ["id"] },
   // Carousel (the root is matched in map(): its options come from data attributes)
-  { comp: "CarouselContent", module: "carousel", cls: "carousel-inner", angular: el_("sb-carousel-content") },
-  { comp: "CarouselItem", module: "carousel", cls: "carousel-item", angular: el_("sb-carousel-item"), consume: ["active"], drop: ["role", "aria-roledescription", "aria-label"] },
-  { comp: "CarouselPrevious", module: "carousel", cls: "carousel-previous", tag: "button", angular: dir_("sbCarouselPrevious"), noChildren: true,
+  { comp: "CarouselContent", module: "carousel", cls: "carousel-inner", drop: ["tabindex", "role", "aria-label"] },
+  { comp: "CarouselItem", module: "carousel", cls: "carousel-item", consume: ["active"], drop: ["role", "aria-roledescription"] },
+  { comp: "CarouselPrevious", module: "carousel", cls: "carousel-previous", tag: "button", noChildren: true,
     consume: ["btn", "btn-outline", "btn-icon", "btn-sm"], drop: ["type", "data-bs-target", "data-bs-slide", "disabled"] },
-  { comp: "CarouselNext", module: "carousel", cls: "carousel-next", tag: "button", angular: dir_("sbCarouselNext"), noChildren: true,
+  { comp: "CarouselNext", module: "carousel", cls: "carousel-next", tag: "button", noChildren: true,
     consume: ["btn", "btn-outline", "btn-icon", "btn-sm"], drop: ["type", "data-bs-target", "data-bs-slide", "disabled"] },
-  { comp: "CarouselPlayPause", module: "carousel", cls: "carousel-play-pause", tag: "button", angular: dir_("sbCarouselPlayPause"), noChildren: true,
+  { comp: "CarouselPlayPause", module: "carousel", cls: "carousel-play-pause", tag: "button", noChildren: true,
     consume: ["btn", "btn-outline", "btn-icon", "btn-sm", "carousel-control-play-pause", "paused"], drop: ["type", "data-bs-target", "data-bs-play-label", "data-bs-pause-label", "aria-label"] },
   // Nav Overflow (before Navbar: a nav overflow can sit in a navbar; the root is matched in map())
-  { comp: "NavOverflowItem", module: "nav-overflow", cls: "nav-item", tag: "li", inside: "nav-overflow", angular: dir_("sbNavOverflowItem"), bools: { "nav-overflow-keep": "keep" } },
-  { comp: "NavOverflowLink", module: "nav-overflow", cls: "nav-link", tag: "a", inside: "nav-overflow", angular: dir_("sbNavOverflowLink"), bools: { active: "active" }, drop: ["aria-current"] },
+  { comp: "NavOverflowItem", module: "nav-overflow", cls: "nav-item", tag: "li", inside: "nav-overflow", bools: { "nav-overflow-keep": "keep" } },
+  { comp: "NavOverflowLink", module: "nav-overflow", cls: "nav-link", tag: "a", inside: "nav-overflow", bools: { active: "active" }, drop: ["aria-current"] },
   // Navbar (the root, toggle and drawer are matched in map())
-  { comp: "NavbarBrand", module: "navbar", cls: "navbar-brand", tag: "a", angular: dir_("sbNavbarBrand") },
-  { comp: "NavbarNav", module: "navbar", cls: "navbar-nav", tag: "ul", angular: dir_("sbNavbarNav"), consume: ["nav"] },
-  { comp: "NavbarItem", module: "navbar", cls: "nav-item", tag: "li", within: "navbar-nav", angular: dir_("sbNavbarItem") },
-  { comp: "NavbarLink", module: "navbar", cls: "nav-link", tag: "a", inside: "navbar-nav", angular: dir_("sbNavbarLink"), bools: { active: "active" }, drop: ["aria-current"] },
-  { comp: "NavbarActions", module: "navbar", cls: "navbar-actions", angular: el_("sb-navbar-actions") },
+  { comp: "NavbarBrand", module: "navbar", cls: "navbar-brand", tag: "a" },
+  { comp: "NavbarNav", module: "navbar", cls: "navbar-nav", tag: "ul", consume: ["nav"] },
+  { comp: "NavbarItem", module: "navbar", cls: "nav-item", tag: "li", within: "navbar-nav" },
+  { comp: "NavbarLink", module: "navbar", cls: "nav-link", tag: "a", inside: "navbar-nav", bools: { active: "active" }, drop: ["aria-current"] },
+  { comp: "NavbarActions", module: "navbar", cls: "navbar-actions" },
   // Scrollspy (the root and links are matched in map())
-  { comp: "ScrollspyTitle", module: "scrollspy", cls: "scrollspy-title", tag: "p", angular: dir_("sbScrollspyTitle") },
+  { comp: "ScrollspyTitle", module: "scrollspy", cls: "scrollspy-title", tag: "p" },
   // Navigation Menu (the trigger and links are matched in map())
-  { comp: "NavigationMenu", module: "navigation-menu", cls: "navigation-menu", tag: "nav", angular: dir_("sbNavigationMenu") },
-  { comp: "NavigationMenuList", module: "navigation-menu", cls: "navigation-menu-list", tag: "ul", angular: dir_("sbNavigationMenuList"), consume: ["nav"] },
-  { comp: "NavigationMenuItem", module: "navigation-menu", cls: "navigation-menu-item", tag: "li", angular: dir_("sbNavigationMenuItem"), consume: ["nav-item"] },
-  { comp: "NavigationMenuContent", module: "navigation-menu", cls: "navigation-menu-content", angular: el_("sb-navigation-menu-content"), consume: ["menu"] },
+  { comp: "NavigationMenu", module: "navigation-menu", cls: "navigation-menu", tag: "nav" },
+  { comp: "NavigationMenuList", module: "navigation-menu", cls: "navigation-menu-list", tag: "ul", consume: ["nav"] },
+  { comp: "NavigationMenuItem", module: "navigation-menu", cls: "navigation-menu-item", tag: "li", consume: ["nav-item"] },
+  { comp: "NavigationMenuContent", module: "navigation-menu", cls: "navigation-menu-content", consume: ["menu"] },
   // Popover / Hover Card parts (contents are matched in map(): side, align and offset)
-  { comp: "PopoverHeader", module: "popover", cls: "popover-header", angular: el_("sb-popover-header") },
-  { comp: "PopoverTitle", module: "popover", cls: "popover-title", angular: el_("sb-popover-title") },
-  { comp: "PopoverDescription", module: "popover", cls: "popover-description", angular: el_("sb-popover-description") },
+  { comp: "PopoverHeader", module: "popover", cls: "popover-header" },
+  { comp: "PopoverTitle", module: "popover", cls: "popover-title" },
+  { comp: "PopoverDescription", module: "popover", cls: "popover-description" },
   // Toast (the container and toasts are matched in map())
-  { comp: "ToastTitle", module: "toast", cls: "toast-title", angular: el_("sb-toast-title") },
-  { comp: "ToastDescription", module: "toast", cls: "toast-description", angular: el_("sb-toast-description") },
-  { comp: "ToastAction", module: "toast", cls: "toast-action", tag: "button", angular: dir_("sbToastAction"),
-    consume: ["btn", "btn-solid", "theme-primary", "btn-sm"], drop: ["type", "data-bs-dismiss"] },
-  { comp: "ToastClose", module: "toast", cls: "toast-close", tag: "button", angular: dir_("sbToastClose"), noChildren: true, drop: ["type", "data-bs-dismiss", "aria-label"] },
+  { comp: "ToastTitle", module: "toast", cls: "toast-title" },
+  { comp: "ToastDescription", module: "toast", cls: "toast-description" },
+  { comp: "ToastAction", module: "toast", cls: "toast-action", tag: "button", consume: ["btn", "btn-solid", "theme-primary", "btn-sm"], drop: ["type", "data-bs-dismiss"] },
+  { comp: "ToastClose", module: "toast", cls: "toast-close", tag: "button", noChildren: true, drop: ["type", "data-bs-dismiss", "aria-label"] },
   // Tabs (the root and triggers are matched in map())
-  { comp: "TabsList", module: "tabs", cls: "tabs-list", angular: el_("sb-tabs-list"), consume: ["nav"], props: { "tabs-list-line": ["variant", "line"] }, drop: ["role", "aria-orientation"] },
-  { comp: "TabsContent", module: "tabs", cls: "tab-pane", angular: el_("sb-tabs-content"), consume: ["active", "show", "fade"], attrProps: { "data-value": "value" },
+  { comp: "TabsList", module: "tabs", cls: "tabs-list", consume: ["nav"], props: { "tabs-list-line": ["variant", "line"] }, drop: ["role", "aria-orientation"] },
+  { comp: "TabsContent", module: "tabs", cls: "tab-pane", consume: ["active", "show", "fade"], attrProps: { "data-value": "value" },
     drop: ["id", "role", "aria-labelledby", "tabindex"] },
   // Sidebar (the root dialog, trigger, menu buttons and skeletons are matched in map())
-  { comp: "SidebarProvider", module: "sidebar", cls: "sidebar-wrapper", angular: el_("sb-sidebar-provider") },
-  { comp: "SidebarInset", module: "sidebar", cls: "sidebar-inset", angular: dir_("sbSidebarInset") },
-  { comp: "SidebarRail", module: "sidebar", cls: "sidebar-rail", tag: "button", angular: dir_("sbSidebarRail"), noChildren: true,
+  { comp: "SidebarProvider", module: "sidebar", cls: "sidebar-wrapper" },
+  { comp: "SidebarInset", module: "sidebar", cls: "sidebar-inset" },
+  { comp: "SidebarRail", module: "sidebar", cls: "sidebar-rail", tag: "button", noChildren: true,
     drop: ["type", "data-bs-toggle", "data-bs-target", "aria-label", "tabindex", "aria-controls", "title"] },
-  { comp: "SidebarHeader", module: "sidebar", cls: "sidebar-header", angular: el_("sb-sidebar-header") },
-  { comp: "SidebarFooter", module: "sidebar", cls: "sidebar-footer", angular: el_("sb-sidebar-footer") },
-  { comp: "SidebarContent", module: "sidebar", cls: "sidebar-content", angular: el_("sb-sidebar-content") },
-  { comp: "SidebarGroup", module: "sidebar", cls: "sidebar-group", angular: el_("sb-sidebar-group") },
-  { comp: "SidebarGroupLabel", module: "sidebar", cls: "sidebar-group-label", angular: dir_("sbSidebarGroupLabel") },
-  { comp: "SidebarGroupAction", module: "sidebar", cls: "sidebar-group-action", angular: dir_("sbSidebarGroupAction"), drop: ["type"], ngKeep: ["type"] },
-  { comp: "SidebarGroupContent", module: "sidebar", cls: "sidebar-group-content", angular: el_("sb-sidebar-group-content") },
-  { comp: "SidebarMenu", module: "sidebar", cls: "sidebar-menu", tag: "ul", angular: dir_("sbSidebarMenu") },
-  { comp: "SidebarMenuItem", module: "sidebar", cls: "sidebar-menu-item", tag: "li", angular: dir_("sbSidebarMenuItem") },
-  { comp: "SidebarMenuAction", module: "sidebar", cls: "sidebar-menu-action", angular: dir_("sbSidebarMenuAction"),
-    bools: { "sidebar-menu-action-hover": "showOnHover" }, drop: ["type"], ngKeep: ["type"] },
-  { comp: "SidebarMenuBadge", module: "sidebar", cls: "sidebar-menu-badge", angular: el_("sb-sidebar-menu-badge") },
-  { comp: "SidebarMenuSub", module: "sidebar", cls: "sidebar-menu-sub", tag: "ul", angular: dir_("sbSidebarMenuSub") },
-  { comp: "SidebarMenuSubItem", module: "sidebar", cls: "sidebar-menu-sub-item", tag: "li", angular: dir_("sbSidebarMenuSubItem") },
-  { comp: "SidebarMenuSubButton", module: "sidebar", cls: "sidebar-menu-sub-button", angular: dir_("sbSidebarMenuSubButton"),
-    props: { "sidebar-menu-sub-button-sm": ["size", "sm"] }, bools: { active: "isActive" } },
-  { comp: "SidebarInput", module: "sidebar", cls: "sidebar-input", tag: "input", angular: dir_("sbSidebarInput"), consume: ["form-control"] },
-  { comp: "SidebarSeparator", module: "sidebar", cls: "sidebar-separator", tag: "hr", angular: dir_("sbSidebarSeparator") },
+  { comp: "SidebarHeader", module: "sidebar", cls: "sidebar-header" },
+  { comp: "SidebarFooter", module: "sidebar", cls: "sidebar-footer" },
+  { comp: "SidebarContent", module: "sidebar", cls: "sidebar-content" },
+  { comp: "SidebarGroup", module: "sidebar", cls: "sidebar-group" },
+  { comp: "SidebarGroupLabel", module: "sidebar", cls: "sidebar-group-label" },
+  { comp: "SidebarGroupAction", module: "sidebar", cls: "sidebar-group-action", drop: ["type"] },
+  { comp: "SidebarGroupContent", module: "sidebar", cls: "sidebar-group-content" },
+  { comp: "SidebarMenu", module: "sidebar", cls: "sidebar-menu", tag: "ul" },
+  { comp: "SidebarMenuItem", module: "sidebar", cls: "sidebar-menu-item", tag: "li" },
+  { comp: "SidebarMenuAction", module: "sidebar", cls: "sidebar-menu-action", bools: { "sidebar-menu-action-hover": "showOnHover" }, drop: ["type"] },
+  { comp: "SidebarMenuBadge", module: "sidebar", cls: "sidebar-menu-badge" },
+  { comp: "SidebarMenuSub", module: "sidebar", cls: "sidebar-menu-sub", tag: "ul" },
+  { comp: "SidebarMenuSubItem", module: "sidebar", cls: "sidebar-menu-sub-item", tag: "li" },
+  { comp: "SidebarMenuSubButton", module: "sidebar", cls: "sidebar-menu-sub-button", props: { "sidebar-menu-sub-button-sm": ["size", "sm"] }, bools: { active: "isActive" } },
+  { comp: "SidebarInput", module: "sidebar", cls: "sidebar-input", tag: "input", consume: ["form-control"] },
+  { comp: "SidebarSeparator", module: "sidebar", cls: "sidebar-separator", tag: "hr" },
   // Chart
-  { comp: "ChartContainer", module: "chart", cls: "chart", angular: el_("sb-chart-container") },
-  { comp: "ChartTooltip", module: "chart", cls: "chart-tooltip", angular: el_("sb-chart-tooltip") },
-  { comp: "ChartTooltipContent", module: "chart", cls: "chart-tooltip-content", angular: el_("sb-chart-tooltip-content") },
-  { comp: "ChartLegend", module: "chart", cls: "chart-legend", angular: el_("sb-chart-legend") },
-  { comp: "ChartLegendContent", module: "chart", cls: "chart-legend-content", angular: el_("sb-chart-legend-content") },
+  { comp: "ChartContainer", module: "chart", cls: "chart" },
+  { comp: "ChartTooltip", module: "chart", cls: "chart-tooltip" },
+  { comp: "ChartTooltipContent", module: "chart", cls: "chart-tooltip-content" },
+  { comp: "ChartLegend", module: "chart", cls: "chart-legend" },
+  { comp: "ChartLegendContent", module: "chart", cls: "chart-legend-content" },
   // Command (input wrapper and dialog root are matched in mapComposite)
-  { comp: "Command", module: "command", cls: "command", angular: el_("sb-command") },
-  { comp: "CommandList", module: "command", cls: "command-list", angular: el_("sb-command-list"), drop: ["role"] },
-  { comp: "CommandEmpty", module: "command", cls: "command-empty", angular: el_("sb-command-empty") },
+  { comp: "Command", module: "command", cls: "command" },
+  { comp: "CommandList", module: "command", cls: "command-list", drop: ["role"] },
+  { comp: "CommandEmpty", module: "command", cls: "command-empty" },
   // CommandGroup is matched in mapComposite (heading text becomes a prop).
-  { comp: "CommandItem", module: "command", cls: "command-item", tag: "button", angular: dir_("sbCommandItem"), drop: ["role", "type"], ngKeep: ["type"] },
-  { comp: "CommandShortcut", module: "command", cls: "command-shortcut", tag: "span", angular: dir_("sbCommandShortcut") },
-  { comp: "CommandSeparator", module: "command", cls: "command-separator", tag: "hr", angular: dir_("sbCommandSeparator") },
+  { comp: "CommandItem", module: "command", cls: "command-item", tag: "button", drop: ["role", "type"] },
+  { comp: "CommandShortcut", module: "command", cls: "command-shortcut", tag: "span" },
+  { comp: "CommandSeparator", module: "command", cls: "command-separator", tag: "hr" },
   // Data Table
-  { comp: "DataTable", module: "data-table", cls: "data-table", angular: el_("sb-data-table") },
-  { comp: "DataTableToolbar", module: "data-table", cls: "data-table-toolbar", angular: el_("sb-data-table-toolbar") },
-  { comp: "DataTableContent", module: "data-table", cls: "data-table-content", angular: el_("sb-data-table-content") },
-  { comp: "DataTableColumnHeader", module: "data-table", cls: "data-table-column-header", tag: "button", angular: dir_("sbDataTableColumnHeader"), drop: ["type"], ngKeep: ["type"] },
-  { comp: "DataTablePagination", module: "data-table", cls: "data-table-pagination", angular: el_("sb-data-table-pagination") },
+  { comp: "DataTable", module: "data-table", cls: "data-table" },
+  { comp: "DataTableToolbar", module: "data-table", cls: "data-table-toolbar" },
+  { comp: "DataTableContent", module: "data-table", cls: "data-table-content" },
+  { comp: "DataTableColumnHeader", module: "data-table", cls: "data-table-column-header", tag: "button", drop: ["type"] },
+  { comp: "DataTablePagination", module: "data-table", cls: "data-table-pagination" },
   // Resizable
-  { comp: "ResizablePanelGroup", module: "resizable", cls: "resizable-panel-group", angular: el_("sb-resizable-panel-group"), attrProps: { "data-direction": "direction" } },
-  { comp: "ResizablePanel", module: "resizable", cls: "resizable-panel", angular: el_("sb-resizable-panel") },
+  { comp: "ResizablePanelGroup", module: "resizable", cls: "resizable-panel-group", attrProps: { "data-direction": "direction" } },
+  { comp: "ResizablePanel", module: "resizable", cls: "resizable-panel" },
   // Message
-  { comp: "Message", module: "message", cls: "message", angular: el_("sb-message"), props: { "message-end": ["align", "end"] } },
-  { comp: "MessageGroup", module: "message", cls: "message-group", angular: el_("sb-message-group") },
-  { comp: "MessageAvatar", module: "message", cls: "message-avatar", angular: el_("sb-message-avatar") },
-  { comp: "MessageContent", module: "message", cls: "message-content", angular: el_("sb-message-content") },
-  { comp: "MessageHeader", module: "message", cls: "message-header", angular: el_("sb-message-header") },
-  { comp: "MessageFooter", module: "message", cls: "message-footer", angular: el_("sb-message-footer") },
+  { comp: "Message", module: "message", cls: "message", props: { "message-end": ["align", "end"] } },
+  { comp: "MessageGroup", module: "message", cls: "message-group" },
+  { comp: "MessageAvatar", module: "message", cls: "message-avatar" },
+  { comp: "MessageContent", module: "message", cls: "message-content" },
+  { comp: "MessageHeader", module: "message", cls: "message-header" },
+  { comp: "MessageFooter", module: "message", cls: "message-footer" },
   // Bubble
-  { comp: "Bubble", module: "bubble", cls: "bubble", angular: el_("sb-bubble"),
-    props: { "bubble-secondary": ["variant", "secondary"], "bubble-muted": ["variant", "muted"], "bubble-tinted": ["variant", "tinted"], "bubble-outline": ["variant", "outline"], "bubble-ghost": ["variant", "ghost"], "bubble-destructive": ["variant", "destructive"], "bubble-end": ["align", "end"] } },
-  { comp: "BubbleGroup", module: "bubble", cls: "bubble-group", angular: el_("sb-bubble-group") },
-  { comp: "BubbleContent", module: "bubble", cls: "bubble-content", angular: el_("sb-bubble-content"), asChildTags: ["button", "a"], ngDirective: "sbBubbleContent" },
-  { comp: "BubbleReactions", module: "bubble", cls: "bubble-reactions", angular: el_("sb-bubble-reactions"), attrProps: { "data-side": "side", "data-align": "align" } },
+  { comp: "Bubble", module: "bubble", cls: "bubble", props: { "bubble-secondary": ["variant", "secondary"], "bubble-muted": ["variant", "muted"], "bubble-tinted": ["variant", "tinted"], "bubble-outline": ["variant", "outline"], "bubble-ghost": ["variant", "ghost"], "bubble-destructive": ["variant", "destructive"], "bubble-end": ["align", "end"] } },
+  { comp: "BubbleGroup", module: "bubble", cls: "bubble-group" },
+  { comp: "BubbleContent", module: "bubble", cls: "bubble-content", asChildTags: ["button", "a"] },
+  { comp: "BubbleReactions", module: "bubble", cls: "bubble-reactions", attrProps: { "data-side": "side", "data-align": "align" } },
   // Attachment
-  { comp: "Attachment", module: "attachment", cls: "attachment", angular: el_("sb-attachment"),
-    props: { "attachment-idle": ["state", "idle"], "attachment-uploading": ["state", "uploading"], "attachment-processing": ["state", "processing"], "attachment-error": ["state", "error"], "attachment-sm": ["size", "sm"], "attachment-xs": ["size", "xs"], "attachment-vertical": ["orientation", "vertical"] }, drop: ["aria-busy"] },
-  { comp: "AttachmentGroup", module: "attachment", cls: "attachment-group", angular: el_("sb-attachment-group"), drop: ["role", "tabindex"] },
-  { comp: "AttachmentMedia", module: "attachment", cls: "attachment-media", angular: el_("sb-attachment-media"), props: { "attachment-media-image": ["variant", "image"] } },
-  { comp: "AttachmentContent", module: "attachment", cls: "attachment-content", angular: el_("sb-attachment-content") },
-  { comp: "AttachmentTitle", module: "attachment", cls: "attachment-title", angular: el_("sb-attachment-title") },
-  { comp: "AttachmentDescription", module: "attachment", cls: "attachment-description", tag: "p", angular: dir_("sbAttachmentDescription") },
-  { comp: "AttachmentActions", module: "attachment", cls: "attachment-actions", angular: el_("sb-attachment-actions") },
-  { comp: "AttachmentAction", module: "attachment", cls: "attachment-action", tag: "button", angular: dir_("sbAttachmentAction"),
-    consume: ["btn", "btn-text", "btn-icon", "btn-sm"], drop: ["type"], ngKeep: ["type"] },
-  { comp: "AttachmentTrigger", module: "attachment", cls: "attachment-trigger", angular: dir_("sbAttachmentTrigger"), asChildTags: ["a"], ngDirective: "sbAttachmentTrigger", noChildren: true },
+  { comp: "Attachment", module: "attachment", cls: "attachment", props: { "attachment-idle": ["state", "idle"], "attachment-uploading": ["state", "uploading"], "attachment-processing": ["state", "processing"], "attachment-error": ["state", "error"], "attachment-sm": ["size", "sm"], "attachment-xs": ["size", "xs"], "attachment-vertical": ["orientation", "vertical"] }, drop: ["aria-busy"] },
+  { comp: "AttachmentGroup", module: "attachment", cls: "attachment-group", drop: ["role", "tabindex"] },
+  { comp: "AttachmentMedia", module: "attachment", cls: "attachment-media", props: { "attachment-media-image": ["variant", "image"] } },
+  { comp: "AttachmentContent", module: "attachment", cls: "attachment-content" },
+  { comp: "AttachmentTitle", module: "attachment", cls: "attachment-title" },
+  { comp: "AttachmentDescription", module: "attachment", cls: "attachment-description", tag: "p" },
+  { comp: "AttachmentActions", module: "attachment", cls: "attachment-actions" },
+  { comp: "AttachmentAction", module: "attachment", cls: "attachment-action", tag: "button", consume: ["btn", "btn-text", "btn-icon", "btn-sm"], drop: ["type"] },
+  { comp: "AttachmentTrigger", module: "attachment", cls: "attachment-trigger", asChildTags: ["a"], noChildren: true },
   // Marker
-  { comp: "Marker", module: "marker", cls: "marker", angular: el_("sb-marker"), asChildTags: ["a", "button"], ngDirective: "sbMarker",
-    props: { "marker-border": ["variant", "border"], "marker-separator": ["variant", "separator"] } },
-  { comp: "MarkerIcon", module: "marker", cls: "marker-icon", angular: el_("sb-marker-icon"), drop: ["aria-hidden"] },
-  { comp: "MarkerContent", module: "marker", cls: "marker-content", angular: el_("sb-marker-content") },
+  { comp: "Marker", module: "marker", cls: "marker", asChildTags: ["a", "button"], props: { "marker-border": ["variant", "border"], "marker-separator": ["variant", "separator"] } },
+  { comp: "MarkerIcon", module: "marker", cls: "marker-icon", drop: ["aria-hidden"] },
+  { comp: "MarkerContent", module: "marker", cls: "marker-content" },
   // Questionnaire
-  { comp: "Questionnaire", module: "questionnaire", cls: "questionnaire", tag: "form", angular: dir_("sbQuestionnaire") },
-  { comp: "QuestionnaireProgress", module: "questionnaire", cls: "questionnaire-progress", angular: el_("sb-questionnaire-progress") },
-  { comp: "QuestionnaireItem", module: "questionnaire", cls: "questionnaire-item", tag: "fieldset", angular: dir_("sbQuestionnaireItem"),
-    attrBools: { "data-invalid": "invalid", "data-multiple": "multiple" } },
-  { comp: "QuestionnaireTitle", module: "questionnaire", cls: "questionnaire-title", tag: "legend", angular: dir_("sbQuestionnaireTitle") },
-  { comp: "QuestionnaireDescription", module: "questionnaire", cls: "questionnaire-description", tag: "p", angular: dir_("sbQuestionnaireDescription") },
-  { comp: "QuestionnaireChoices", module: "questionnaire", cls: "questionnaire-choices", angular: el_("sb-questionnaire-choices") },
-  { comp: "QuestionnaireChoice", module: "questionnaire", cls: "questionnaire-choice", tag: "label", angular: dir_("sbQuestionnaireChoice") },
-  { comp: "QuestionnaireChoiceLabel", module: "questionnaire", cls: "questionnaire-choice-label", tag: "span", angular: el_("sb-questionnaire-choice-label") },
-  { comp: "QuestionnaireChoiceDescription", module: "questionnaire", cls: "questionnaire-choice-description", tag: "span", angular: el_("sb-questionnaire-choice-description") },
-  { comp: "QuestionnaireChoiceShortcut", module: "questionnaire", cls: "questionnaire-choice-shortcut", tag: "span", angular: el_("sb-questionnaire-choice-shortcut") },
-  { comp: "QuestionnaireInput", module: "questionnaire", cls: "questionnaire-input", tag: "input", angular: dir_("sbQuestionnaireInput"), consume: ["form-control"] },
-  { comp: "QuestionnaireError", module: "questionnaire", cls: "questionnaire-error", angular: el_("sb-questionnaire-error"), drop: ["role"] },
-  { comp: "QuestionnaireActions", module: "questionnaire", cls: "questionnaire-actions", angular: el_("sb-questionnaire-actions") },
-  { comp: "QuestionnairePrevious", module: "questionnaire", cls: "questionnaire-previous", tag: "button", angular: dir_("sbQuestionnairePrevious"),
-    consume: ["btn", "btn-solid", "btn-outline", "btn-text", "theme-primary"], asChildTags: ["a"], ngDirective: "sbQuestionnairePrevious" },
-  { comp: "QuestionnaireSkip", module: "questionnaire", cls: "questionnaire-skip", tag: "button", angular: dir_("sbQuestionnaireSkip"),
-    consume: ["btn", "btn-solid", "btn-outline", "btn-text", "theme-primary"], asChildTags: ["a"], ngDirective: "sbQuestionnaireSkip" },
-  { comp: "QuestionnaireNext", module: "questionnaire", cls: "questionnaire-next", tag: "button", angular: dir_("sbQuestionnaireNext"),
-    consume: ["btn", "btn-solid", "btn-outline", "btn-text", "theme-primary"], asChildTags: ["a"], ngDirective: "sbQuestionnaireNext" },
-  { comp: "QuestionnaireSubmit", module: "questionnaire", cls: "questionnaire-submit", tag: "button", angular: dir_("sbQuestionnaireSubmit"),
-    consume: ["btn", "btn-solid", "btn-outline", "btn-text", "theme-primary"], asChildTags: ["a"], ngDirective: "sbQuestionnaireSubmit" },
+  { comp: "Questionnaire", module: "questionnaire", cls: "questionnaire", tag: "form" },
+  { comp: "QuestionnaireProgress", module: "questionnaire", cls: "questionnaire-progress" },
+  { comp: "QuestionnaireItem", module: "questionnaire", cls: "questionnaire-item", tag: "fieldset", attrBools: { "data-invalid": "invalid", "data-multiple": "multiple" } },
+  { comp: "QuestionnaireTitle", module: "questionnaire", cls: "questionnaire-title", tag: "legend" },
+  { comp: "QuestionnaireDescription", module: "questionnaire", cls: "questionnaire-description", tag: "p" },
+  { comp: "QuestionnaireChoices", module: "questionnaire", cls: "questionnaire-choices" },
+  { comp: "QuestionnaireChoice", module: "questionnaire", cls: "questionnaire-choice", tag: "label" },
+  { comp: "QuestionnaireChoiceLabel", module: "questionnaire", cls: "questionnaire-choice-label", tag: "span" },
+  { comp: "QuestionnaireChoiceDescription", module: "questionnaire", cls: "questionnaire-choice-description", tag: "span" },
+  { comp: "QuestionnaireChoiceShortcut", module: "questionnaire", cls: "questionnaire-choice-shortcut", tag: "span" },
+  { comp: "QuestionnaireInput", module: "questionnaire", cls: "questionnaire-input", tag: "input", consume: ["form-control"] },
+  { comp: "QuestionnaireError", module: "questionnaire", cls: "questionnaire-error", drop: ["role"] },
+  { comp: "QuestionnaireActions", module: "questionnaire", cls: "questionnaire-actions" },
+  { comp: "QuestionnairePrevious", module: "questionnaire", cls: "questionnaire-previous", tag: "button", consume: ["btn", "btn-solid", "btn-outline", "btn-text", "theme-primary"], asChildTags: ["a"] },
+  { comp: "QuestionnaireSkip", module: "questionnaire", cls: "questionnaire-skip", tag: "button", consume: ["btn", "btn-solid", "btn-outline", "btn-text", "theme-primary"], asChildTags: ["a"] },
+  { comp: "QuestionnaireNext", module: "questionnaire", cls: "questionnaire-next", tag: "button", consume: ["btn", "btn-solid", "btn-outline", "btn-text", "theme-primary"], asChildTags: ["a"] },
+  { comp: "QuestionnaireSubmit", module: "questionnaire", cls: "questionnaire-submit", tag: "button", consume: ["btn", "btn-solid", "btn-outline", "btn-text", "theme-primary"], asChildTags: ["a"] },
   // Floating Label (the <label> stays plain; the control maps to Input / Textarea / NativeSelect)
-  { comp: "FloatingLabel", module: "floating-label", cls: "form-floating", angular: el_("sb-floating-label"), bools: { "form-floating-always": "alwaysFloat" } },
+  { comp: "FloatingLabel", module: "floating-label", cls: "form-floating", bools: { "form-floating-always": "alwaysFloat" } },
   // Password Strength (the meter is matched in mapComposite: level and options come from data-bs-*)
-  { comp: "PasswordStrengthText", module: "password-strength", cls: "strength-text", angular: el_("sb-password-strength-text"), drop: ["aria-live"], noChildren: true },
+  { comp: "PasswordStrengthText", module: "password-strength", cls: "strength-text", drop: ["aria-live"], noChildren: true },
   // Stepper (root, items and indicators are matched in mapComposite)
-  { comp: "StepperTitle", module: "stepper", cls: "stepper-title", angular: el_("sb-stepper-title") },
-  { comp: "StepperDescription", module: "stepper", cls: "stepper-description", tag: "p", angular: el_("sb-stepper-description") },
+  { comp: "StepperTitle", module: "stepper", cls: "stepper-title" },
+  { comp: "StepperDescription", module: "stepper", cls: "stepper-description", tag: "p" },
   // Trace (collapsible roots are matched in mapComposite)
-  { comp: "Trace", module: "trace", cls: "trace", angular: el_("sb-trace") },
-  { comp: "TraceIcon", module: "trace", cls: "trace-icon", tag: "span", angular: el_("sb-trace-icon"), drop: ["aria-hidden"] },
-  { comp: "TraceTitle", module: "trace", cls: "trace-title", tag: "span", angular: el_("sb-trace-title") },
-  { comp: "TraceDescription", module: "trace", cls: "trace-description", tag: "span", angular: el_("sb-trace-description") },
-  { comp: "TraceCollapsibleContent", module: "trace", cls: "trace-collapsible-content", angular: dir_("sbTraceCollapsibleContent"),
-    consume: ["collapse", "show"], drop: ["id"] },
+  { comp: "Trace", module: "trace", cls: "trace" },
+  { comp: "TraceIcon", module: "trace", cls: "trace-icon", tag: "span", drop: ["aria-hidden"] },
+  { comp: "TraceTitle", module: "trace", cls: "trace-title", tag: "span" },
+  { comp: "TraceDescription", module: "trace", cls: "trace-description", tag: "span" },
+  { comp: "TraceCollapsibleContent", module: "trace", cls: "trace-collapsible-content", consume: ["collapse", "show"], drop: ["id"] },
   // Image (responsive / thumbnail <img> is matched in map(); figure parts here)
-  { comp: "Figure", module: "image", cls: "figure", tag: "figure", angular: dir_("sbFigure") },
-  { comp: "FigureCaption", module: "image", cls: "figure-caption", tag: "figcaption", angular: dir_("sbFigureCaption") },
-  { comp: "Picture", module: "image", tag: "picture", angular: dir_("sbPicture") },
+  { comp: "Figure", module: "image", cls: "figure", tag: "figure" },
+  { comp: "FigureCaption", module: "image", cls: "figure-caption", tag: "figcaption" },
+  { comp: "Picture", module: "image", tag: "picture" },
 ];
 
 for (const r of RULES) {
-  COMPONENTS[r.comp] ??= { module: r.module, angular: r.angular, angularImport: "plain" in r.angular ? "" : `Sb${r.comp}` };
+  COMPONENTS[r.comp] ??= { module: r.module };
 }
 
-/** Registers a component matched in map() (Angular import Sb<Name>). */
-function reg(comp: string, module: string, angular: ComponentInfo["angular"], extra: Partial<ComponentInfo> = {}): string {
-  COMPONENTS[comp] ??= { module, angular, angularImport: "plain" in angular ? "" : `Sb${comp}`, ...extra };
+/** Registers a component (or a helper or constant) matched in map(). */
+function reg(comp: string, module: string): string {
+  COMPONENTS[comp] ??= { module };
   return comp;
 }
-/** Non-component imports (helpers, constants): React / Vue only. */
-const helper = (name: string, module: string) => reg(name, module, { plain: true });
 
-reg("CodeBlockContent", "code-block", dir_("sbCodeBlockContent"));
-reg("CodeBlockCopyButton", "code-block", dir_("sbCodeBlockCopyButton"));
-reg("PasswordStrength", "password-strength", el_("sb-password-strength"));
-reg("Stepper", "stepper", dir_("sbStepper"));
-reg("StepperItem", "stepper", dir_("sbStepperItem"));
-reg("StepperIndicator", "stepper", el_("sb-stepper-indicator"));
-reg("Accordion", "accordion", dir_("sbAccordion"));
-reg("AccordionItem", "accordion", dir_("sbAccordionItem"));
-reg("AccordionTrigger", "accordion", dir_("sbAccordionTrigger"));
-reg("Collapsible", "collapsible", dir_("sbCollapsible"));
-reg("CollapsibleTrigger", "collapsible", dir_("sbCollapsibleTrigger"));
-reg("Carousel", "carousel", el_("sb-carousel"));
-reg("ResizableHandle", "resizable", el_("sb-resizable-handle"));
-reg("InputOTP", "input-otp", el_("sb-input-otp"));
-reg("InputOTPGroup", "input-otp", el_("sb-input-otp-group"));
-reg("InputOTPSlot", "input-otp", el_("sb-input-otp-slot"));
-reg("InputOTPSeparator", "input-otp", el_("sb-input-otp-separator"));
-reg("Calendar", "calendar", el_("sb-calendar"));
-reg("DatePicker", "date-picker", dir_("sbDatePicker"));
-reg("DatePickerTrigger", "date-picker", dir_("sbDatePickerTrigger"));
-reg("CommandDialog", "command", dir_("sbCommandDialog"));
-reg("CommandInput", "command", el_("sb-command-input"));
-reg("CommandGroup", "command", el_("sb-command-group"));
-reg("TraceLine", "trace", el_("sb-trace-line"));
-reg("TraceCollapsible", "trace", dir_("sbTraceCollapsible"));
-reg("TraceCollapsibleTrigger", "trace", dir_("sbTraceCollapsibleTrigger"));
+reg("CodeBlockContent", "code-block");
+reg("CodeBlockCopyButton", "code-block");
+reg("PasswordStrength", "password-strength");
+reg("Stepper", "stepper");
+reg("StepperItem", "stepper");
+reg("StepperIndicator", "stepper");
+reg("Accordion", "accordion");
+reg("AccordionItem", "accordion");
+reg("AccordionTrigger", "accordion");
+reg("Collapsible", "collapsible");
+reg("CollapsibleTrigger", "collapsible");
+reg("Carousel", "carousel");
+reg("ResizableHandle", "resizable");
+reg("InputOTP", "input-otp");
+reg("InputOTPGroup", "input-otp");
+reg("InputOTPSlot", "input-otp");
+reg("InputOTPSeparator", "input-otp");
+reg("Calendar", "calendar");
+reg("DatePicker", "date-picker");
+reg("DatePickerTrigger", "date-picker");
+reg("CommandDialog", "command");
+reg("CommandInput", "command");
+reg("CommandGroup", "command");
+reg("TraceLine", "trace");
+reg("TraceCollapsible", "trace");
+reg("TraceCollapsibleTrigger", "trace");
 const OTP_PATTERNS: Record<string, string> = {
-  numeric: helper("REGEXP_ONLY_DIGITS", "input-otp"),
-  alpha: helper("REGEXP_ONLY_CHARS", "input-otp"),
-  alphanumeric: helper("REGEXP_ONLY_DIGITS_AND_CHARS", "input-otp"),
+  numeric: reg("REGEXP_ONLY_DIGITS", "input-otp"),
+  alpha: reg("REGEXP_ONLY_CHARS", "input-otp"),
+  alphanumeric: reg("REGEXP_ONLY_DIGITS_AND_CHARS", "input-otp"),
 };
-/** The constants' values, for Angular templates (which can't see the imports). */
-const OTP_PATTERN_VALUES: Record<string, string> = { numeric: "^\\d+$", alpha: "^[a-zA-Z]+$", alphanumeric: "^[a-zA-Z0-9]+$" };
-reg("NavigationMenuTrigger", "navigation-menu", dir_("sbNavigationMenuTrigger"));
-reg("NavigationMenuLink", "navigation-menu", dir_("sbNavigationMenuLink"));
-helper("navigationMenuTriggerStyle", "navigation-menu");
-reg("Popover", "popover", el_("sb-popover"));
-reg("PopoverTrigger", "popover", dir_("sbPopoverTrigger"));
-reg("PopoverContent", "popover", el_("sb-popover-content"));
-reg("HoverCard", "hover-card", el_("sb-hover-card"));
-reg("HoverCardTrigger", "hover-card", dir_("sbHoverCardTrigger"));
-reg("HoverCardContent", "hover-card", el_("sb-hover-card-content"));
-reg("Tooltip", "tooltip", dir_("sbTooltip"));
-reg("TooltipTrigger", "tooltip", { plain: true });
-reg("TooltipContent", "tooltip", { plain: true });
-reg("Toaster", "toast", el_("sb-toaster"));
-reg("Toast", "toast", el_("sb-toast"));
-helper("buttonVariants", "button");
+reg("NavigationMenuTrigger", "navigation-menu");
+reg("NavigationMenuLink", "navigation-menu");
+reg("navigationMenuTriggerStyle", "navigation-menu");
+reg("Popover", "popover");
+reg("PopoverTrigger", "popover");
+reg("PopoverContent", "popover");
+reg("HoverCard", "hover-card");
+reg("HoverCardTrigger", "hover-card");
+reg("HoverCardContent", "hover-card");
+reg("Tooltip", "tooltip");
+reg("TooltipTrigger", "tooltip");
+reg("TooltipContent", "tooltip");
+reg("Toaster", "toast");
+reg("Toast", "toast");
+reg("buttonVariants", "button");
 
 // Menus: Dropdown Menu, Context Menu and Menubar share Bootstrap's .menu markup and part names.
 const MENU_MODULES: Record<string, string> = { DropdownMenu: "dropdown-menu", ContextMenu: "context-menu", Menubar: "menubar" };
-/** Parts that are custom elements in Angular (the rest are directives on native elements). */
-const MENU_NG_ELEMENTS = new Set(["", "Menu", "Content", "Label", "Shortcut", "Sub", "SubContent"]);
 const MENU_PARTS = ["", "Menu", "Trigger", "Content", "Label", "Item", "CheckboxItem", "RadioGroup", "RadioItem", "Shortcut", "Separator", "Sub", "SubTrigger", "SubContent"];
 function menuPart(prefix: string, part: string): string {
   const comp = prefix + part;
-  return reg(comp, MENU_MODULES[prefix], MENU_NG_ELEMENTS.has(part) ? el_(`sb${kebab(comp)}`) : dir_(`sb${comp}`));
+  return reg(comp, MENU_MODULES[prefix]);
 }
 for (const prefix of Object.keys(MENU_MODULES)) {
   for (const part of MENU_PARTS) if (part !== "Menu" || prefix === "Menubar") menuPart(prefix, part);
@@ -519,26 +479,26 @@ function menuPrefix(el: El): string {
 }
 
 // Select and Combobox: Bootstrap's combobox (.select root, .menu / .menu-item options).
-reg("Select", "select", el_("sb-select"));
-reg("SelectTrigger", "select", dir_("sbSelectTrigger"));
-reg("SelectValue", "select", dir_("sbSelectValue"));
-reg("SelectContent", "select", dir_("sbSelectContent"));
-reg("SelectGroup", "select", dir_("sbSelectGroup"));
-reg("SelectLabel", "select", dir_("sbSelectLabel"));
-reg("SelectItem", "select", dir_("sbSelectItem"));
-reg("SelectSeparator", "select", dir_("sbSelectSeparator"));
-reg("Combobox", "combobox", el_("sb-combobox"), { angularImport: "SbSelect", ngModule: "select" });
-reg("ComboboxTrigger", "combobox", dir_("sbComboboxTrigger"));
-reg("ComboboxContent", "combobox", dir_("sbComboboxContent"));
-reg("ComboboxInput", "combobox", el_("sb-combobox-input"));
-reg("ComboboxEmpty", "combobox", dir_("sbComboboxEmpty"));
-reg("ComboboxList", "combobox", dir_("sbComboboxList"));
-reg("ComboboxControl", "combobox", el_("sb-combobox-control"));
-reg("ComboboxControlInput", "combobox", dir_("sbComboboxControlInput"));
-reg("ComboboxControlList", "combobox", dir_("sbComboboxControlList"));
-reg("ComboboxControlItem", "combobox", dir_("sbComboboxControlItem"));
+reg("Select", "select");
+reg("SelectTrigger", "select");
+reg("SelectValue", "select");
+reg("SelectContent", "select");
+reg("SelectGroup", "select");
+reg("SelectLabel", "select");
+reg("SelectItem", "select");
+reg("SelectSeparator", "select");
+reg("Combobox", "combobox");
+reg("ComboboxTrigger", "combobox");
+reg("ComboboxContent", "combobox");
+reg("ComboboxInput", "combobox");
+reg("ComboboxEmpty", "combobox");
+reg("ComboboxList", "combobox");
+reg("ComboboxControl", "combobox");
+reg("ComboboxControlInput", "combobox");
+reg("ComboboxControlList", "combobox");
+reg("ComboboxControlItem", "combobox");
 for (const part of ["Value", "Group", "Label", "Item", "Separator"]) {
-  reg(`Combobox${part}`, "combobox", dir_(`sbSelect${part}`), { angularImport: `SbSelect${part}`, ngModule: "select" });
+  reg(`Combobox${part}`, "combobox");
 }
 /** The option list of a ComboboxControl: a .menu next to a .combobox-control. */
 function isControlList(el: El | null): boolean {
@@ -557,20 +517,20 @@ function findUp(el: El, pred: (p: El) => boolean): El | null {
 }
 
 // Navbar, Nav Overflow, Scrollspy
-reg("Navbar", "navbar", dir_("sbNavbar"));
-reg("NavbarToggle", "navbar", dir_("sbNavbarToggle"));
-reg("NavbarContent", "navbar", dir_("sbNavbarContent"));
-reg("NavOverflow", "nav-overflow", el_("sb-nav-overflow"));
-reg("Scrollspy", "scrollspy", dir_("sbScrollspy"));
-reg("ScrollspyLink", "scrollspy", dir_("sbScrollspyLink"));
+reg("Navbar", "navbar");
+reg("NavbarToggle", "navbar");
+reg("NavbarContent", "navbar");
+reg("NavOverflow", "nav-overflow");
+reg("Scrollspy", "scrollspy");
+reg("ScrollspyLink", "scrollspy");
 
 // Tabs, Sidebar
-reg("Tabs", "tabs", el_("sb-tabs"));
-reg("TabsTrigger", "tabs", dir_("sbTabsTrigger"));
-reg("Sidebar", "sidebar", el_("sb-sidebar"));
-reg("SidebarTrigger", "sidebar", el_("sb-sidebar-trigger"));
-reg("SidebarMenuButton", "sidebar", dir_("sbSidebarMenuButton"));
-reg("SidebarMenuSkeleton", "sidebar", el_("sb-sidebar-menu-skeleton"));
+reg("Tabs", "tabs");
+reg("TabsTrigger", "tabs");
+reg("Sidebar", "sidebar");
+reg("SidebarTrigger", "sidebar");
+reg("SidebarMenuButton", "sidebar");
+reg("SidebarMenuSkeleton", "sidebar");
 
 function applyRule(el: El, parent: El | null, cls: string[]): Mapped | null {
   for (const r of RULES) {
@@ -599,8 +559,6 @@ function applyRule(el: El, parent: El | null, cls: string[]): Mapped | null {
       asChild,
       checked: false,
       bools: [...Object.entries(r.bools ?? {}).filter(([c]) => cls.includes(c)).map(([, b]) => b), ...attrBools],
-      ngDirective: asChild ? r.ngDirective : undefined,
-      ng: r.ngKeep ? { attrs: el.attrs.filter(([n]) => n !== "class" && (!dropped.has(n) || r.ngKeep!.includes(n))) } : undefined,
     };
   }
   return null;
@@ -613,7 +571,7 @@ function hasAncestor(el: El, c: string): boolean {
 
 interface Mapped {
   comp: string;
-  /** Native element the component renders (used for Angular directives and asChild links). */
+  /** Native element the component renders (used for asChild links). */
   tag: string;
   props: [string, string][];
   attrs: Attr[];
@@ -622,21 +580,15 @@ interface Mapped {
   asChild: boolean;
   /** Boolean "checked" state passed as a prop (Checkbox, Switch). */
   checked: boolean;
-  /** Non-string props: React `name={expr}`, Vue `:name="expr"`, Angular `[name]="expr"`. */
+  /** Non-string props: `name={expr}`. */
   exprProps?: [string, string][];
-  /** Boolean props set to true: React/Vue bare attribute, Angular `[name]="true"`. */
+  /** Boolean props set to true, as bare attributes. */
   bools?: string[];
-  /** Angular directive to use instead of the component's element (asChild on another tag). */
-  ngDirective?: string;
-  /** Angular overrides, where the Angular API differs from React/Vue. */
-  ng?: { tag?: string; props?: [string, string][]; exprProps?: [string, string][]; bools?: string[]; attrs?: Attr[]; children?: Node[]; classes?: string[]; checked?: boolean };
-  /** Vue overrides (e.g. `:class` where React takes `className={…}`). */
-  vue?: { exprProps?: [string, string][] };
   /** Generated children (already serialized), instead of `children`. */
-  rawChildren?: (fw: Framework, used: Set<string>) => string;
-  /** Verbatim text of a <pre>: React `{`…`}`, Vue a `code` const, Angular escaped text. */
+  rawChildren?: (used: Set<string>) => string;
+  /** Verbatim text of a <pre>: shown as `{`…`}`. */
   codeText?: string;
-  /** Non-component imports the React / Vue markup needs (buttonVariants, REGEXP_ONLY_DIGITS …). */
+  /** Non-component imports the markup needs (buttonVariants, REGEXP_ONLY_DIGITS …). */
   uses?: string[];
 }
 
@@ -683,21 +635,23 @@ function map(el: El, parent: El | null = null): Mapped | null {
 
   // Breadcrumb: <nav aria-label="breadcrumb"> around an <ol class="breadcrumb">.
   if (el.tag === "nav" && childEls(el).some((c) => classesOf(c).includes("breadcrumb"))) {
-    COMPONENTS.Breadcrumb ??= { module: "breadcrumb", angular: { directive: "sbBreadcrumb" }, angularImport: "SbBreadcrumb" };
+    COMPONENTS.Breadcrumb ??= { module: "breadcrumb" };
     return base("Breadcrumb", [], { attrs: without(el.attrs, "aria-label") });
   }
   // Table: <div class="table-container"><table class="table">…</table></div> is one <Table>.
   if (has("table-container")) {
     const table = childEls(el).find((c) => c.tag === "table" && classesOf(c).includes("table"));
     if (table && childEls(el).length === 1) {
-      COMPONENTS.Table ??= { module: "table", angular: { element: "sb-table" }, angularImport: "SbTable" };
-      return { ...base("Table", ["table-container"]), attrs: without(table.attrs), classes: classesOf(table).filter((c) => c !== "table"), children: table.children };
+      COMPONENTS.Table ??= { module: "table" };
+      // <Table> makes its container a tab stop itself, and names it by its caption or its own aria-label.
+      const label = findAll(table.children, (c) => c.tag === "caption").length ? null : attr(el, "aria-label");
+      return { ...base("Table", ["table-container"]), attrs: [...without(table.attrs), ...(label ? [["aria-label", label] as Attr] : [])], classes: classesOf(table).filter((c) => c !== "table"), children: table.children };
     }
   }
   // Aspect Ratio: ratio-16x9 etc. or --bs-ratio -> ratio={16 / 9}.
   const ratioClass = cls.find((c) => /^ratio-\d+x\d+$/.test(c));
   if (has("aspect-ratio")) {
-    COMPONENTS.AspectRatio ??= { module: "aspect-ratio", angular: { element: "sb-aspect-ratio" }, angularImport: "SbAspectRatio" };
+    COMPONENTS.AspectRatio ??= { module: "aspect-ratio" };
     const style = attr(el, "style") ?? "";
     const fromStyle = style.match(/--bs-ratio:\s*([^;]+);?\s*/);
     const ratio = ratioClass ? ratioClass.slice(6).replace("x", " / ") : fromStyle?.[1].trim();
@@ -709,7 +663,7 @@ function map(el: El, parent: El | null = null): Mapped | null {
   }
   // Separator: .separator (horizontal) or Bootstrap's .vr (vertical); role="separator" = not decorative.
   if ((has("separator") || (has("vr") && el.tag === "div")) && !has("btn-group-separator")) {
-    COMPONENTS.Separator ??= { module: "separator", angular: { element: "sb-separator" }, angularImport: "SbSeparator" };
+    COMPONENTS.Separator ??= { module: "separator" };
     return base("Separator", ["separator", "vr"], {
       props: has("vr") ? [["orientation", "vertical"]] : [],
       exprProps: attr(el, "role") === "separator" ? [["decorative", "false"]] : [],
@@ -719,7 +673,7 @@ function map(el: El, parent: El | null = null): Mapped | null {
   }
   // Progress: value from aria-valuenow, max when it isn't 100; the bar is built in.
   if (has("progress") && attr(el, "role") === "progressbar") {
-    COMPONENTS.Progress ??= { module: "progress", angular: { element: "sb-progress" }, angularImport: "SbProgress" };
+    COMPONENTS.Progress ??= { module: "progress" };
     const now = attr(el, "aria-valuenow");
     const max = attr(el, "aria-valuemax");
     return base("Progress", ["progress"], {
@@ -733,7 +687,7 @@ function map(el: El, parent: El | null = null): Mapped | null {
     const family = familyOf(el);
     if (family) {
       const comp = `${family.root}Content`;
-      COMPONENTS[comp] ??= { module: family.module, angular: { directive: `sb${comp}` }, angularImport: `Sb${comp}` };
+      COMPONENTS[comp] ??= { module: family.module };
       const kids = el.children;
       const isClose = (n?: Node) => Boolean(n && isEl(n) && classesOf(n).includes("btn-close"));
       const isHandle = (n?: Node) => Boolean(n && isEl(n) && classesOf(n).includes("drawer-handle"));
@@ -766,7 +720,7 @@ function map(el: El, parent: El | null = null): Mapped | null {
   }
   // Pagination links are buttons: ghost, outline when current (isActive), icon-sized by default.
   if (el.tag === "a" && has("btn") && parentHas("page-item")) {
-    COMPONENTS.PaginationLink ??= { module: "pagination", angular: { directive: "sbPaginationLink" }, angularImport: "SbPaginationLink" };
+    COMPONENTS.PaginationLink ??= { module: "pagination" };
     const size = has("btn-icon") ? null : has("btn-sm") ? "sm" : has("btn-lg") ? "lg" : "default";
     return base("PaginationLink", ["btn", "btn-text", "btn-outline", "btn-icon", "btn-sm", "btn-lg"], {
       props: size ? [["size", size]] : [],
@@ -778,7 +732,7 @@ function map(el: El, parent: El | null = null): Mapped | null {
   // Close Button: Bootstrap's .btn-close (the icon is CSS). Dialog / Sheet / Command close X's are
   // dropped by their content components before they get here. aria-label="Close" is the default.
   if (el.tag === "button" && has("btn-close")) {
-    reg("CloseButton", "close-button", dir_("sbCloseButton"));
+    reg("CloseButton", "close-button");
     return base("CloseButton", ["btn-close", "btn-close-sm"], {
       props: has("btn-close-sm") ? [["size", "sm"]] : [],
       attrs: without(el.attrs, "type", ...(attr(el, "aria-label") === "Close" ? ["aria-label"] : [])),
@@ -786,9 +740,9 @@ function map(el: El, parent: El | null = null): Mapped | null {
     });
   }
   // Chip: a <span>, a link (asChild / as="a"), an action <button> (asChild / as="button"), or a
-  // selectable <button aria-pressed> (defaultPressed; Angular has [defaultPressed] too, where Toggle takes [pressed]).
+  // selectable <button aria-pressed> (defaultPressed).
   if ((el.tag === "span" || el.tag === "a" || el.tag === "button") && has("chip")) {
-    reg("Chip", "chip", dir_("sbChip"));
+    reg("Chip", "chip");
     const pressed = attr(el, "aria-pressed");
     const selectable = el.tag === "button" && (pressed === "true" || pressed === "false");
     return base("Chip", ["chip", "chip-outline"], {
@@ -801,7 +755,7 @@ function map(el: El, parent: El | null = null): Mapped | null {
   }
   // aria-label="Remove" is ChipRemove's default; the X is built in.
   if (el.tag === "button" && has("chip-dismiss")) {
-    reg("ChipRemove", "chip", dir_("sbChipRemove"));
+    reg("ChipRemove", "chip");
     return base("ChipRemove", ["chip-dismiss"], {
       attrs: without(el.attrs, "type", ...(attr(el, "aria-label") === "Remove" ? ["aria-label"] : [])),
       children: [],
@@ -809,7 +763,7 @@ function map(el: El, parent: El | null = null): Mapped | null {
   }
   // List Group: a <ul> (an <ol> when numbered); any other element (div, nav) is asChild / as.
   if (has("list-group")) {
-    reg("ListGroup", "list-group", dir_("sbListGroup"));
+    reg("ListGroup", "list-group");
     const numbered = has("list-group-numbered");
     const props: [string, string][] = [];
     if (has("list-group-flush")) props.push(["variant", "flush"]);
@@ -823,7 +777,7 @@ function map(el: El, parent: El | null = null): Mapped | null {
   // List Group items: an <li>; <a>, <button>, <label> (actions) and <div> are asChild / as. The
   // component adds .list-group-item-action, aria-current="true" (active) and the disabled state.
   if (has("list-group-item")) {
-    reg("ListGroupItem", "list-group", dir_("sbListGroupItem"));
+    reg("ListGroupItem", "list-group");
     const isButton = el.tag === "button";
     const disabled = has("disabled") || (isButton && hasAttr(el, "disabled")) || attr(el, "aria-disabled") === "true";
     return base("ListGroupItem", ["list-group-item", "list-group-item-action", "active", "disabled"], {
@@ -851,9 +805,7 @@ function map(el: El, parent: El | null = null): Mapped | null {
     const siblings = parent ? childEls(parent).filter((c) => classesOf(c).includes("btn-check")) : [el];
     const shared = (c: string) => siblings.every((s) => classesOf(s).includes(c));
     const props: [string, string][] = [];
-    const ngProps: [string, string][] = [];
     for (const [c, k, v] of [["toggle-outline", "variant", "outline"], ["btn-sm", "size", "sm"], ["btn-lg", "size", "lg"]] as const) {
-      if (has(c)) ngProps.push([k, v]);
       if (has(c) && !shared(c)) props.push([k, v]);
     }
     if (input) props.unshift(["value", attr(input, "value") ?? ""]);
@@ -863,7 +815,6 @@ function map(el: El, parent: El | null = null): Mapped | null {
       attrs: [...without(el.attrs), ...inputAttrs],
       bools: input && hasAttr(input, "disabled") ? ["disabled"] : [],
       children: el.children.filter((c) => c !== input),
-      ng: { props: ngProps, bools: [], attrs: without(el.attrs), children: el.children },
     });
   }
   if (has("toggle-group")) {
@@ -890,7 +841,6 @@ function map(el: El, parent: El | null = null): Mapped | null {
       props,
       exprProps: [...spacingProps, ...exprProps],
       attrs,
-      ng: { props: [["type", multiple ? "multiple" : "single"]], exprProps: spacingProps },
     });
   }
   if (has("btn-group") || has("btn-group-vertical")) {
@@ -963,7 +913,6 @@ function map(el: El, parent: El | null = null): Mapped | null {
     const size: [string, string][] = has("form-control-sm") ? [["size", "sm"]] : [];
     return base("NativeSelect", ["form-control", "form-control-sm"], {
       props: size,
-      ng: { props: has("form-control-sm") ? [["controlSize", "sm"]] : [] },
     });
   }
   if (el.tag === "option" && parent && (parent.tag === "select" || parent.tag === "optgroup")) return base("NativeSelectOption", []);
@@ -975,14 +924,12 @@ function map(el: El, parent: El | null = null): Mapped | null {
     return base("RadioGroup", ["radio-group"], {
       props: checked ? [["defaultValue", attr(checked, "value") ?? ""]] : [],
       attrs: without(el.attrs, "role"),
-      ng: { props: [] },
     });
   }
   // Outside a .radio-group (Questionnaire's choices) a radio stays a native input: name and checked are its own.
   if (el.tag === "input" && has("radio") && hasAncestor(el, "radio-group")) {
     return base("RadioGroupItem", ["radio"], {
       attrs: without(el.attrs, "type", "name", "checked"),
-      ng: { attrs: [["type", "radio"], ...without(el.attrs, "type")] },
     });
   }
 
@@ -1043,7 +990,7 @@ function map(el: El, parent: El | null = null): Mapped | null {
     if (has("card-img")) return base("CardImage", ["card-img"]);
     // Image: .img-fluid and/or .img-thumbnail (card images above take precedence).
     if (has("img-fluid") || has("img-thumbnail")) {
-      COMPONENTS.Image ??= { module: "image", angular: { directive: "sbImage" }, angularImport: "SbImage" };
+      COMPONENTS.Image ??= { module: "image" };
       return base("Image", ["img-fluid", "img-thumbnail"], {
         bools: [...(has("img-fluid") ? ["fluid"] : []), ...(has("img-thumbnail") ? ["thumbnail"] : [])],
       });
@@ -1111,7 +1058,7 @@ function gridProp(cls: string[], name: string, prop: string, out: Pick<Mapped, "
 }
 
 function mapGrid(el: El, parent: El | null, cls: string[], base: MapContext["base"]): Mapped | null {
-  // Any element can be a row, a column or a container: React wraps it with asChild, Vue takes `as`.
+  // Any element can be a row, a column or a container: asChild wraps it.
   const asChild = el.tag !== "div";
   const out = { props: [] as [string, string][], exprProps: [] as [string, string][], bools: [] as string[], consumed: [] as string[] };
 
@@ -1192,7 +1139,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     const grip = childEls(el).some((c) => classesOf(c).includes("resizable-handle-grip"));
     return base("ResizableHandle", ["resizable-handle"], {
       bools: grip ? ["withHandle"] : [],
-      attrs: without(el.attrs, "role", "tabindex", "aria-orientation"),
+      attrs: without(el.attrs, "role", "tabindex", "aria-orientation", ...(attr(el, "aria-label") === "Resize" ? ["aria-label"] : [])),
       children: [],
     });
   }
@@ -1216,7 +1163,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     let style = attr(el, "style") ?? "";
     const counter = takeStyle(style, "counter-reset");
     const start = numbered ? counter.value?.match(/^line\s+(-?\d+)$/) : null;
-    if (start) style = takeStyle(counter.rest, "--code-block-gutter").rest;
+    if (start) style = takeStyle(counter.rest, "--sb-code-block-gutter").rest;
     return base("CodeBlockContent", ["code-block-content", "code-block-numbered", "code-block-wrap"], {
       bools: [...(numbered ? ["lineNumbers"] : []), ...(has("code-block-wrap") ? ["wrap"] : [])],
       exprProps: start ? [["startLine", String(Number(start[1]) + 1)]] : [],
@@ -1241,7 +1188,6 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     return base("Accordion", ["accordion"], {
       props, exprProps,
       bools: single ? ["collapsible"] : [],
-      ng: { props: props.map(([k, v]) => [k === "defaultValue" ? "value" : k, v]) },
     });
   }
   if (tag === "details" && has("accordion-item")) {
@@ -1263,7 +1209,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
   // ----- Collapsible -------------------------------------------------------------
   if (tag === "div" && has("collapsible") && !has("trace-collapsible")) {
     const open = childEls(el).some((c) => classesOf(c).includes("collapse") && classesOf(c).includes("show"));
-    return base("Collapsible", ["collapsible"], { bools: open ? ["defaultOpen"] : [], ng: { bools: open ? ["open"] : [] } });
+    return base("Collapsible", ["collapsible"], { bools: open ? ["defaultOpen"] : [] });
   }
 
   // ----- Calendar / Date Picker (Bootstrap Datepicker) ----------------------------
@@ -1302,7 +1248,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     const { props, exprProps, attrs } = datepickerProps(el);
     return base("DatePicker", ["form-control", "date-picker"], {
       props, exprProps,
-      attrs: attrs.filter(([n]) => n !== "type"),
+      attrs: attrs.filter(([n]) => !["type", "role", "aria-haspopup", "aria-expanded"].includes(n)),
       children: [],
     });
   }
@@ -1331,8 +1277,6 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     return base("CommandInput", ["command-input-wrapper", "command-input"], {
       attrs,
       children: [],
-      // <sb-command-input> forwards aria-label to its inner <input> through the ariaLabel input.
-      ng: { attrs: attrs.map(([n, v]): Attr => [n === "aria-label" ? "ariaLabel" : n, v]) },
     });
   }
   if (has("command-group")) {
@@ -1350,13 +1294,11 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     const open = hasAttr(el, "open") || childEls(el).some((c) => classesOf(c).includes("collapse") && classesOf(c).includes("show"));
     return base("TraceCollapsible", ["trace-collapsible", "collapsible"], {
       bools: open ? ["defaultOpen"] : [],
-      ng: { tag: "div", bools: open ? ["open"] : [], attrs: without(el.attrs, "open") },
       attrs: without(el.attrs, "open"),
     });
   }
   if (tag === "summary" && has("trace-collapsible-trigger")) {
     return base("TraceCollapsibleTrigger", ["trace-collapsible-trigger"], {
-      ng: { tag: "button" },
       children: dropChildren(el.children, (c) => classesOf(c).includes("collapsible-icon") || classesOf(c).includes("trace-icon") && classesOf(c).includes("collapsible-icon")),
     });
   }
@@ -1388,10 +1330,8 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     const value = input ? attr(input, "value") : null;
     const inputAttrs = input ? input.attrs.filter(([n]) => !["type", "class", "autocomplete", "maxlength", "value"].includes(n)) : [];
     const ind = indentOf(el);
-    const slots = (fw: Framework, used: Set<string>) => {
-      const [group, slot, sep] = fw === "angular"
-        ? ["sb-input-otp-group", (i: number) => `<sb-input-otp-slot [index]="${i}" />`, "<sb-input-otp-separator />"]
-        : ["InputOTPGroup", (i: number) => (fw === "react" ? `<InputOTPSlot index={${i}} />` : `<InputOTPSlot :index="${i}" />`), "<InputOTPSeparator />"];
+    const slots = (used: Set<string>) => {
+      const [group, slot, sep] = ["InputOTPGroup", (i: number) => `<InputOTPSlot index={${i}} />`, "<InputOTPSeparator />"];
       used.add("InputOTPGroup");
       used.add("InputOTPSlot");
       if (groups.length > 1) used.add("InputOTPSeparator");
@@ -1399,20 +1339,12 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
       const parts = groups.map((g) => `${ind}  <${group}>\n${Array.from({ length: g }, () => `${ind}    ${slot(i++)}`).join("\n")}\n${ind}  </${group}>`);
       return `\n${parts.join(`\n${ind}  ${sep}\n`)}\n${ind}`;
     };
-    // Angular's inputs for the inner <input>: inputId, aria-label (an aliased input), invalid.
-    const ngAttrs = inputAttrs.flatMap(([n, v]): Attr[] =>
-      n === "id" ? [["inputId", v]] : n === "aria-invalid" ? (v === "true" ? [["invalid", null]] : []) : [[n, v]]);
     return base("InputOTP", ["otp", "otp-sm", "otp-lg"], {
       props: [...(size ? [["size", size] as [string, string]] : []), ...(value != null ? [["defaultValue", value] as [string, string]] : [])],
       exprProps: [["maxLength", String(length)], ...(pattern ? [["pattern", pattern] as [string, string]] : [])],
       attrs: [...without(el.attrs, "data-bs-otp", "data-bs-groups", "data-bs-type"), ...inputAttrs],
       uses: pattern ? [pattern] : [],
       rawChildren: slots,
-      ng: {
-        props: [...(size ? [["size", size] as [string, string]] : []), ...(type && OTP_PATTERN_VALUES[type] ? [["pattern", OTP_PATTERN_VALUES[type]] as [string, string]] : []), ...(value != null ? [["value", value] as [string, string]] : [])],
-        exprProps: [["maxLength", String(length)]],
-        attrs: [...without(el.attrs, "data-bs-otp", "data-bs-groups", "data-bs-type"), ...ngAttrs],
-      },
     });
   }
 
@@ -1472,7 +1404,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
       : undefined;
     const value = selected ? attr(selected, "data-bs-value") : null;
     const props: [string, string][] = [...(name ? [["name", name] as [string, string]] : []), ...(value != null ? [["defaultValue", value] as [string, string]] : [])];
-    return base(fam, ["select"], { props, ng: { props: props.map(([k, v]) => [k === "defaultValue" ? "value" : k, v]) } });
+    return base(fam, ["select"], { props });
   }
   if (tag === "button" && has("combobox-toggle")) {
     const combo = has("combobox-trigger");
@@ -1498,7 +1430,6 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     return base("ComboboxInput", ["combobox-search"], {
       attrs: [...without(el.attrs), ...inputAttrs],
       children: [],
-      ng: { attrs: [...without(el.attrs), ...inputAttrs.map(([n, v]): Attr => [n === "aria-label" ? "ariaLabel" : n, v])] },
     });
   }
   if (has("combobox-no-results")) return base("ComboboxEmpty", ["combobox-no-results", "d-none"]);
@@ -1532,7 +1463,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
   }
   if (has("select-group")) return base(`${selectFamily(el)}Group`, ["select-group"], { attrs: without(el.attrs, "role", "aria-labelledby") });
   if (has("menu-header") && hasAncestor(el, "select-content")) return base(`${selectFamily(el)}Label`, ["menu-header"], { attrs: without(el.attrs, "id") });
-  if (tag === "hr" && has("menu-divider") && hasAncestor(el, "select-content")) return base(`${selectFamily(el)}Separator`, ["menu-divider"]);
+  if (tag === "hr" && has("menu-divider") && hasAncestor(el, "select-content")) return base(`${selectFamily(el)}Separator`, ["menu-divider"], { attrs: without(el.attrs, "role") });
   if (tag === "button" && has("menu-item") && attr(el, "role") === "option") {
     return base(`${selectFamily(el)}Item`, ["menu-item", "selected"], {
       props: [["value", attr(el, "data-bs-value") ?? ""]],
@@ -1547,12 +1478,12 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     // The root renders the hidden anchor the menu opens from.
     return base(menuPart("ContextMenu", ""), ["context-menu"], { children: dropChildren(el.children, (c) => classesOf(c).includes("context-menu-anchor")) });
   }
-  if (has("context-menu-trigger")) return base(menuPart("ContextMenu", "Trigger"), ["context-menu-trigger"]);
+  if (has("context-menu-trigger")) return base(menuPart("ContextMenu", "Trigger"), ["context-menu-trigger"], { attrs: without(el.attrs, "tabindex", "aria-keyshortcuts", ...(attr(el, "role") === "group" ? ["role"] : [])) });
   if (has("menubar")) return base(menuPart("Menubar", ""), ["menubar"]);
   if (has("menubar-menu")) return base(menuPart("Menubar", "Menu"), ["menubar-menu"]);
   if (tag === "button" && has("menubar-trigger")) {
     const builtIn = ["data-bs-toggle", "aria-haspopup", "aria-expanded", ...(attr(el, "data-bs-offset") === "-4,8" ? ["data-bs-offset"] : [])];
-    return base(menuPart("Menubar", "Trigger"), ["menubar-trigger"], { attrs: without(el.attrs, "type", ...builtIn), ng: { attrs: without(el.attrs, ...builtIn) } });
+    return base(menuPart("Menubar", "Trigger"), ["menubar-trigger"], { attrs: without(el.attrs, "type", ...builtIn) });
   }
   if (tag === "div" && has("menu")) {
     return base(menuPart(menuPrefix(el), parentHas("submenu") ? "SubContent" : "Content"), ["menu"], { attrs: without(el.attrs, "role") });
@@ -1574,21 +1505,20 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     };
     const consumed = ["menu-item", "menu-item-inset", "theme-danger"];
     if (parentHas("submenu") && parent && childEls(parent)[0] === el) {
-      return base(menuPart(prefix, "SubTrigger"), consumed, { ...common, bools: inset, ng: { attrs: without(el.attrs, ...drop) } });
+      return base(menuPart(prefix, "SubTrigger"), consumed, { ...common, bools: inset });
     }
     if (role === "menuitemcheckbox") {
       const checked = attr(el, "aria-checked") === "true";
-      return base(menuPart(prefix, "CheckboxItem"), consumed, { ...common, checked, ng: { attrs: without(el.attrs, ...drop), checked: false, bools: checked ? ["checked"] : [] } });
+      return base(menuPart(prefix, "CheckboxItem"), consumed, { ...common, checked });
     }
     if (role === "menuitemradio") {
-      return base(menuPart(prefix, "RadioItem"), consumed, { ...common, props: [["value", attr(el, "value") ?? ""]], ng: { attrs: without(el.attrs, ...drop) } });
+      return base(menuPart(prefix, "RadioItem"), consumed, { ...common, props: [["value", attr(el, "value") ?? ""]] });
     }
     return base(menuPart(prefix, "Item"), consumed, {
       ...common,
       props: has("theme-danger") ? [["variant", "destructive"]] : [],
       bools: inset,
       asChild: tag === "a",
-      ng: { attrs: without(el.attrs, ...drop) },
     });
   }
 
@@ -1598,7 +1528,6 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     return base("NavigationMenuTrigger", ["navigation-menu-trigger"], {
       attrs: without(el.attrs, "type", ...builtIn),
       children: dropChildren(el.children, (c) => c.tag === "svg"),
-      ng: { attrs: without(el.attrs, ...builtIn) },
     });
   }
   if (tag === "a" && has("navigation-menu-link")) {
@@ -1608,9 +1537,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
       bools: has("active") ? ["active"] : [],
       attrs: without(el.attrs, ...(has("active") ? ["aria-current"] : [])),
       exprProps: trigger ? [["className", `navigationMenuTriggerStyle(${others ? `{ className: '${others}' }` : ""})`]] : [],
-      vue: { exprProps: trigger ? [["class", `navigationMenuTriggerStyle(${others ? `{ class: '${others}' }` : ""})`]] : [] },
       uses: trigger ? ["navigationMenuTriggerStyle"] : [],
-      ng: { exprProps: [], classes: trigger ? cls.filter((c) => !["navigation-menu-link", "active"].includes(c)) : undefined },
     });
   }
 
@@ -1660,7 +1587,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     const active = findAll(el.children, (c) => classesOf(c).includes("nav-link") && classesOf(c).includes("active"))[0];
     const value = active ? attr(active, "data-value") : null;
     const props: [string, string][] = [...(value ? [["defaultValue", value] as [string, string]] : []), ...(has("tabs-vertical") ? [["orientation", "vertical"] as [string, string]] : [])];
-    return base("Tabs", ["tabs", "tabs-vertical"], { props, ng: { props: props.map(([k, v]) => [k === "defaultValue" ? "value" : k, v]) } });
+    return base("Tabs", ["tabs", "tabs-vertical"], { props });
   }
   if (tag === "button" && has("nav-link") && parentHas("tabs-list")) {
     return base("TabsTrigger", ["nav-link", "active"], {
@@ -1679,7 +1606,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
       props: expand === "md" ? [] : [["expand", expand]],
       bools: has("navbar-sticky") ? ["sticky"] : [],
       children: container ? container.children : el.children,
-      rawChildren: container ? (fw, used) => serialize(container.children, fw, used, container).replace(/\n {2}/g, "\n") : undefined,
+      rawChildren: container ? (used) => serialize(container.children, used, container).replace(/\n {2}/g, "\n") : undefined,
     });
   }
   // The menu icon, drawer target and label are built in.
@@ -1701,7 +1628,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
       props,
       attrs: without(el.attrs, "id", "aria-labelledby"),
       children: body ? body.children : [],
-      rawChildren: body ? (fw, used) => serialize(body.children, fw, used, body).replace(/\n {2}/g, "\n") : undefined,
+      rawChildren: body ? (used) => serialize(body.children, used, body).replace(/\n {2}/g, "\n") : undefined,
     });
   }
 
@@ -1721,7 +1648,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
       exprProps: threshold ? [["threshold", threshold]] : [],
       attrs: without(el.attrs, "data-bs-toggle", "data-bs-threshold", "data-bs-collapse-below"),
       children: items,
-      rawChildren: list ? (fw, used) => serialize(items, fw, used, list).replace(/\n {2}/g, "\n") : undefined,
+      rawChildren: list ? (used) => serialize(items, used, list).replace(/\n {2}/g, "\n") : undefined,
     });
   }
 
@@ -1761,7 +1688,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
       attrs: without(el.attrs, "id", "aria-label", "data-state", "data-collapsible", "data-variant", "data-side", "data-bs-attribute", "data-bs-value"),
       children: inner ? inner.children : el.children,
       // The inner wrapper is built in: its content moves up one level.
-      rawChildren: inner ? (fw, used) => serialize(inner.children, fw, used, inner).replace(/\n {2}/g, "\n") : undefined,
+      rawChildren: inner ? (used) => serialize(inner.children, used, inner).replace(/\n {2}/g, "\n") : undefined,
     });
   }
   if (has("sidebar-trigger")) return base("SidebarTrigger", ["sidebar-trigger"], { children: [] });
@@ -1809,11 +1736,10 @@ function styleObject(css: string): string {
   return /(^|;)\s*--/.test(css) ? `{{ ${entries.join(", ")} } as React.CSSProperties}` : `{{ ${entries.join(", ")} }}`;
 }
 
-function attrString(attrs: Attr[], fw: Framework | "html", formField = false): string {
+function attrString(attrs: Attr[], formField = false): string {
   const choice = attrs.some(([n, v]) => n === "type" && (v === "radio" || v === "checkbox"));
   return attrs
     .map(([name, value]) => {
-      if (fw !== "react") return value === null ? ` ${name}` : ` ${name}="${value}"`;
       if (name === "style" && value !== null) return ` style=${styleObject(value)}`;
       let n = JSX_ATTRS[name] ?? name;
       if (formField && name === "value" && !choice) n = "defaultValue";
@@ -1844,14 +1770,6 @@ function jsxText(s: string): string {
   return `${lead}{${jsString(decode(core))}}${trail}`;
 }
 
-/** Text nodes, escaped for each template syntax (`{` in JSX; `{`, `}`, `@` in Angular; `{{` in Vue). */
-function escText(s: string, fw: Framework | "html"): string {
-  if (fw === "react") return jsxText(s);
-  if (fw === "angular") return s.replace(/[{}@]/g, (c) => ({ "{": "&#123;", "}": "&#125;", "@": "&#64;" })[c]!);
-  if (fw === "vue") return s.replace(/\{\{/g, "&#123;&#123;");
-  return s;
-}
-
 /** Leading whitespace of the line a node starts on (from the text before it). */
 function indentAt(nodes: Node[], i: number): string {
   const prev = nodes[i - 1];
@@ -1863,25 +1781,15 @@ function indentOf(el: El): string {
   return p ? indentAt(p.children, p.children.indexOf(el)) : "";
 }
 
-/** `const code = \`…\`` declarations for the Vue <script setup> (verbatim <pre> text). */
-let VUE_DECLS: string[] = [];
-function declareCode(text: string): string {
-  const name = VUE_DECLS.length ? `code${VUE_DECLS.length + 1}` : "code";
-  VUE_DECLS.push(`const ${name} = ${templateLiteral(text)};`);
-  return name;
-}
-
-
 // ---------------------------------------------------------------------------
 // Overlays: Bootstrap has no root element. A trigger (`data-bs-toggle` + `data-bs-target`)
 // and its target (`<dialog id>`) become one root component (<Dialog>…</Dialog>), and
-// triggers / close buttons compose with Button (React asChild, Vue `as`, Angular directive).
+// triggers / close buttons compose with Button (asChild).
 // ---------------------------------------------------------------------------
 
 interface Family {
   root: string;
   module: string;
-  ngRoot: string;
   trigger: string;
   close: string;
   /** Props on the root, from the target's classes. */
@@ -1889,11 +1797,11 @@ interface Family {
 }
 
 const FAMILIES: Record<string, Family> = {
-  AlertDialog: { root: "AlertDialog", module: "alert-dialog", ngRoot: "sb-alert-dialog", trigger: "AlertDialogTrigger", close: "AlertDialogCancel" },
-  Dialog: { root: "Dialog", module: "dialog", ngRoot: "sb-dialog", trigger: "DialogTrigger", close: "DialogClose" },
-  Sheet: { root: "Sheet", module: "sheet", ngRoot: "sb-sheet", trigger: "SheetTrigger", close: "SheetClose" },
+  AlertDialog: { root: "AlertDialog", module: "alert-dialog", trigger: "AlertDialogTrigger", close: "AlertDialogCancel" },
+  Dialog: { root: "Dialog", module: "dialog", trigger: "DialogTrigger", close: "DialogClose" },
+  Sheet: { root: "Sheet", module: "sheet", trigger: "SheetTrigger", close: "SheetClose" },
   Drawer: {
-    root: "Drawer", module: "drawer", ngRoot: "sb-drawer", trigger: "DrawerTrigger", close: "DrawerClose",
+    root: "Drawer", module: "drawer", trigger: "DrawerTrigger", close: "DrawerClose",
     rootProps: (t) => {
       const c = classesOf(t);
       const d = c.includes("drawer-top") ? "top" : c.includes("drawer-start") ? "left" : c.includes("drawer-end") ? "right" : null;
@@ -1902,11 +1810,11 @@ const FAMILIES: Record<string, Family> = {
   },
 };
 for (const f of Object.values(FAMILIES)) {
-  COMPONENTS[f.root] ??= { module: f.module, angular: { element: f.ngRoot }, angularImport: `Sb${f.root}` };
-  COMPONENTS[f.trigger] ??= { module: f.module, angular: { directive: `sb${f.trigger}` }, angularImport: `Sb${f.trigger}` };
-  COMPONENTS[f.close] ??= { module: f.module, angular: { directive: `sb${f.close}` }, angularImport: `Sb${f.close}` };
+  COMPONENTS[f.root] ??= { module: f.module };
+  COMPONENTS[f.trigger] ??= { module: f.module };
+  COMPONENTS[f.close] ??= { module: f.module };
 }
-COMPONENTS.AlertDialogAction ??= { module: "alert-dialog", angular: { directive: "sbAlertDialogAction" }, angularImport: "SbAlertDialogAction" };
+COMPONENTS.AlertDialogAction ??= { module: "alert-dialog" };
 
 /** Family of an overlay target, from its classes. */
 function familyOf(el: El): Family | null {
@@ -1981,11 +1889,8 @@ function composedPart(node: El): string | null {
   return closeComponent(node);
 }
 
-/** Vue triggers that render an <a> by default (no `as="a"` needed). */
-const VUE_ANCHOR_PARTS = new Set(["HoverCardTrigger"]);
-
-/** <XTrigger asChild><Button …>, <XTrigger :as="Button" …>, <button sbButton … sbXTrigger>. */
-function composed(node: El, comp: string, fw: Framework, used: Set<string>, parent: El | null): string {
+/** <XTrigger asChild><Button …>. */
+function composed(node: El, comp: string, used: Set<string>, parent: El | null): string {
   used.add(comp);
   const attrs0 = node.attrs.filter(([n]) => !OVERLAY_ATTRS.includes(n)).map(([n, v]): Attr =>
     [n, n === "class" && v ? v.split(/\s+/).filter((c) => !COMPOSED_CLASSES.includes(c)).join(" ") : v]);
@@ -1993,43 +1898,23 @@ function composed(node: El, comp: string, fw: Framework, used: Set<string>, pare
   PARENT.set(clean, PARENT.get(node) ?? null);
   const inner = map(clean, parent);
   if (!inner || inner.comp !== "Button") {
-    // Not a button: the part renders a <button type="button"> itself, or (React asChild / Vue `as`) the element.
-    const attrs = attrString(fw === "angular" || node.tag !== "button" ? clean.attrs : without(clean.attrs, "type").concat(clean.attrs.filter(([n]) => n === "class")), fw);
-    const children = serialize(clean.children, fw, used, node);
-    if (fw === "angular") return `<${node.tag} ${COMPONENTS[comp].angular && "directive" in COMPONENTS[comp].angular ? (COMPONENTS[comp].angular as { directive: string }).directive : ""}${attrs}>${children}</${node.tag}>`;
-    if (node.tag !== "button" && fw === "react") return `<${comp} asChild><${node.tag}${attrs}>${children}</${node.tag}></${comp}>`;
-    if (node.tag !== "button") return `<${comp} as="${node.tag}"${attrs}>${children}</${comp}>`;
+    // Not a button: the part renders a <button type="button"> itself, or (asChild) the element.
+    const attrs = attrString(node.tag !== "button" ? clean.attrs : without(clean.attrs, "type").concat(clean.attrs.filter(([n]) => n === "class")));
+    const children = serialize(clean.children, used, node);
+    if (node.tag !== "button") return `<${comp} asChild><${node.tag}${attrs}>${children}</${node.tag}></${comp}>`;
     return `<${comp}${attrs}>${children}</${comp}>`;
   }
-  if (fw === "react") {
-    used.add("Button");
-    return `<${comp} asChild>${componentElement(inner, "react", used, clean)}</${comp}>`;
-  }
-  if (fw === "vue" && inner.asChild) {
-    // A link styled as a button: the part renders the <a>, buttonVariants() gives the classes.
-    used.add("buttonVariants");
-    const args = inner.props.map(([k, v]) => `${k}: '${v}'`);
-    if (inner.classes.length) args.push(`class: '${inner.classes.join(" ")}'`);
-    const as = VUE_ANCHOR_PARTS.has(comp) ? "" : ` as="a"`;
-    const children = serialize(inner.children, "vue", used, clean);
-    return `<${comp}${as}${attrString(inner.attrs, "vue")} :class="buttonVariants(${args.length ? `{ ${args.join(", ")} }` : ""})">${children}</${comp}>`;
-  }
   used.add("Button");
-  if (fw === "vue") {
-    const b = componentElement(inner, "vue", used, clean);
-    return b.replace(/^<Button\b/, `<${comp} :as="Button"`).replace(/<\/Button>$/, `</${comp}>`);
-  }
-  const directive = (COMPONENTS[comp].angular as { directive: string }).directive;
-  return angularElement(inner, used, clean).replace(/^(<\w+ sbButton)/, `$1 ${directive}`);
+  return `<${comp} asChild>${componentElement(inner, used, clean)}</${comp}>`;
 }
 
-function overlayRoot(root: El, fw: Framework, used: Set<string>, parent: El | null): string {
+function overlayRoot(root: El, used: Set<string>, parent: El | null): string {
   const { family, props, indent } = OVERLAY.get(root)!;
   used.add(family.root);
   // The children are the trigger and its target, already grouped: don't group them again.
-  const inner = serialize(root.children, fw, used, parent, false).replace(/\n/g, "\n  ");
+  const inner = serialize(root.children, used, parent, false).replace(/\n/g, "\n  ");
   const p = props.map(([k, v]) => ` ${k}="${v}"`).join("");
-  const tag = fw === "angular" ? family.ngRoot : family.root;
+  const tag = family.root;
   return `<${tag}${p}>\n${indent}  ${inner}\n${indent}</${tag}>`;
 }
 
@@ -2076,7 +1961,7 @@ function groupParts(nodes: Node[]): Node[] {
       const checked = run.filter(isEl).find((r) => attr(r, "aria-checked") === "true");
       const value = checked ? attr(checked, "value") ?? "" : null;
       const comp = menuPart(menuPrefix(n), "RadioGroup");
-      out.push(wrapRun(out, run, { comp, tag: "ng-container", props: value !== null ? [["defaultValue", value]] : [], ng: { props: value !== null ? [["value", value]] : [] } }));
+      out.push(wrapRun(out, run, { comp, tag: "ng-container", props: value !== null ? [["defaultValue", value]] : [] }));
       i = last;
       continue;
     }
@@ -2106,72 +1991,55 @@ function groupParts(nodes: Node[]): Node[] {
   return out;
 }
 
-function wrapped(node: El, fw: Framework, used: Set<string>, parent: El | null): string {
+function wrapped(node: El, used: Set<string>, parent: El | null): string {
   const { mapped, indent } = WRAPS.get(node)!;
   const m: Mapped = {
     ...mapped,
     // The run is grouped already: don't group it again.
-    rawChildren: (f, u) => `\n${indent}  ${serialize(node.children, f, u, parent, false).replace(/\n/g, "\n  ")}\n${indent}`,
+    rawChildren: (u) => `\n${indent}  ${serialize(node.children, u, parent, false).replace(/\n/g, "\n  ")}\n${indent}`,
   };
   used.add(m.comp);
-  return fw === "angular" ? angularElement(m, used, node) : componentElement(m, fw, used, node);
+  return componentElement(m, used, node);
 }
 
 // Tooltip: Bootstrap's data-bs-toggle="tooltip" on the trigger itself.
 const TOOLTIP_ATTRS = ["data-bs-toggle", "data-bs-title", "data-bs-placement"];
 
 /** <Tooltip><TooltipTrigger asChild>…</TooltipTrigger><TooltipContent>…</TooltipContent></Tooltip> */
-function tooltip(node: El, fw: "react" | "vue", used: Set<string>, parent: El | null, ind: string): string {
+function tooltip(node: El, used: Set<string>, parent: El | null, ind: string): string {
   const title = attr(node, "data-bs-title") ?? "";
   const side = attr(node, "data-bs-placement");
   const clean: El = { ...node, attrs: node.attrs.filter(([n]) => !TOOLTIP_ATTRS.includes(n)) };
   PARENT.set(clean, PARENT.get(node) ?? null);
   used.add("Tooltip");
   used.add("TooltipContent");
-  const trigger = composed(clean, "TooltipTrigger", fw, used, parent).replace(/\n/g, "\n  ");
-  const content = `<TooltipContent${side && side !== "top" ? ` side="${side}"` : ""}>${escText(title, fw)}</TooltipContent>`;
+  const trigger = composed(clean, "TooltipTrigger", used, parent).replace(/\n/g, "\n  ");
+  const content = `<TooltipContent${side && side !== "top" ? ` side="${side}"` : ""}>${jsxText(title)}</TooltipContent>`;
   return `<Tooltip>\n${ind}  ${trigger}\n${ind}  ${content}\n${ind}</Tooltip>`;
 }
 
-/** Angular: the trigger keeps its element and takes the sbTooltip directive. */
-function angularTooltip(node: El, used: Set<string>): El {
-  used.add("Tooltip");
-  const side = attr(node, "data-bs-placement");
-  const el: El = {
-    ...node,
-    attrs: [...node.attrs.filter(([n]) => !TOOLTIP_ATTRS.includes(n)), ["sbTooltip", attr(node, "data-bs-title") ?? ""], ...(side && side !== "top" ? [["sbTooltipSide", side] as Attr] : [])],
-  };
-  PARENT.set(el, PARENT.get(node) ?? null);
-  return el;
-}
-
-function serialize(nodes: Node[], fw: Framework, used: Set<string>, parent: El | null = null, group = true): string {
+function serialize(nodes: Node[], used: Set<string>, parent: El | null = null, group = true): string {
   const list = group ? groupParts(groupOverlays(nodes)) : nodes;
   return list
-    .map((n, i) => {
-      if (n.type === "text") return escText(n.value, fw);
-      if (n.type === "comment") return fw === "react" ? `{/*${n.value}*/}` : `<!--${n.value}-->`;
-      if (OVERLAY.has(n)) return overlayRoot(n, fw, used, parent);
-      if (WRAPS.has(n)) return wrapped(n, fw, used, parent);
-      let node = n;
-      if (attr(node, "data-bs-toggle") === "tooltip" && !hasTooltipProp(node)) {
-        if (fw !== "angular") return tooltip(node, fw, used, parent, indentAt(list, i));
-        node = angularTooltip(node, used);
-      }
+    .map((node, i) => {
+      if (node.type === "text") return jsxText(node.value);
+      if (node.type === "comment") return `{/*${node.value}*/}`;
+      if (OVERLAY.has(node)) return overlayRoot(node, used, parent);
+      if (WRAPS.has(node)) return wrapped(node, used, parent);
+      if (attr(node, "data-bs-toggle") === "tooltip" && !hasTooltipProp(node)) return tooltip(node, used, parent, indentAt(list, i));
       const comp = COMPOSED.get(node) ?? composedPart(node);
-      if (comp) return composed(node, comp, fw, used, parent);
+      if (comp) return composed(node, comp, used, parent);
       const m = map(node, parent);
-      if (!m || (fw === "angular" && "plain" in COMPONENTS[m.comp].angular)) {
-        if (m && fw !== "angular") used.add(m.comp);
+      if (!m) {
         const formField = ["input", "select", "textarea"].includes(node.tag);
-        const attrs = attrString(node.attrs, fw, formField);
+        const attrs = attrString(node.attrs, formField);
         const isVoid = VOID.has(node.tag.toLowerCase());
-        if (isVoid) return fw === "react" ? `<${node.tag}${attrs} />` : `<${node.tag}${attrs}>`;
-        return `<${node.tag}${attrs}>${serialize(node.children, fw, used, node)}</${node.tag}>`;
+        if (isVoid) return `<${node.tag}${attrs} />`;
+        return `<${node.tag}${attrs}>${serialize(node.children, used, node)}</${node.tag}>`;
       }
       used.add(m.comp);
-      if (fw !== "angular") for (const u of m.uses ?? []) used.add(u);
-      return fw === "angular" ? angularElement(m, used, node) : componentElement(m, fw, used, node);
+      for (const u of m.uses ?? []) used.add(u);
+      return componentElement(m, used, node);
     })
     .join("");
 }
@@ -2179,174 +2047,72 @@ function serialize(nodes: Node[], fw: Framework, used: Set<string>, parent: El |
 /** Sidebar menu buttons take their tooltip as a prop instead. */
 const hasTooltipProp = (el: El) => classesOf(el).includes("sidebar-menu-button");
 
-function kebab(s: string): string {
-  return s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
-}
-
-function componentElement(m: Mapped, fw: "react" | "vue", used: Set<string>, node: El): string {
-  const name = (k: string) => (fw === "vue" ? kebab(k) : k);
-  const props = m.props.map(([k, v]) => ` ${name(k)}="${v}"`).join("");
-  const exprList = [...((fw === "vue" ? m.vue?.exprProps : undefined) ?? m.exprProps ?? [])];
-  if (m.codeText !== undefined && fw === "vue") exprList.push(["code", declareCode(m.codeText)]);
-  // Vue expressions sit inside a double-quoted attribute, so string literals use single quotes.
-  const exprs = exprList.map(([k, v]) => (fw === "react" ? ` ${k}={${v}}` : ` :${kebab(k)}="${v.replace(/"/g, "'")}"`)).join("");
-  const bools = (m.bools ?? []).map((b) => ` ${name(b)}`).join("");
-  const checked = m.checked ? (fw === "react" ? " defaultChecked" : " default-checked") : "";
-  const text = m.children.length === 1 && m.children[0].type === "text" ? m.children[0].value : null;
-  const children = m.rawChildren ? m.rawChildren(fw, used)
-    : m.codeText !== undefined ? (fw === "react" ? `{${templateLiteral(m.codeText)}}` : "")
-    // Vue condenses runs of spaces in text: a code line's indentation goes in a string.
-    : fw === "vue" && m.comp === "CodeBlockLine" && text !== null && /^\s|\s\s/.test(text) && !text.includes("}}") ? `{{ ${jsString(decode(text))} }}`
-    : serialize(m.children, fw, used, node);
-  if (m.asChild && fw === "react") {
+function componentElement(m: Mapped, used: Set<string>, node: El): string {
+  const props = m.props.map(([k, v]) => ` ${k}="${v}"`).join("");
+  const exprs = (m.exprProps ?? []).map(([k, v]) => ` ${k}={${v}}`).join("");
+  const bools = (m.bools ?? []).map((b) => ` ${b}`).join("");
+  const checked = m.checked ? " defaultChecked" : "";
+  const children = m.rawChildren ? m.rawChildren(used)
+    : m.codeText !== undefined ? `{${templateLiteral(m.codeText)}}`
+    : serialize(m.children, used, node);
+  if (m.asChild) {
     // <Button asChild><a href="…">…</a></Button>
-    const inner = `<${m.tag}${attrString([...classAttr(m.classes), ...m.attrs], fw)}>${children}</${m.tag}>`;
+    const inner = `<${m.tag}${attrString([...classAttr(m.classes), ...m.attrs])}>${children}</${m.tag}>`;
     return `<${m.comp}${props}${exprs}${bools} asChild>${inner}</${m.comp}>`;
   }
-  const as = m.asChild ? ` as="${m.tag}"` : "";
-  // An initial value is defaultValue in React (a bare `value` makes the field read-only without onChange).
+  // An initial value is defaultValue (a bare `value` makes the field read-only without onChange).
   const formField = ["Input", "Textarea", "InputGroupInput", "InputGroupTextarea", "NativeSelect", "CommandInput", "DatePicker"].includes(m.comp);
-  // Vue's Input, Textarea and DatePicker bind the value themselves, so an initial value is default-value.
-  const vueDefault = fw === "vue" && ["Input", "Textarea", "InputGroupInput", "InputGroupTextarea", "DatePicker"].includes(m.comp);
-  const ownAttrs: Attr[] = vueDefault ? m.attrs.map(([n, v]) => [n === "value" ? "default-value" : n, v]) : m.attrs;
-  const attrs = attrString([...classAttr(m.classes), ...ownAttrs], fw, formField);
-  const open = `<${m.comp}${props}${exprs}${as}${attrs}${bools}${checked}`;
+  const attrs = attrString([...classAttr(m.classes), ...m.attrs], formField);
+  const open = `<${m.comp}${props}${exprs}${attrs}${bools}${checked}`;
   return m.children.length || children.trim() ? `${open}>${children}</${m.comp}>` : `${open} />`;
-}
-
-function angularElement(m: Mapped, used: Set<string>, node: El): string {
-  const info = COMPONENTS[m.comp];
-  const props = (m.ng?.props ?? m.props).map(([k, v]) => ` ${k}="${v}"`).join("");
-  const exprs = (m.ng?.exprProps ?? m.exprProps ?? []).map(([k, v]) => ` [${k === "defaultValue" ? "value" : k}]="${v.replace(/"/g, "'")}"`).join("");
-  const bools = (m.ng?.bools ?? m.bools ?? []).map((b) => ` [${b === "defaultPressed" && m.comp !== "Chip" ? "pressed" : b}]="true"`).join("");
-  const attrs0 = m.ng?.attrs ?? m.attrs;
-  const classes = m.ng?.classes ?? m.classes;
-  const children = m.rawChildren ? m.rawChildren("angular", used)
-    : m.codeText !== undefined ? escText(m.codeText.replace(/&/g, "&amp;").replace(/</g, "&lt;"), "angular")
-    : serialize(m.ng?.children ?? m.children, "angular", used, node);
-  const directive = m.ngDirective ?? ("directive" in info.angular ? info.angular.directive : null);
-  if (directive) {
-    const typeAttr: Attr[] = m.comp === "Checkbox" ? [["type", "checkbox"]] : [];
-    const attrs = attrString([...typeAttr, ...classAttr(classes), ...attrs0], "angular");
-    const checked = (m.ng?.checked ?? m.checked) ? " checked" : "";
-    // Some Angular parts sit on another element than the HTML (Trace's Collapsible: div / button, not details / summary).
-    const ngTag = m.ng?.tag ?? m.tag;
-    const open = `<${ngTag} ${directive}${props}${exprs}${attrs}${bools}${checked}>`;
-    return VOID.has(ngTag) ? open : `${open}${children}</${ngTag}>`;
-  }
-  const tag = "element" in info.angular ? info.angular.element : m.tag;
-  if (m.comp === "Switch" || m.comp === "Slider") {
-    // Inner-input attributes become component inputs.
-    const renamed: Attr[] = attrs0.map(([n, v]) => [n === "id" ? "inputId" : n, v]);
-    const checked = m.checked ? ` [checked]="true"` : "";
-    return `<${tag}${props}${exprs}${attrString([...classAttr(m.classes), ...renamed], "angular")}${bools}${checked} />`;
-  }
-  return `<${tag}${props}${exprs}${attrString([...classAttr(m.classes), ...attrs0], "angular")}${bools}>${children}</${tag}>`;
 }
 
 // ---------------------------------------------------------------------------
 // Public API
 // ---------------------------------------------------------------------------
 
-export interface FrameworkSnippets {
+export interface ReactSnippet {
+  /** The imports, a blank line and the markup. */
   react: string;
-  vue: string;
-  angular: string;
   /** Component names used, e.g. ["Button", "Card", …]. */
   components: string[];
   /** The pieces, for embedding in a larger file. */
-  parts: {
-    reactImports: string[];
-    reactMarkup: string;
-    vueImports: string[];
-    vueMarkup: string;
-    angularImports: string[];
-    angularNames: string[];
-    angularMarkup: string;
-  };
+  imports: string[];
+  markup: string;
 }
 
-function importLines(used: Set<string>, fw: Framework): string[] {
+function importLines(used: Set<string>): string[] {
   const byModule = new Map<string, string[]>();
   for (const comp of Object.keys(COMPONENTS)) {
     if (!used.has(comp)) continue;
-    const info = COMPONENTS[comp];
-    if (fw === "angular" && !info.angularImport) continue;
-    const mod = fw === "angular" ? info.ngModule ?? info.module : info.module;
-    const names = byModule.get(mod) ?? [];
-    if (!names.includes(fw === "angular" ? info.angularImport : comp)) names.push(fw === "angular" ? info.angularImport : comp);
-    byModule.set(mod, names);
+    const { module } = COMPONENTS[comp];
+    byModule.set(module, [...(byModule.get(module) ?? []), comp]);
   }
   // Names sorted as in shadcn's docs (Card, CardContent, CardHeader …).
-  return [...byModule].map(([mod, names]) =>
-    fw === "angular"
-      ? `import { ${names.sort().join(", ")} } from "./ui/${mod}";`
-      : `import { ${names.sort().join(", ")} } from "@/components/ui/${mod}";`,
-  );
+  return [...byModule].map(([module, names]) => `import { ${names.sort().join(", ")} } from "@/components/ui/${module}";`);
 }
 
-const indent = (s: string, n: number) => s.split("\n").map((l) => (l.trim() ? " ".repeat(n) + l : l)).join("\n");
-
-/** Component usage for each framework, with imports. */
-export function toFrameworks(html: string): FrameworkSnippets {
-  const tree = parse(html.trim());
-  const reactUsed = new Set<string>();
-  const react = serialize(tree, "react", reactUsed);
-  const vueUsed = new Set<string>();
-  VUE_DECLS = [];
-  const vue = serialize(tree, "vue", vueUsed);
-  const vueDecls = VUE_DECLS.length ? `\n${VUE_DECLS.join("\n")}\n` : "";
-  const ngUsed = new Set<string>();
-  const angular = serialize(tree, "angular", ngUsed);
-
-  const reactImports = importLines(reactUsed, "react");
-  const vueImports = importLines(vueUsed, "vue");
-  const ngImports = importLines(ngUsed, "angular");
-  const ngNames = ngImports.flatMap((l) => l.match(/\{ (.*) \}/)![1].split(", "));
-
+/** Component usage for React and Next.js, with imports. */
+export function toReact(html: string): ReactSnippet {
+  const used = new Set<string>();
+  const markup = serialize(parse(html.trim()), used);
+  const imports = importLines(used);
   return {
-    react: reactImports.length ? `${reactImports.join("\n")}\n\n${react}` : react,
-    vue: vueImports.length
-      ? `<script setup lang="ts">\n${vueImports.join("\n")}\n${vueDecls}</script>\n\n<template>\n${indent(vue, 2)}\n</template>`
-      : `<template>\n${indent(vue, 2)}\n</template>`,
-    angular: ngImports.length
-      ? `<!-- In the component's .ts file:\n${ngImports.map((l) => `     ${l}`).join("\n")}\n     @Component({ imports: [${ngNames.join(", ")}], … }) -->\n${angular}`
-      : angular,
-    components: Object.keys(COMPONENTS).filter((c) => reactUsed.has(c)),
-    parts: {
-      reactImports,
-      reactMarkup: react,
-      vueImports,
-      vueMarkup: vue,
-      angularImports: ngImports,
-      angularNames: ngNames,
-      angularMarkup: angular,
-    },
+    react: imports.length ? `${imports.join("\n")}\n\n${markup}` : markup,
+    components: Object.keys(COMPONENTS).filter((c) => used.has(c)),
+    imports,
+    markup,
   };
 }
 
 /** Just the markup, no imports (for short inline usage like tables). */
-export function usageOnly(html: string, fw: Framework): string {
-  return serialize(parse(html.trim()), fw, new Set(), null);
+export function usageOnly(html: string): string {
+  return serialize(parse(html.trim()), new Set());
 }
 
 /** Registry components (by module name, e.g. "input") that the markup uses. */
 export function componentsIn(html: string): string[] {
   const used = new Set<string>();
-  serialize(parse(html.trim()), "react", used, null);
+  serialize(parse(html.trim()), used, null);
   return [...new Set([...used].map((c) => COMPONENTS[c].module))];
-}
-
-/** Plain JSX (no component mapping), for snippets that aren't component examples. */
-export function htmlToJsx(html: string): string {
-  const plain = (nodes: Node[]): string =>
-    nodes
-      .map((n) => {
-        if (n.type === "text") return jsxText(n.value);
-        if (n.type === "comment") return `{/*${n.value}*/}`;
-        const attrs = attrString(n.attrs, "react", ["input", "select", "textarea"].includes(n.tag));
-        return VOID.has(n.tag.toLowerCase()) ? `<${n.tag}${attrs} />` : `<${n.tag}${attrs}>${plain(n.children)}</${n.tag}>`;
-      })
-      .join("");
-  return plain(parse(html.trim()));
 }

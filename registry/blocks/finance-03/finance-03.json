@@ -5,9 +5,8 @@
   "title": "Transaction detail",
   "description": "Transaction detail with status timeline, receipt fields, and actions.",
   "categories": ["finance"],
-  "registryDependencies": ["badge", "button", "card", "grid", "separator"],
+  "registryDependencies": ["badge", "button", "card", "grid"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "620px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/finance/transactions/[id]/page.tsx"
-    },
-    {
-      "path": "vue/pages/finance/transactions/[id]/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/finance/transactions/[id]/index.vue"
-    },
-    {
-      "path": "angular/app/finance/transactions/transaction-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/finance/transactions/transaction-page.ts"
     },
     {
       "path": "html/finance-03.html",

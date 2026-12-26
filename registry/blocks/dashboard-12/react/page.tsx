@@ -56,10 +56,10 @@ export default function Page() {
           </h1>
         </div>
         <div className="d-inline-flex border p-1 gap-1" style={{ borderRadius: "var(--radius)" }} role="group" aria-label="Reporting period">
-          <Button type="button" size="sm" variant={cadence === "monthly" ? "default" : "ghost"} onClick={() => setCadence("monthly")}>
+          <Button type="button" size="sm" variant={cadence === "monthly" ? "default" : "ghost"} aria-pressed={cadence === "monthly"} onClick={() => setCadence("monthly")}>
             Monthly
           </Button>
-          <Button type="button" size="sm" variant={cadence === "quarterly" ? "default" : "ghost"} onClick={() => setCadence("quarterly")}>
+          <Button type="button" size="sm" variant={cadence === "quarterly" ? "default" : "ghost"} aria-pressed={cadence === "quarterly"} onClick={() => setCadence("quarterly")}>
             Quarterly
           </Button>
         </div>

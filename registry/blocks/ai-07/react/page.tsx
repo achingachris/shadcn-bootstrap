@@ -12,6 +12,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
 const suggestions = [
@@ -39,7 +40,9 @@ export default function Page() {
               <EmptyMedia variant="icon">
                 <Sparkles size={20} aria-hidden="true" />
               </EmptyMedia>
-              <EmptyTitle>Start with a suggestion</EmptyTitle>
+              <EmptyTitle asChild>
+                <h1>Start with a suggestion</h1>
+              </EmptyTitle>
               <EmptyDescription>
                 Chips fill the prompt so you can edit before sending. Nothing leaves until you press Send.
               </EmptyDescription>
@@ -70,9 +73,9 @@ export default function Page() {
             setPrompt("");
           }}
         >
-          <label htmlFor="ai-07-prompt" className="form-label mb-0">
+          <Label htmlFor="ai-07-prompt" className="mb-0">
             Prompt
-          </label>
+          </Label>
           <div className="border bg-1 p-2 d-flex flex-column gap-2" style={{ borderRadius: "var(--radius)" }}>
             <Textarea
               id="ai-07-prompt"

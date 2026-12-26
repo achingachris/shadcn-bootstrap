@@ -16,7 +16,6 @@
     "input"
   ],
   "dependencies": ["bootstrap", "lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue", "bootstrap"], "angular": ["@lucide/angular", "bootstrap"] },
   "meta": {
     "iframeHeight": "560px"
   },
@@ -26,18 +25,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/share/page.tsx"
-    },
-    {
-      "path": "vue/pages/communication/share/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/communication/share/index.vue"
-    },
-    {
-      "path": "angular/app/communication/share/share-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/communication/share/share-page.ts"
     },
     {
       "path": "html/communication-22.html",

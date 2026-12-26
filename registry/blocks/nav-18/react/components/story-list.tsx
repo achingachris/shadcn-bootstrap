@@ -20,7 +20,7 @@ export function StoryList() {
   const done = count >= stories.length;
 
   return (
-    <div className="d-flex min-vh-100 flex-column gap-4 p-7">
+    <main className="d-flex min-vh-100 flex-column gap-4 p-7">
       <div>
         <h1 className="h3 mb-2">Journal</h1>
         <p className="fg-3 mb-0">Showing {Math.min(count, stories.length)} of {stories.length}.</p>
@@ -38,6 +38,6 @@ export function StoryList() {
           {done ? "You're all caught up" : "Load more"}
         </Button>
       </div>
-    </div>
+    </main>
   );
 }

@@ -41,7 +41,7 @@ export default function Page() {
         }}
       >
         {files.length > 0 ? (
-          <AttachmentGroup aria-label="Attachments" className="d-flex gap-2 flex-wrap">
+          <AttachmentGroup role="group" aria-label="Attachments" className="d-flex gap-2 flex-wrap">
             {files.map((f) => (
               <Attachment key={f.id} size="sm" className="border px-2 py-1 d-flex align-items-center gap-2" style={{ borderRadius: "var(--radius)" }}>
                 <AttachmentMedia>
@@ -103,7 +103,7 @@ export default function Page() {
         ) : null}
 
         <div className="d-flex align-items-center justify-content-between gap-2">
-          <ButtonGroup>
+          <ButtonGroup aria-label="Add to message">
             <Button
               type="button"
               variant="outline"

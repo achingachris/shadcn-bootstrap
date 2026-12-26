@@ -77,18 +77,18 @@ export default function Page() {
         {!valid ? <FieldDescription className="fg-danger">Use a 6-digit hex like #2563eb.</FieldDescription> : null}
       </Field>
 
-      <div className={styles.preview} style={{ background: valid ? color : "var(--bg-1)", color: ratioOnWhite >= 4.5 ? "#fff" : "#000" }}>
+      <div className={styles.preview} style={{ background: valid ? color : "var(--bs-bg-1)", color: ratioOnWhite >= 4.5 ? "#fff" : "#000" }}>
         <p className="mb-1 fw-medium" style={{ color: "inherit" }}>
           Sample label
         </p>
-        <p className="small mb-0" style={{ color: "inherit", opacity: 0.85 }}>
+        <p className="small mb-0" style={{ color: "inherit" }}>
           Contrast vs white: {ratioOnWhite.toFixed(2)} · vs black: {ratioOnBlack.toFixed(2)}
         </p>
       </div>
 
       <p className="small fg-3 mb-0">
-        Aim for 4.5:1 against the surface you place text on.{" "}
-        {ratioOnWhite >= 4.5 || ratioOnBlack >= 4.5 ? "This color clears AA on at least one." : "Try a darker or lighter accent."}
+        Text needs 4.5:1.{" "}
+        {ratioOnWhite >= 4.5 ? "White text clears AA on this color." : "Use black text on this color."}
       </p>
 
       <Button type="button" className="align-self-start" disabled={!valid}>
