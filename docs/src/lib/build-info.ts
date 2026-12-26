@@ -4,6 +4,8 @@ import { installComboboxHelper } from "./combobox-helper";
 import { installContextMenuHelper } from "./context-menu-helper";
 import { installDropdownMenuHelper } from "./dropdown-menu-helper";
 import { installHoverCardHelper } from "./hover-card-helper";
+import { installMenuFocusHelper } from "./menu-focus-helper";
+import { installTooltipHelper } from "./tooltip-helper";
 import * as sass from "sass";
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -111,6 +113,7 @@ const FRAME_HELPERS =
   `<script>(${installComboboxHelper.toString()})(document)</script>` +
   `<script>(${installContextMenuHelper.toString()})(document)</script>` +
   `<script>(${installHoverCardHelper.toString()})(document)</script>` +
+  `<script>(${installMenuFocusHelper.toString()})(document)</script>` +
   `<script>(${installCodeBlockCopyHelper.toString()})(document)</script>`;
 
 const frameHtml = (head: string, body: string, attrs = "") =>
@@ -124,7 +127,7 @@ const frameHtml = (head: string, body: string, attrs = "") =>
 export const frameDocV5 = (html: string, urls: { css: string[]; js: string; init: string; style?: string }): string =>
   frameHtml(
     urls.css.map((href) => `<link rel="stylesheet" href="${href}">`).join("") + (urls.style ?? ""),
-    `${html}<script src="${urls.js}"></script>${FRAME_HELPERS}<script>(${installDropdownMenuHelper.toString()})(document)</script><script>${urls.init}</script>`,
+    `${html}<script src="${urls.js}"></script>${FRAME_HELPERS}<script>(${installDropdownMenuHelper.toString()})(document)</script><script>(${installTooltipHelper.toString()})(document)</script><script>${urls.init}</script>`,
     " data-explicit-mode",
   );
 

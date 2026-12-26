@@ -1,5 +1,6 @@
-// Dropdown Menu and Context Menu: opening from the keyboard, moving through every item, submenus.
-import { focus, focused, onEveryTarget } from "../src/behavior.mjs";
+// Dropdown Menu, Menubar and Context Menu: opening from the keyboard, moving through every item,
+// submenus, and where focus goes once an item is chosen.
+import { focus, focused, onEveryTarget, pause } from "../src/behavior.mjs";
 
 const TRIGGER = "main [aria-haspopup=menu]";
 const AREA = "main .context-menu-trigger";
@@ -17,6 +18,67 @@ const itemsOf = (page) =>
     const [menu] = t.menus();
     return [...menu.querySelectorAll("[role^=menuitem]")].filter((el) => el.closest("[role=menu]") === menu && !el.matches(":disabled, .disabled, [aria-disabled=true]")).map((el) => t.describe(el));
   });
+
+/** Chooses the first item, or the one that has focus. */
+async function choose(page, key = "Enter") {
+  if (!(await focused(page)).startsWith("menuitem")) await page.press("ArrowDown");
+  await page.press(key);
+}
+
+function choosing({ test, open, openWithKeyboard, returnsTo, component, source, major }) {
+  const onTrigger = (page) => page.run((s) => document.activeElement === document.querySelector(s), returnsTo);
+
+  test.for(["Enter", "Space"])("choosing an item with %s closes the menu and focus returns", async (key, { page, expect }) => {
+    await openWithKeyboard(page, expect);
+    await choose(page, key);
+    await expect.poll(() => openMenus(page)).toBe(0);
+    await expect.poll(() => onTrigger(page), { message: "focus is on the trigger" }).toBe(true);
+    await pause();
+    expect(await onTrigger(page), "and stays there").toBe(true);
+    expect(await openMenus(page), "the key doesn't open the menu again").toBe(0);
+  });
+
+  test.for(["at once", "a moment later"])("an item that moves focus %s keeps it", async (when, { page, expect }) => {
+    await openWithKeyboard(page, expect);
+    await page.run((later) => {
+      const move = () => document.querySelector("[data-outside=after]").focus();
+      t.menus()[0].addEventListener("click", () => (later ? setTimeout(move, 50) : move()));
+    }, when !== "at once");
+    await choose(page);
+    await expect.poll(() => openMenus(page)).toBe(0);
+    await pause();
+    expect(await focused(page)).toBe('button "outside after"');
+  });
+
+  test("a dialog opened from an item takes focus and gives it back to the trigger", async ({ page, expect }) => {
+    let trigger = returnsTo;
+    if (source === "react") {
+      await open(page, "menu-dialog", "fixture");
+      trigger = `[data-menu=${component}]`;
+      await focus(page, trigger);
+      await (component === "context-menu" ? page.pressContextMenuKey() : page.press("Enter"));
+      await expect.poll(() => openMenus(page)).toBe(1);
+    } else {
+      await openWithKeyboard(page, expect);
+      await page.run((v6) => {
+        const field = '<input aria-label="Name">';
+        document.body.insertAdjacentHTML("beforeend", v6
+          ? `<dialog class="dialog" id="rename"><div class="dialog-body">${field}</div></dialog>`
+          : `<div class="modal" id="rename" tabindex="-1"><div class="modal-dialog"><div class="modal-content">${field}</div></div></div>`);
+        const item = t.menus()[0].querySelector("[role=menuitem]");
+        item.dataset.bsToggle = v6 ? "dialog" : "modal";
+        item.dataset.bsTarget = "#rename";
+      }, major === 6);
+    }
+    await choose(page);
+    await expect.poll(() => page.run(() => t.dialog()?.contains(document.activeElement)), { message: "focus is in the dialog" }).toBe(true);
+    expect(await openMenus(page)).toBe(0);
+    await pause(500); // Bootstrap 5.3 ignores Escape until the dialog has faded in
+    await page.press("Escape");
+    await expect.poll(() => page.run(() => Boolean(t.dialog()))).toBe(false);
+    await expect.poll(() => page.run((s) => document.activeElement === document.querySelector(s), trigger), { message: "focus is on the trigger" }).toBe(true);
+  });
+}
 
 function menuKeys({ test, openWithKeyboard, returnsTo }) {
   test("arrow keys reach every item, Home and End the ends", async ({ page, expect }) => {
@@ -69,7 +131,8 @@ function menuKeys({ test, openWithKeyboard, returnsTo }) {
   });
 }
 
-onEveryTarget("dropdown-menu", ({ test, open }) => {
+onEveryTarget("dropdown-menu", (target) => {
+  const { test, open } = target;
   const openWith = async (page, expect, key) => {
     await open(page, "Default");
     await focus(page, TRIGGER);
@@ -89,9 +152,21 @@ onEveryTarget("dropdown-menu", ({ test, open }) => {
 
   const enter = (page, expect) => openWith(page, expect, "Enter");
   menuKeys({ test, openWithKeyboard: enter, returnsTo: TRIGGER });
+  choosing({ ...target, component: "dropdown-menu", openWithKeyboard: enter, returnsTo: TRIGGER });
 });
 
-onEveryTarget("context-menu", ({ test, open }) => {
+onEveryTarget("menubar", (target) => {
+  const openWithKeyboard = async (page, expect) => {
+    await target.open(page, "Default");
+    await focus(page, TRIGGER);
+    await page.press("Enter");
+    await expect.poll(() => openMenus(page)).toBe(1);
+  };
+  choosing({ ...target, component: "menubar", openWithKeyboard, returnsTo: TRIGGER });
+});
+
+onEveryTarget("context-menu", (target) => {
+  const { test, open } = target;
   const openWithKeyboard = async (page, expect) => {
     await open(page, "Default");
     await focus(page, "[data-outside=before]");
@@ -114,4 +189,5 @@ onEveryTarget("context-menu", ({ test, open }) => {
   });
 
   menuKeys({ test, openWithKeyboard, returnsTo: AREA });
+  choosing({ ...target, component: "context-menu", openWithKeyboard, returnsTo: AREA });
 });

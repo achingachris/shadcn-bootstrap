@@ -64,8 +64,40 @@ function DropdownMenuTrigger({ className, asChild = false, children, ...props }:
   );
 }
 
-function DropdownMenuContent({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="dropdown-menu-content" role="menu" className={cn("menu", className)} {...props} />;
+/**
+ * Choosing an item with the keyboard closes the menu, and Bootstrap leaves focus in the hidden menu.
+ * This moves it to `home` first. It runs before the item's own handlers, so whatever they focus
+ * keeps it, and a dialog they open gives focus back to `home`. Returns the cleanup.
+ */
+function returnFocus(menu: HTMLElement, home: () => HTMLElement | null | undefined): () => void {
+  const listener = (event: MouseEvent) => {
+    // No detail: Enter, Space or a screen reader, not the pointer.
+    const item = event.detail === 0 && (event.target as Element).closest<HTMLElement>(".menu-item");
+    if (!item || item.matches(".submenu > *") || !menu.contains(item) || !item.contains(document.activeElement)) return;
+    const target = home();
+    target?.focus();
+    // Still open (data-bs-auto-close="outside"): back to the item.
+    setTimeout(() => {
+      if (target && document.activeElement === target && item.checkVisibility()) item.focus();
+    });
+  };
+  // On window: Bootstrap opens a data-bs-toggle="dialog" item's dialog in document's capture phase.
+  window.addEventListener("click", listener, true);
+  return () => window.removeEventListener("click", listener, true);
+}
+
+function DropdownMenuContent({ className, ref, ...props }: React.ComponentProps<"div">) {
+  const menu = React.useRef<HTMLDivElement>(null);
+  React.useImperativeHandle(ref, () => menu.current!);
+  React.useEffect(() => {
+    // Read now: with data-bs-container, Bootstrap moves the open menu away from its trigger.
+    const root = menu.current!.parentElement;
+    return returnFocus(menu.current!, () => {
+      const trigger = root?.querySelector<HTMLElement>('[data-bs-toggle="menu"][aria-expanded="true"]');
+      return trigger && trigger.tabIndex >= 0 ? trigger : null; // Context Menu's hidden toggle: it has its own
+    });
+  }, []);
+  return <div ref={menu} data-slot="dropdown-menu-content" role="menu" className={cn("menu", className)} {...props} />;
 }
 
 /** Groups items for readability; renders no element (see the note at the top). */
@@ -261,4 +293,5 @@ export {
   DropdownMenuSub,
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
+  returnFocus,
 };

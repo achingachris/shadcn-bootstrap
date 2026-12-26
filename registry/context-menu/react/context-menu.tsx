@@ -16,6 +16,7 @@ import {
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
+  returnFocus,
 } from "@/components/ui/dropdown-menu";
 
 // The menu is dropdown-menu's .menu. ContextMenu renders a hidden 0x0 toggle
@@ -75,7 +76,7 @@ function openFromKeyboard(trigger: Element, focused: HTMLElement) {
   return true;
 }
 
-/** Bootstrap leaves focus on the hidden anchor when the menu closes. Move it back to where it was. */
+/** Bootstrap leaves focus on the hidden anchor (Escape) or in the menu when it closes. Move it back to where it was. */
 function restoreFocus(root: HTMLElement): () => void {
   const controller = new AbortController();
   const { signal } = controller;
@@ -99,6 +100,7 @@ function ContextMenu({ className, children, ref, ...props }: React.ComponentProp
   const root = React.useRef<HTMLDivElement>(null);
   React.useImperativeHandle(ref, () => root.current!);
   React.useEffect(() => restoreFocus(root.current!), []);
+  React.useEffect(() => returnFocus(root.current!, () => returnTo), []);
   return (
     <div ref={root} data-slot="context-menu" className={cn("context-menu", className)} {...props}>
       <button

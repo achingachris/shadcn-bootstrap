@@ -35,5 +35,9 @@
     "--foreground",
     "--background",
     "--radius"
+  ],
+  "notes": [
+    "Bootstrap leaves starting tooltips to you: see <a href=\"/docs/v5/frameworks/html/#interactive-components\">the HTML guide</a>. The React component starts its own.",
+    "Escape hides the tooltip while the pointer or focus stays on the trigger (WCAG 1.4.13). Bootstrap 5.3 doesn't do this; the React component does, and in plain HTML add the script below after Bootstrap's."
   ]
 }

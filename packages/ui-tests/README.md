@@ -5,7 +5,7 @@ Three suites that need a real browser. They run in headless Firefox through Webd
 | Command | What it checks |
 | --- | --- |
 | `npm run test:browser` | `behavior/` and `a11y/`, after building the CSS and the registry |
-| `npm run test:browser -- behavior` | Keyboard and focus behavior: Dialog, Sheet, Drawer, Dropdown Menu, Context Menu, Select, Combobox, Tabs, Toast, Tooltip, Hover Card. React components and plain HTML, Bootstrap 6 and 5.3 |
+| `npm run test:browser -- behavior` | Keyboard and focus behavior: Dialog, Sheet, Drawer, Dropdown Menu, Menubar, Context Menu, Select, Combobox, Tabs, Toast, Tooltip, Hover Card. React components and plain HTML, Bootstrap 6 and 5.3 |
 | `npm run test:browser -- a11y` | axe-core on every `*.example.html` (6 and 5.3) and every HTML block, light and dark, as loaded and with each overlay open |
 | `npm run test:visual` | Screenshots of this checkout against those of a base build |
 
@@ -25,7 +25,7 @@ GitHub's `ubuntu-latest` has both, so CI needs no setup.
 
 ## Behavior
 
-Every example is served as a page of its own. The React ones are made from the same HTML examples with the converter the docs use, on the sources in `registry/` laid out as the CLI installs them, and compiled by Vite into `.stage/`. They run in React's StrictMode and render after the page has loaded, as anything a real app shows later does. Plain HTML pages load the scripts the docs tell people to add (`docs/src/lib/html-helpers.ts`).
+Every example is served as a page of its own. The React ones are made from the same HTML examples with the converter the docs use, on the sources in `registry/` laid out as the CLI installs them, and compiled by Vite into `.stage/`. `fixtures/` adds React pages for what no example shows, such as a dialog opened from a menu. They run in React's StrictMode and render after the page has loaded, as anything a real app shows later does. Plain HTML pages load the scripts the docs tell people to add (`docs/src/lib/html-helpers.ts`).
 
 Keys and pointer moves are real browser input, except for the context menu key: WebDriver's keys don't reach the part of Firefox that turns it into a `contextmenu` event, so `pressContextMenuKey()` sends that event.
 

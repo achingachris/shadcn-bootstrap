@@ -10,7 +10,7 @@ import { ERRORS } from "./page-errors.mjs";
 import { PACKAGE, readExample, ROOT, splitExamples } from "./pages.mjs";
 
 /** Components with behavior tests. Every example of each is on the page, by title. */
-export const COMPONENTS = ["dialog", "sheet", "drawer", "dropdown-menu", "context-menu", "select", "combobox", "tabs", "toast", "tooltip", "hover-card"];
+export const COMPONENTS = ["dialog", "sheet", "drawer", "dropdown-menu", "context-menu", "menubar", "select", "combobox", "tabs", "toast", "tooltip", "hover-card"];
 
 const load = async (path) => (await runnerImport(join(ROOT, path), { root: ROOT, configFile: false, logLevel: "error" })).module;
 
@@ -57,6 +57,11 @@ export async function buildReactApp(major) {
       writeFileSync(join(dir, "examples", `${file}.tsx`), `${code.imports.join("\n")}\nexport default function Example() {\n  return <>${markupOf(code)}</>;\n}\n`);
       routes.push([`${name}/${title}`, file]);
     }
+  }
+  // Written by hand: what no example shows.
+  for (const file of readdirSync(join(PACKAGE, "fixtures"))) {
+    cpSync(join(PACKAGE, "fixtures", file), join(dir, "examples", file));
+    routes.push([`fixture/${file.replace(".tsx", "")}`, file.replace(".tsx", "")]);
   }
   writeFileSync(
     join(dir, "main.tsx"),
