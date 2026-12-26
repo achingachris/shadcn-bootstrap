@@ -27,6 +27,7 @@ export const frameworkNav: NavItem[] = [
   { title: "React", href: "/docs/frameworks/react/" },
   { title: "Next.js", href: "/docs/frameworks/next/" },
   { title: "HTML", href: "/docs/frameworks/html/" },
+  { title: "Django", href: "/docs/frameworks/django/" },
 ];
 
 export { contentNav, customizeNav, formsNav, layoutNav, utilitiesNav };

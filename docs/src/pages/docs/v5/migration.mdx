@@ -148,7 +148,7 @@ While Tailwind is still installed, expect differences until it's gone. Its prefl
 
 shadcn-bootstrap reads the same token names as shadcn/ui, so a theme carries over almost as is. The difference is dark mode: shadcn/ui defines tokens twice, in `:root` and `.dark`. shadcn-bootstrap defines each color once with `light-dark(light, dark)`, and Bootstrap's `data-bs-theme` attribute picks the side.
 
-For each token you changed from shadcn/ui's defaults, merge its `:root` and `.dark` values into one `light-dark()`, and load the block after shadcn-bootstrap. Leave out the tokens you never changed: the defaults already match shadcn/ui's.
+For each token you changed from shadcn/ui's defaults, merge its `:root` and `.dark` values into one `light-dark()`, and load the block after shadcn-bootstrap. Leave out the tokens you never changed: the defaults already match shadcn/ui's. The CLI does the merge for you: [`npx shadcn-bootstrap theme globals.css`](/docs/v5/cli/#theme) converts the whole file.
 
 <V5Example title="Your colors and radius, carried over" css={customTokens} code={tokenDemo} v6={tokenDemoV6} minHeight="10rem" />
 

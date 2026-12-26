@@ -1,22 +1,29 @@
 // What the CLI prints (packages/cli/src), for <Terminal planned>. Keep it in step with the CLI.
 import { blockPackages, installPath, type BlockManifest } from "./blocks";
 import { getManifestV5 } from "./bootstrap5";
-import { catalog, getManifest } from "./catalog";
+import { catalog, getManifest, type Manifest } from "./catalog";
+import djangoForms from "../../../registry/_django/django-forms.json";
 
-export type CliFramework = "react" | "html";
+export type CliFramework = "react" | "html" | "django";
 
 const COMPONENT_DIR: Record<CliFramework, string> = {
   react: "components/ui",
   html: "",
+  django: "templates/ui",
 };
 const CSS_DIR: Record<CliFramework, string> = {
   react: "styles/components",
   html: "css/components",
+  django: "static/css/components",
 };
 
 /** The Bootstrap version of the project the command runs in. */
 type Major = 5 | 6;
-const manifestOf = (name: string, major: Major) => (major === 5 ? getManifestV5(name) : getManifest(name));
+const manifestOf = (name: string, major: Major) => {
+  if (major === 5) return getManifestV5(name);
+  // Django only, so it isn't in the catalog.
+  return name === djangoForms.name ? (djangoForms as unknown as Manifest) : getManifest(name);
+};
 const hasCss = (name: string, major: Major) => Boolean(manifestOf(name, major)?.files.some((f) => f.type === "css"));
 
 function resolve(names: string[], major: Major): string[] {
@@ -35,11 +42,13 @@ export function addedFiles(name: string, framework: CliFramework, major: Major =
   const files = manifestOf(name, major)?.files ?? [];
   const sources = files
     .filter((f) => f.type === framework)
-    .map((f) => `${COMPONENT_DIR[framework]}/${f.path.split("/").at(-1)!}`);
+    .map((f) => f.path.split("/").at(-1)!)
+    // A Python module goes next to manage.py.
+    .map((file) => (file.endsWith(".py") ? file : `${COMPONENT_DIR[framework]}/${file}`));
   return hasCss(name, major) ? [...sources, `${CSS_DIR[framework]}/${name}.css`] : sources;
 }
 
-const LABEL: Record<CliFramework, string> = { react: "Next.js", html: "Plain HTML" };
+const LABEL: Record<CliFramework, string> = { react: "Next.js", html: "Plain HTML", django: "Django" };
 
 /** The lines `add` prints for each component's files: its CSS first, as the manifest lists it. */
 function createdLines(names: string[], framework: CliFramework, major: Major, requested: string[] = []): string[] {
@@ -64,7 +73,20 @@ export function addOutput(names: string[], framework: CliFramework = "react", ma
     `✔ Resolved ${names.join(", ")}${extra.length ? ` (+ ${extra.join(", ")})` : ""}`,
     ...createdLines(resolved, framework, major, names),
     ...importedLine(resolved, framework, major),
+    ...(framework === "django" ? djangoNotes(resolved, major) : []),
   ].join("\n");
+}
+
+/** What `add` says after it copied Django's templates. */
+function djangoNotes(names: string[], major: Major): string[] {
+  const notes = [];
+  if (names.some((n) => addedFiles(n, "django", major).some((f) => f.startsWith("templates/")))) {
+    notes.push(`Django finds these templates when DIRS in settings.py's TEMPLATES has BASE_DIR / "templates".`);
+  }
+  if (names.includes(djangoForms.name)) {
+    notes.push("In a form: from bootstrap_forms import BootstrapFormMixin, then class ContactForm(BootstrapFormMixin, forms.Form).");
+  }
+  return notes.length ? ["", ...notes] : [];
 }
 
 /** What `list` prints, with its real column width; `rows` marks the names shown as installed. */

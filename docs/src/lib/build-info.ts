@@ -32,6 +32,8 @@ export const VERSION: string = pkg.version;
 export const CLI_VERSION = "0.0.8";
 /** The release Bootstrap 5.3 support ships in. */
 export const V5_VERSION = "0.0.9";
+/** The release Django support and the `theme` command ship in. */
+export const DJANGO_VERSION = "0.2.0";
 
 const versionParts = (v: string) => v.split("-")[0].split(".").map(Number);
 function atLeast(version: string, min: string): boolean {
@@ -48,6 +50,8 @@ function atLeast(version: string, min: string): boolean {
 export const CLI_RELEASED = atLeast(VERSION, CLI_VERSION);
 /** Whether the published package supports Bootstrap 5.3. */
 export const V5_RELEASED = atLeast(VERSION, V5_VERSION);
+/** Whether the published package supports Django and has the `theme` command. */
+export const DJANGO_RELEASED = atLeast(VERSION, DJANGO_VERSION);
 /** The package version to install for Bootstrap 5.3: the published one, once it has the support. */
 export const V5_PACKAGE = V5_RELEASED ? VERSION : V5_VERSION;
 
