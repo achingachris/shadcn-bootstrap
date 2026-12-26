@@ -44,7 +44,7 @@ const projects: { fw: CliFramework; title: string }[] = [
 const command = `npx shadcn-bootstrap add ${name}`;
 const [react, html] = projects.map((p) => ({ title: p.title, command, output: addOutput([name], p.fw, 5), planned: V5_VERSION }));
 const titleOf = (dep: string) => catalog.components.find((c) => c.name === dep)?.title ?? dep;
-const helper = htmlHelper(name);
+const helper = htmlHelper(name, 5);
 
 const headings = manifest
   ? [
