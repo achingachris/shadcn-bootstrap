@@ -32,7 +32,6 @@
   "cssVars": [
     "--muted",
     "--border",
-    "--input",
     "--radius"
   ]
 }

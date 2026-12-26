@@ -55,5 +55,8 @@
     "--muted-foreground",
     "--border",
     "--radius"
+  ],
+  "notes": [
+    "In React, <code>CardTitle</code> renders a <code>&lt;div&gt;</code>, as in shadcn/ui. Where the title is a heading of the page, use <code>asChild</code>: <code>&lt;CardTitle asChild&gt;&lt;h2&gt;Team&lt;/h2&gt;&lt;/CardTitle&gt;</code>. In plain HTML, put <code>.card-title</code> on the heading."
   ]
 }

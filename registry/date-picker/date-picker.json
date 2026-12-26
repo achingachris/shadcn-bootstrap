@@ -41,5 +41,8 @@
     "--ring",
     "--destructive",
     "--radius"
+  ],
+  "notes": [
+    "The text field has <code>role=\"combobox\"</code> because Bootstrap sets <code>aria-expanded</code> on it, which a plain text field doesn't support. Keep the role in plain HTML."
   ]
 }

@@ -18,7 +18,7 @@ export function ChartRadialText() {
               <div className="chart-points" role="list">
                 <div className="chart-point" role="listitem" style={{ "--chart-to": "200", "--chart-inner": "0.64", "--chart-outer": "0.72", "--chart-corner": "0.08", "--chart-color": "var(--chart-2)" } as React.CSSProperties}>
                   <span className="chart-track"></span>
-                  <span className="chart-sector" tabIndex={0} aria-label="Safari: 200"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Safari: 200"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">

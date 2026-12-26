@@ -17,7 +17,7 @@ export function ChartRadialSimple() {
               <div className="chart-points" role="list">
                 <div className="chart-point" role="listitem" style={{ "--chart-to": "275", "--chart-inner": "0.253", "--chart-outer": "0.355", "--chart-color": "var(--chart-1)" } as React.CSSProperties}>
                   <span className="chart-track"></span>
-                  <span className="chart-sector" tabIndex={0} aria-label="Chrome: 275"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Chrome: 275"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -30,7 +30,7 @@ export function ChartRadialSimple() {
                 </div>
                 <div className="chart-point" role="listitem" style={{ "--chart-to": "200", "--chart-inner": "0.381", "--chart-outer": "0.483", "--chart-color": "var(--chart-2)" } as React.CSSProperties}>
                   <span className="chart-track"></span>
-                  <span className="chart-sector" tabIndex={0} aria-label="Safari: 200"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Safari: 200"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -43,7 +43,7 @@ export function ChartRadialSimple() {
                 </div>
                 <div className="chart-point" role="listitem" style={{ "--chart-to": "187", "--chart-inner": "0.509", "--chart-outer": "0.611", "--chart-color": "var(--chart-3)" } as React.CSSProperties}>
                   <span className="chart-track"></span>
-                  <span className="chart-sector" tabIndex={0} aria-label="Firefox: 187"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Firefox: 187"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -56,7 +56,7 @@ export function ChartRadialSimple() {
                 </div>
                 <div className="chart-point" role="listitem" style={{ "--chart-to": "173", "--chart-inner": "0.637", "--chart-outer": "0.739", "--chart-color": "var(--chart-4)" } as React.CSSProperties}>
                   <span className="chart-track"></span>
-                  <span className="chart-sector" tabIndex={0} aria-label="Edge: 173"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Edge: 173"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -69,7 +69,7 @@ export function ChartRadialSimple() {
                 </div>
                 <div className="chart-point" role="listitem" style={{ "--chart-to": "90", "--chart-inner": "0.765", "--chart-outer": "0.867", "--chart-color": "var(--chart-5)" } as React.CSSProperties}>
                   <span className="chart-track"></span>
-                  <span className="chart-sector" tabIndex={0} aria-label="Other: 90"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Other: 90"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">

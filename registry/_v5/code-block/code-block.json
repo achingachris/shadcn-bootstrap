@@ -55,7 +55,6 @@
     "--muted-foreground",
     "--destructive",
     "--border",
-    "--input",
     "--ring",
     "--radius"
   ],

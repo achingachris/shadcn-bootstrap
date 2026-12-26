@@ -101,6 +101,10 @@ function DatePicker({
       ref={ref}
       type="text"
       data-slot="date-picker"
+      // Bootstrap sets aria-expanded on the field, which a plain text field doesn't support.
+      role="combobox"
+      aria-haspopup="dialog"
+      aria-expanded={false}
       placeholder={placeholder}
       autoComplete={autoComplete}
       defaultValue={defaultValue ?? (defaultSelected?.length === 1 ? defaultSelected[0] : undefined)}

@@ -48,7 +48,6 @@
     "--primary",
     "--primary-foreground",
     "--border",
-    "--input",
     "--ring",
     "--radius"
   ],

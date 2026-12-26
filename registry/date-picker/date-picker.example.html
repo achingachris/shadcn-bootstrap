@@ -1,5 +1,5 @@
 <!-- example: Default -->
-<input type="text" class="form-control date-picker" data-bs-toggle="datepicker" placeholder="Pick a date" autocomplete="off" aria-label="Date">
+<input type="text" class="form-control date-picker" data-bs-toggle="datepicker" role="combobox" aria-haspopup="dialog" aria-expanded="false" placeholder="Pick a date" autocomplete="off" aria-label="Date">
 
 <!-- example: Button -->
 <button type="button" class="btn btn-outline date-picker-trigger" data-bs-toggle="datepicker" aria-haspopup="dialog">
@@ -14,17 +14,17 @@
 </button>
 
 <!-- example: With value -->
-<input type="text" class="form-control date-picker" data-bs-toggle="datepicker" data-bs-selected-dates='["2026-05-12"]' value="2026-05-12" placeholder="Pick a date" autocomplete="off" aria-label="Appointment date">
+<input type="text" class="form-control date-picker" data-bs-toggle="datepicker" role="combobox" aria-haspopup="dialog" aria-expanded="false" data-bs-selected-dates='["2026-05-12"]' value="2026-05-12" placeholder="Pick a date" autocomplete="off" aria-label="Appointment date">
 
 <!-- example: Disabled -->
-<input type="text" class="form-control date-picker" data-bs-toggle="datepicker" placeholder="Pick a date" autocomplete="off" aria-label="Date" disabled>
+<input type="text" class="form-control date-picker" data-bs-toggle="datepicker" role="combobox" aria-haspopup="dialog" aria-expanded="false" placeholder="Pick a date" autocomplete="off" aria-label="Date" disabled>
 
 <!-- example: Invalid -->
-<input type="text" class="form-control date-picker" data-bs-toggle="datepicker" placeholder="Pick a date" autocomplete="off" aria-label="Date" aria-invalid="true" value="not-a-date">
+<input type="text" class="form-control date-picker" data-bs-toggle="datepicker" role="combobox" aria-haspopup="dialog" aria-expanded="false" placeholder="Pick a date" autocomplete="off" aria-label="Date" aria-invalid="true" value="not-a-date">
 
 <!-- example: Form -->
 <div class="form-field" style="max-width: 16rem">
   <label class="form-label" for="date-picker-dob">Date of birth</label>
-  <input type="text" class="form-control date-picker" id="date-picker-dob" name="dob" data-bs-toggle="datepicker" data-bs-date-max="2026-12-05" placeholder="Pick a date" autocomplete="bday">
+  <input type="text" class="form-control date-picker" id="date-picker-dob" name="dob" data-bs-toggle="datepicker" role="combobox" aria-haspopup="dialog" aria-expanded="false" data-bs-date-max="2026-12-05" placeholder="Pick a date" autocomplete="bday">
   <p class="form-text">Your date of birth is used to calculate your age.</p>
 </div>

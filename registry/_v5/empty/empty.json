@@ -49,5 +49,8 @@
       "name": "icon",
       "classes": "empty-media empty-media-icon"
     }
+  ],
+  "notes": [
+    "In React, <code>EmptyTitle</code> renders a <code>&lt;div&gt;</code>, as in shadcn/ui. Where the title is a heading of the page, use <code>asChild</code>: <code>&lt;EmptyTitle asChild&gt;&lt;h2&gt;No projects yet&lt;/h2&gt;&lt;/EmptyTitle&gt;</code>. In plain HTML, put <code>.empty-title</code> on the heading."
   ]
 }
