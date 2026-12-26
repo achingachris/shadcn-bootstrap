@@ -1139,7 +1139,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     const grip = childEls(el).some((c) => classesOf(c).includes("resizable-handle-grip"));
     return base("ResizableHandle", ["resizable-handle"], {
       bools: grip ? ["withHandle"] : [],
-      attrs: without(el.attrs, "role", "tabindex", "aria-orientation"),
+      attrs: without(el.attrs, "role", "tabindex", "aria-orientation", ...(attr(el, "aria-label") === "Resize" ? ["aria-label"] : [])),
       children: [],
     });
   }
