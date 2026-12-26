@@ -11,7 +11,7 @@ const panes = [
 
 export default function Page() {
   return (
-    <div className="d-flex min-vh-100 flex-column px-7 py-6 gap-4">
+    <main className="d-flex min-vh-100 flex-column px-7 py-6 gap-4">
       <header className="d-flex flex-column gap-4">
         <div className="d-flex flex-wrap align-items-start justify-content-between gap-3">
           <div>
@@ -40,6 +40,6 @@ export default function Page() {
           ))}
         </Tabs>
       </header>
-    </div>
+    </main>
   );
 }

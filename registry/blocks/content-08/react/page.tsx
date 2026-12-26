@@ -28,7 +28,7 @@ export default function Page() {
   );
 
   return (
-    <section className="px-7 py-11">
+    <main className="px-7 py-11">
       <div className="mx-auto d-flex flex-column gap-5" style={{ maxWidth: "64rem" }}>
         <header className="d-flex flex-column gap-3">
           <div>
@@ -79,6 +79,6 @@ export default function Page() {
           </Row>
         )}
       </div>
-    </section>
+    </main>
   );
 }

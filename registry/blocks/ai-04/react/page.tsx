@@ -52,7 +52,7 @@ export default function Page() {
 
   return (
     <div className={open ? styles.shell : undefined} style={open ? undefined : { minHeight: "100vh" }}>
-      <section className="d-flex flex-column min-vh-100">
+      <main className="d-flex flex-column min-vh-100">
         <header className="px-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-3">
           <div>
             <p className="small fg-3 mb-0">Briefs / Q3 Launch</p>
@@ -91,7 +91,7 @@ export default function Page() {
             />
           </article>
         </ScrollArea>
-      </section>
+      </main>
 
       {open ? (
         <aside className={`${styles.panel} d-flex flex-column bg-1`}>

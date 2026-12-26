@@ -50,6 +50,7 @@ export default function Page() {
 
   return (
     <main className="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style={{ maxWidth: "72rem" }}>
+      <h1 className="visually-hidden">Task detail</h1>
       <div className="d-flex align-items-center gap-2">
         <Button type="button" variant="ghost" size="icon" aria-label="Back to tasks">
           <ArrowLeft size={16} aria-hidden="true" />

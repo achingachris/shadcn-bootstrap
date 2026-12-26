@@ -10,6 +10,7 @@ export default function Page() {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
+        <h1 className="visually-hidden">October 2024</h1>
         <header
           className="position-sticky top-0 d-flex flex-shrink-0 align-items-center gap-3 border-bottom bg-body px-5"
           style={{ height: "4rem" }}

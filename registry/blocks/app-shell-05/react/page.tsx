@@ -19,7 +19,7 @@ export default function Page() {
   const preset = presets[presetIndex];
 
   return (
-    <div className="min-vh-100 d-flex flex-column p-4 md:p-6 gap-3 bg-body">
+    <main className="min-vh-100 d-flex flex-column p-4 md:p-6 gap-3 bg-body">
       <header className="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div className="d-flex align-items-center gap-2">
           <Columns3 size={16} aria-hidden="true" />
@@ -94,6 +94,6 @@ order by 2 desc;`}
           </ResizablePanel>
         </ResizablePanelGroup>
       </div>
-    </div>
+    </main>
   );
 }

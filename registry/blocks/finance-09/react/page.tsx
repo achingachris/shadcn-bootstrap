@@ -37,9 +37,9 @@ export default function Page() {
             <Badge variant={status === "Paid" ? "secondary" : "outline"} className={status === "Paid" ? "theme-success" : ""}>
               {status}
             </Badge>
-            <p className="h4 mb-0 mt-2" style={{ letterSpacing: "-0.03em" }}>
+            <h1 className="h4 mb-0 mt-2" style={{ letterSpacing: "-0.03em" }}>
               INV-2048
-            </p>
+            </h1>
             <p className="fg-3 small mb-0">Issued Mar 1 · Due Mar 15</p>
           </div>
         </header>

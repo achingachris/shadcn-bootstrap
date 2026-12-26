@@ -36,7 +36,7 @@ export function Feed() {
   }, [done, count]);
 
   return (
-    <div className="d-flex min-vh-100 flex-column gap-4 p-7">
+    <main className="d-flex min-vh-100 flex-column gap-4 p-7">
       <div>
         <h1 className="h3 mb-2">Activity</h1>
         <p className="fg-3 mb-0">Scroll this page. More updates load when the end comes into view.</p>
@@ -53,6 +53,6 @@ export function Feed() {
       <p className="fg-3 mb-0" aria-live="polite">
         {done ? `Showing all ${posts.length} updates.` : loading ? "Loading more…" : `Showing ${count} of ${posts.length}.`}
       </p>
-    </div>
+    </main>
   );
 }

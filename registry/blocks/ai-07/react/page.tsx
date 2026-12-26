@@ -10,7 +10,6 @@ import {
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
-  EmptyTitle,
 } from "@/components/ui/empty";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -39,7 +38,7 @@ export default function Page() {
               <EmptyMedia variant="icon">
                 <Sparkles size={20} aria-hidden="true" />
               </EmptyMedia>
-              <EmptyTitle>Start with a suggestion</EmptyTitle>
+              <h1 data-slot="empty-title" className="empty-title">Start with a suggestion</h1>
               <EmptyDescription>
                 Chips fill the prompt so you can edit before sending. Nothing leaves until you press Send.
               </EmptyDescription>
