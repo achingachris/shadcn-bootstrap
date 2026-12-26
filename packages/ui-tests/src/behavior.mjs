@@ -16,7 +16,7 @@ const TARGETS = [
  * after it, so there is somewhere for focus to escape to. `open(page, name, "fixture")` loads a React page of fixtures/.
  */
 export function onEveryTarget(component, define, { majors = [6, 5], sources = ["react", "html"] } = {}) {
-  for (const target of shard(TARGETS.filter((t) => majors.includes(t.major) && sources.includes(t.source)))) {
+  for (const target of shard(TARGETS.filter((t) => majors.includes(t.major) && sources.includes(t.source)), component)) {
     describe(`${component}: ${target.name}`, () => {
       const open = async (page, example, from = component) => {
         const query = new URLSearchParams(target.source === "react" ? { c: from, e: example } : { example });

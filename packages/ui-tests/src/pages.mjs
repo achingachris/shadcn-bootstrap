@@ -60,12 +60,16 @@ export function distinctBlockPages(root = ROOT) {
   });
 }
 
-/** This run's part of a list when `SHARD` is set: `SHARD=2/4` is the second of four. CI splits the suites so. */
-export function shard(list) {
+/**
+ * This run's part of a list when `SHARD` is set: `SHARD=2/4` is the second of four. CI splits the suites so.
+ * Short lists take a `name` to start from, or the first parts would get them all.
+ */
+export function shard(list, name = "") {
   if (!process.env.SHARD) return list;
   const [, n, of] = process.env.SHARD.match(/^([1-9]\d*)\/([1-9]\d*)$/)?.map(Number) ?? [];
   if (!n || n > of) throw new Error(`SHARD is "${process.env.SHARD}", not something like 2/4`);
-  return list.filter((_, i) => i % of === n - 1);
+  const start = [...name].reduce((sum, c) => sum + c.charCodeAt(0), 0);
+  return list.filter((_, i) => (start + i) % of === n - 1);
 }
 
 /** The sections of an example file, `<!-- example: Title -->` by title. */
