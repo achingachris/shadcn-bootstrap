@@ -62,7 +62,7 @@ export default function Page() {
                             "--chart-color": s.color,
                           })}
                         >
-                          <span className="chart-sector" tabIndex={0} aria-label={`${s.name}: ${s.value}`} />
+                          <span className="chart-sector" role="img" tabIndex={0} aria-label={`${s.name}: ${s.value}`} />
                           <ChartTooltip>
                             <ChartTooltipContent>
                               <div className="chart-tooltip-item">

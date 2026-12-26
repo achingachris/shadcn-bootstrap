@@ -52,10 +52,13 @@ export default function Page() {
             id="mention-note"
             rows={4}
             value={value}
-            onChange={(e) => setValue(e.target.value)}
+            onChange={(e) => {
+              setValue(e.target.value);
+              setActiveIndex(0);
+            }}
             aria-autocomplete="list"
             aria-controls={suggestions.length ? "mention-list" : undefined}
-            aria-expanded={suggestions.length > 0}
+            aria-activedescendant={suggestions.length ? `mention-${suggestions[activeIndex].id}` : undefined}
             onKeyDown={(e) => {
               if (!suggestions.length) return;
               if (e.key === "ArrowDown") {
@@ -75,36 +78,39 @@ export default function Page() {
         </Field>
 
         {suggestions.length > 0 ? (
-          <ul
+          <div
             id="mention-list"
             role="listbox"
             aria-label="People"
-            className="list-unstyled mb-0 border bg-body shadow-sm p-1 position-absolute w-100"
+            className="border bg-body shadow-sm p-1 position-absolute w-100"
             style={{ top: "100%", zIndex: 2, borderRadius: "var(--radius)" }}
           >
             {suggestions.map((p, i) => (
-              <li key={p.id} role="option" aria-selected={i === activeIndex}>
-                <button
-                  type="button"
-                  className="w-100 border-0 text-start d-flex align-items-center gap-3 px-2 py-2"
-                  style={{
-                    background: i === activeIndex ? "var(--muted)" : "transparent",
-                    color: "var(--foreground)",
-                    borderRadius: "calc(var(--radius) - 2px)",
-                    cursor: "pointer",
-                  }}
-                  onMouseEnter={() => setActiveIndex(i)}
-                  onClick={() => insertMention(p.handle)}
-                >
-                  <Avatar><AvatarFallback>{p.initials}</AvatarFallback></Avatar>
-                  <span className="min-w-0">
-                    <span className="d-block fw-medium small">{p.name}</span>
-                    <span className="fg-3" style={{ fontSize: "0.75rem" }}>@{p.handle} · {p.role}</span>
-                  </span>
-                </button>
-              </li>
+              <button
+                key={p.id}
+                id={`mention-${p.id}`}
+                type="button"
+                role="option"
+                aria-selected={i === activeIndex}
+                tabIndex={-1}
+                className="w-100 border-0 text-start d-flex align-items-center gap-3 px-2 py-2"
+                style={{
+                  background: i === activeIndex ? "var(--muted)" : "transparent",
+                  color: "var(--foreground)",
+                  borderRadius: "calc(var(--radius) - 2px)",
+                  cursor: "pointer",
+                }}
+                onMouseEnter={() => setActiveIndex(i)}
+                onClick={() => insertMention(p.handle)}
+              >
+                <Avatar><AvatarFallback>{p.initials}</AvatarFallback></Avatar>
+                <span className="min-w-0">
+                  <span className="d-block fw-medium small">{p.name}</span>
+                  <span className="fg-3" style={{ fontSize: "0.75rem" }}>@{p.handle} · {p.role}</span>
+                </span>
+              </button>
             ))}
-          </ul>
+          </div>
         ) : null}
 
         <Button type="submit" className="align-self-start">Share note</Button>

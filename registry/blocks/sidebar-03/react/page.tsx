@@ -16,6 +16,7 @@ export default function Page() {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
+        <h1 className="visually-hidden">Data Fetching</h1>
         <header className="d-flex flex-shrink-0 align-items-center gap-3 border-bottom" style={{ height: "4rem" }}>
           <div className="d-flex align-items-center gap-3 px-4">
             <SidebarTrigger />

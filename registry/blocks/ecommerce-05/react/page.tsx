@@ -64,6 +64,7 @@ export default function Page() {
         <div
           className="d-flex gap-2"
           style={{ fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em" }}
+          role="timer"
           aria-label={`${time.hours} hours, ${time.minutes} minutes, ${time.seconds} seconds remaining`}
         >
           {[

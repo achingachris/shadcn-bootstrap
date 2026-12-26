@@ -27,7 +27,7 @@ export default function Page() {
               <CardDescription>Growth (x) · margin (y) · bubble size is revenue</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className={styles.plot} role="img" aria-label="Bubble chart of markets by growth, margin, and revenue">
+              <div className={styles.plot} role="group" aria-label="Bubble chart of markets by growth, margin, and revenue">
                 {bubbles.map((b) => {
                   const d = diameter(b.size);
                   return (

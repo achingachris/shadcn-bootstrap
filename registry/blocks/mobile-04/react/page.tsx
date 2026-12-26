@@ -20,7 +20,7 @@ export default function Page() {
 
   return (
     <main className="min-vh-100 d-flex align-items-center justify-content-center p-4 bg-1">
-      <div className={styles.frame} aria-label="Phone preview">
+      <div className={styles.frame} role="group" aria-label="Phone preview">
         <header className="px-3 pt-3 pb-2 border-bottom">
           <p className="fg-3 small mb-1">Transit</p>
           <h1 className="h5 mb-3" style={{ letterSpacing: "-0.03em" }}>

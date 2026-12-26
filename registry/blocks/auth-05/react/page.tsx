@@ -96,22 +96,22 @@ export default function Page() {
         </div>
 
         <div className="p-6 md:p-7 bg-body d-flex flex-column gap-4">
-          <dl className="d-flex flex-column gap-3 mb-0 small">
-            <div className="d-flex align-items-start gap-3">
+          <ul className="list-unstyled d-flex flex-column gap-3 mb-0 small">
+            <li className="d-flex align-items-start gap-3">
               <Laptop size={16} className="mt-1 flex-shrink-0 fg-3" aria-hidden="true" />
               <div>
-                <dt className="fw-medium">This device</dt>
-                <dd className="fg-3 mb-0">MacBook Pro · Touch ID ready</dd>
+                <p className="fw-medium mb-0">This device</p>
+                <p className="fg-3 mb-0">MacBook Pro · Touch ID ready</p>
               </div>
-            </div>
-            <div className="d-flex align-items-start gap-3">
+            </li>
+            <li className="d-flex align-items-start gap-3">
               <Smartphone size={16} className="mt-1 flex-shrink-0 fg-3" aria-hidden="true" />
               <div>
-                <dt className="fw-medium">Another device</dt>
-                <dd className="fg-3 mb-0">Scan a QR code with your phone or insert a USB security key.</dd>
+                <p className="fw-medium mb-0">Another device</p>
+                <p className="fg-3 mb-0">Scan a QR code with your phone or insert a USB security key.</p>
               </div>
-            </div>
-          </dl>
+            </li>
+          </ul>
 
           <div className="border-top pt-3 d-flex flex-wrap align-items-center justify-content-between gap-2 small">
             <a href="#">Sign in with email instead</a>

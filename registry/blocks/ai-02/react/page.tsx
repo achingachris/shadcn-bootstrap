@@ -113,7 +113,7 @@ export default function Page() {
   };
 
   return (
-    <div className="min-vh-100 d-flex flex-column bg-body">
+    <main className="min-vh-100 d-flex flex-column bg-body">
       <header className="px-4 py-3 border-bottom d-flex align-items-center justify-content-between gap-3">
         <div>
           <p className="fg-3 small mb-0">Live reply</p>
@@ -212,6 +212,6 @@ export default function Page() {
           </div>
         </form>
       </div>
-    </div>
+    </main>
   );
 }

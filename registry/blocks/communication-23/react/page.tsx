@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Check, Copy, Gift } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 
@@ -29,7 +29,7 @@ export default function Page() {
             <Gift size={18} aria-hidden="true" />
             <CardDescription className="mb-0">Referral program</CardDescription>
           </div>
-          <CardTitle className="h3 mb-0" style={{ letterSpacing: "-0.03em" }}>Invite friends, unlock rewards</CardTitle>
+          <h1 data-slot="card-title" className="card-title h3 mb-0" style={{ letterSpacing: "-0.03em" }}>Invite friends, unlock rewards</h1>
         </CardHeader>
         <CardContent className="d-flex flex-column gap-4">
           <div>
@@ -76,7 +76,7 @@ export default function Page() {
                     <p className="mb-0 fw-medium">{r.label}</p>
                     <p className="mb-0 fg-3 small">At {r.at} successful invite{r.at === 1 ? "" : "s"}</p>
                   </div>
-                  <span className={done ? "fw-medium" : "fg-3"} aria-label={done ? "Unlocked" : "Locked"}>
+                  <span className={done ? "fw-medium" : "fg-3"}>
                     {done ? "Unlocked" : "Locked"}
                   </span>
                 </li>

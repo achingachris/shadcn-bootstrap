@@ -15,6 +15,7 @@ export default function Page() {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
+        <h1 className="visually-hidden">Data Fetching</h1>
         <header className="position-sticky top-0 d-flex flex-shrink-0 align-items-center gap-3 border-bottom bg-body px-5" style={{ height: "4rem" }}>
           <SidebarTrigger style={{ marginInlineStart: "-0.25rem" }} />
           <Separator orientation="vertical" className="me-3 align-self-center" style={{ height: "1rem" }} />

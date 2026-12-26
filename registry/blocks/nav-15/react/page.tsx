@@ -8,7 +8,7 @@ const panes = [
 
 export default function Page() {
   return (
-    <div className="d-flex min-vh-100 flex-column gap-4 p-7">
+    <main className="d-flex min-vh-100 flex-column gap-4 p-7">
       <div>
         <h1 className="h3 mb-2">Calendar</h1>
         <p className="fg-3 mb-0">Pills sit in a shared track. The selected one is filled.</p>
@@ -27,6 +27,6 @@ export default function Page() {
           </TabsContent>
         ))}
       </Tabs>
-    </div>
+    </main>
   );
 }

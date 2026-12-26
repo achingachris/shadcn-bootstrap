@@ -50,6 +50,7 @@ export default function Page() {
         style={{ height: `${VIEWPORT_HEIGHT + 44}px`, borderRadius: "var(--radius)" }}
         onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
         tabIndex={0}
+        role="region"
         aria-label="Virtualized request log table"
       >
         <table className="table mb-0">

@@ -26,6 +26,7 @@ export default function Page() {
 
   return (
     <main className="p-4 md:p-7 mx-auto" style={{ maxWidth: "64rem" }}>
+      <h1 className="visually-hidden">Feed</h1>
       <Row gutter={5}>
         <Col span={12} lg={8} className="d-flex flex-column gap-4">
           <form

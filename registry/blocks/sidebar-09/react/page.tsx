@@ -15,6 +15,7 @@ export default function Page() {
     <SidebarProvider style={{ "--sb-sidebar-width": "350px" } as React.CSSProperties}>
       <AppSidebar />
       <SidebarInset>
+        <h1 className="visually-hidden">Inbox</h1>
         <header className="position-sticky top-0 d-flex flex-shrink-0 align-items-center gap-3 border-bottom bg-body p-5">
           <SidebarTrigger style={{ marginInlineStart: "-0.25rem" }} />
           <Separator orientation="vertical" className="me-3 align-self-center" style={{ height: "1rem" }} />

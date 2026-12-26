@@ -74,7 +74,7 @@ export default function Page() {
                         })}
                       >
                         <span className="chart-track" />
-                        <span className="chart-sector" tabIndex={0} aria-label={`Current ${value} percent`} />
+                        <span className="chart-sector" role="img" tabIndex={0} aria-label={`Current ${value} percent`} />
                       </div>
                     </div>
                     <div className="chart-center">
