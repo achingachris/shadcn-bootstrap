@@ -64,5 +64,8 @@
       "name": "pending",
       "classes": "trace-line trace-line-pending"
     }
+  ],
+  "notes": [
+    "In React, <code>TraceCollapsibleTrigger</code> renders a <code>&lt;button&gt;</code> around the line. With <code>asChild</code> and a <code>TraceLine</code>, the line itself becomes the button, so the keyboard reaches it either way."
   ]
 }
