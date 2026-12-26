@@ -10,47 +10,49 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .stage {
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      min-height: 24rem;
-      overflow: hidden;
-      background: var(--foreground);
-      border-radius: calc(var(--radius) + 8px);
-    }
-    .poster {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 30% 40%, color-mix(in oklch, var(--background) 28%, transparent), transparent 46%),
-        radial-gradient(circle at 72% 68%, color-mix(in oklch, var(--background) 16%, transparent), transparent 42%);
-      transition: transform 12s linear;
-    }
-    .stage[data-playing] .poster {
-      transform: scale(1.08);
-    }
-    .play {
-      position: relative;
-      display: inline-flex;
-      gap: 0.5rem;
-      align-items: center;
-      margin: 1.25rem;
-      padding: 0.7rem 1rem;
-      color: var(--foreground);
-      cursor: pointer;
-      background: var(--background);
-      border: 0;
-      border-radius: 999px;
-      transition: transform 180ms ease;
-    }
-    .play:hover { transform: translateY(-1px); }
-    .play:focus-visible {
-      outline: 2px solid var(--background);
-      outline-offset: 3px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .poster, .play { transition: none; }
+    @layer custom {
+      .stage {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        min-height: 24rem;
+        overflow: hidden;
+        background: var(--foreground);
+        border-radius: calc(var(--radius) + 8px);
+      }
+      .poster {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 30% 40%, color-mix(in oklch, var(--background) 28%, transparent), transparent 46%),
+          radial-gradient(circle at 72% 68%, color-mix(in oklch, var(--background) 16%, transparent), transparent 42%);
+        transition: transform 12s linear;
+      }
+      .stage[data-playing] .poster {
+        transform: scale(1.08);
+      }
+      .play {
+        position: relative;
+        display: inline-flex;
+        gap: 0.5rem;
+        align-items: center;
+        margin: 1.25rem;
+        padding: 0.7rem 1rem;
+        color: var(--foreground);
+        cursor: pointer;
+        background: var(--background);
+        border: 0;
+        border-radius: 999px;
+        transition: transform 180ms ease;
+      }
+      .play:hover { transform: translateY(-1px); }
+      .play:focus-visible {
+        outline: 2px solid var(--background);
+        outline-offset: 3px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .poster, .play { transition: none; }
+      }
     }
   </style>
 </head>
@@ -61,7 +63,7 @@
         <div class="stage">
           <div class="poster"></div>
           <button type="button" class="play" aria-pressed="false" aria-label="Play the film">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
             <span>Play</span>
           </button>
         </div>

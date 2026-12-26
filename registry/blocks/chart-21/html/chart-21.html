@@ -10,47 +10,49 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .grid {
-      display: grid;
-      grid-template-columns: 2.5rem repeat(24, minmax(0, 1fr));
-      gap: 0.2rem;
-      align-items: center;
-    }
+    @layer custom {
+      .heatmap {
+        display: grid;
+        grid-template-columns: 2.5rem repeat(24, minmax(0, 1fr));
+        gap: 0.2rem;
+        align-items: center;
+      }
 
-    .day {
-      font-size: 0.7rem;
-      color: var(--bs-secondary-color, var(--muted-foreground));
-    }
+      .day {
+        font-size: 0.7rem;
+        color: var(--bs-secondary-color, var(--muted-foreground));
+      }
 
-    .cell {
-      width: 100%;
-      aspect-ratio: 1;
-      border-radius: 0.15rem;
-    }
+      .cell {
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 0.15rem;
+      }
 
-    .hours {
-      display: grid;
-      grid-template-columns: 2.5rem repeat(24, minmax(0, 1fr));
-      gap: 0.2rem;
-      margin-block-start: 0.35rem;
-      font-size: 0.65rem;
-      color: var(--bs-secondary-color, var(--muted-foreground));
-      text-align: center;
-    }
+      .hours {
+        display: grid;
+        grid-template-columns: 2.5rem repeat(24, minmax(0, 1fr));
+        gap: 0.2rem;
+        margin-block-start: 0.35rem;
+        font-size: 0.65rem;
+        color: var(--bs-secondary-color, var(--muted-foreground));
+        text-align: center;
+      }
 
-    .legend {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      margin-block-start: 1rem;
-      font-size: 0.75rem;
-      color: var(--bs-secondary-color, var(--muted-foreground));
-    }
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        margin-block-start: 1rem;
+        font-size: 0.75rem;
+        color: var(--bs-secondary-color, var(--muted-foreground));
+      }
 
-    .swatch {
-      width: 0.75rem;
-      height: 0.75rem;
-      border-radius: 0.15rem;
+      .swatch {
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 0.15rem;
+      }
     }
   </style>
 </head>
@@ -65,7 +67,7 @@
             <div class="card-description">Sessions by weekday and hour of day</div>
           </div>
           <div class="card-body overflow-x-auto">
-            <div class="grid" role="table" aria-label="Activity heatmap by weekday and hour">
+            <div class="heatmap" role="table" aria-label="Activity heatmap by weekday and hour">
                 <div role="row" style="display: contents">
                   <span class="day" role="rowheader">Mon</span>
                   <span role="cell" class="cell" style="background: color-mix(in oklab, var(--chart-1) 35%, transparent)" title="Mon 0:00 · level 1" aria-label="Mon at 0:00, intensity 1 of 4"></span>

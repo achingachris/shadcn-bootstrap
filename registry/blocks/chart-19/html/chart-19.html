@@ -10,65 +10,67 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .plot {
-      position: relative;
-      height: 18rem;
-      border: 1px solid var(--border);
-      border-radius: var(--bs-border-radius, 0.5rem);
-    }
+    @layer custom {
+      .plot {
+        position: relative;
+        height: 18rem;
+        border: 1px solid var(--border);
+        border-radius: var(--bs-border-radius, 0.5rem);
+      }
 
-    .bubble {
-      position: absolute;
-      border-radius: 999px;
-      background: color-mix(in oklab, var(--chart-1) 55%, transparent);
-      border: 1px solid var(--chart-1);
-      translate: -50% 50%;
-      display: grid;
-      place-items: center;
-      font-size: 0.65rem;
-      font-weight: 500;
-      color: var(--foreground);
-    }
+      .plot-bubble {
+        position: absolute;
+        border-radius: 999px;
+        background: color-mix(in oklab, var(--chart-1) 55%, transparent);
+        border: 1px solid var(--chart-1);
+        translate: -50% 50%;
+        display: grid;
+        place-items: center;
+        font-size: 0.65rem;
+        font-weight: 500;
+        color: var(--foreground);
+      }
 
-    .bubble:nth-child(2) {
-      background: color-mix(in oklab, var(--chart-2) 55%, transparent);
-      border-color: var(--chart-2);
-    }
+      .plot-bubble:nth-child(2) {
+        background: color-mix(in oklab, var(--chart-2) 55%, transparent);
+        border-color: var(--chart-2);
+      }
 
-    .bubble:nth-child(3) {
-      background: color-mix(in oklab, var(--chart-3) 55%, transparent);
-      border-color: var(--chart-3);
-    }
+      .plot-bubble:nth-child(3) {
+        background: color-mix(in oklab, var(--chart-3) 55%, transparent);
+        border-color: var(--chart-3);
+      }
 
-    .bubble:nth-child(4) {
-      background: color-mix(in oklab, var(--chart-4) 55%, transparent);
-      border-color: var(--chart-4);
-    }
+      .plot-bubble:nth-child(4) {
+        background: color-mix(in oklab, var(--chart-4) 55%, transparent);
+        border-color: var(--chart-4);
+      }
 
-    .bubble:nth-child(5) {
-      background: color-mix(in oklab, var(--chart-5) 55%, transparent);
-      border-color: var(--chart-5);
-    }
+      .plot-bubble:nth-child(5) {
+        background: color-mix(in oklab, var(--chart-5) 55%, transparent);
+        border-color: var(--chart-5);
+      }
 
-    .bubble:focus-visible {
-      outline: 2px solid var(--ring);
-      outline-offset: 2px;
-    }
+      .plot-bubble:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
 
-    .axis {
-      display: flex;
-      justify-content: space-between;
-      margin-block-start: 0.5rem;
-      font-size: 0.75rem;
-      color: var(--bs-secondary-color, var(--muted-foreground));
-    }
+      .axis {
+        display: flex;
+        justify-content: space-between;
+        margin-block-start: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--bs-secondary-color, var(--muted-foreground));
+      }
 
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.25rem;
-      margin-block-start: 1rem;
-      font-size: 0.8125rem;
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        margin-block-start: 1rem;
+        font-size: 0.8125rem;
+      }
     }
   </style>
 </head>
@@ -84,11 +86,11 @@
           </div>
           <div class="card-body">
             <div class="plot" role="group" aria-label="Bubble chart of markets by growth, margin, and revenue">
-                <button type="button" class="bubble border-0 p-0" style="inset-inline-start: 72%; inset-block-end: 68%; width: 6rem; height: 6rem" aria-label="US: growth 72, margin 68, revenue 420 million">US</button>
-                <button type="button" class="bubble border-0 p-0" style="inset-inline-start: 58%; inset-block-end: 55%; width: 4.821428571428571rem; height: 4.821428571428571rem" aria-label="EU: growth 58, margin 55, revenue 310 million">EU</button>
-                <button type="button" class="bubble border-0 p-0" style="inset-inline-start: 40%; inset-block-end: 78%; width: 4.285714285714286rem; height: 4.285714285714286rem" aria-label="APAC: growth 40, margin 78, revenue 260 million">APAC</button>
-                <button type="button" class="bubble border-0 p-0" style="inset-inline-start: 35%; inset-block-end: 42%; width: 3rem; height: 3rem" aria-label="LATAM: growth 35, margin 42, revenue 140 million">LATAM</button>
-                <button type="button" class="bubble border-0 p-0" style="inset-inline-start: 28%; inset-block-end: 30%; width: 2.4642857142857144rem; height: 2.4642857142857144rem" aria-label="MEA: growth 28, margin 30, revenue 90 million">MEA</button>
+                <button type="button" class="plot-bubble p-0" style="inset-inline-start: 72%; inset-block-end: 68%; width: 6rem; height: 6rem" aria-label="US: growth 72, margin 68, revenue 420 million">US</button>
+                <button type="button" class="plot-bubble p-0" style="inset-inline-start: 58%; inset-block-end: 55%; width: 4.821428571428571rem; height: 4.821428571428571rem" aria-label="EU: growth 58, margin 55, revenue 310 million">EU</button>
+                <button type="button" class="plot-bubble p-0" style="inset-inline-start: 40%; inset-block-end: 78%; width: 4.285714285714286rem; height: 4.285714285714286rem" aria-label="APAC: growth 40, margin 78, revenue 260 million">APAC</button>
+                <button type="button" class="plot-bubble p-0" style="inset-inline-start: 35%; inset-block-end: 42%; width: 3rem; height: 3rem" aria-label="LATAM: growth 35, margin 42, revenue 140 million">LATAM</button>
+                <button type="button" class="plot-bubble p-0" style="inset-inline-start: 28%; inset-block-end: 30%; width: 2.4642857142857144rem; height: 2.4642857142857144rem" aria-label="MEA: growth 28, margin 30, revenue 90 million">MEA</button>
             </div>
             <div class="axis">
               <span>Growth →</span>

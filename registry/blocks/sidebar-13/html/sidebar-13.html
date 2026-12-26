@@ -10,8 +10,10 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    @media (width >= 768px) { .settings { width: 43.75rem; max-height: 31.25rem; } }
-    @media (width >= 1024px) { .settings { width: 50rem; } }
+    @layer custom {
+      @media (width >= 768px) { .settings { width: 43.75rem; max-height: 31.25rem; } }
+      @media (width >= 1024px) { .settings { width: 50rem; } }
+    }
   </style>
 </head>
 <body>

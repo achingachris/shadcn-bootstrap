@@ -1,6 +1,6 @@
 # Browser tests
 
-Three suites that need a real browser. They run in headless Firefox through WebdriverIO, one test per Firefox at a time and several Firefoxes at once. No other browser is used or downloaded. `npm test` at the root doesn't run them; the one test here it does run, `test/`, needs no browser and checks that HTML blocks carry the docs' current helper scripts.
+Three suites that need a real browser. They run in headless Firefox through WebdriverIO, one test per Firefox at a time and several Firefoxes at once. No other browser is used or downloaded. `npm test` at the root doesn't run them; what it does run is `test/`, which needs no browser: HTML blocks carry the docs' current helper scripts, and their `<style>` never restyles a class of Bootstrap or shadcn-bootstrap by itself.
 
 | Command | What it checks |
 | --- | --- |

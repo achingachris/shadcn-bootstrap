@@ -413,7 +413,7 @@ export function DataTable({ data: initialData }: { data: Item[] }) {
                   })}
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" aria-label="Add Section">
               <Plus />
               <span className="d-none lg:d-inline">Add Section</span>
             </Button>

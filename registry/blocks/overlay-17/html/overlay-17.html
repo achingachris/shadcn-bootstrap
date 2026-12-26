@@ -10,27 +10,29 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .circle {
-      --_size: 5.5rem;
-      --_track: color-mix(in oklch, var(--border) 90%, transparent);
-      --_value: 0;
-      width: var(--_size);
-      height: var(--_size);
-      border-radius: 999px;
-      background: conic-gradient(var(--foreground) calc(var(--_value) * 1%), var(--_track) 0);
-      display: grid;
-      place-items: center;
-    }
-    .circle-inner {
-      width: calc(var(--_size) - 0.85rem);
-      height: calc(var(--_size) - 0.85rem);
-      border-radius: 999px;
-      background: var(--background);
-      display: grid;
-      place-items: center;
-      font-variant-numeric: tabular-nums;
-      font-size: 0.925rem;
-      font-weight: 600;
+    @layer custom {
+      .circle {
+        --_size: 5.5rem;
+        --_track: color-mix(in oklch, var(--border) 90%, transparent);
+        --_value: 0;
+        width: var(--_size);
+        height: var(--_size);
+        border-radius: 999px;
+        background: conic-gradient(var(--foreground) calc(var(--_value) * 1%), var(--_track) 0);
+        display: grid;
+        place-items: center;
+      }
+      .circle-inner {
+        width: calc(var(--_size) - 0.85rem);
+        height: calc(var(--_size) - 0.85rem);
+        border-radius: 999px;
+        background: var(--background);
+        display: grid;
+        place-items: center;
+        font-variant-numeric: tabular-nums;
+        font-size: 0.925rem;
+        font-weight: 600;
+      }
     }
   </style>
 </head>

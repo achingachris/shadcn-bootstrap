@@ -10,9 +10,11 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .line-grid { display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
-    @media (min-width: 768px) {
-      .line-grid { grid-template-columns: minmax(0, 1fr) 5rem 7rem auto; align-items: end; }
+    @layer custom {
+      .line-grid { display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
+      @media (min-width: 768px) {
+        .line-grid { grid-template-columns: minmax(0, 1fr) 5rem 7rem auto; align-items: end; }
+      }
     }
   </style>
 </head>
@@ -121,7 +123,7 @@
             <label class="form-label" for="tax-rate">Tax rate (%)</label>
             <input class="form-control" id="tax-rate" type="number" min="0" step="0.1" value="8">
           </div>
-          <hr>
+          <div class="separator" role="none"></div>
           <div class="d-flex justify-content-between gap-3">
             <span class="fg-3">Subtotal</span>
             <span style="font-variant-numeric: tabular-nums">$2,380.00</span>
@@ -130,7 +132,7 @@
             <span class="fg-3">Tax</span>
             <span style="font-variant-numeric: tabular-nums">$190.40</span>
           </div>
-          <hr>
+          <div class="separator" role="none"></div>
           <div class="d-flex justify-content-between gap-3 align-items-baseline">
             <span class="fw-semibold">Due</span>
             <span class="fw-semibold" style="font-size: 1.5rem; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">$2,570.40</span>

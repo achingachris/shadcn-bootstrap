@@ -73,7 +73,7 @@ export default function Page() {
                     <div className="radio-group-item pt-1">
                       <RadioGroupItem value={method.id} id={`method-${method.id}`} />
                     </div>
-                    <Label htmlFor={`method-${method.id}`} className="flex-grow-1 mb-0" style={{ cursor: "pointer" }}>
+                    <Label htmlFor={`method-${method.id}`} className="flex-column align-items-start gap-0 flex-grow-1 mb-0" style={{ cursor: "pointer" }}>
                       <span className="d-flex align-items-center gap-2 mb-1">
                         <Icon size={15} aria-hidden="true" />
                         <span className="fw-medium">{method.title}</span>

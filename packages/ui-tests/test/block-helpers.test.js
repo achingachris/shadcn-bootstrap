@@ -34,3 +34,11 @@ test("every helper on a block page is found", () => {
 test.for(copies)("$page has the current $name", async ({ name, source }) => {
   expect(await normalize("copy.js", `(${source})(document)`)).toBe(await normalize("original.ts", `(${original(name)})(document)`));
 });
+
+test("every page with a menu has the menu focus helper", () => {
+  // Context Menu's own script does the same for the menus its hidden button opens.
+  const hasMenu = (html) => [...html.matchAll(/<\w+\b[^>]*\sdata-bs-toggle="menu"[^>]*>/g)].some(([tag]) => !tag.includes("context-menu-anchor"));
+  const withMenu = pages.filter(([, html]) => hasMenu(html)).map(([page]) => page);
+  expect(withMenu).toContain("blocks/sidebar-07");
+  expect(withMenu.filter((page) => !copies.some((copy) => copy.page === page && copy.name === "installMenuFocusHelper"))).toEqual([]);
+});

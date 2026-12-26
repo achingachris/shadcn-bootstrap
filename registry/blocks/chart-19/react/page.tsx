@@ -34,7 +34,7 @@ export default function Page() {
                     <button
                       key={b.name}
                       type="button"
-                      className={`${styles.bubble} border-0 p-0`}
+                      className={`${styles.bubble} p-0`}
                       style={{
                         insetInlineStart: `${b.x}%`,
                         insetBlockEnd: `${b.y}%`,

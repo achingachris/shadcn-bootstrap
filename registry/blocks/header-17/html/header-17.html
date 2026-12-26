@@ -10,45 +10,47 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-    }
+    @layer custom {
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
 
-    .backdrop img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+      .backdrop img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
 
-    .color {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to top,
-        oklch(0.24 0.08 255 / 92%) 0%,
-        oklch(0.3 0.09 255 / 62%) 38%,
-        oklch(0.42 0.1 255 / 28%) 100%
-      );
-    }
+      .color {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          oklch(0.24 0.08 255 / 92%) 0%,
+          oklch(0.3 0.09 255 / 62%) 38%,
+          oklch(0.42 0.1 255 / 28%) 100%
+        );
+      }
 
-    .hero,
-    .sheet {
-      position: relative;
-      z-index: 1;
-    }
+      .hero,
+      .hero-sheet {
+        position: relative;
+        z-index: 1;
+      }
 
-    .hero {
-      display: flex;
-      align-items: flex-end;
-      min-height: 100vh;
-    }
+      .hero {
+        display: flex;
+        align-items: flex-end;
+        min-height: 100vh;
+      }
 
-    .sheet {
-      min-height: 100vh;
-      background: var(--background);
+      .hero-sheet {
+        min-height: 100vh;
+        background: var(--background);
+      }
     }
   </style>
 </head>
@@ -65,7 +67,7 @@
         <a class="btn btn-solid theme-primary btn-lg" href="#next">Scroll</a>
       </div>
     </section>
-    <main id="next" class="sheet d-flex flex-column gap-3 p-7">
+    <main id="next" class="hero-sheet d-flex flex-column gap-3 p-7">
       <h2 class="h4 mb-0">Over the picture</h2>
       <p class="fg-3 mb-0" style="max-width: 36rem">This block is a solid color. It covers the photograph as it scrolls up, and the photograph does not move with it.</p>
       <div class="bg-1 rounded-7 flex-grow-1"></div>
