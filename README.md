@@ -29,7 +29,7 @@ Like shadcn/ui, you get components with the same structure and props, copied int
 </Card>
 ```
 
-The components are `.tsx` files that render Bootstrap classes, Bootstrap's JavaScript supplies behavior through `data-bs-*` attributes, and shadcn-bootstrap's CSS supplies the look. Plain HTML and Django projects skip the components and write the Bootstrap markup directly.
+The components are `.tsx` files that render Bootstrap classes, Bootstrap's JavaScript supplies behavior through `data-bs-*` attributes, and shadcn-bootstrap's CSS supplies the look. Plain HTML and Django projects skip the React components and write the Bootstrap markup directly; Django also gets templates for the common ones.
 
 The CSS comes in three layers on top of stock Bootstrap:
 
@@ -62,6 +62,8 @@ npx shadcn-bootstrap add button card
 | Django | Nothing in your templates: it copies the stylesheets to `static/css/` and prints the tags for your base template |
 
 Running it again changes nothing. `add` copies each component (and the ones it depends on) for your project, with its CSS imported from `components/index.css`, and won't overwrite a file you've edited unless you pass `--overwrite`. `diff` compares your copies with the registry, `list` shows what's available. Blocks install the same way: `npx shadcn-bootstrap add login-01`. Pass `-y` to accept the defaults and `--no-install` to print install commands instead of running them. The [CLI docs](https://shadcn-bootstrap.pages.dev/docs/cli/) cover every option.
+
+In a Django project (5.2 or later), run it next to `manage.py`. `add button card dialog table django-forms` copies templates to `templates/ui/` and a form mixin that renders Django's forms, errors included, in shadcn's style. The [Django guide](https://shadcn-bootstrap.pages.dev/docs/frameworks/django/) has the steps, and [examples/django-dashboard](https://github.com/achingachris/shadcn-bootstrap/tree/main/examples/django-dashboard) is a complete app.
 
 Vue, Nuxt and Angular projects need `npx shadcn-bootstrap@0.0.9`, the last version with those components.
 

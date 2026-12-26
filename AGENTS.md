@@ -31,10 +31,11 @@ npm install
 | `npm run build` | Builds `dist/css`, validates and builds `dist/registry`, copies the CLI to `dist/bin`, regenerates `agents/IMPLEMENTATION_PLAN.md` |
 | `npm run build:css -- --v5` | Rebuilds only `dist/css/v5` (the Bootstrap 5.3 bundle and bridge) |
 | `npm run lint` | Stylelint over `packages/css/**/*.scss` |
-| `npm test` | Builds the CSS, registry and CLI, then runs the CLI Vitest suite |
+| `npm test` | Builds the CSS, registry and CLI, then runs the Vitest suites of the CLI (`packages/cli/test/`) and the CSS (`packages/css/test/`: contrast in the built CSS of both bundles) |
 | `npm run size` | Checks the gzipped CSS in `dist/` against its budget (`scripts/check-size.mjs`): 35 KB for the Bootstrap 6 bundle, 42 KB for 5.3, 4 KB for Bootstrap 6's tokens and bridge |
 | `npm run test:browser` | Behavior and axe checks in Firefox. Needs Firefox and geckodriver |
-| `npm run test:install` | Installs the packed tarball in fresh Next.js, Vite and Django projects and builds them |
+| `npm run test:install` | Installs the packed tarball in fresh Next.js, Vite, plain HTML and Django projects, on Bootstrap 6 and 5.3, and builds or checks them. `-- --framework next --bootstrap 5` runs one project. Django needs Python 3 and PyPI |
+| `npm run example:sync` | Copies the CLI's files into `examples/django-dashboard` again from `dist/`: run `npm run build` first. `npm test` fails while they are behind |
 | `npm run test:visual` | Compares screenshots with their baselines, in Firefox |
 | `npm run typecheck` | Type-checks every registry component against React 19 (`tsc`). Covers the Bootstrap 6 and 5.3 versions. Pass `--component <name>` (repeatable) for those components and their dependencies, `--v5` for the Bootstrap 5.3 versions only, and `--block <name>` (repeatable) for those blocks. The full run is slow; CI runs it on every PR |
 | `npm run typecheck:changed` | Type-checks only what your branch changed since `origin/dev` (committed and uncommitted): a block, a component plus the components and blocks that use it, the Bootstrap 5.3 version of a changed component. Changes to `registry/_lib/`, `typecheck/`, the typecheck script or `package.json` run everything. Pass another base after `--`, e.g. `npm run typecheck:changed -- main`. This is the one to run while working |
@@ -45,9 +46,9 @@ npm install
 
 The theme generator's font picker lists every Google Fonts family when `GOOGLE_FONTS_API_KEY` is set: copy `docs/.env.example` to `docs/.env` (gitignored) locally, and set the same variable in the Cloudflare Pages project (Settings → Variables and Secrets, for Production and Preview). The key is read at build time only (`docs/src/lib/google-fonts.ts`) and written into nothing: pages get the list as `/themes/fonts.json`. Without a key (CI, forks) the build uses the short list in `docs/src/lib/google-fonts-fallback.json`. Never give the variable a `PUBLIC_` prefix or read it in a client script.
 
-CI (`.github/workflows/ci.yml`) runs its jobs in parallel on Node 24, each after its own `npm ci`: `typecheck` (`npm run typecheck`), `test` (`npm audit` on the published package, `npm run lint`, `npm test`, `npm run size`), `docs` (`npm run docs:build`), `browser` (`npm run test:browser`), `install` (`npm run test:install`) and `visual` (`npm run test:visual`). The `build` job passes only when all of them did, except `visual`, which only reports: its screenshots are in the run's `visual-diffs` artifact. `build` is the required status check on `dev`, so keep its name and add any new job to its `needs`. A new push to a pull request cancels that PR's run in progress; runs on `main` and `dev` always finish.
+CI (`.github/workflows/ci.yml`) runs its jobs in parallel on Node 24, each after its own `npm ci`: `typecheck` (`npm run typecheck`), `test` (`npm audit` on the published package, `npm run lint`, `npm test`, `npm run size`), `docs` (`npm run docs:build`), `browser` (`npm run test:browser`), `install` (`npm run test:install`, one run per framework and Bootstrap version), `django-example` (the example app's tests, Python 3.13) and `visual` (`npm run test:visual`). The `build` job passes only when all of them did, except `visual`, which only reports: its screenshots are in the run's `visual-diffs` artifact. `build` is the required status check on `dev`, so keep its name and add any new job to its `needs`. A new push to a pull request cancels that PR's run in progress; runs on `main` and `dev` always finish.
 
-Actions are pinned to a full commit SHA with the version in a comment. Dependabot (`.github/dependabot.yml`) opens weekly PRs into `dev` for them and for npm, except `bootstrap` and `bootstrap5`: a new Bootstrap version is a planned upgrade, and `package.json`'s peer range names the one Bootstrap 6 version we tested (`6.0.0-alpha.2`), so change both together.
+Actions are pinned to a full commit SHA with the version in a comment. Dependabot (`.github/dependabot.yml`) opens weekly PRs into `dev` for them, for the Django example's `requirements.txt` and for npm, except `bootstrap` and `bootstrap5`: a new Bootstrap version is a planned upgrade, and `package.json`'s peer range names the one Bootstrap 6 version we tested (`6.0.0-alpha.2`), so change both together.
 
 `overrides` in `package.json` moves svgo's (Astro's) `css-select`, `css-what` and `domutils` to the major versions with their security fixes. Drop them once `npm ls css-select` shows svgo asking for those versions itself. Never run `npm audit fix --force`: it downgrades Astro.
 
@@ -68,16 +69,23 @@ registry/<name>/<name>.json        Manifest (built components only)
 registry/<name>/<name>.example.html  Reference markup, sections split by <!-- example: Title -->
 registry/chart/<type>.example.html   Chart galleries for /docs/charts/<type>/ (area, bar, line, pie, radar, radial, tooltip), same sections, one chart each. Generated: see `npm run build:charts`
 registry/<name>/react/             Component source (React and Next.js)
+registry/<name>/django/            Django template (Button, Card, Dialog, Table), copied to templates/ui/
+registry/_django/                  `django-forms`: the form mixin (bootstrap_forms.py) and the field templates
+registry/_v5/_django/              What differs for Bootstrap 5.3
 registry/blocks/<name>/            Blocks: <name>.json (registry:block) + react/page.tsx, react/components/*.tsx, html/<name>.html
 registry/_v5/<name>/               The component for Bootstrap 5.3: same layout and file names; files marked `"shared": true` in the manifest are the Bootstrap 6 ones
 registry/_v5/unsupported.json      What to use instead of the Bootstrap 6 only components (shown by the CLI and the docs)
 registry/_lib/utils.ts             cn() helper the components use
-packages/cli/src/                  The CLI (`init`, `add`, `diff`, `list`): plain ESM, no dependencies, Node 18+. Copied to dist/bin/ (the package's `bin`)
-scripts/                           build-css, build-registry, build-cli, build-plan, build-chart-examples, build-brand, typecheck-registry (+ lib.mjs)
+packages/cli/src/                  The CLI (`init`, `add`, `diff`, `list`, `theme`): plain ESM, no dependencies, Node 18+. Copied to dist/bin/ (the package's `bin`)
+scripts/                           build-css, build-registry, build-cli, build-plan, build-chart-examples, build-brand, typecheck-registry, check-size, test-install, sync-example (+ lib.mjs)
 typecheck/                         Compilers and tsconfig for `npm run typecheck` (npm workspace, never published)
 docs/                              Astro docs site (npm workspace)
 docs/src/lib/bootstrap-coverage.ts Every page of Bootstrap 6's docs and where we cover it: drives the Customize, Layout, Content, Forms and Utilities menus, <BootstrapRef /> and /docs/bootstrap/
+docs/src/lib/django-snippets.ts    Code and CLI output of the Django guides
+docs/src/lib/theme-snippets.ts     Input and output of the `theme` command on the CLI page
+docs/src/lib/combobox-helper.ts    Scripts plain HTML pages need (also context-menu-helper.ts, hover-card-helper.ts). html-helpers.ts puts them in a component page's Notes
 docs/src/lib/logo.mjs              The logo's paths. Single source for the header logo and the generated files in docs/public
+examples/django-dashboard/         Django app made with the CLI. Not published to npm
 skills/<name>/SKILL.md             Agent skills (playbooks for coding agents), documented at /docs/ai/
 .cursor/skills/                    Internal design skills for agents in this repo. Not published. .claude/skills/ links here.
 agents/                            Internal plan for maintainers and agents
@@ -107,6 +115,7 @@ dist/                              Build output (gitignored, published to npm)
 ### Tokens
 
 - Edit tokens only in `packages/css/themes/themes.mjs`. The build and the docs theme generator both import it.
+- Contrast is tested: `packages/css/test/contrast.test.js` measures the built CSS of both bundles in every base color (rings and input borders 3:1, muted text 4.5:1). Change the token, not the test. `--input` colors borders only; fills mix from `--foreground` (`$input-fill`).
 - Colors are `light-dark(light, dark)`. `light-dark()` only accepts colors, so never wrap lengths or percentages in it.
 - `--font-sans` and `--font-mono` are tokens too (`fonts` in `themes.mjs`). Don't declare them in the bridge: its `:root` block is unlayered and would beat every theme file. The bridge only maps them onto `--bs-body-font-family` and `--bs-font-mono`.
 - `[data-sb-theme]` re-applies the bridge inside a subtree, so scoped themes work. Keep that selector on the bridge.
@@ -119,6 +128,8 @@ dist/                              Build output (gitignored, published to npm)
 - Rows, columns and containers are components in framework code: `<Row>`, `<Col>` and `<Container>` from Grid (`registry/grid`, no CSS of its own: `hasCss()` in `docs/src/lib/catalog.ts`). Use them in blocks and hand-written framework snippets instead of `<div className="row">`; example HTML keeps Bootstrap's classes, and `mapGrid()` in `docs/src/lib/frameworks.ts` turns them into the components for the framework tabs. Bootstrap's 2xl breakpoint is the `xxl` prop.
 - APIs match shadcn: React has `variant`, `size`, `asChild`, `buttonVariants()`, `data-slot`, React 19 ref-as-prop (no `forwardRef`). A React part with `asChild` passes its child through the file's own `resolveChild()` before `isValidElement` (copy it from `button.tsx`): in `next dev` a child from a Server Component arrives as a lazy reference, not an element.
 - Components import `cn` from `@/lib/utils`.
+- **Django templates follow the markup.** When the markup of Button, Card, Dialog, Table or Field changes, change its template too (`registry/<name>/django/`, `registry/_django/field.html`, and the `_v5` ones), run `npm run build && npm run example:sync`, then `npm run test:install -- --framework django`.
+- A behavior the React component adds to Bootstrap's (Select, Combobox, Context Menu, Hover Card) also needs its plain HTML script in `docs/src/lib/*-helper.ts`. Change both together.
 
 ### Bootstrap 5.3
 
@@ -148,7 +159,7 @@ dist/                              Build output (gitignored, published to npm)
 
 - `agents/IMPLEMENTATION_PLAN.md` is generated. Edit `agents/IMPLEMENTATION_PLAN.template.md`; component tables come from `registry/catalog.json`.
 - `registry/chart/<type>.example.html` and the chart sections at the top of `registry/chart/chart.example.html` (Area chart … Radial chart) are generated. Edit `scripts/build-chart-examples.mjs` and run `npm run build:charts`; the other sections of `chart.example.html` are hand-written and kept. A new chart type is a new gallery in that script, listed in `registry/chart/chart.json`: the docs give it a page at `/docs/charts/<type>/`, a place in the menu and in the type switcher, and its "How it works" section in `docs/src/components/ChartGuide.astro`.
-- The chart blocks, `registry/blocks/chart-<type>-<variant>/` (`chart-area-default`, `chart-pie-donut` ..., shadcn/ui's names), are generated by the same script: one per gallery chart, a React component (`chart-area-default.tsx`, converted with `toReact()` from `docs/src/lib/frameworks.ts`) and a plain HTML page. The script also writes their entries in `registry/catalog.json` `blocks` (after the other `charts` blocks; new ones get the next patch as `release`: change it to the next minor) and deletes folders no gallery makes. Their manifests carry `meta.chart` (`area/default`): the docs show their install command in each chart's code on `/docs/charts/<type>/` and keep them off the UI Blocks category pages.
+- The chart blocks, `registry/blocks/chart-<type>-<variant>/` (`chart-area-default`, `chart-pie-donut` ..., shadcn/ui's names), are generated by the same script: one per gallery chart, a React component (`chart-area-default.tsx`, converted with `toReact()` from `docs/src/lib/frameworks.ts`) and a plain HTML page. The script also writes their entries in `registry/catalog.json` `blocks` (after the other `charts` blocks; new ones get the next minor as `release`: change it to the next minor) and deletes folders no gallery makes. Their manifests carry `meta.chart` (`area/default`): the docs show their install command in each chart's code on `/docs/charts/<type>/` and keep them off the UI Blocks category pages.
 - Never edit `dist/` or `docs/dist/`.
 
 ### Naming
@@ -158,7 +169,7 @@ Don't use the shadcn logo or imply endorsement by or affiliation with shadcn. Ke
 ### Writing (docs, README, skills, comments, examples)
 
 - **US spelling**: behavior, color, gray, center, customize, canceled, license.
-- **Framework order**: always React, Next.js, then plain HTML (lists, links, tabs, the docs menu). Code tabs read React / Next.js, HTML.
+- **Framework order**: always React, Next.js, plain HTML, then Django (lists, links, tabs, the docs menu). Code tabs read React / Next.js, HTML.
 - No em or en dashes in prose.
 
 ### Skills

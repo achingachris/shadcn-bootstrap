@@ -144,7 +144,7 @@ const headings = built
       ...examples.map((e) => ({ depth: 3, slug: e.slug, text: e.title })),
       ...(manifest.notes?.length ? [{ depth: 2, slug: "notes", text: "Notes" }] : []),
       { depth: 2, slug: "source", text: "Source" },
-      ...(ownCss ? [{ depth: 2, slug: "css", text: "CSS" }, { depth: 2, slug: "css-variables", text: "CSS variables" }] : []),
+      ...(ownCss ? [{ depth: 2, slug: "css", text: "CSS" }, ...(manifest.cssVars.length ? [{ depth: 2, slug: "css-variables", text: "CSS variables" }] : [])] : []),
     ]
   : [];
 ---
@@ -189,7 +189,7 @@ const headings = built
       </FrameworkTabs>
       <p>
         Prefer to copy by hand? The <a href="#source">source</a> below is the same code. Setup per framework:{" "}
-        <a href="/docs/frameworks/react/">React</a>, <a href="/docs/frameworks/next/">Next.js</a>, <a href="/docs/frameworks/html/">HTML</a>.
+        <a href="/docs/frameworks/react/">React</a>, <a href="/docs/frameworks/next/">Next.js</a>, <a href="/docs/frameworks/html/">HTML</a>, <a href="/docs/frameworks/django/">Django</a>.
       </p>
 
       {manifest.variants?.length ? (
