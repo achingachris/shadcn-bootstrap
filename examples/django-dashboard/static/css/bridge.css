@@ -152,6 +152,7 @@
     --sidebar-border: var(--border);
     --muted-foreground: var(--foreground);
     --sb-ring-opacity: 100%;
+    --sb-menu-ring-opacity: 100%;
   }
 }
 @media print {

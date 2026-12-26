@@ -6,6 +6,18 @@
   outline-offset: $offset;
 }
 
+// The keyboard-focused item of a menu or list, inside its edge so nothing clips it. Mixed with some
+// --foreground, because the item's --accent fill leaves --ring just under 3:1 for a light accent.
+// The "shadcn" contrast sets --sb-menu-ring-opacity to 0%: shadcn/ui marks the item with the fill alone.
+@mixin menu-focus-ring($color: var(--ring)) {
+  outline: 2px solid color-mix(in oklch, color-mix(in oklab, #{$color} 90%, var(--foreground)) var(--sb-menu-ring-opacity, 100%), transparent);
+  outline-offset: -2px;
+
+  @media (forced-colors: active) {
+    outline-color: CanvasText;
+  }
+}
+
 // shadcn's `shadow-xs`, used on inputs and outline buttons.
 $shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 5%);
 

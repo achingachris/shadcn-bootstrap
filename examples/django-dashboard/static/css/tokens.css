@@ -8,6 +8,7 @@
     --font-sans: "Geist", "Inter", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
     --font-mono: "Geist Mono", ui-monospace, "SF Mono", sfmono-regular, menlo, monaco, consolas, monospace;
     --sb-ring-opacity: 100%;
+    --sb-menu-ring-opacity: 100%;
     --background: light-dark(oklch(1 0 0), oklch(0.141 0.005 285.823));
     --foreground: light-dark(oklch(0.141 0.005 285.823), oklch(0.985 0 0));
     --card: light-dark(oklch(1 0 0), oklch(0.21 0.006 285.885));
