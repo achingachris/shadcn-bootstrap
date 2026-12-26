@@ -26,7 +26,7 @@ export const unopened = [
   },
   {
     pages: ["blocks/dashboard-01"],
-    triggers: ["Quick Create", "Dashboard", "Lifecycle", "Analytics", "Projects", "Team"].map((name) => `tooltip "${name}"`),
+    triggers: ["Quick Create", "Dashboard", "Projects", "Team"].map((name) => `tooltip "${name}"`),
     reason: "Sidebar tooltips only show while a sidebar is collapsed to icons (_sidebar.scss), and this one collapses off the page.",
   },
 ];
