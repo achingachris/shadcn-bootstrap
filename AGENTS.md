@@ -84,7 +84,7 @@ docs/                              Astro docs site (npm workspace)
 docs/src/lib/bootstrap-coverage.ts Every page of Bootstrap 6's docs and where we cover it: drives the Customize, Layout, Content, Forms and Utilities menus, <BootstrapRef /> and /docs/bootstrap/
 docs/src/lib/django-snippets.ts    Code and CLI output of the Django guides
 docs/src/lib/theme-snippets.ts     Input and output of the `theme` command on the CLI page
-docs/src/lib/combobox-helper.ts    Scripts plain HTML pages need (also context-menu-helper.ts, hover-card-helper.ts). html-helpers.ts puts them in a component page's Notes
+docs/src/lib/*-helper.ts           Scripts plain HTML pages need, one function per file. html-helpers.ts puts them in a component page's Notes and says which component needs which on each Bootstrap version
 docs/src/lib/logo.mjs              The logo's paths. Single source for the header logo and the generated files in docs/public
 examples/django-dashboard/         Django app made with the CLI. Not published to npm
 skills/<name>/SKILL.md             Agent skills (playbooks for coding agents), documented at /docs/ai/
@@ -130,7 +130,7 @@ dist/                              Build output (gitignored, published to npm)
 - APIs match shadcn: React has `variant`, `size`, `asChild`, `buttonVariants()`, `data-slot`, React 19 ref-as-prop (no `forwardRef`). A React part with `asChild` passes its child through the file's own `resolveChild()` before `isValidElement` (copy it from `button.tsx`): in `next dev` a child from a Server Component arrives as a lazy reference, not an element.
 - Components import `cn` from `@/lib/utils`.
 - **Django templates follow the markup.** When the markup of Button, Card, Dialog, Table or Field changes, change its template too (`registry/<name>/django/`, `registry/_django/field.html`, and the `_v5` ones), run `npm run build && npm run example:sync`, then `npm run test:install -- --framework django`.
-- A behavior the React component adds to Bootstrap's (Select, Combobox, Context Menu, Hover Card) also needs its plain HTML script in `docs/src/lib/*-helper.ts`. Change both together.
+- A behavior the React component adds to Bootstrap's (Select, Combobox, Dropdown Menu, Menubar, Context Menu, Hover Card, and Tooltip on 5.3) also needs its plain HTML script in `docs/src/lib/*-helper.ts`. Change both together.
 
 ### Bootstrap 5.3
 

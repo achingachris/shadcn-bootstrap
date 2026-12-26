@@ -158,12 +158,12 @@ export const formTemplate = `<form method="post">
   {% include "ui/button.html" with label="Send" type="submit" class="mt-4" only %}
 </form>`;
 
-/** The form after an empty email, no plan and unchecked terms were sent. */
+/** The form after an incomplete email, no plan and unchecked terms were sent. */
 export const formOutput = (major: Major) => {
   const [radio, check] = major === 5 ? ["form-check-input", "form-check-input"] : ["radio", "check"];
   const error = (id: string, text = "This field is required.") => `<div class="field-error errorlist" role="alert" id="${id}_error">${text}</div>`;
   return `<form novalidate style="width: 24rem">
-  <div class="field-group ${major === 5 ? "gap-4" : "gap-7"}">
+  <div class="field-group">
     <div class="form-field" role="group" data-invalid="true">
       <label class="form-label" for="id_email">Email</label>
       <input type="email" name="email" value="ada@" class="form-control" required aria-invalid="true" aria-describedby="id_email_helptext id_email_error" id="id_email">

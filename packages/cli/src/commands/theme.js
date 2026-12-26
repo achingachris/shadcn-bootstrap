@@ -3,7 +3,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { bootstrapMajor, configFile, hasConfig, readConfig, writeConfig } from "../project.js";
-import { openRegistry } from "../registry.js";
+import { notePinned, openRegistry } from "../registry.js";
 import { convertTheme, mergeTheme, renderTheme } from "../theme.js";
 import { CliError, info, ok, readText, sha256, writeText, yellow } from "../util.js";
 
@@ -42,6 +42,7 @@ export async function theme(cwd, names, flags) {
     return;
   }
 
+  notePinned(config, flags);
   const tokens = `${config.paths.styles}/tokens.css`;
   const current = readText(join(cwd, tokens));
   if (current != null && sha256(current) !== config.files?.[tokens] && !flags.overwrite) {

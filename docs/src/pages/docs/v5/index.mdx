@@ -110,7 +110,7 @@ Run `init` with the other version. `--overwrite` is required, because it replace
 
 <Terminal command="npx shadcn-bootstrap init --bootstrap 6 --overwrite" output={switchTo6Output} planned={V5_VERSION} title="Next.js project" />
 
-Then copy your components again, with the command it prints:
+Then copy your components again, with the command it prints. Bootstrap 6's Dialog, Dropdown Menu and Tooltip have no `-behavior.ts` file, so `add` names those for you to delete:
 
 <Terminal command="npx shadcn-bootstrap add button card --overwrite" output={addAgainOutput} planned={V5_VERSION} title="Next.js project" />
 

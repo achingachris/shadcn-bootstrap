@@ -57,7 +57,7 @@ Read `registryDependencies` in `dist/registry/<name>/<name>.json` and repeat for
 | `sheet` | `drawer`, `button` |
 | `combobox` | `select`, `button` |
 | `toggle-group` | `toggle` (which needs `button`) |
-| `sidebar` | `button`, `input`, `tooltip` |
+| `sidebar` | `button`, `input`, `separator`, `tooltip` |
 | `checkbox`, `switch`, `field` | `label` |
 
 ```sh

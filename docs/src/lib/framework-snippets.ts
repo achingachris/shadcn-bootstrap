@@ -161,8 +161,8 @@ const initOutput = (framework: string, styles: string, utils: string | null, edi
 
 /** The settings that keep light-dark() in a production build, and what `init` says about them. */
 const viteCssTarget = `build: { cssTarget: ["chrome123", "firefox120", "safari17.5"] }`;
-const nextBrowserslist = `"browserslist": ["chrome 123", "firefox 120", "safari 17.5"]`;
-const lightDarkNote = (tool: string, file: string, setting: string) => [
+export const nextBrowserslist = `"browserslist": ["chrome 123", "firefox 120", "safari 17.5"]`;
+export const lightDarkNote = (tool: string, file: string, setting: string) => [
   ``,
   `Light or dark on part of a page (a nested data-bs-theme) needs one more setting in production: ${tool}'s build rewrites light-dark().`,
   `Add to ${file}: ${setting}`,
