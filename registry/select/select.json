@@ -52,5 +52,10 @@
     "--ring",
     "--destructive",
     "--radius"
+  ],
+  "notes": [
+    "Arrow Down, Arrow Up, Enter and Space open the list. Arrow Down opens it on the first option and Arrow Up on the last. The arrow keys, Home and End then move through every option, across groups and past disabled ones; Escape closes it. There is no type-to-jump (typeahead).",
+    "Name the trigger: a <a href=\"/docs/components/label/\">Label</a> for its <code>id</code>, or an <code>aria-label</code>.",
+    "Bootstrap 6 alpha.2 loses these keys when options sit in a <code>.select-group</code>. The React component corrects it. In plain HTML add the script below when you use groups; it is safe to keep once Bootstrap fixes it."
   ]
 }

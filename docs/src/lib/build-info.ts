@@ -1,5 +1,6 @@
 // Build-time helpers (run in Node while Astro renders pages).
 import { installCodeBlockCopyHelper } from "./code-block-copy-helper";
+import { installComboboxHelper } from "./combobox-helper";
 import { installContextMenuHelper } from "./context-menu-helper";
 import { installHoverCardHelper } from "./hover-card-helper";
 import * as sass from "sass";
@@ -102,6 +103,7 @@ const FRAME_CSS = `<style>html,body{background:transparent}body{margin:0;padding
 const FRAME_MODE = `<script>try{const m=parent.document.documentElement.getAttribute("data-bs-theme");const d=document.documentElement;if(m||d.hasAttribute("data-explicit-mode"))d.setAttribute("data-bs-theme",m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>`;
 const FRAME_RESIZE = `<script>new ResizeObserver(()=>parent.postMessage({sbFrame:true,height:document.documentElement.scrollHeight},"*")).observe(document.documentElement)</script>`;
 const FRAME_HELPERS =
+  `<script>(${installComboboxHelper.toString()})(document)</script>` +
   `<script>(${installContextMenuHelper.toString()})(document)</script>` +
   `<script>(${installHoverCardHelper.toString()})(document)</script>` +
   `<script>(${installCodeBlockCopyHelper.toString()})(document)</script>`;
