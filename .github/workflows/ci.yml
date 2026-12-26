@@ -74,10 +74,11 @@ jobs:
           path: node_modules/.cache/docs-highlight
           key: docs-highlight-${{ github.sha }}
 
-  # Behavior and accessibility in Firefox. The runner image has Firefox and geckodriver.
+  # Behavior and accessibility in Firefox. The runner image has Firefox and geckodriver on the PATH;
+  # the suites start one Firefox per CPU (packages/ui-tests/README.md).
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -127,9 +128,11 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python manage.py test
 
-  # A report, not a gate: it isn't in build's needs and can't fail the run. When a screenshot
-  # differs from its baseline, download the "visual-diffs" artifact from the run's page.
+  # A report, not a gate: it isn't in build's needs and can't fail the run. It screenshots the pull
+  # request and the branch it targets, both built here. What differs is listed in the run's summary;
+  # the pictures are in its "visual-diffs" artifact (open index.html).
   visual:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     continue-on-error: true
@@ -141,11 +144,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:visual
+        env:
+          VISUAL_BASE: origin/${{ github.base_ref }}
+      - name: Summary
+        if: always()
+        run: cat packages/ui-tests/.visual/report/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: visual-diffs
-          path: packages/ui-tests/visual/
+          path: packages/ui-tests/.visual/report/
+          include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14
 
