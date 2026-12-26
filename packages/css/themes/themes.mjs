@@ -294,25 +294,28 @@ export function customBase(hex, contrastMode) {
   };
 }
 
-/** WCAG relative luminance of an oklch color, clipped to sRGB. */
-function luminance(l, c, h) {
-  const a = c * Math.cos((h * Math.PI) / 180);
-  const b = c * Math.sin((h * Math.PI) / 180);
+/** An OKLab color as linear-light [r, g, b], clipped to sRGB. */
+export function oklabToLinear(l, a, b) {
   const lc = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const mc = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const sc = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  const clip = (v) => Math.min(Math.max(v, 0), 1);
-  return (
-    0.2126 * clip(4.0767416621 * lc - 3.3077115913 * mc + 0.2309699292 * sc) +
-    0.7152 * clip(-1.2684380046 * lc + 2.6097574011 * mc - 0.3413193965 * sc) +
-    0.0722 * clip(-0.0041960863 * lc - 0.7034186147 * mc + 1.707614701 * sc)
-  );
+  return [
+    4.0767416621 * lc - 3.3077115913 * mc + 0.2309699292 * sc,
+    -1.2684380046 * lc + 2.6097574011 * mc - 0.3413193965 * sc,
+    -0.0041960863 * lc - 0.7034186147 * mc + 1.707614701 * sc,
+  ].map((v) => Math.min(Math.max(v, 0), 1));
+}
+
+/** WCAG contrast ratio between two linear-light [r, g, b] colors. */
+export function linearContrast(one, two) {
+  const [hi, lo] = [one, two].map(([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b).sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
 }
 
 /** WCAG contrast ratio between two oklch colors ([l, c, h] each). */
 export function contrast(one, two) {
-  const [hi, lo] = [luminance(...one), luminance(...two)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
+  const linear = ([l, c, h]) => oklabToLinear(l, c * Math.cos((h * Math.PI) / 180), c * Math.sin((h * Math.PI) / 180));
+  return linearContrast(linear(one), linear(two));
 }
 
 /**
