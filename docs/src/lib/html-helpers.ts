@@ -6,6 +6,7 @@ import { installContextMenuHelper } from "./context-menu-helper";
 import { installDropdownMenuHelper } from "./dropdown-menu-helper";
 import { installHoverCardHelper } from "./hover-card-helper";
 import { installMenuFocusHelper } from "./menu-focus-helper";
+import { installTooltipHelper } from "./tooltip-helper";
 
 type Helper = (doc: Document) => void;
 
@@ -23,6 +24,7 @@ const helpersV5: Record<string, Helper[]> = {
   "dropdown-menu": [installDropdownMenuHelper],
   "context-menu": [installContextMenuHelper, installDropdownMenuHelper],
   menubar: [installDropdownMenuHelper],
+  tooltip: [installTooltipHelper],
 };
 
 /** The component's `<script>` for plain HTML, or "" when it needs none. */

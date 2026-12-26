@@ -22,7 +22,7 @@ shadcn/ui builds on Radix, which handles focus, keyboard and ARIA in JavaScript.
 | Accordion | Native `<details>` and `<summary>`: keyboard and open state come from the browser |
 | Collapsible | Bootstrap's collapse, with `aria-expanded` on the trigger |
 | Popover | The native `popover` attribute: light dismiss, Escape, top layer |
-| Tooltip | Shown on hover and on keyboard focus; the trigger gets `aria-describedby` |
+| Tooltip | Shown on hover and on keyboard focus; the trigger gets `aria-describedby`. Escape hides it until the next hover or focus (plain HTML needs the script on [its page](/docs/v5/components/tooltip/#notes)) |
 | Hover Card | Opens on hover and on keyboard focus; Escape hides it until the next hover or focus (plain HTML needs the script on [its page](/docs/v5/components/hover-card/#notes)) |
 | Avatar | The fallback is hidden from screen readers once the image has loaded, so only the alt text is read |
 | Toast | A live region (`aria-live="polite"`), so new toasts are announced |
