@@ -366,11 +366,11 @@ function polar(o) {
       s.corner && `--chart-corner: ${s.corner}`,
       `--chart-color: ${s.color}`,
     );
-    const label = s.label ? `\n  <span class="chart-label${s.labelInside ? " chart-label-inside" : ""}"${s.labelClass ? "" : ""}>${s.label}</span>` : "";
+    const label = s.label ? `\n  <span class="chart-label${s.labelInside ? " chart-label-inside" : ""}">${s.label}</span>` : "";
     const track = o.track ? `\n  <span class="chart-track"></span>` : "";
     const tip = s.tip ?? (o.tooltip === false || o.bare ? "" : tooltip({ label: s.tooltipLabel, rows: s.rows ?? [{ name: s.name, value: s.value, color: s.color }], indicator: o.indicator ?? "dot", hideLabel: o.hideLabel ?? true }));
     return `<div class="chart-point" role="listitem"${attrs({ "data-chart-active": s.activeOption, style: vars })}>${track}
-  <span class="${["chart-sector", s.active && "active"].filter(Boolean).join(" ")}"${o.bare ? "" : ' tabindex="0"'} aria-label="${s.aria ?? `${s.name}: ${fmt(s.value)}`}"></span>${label}${tip ? "\n" + pad(tip, 2) : ""}
+  <span class="${["chart-sector", s.active && "active"].filter(Boolean).join(" ")}"${o.bare ? "" : ' tabindex="0"'} role="img" aria-label="${s.aria ?? `${s.name}: ${fmt(s.value)}`}"></span>${label}${tip ? "\n" + pad(tip, 2) : ""}
 </div>`;
   };
   const ring = (o.rings ?? []).map((r) => `<div class="chart-ring" style="--chart-inner: ${r[0]}; --chart-outer: ${r[1]}"></div>`).join("\n");

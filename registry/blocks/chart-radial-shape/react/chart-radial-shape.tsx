@@ -18,7 +18,7 @@ export function ChartRadialShape() {
               <div className="chart-points" role="list">
                 <div className="chart-point" role="listitem" style={{ "--chart-to": "1260", "--chart-inner": "0.52", "--chart-outer": "0.76", "--chart-color": "var(--chart-2)" } as React.CSSProperties}>
                   <span className="chart-track"></span>
-                  <span className="chart-sector" tabIndex={0} aria-label="Safari: 1,260"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Safari: 1,260"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
