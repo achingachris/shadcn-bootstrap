@@ -76,7 +76,7 @@ function openFromKeyboard(trigger: Element, focused: HTMLElement) {
   return true;
 }
 
-/** Bootstrap leaves focus on the hidden anchor when the menu closes. Move it back to where it was. */
+/** Bootstrap leaves focus on the hidden anchor (Escape) or in the menu when it closes. Move it back to where it was. */
 function restoreFocus(root: HTMLElement): () => void {
   const controller = new AbortController();
   const { signal } = controller;
@@ -99,7 +99,7 @@ function restoreFocus(root: HTMLElement): () => void {
 function ContextMenu({ className, children, ref, ...props }: React.ComponentProps<"div">) {
   const root = React.useRef<HTMLDivElement>(null);
   React.useImperativeHandle(ref, () => root.current!);
-  React.useEffect(() => connectMenu(root.current!), []);
+  React.useEffect(() => connectMenu(root.current!, () => returnTo), []);
   React.useEffect(() => restoreFocus(root.current!), []);
   return (
     <div ref={root} data-slot="context-menu" className={cn("context-menu", className)} {...props}>

@@ -4,6 +4,7 @@ import { installComboboxHelper } from "./combobox-helper";
 import { installContextMenuHelper } from "./context-menu-helper";
 import { installDropdownMenuHelper } from "./dropdown-menu-helper";
 import { installHoverCardHelper } from "./hover-card-helper";
+import { installMenuFocusHelper } from "./menu-focus-helper";
 import * as sass from "sass";
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -111,6 +112,7 @@ const FRAME_HELPERS =
   `<script>(${installComboboxHelper.toString()})(document)</script>` +
   `<script>(${installContextMenuHelper.toString()})(document)</script>` +
   `<script>(${installHoverCardHelper.toString()})(document)</script>` +
+  `<script>(${installMenuFocusHelper.toString()})(document)</script>` +
   `<script>(${installCodeBlockCopyHelper.toString()})(document)</script>`;
 
 const frameHtml = (head: string, body: string, attrs = "") =>

@@ -55,5 +55,8 @@
       "name": "destructive",
       "classes": "menu-item theme-danger"
     }
+  ],
+  "notes": [
+    "Choosing an item with Enter or Space closes the menu and gives focus back to its trigger, unless the item moves focus itself. A dialog opened from an item gives focus back to the trigger when it closes. Bootstrap leaves focus in the hidden menu, so in plain HTML add the script below, which does the same as the React component."
   ]
 }

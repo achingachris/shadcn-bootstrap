@@ -5,6 +5,7 @@ import { installComboboxHelper } from "./combobox-helper";
 import { installContextMenuHelper } from "./context-menu-helper";
 import { installDropdownMenuHelper } from "./dropdown-menu-helper";
 import { installHoverCardHelper } from "./hover-card-helper";
+import { installMenuFocusHelper } from "./menu-focus-helper";
 
 type Helper = (doc: Document) => void;
 
@@ -12,6 +13,8 @@ const helpers: Record<string, Helper[]> = {
   select: [installComboboxHelper],
   combobox: [installComboboxHelper],
   "context-menu": [installContextMenuHelper],
+  "dropdown-menu": [installMenuFocusHelper],
+  menubar: [installMenuFocusHelper],
   "hover-card": [installHoverCardHelper],
 };
 

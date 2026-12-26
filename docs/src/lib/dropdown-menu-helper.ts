@@ -48,16 +48,43 @@ export function installDropdownMenuHelper(doc: Document): void {
     }
   }, true);
 
-  // A click, or Enter or Space, on an item closes the menu and its parents. Focus goes back to the button.
-  doc.addEventListener("click", (event) => {
-    const item = (event.target as Element | null)?.closest?.(".dropdown-item");
-    if (!item || item.matches(toggle)) return;
+  // The button of the menu an item is in, at any level.
+  const buttonOf = (item: Element) => {
     let menu = item.closest(".dropdown-menu");
     while (menu?.parentElement?.closest(".dropdown-menu")) menu = menu.parentElement.closest(".dropdown-menu");
-    const opener = openerOf(menu);
-    if (!opener) return;
-    const focusInside = menu!.contains(doc.activeElement);
-    if (isOpen(opener)) opener.click();
-    if (focusInside) opener.focus();
+    return openerOf(menu);
+  };
+  const itemOf = (event: Event) => {
+    const item = (event.target as Element | null)?.closest?.(".dropdown-item");
+    return item?.matches(toggle) ? null : item;
+  };
+
+  // Choosing an item closes the menu and its parents, and focus goes back to the button. It moves
+  // before the item's own handlers run, so whatever they focus keeps it.
+  // On window, since Bootstrap opens an item's dialog in document's capture phase.
+  doc.defaultView!.addEventListener("click", (event) => {
+    const item = itemOf(event);
+    if (!item?.contains(doc.activeElement)) return;
+    const button = buttonOf(item);
+    if (button && button.tabIndex >= 0) button.focus(); // Context Menu's hidden toggle: its script does this
+  }, true);
+  doc.addEventListener("click", (event) => {
+    const item = itemOf(event);
+    const opener = item && buttonOf(item);
+    if (opener && isOpen(opener)) opener.click();
   });
+
+  // Bootstrap gives focus back to the item that opened a dialog, which is hidden by then, and to
+  // nothing when code opened it. Use what had focus: the button, since the item was chosen.
+  for (const kind of ["modal", "offcanvas"]) {
+    doc.addEventListener(`show.bs.${kind}`, (event) => {
+      const dialog = event.target as HTMLElement;
+      const home = doc.activeElement as HTMLElement | null;
+      dialog.addEventListener(`hidden.bs.${kind}`, () => {
+        requestAnimationFrame(() => {
+          if (doc.activeElement === doc.body || dialog.contains(doc.activeElement)) home?.focus();
+        });
+      }, { once: true });
+    });
+  }
 }

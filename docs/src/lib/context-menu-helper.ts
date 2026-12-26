@@ -47,6 +47,15 @@ export function installContextMenuHelper(doc: Document): void {
     win.addEventListener("keyup", () => setTimeout(() => controller.abort(), 100), options);
   });
 
+  // Choosing an item with the keyboard closes the menu. Focus moves back before the item's own
+  // handlers run, so whatever they focus keeps it, and a dialog they open gives focus back here.
+  // On window, since Bootstrap opens an item's dialog in document's capture phase.
+  win.addEventListener("click", (event) => {
+    const item = event.detail === 0 && (event.target as Element).closest<HTMLElement>(".context-menu :is(.menu-item, .dropdown-item)");
+    if (!item || item.matches(".submenu > *") || !item.contains(doc.activeElement)) return;
+    if (item.closest(".context-menu")!.contains(returnTo ?? null)) returnTo!.focus({ preventScroll: true });
+  }, true);
+
   const inMenu = (anchor: Element) => doc.activeElement === anchor || !!doc.activeElement?.closest(".menu, .dropdown-menu");
   const onShown = (event: Event) => {
     const anchor = event.target as HTMLElement;
