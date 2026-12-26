@@ -127,6 +127,10 @@ export const midnightV6 = `<div data-bs-theme="midnight" class="bg-body rounded-
 
 If you compile Bootstrap from Sass, `$color-mode-type` decides what its dark rules hang on: the attribute (`data`, the default) or `@media (prefers-color-scheme: dark)` (`media-query`). With `media-query` Bootstrap follows the system and ignores `data-bs-theme`. The tokens still follow the attribute, so add the CSS from [Follow the system](#follow-the-system) and leave the attribute out. See [Sass](/docs/v5/customize/sass/).
 
+## Part of a page in production
+
+A nested `data-bs-theme` works as is on a page that links the CSS files. Vite 8 and Next.js 16 rewrite `light-dark()` for older browsers in a production build, and the nested section then keeps the page's colors. One setting stops that: `cssTarget` in [Vite](/docs/v5/frameworks/react/#light-or-dark-on-part-of-a-page), `browserslist` in [Next.js](/docs/v5/frameworks/next/#light-or-dark-on-part-of-a-page). `init` prints it when your project needs it. A mode set on `<html>` works with or without it.
+
 ## Why `light-dark()`
 
 One token definition covers both modes, and nested overrides just work. It needs Chrome and Edge 123+, Firefox 120+ and Safari 17.5+, all below shadcn-bootstrap's own [browser floor](/docs/v5/installation/#browser-support).

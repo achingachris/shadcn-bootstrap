@@ -151,6 +151,8 @@ Every color token has a light and a dark value. Bootstrap 6 sets `color-scheme: 
 
 Force a mode with Bootstrap's `data-bs-theme` attribute: on `<html>` for the page, or on any element for its subtree (`<div data-bs-theme="dark">`).
 
+On a subtree, Vite 8 and Next.js 16 need one setting, or their production build rewrites `light-dark()` and the subtree keeps the page's colors: `build: { cssTarget: ["chrome123", "firefox120", "safari17.5"] }` in `vite.config.ts`, or `"browserslist": ["chrome 123", "firefox 120", "safari 17.5"]` in a Next.js project's `package.json`. A mode on `<html>` needs nothing.
+
 A toggle only sets `data-bs-theme` on `<html>` and remembers the choice. Start from the OS preference so the first click always flips what the user sees:
 
 ```js
