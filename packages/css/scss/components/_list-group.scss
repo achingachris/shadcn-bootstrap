@@ -40,6 +40,10 @@
   .list-group-item {
     transition: color 0.15s, background-color 0.15s;
 
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
     &.active {
       font-weight: 500;
     }
@@ -56,8 +60,8 @@
 
     &:focus-visible {
       z-index: 3;
-      outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
-      outline-offset: calc(-1 * var(--bs-focus-ring-width));
+
+      @include focus-ring(calc(-1 * var(--bs-focus-ring-width)));
     }
   }
 

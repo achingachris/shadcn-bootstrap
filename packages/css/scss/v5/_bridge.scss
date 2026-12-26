@@ -46,8 +46,8 @@
   --bs-z-sticky: 1020;
 
   // shadcn's shadow-md and shadow-lg
-  --bs-box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
-  --bs-box-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+  --bs-box-shadow: #{$shadow-md};
+  --bs-box-shadow-lg: #{$shadow-lg};
 
   // Validation
   --bs-form-valid-color: var(--bs-success-fg);
@@ -199,6 +199,14 @@ caption {
 
   .focus-ring-#{$theme} {
     --bs-focus-ring-color: var(--bs-#{$theme}-focus-ring);
+  }
+}
+
+// `.bg-danger-subtle.text-danger`: the plain color is 4.2:1 on its tint in light mode, so the text
+// takes the one Bootstrap has for it, .text-danger-emphasis.
+@each $theme in "success", "danger" {
+  .bg-#{$theme}-subtle {
+    --bs-#{$theme}-fg: var(--bs-#{$theme}-fg-emphasis);
   }
 }
 

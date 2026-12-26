@@ -58,6 +58,11 @@
   }
 }
 
+// On a colored tint, --muted-foreground is under 4.5:1.
+.alert:is(.alert-success, .alert-warning, .alert-info) {
+  --sb-alert-description-color: var(--bs-alert-color);
+}
+
 .alert-title,
 .alert-heading {
   font-size: inherit;

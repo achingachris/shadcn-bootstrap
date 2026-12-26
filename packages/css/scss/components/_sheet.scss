@@ -12,12 +12,6 @@
 // --bs-drawer-* tokens, which alpha.1 left unlayered (alpha.2 moved them into @layer components).
 @use "../mixins" as *;
 
-// shadcn's `shadow-lg`.
-$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
-
-// lucide `x`, drawn through Bootstrap's .btn-close mask.
-$close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M18 6 6 18'/%3e%3cpath d='m6 6 12 12'/%3e%3c/svg%3e");
-
 @layer custom {
   .drawer.sheet {
     gap: 1rem;

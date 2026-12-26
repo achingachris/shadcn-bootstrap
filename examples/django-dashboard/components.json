@@ -12,7 +12,7 @@
     "button": {
       "version": "0.0.9",
       "files": {
-        "static/css/components/button.css": "6836c5c093bed886f02f50b8e6fe8d7c6b2f410cf74d99bf798b77c5a54d6d49",
+        "static/css/components/button.css": "51250c69ba2c118b77198ed0dea06521dedcd2904fb6a1a50b001d8318363b7b",
         "templates/ui/button.html": "841390df9c321f4c3bc0bb261d2486e417d9d0e42222800f06ca16cb6775bd91"
       }
     },
@@ -90,7 +90,7 @@
       "version": "0.0.9",
       "dependency": true,
       "files": {
-        "static/css/components/alert.css": "1bb83921a462279ecf45433ba622e99b4aa800a1fe69ccf8348ca1ea7d619558"
+        "static/css/components/alert.css": "c776d3f16faf79b22a4d42f5347731d7e5daa2a890a1693bf08bf49b129afdac"
       }
     },
     "django-forms": {
@@ -106,7 +106,7 @@
     "badge": {
       "version": "0.0.9",
       "files": {
-        "static/css/components/badge.css": "9e607abb45cb0f1fcd597b29deb44d1727f98559b325a561d79358e975cd1c7f"
+        "static/css/components/badge.css": "a377e18ae55e2afe769e49e7b100d1ccef2f90a99679220ebcaa5ebbe9686bcf"
       }
     },
     "chart": {
@@ -138,7 +138,7 @@
     "sidebar": {
       "version": "0.0.9",
       "files": {
-        "static/css/components/sidebar.css": "bbf4d3ff0bee3004324bb6b0f02d9b62b32aed8f047251e1a4c10b74f12495a0"
+        "static/css/components/sidebar.css": "e52ce0efd503a82413e78d4ee2870f92451cae23cd4496850c24900c4d963de2"
       }
     },
     "toast": {
@@ -150,7 +150,7 @@
   },
   "files": {
     "static/css/tokens.css": "b24030c7bda13bababeaf58974d9defc36f2858e69d123fff06e6b688a27bfa0",
-    "static/css/bridge.css": "e796c437f09167582be0897a514e57938b1e4957d6903b63b19c466816a5d286",
+    "static/css/bridge.css": "8062478a98d1cbe5d496baee79d27c110823243357529105858296f47b40c197",
     "static/css/components/index.css": "3cfa2dc13555c2fb47cc47f1f0c4261a4e9ff3e0e68b78fcf472af1721d7f1af"
   }
 }

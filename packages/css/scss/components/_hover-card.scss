@@ -34,13 +34,18 @@
     width: 16rem;
     padding: 1rem;
     margin-block-start: var(--sb-hover-card-offset);
-    // Closed cards leave layout (display: none), so they never widen the page near an edge.
-    display: none;
+    // Closed: hidden from the pointer, the keyboard and screen readers, and shrunk to a point on the
+    // trigger's edge, so a card never widens the page. Not display: none, which Firefox can't delay.
     visibility: hidden;
     opacity: 0;
     translate: -50% 0;
     scale: 0.95;
-    transform-origin: top center;
+    transform: scale(0);
+    transform-origin: var(--_x, 50%) var(--_y, var(--_before));
+
+    // Where the card grows from: the trigger's edge, before or after the card.
+    --_before: calc(-1 * var(--sb-hover-card-offset));
+    --_after: calc(100% + var(--sb-hover-card-offset));
 
     // Bridges the gap to the trigger so the pointer can cross it. The box starts inside the card's
     // border, so it covers that too.
@@ -59,6 +64,12 @@
       left: auto;
       inset-inline-start: 0;
       translate: none;
+
+      --_x: 0%;
+
+      &:dir(rtl) {
+        --_x: 100%;
+      }
     }
 
     &[data-align="end"] {
@@ -66,12 +77,19 @@
       left: auto;
       inset-inline-end: 0;
       translate: none;
+
+      --_x: 100%;
+
+      &:dir(rtl) {
+        --_x: 0%;
+      }
     }
 
     &[data-side="top"] {
       inset-block: auto 100%;
       margin-block: 0 var(--sb-hover-card-offset);
-      transform-origin: bottom center;
+
+      --_y: var(--_after);
 
       &::before {
         inset-block: 100% auto;
@@ -84,7 +102,8 @@
       left: auto;
       margin-block: 0;
       translate: 0 -50%;
-      transform-origin: center;
+
+      --_y: 50%;
 
       &::before {
         inset-block: 0;
@@ -95,17 +114,30 @@
       &[data-align="start"] {
         inset-block-start: 0;
         translate: none;
+
+        --_y: 0%;
       }
 
       &[data-align="end"] {
         inset-block: auto 0;
         translate: none;
+
+        --_y: 100%;
       }
     }
 
     &[data-side="right"] {
       inset-inline: 100% auto;
       margin-inline-start: var(--sb-hover-card-offset);
+
+      &,
+      &[data-align] {
+        --_x: var(--_before);
+
+        &:dir(rtl) {
+          --_x: var(--_after);
+        }
+      }
 
       &::before {
         inset-inline: auto 100%;
@@ -116,6 +148,15 @@
       inset-inline: auto 100%;
       margin-inline-end: var(--sb-hover-card-offset);
 
+      &,
+      &[data-align] {
+        --_x: var(--_after);
+
+        &:dir(rtl) {
+          --_x: var(--_before);
+        }
+      }
+
       &::before {
         inset-inline: 100% auto;
       }
@@ -123,58 +164,41 @@
   }
 
   .hover-card:is(:hover, :focus-within) > .hover-card-content {
-    display: block;
     visibility: visible;
     opacity: 1;
     scale: 1;
+    transform: none;
+  }
 
-    // Fade in from here once the card is displayed.
-    @starting-style {
-      opacity: 0;
-      scale: 0.95;
+  // The delays: the card appears after openDelay and goes after closeDelay and the fade. visibility
+  // and transform switch at once, when their own delay is over. Reduced motion keeps the delays.
+  .hover-card > .hover-card-content {
+    --_fade: 0.15s;
+
+    transition:
+      opacity var(--_fade) ease-out var(--sb-hover-card-close-delay),
+      scale var(--_fade) ease-out var(--sb-hover-card-close-delay),
+      visibility 0s linear calc(var(--sb-hover-card-close-delay) + var(--_fade)),
+      transform 0s linear calc(var(--sb-hover-card-close-delay) + var(--_fade));
+
+    @media (prefers-reduced-motion: reduce) {
+      --_fade: 0s;
     }
   }
 
-  // display switches discretely: shown after openDelay, removed after closeDelay + the fade.
-  @media (prefers-reduced-motion: no-preference) {
-    .hover-card > .hover-card-content {
-      transition:
-        opacity 0.15s ease-out var(--sb-hover-card-close-delay),
-        scale 0.15s ease-out var(--sb-hover-card-close-delay),
-        visibility 0s linear calc(var(--sb-hover-card-close-delay) + 0.15s),
-        display 0s linear calc(var(--sb-hover-card-close-delay) + 0.15s) allow-discrete;
-    }
-
-    // The fade starts when the card appears, so it carries no delay of its own.
-    .hover-card:is(:hover, :focus-within) > .hover-card-content {
-      transition:
-        opacity 0.15s ease-out,
-        scale 0.15s ease-out,
-        visibility 0s linear var(--sb-hover-card-open-delay),
-        display 0s linear var(--sb-hover-card-open-delay) allow-discrete;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    // Keep the delays, drop the motion.
-    .hover-card > .hover-card-content {
-      transition:
-        visibility 0s linear var(--sb-hover-card-close-delay),
-        display 0s linear var(--sb-hover-card-close-delay) allow-discrete;
-    }
-
-    .hover-card:is(:hover, :focus-within) > .hover-card-content {
-      transition:
-        visibility 0s linear var(--sb-hover-card-open-delay),
-        display 0s linear var(--sb-hover-card-open-delay) allow-discrete;
-    }
+  .hover-card:is(:hover, :focus-within) > .hover-card-content {
+    transition:
+      opacity var(--_fade) ease-out var(--sb-hover-card-open-delay),
+      scale var(--_fade) ease-out var(--sb-hover-card-open-delay),
+      visibility 0s linear var(--sb-hover-card-open-delay),
+      transform 0s linear var(--sb-hover-card-open-delay);
   }
 
   // Dismissed with Escape: hidden at once, until the next hover or focus.
   .hover-card[data-dismissed] > .hover-card-content {
-    display: none;
     visibility: hidden;
     opacity: 0;
+    transform: scale(0);
     transition: none;
   }
 }

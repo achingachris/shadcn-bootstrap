@@ -16,6 +16,11 @@
     overflow: hidden;
     transition: color 0.15s, background-color 0.15s, box-shadow 0.15s;
   }
+  @media (prefers-reduced-motion: reduce) {
+    .badge {
+      transition: none;
+    }
+  }
   .badge svg {
     flex-shrink: 0;
     width: 0.75rem;
@@ -27,10 +32,26 @@
     outline-offset: 0;
   }
   a.badge:hover {
-    background-color: color-mix(in oklch, var(--bs-theme-bg, var(--bs-badge-bg)) 90%, transparent);
+    background-color: color-mix(in oklab, var(--bs-theme-bg, var(--bs-badge-bg)) 90%, var(--sb-fill-fade, transparent));
   }
   a.badge.theme-secondary:hover {
     background-color: color-mix(in oklch, var(--bs-theme-bg) 80%, transparent);
+  }
+  .badge-subtle[class*=theme-] {
+    --bs-badge-color: var(--bs-theme-fg);
+    --bs-badge-bg: var(--bs-theme-bg-subtle);
+  }
+  .badge-outline[class*=theme-] {
+    --bs-badge-color: var(--bs-theme-fg);
+    --bs-badge-bg: transparent;
+    --bs-badge-border-color: var(--bs-theme-border);
+  }
+  a.badge.badge-subtle:hover {
+    color: var(--bs-theme-fg-emphasis);
+    background-color: var(--bs-theme-bg-muted);
+  }
+  a.badge.badge-outline[class*=theme-]:hover {
+    background-color: var(--bs-theme-bg-subtle);
   }
   .badge-outline:not([class*=theme-]) {
     --bs-badge-color: var(--foreground);

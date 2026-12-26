@@ -48,13 +48,13 @@
   // Default / secondary / destructive: flat fills, hover at 90% (80% for secondary).
   .btn-solid {
     &:hover {
-      --bs-btn-hover-bg: color-mix(in oklch, var(--bs-theme-bg) 90%, transparent);
+      --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 90%, var(--sb-fill-fade, transparent));
       --bs-btn-hover-border-color: transparent;
     }
 
     &:active,
     &.active {
-      --bs-btn-active-bg: color-mix(in oklch, var(--bs-theme-bg) 90%, transparent);
+      --bs-btn-active-bg: color-mix(in oklab, var(--bs-theme-bg) 90%, var(--sb-fill-fade, transparent));
       --bs-btn-active-border-color: transparent;
     }
 
@@ -84,6 +84,21 @@
     --bs-btn-disabled-border-color: var(--bs-btn-border-color);
 
     box-shadow: $shadow-xs;
+  }
+
+  // Bootstrap dims the text along with the solid fill under it, which costs contrast.
+  :is(.btn-solid, .btn-outline[class*="theme-"]) {
+    &:hover {
+      --bs-btn-hover-color: var(--bs-theme-contrast);
+    }
+
+    &:is(:active, .active, .btn-check:has(input:checked)) {
+      --bs-btn-active-color: var(--bs-theme-contrast);
+    }
+  }
+
+  .btn-text.theme-secondary:is(:active, .active, .btn-check:has(input:checked)) {
+    --bs-btn-active-color: var(--bs-theme-fg);
   }
 
   // Text without a theme class = shadcn's ghost button.

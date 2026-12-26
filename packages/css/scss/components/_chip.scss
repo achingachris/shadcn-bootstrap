@@ -22,6 +22,10 @@
     font-weight: 500;
     transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
 
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
     > svg {
       flex-shrink: 0;
       width: var(--bs-chip-icon-size);
@@ -82,7 +86,7 @@
     border-color: var(--bs-chip-selected-border-color);
 
     &:where(a, button, [role="button"], .combobox-control > *):where(:not(:disabled, .disabled, [aria-disabled="true"])):hover {
-      background-color: color-mix(in oklch, var(--bs-chip-selected-bg) 90%, transparent);
+      background-color: color-mix(in oklab, var(--bs-chip-selected-bg) 90%, var(--sb-fill-fade, transparent));
       opacity: 1;
     }
   }
@@ -95,6 +99,10 @@
   .chip-dismiss {
     border-radius: var(--bs-radius-3);
     transition: opacity 0.15s;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
 
     > svg {
       width: 0.75rem;

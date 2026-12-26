@@ -15,9 +15,29 @@ const bundles = {
   "Bootstrap 6": {
     ...readCss(join(css, "shadcn-bootstrap.css")),
     rings: ["primary", "secondary", "danger", "success", "warning", "info", "inverse"],
+    // The theme classes set these for the element; .theme-success also changes what its fill fades to.
+    hovered: (theme, { declares, declared }) => {
+      const fade = ".theme-success:is(.btn-solid, .badge, .chip)";
+      const fill = `var(--bs-${theme}-bg)`;
+      return {
+        own: {
+          "--bs-theme-bg": fill,
+          "--bs-chip-selected-bg": fill,
+          ...(theme === "success" && declares(fade, "--sb-fill-fade") && { "--sb-fill-fade": declared(fade, "--sb-fill-fade") }),
+        },
+        fills: [
+          [theme === "secondary" ? ".btn-solid.theme-secondary:hover" : ".btn-solid:hover", "--bs-btn-hover-bg"],
+          [theme === "secondary" ? ".btn-solid.theme-secondary:active" : ".btn-solid:active", "--bs-btn-active-bg"],
+          [theme === "secondary" ? "a.badge.theme-secondary:hover" : "a.badge:hover", "background-color"],
+          ['.chip:is(.active, [aria-pressed=true]):where(a, button, [role=button], .combobox-control > *):where(:not(:disabled, .disabled, [aria-disabled=true])):hover', "background-color"],
+        ],
+      };
+    },
+    tints: (theme) => [`.bg-subtle-${theme}`, `.bg-muted-${theme}`],
+    destructiveItem: { fill: [".menu-item.theme-danger:hover", "background-color"], text: [".menu-item.theme-danger:hover", "color"] },
     menuItems: [
       [".menu-item:focus-visible", "--accent"],
-      [".menu-item.theme-danger:focus-visible", "tint"],
+      [".menu-item.theme-danger:focus-visible", "destructive item"],
       [".menu.select-content .menu-item:focus-visible", "--accent"],
       [".menu[role=listbox] .menu-item.active", "--accent"],
       [".command-item:focus-visible", "--accent"],
@@ -35,9 +55,21 @@ const bundles = {
   "Bootstrap 5.3": {
     ...readCss(join(css, "v5/shadcn-bootstrap.css")),
     rings: ["primary", "secondary", "danger", "success", "warning", "info", "light", "dark"],
+    hovered: (theme) => {
+      const badge = ".badge:is(a):hover:is(.text-bg-success, .bg-success)";
+      return {
+        fills: [
+          [`.btn-${theme}`, "--bs-btn-hover-bg"],
+          [`.btn-${theme}`, "--bs-btn-active-bg"],
+          ...(theme === "success" ? [[badge, "--bs-success-bg"]] : []),
+        ],
+      };
+    },
+    tints: (theme) => [`.bg-${theme}-subtle`],
+    destructiveItem: { fill: [".dropdown-item.text-danger", "--bs-dropdown-link-hover-bg"], text: [".dropdown-item.text-danger:hover", "--bs-danger-fg"] },
     menuItems: [
       [".dropdown-item:focus-visible", "--accent"],
-      [".dropdown-item.text-danger:focus-visible", "tint"],
+      [".dropdown-item.text-danger:focus-visible", "destructive item"],
       [".command-item:focus-visible", "--accent"],
     ],
     borders: [
@@ -78,13 +110,13 @@ describe.each(cases)("%s, %s, %s", (name, palette, mode) => {
   });
 
   test("the focused item of a menu", () => {
-    // The outline shorthand holds the color last; the tint is the destructive item's highlight.
+    // The outline shorthand holds the color last.
     const ring = (selector) => declared(selector, "outline").replace(/^2px solid /, "");
-    const tint = `color-mix(in oklch, var(--destructive) ${mode === "light" ? "10%" : "20%"}, transparent)`;
-    for (const [selector, fill] of bundle.menuItems) {
+    for (const [selector, name] of bundle.menuItems) {
+      const fill = name === "destructive item" ? declared(...bundle.destructiveItem.fill) : name;
       for (const surface of ["--popover", "--background"]) {
         expect(ratio(ring(selector), surface), `${selector} on ${surface}`).toBeGreaterThanOrEqual(EDGE);
-        expect(ratio(ring(selector), surface, fill === "tint" ? tint : fill), `${selector} on its fill, ${surface}`).toBeGreaterThanOrEqual(EDGE);
+        expect(ratio(ring(selector), surface, fill), `${selector} on its fill, ${surface}`).toBeGreaterThanOrEqual(EDGE);
       }
     }
   });
@@ -113,13 +145,40 @@ describe.each(cases)("%s, %s, %s", (name, palette, mode) => {
     }
   });
 
+  test("solid fills on hover and while pressed", () => {
+    for (const theme of bundle.rings) {
+      const { own = {}, fills } = bundle.hovered(theme, bundle);
+      const hovered = scoped(own);
+      for (const [selector, prop] of fills) {
+        for (const surface of ["--background", "--card", "--popover"]) {
+          expect(hovered(`--bs-${theme}-contrast`, surface, declared(selector, prop)), `${theme}, ${selector} on ${surface}`).toBeGreaterThanOrEqual(TEXT);
+        }
+      }
+    }
+  });
+
   test("text on tinted component surfaces", () => {
     const error = { bg: declared(".attachment-error", "--sb-attachment-bg"), text: declared(".attachment-error", "--sb-attachment-color") };
     expect(ratio(error.text, "--background", error.bg), "failed attachment").toBeGreaterThanOrEqual(TEXT);
 
-    // The highlighted destructive item of a menu: a tint of --destructive on the popover.
-    const tint = mode === "light" ? "10%" : "20%";
-    expect(ratio("--bs-danger-fg-emphasis", "--popover", `color-mix(in oklch, var(--destructive) ${tint}, transparent)`), "destructive menu item").toBeGreaterThanOrEqual(TEXT);
+    // The highlighted destructive item of a menu.
+    const { fill, text } = bundle.destructiveItem;
+    expect(ratio(declared(...text), "--popover", declared(...fill)), "destructive menu item").toBeGreaterThanOrEqual(TEXT);
+
+    // Status colors on their own tints: .theme-subtle, .badge-subtle, .btn-subtle, themed alerts, chips,
+    // list items, .bg-subtle-danger.fg-danger. The text is the theme's color, or what the tint makes it.
+    for (const theme of ["danger", "success", "warning", "info"]) {
+      const onTint = (utility) => {
+        const color = `--bs-${theme}-fg`;
+        return bundle.declares(utility, color) ? declared(utility, color) : color;
+      };
+      const [subtle, muted] = bundle.tints(theme);
+      expect(ratio(onTint(subtle), "--background", `--bs-${theme}-bg-subtle`), `${theme} text on ${subtle}`).toBeGreaterThanOrEqual(TEXT);
+      if (muted) expect(ratio(onTint(muted), "--background", `--bs-${theme}-bg-muted`), `${theme} text on ${muted}`).toBeGreaterThanOrEqual(TEXT);
+      for (const step of ["subtle", "muted"]) {
+        expect(ratio(`--bs-${theme}-fg-emphasis`, "--background", `--bs-${theme}-bg-${step}`), `${theme} emphasis text on its ${step} tint`).toBeGreaterThanOrEqual(TEXT);
+      }
+    }
 
     const choice = (state) => declared(".questionnaire", `--sb-questionnaire-choice-${state}`);
     for (const state of ["bg", "hover-bg"]) {
@@ -142,6 +201,18 @@ describe.each(cases)("%s, %s, %s", (name, palette, mode) => {
   });
 
   test("prefers-contrast: more", () => {
+    // Someone's own request for contrast also wins over a theme with shadcn/ui's lighter ring.
+    const { tokens, ringOpacity, menuRingOpacity } = resolveTheme({ base: palette, contrast: "shadcn" });
+    const shadcn = Object.fromEntries(Object.entries(tokens).map(([token, [light, dark]]) => [`--${token}`, `light-dark(${light}, ${dark})`]));
+    const asked = measure({ ...vars, ...shadcn, "--sb-ring-opacity": ringOpacity, "--sb-menu-ring-opacity": menuRingOpacity, ...bundle.contrastMore }, mode);
+    const menu = declared(bundle.menuItems[0][0], "outline").replace(/^2px solid /, "");
+    for (const surface of ["--background", "--card", "--popover"]) {
+      expect(asked("--bs-focus-ring-color", surface), `ring on ${surface}`).toBeGreaterThanOrEqual(EDGE);
+      expect(asked(menu, surface), `menu ring on ${surface}`).toBeGreaterThanOrEqual(EDGE);
+    }
+    expect(asked(menu, "--accent"), "menu ring on its fill").toBeGreaterThanOrEqual(EDGE);
+    expect(asked("--sidebar-ring", "--sidebar"), "sidebar ring").toBeGreaterThanOrEqual(EDGE);
+
     const more = measure({ ...vars, ...bundle.contrastMore }, mode);
     for (const surface of ["--background", "--card"]) {
       expect(more("--border", surface), `border on ${surface}`).toBeGreaterThanOrEqual(EDGE);
@@ -149,6 +220,21 @@ describe.each(cases)("%s, %s, %s", (name, palette, mode) => {
       expect(more("--muted-foreground", surface), `muted text on ${surface}`).toBeGreaterThanOrEqual(7);
     }
   });
+});
+
+// Published values, so a slip in the color maths can't hide a failure above.
+test("the color maths agrees with known contrast ratios", () => {
+  const on = (surface, color) => contrastOn([resolve(surface, {}, "light")], resolve(color, {}, "light"));
+  const [white, black] = ["oklch(1 0 0)", "oklch(0 0 0)"];
+  expect(on(white, black)).toBeCloseTo(21, 2);
+  expect(on(white, white)).toBe(1);
+  // sRGB red, lime, blue and #767676, the lightest gray that reaches 4.5:1 on white.
+  expect(on(white, "oklch(0.62796 0.25768 29.234)")).toBeCloseTo(4, 1);
+  expect(on(white, "oklch(0.86644 0.29483 142.495)")).toBeCloseTo(1.37, 1);
+  expect(on(white, "oklch(0.45201 0.31321 264.052)")).toBeCloseTo(8.59, 1);
+  expect(on(white, "oklch(0.56552 0 0)")).toBeCloseTo(4.54, 1);
+  // Half-transparent black over white is #808080 (rgb blending, not linear light).
+  expect(on(white, "color-mix(in oklch, oklch(0 0 0) 50%, transparent)")).toBeCloseTo(3.98, 1);
 });
 
 // The theme generator's themes, from the functions it calls.
