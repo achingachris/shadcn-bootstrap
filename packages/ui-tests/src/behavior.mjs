@@ -14,8 +14,8 @@ const TARGETS = [
  * Runs the tests on each target. `open(page, example)` loads one example with a button before and
  * after it, so there is somewhere for focus to escape to. `open(page, name, "fixture")` loads a React page of fixtures/.
  */
-export function onEveryTarget(component, define, { majors = [6, 5] } = {}) {
-  for (const target of TARGETS.filter((t) => majors.includes(t.major))) {
+export function onEveryTarget(component, define, { majors = [6, 5], sources = ["react", "html"] } = {}) {
+  for (const target of TARGETS.filter((t) => majors.includes(t.major) && sources.includes(t.source))) {
     describe(`${component}: ${target.name}`, () => {
       const open = async (page, example, from = component) => {
         const query = new URLSearchParams(target.source === "react" ? { c: from, e: example } : { example });

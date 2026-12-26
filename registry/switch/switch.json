@@ -33,6 +33,7 @@
     "--background",
     "--foreground",
     "--destructive",
-    "--ring"
+    "--ring",
+    "--border"
   ]
 }

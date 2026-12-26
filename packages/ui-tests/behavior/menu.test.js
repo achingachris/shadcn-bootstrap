@@ -150,6 +150,23 @@ onEveryTarget("dropdown-menu", (target) => {
     await expect.poll(() => page.run((s) => document.querySelector(s).getAttribute("aria-expanded"), TRIGGER)).toBe("false");
   });
 
+  if (target.source === "react") {
+    test("a disabled item made from a link component looks disabled and is skipped", async ({ page, expect }) => {
+      await open(page, "menu-nested", "fixture");
+      await focus(page, "[data-links]");
+      await page.press("Enter");
+      await expect.poll(() => openMenus(page)).toBe(1);
+      if (!(await focused(page)).startsWith("menuitem")) await page.press("ArrowDown");
+      await expect.poll(() => focused(page)).toBe('menuitem "Profile"');
+      expect(
+        await page.run(() => {
+          const link = t.menus()[0].querySelector("a");
+          return [link.getAttribute("aria-disabled"), getComputedStyle(link).pointerEvents];
+        }),
+      ).toEqual(["true", "none"]);
+    });
+  }
+
   const enter = (page, expect) => openWith(page, expect, "Enter");
   menuKeys({ test, openWithKeyboard: enter, returnsTo: TRIGGER });
   choosing({ ...target, component: "dropdown-menu", openWithKeyboard: enter, returnsTo: TRIGGER });
@@ -166,7 +183,7 @@ onEveryTarget("menubar", (target) => {
 });
 
 onEveryTarget("context-menu", (target) => {
-  const { test, open } = target;
+  const { test, open, source, major } = target;
   const openWithKeyboard = async (page, expect) => {
     await open(page, "Default");
     await focus(page, "[data-outside=before]");
@@ -187,6 +204,45 @@ onEveryTarget("context-menu", (target) => {
     if (!(await focused(page)).startsWith("menuitem")) await page.press("ArrowDown");
     await expect.poll(() => focused(page)).toMatch(/^menuitem/);
   });
+
+  // A row with its own Dropdown Menu, in an area with a Context Menu.
+  test("a dropdown menu inside the area keeps to itself", async ({ page, expect }) => {
+    const inArea = (selector) => page.run((s) => document.activeElement === document.querySelector(s), selector);
+    if (source === "react") await open(page, "menu-nested", "fixture");
+    else {
+      await open(page, "Default");
+      await page.run((v6) => {
+        const [toggle, menu, item] = v6 ? ["menu", "menu", "menu-item"] : ["dropdown", "dropdown-menu", "dropdown-item"];
+        document.querySelector("main .context-menu-trigger").insertAdjacentHTML("beforeend",
+          `<div class="dropdown"><button type="button" data-actions data-bs-toggle="${toggle}" aria-haspopup="menu">Actions</button><div class="${menu}" role="menu"><button type="button" class="${item}" role="menuitem">Archive</button></div></div>`);
+      }, major === 6);
+    }
+    await focus(page, AREA);
+    await page.pressContextMenuKey();
+    await expect.poll(() => openMenus(page)).toBe(1);
+    const [first] = await itemsOf(page);
+    await expect.poll(() => focused(page), { message: "focus is on the context menu's first item" }).toBe(first);
+    await page.press("Escape");
+    await expect.poll(() => openMenus(page)).toBe(0);
+    await expect.poll(() => inArea(AREA), { message: "focus is on the area" }).toBe(true);
+    await focus(page, "[data-actions]");
+    await page.press("Enter");
+    await expect.poll(() => openMenus(page)).toBe(1);
+    await choose(page);
+    await expect.poll(() => openMenus(page)).toBe(0);
+    await expect.poll(() => inArea("[data-actions]"), { message: "focus is on the dropdown's trigger" }).toBe(true);
+    await pause();
+    expect(await inArea("[data-actions]"), "and stays there").toBe(true);
+  });
+
+  if (source === "react") {
+    test("asChild keeps the child's own onContextMenu", async ({ page, expect }) => {
+      await open(page, "menu-nested", "fixture");
+      await page.pointer(AREA, "right");
+      await expect.poll(() => openMenus(page)).toBe(1);
+      expect(await page.run(() => t.text(document.querySelector("output")))).toBe("1");
+    });
+  }
 
   menuKeys({ test, openWithKeyboard, returnsTo: AREA });
   choosing({ ...target, component: "context-menu", openWithKeyboard, returnsTo: AREA });

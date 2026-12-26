@@ -67,6 +67,7 @@
     "--destructive",
     "--ring",
     "--background",
+    "--border",
     "--radius"
   ]
 }
