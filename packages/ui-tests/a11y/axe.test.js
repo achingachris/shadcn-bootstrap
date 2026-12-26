@@ -7,6 +7,8 @@ import { blockPages, componentPages } from "../src/pages.mjs";
 import { unopened, violations } from "./exceptions.js";
 
 const PHONE = { width: 375, height: 812 };
+// dashboard-01 has 75 triggers and loads again for most of them: 150 s or more on a busy CI runner.
+const PAGE_TIMEOUT = 360_000;
 const pages = [...componentPages(), ...blockPages()];
 
 /** Opens everything on the page and scans each state. Calls `report` for each axe result. */
@@ -57,7 +59,7 @@ async function scanPage(page, name, exceptions, report) {
 }
 
 describe("axe", () => {
-  test.for(pages)("%s", async (name, { page }) => {
+  test.for(pages)("%s", { timeout: PAGE_TIMEOUT }, async (name, { page }) => {
     const exceptions = violations.filter((e) => e.pages.includes(name));
     const allowed = unopened.filter((e) => e.pages.includes(name));
     const needed = new Set();
