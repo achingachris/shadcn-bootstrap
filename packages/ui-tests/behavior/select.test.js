@@ -34,7 +34,7 @@ const COMPONENTS = {
 for (const [component, examples] of Object.entries(COMPONENTS)) {
   onEveryTarget(
     component,
-    ({ test, open }) => {
+    ({ test, open, source }) => {
       const openList = async (page, expect, example, key = "ArrowDown") => {
         await open(page, example);
         await focus(page, TRIGGER);
@@ -107,7 +107,75 @@ for (const [component, examples] of Object.entries(COMPONENTS)) {
         expect(await page.run((s) => document.activeElement === document.querySelector(s), TRIGGER), "focus is on the trigger").toBe(true);
       });
 
+      if (component === "select" && source === "react") {
+        const labels = (page) =>
+          page.run(() =>
+            Object.fromEntries(
+              [...document.querySelectorAll("[data-case]")].map((el) => [
+                el.dataset.case,
+                [t.text(el), ...[...el.closest(".select").querySelectorAll("[role=option]")].filter((o) => o.ariaSelected === "true" && o.matches(".selected")).map((o) => o.dataset.bsValue)].join(" "),
+              ]),
+            ),
+          );
+        const last = async (page, expect, name) => {
+          await focus(page, `[data-case=${name}]`);
+          await page.press("Enter");
+          await expect.poll(async () => (await options(page)).length).toBe(3);
+          if (!(await focused(page)).startsWith("option")) await page.press("ArrowDown");
+          await page.press("End", "Enter");
+          await expect.poll(async () => (await options(page)).length).toBe(0);
+        };
+
+        test("resetting the form goes back to the first value, shown and submitted", async ({ page, expect }) => {
+          await open(page, "select-values", "fixture");
+          const before = [await labels(page), await submitted(page)];
+          expect(before[0]).toMatchObject({ preset: "Apple apple", empty: "Pick" });
+          for (let i = 0; i < 2; i++) {
+            await last(page, expect, "preset");
+            await last(page, expect, "empty");
+            await expect.poll(() => labels(page)).toMatchObject({ preset: "Cherry cherry", empty: "Cherry cherry" });
+            expect((await submitted(page)).map(([, value]) => value)).toEqual(["cherry", "cherry"]);
+            await page.run(() => document.querySelector("[type=reset]").click());
+            await expect.poll(async () => [await labels(page), await submitted(page)]).toEqual(before);
+          }
+        });
+
+        test("a controlled value that stays the same stays selected", async ({ page, expect }) => {
+          await open(page, "select-values", "fixture");
+          await last(page, expect, "fixed");
+          await pause();
+          expect((await labels(page)).fixed).toBe("Apple apple");
+        });
+
+        test("options that arrive after the value show it", async ({ page, expect }) => {
+          await open(page, "select-values", "fixture");
+          expect((await labels(page)).late).toBe("Pick");
+          await page.run(() => document.querySelector("[data-load]").click());
+          await expect.poll(async () => (await labels(page)).late).toBe("Banana banana");
+        });
+      }
+
       if (component === "combobox") {
+        test("Enter in the search field doesn't submit the form", async ({ page, expect }) => {
+          await open(page, "Default");
+          await putInForm(page);
+          await page.run(() => {
+            window.submits = 0;
+            document.querySelector("form").addEventListener("submit", (event) => {
+              event.preventDefault();
+              window.submits++;
+            });
+          });
+          await focus(page, TRIGGER);
+          await page.press("Enter");
+          await expect.poll(() => state(page)).toEqual(OPEN);
+          await page.type("nu");
+          expect(await page.run(() => document.activeElement.matches(".combobox-search-input"))).toBe(true);
+          await page.press("Enter");
+          await pause();
+          expect(await page.run(() => window.submits)).toBe(0);
+        });
+
         test("typing filters, then the arrow keys move through what is left", async ({ page, expect }) => {
           await openList(page, expect, "Default", "Enter");
           const all = await options(page);
