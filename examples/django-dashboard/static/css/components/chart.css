@@ -14,6 +14,21 @@
     min-width: 0;
     font-size: var(--sb-chart-font-size);
     color: var(--sb-chart-color);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @media print {
+    .chart {
+      break-inside: avoid;
+    }
+  }
+  @media (forced-colors: active) {
+    .chart :is(.chart-bar, .chart-series, .chart-segment, .chart-sector, .chart-dot, .chart-legend-swatch, .chart-tooltip-indicator) {
+      forced-color-adjust: none;
+    }
+    .chart .chart-label:not(.chart-label-inside) {
+      forced-color-adjust: auto;
+    }
   }
   .chart-plot {
     position: relative;
@@ -379,7 +394,7 @@
     --_v: var(--chart-value, 0);
     --_base: var(--chart-base, clamp(var(--_min), 0, var(--_max)));
     --_lo: min(var(--_base), var(--_base) + var(--_v));
-    --_g: calc(var(--sb-chart-bar-category-gap) * 100cqi);
+    --_g: calc(var(--sb-chart-bar-category-gap) * 100%);
     --_ms: 0;
     --_me: 0;
     position: relative;
@@ -472,6 +487,11 @@
     height: auto;
     margin-block: var(--_ms) var(--_me);
     margin-inline: 0;
+  }
+  @media print {
+    .chart-bars-horizontal .chart-bar {
+      --_g: 0.125rem;
+    }
   }
   .chart-bars-horizontal .chart-bar > .chart-label {
     inset-block: 0;

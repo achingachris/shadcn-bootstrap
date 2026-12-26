@@ -6,6 +6,8 @@
 //
 // The filled part of the track comes from --bs-range-fill (0 to 1) on .form-range:
 // Bootstrap's Range plugin keeps it in sync in plain HTML, the components set it.
+@use "../mixins" as *;
+
 $fill-rtl: linear-gradient(
   to left,
   var(--bs-range-track-fill-bg) calc(var(--bs-range-fill, 0) * 100%),
@@ -27,6 +29,8 @@ $fill-rtl: linear-gradient(
     --bs-range-thumb-active-bg: var(--background);
     --bs-range-thumb-disabled-bg: var(--background);
     --bs-range-thumb-transition-property: outline-color, box-shadow;
+
+    @include print-exact;
 
     &:has(.form-range-input:disabled) {
       opacity: 0.5;

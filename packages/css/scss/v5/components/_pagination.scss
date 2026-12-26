@@ -50,6 +50,8 @@
   &.active,
   .active > & {
     box-shadow: $shadow-xs;
+
+    @include forced-selected;
   }
 
   &.disabled,

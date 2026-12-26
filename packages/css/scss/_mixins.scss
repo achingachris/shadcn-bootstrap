@@ -30,3 +30,20 @@ $input-fill-hover: light-dark(var(--accent), fill(7.5%));
     gap: 0.75rem;
   }
 }
+
+// Browsers leave out backgrounds in print. This keeps the ones that carry meaning: a checked box, a
+// bar in a chart.
+@mixin print-exact {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+// Forced colors mode drops the fill that marks a selected item. Use the system's own selection colors.
+@mixin forced-selected {
+  @media (forced-colors: active) {
+    color: HighlightText;
+    background-color: Highlight;
+    outline-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}

@@ -88,6 +88,13 @@ $shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
       pointer-events: none;
       opacity: 0.5;
     }
+
+    // Bootstrap paints the focused item in the system highlight colors here.
+    @media (forced-colors: active) {
+      &:focus-visible :is(svg, .menu-shortcut) {
+        color: inherit;
+      }
+    }
   }
 
   // Inset: line the text up with items that carry an icon or indicator.

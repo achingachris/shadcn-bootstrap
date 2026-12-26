@@ -48,6 +48,8 @@ The ring is solid where shadcn/ui draws it at 50%, and `--ring` is a little dark
 
 The ring is an `outline`, which forced colors mode keeps and recolors, so focus stays visible there too.
 
+Items in menus, Select and Command mark the focused one with the `--accent` fill instead of a ring, as in shadcn/ui. That fill is faint (about 1.1:1 against the menu), so set a stronger `--accent` if your users need one.
+
 ## Labels and names
 
 - Every form control needs a label: a `<label for>`, a [Field](/docs/components/field/), or `aria-label` when there's no room for visible text.
@@ -101,11 +103,11 @@ When someone asks their system for more contrast (`prefers-contrast: more`), bor
 
 ## Forced colors
 
-In forced colors mode (Windows high contrast themes), the browser replaces page colors with a few system colors. Bootstrap keeps parts drawn only with a background (progress bars, sliders, close buttons) visible with transparent outlines, and shadcn-bootstrap's borders and focus outlines stay visible because they are borders and outlines. Check custom components that rely on background colors alone.
+In forced colors mode (Windows high contrast themes), the browser replaces page colors with a few system colors. Bootstrap keeps parts drawn only with a background (progress bars, sliders, close buttons) visible with transparent outlines, and shadcn-bootstrap's borders and focus outlines stay visible because they are borders and outlines. Pressed toggles and the current page of a pagination take the system selection colors, and charts keep their own series colors. Check custom components that rely on background colors alone.
 
 ## Print
 
-Printed pages use the light colors even in dark mode, since browsers leave out backgrounds. The Sidebar, its trigger and toasts stay off paper. Bootstrap 6 has no print utilities, so hide other controls with an `@media print` rule of your own.
+Printed pages use the light colors even in dark mode, since browsers leave out backgrounds. Checked boxes, switches, sliders, progress bars and charts keep theirs, so their values still show. The Sidebar, its trigger and toasts stay off paper. Bootstrap 6 has no print utilities, so hide other controls with an `@media print` rule of your own.
 
 ## Right to left
 
