@@ -14,10 +14,11 @@ export const COMPONENTS = ["dialog", "sheet", "drawer", "dropdown-menu", "contex
 
 const load = async (path) => (await runnerImport(join(ROOT, path), { root: ROOT, configFile: false, logLevel: "error" })).module;
 
-/** The scripts the docs tell plain HTML pages to add (Context Menu, Hover Card …), for every component that has one. */
-export async function htmlHelpers() {
+/** The scripts the docs tell plain HTML pages to add (Context Menu, Hover Card …), each once. */
+export async function htmlHelpers(major) {
   const { htmlHelper } = await load("docs/src/lib/html-helpers.ts");
-  return readdirSync(join(ROOT, "registry")).map((name) => htmlHelper(name)).join("");
+  const scripts = readdirSync(join(ROOT, "registry")).flatMap((name) => htmlHelper(name, major).split(/(?<=<\/script>)\n/));
+  return [...new Set(scripts)].join("\n");
 }
 
 /** Installs the components for a Bootstrap major into `dir`, as the CLI would. */

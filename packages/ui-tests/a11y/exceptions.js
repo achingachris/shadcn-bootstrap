@@ -4,14 +4,14 @@
 // An entry names pages (as in the test titles), one rule and a selector the reported element matches.
 // There is no way to turn a rule off everywhere, and an entry a page no longer needs fails that page.
 
-const RADAR = ["default", "dots", "grid-circle-fill", "grid-custom", "grid-fill", "grid-none", "icons", "legend", "lines-only", "multiple"];
+const RADAR = ["default", "dots", "grid-circle-fill", "grid-custom", "grid-fill", "grid-none", "icons", "label-custom", "legend", "lines-only", "multiple"];
 
 /** @type {{ pages: string[], rule: string, selector: string, reason: string }[]} */
 export const violations = [
   {
-    pages: ["6/chart/radar", "6/chart/chart", "5/chart/chart", ...RADAR.map((name) => `blocks/chart-radar-${name}`)],
+    pages: ["6/chart/radar", "6/chart/chart", "5/chart/chart", "blocks/chart-17", ...RADAR.map((name) => `blocks/chart-radar-${name}`)],
     rule: "color-contrast",
-    selector: ".chart-radar .chart-tick",
+    selector: ".chart-radar :is(.chart-tick, .chart-tick *)",
     reason: "axe measures the labels against the polygon's fill, but they sit outside its clip-path, on the page background.",
   },
 ];

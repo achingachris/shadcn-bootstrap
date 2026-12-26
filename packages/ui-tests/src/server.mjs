@@ -49,7 +49,7 @@ const escapeHtml = (text) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)
 
 /** @param roots Checkouts to serve, by name: `{ head: "/path", base: "/path" }`. */
 export async function startServer(roots = { head: ROOT }) {
-  const helpers = await htmlHelpers();
+  const helpers = { 5: await htmlHelpers(5), 6: await htmlHelpers(6) };
   const react = new Map(); // major -> promise of the built app's folder
   const reactApp = (major) => {
     if (!react.has(major)) react.set(major, buildReactApp(major));
@@ -76,7 +76,7 @@ export async function startServer(roots = { head: ROOT }) {
     const styles = `<link rel="stylesheet" href="${origin}/npm/bootstrap@${major}/dist/css/${css}">
 <link rel="stylesheet" href="${origin}/npm/shadcn-bootstrap/dist/css/${major === 5 ? "v5/" : ""}shadcn-bootstrap.min.css">`;
     return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name}</title></head>
-<body><main class="p-4">${localize(html, origin)}</main>${styles}${script}${helpers}</body></html>`;
+<body><main class="p-4">${localize(html, origin)}</main>${styles}${script}${helpers[major]}</body></html>`;
   };
 
   /** The page as the query asks for it. */

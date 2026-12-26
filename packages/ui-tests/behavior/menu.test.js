@@ -18,9 +18,9 @@ const itemsOf = (page) =>
     return [...menu.querySelectorAll("[role^=menuitem]")].filter((el) => el.closest("[role=menu]") === menu && !el.matches(":disabled, .disabled, [aria-disabled=true]")).map((el) => t.describe(el));
   });
 
-function menuKeys({ test, openWithKeyboard, openAnyWay, returnsTo }) {
+function menuKeys({ test, openWithKeyboard, returnsTo }) {
   test("arrow keys reach every item, Home and End the ends", async ({ page, expect }) => {
-    await openAnyWay(page, expect);
+    await openWithKeyboard(page, expect);
     const items = await itemsOf(page);
     expect(items.length).toBeGreaterThan(5);
     await toFirstItem(page);
@@ -39,7 +39,7 @@ function menuKeys({ test, openWithKeyboard, openAnyWay, returnsTo }) {
   });
 
   test("ArrowRight opens a submenu, ArrowLeft closes it", async ({ page, expect }) => {
-    await openAnyWay(page, expect);
+    await openWithKeyboard(page, expect);
     await toFirstItem(page);
     const parent = await page.run(() => {
       const [menu] = t.menus();
@@ -88,7 +88,7 @@ onEveryTarget("dropdown-menu", ({ test, open }) => {
   });
 
   const enter = (page, expect) => openWith(page, expect, "Enter");
-  menuKeys({ test, openWithKeyboard: enter, openAnyWay: enter, returnsTo: TRIGGER });
+  menuKeys({ test, openWithKeyboard: enter, returnsTo: TRIGGER });
 });
 
 onEveryTarget("context-menu", ({ test, open }) => {
@@ -100,11 +100,12 @@ onEveryTarget("context-menu", ({ test, open }) => {
     await page.pressContextMenuKey();
     await expect.poll(() => openMenus(page), { message: "the context menu key opens it" }).toBe(1);
   };
-  const openAnyWay = async (page, expect) => {
+
+  test("opens on a right click", async ({ page, expect }) => {
     await open(page, "Default");
     await page.pointer(AREA, "right");
     await expect.poll(() => openMenus(page), { message: "a right click opens it" }).toBe(1);
-  };
+  });
 
   test("opens from the keyboard, with focus on an item", async ({ page, expect }) => {
     await openWithKeyboard(page, expect);
@@ -112,5 +113,5 @@ onEveryTarget("context-menu", ({ test, open }) => {
     await expect.poll(() => focused(page)).toMatch(/^menuitem/);
   });
 
-  menuKeys({ test, openWithKeyboard, openAnyWay, returnsTo: AREA });
+  menuKeys({ test, openWithKeyboard, returnsTo: AREA });
 });
