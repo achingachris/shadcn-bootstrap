@@ -45,5 +45,9 @@
     "--accent",
     "--accent-foreground",
     "--radius"
+  ],
+  "notes": [
+    "In plain HTML, a trigger whose menu has a submenu takes <code>data-bs-auto-close=\"outside\"</code>, so opening the submenu doesn't close the menu.",
+    "Bootstrap's dropdown knows one level of items and the up and down arrows. The React component adds Home and End, submenus that open and close with the left and right arrows, and a menu that closes once an item is chosen; in plain HTML add the script below after Bootstrap's, which does the same."
   ]
 }

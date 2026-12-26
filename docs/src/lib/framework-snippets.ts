@@ -159,10 +159,22 @@ const initOutput = (framework: string, styles: string, utils: string | null, edi
     `Next: npx shadcn-bootstrap add button card`,
   ].join("\n");
 
+/** The settings that keep light-dark() in a production build, and what `init` says about them. */
+const viteCssTarget = `build: { cssTarget: ["chrome123", "firefox120", "safari17.5"] }`;
+const nextBrowserslist = `"browserslist": ["chrome 123", "firefox 120", "safari 17.5"]`;
+const lightDarkNote = (tool: string, file: string, setting: string) => [
+  ``,
+  `Light or dark on part of a page (a nested data-bs-theme) needs one more setting in production: ${tool}'s build rewrites light-dark().`,
+  `Add to ${file}: ${setting}`,
+];
+
 // --- Next.js ----------------------------------------------------------------
 
 export const next = {
-  init: initOutput("Next.js", "styles", "lib/utils.ts", ["✔ Created components/bootstrap-client.tsx", "✔ Updated app/layout.tsx"]),
+  init: initOutput("Next.js", "styles", "lib/utils.ts", ["✔ Created components/bootstrap-client.tsx", "✔ Updated app/layout.tsx"], lightDarkNote("Next.js", "package.json", nextBrowserslist)),
+  browserslist: `{
+  ${nextBrowserslist}
+}`,
   add: addOutput(["button", "card", "input", "label"], "react"),
   layout: `import type { Metadata } from "next";
 import { BootstrapClient } from "@/components/bootstrap-client";
@@ -213,7 +225,15 @@ export const react = {
   init: initOutput("React (Vite)", "src/styles", "src/lib/utils.ts", ["✔ Updated src/main.tsx"], [
     ``,
     `No "@/*" path alias found in tsconfig.json, so components import each other through relative paths.`,
+    ...lightDarkNote("Vite", "vite.config.ts", viteCssTarget),
   ]),
+  cssTarget: `import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+  ${viteCssTarget},
+});`,
   // A Vite project keeps everything under src/ (the shared output is Next.js's layout).
   add: addOutput(["button", "card", "input", "label"], "react").replaceAll("components/ui/", "src/components/ui/").replaceAll("styles/components/", "src/styles/components/"),
   // A block's page and parts land under src/ too, and add says how to render the page without Next.js.

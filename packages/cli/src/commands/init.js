@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { installPackages, placeFile, report, rewriteImports } from "../files.js";
 import {
   CONFIG, FRAMEWORKS, OWN_CONFIG, RETIRED, aliasRoot, bootstrapMajor, checkFramework, configFile, defaultPaths, detectFramework, findBootstrap5, isDjango,
-  readConfig, usesTypeScript, writeConfig,
+  lightDarkSetting, readConfig, usesTypeScript, writeConfig,
 } from "../project.js";
 import { openRegistry, registryUrl } from "../registry.js";
 import { CliError, ask, bold, dim, info, joinPath, ok, readJson, readText, relImport, sha256, warn } from "../util.js";
@@ -158,6 +158,12 @@ export async function init(cwd, flags) {
   if (source === "react" && !aliasRoot(cwd, framework).alias) {
     info();
     info(dim(`No "@/*" path alias found in tsconfig.json, so components import each other through relative paths.`));
+  }
+  const keep = lightDarkSetting(cwd, framework);
+  if (keep) {
+    info();
+    info(dim(`Light or dark on part of a page (a nested data-bs-theme) needs one more setting in production: ${keep.tool}'s build rewrites light-dark().`));
+    info(dim(`Add to ${keep.file}: ${keep.setting}`));
   }
   if (switching && Object.keys(config.installed).length) return reportSwitch(cwd, registry, config);
   info();
