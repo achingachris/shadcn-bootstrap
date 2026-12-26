@@ -32,7 +32,7 @@ Each component page's examples show the attributes it needs. Keep them when you 
 
 ## Focus
 
-Every interactive component has shadcn's focus ring: 3px of `--ring` at 50%, on `:focus-visible`, so it appears for keyboard users and not on mouse clicks. The bridge sets it through Bootstrap's `--bs-focus-ring-*` variables, so Bootstrap's own components get it too. For your own elements, use [`.focus-ring`](/docs/utilities/helpers/#focus-ring).
+Every interactive component has shadcn's focus ring: 3px of solid `--ring`, on `:focus-visible`, so it appears for keyboard users and not on mouse clicks. The bridge sets it through Bootstrap's `--bs-focus-ring-*` variables, so Bootstrap's own components get it too. For your own elements, use [`.focus-ring`](/docs/utilities/helpers/#focus-ring).
 
 export const focus = `<div class="d-flex flex-wrap gap-3 align-items-center">
   <button type="button" class="btn btn-solid theme-primary">Button</button>
@@ -42,6 +42,8 @@ export const focus = `<div class="d-flex flex-wrap gap-3 align-items-center">
 </div>`;
 
 <Example title="Press Tab to move through these" code={focus} minHeight="7rem" frameworks />
+
+The ring is solid where shadcn/ui draws it at 50%, and `--ring` is a little darker: it has at least 3:1 against `--background` and `--card` in every base color, light and dark (WCAG 2.2 AA; shadcn/ui's is about 1.5:1 in light mode). So have the red, green, amber and blue rings of invalid and themed controls. An accent that is too light for it, such as yellow in light mode, keeps the base color's ring when it comes from the [theme generator](/themes/). If you set `--ring` yourself, check it against both surfaces.
 
 The ring is an `outline`, which forced colors mode keeps and recolors, so focus stays visible there too.
 
@@ -65,21 +67,44 @@ export const icon = `<div class="d-flex gap-2">
 
 ## Color contrast
 
-shadcn's default tokens meet WCAG AA (4.5:1) for body text: `--foreground` on `--background`, `--muted-foreground` on `--background`, and each `-foreground` token on its surface, with one exception below. `--muted-foreground` on `--muted` is just under it, so keep long muted text off muted surfaces. When you change tokens, with the [theme generator](/themes/) or by hand, check the pairs you changed. The generator picks the text color on a custom accent for contrast; the other pairs are up to you.
+The default tokens meet WCAG 2.2 AA in all five base colors, light and dark. A test checks these in the CSS each release ships:
+
+| Pair | Needed | Lowest, light | Lowest, dark | shadcn/ui, light |
+| --- | --- | --- | --- | --- |
+| Muted text on `--muted` | 4.5:1 | 4.6:1 | 5.6:1 | 4.3:1 |
+| Border of inputs, checkboxes, switches and outline buttons (`--input`) | 3:1 | 3.1:1 | 3.2:1 | 1.2:1 |
+| Focus ring (`--ring`) | 3:1 | 3.4:1 | 5.2:1 | 1.5:1 |
+| White text on a destructive button or bubble | 4.5:1 | 4.8:1 | 5.9:1 | 4.8:1 |
+
+That is why inputs and rings look heavier than shadcn/ui's. To get shadcn/ui's lighter values back, set Contrast to "shadcn/ui" in the [theme generator](/themes/) and use the CSS it writes. Dividers and card edges (`--border`) are decorative and keep shadcn/ui's color.
+
+When you change tokens, with the generator or by hand, check the pairs you changed. The generator picks the text color on a custom accent and keeps the ring at 3:1; the other pairs are up to you. Text on a button in some of the named accents is under 4.5:1: green in light mode is 3.1:1 and orange in dark mode 2.7:1.
 
 Three places need care:
 
 - **Status colors.** `--success` and `--info` pass AA as text on `--background`; `--warning` (amber) is a fill color, so the bridge darkens it when it is used as text in light mode. `accent` keeps Bootstrap's indigo (see [Colors](/docs/customize/colors/)): check it against your background before using it for text.
-- **Destructive in dark mode.** `--destructive-foreground` (white) on `--destructive` is about 4.8:1 in light mode but only about 2.9:1 in dark mode, where `--destructive` is a lighter red. Buttons and badges stay readable because the bridge dims their solid fill in dark mode (`--bs-danger-bg`, shadcn's `dark:bg-destructive/60`), which gives about 4.4:1 over the default dark background: close to AA, not over it. If you use `--destructive` as a fill yourself, apply the same dimming, or choose a darker red or a darker foreground, and check the pair.
+- **Destructive in dark mode.** `--destructive-foreground` (white) on `--destructive` is 4.8:1 in light mode but only 2.9:1 in dark mode, where `--destructive` is a lighter red. Buttons, badges and bubbles use `--bs-danger-bg` instead, which dims the red in dark mode (shadcn's `dark:bg-destructive/60`): 6.5:1 on the page, 5.9:1 on a card. If you need a destructive fill yourself, use that variable.
 - **Color alone.** Don't let color be the only signal. An invalid field has a red border and an error message; a destructive button says what it does.
+
+## Target size
+
+WCAG 2.2 AA asks for targets of 24 by 24 pixels, or that much room around a smaller one. Buttons are 32px high or more, except the extra small ones at 28px, and small targets (links in a breadcrumb, sidebar actions and trace lines) reach 24px with space around the part you see. Checkboxes (16px), radios (16px) and switches (18px high) rely on the room around them, so keep their rows at least 24px apart, center to center. A label is part of the target: clicking it works too.
 
 ## Reduced motion
 
 Bootstrap's transitions and shadcn-bootstrap's animations only run under `prefers-reduced-motion: no-preference`. With reduced motion on, dialogs, popovers and toasts appear without moving, the skeleton stops pulsing, and spinners turn more slowly. See [Motion](/docs/customize/motion/#reduced-motion).
 
+## More contrast
+
+When someone asks their system for more contrast (`prefers-contrast: more`), borders get darker (lighter in dark mode), the input border follows them, and muted text takes the color of normal text. This works with every theme file. A theme of your own that sets `--border`, `--input` or `--muted-foreground` outside a cascade layer overrides it, so set them for this media query too.
+
 ## Forced colors
 
 In forced colors mode (Windows high contrast themes), the browser replaces page colors with a few system colors. Bootstrap keeps parts drawn only with a background (progress bars, sliders, close buttons) visible with transparent outlines, and shadcn-bootstrap's borders and focus outlines stay visible because they are borders and outlines. Check custom components that rely on background colors alone.
+
+## Print
+
+Printed pages use the light colors even in dark mode, since browsers leave out backgrounds. The Sidebar, its trigger and toasts stay off paper. Bootstrap 6 has no print utilities, so hide other controls with an `@media print` rule of your own.
 
 ## Right to left
 

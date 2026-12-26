@@ -9,7 +9,7 @@ import { REPO } from "../lib/skills";
 import { v5Frame } from "../lib/v5-frame";
 import { CATEGORY_LABELS, FONT_CATEGORIES, FONT_LIMIT, fontLinks } from "../lib/fonts";
 import { googleFonts } from "../lib/google-fonts";
-import { baseColors, accentColors, radii, renderTheme, DEFAULT_THEME } from "../../../packages/css/themes/themes.mjs";
+import { baseColors, accentColors, contrastModes, radii, renderTheme, DEFAULT_THEME } from "../../../packages/css/themes/themes.mjs";
 
 interface Props { v5?: boolean }
 const { v5 = false } = Astro.props;
@@ -38,9 +38,9 @@ const promptLinks = {
   repo: REPO,
   bootstrap: v5 ? "Bootstrap 5.3" : "Bootstrap 6",
 };
-const summarize = (base: string, accent: string, radius: number, font: string) => `base color ${base}, accent ${accent}, radius ${radius}rem, font ${font}`;
+const summarize = (base: string, accent: string, radius: number, font: string, contrast: string) => `base color ${base}, accent ${accent}, radius ${radius}rem, font ${font}, contrast ${contrast}`;
 const prompt = themePrompt({
-  summary: summarize((baseColors as any)[DEFAULT_THEME.base].label, (accentColors as any)[DEFAULT_THEME.accent].label, DEFAULT_THEME.radius, "Geist"),
+  summary: summarize((baseColors as any)[DEFAULT_THEME.base].label, (accentColors as any)[DEFAULT_THEME.accent].label, DEFAULT_THEME.radius, "Geist", contrastModes[DEFAULT_THEME.contrast as keyof typeof contrastModes].label),
   css: initial,
   fontLinks: links,
   ...promptLinks,
@@ -100,7 +100,7 @@ const headings = [
   { depth: 2, slug: "ai-prompt", text: "AI prompt" },
 ];
 ---
-<DocsLayout title="Theme generator" eyebrow="Themes" description="Pick a base color, an accent, a radius and a font, or bring your own colors. The preview is the output of the CSS below it; paste that CSS after shadcn-bootstrap." headings={headings}>
+<DocsLayout title="Theme generator" eyebrow="Themes" description="Pick a base color, an accent, a radius, a font and a contrast level, or bring your own colors. The preview is the output of the CSS below it; paste that CSS after shadcn-bootstrap." headings={headings}>
   <style id="generator-style" set:html={scoped}></style>
 
   <form class="generator-controls" data-generator aria-label="Theme options">
@@ -163,6 +163,17 @@ const headings = [
       </div>
     </fieldset>
     <fieldset>
+      <legend class="form-label">Contrast</legend>
+      <div class="generator-options">
+        {Object.entries(contrastModes).map(([name, c]) => (
+          <label class="btn btn-outline btn-sm btn-check">
+            <input type="radio" name="contrast" value={name} data-label={c.label} checked={name === DEFAULT_THEME.contrast}>{c.label}
+          </label>
+        ))}
+      </div>
+      <p class="form-text">WCAG AA keeps input borders and focus rings at 3:1 and muted text at 4.5:1. shadcn/ui uses its own lighter values, which are below that.</p>
+    </fieldset>
+    <fieldset>
       <legend class="form-label">Font</legend>
       <div class="generator-font-filters">
         <input type="search" class="form-control form-control-sm" placeholder={`Search ${fontCount} Google Fonts`} aria-label="Search Google Fonts" data-font-search spellcheck="false" autocomplete="off">
@@ -200,6 +211,7 @@ const headings = [
         <span class="badge badge-outline">Accent: <span data-summary="accent">Default</span></span>
         <span class="badge badge-outline">Radius: <span data-summary="radius">{DEFAULT_THEME.radius}rem</span></span>
         <span class="badge badge-outline">Font: <span data-summary="font">Geist</span></span>
+        <span class="badge badge-outline">Contrast: <span data-summary="contrast">{contrastModes[DEFAULT_THEME.contrast as keyof typeof contrastModes].label}</span></span>
       </div>
 
       <div class="generator-type">
@@ -384,7 +396,8 @@ const headings = [
     const accent = color("accent");
     const radius = Number(slider.value);
     const font = selectedFont();
-    const theme = { base: base.value, accent: accent.value, radius, font };
+    const contrast = checked("contrast")!;
+    const theme = { base: base.value, accent: accent.value, radius, font, contrast: contrast.value };
 
     style.textContent = renderTheme(theme, { selector: '[data-sb-theme="generator"]', layer: false, header: false });
     syncPreviewFrame();
@@ -399,11 +412,11 @@ const headings = [
 
     radiusBox.style.setProperty("--r", `${radius}rem`);
     radiusOutput.textContent = `${radius}rem`;
-    const summary: Record<string, string> = { base: base.label, accent: accent.label, radius: `${radius}rem`, font: font?.family ?? "Geist" };
+    const summary: Record<string, string> = { base: base.label, accent: accent.label, radius: `${radius}rem`, font: font?.family ?? "Geist", contrast: contrast.dataset.label! };
     document.querySelectorAll<HTMLElement>("[data-summary]").forEach((el) => (el.textContent = summary[el.dataset.summary!]));
 
     promptOutput.textContent = themePrompt({
-      summary: `base color ${summary.base}, accent ${summary.accent}, radius ${summary.radius}, font ${summary.font}`,
+      summary: `base color ${summary.base}, accent ${summary.accent}, radius ${summary.radius}, font ${summary.font}, contrast ${summary.contrast}`,
       css,
       fontLinks: links,
       ...promptLinks,
