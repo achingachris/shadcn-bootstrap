@@ -20,7 +20,7 @@ The CLI needs Node 18 or later. Other server frameworks can use the plain HTML f
 
 ## Bootstrap
 
-Bootstrap 5.3.0 and later 5.3 releases work, and every release is tested with `{bootstrap5.version}`. 5.2 and earlier don't have the color modes the CSS builds on.
+Bootstrap 5.3.0 and later 5.3 releases work, and every release is tested with <code>{bootstrap5.version}</code>. 5.2 and earlier don't have the color modes the CSS builds on.
 
 Bootstrap 5.3 stays supported as long as the Bootstrap team maintains it.
 
@@ -28,9 +28,11 @@ Bootstrap 5.3 stays supported as long as the Bootstrap team maintains it.
 
 <SupportTable of="browsers" />
 
+The automated tests run in a current Firefox, so reports from the other browsers are especially welcome.
+
 ### Older browsers
 
-The minimums are the ones every release is tested with, and they are higher than Bootstrap 5.3's own. The CSS itself reaches further back. We compared every component example in Firefox 128 and 140 with the current Firefox, in light and dark mode: layout and colors match, with these differences:
+The minimums are the same as on Bootstrap 6, and higher than Bootstrap 5.3's own. The CSS itself reaches further back. We compared every component example in Firefox 128 and 140 with the current Firefox, in light and dark mode: layout and colors match, with these differences:
 
 - **Popover** opens in the middle of the screen instead of next to its trigger, because CSS anchor positioning is missing.
 - **Textarea** keeps its height instead of growing with its text.
