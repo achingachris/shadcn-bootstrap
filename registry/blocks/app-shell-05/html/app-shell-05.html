@@ -19,9 +19,9 @@
         <span class="badge badge-outline">Balanced 50 / 50</span>
       </div>
       <div class="d-flex flex-wrap gap-2">
-        <button type="button" class="btn btn-solid theme-primary btn-sm">Balanced 50 / 50</button>
-        <button type="button" class="btn btn-outline btn-sm">Focus code 68 / 32</button>
-        <button type="button" class="btn btn-outline btn-sm">Wide preview 35 / 65</button>
+        <button type="button" class="btn btn-solid theme-primary btn-sm" aria-pressed="true">Balanced 50 / 50</button>
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="false">Focus code 68 / 32</button>
+        <button type="button" class="btn btn-outline btn-sm" aria-pressed="false">Wide preview 35 / 65</button>
       </div>
     </header>
     <div class="flex-grow-1 border overflow-hidden" style="min-height: 30rem; border-radius: calc(var(--radius) + 4px)">
@@ -40,7 +40,7 @@ group by 1
 order by 2 desc;</pre>
         </div>
         <div class="resizable-handle" role="separator" aria-orientation="vertical" aria-label="Resize">
-          <div class="resizable-handle-grip" aria-hidden="true"></div>
+          <div class="resizable-handle-grip" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg></div>
         </div>
         <div class="resizable-panel" style="--sb-resizable-panel-size: 50%">
           <div class="resizable-panel-group h-100" data-direction="vertical">
@@ -53,7 +53,7 @@ order by 2 desc;</pre>
               </div>
             </div>
             <div class="resizable-handle" role="separator" aria-orientation="horizontal" aria-label="Resize">
-              <div class="resizable-handle-grip" aria-hidden="true"></div>
+              <div class="resizable-handle-grip" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg></div>
             </div>
             <div class="resizable-panel p-4 bg-1" style="--sb-resizable-panel-size: 35%">
               <p class="fg-3 small mb-1 fw-medium">Console</p>
