@@ -1,0 +1,1291 @@
+/*! shadcn-bootstrap v0.0.9 | MIT | shadcn/ui-style CSS for Bootstrap 6 */
+@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;
+@layer custom {
+  .chart {
+    --sb-chart-aspect-ratio: 16 / 9;
+    --sb-chart-min-height: 12rem;
+    --sb-chart-font-size: 0.75rem;
+    --sb-chart-color: var(--muted-foreground);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    font-size: var(--sb-chart-font-size);
+    color: var(--sb-chart-color);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @media print {
+    .chart {
+      break-inside: avoid;
+    }
+  }
+  @media (forced-colors: active) {
+    .chart :is(.chart-bar, .chart-series, .chart-segment, .chart-sector, .chart-dot, .chart-legend-swatch, .chart-tooltip-indicator) {
+      forced-color-adjust: none;
+    }
+    .chart .chart-label:not(.chart-label-inside) {
+      forced-color-adjust: auto;
+    }
+  }
+  .chart-plot {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    min-height: var(--sb-chart-min-height);
+    aspect-ratio: var(--sb-chart-aspect-ratio);
+  }
+  .chart-plot:has(> :is(.chart-pie, .chart-radial, .chart-radar)) {
+    justify-content: center;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .chart-label {
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--foreground);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .chart-label-inside {
+    --_on-series: oklch(from var(--chart-color, var(--chart-1)) clamp(0, (0.57 - l) * 1000, 1) 0 0);
+  }
+  :is(.chart-area, .chart-line, .chart-bars) {
+    --sb-chart-padding-x: 0.75rem;
+    --sb-chart-grid-lines: 4;
+    --sb-chart-grid-color: color-mix(in oklch, var(--border) 50%, transparent);
+    --sb-chart-cursor-color: var(--border);
+    --sb-chart-axis-width: 2.5rem;
+    --sb-chart-label-offset: 0.75rem;
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-inline: var(--sb-chart-padding-x);
+  }
+  :is(.chart-area, .chart-line, .chart-bars):has(.chart-tick) {
+    margin-block-end: 1.5rem;
+  }
+  :is(.chart-area, .chart-line, .chart-bars):has(.chart-axis-y) {
+    margin-inline-start: var(--sb-chart-axis-width);
+  }
+  :is(.chart-area, .chart-line) {
+    --sb-chart-stroke-width: 1.5px;
+    --sb-chart-fill-opacity: 0.4;
+    --sb-chart-dot-size: 6px;
+    --sb-chart-active-dot-size: 8px;
+  }
+  .chart-line {
+    --sb-chart-stroke-width: 2px;
+  }
+  .chart-bars {
+    --sb-chart-padding-x: 0;
+    --sb-chart-bar-radius: 0.5rem;
+    --sb-chart-bar-gap: 4px;
+    --sb-chart-bar-category-gap: 0.1;
+  }
+  .chart-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, var(--sb-chart-grid-color) 1px, transparent 1px) 0 0/100% calc((100% - 1px) / var(--sb-chart-grid-lines));
+  }
+  .chart-axis-y {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 100%;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-inline-end: 0.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .chart-axis-y > * {
+    display: flex;
+    align-items: center;
+    height: 0;
+    white-space: nowrap;
+  }
+  .chart-series {
+    --chart-color: var(--chart-1);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  :is(.chart-area, .chart-line) .chart-series {
+    display: flex;
+    isolation: isolate;
+  }
+  .chart-segment {
+    --_min: var(--chart-min, 0);
+    --_span: calc(var(--chart-max, 100) - var(--_min));
+    --_from: var(--chart-from, 0);
+    --_to: var(--chart-to, 0);
+    --_prev: var(--chart-prev, var(--_from));
+    --_next: var(--chart-next, var(--_to));
+    --_base-from: var(--chart-base-from, var(--_min));
+    --_base-to: var(--chart-base-to, var(--_min));
+    --_base-prev: var(--chart-base-prev, var(--_base-from));
+    --_base-next: var(--chart-base-next, var(--_base-to));
+    --_y0: calc(100% - (var(--_from) - var(--_min)) / var(--_span) * 100%);
+    --_y1: calc(100% - (var(--_to) - var(--_min)) / var(--_span) * 100%);
+    --_b0: calc(100% - (var(--_base-from) - var(--_min)) / var(--_span) * 100%);
+    --_b1: calc(100% - (var(--_base-to) - var(--_min)) / var(--_span) * 100%);
+    --_w: calc(var(--sb-chart-stroke-width) / 2);
+    --_h: calc(var(--_w) * min(4, 1 / cos(atan2(calc((var(--_to) - var(--_from)) / var(--_span) * 100cqh), 100cqw))));
+    --_e: 0.5px;
+    --_l: calc(-1 * var(--_e));
+    --_r: calc(100% + var(--_e));
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    container-type: size;
+  }
+  .chart-segment:dir(rtl) {
+    --_from: var(--chart-to, 0);
+    --_to: var(--chart-from, 0);
+    --_prev: var(--chart-next, var(--_from));
+    --_next: var(--chart-prev, var(--_to));
+    --_base-from: var(--chart-base-to, var(--_min));
+    --_base-to: var(--chart-base-from, var(--_min));
+    --_base-prev: var(--chart-base-next, var(--_base-from));
+    --_base-next: var(--chart-base-prev, var(--_base-to));
+  }
+  .chart-segment::before, .chart-segment::after {
+    position: absolute;
+    inset-block: 0;
+    content: "";
+    background-color: var(--chart-color);
+  }
+  .chart-segment::before {
+    z-index: 0;
+    inset-inline: 0;
+    clip-path: polygon(var(--_l) var(--_y0), 0 var(--_y0), 100% var(--_y1), var(--_r) var(--_y1), var(--_r) var(--_b1), 100% var(--_b1), 0 var(--_b0), var(--_l) var(--_b0));
+    opacity: var(--sb-chart-fill-opacity);
+    mix-blend-mode: plus-lighter;
+  }
+  .chart-segment::after {
+    z-index: 1;
+    inset-inline: var(--_l);
+    clip-path: polygon(0 calc(var(--_y0) - var(--_h)), var(--_e) calc(var(--_y0) - var(--_h)), calc(100% - var(--_e)) calc(var(--_y1) - var(--_h)), 100% calc(var(--_y1) - var(--_h)), 100% calc(var(--_y1) + var(--_h)), calc(100% - var(--_e)) calc(var(--_y1) + var(--_h)), var(--_e) calc(var(--_y0) + var(--_h)), 0 calc(var(--_y0) + var(--_h)));
+  }
+  .chart-line .chart-segment::before {
+    content: none;
+  }
+  .chart-step .chart-segment {
+    --_h: var(--_w);
+    --_top: calc(min(var(--_y0), var(--_y1)) - var(--_h));
+    --_bottom: calc(max(var(--_y0), var(--_y1)) + var(--_h));
+  }
+  .chart-step .chart-segment::before {
+    clip-path: polygon(var(--_l) var(--_y0), 50% var(--_y0), 50% var(--_y1), var(--_r) var(--_y1), var(--_r) var(--_b1), 50% var(--_b1), 50% var(--_b0), var(--_l) var(--_b0));
+  }
+  .chart-step .chart-segment::after {
+    clip-path: polygon(nonzero, 50% var(--_y0), 0 calc(var(--_y0) - var(--_h)), calc(50% + var(--_h)) calc(var(--_y0) - var(--_h)), calc(50% + var(--_h)) calc(var(--_y0) + var(--_h)), 0 calc(var(--_y0) + var(--_h)), 0 calc(var(--_y0) - var(--_h)), 50% var(--_y0), calc(50% - var(--_h)) var(--_top), calc(50% + var(--_h)) var(--_top), calc(50% + var(--_h)) var(--_bottom), calc(50% - var(--_h)) var(--_bottom), calc(50% - var(--_h)) var(--_top), 50% var(--_y0), calc(50% - var(--_h)) calc(var(--_y1) - var(--_h)), 100% calc(var(--_y1) - var(--_h)), 100% calc(var(--_y1) + var(--_h)), calc(50% - var(--_h)) calc(var(--_y1) + var(--_h)), calc(50% - var(--_h)) calc(var(--_y1) - var(--_h)));
+  }
+  @supports (clip-path: shape(from 0 0, curve to 1px 1px with 0 1px/1px 0, close)) {
+    .chart-smooth .chart-segment {
+      --_s0: calc((var(--_to) - var(--_prev)) / 2);
+      --_s1: calc((var(--_next) - var(--_from)) / 2);
+      --_sm: calc(1.5 * (var(--_to) - var(--_from)) - 0.25 * (var(--_s0) + var(--_s1)));
+      --_t0: calc((var(--_base-to) - var(--_base-prev)) / 2);
+      --_t1: calc((var(--_base-next) - var(--_base-from)) / 2);
+      --_c0: calc(100% - (var(--_from) + var(--_s0) / 3 - var(--_min)) / var(--_span) * 100%);
+      --_c1: calc(100% - (var(--_to) - var(--_s1) / 3 - var(--_min)) / var(--_span) * 100%);
+      --_d0: calc(100% - (var(--_base-from) + var(--_t0) / 3 - var(--_min)) / var(--_span) * 100%);
+      --_d1: calc(100% - (var(--_base-to) - var(--_t1) / 3 - var(--_min)) / var(--_span) * 100%);
+      --_h0: calc(var(--_w) * min(12, 1 / cos(atan2(calc(var(--_s0) / var(--_span) * 100cqh), 100cqw))));
+      --_h1: calc(var(--_w) * min(12, 1 / cos(atan2(calc(var(--_s1) / var(--_span) * 100cqh), 100cqw))));
+      --_hm: calc(var(--_w) * min(12, 1 / cos(atan2(calc(var(--_sm) / var(--_span) * 100cqh), 100cqw))));
+      --_hc: calc((8 * var(--_hm) - var(--_h0) - var(--_h1)) / 6);
+    }
+    .chart-smooth .chart-segment::before {
+      clip-path: shape(from var(--_l) var(--_y0), hline to 0%, curve to 100% var(--_y1) with 33.333% var(--_c0)/66.667% var(--_c1), hline to var(--_r), vline to var(--_b1), hline to 100%, curve to 0% var(--_b0) with 66.667% var(--_d1)/33.333% var(--_d0), hline to var(--_l), close);
+    }
+    .chart-smooth .chart-segment::after {
+      clip-path: shape(from 0% calc(var(--_y0) - var(--_h0)), hline to var(--_e), curve to calc(100% - var(--_e)) calc(var(--_y1) - var(--_h1)) with 33.333% calc(var(--_c0) - var(--_hc))/66.667% calc(var(--_c1) - var(--_hc)), hline to 100%, vline to calc(var(--_y1) + var(--_h1)), hline to calc(100% - var(--_e)), curve to var(--_e) calc(var(--_y0) + var(--_h0)) with 66.667% calc(var(--_c1) + var(--_hc))/33.333% calc(var(--_c0) + var(--_hc)), hline to 0%, close);
+    }
+  }
+  .chart-gradient .chart-segment::before {
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--chart-color) 80%, transparent) 5%, color-mix(in srgb, var(--chart-color) 10%, transparent) 95%);
+  }
+  .chart-points {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  :is(.chart-area, .chart-line, .chart-bars) .chart-point {
+    display: flex;
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+    outline: 0;
+  }
+  :is(.chart-area, .chart-line, .chart-bars) .chart-point:first-child {
+    flex-grow: 0.5;
+    justify-content: flex-start;
+  }
+  :is(.chart-area, .chart-line, .chart-bars) .chart-point:last-child {
+    flex-grow: 0.5;
+    justify-content: flex-end;
+  }
+  :is(.chart-area, .chart-line, .chart-bars) .chart-point:only-child {
+    flex-grow: 1;
+    justify-content: center;
+  }
+  :is(.chart-area, .chart-line, .chart-bars) .chart-point::before {
+    position: absolute;
+    inset-block: 0;
+    width: 1px;
+    pointer-events: none;
+    content: "";
+    background-color: var(--sb-chart-cursor-color);
+    opacity: 0;
+  }
+  :is(.chart-area, .chart-line, .chart-bars) .chart-point:focus-visible::before {
+    width: var(--bs-focus-ring-width);
+    background-color: var(--bs-focus-ring-color);
+    opacity: 1;
+  }
+  :is(.chart-area, .chart-line, .chart-bars) .chart-point > .chart-tooltip {
+    align-self: center;
+  }
+  .chart-cursor .chart-point:hover::before {
+    opacity: 1;
+  }
+  .chart-point > .chart-tooltip {
+    position: absolute;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.1s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chart-point > .chart-tooltip {
+      transition: none;
+    }
+  }
+  .chart-point:is(:hover, :focus-visible, :has(:focus-visible), .active) > .chart-tooltip {
+    opacity: 1;
+  }
+  .chart-points:has(> .chart-point:is(:hover, :focus-visible, :has(:focus-visible))) > .chart-point.active:not(:hover, :focus-visible, :has(:focus-visible)) > .chart-tooltip {
+    opacity: 0;
+  }
+  @supports (anchor-scope: --chart-point) and (position-area: center) {
+    :is(.chart-area, .chart-line, .chart-bars) .chart-point {
+      anchor-scope: --chart-point;
+    }
+    :is(.chart-area, .chart-line, .chart-bars) .chart-point::before {
+      anchor-name: --chart-point;
+    }
+    :is(.chart-area, .chart-line, .chart-bars) .chart-point > .chart-tooltip {
+      margin-inline: 0.75rem;
+      position-anchor: --chart-point;
+      position-area: center inline-end;
+      position-try-fallbacks: flip-inline;
+    }
+    .chart-bars-horizontal .chart-point > .chart-tooltip {
+      margin: 0.25rem 0;
+      position-area: block-end center;
+      position-try-fallbacks: flip-block;
+    }
+  }
+  :is(.chart-area, .chart-line, .chart-bars) .chart-tick {
+    position: absolute;
+    inset-block-start: 100%;
+    display: flex;
+    align-self: center;
+    justify-content: center;
+    width: 0;
+    padding-block-start: 0.5rem;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .chart-dot {
+    --_size: var(--sb-chart-active-dot-size, 8px);
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .chart-dot::before {
+    flex-shrink: 0;
+    width: var(--_size);
+    height: var(--_size);
+    content: "";
+    background-color: var(--chart-color, var(--chart-1));
+    border-radius: 50%;
+  }
+  .chart-dot:has(> svg)::before {
+    content: none;
+  }
+  .chart-dot > svg {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--chart-color, var(--chart-1));
+    fill: var(--background);
+  }
+  .chart-dot > .chart-label {
+    position: absolute;
+    inset-block-end: 0;
+    margin-block-end: var(--sb-chart-label-offset, 0.75rem);
+  }
+  :is(.chart-area, .chart-line) .chart-dot {
+    inset-block-start: calc((var(--chart-max, 100) - var(--chart-value, 0)) / (var(--chart-max, 100) - var(--chart-min, 0)) * 100%);
+  }
+  :is(.chart-area, .chart-line) .chart-dot:nth-child(2 of .chart-dot) {
+    --chart-color: var(--chart-2);
+  }
+  :is(.chart-area, .chart-line) .chart-dot:nth-child(3 of .chart-dot) {
+    --chart-color: var(--chart-3);
+  }
+  :is(.chart-area, .chart-line) .chart-dot:nth-child(4 of .chart-dot) {
+    --chart-color: var(--chart-4);
+  }
+  :is(.chart-area, .chart-line) .chart-dot:nth-child(5 of .chart-dot) {
+    --chart-color: var(--chart-5);
+  }
+  .chart-dots .chart-dot {
+    --_size: var(--sb-chart-dot-size, 6px);
+    opacity: 1;
+  }
+  :is(.chart-area, .chart-line) .chart-point:is(:hover, :focus-visible) > .chart-dot {
+    --_size: var(--sb-chart-active-dot-size, 8px);
+    opacity: 1;
+  }
+  .chart-bars .chart-point {
+    align-items: flex-end;
+    container-type: size;
+    gap: var(--sb-chart-bar-gap);
+  }
+  .chart-bars .chart-point, .chart-bars .chart-point:first-child, .chart-bars .chart-point:last-child {
+    flex-grow: 1;
+    justify-content: center;
+  }
+  .chart-bars .chart-point::before {
+    align-self: center;
+    width: 100cqi;
+    background-color: var(--muted);
+  }
+  .chart-bars .chart-point:focus-visible::before {
+    width: 100cqi;
+    background-color: transparent;
+    border-radius: var(--bs-radius-3);
+    outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+    outline-offset: calc(-1 * var(--bs-focus-ring-width));
+  }
+  .chart-bar {
+    --_min: var(--chart-min, 0);
+    --_max: var(--chart-max, 100);
+    --_span: calc(var(--_max) - var(--_min));
+    --_v: var(--chart-value, 0);
+    --_base: var(--chart-base, clamp(var(--_min), 0, var(--_max)));
+    --_lo: min(var(--_base), var(--_base) + var(--_v));
+    --_g: calc(var(--sb-chart-bar-category-gap) * 100%);
+    --_ms: 0;
+    --_me: 0;
+    position: relative;
+    inset-block-end: calc((var(--_lo) - var(--_min)) / var(--_span) * 100%);
+    flex: 1 1 0;
+    min-width: 0;
+    height: calc(max(var(--_v), -1 * var(--_v)) / var(--_span) * 100%);
+    margin-inline: var(--_ms) var(--_me);
+    background-color: var(--chart-color, var(--chart-1));
+    border-radius: var(--sb-chart-bar-radius);
+  }
+  .chart-bar:nth-child(1 of .chart-bar), .chart-bar[data-chart-show] {
+    --_ms: var(--_g);
+  }
+  .chart-bar:nth-last-child(1 of .chart-bar), .chart-bar[data-chart-show] {
+    --_me: var(--_g);
+  }
+  .chart-bar.active {
+    background-color: color-mix(in oklch, var(--chart-color, var(--chart-1)) 80%, transparent);
+    outline: 2px dashed var(--chart-color, var(--chart-1));
+    outline-offset: -1px;
+  }
+  .chart-bar > .chart-label {
+    --_neg: clamp(0, -1000000 * var(--_v), 1);
+    position: absolute;
+    inset-block-start: calc(var(--_neg) * 100%);
+    inset-inline: 0;
+    display: flex;
+    justify-content: center;
+    margin-block-start: calc((2 * var(--_neg) - 1) * var(--sb-chart-label-offset));
+    translate: 0 calc((var(--_neg) - 1) * 100%);
+  }
+  .chart-bar > .chart-label-inside {
+    inset-block-start: 0;
+    margin-block-start: var(--sb-chart-label-offset);
+    color: var(--_on-series);
+    translate: none;
+  }
+  .chart-bars-stacked .chart-point {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 0;
+  }
+  .chart-bars-stacked .chart-point, .chart-bars-stacked .chart-point:first-child, .chart-bars-stacked .chart-point:last-child {
+    justify-content: flex-start;
+  }
+  .chart-bars-stacked .chart-bar {
+    inset-block-end: 0;
+    flex: none;
+    margin-inline: var(--_g);
+    border-radius: 0;
+  }
+  .chart-bars-stacked .chart-bar:nth-child(1 of .chart-bar) {
+    border-end-start-radius: var(--sb-chart-bar-radius);
+    border-end-end-radius: var(--sb-chart-bar-radius);
+  }
+  .chart-bars-stacked .chart-bar:nth-last-child(1 of .chart-bar) {
+    border-start-start-radius: var(--sb-chart-bar-radius);
+    border-start-end-radius: var(--sb-chart-bar-radius);
+  }
+  .chart-bars-horizontal:has(.chart-tick) {
+    margin-block-end: 0;
+    margin-inline-start: var(--sb-chart-axis-width);
+  }
+  .chart-bars-horizontal .chart-grid {
+    background: linear-gradient(to right, var(--sb-chart-grid-color) 1px, transparent 1px) 0 0/calc((100% - 1px) / var(--sb-chart-grid-lines)) 100%;
+  }
+  .chart-bars-horizontal .chart-points,
+  .chart-bars-horizontal .chart-point {
+    flex-direction: column;
+  }
+  .chart-bars-horizontal .chart-point {
+    align-items: flex-start;
+  }
+  .chart-bars-horizontal .chart-point::before {
+    inset-inline: 0;
+    inset-block: auto;
+    width: auto;
+    height: 100cqb;
+  }
+  .chart-bars-horizontal .chart-point:focus-visible::before {
+    width: auto;
+    height: 100cqb;
+  }
+  .chart-bars-horizontal .chart-bar {
+    --_g: calc(var(--sb-chart-bar-category-gap) * 100cqb);
+    inset-block-end: auto;
+    inset-inline-start: calc((var(--_lo) - var(--_min)) / var(--_span) * 100%);
+    width: calc(max(var(--_v), -1 * var(--_v)) / var(--_span) * 100%);
+    height: auto;
+    margin-block: var(--_ms) var(--_me);
+    margin-inline: 0;
+  }
+  @media print {
+    .chart-bars-horizontal .chart-bar {
+      --_g: 0.125rem;
+    }
+  }
+  .chart-bars-horizontal .chart-bar > .chart-label {
+    inset-block: 0;
+    inset-inline: 100% auto;
+    align-items: center;
+    margin: 0;
+    margin-inline-start: var(--sb-chart-label-offset);
+    translate: none;
+  }
+  .chart-bars-horizontal .chart-bar > .chart-label-inside {
+    inset-inline-start: 0;
+  }
+  .chart-bars-horizontal .chart-tick {
+    inset-block-start: auto;
+    inset-inline-end: 100%;
+    align-items: center;
+    width: auto;
+    height: 0;
+    padding-block-start: 0;
+    padding-inline-end: 0.625rem;
+  }
+  :is(.chart-pie, .chart-radial, .chart-radar) {
+    --sb-chart-polar-size: 15.625rem;
+    --sb-chart-label-offset: 0.75rem;
+    position: relative;
+    width: min(100%, var(--sb-chart-polar-size));
+    aspect-ratio: 1;
+    margin-inline: auto;
+    container-type: size;
+  }
+  :is(.chart-pie, .chart-radial, .chart-radar) > .chart-points {
+    display: block;
+  }
+  :is(.chart-pie, .chart-radial, .chart-radar) .chart-point {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    outline: 0;
+  }
+  :is(.chart-pie, .chart-radial) {
+    --sb-chart-sector-gap: 0px;
+    --sb-chart-active-offset: 0.08;
+    --sb-chart-active-ring: 0;
+    --_dir: clamp(-1, (var(--chart-end-angle, 360) - var(--chart-start-angle, 0)) * 1000, 1);
+  }
+  .chart-pie {
+    --sb-chart-sector-gap: 1px;
+  }
+  :is(.chart-pie, .chart-radial) :is(.chart-point, .chart-track) {
+    --_min: var(--chart-min, 0);
+    --_max: var(--chart-max, 100);
+    --_a0: calc(var(--chart-start-angle, 0) * 1deg);
+    --_a1: calc(var(--chart-end-angle, 360) * 1deg);
+    --_a: calc(var(--_a0) + (var(--chart-from, var(--_min)) - var(--_min)) / (var(--_max) - var(--_min)) * (var(--_a1) - var(--_a0)));
+    --_b: calc(var(--_a0) + (var(--chart-to, var(--_max)) - var(--_min)) / (var(--_max) - var(--_min)) * (var(--_a1) - var(--_a0)));
+    --_m: calc((var(--_a) + var(--_b)) / 2);
+    --_lo: min(var(--_a), var(--_b));
+    --_hi: max(var(--_a), var(--_b));
+    --_ri: var(--chart-inner, 0);
+    --_ro: var(--chart-outer, 0.8);
+  }
+  :is(.chart-pie, .chart-radial) .chart-track {
+    --chart-from: var(--chart-min, 0);
+    --chart-to: var(--chart-max, 100);
+    --chart-color: var(--muted);
+  }
+  :is(.chart-sector, .chart-track) {
+    --_act: var(--_active, 0);
+    --_out: calc(var(--_ro) + var(--_act) * var(--sb-chart-active-offset));
+    --_h1: calc(var(--_ro) + var(--_act) * 1.2 * var(--sb-chart-active-offset));
+    --_h2: calc(var(--_h1) + var(--_act) * var(--sb-chart-active-ring));
+    --_ha: clamp(0, var(--_act) * var(--sb-chart-active-ring) * 100000, 1);
+    --_d: calc((var(--_b) - var(--_a)) / 8);
+    --_gd: calc(var(--sb-chart-sector-gap) / 2 * var(--_dir));
+    --_rp: calc(max(var(--_out), var(--_h2)) * 54.2%);
+    --_rq: calc(var(--_ri) * 50%);
+    --_c: min(var(--chart-corner, 0), (var(--_ro) - var(--_ri)) / 2);
+    --_rm: calc((var(--_ri) + var(--_ro)) / 2);
+    --_t: calc(var(--_c) / max(var(--_rm), 0.001) * 1rad);
+    --_trim: calc(var(--_t) - 1deg + min(1deg, var(--_c) * 100000deg));
+    --_color: var(--chart-color, var(--chart-1));
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from calc(90deg - var(--_hi) + var(--_trim)), var(--_color) 0 calc(var(--_hi) - var(--_lo) - 2 * var(--_trim)), rgba(0, 0, 0, 0) 0);
+    outline: 0;
+    clip-path: polygon(calc(50% + var(--_rq) * cos(var(--_a)) - var(--_gd) * sin(var(--_a))) calc(50% - var(--_rq) * sin(var(--_a)) - var(--_gd) * cos(var(--_a))), calc(50% + var(--_rp) * cos(var(--_a)) - var(--_gd) * sin(var(--_a))) calc(50% - var(--_rp) * sin(var(--_a)) - var(--_gd) * cos(var(--_a))), calc(50% + var(--_rp) * cos(var(--_a) + var(--_d))) calc(50% - var(--_rp) * sin(var(--_a) + var(--_d))), calc(50% + var(--_rp) * cos(var(--_a) + 2 * var(--_d))) calc(50% - var(--_rp) * sin(var(--_a) + 2 * var(--_d))), calc(50% + var(--_rp) * cos(var(--_a) + 3 * var(--_d))) calc(50% - var(--_rp) * sin(var(--_a) + 3 * var(--_d))), calc(50% + var(--_rp) * cos(var(--_a) + 4 * var(--_d))) calc(50% - var(--_rp) * sin(var(--_a) + 4 * var(--_d))), calc(50% + var(--_rp) * cos(var(--_a) + 5 * var(--_d))) calc(50% - var(--_rp) * sin(var(--_a) + 5 * var(--_d))), calc(50% + var(--_rp) * cos(var(--_a) + 6 * var(--_d))) calc(50% - var(--_rp) * sin(var(--_a) + 6 * var(--_d))), calc(50% + var(--_rp) * cos(var(--_a) + 7 * var(--_d))) calc(50% - var(--_rp) * sin(var(--_a) + 7 * var(--_d))), calc(50% + var(--_rp) * cos(var(--_b)) + var(--_gd) * sin(var(--_b))) calc(50% - var(--_rp) * sin(var(--_b)) + var(--_gd) * cos(var(--_b))), calc(50% + var(--_rq) * cos(var(--_b)) + var(--_gd) * sin(var(--_b))) calc(50% - var(--_rq) * sin(var(--_b)) + var(--_gd) * cos(var(--_b))), calc(50% + var(--_rq) * cos(var(--_a) + 7 * var(--_d))) calc(50% - var(--_rq) * sin(var(--_a) + 7 * var(--_d))), calc(50% + var(--_rq) * cos(var(--_a) + 6 * var(--_d))) calc(50% - var(--_rq) * sin(var(--_a) + 6 * var(--_d))), calc(50% + var(--_rq) * cos(var(--_a) + 5 * var(--_d))) calc(50% - var(--_rq) * sin(var(--_a) + 5 * var(--_d))), calc(50% + var(--_rq) * cos(var(--_a) + 4 * var(--_d))) calc(50% - var(--_rq) * sin(var(--_a) + 4 * var(--_d))), calc(50% + var(--_rq) * cos(var(--_a) + 3 * var(--_d))) calc(50% - var(--_rq) * sin(var(--_a) + 3 * var(--_d))), calc(50% + var(--_rq) * cos(var(--_a) + 2 * var(--_d))) calc(50% - var(--_rq) * sin(var(--_a) + 2 * var(--_d))), calc(50% + var(--_rq) * cos(var(--_a) + 1 * var(--_d))) calc(50% - var(--_rq) * sin(var(--_a) + 1 * var(--_d))));
+    mask: radial-gradient(circle closest-side, rgba(0, 0, 0, 0) calc(var(--_ri) * 100% - 0.5px), #000 calc(var(--_ri) * 100% + 0.5px), #000 calc(var(--_out) * 100% - 0.5px), rgba(0, 0, 0, 0) calc(var(--_out) * 100% + 0.5px), rgba(0, 0, 0, 0) calc(var(--_h1) * 100% - 0.5px), rgb(0, 0, 0, var(--_ha)) calc(var(--_h1) * 100% + 0.5px), rgb(0, 0, 0, var(--_ha)) calc(var(--_h2) * 100% - 0.5px), rgba(0, 0, 0, 0) calc(var(--_h2) * 100% + 0.5px));
+    transition: opacity 0.15s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.chart-sector, .chart-track) {
+      transition: none;
+    }
+  }
+  :is(.chart-sector, .chart-track)::before, :is(.chart-sector, .chart-track)::after {
+    position: absolute;
+    top: calc(50% - var(--_rm) * 50% * sin(var(--_at)));
+    left: calc(50% + var(--_rm) * 50% * cos(var(--_at)));
+    width: calc(var(--_c) * 100%);
+    height: calc((var(--_ro) - var(--_ri)) * 50%);
+    content: "";
+    background-color: var(--_color);
+    border-radius: 50%/calc(var(--_c) / max(var(--_ro) - var(--_ri), 0.001) * 100%);
+    translate: -50% -50%;
+    rotate: calc(90deg - var(--_at));
+  }
+  :is(.chart-sector, .chart-track)::before {
+    --_at: calc(var(--_lo) + var(--_t));
+  }
+  :is(.chart-sector, .chart-track)::after {
+    --_at: calc(var(--_hi) - var(--_t));
+  }
+  .chart-sector {
+    pointer-events: auto;
+    cursor: default;
+  }
+  .chart-sector.active {
+    --_act: 1;
+  }
+  .chart-track {
+    pointer-events: none;
+  }
+  :is(.chart-pie, .chart-radial):has(.chart-sector:focus-visible) .chart-sector:not(:focus-visible) {
+    opacity: 0.35;
+  }
+  .chart-ring {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-color: var(--chart-color, var(--muted));
+    mask: radial-gradient(circle closest-side, rgba(0, 0, 0, 0) calc(var(--chart-inner, 0) * 100% - 0.5px), #000 calc(var(--chart-inner, 0) * 100% + 0.5px), #000 calc(var(--chart-outer, 0.8) * 100% - 0.5px), rgba(0, 0, 0, 0) calc(var(--chart-outer, 0.8) * 100% + 0.5px));
+  }
+  .chart-radial-grid::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(var(--border) 0 0) 50% 50%/1px 100% no-repeat, linear-gradient(var(--border) 0 0) 50% 50%/100% 1px no-repeat;
+    mask: radial-gradient(circle closest-side, rgba(0, 0, 0, 0) calc(var(--chart-inner, 0) * 100%), #000 calc(var(--chart-inner, 0) * 100%) calc(var(--chart-outer, 0.8) * 100%), rgba(0, 0, 0, 0) calc(var(--chart-outer, 0.8) * 100%));
+  }
+  .chart-radial-grid .chart-point::before {
+    position: absolute;
+    inset: calc(50% - var(--_rm) * 50%);
+    content: "";
+    border: var(--bs-border-width) solid var(--border);
+    border-radius: 50%;
+  }
+  .chart-radial-grid .chart-point {
+    --_rm: calc((var(--_ri) + var(--_ro)) / 2);
+  }
+  .chart-pie .chart-label {
+    --_r: calc(var(--_ro) + 0.16);
+    position: absolute;
+    top: calc(50% - var(--_r) * 50% * sin(var(--_m)));
+    left: calc(50% + var(--_r) * 50% * cos(var(--_m)));
+    translate: calc(-50% + 50% * cos(var(--_m))) -50%;
+  }
+  .chart-pie .chart-label-inside {
+    --_r: calc((var(--_ri) + var(--_ro)) / 2);
+    color: var(--_on-series);
+    translate: -50% -50%;
+  }
+  .chart-label-lines .chart-point::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8cqmin;
+    height: 1px;
+    margin-top: -0.5px;
+    content: "";
+    background-color: var(--chart-color, var(--chart-1));
+    transform: rotate(calc(-1 * var(--_m))) translateX(calc(var(--_ro) * 50cqmin));
+    transform-origin: 0 50%;
+  }
+  .chart-radial .chart-label {
+    --_at: calc(var(--_a) + 4deg * var(--_dir));
+    --_r: calc((var(--_ri) + var(--_ro)) / 2);
+    position: absolute;
+    top: calc(50% - var(--_r) * 50% * sin(var(--_at)));
+    left: calc(50% + var(--_r) * 50% * cos(var(--_at)));
+    font-size: 0.6875rem;
+    color: #fff;
+    mix-blend-mode: luminosity;
+    transform: rotate(atan2(-1 * var(--_dir) * cos(var(--_at)), -1 * var(--_dir) * sin(var(--_at)))) translateY(-50%);
+    transform-origin: 0 0;
+  }
+  :is(.chart-pie, .chart-radial) .chart-point > .chart-tooltip {
+    --_tx: calc(50% + var(--_ro) * 50% * cos(var(--_m)));
+    --_ty: calc(50% - var(--_ro) * 50% * sin(var(--_m)));
+    inset: var(--_ty) calc(100% - var(--_tx)) calc(100% - var(--_ty)) var(--_tx);
+    place-self: center;
+  }
+  .chart-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    text-align: center;
+    pointer-events: none;
+    translate: 0 var(--sb-chart-center-offset, 0);
+  }
+  .chart-center-value {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  .chart-center-label {
+    position: absolute;
+    inset-block-start: calc(50% + 1.5rem);
+    color: var(--muted-foreground);
+    translate: 0 -50%;
+  }
+  .chart-radar {
+    --sb-chart-grid-lines: 4;
+    --sb-chart-grid-size: 1;
+    --sb-chart-grid-color: var(--border);
+    --sb-chart-fill-opacity: 0.6;
+    --sb-chart-stroke-width: 2px;
+    --sb-chart-dot-size: 8px;
+    --_n: var(--chart-axes, 6);
+    --_r: var(--chart-radius, 0.8);
+    --_g: calc(var(--_r) * var(--sb-chart-grid-size));
+    --_x0: sin(min(0, var(--_n)) / var(--_n) * 1turn);
+    --_y0: cos(min(0, var(--_n)) / var(--_n) * 1turn);
+    --_x1: sin(min(1, var(--_n)) / var(--_n) * 1turn);
+    --_y1: cos(min(1, var(--_n)) / var(--_n) * 1turn);
+    --_x2: sin(min(2, var(--_n)) / var(--_n) * 1turn);
+    --_y2: cos(min(2, var(--_n)) / var(--_n) * 1turn);
+    --_x3: sin(min(3, var(--_n)) / var(--_n) * 1turn);
+    --_y3: cos(min(3, var(--_n)) / var(--_n) * 1turn);
+    --_x4: sin(min(4, var(--_n)) / var(--_n) * 1turn);
+    --_y4: cos(min(4, var(--_n)) / var(--_n) * 1turn);
+    --_x5: sin(min(5, var(--_n)) / var(--_n) * 1turn);
+    --_y5: cos(min(5, var(--_n)) / var(--_n) * 1turn);
+    --_x6: sin(min(6, var(--_n)) / var(--_n) * 1turn);
+    --_y6: cos(min(6, var(--_n)) / var(--_n) * 1turn);
+    --_x7: sin(min(7, var(--_n)) / var(--_n) * 1turn);
+    --_y7: cos(min(7, var(--_n)) / var(--_n) * 1turn);
+    --_x8: sin(min(8, var(--_n)) / var(--_n) * 1turn);
+    --_y8: cos(min(8, var(--_n)) / var(--_n) * 1turn);
+    --_x9: sin(min(9, var(--_n)) / var(--_n) * 1turn);
+    --_y9: cos(min(9, var(--_n)) / var(--_n) * 1turn);
+    --_x10: sin(min(10, var(--_n)) / var(--_n) * 1turn);
+    --_y10: cos(min(10, var(--_n)) / var(--_n) * 1turn);
+    --_x11: sin(min(11, var(--_n)) / var(--_n) * 1turn);
+    --_y11: cos(min(11, var(--_n)) / var(--_n) * 1turn);
+  }
+  .chart-radar-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .chart-radar-grid > * {
+    --_t0: min(0 / var(--sb-chart-grid-lines), 1);
+    --_t1: min(1 / var(--sb-chart-grid-lines), 1);
+    --_t2: min(2 / var(--sb-chart-grid-lines), 1);
+    --_t3: min(3 / var(--sb-chart-grid-lines), 1);
+    --_t4: min(4 / var(--sb-chart-grid-lines), 1);
+    --_t5: min(5 / var(--sb-chart-grid-lines), 1);
+    position: absolute;
+    inset: 0;
+  }
+  .chart-radar-grid > *:nth-child(1) {
+    --_i: 0;
+  }
+  .chart-radar-grid > *:nth-child(2) {
+    --_i: 1;
+  }
+  .chart-radar-grid > *:nth-child(3) {
+    --_i: 2;
+  }
+  .chart-radar-grid > *:nth-child(4) {
+    --_i: 3;
+  }
+  .chart-radar-grid > *:nth-child(5) {
+    --_i: 4;
+  }
+  .chart-radar-grid > *:nth-child(6) {
+    --_i: 5;
+  }
+  .chart-radar-grid > *:nth-child(7) {
+    --_i: 6;
+  }
+  .chart-radar-grid > *:nth-child(8) {
+    --_i: 7;
+  }
+  .chart-radar-grid > *:nth-child(9) {
+    --_i: 8;
+  }
+  .chart-radar-grid > *:nth-child(10) {
+    --_i: 9;
+  }
+  .chart-radar-grid > *:nth-child(11) {
+    --_i: 10;
+  }
+  .chart-radar-grid > *:nth-child(12) {
+    --_i: 11;
+  }
+  .chart-radar-grid > *::before, .chart-radar-grid > *::after {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    content: "";
+    background-color: var(--sb-chart-grid-color);
+    transform-origin: 50% 100%;
+  }
+  .chart-radar-grid > *::before {
+    width: 1px;
+    height: calc(var(--_g) * 50%);
+    margin-left: -0.5px;
+    rotate: calc(var(--_i) / var(--_n) * 1turn);
+  }
+  .chart-radar-grid > *::after {
+    width: calc(var(--_g) * 100% * sin(0.5turn / var(--_n)));
+    height: calc(var(--_g) * 50% * cos(0.5turn / var(--_n)));
+    margin-left: calc(var(--_g) * -50% * sin(0.5turn / var(--_n)));
+    clip-path: polygon(nonzero, 50% 100%, calc(50% * var(--_t0)) calc(var(--_t0) * 100%), calc(100% - 50% * var(--_t0)) calc(var(--_t0) * 100%), calc(100% - 50% * var(--_t0)) calc(var(--_t0) * 100% + 1px), calc(50% * var(--_t0)) calc(var(--_t0) * 100% + 1px), calc(50% * var(--_t0)) calc(var(--_t0) * 100%), 50% 100%, calc(50% * var(--_t1)) calc(var(--_t1) * 100%), calc(100% - 50% * var(--_t1)) calc(var(--_t1) * 100%), calc(100% - 50% * var(--_t1)) calc(var(--_t1) * 100% + 1px), calc(50% * var(--_t1)) calc(var(--_t1) * 100% + 1px), calc(50% * var(--_t1)) calc(var(--_t1) * 100%), 50% 100%, calc(50% * var(--_t2)) calc(var(--_t2) * 100%), calc(100% - 50% * var(--_t2)) calc(var(--_t2) * 100%), calc(100% - 50% * var(--_t2)) calc(var(--_t2) * 100% + 1px), calc(50% * var(--_t2)) calc(var(--_t2) * 100% + 1px), calc(50% * var(--_t2)) calc(var(--_t2) * 100%), 50% 100%, calc(50% * var(--_t3)) calc(var(--_t3) * 100%), calc(100% - 50% * var(--_t3)) calc(var(--_t3) * 100%), calc(100% - 50% * var(--_t3)) calc(var(--_t3) * 100% + 1px), calc(50% * var(--_t3)) calc(var(--_t3) * 100% + 1px), calc(50% * var(--_t3)) calc(var(--_t3) * 100%), 50% 100%, calc(50% * var(--_t4)) calc(var(--_t4) * 100%), calc(100% - 50% * var(--_t4)) calc(var(--_t4) * 100%), calc(100% - 50% * var(--_t4)) calc(var(--_t4) * 100% + 1px), calc(50% * var(--_t4)) calc(var(--_t4) * 100% + 1px), calc(50% * var(--_t4)) calc(var(--_t4) * 100%), 50% 100%, calc(50% * var(--_t5)) calc(var(--_t5) * 100%), calc(100% - 50% * var(--_t5)) calc(var(--_t5) * 100%), calc(100% - 50% * var(--_t5)) calc(var(--_t5) * 100% + 1px), calc(50% * var(--_t5)) calc(var(--_t5) * 100% + 1px), calc(50% * var(--_t5)) calc(var(--_t5) * 100%), 50% 100%);
+    rotate: calc((var(--_i) + 0.5) / var(--_n) * 1turn);
+  }
+  .chart-radar-grid-fill {
+    --sb-chart-grid-color: color-mix(in oklch, var(--border) 20%, transparent);
+    background-color: color-mix(in oklch, var(--chart-color, var(--chart-1)) 20%, transparent);
+    clip-path: polygon(calc(50% + var(--_g) * 50% * var(--_x0)) calc(50% - var(--_g) * 50% * var(--_y0)), calc(50% + var(--_g) * 50% * var(--_x1)) calc(50% - var(--_g) * 50% * var(--_y1)), calc(50% + var(--_g) * 50% * var(--_x2)) calc(50% - var(--_g) * 50% * var(--_y2)), calc(50% + var(--_g) * 50% * var(--_x3)) calc(50% - var(--_g) * 50% * var(--_y3)), calc(50% + var(--_g) * 50% * var(--_x4)) calc(50% - var(--_g) * 50% * var(--_y4)), calc(50% + var(--_g) * 50% * var(--_x5)) calc(50% - var(--_g) * 50% * var(--_y5)), calc(50% + var(--_g) * 50% * var(--_x6)) calc(50% - var(--_g) * 50% * var(--_y6)), calc(50% + var(--_g) * 50% * var(--_x7)) calc(50% - var(--_g) * 50% * var(--_y7)), calc(50% + var(--_g) * 50% * var(--_x8)) calc(50% - var(--_g) * 50% * var(--_y8)), calc(50% + var(--_g) * 50% * var(--_x9)) calc(50% - var(--_g) * 50% * var(--_y9)), calc(50% + var(--_g) * 50% * var(--_x10)) calc(50% - var(--_g) * 50% * var(--_y10)), calc(50% + var(--_g) * 50% * var(--_x11)) calc(50% - var(--_g) * 50% * var(--_y11)));
+  }
+  .chart-radar-grid-fill > *::after {
+    content: none;
+  }
+  .chart-radar-grid-circle {
+    --_step: calc(var(--_g) * 100% / var(--sb-chart-grid-lines));
+    background: repeating-radial-gradient(circle closest-side, rgba(0, 0, 0, 0) 0 calc(var(--_step) - 1.5px), var(--sb-chart-grid-color) calc(var(--_step) - 1px) calc(var(--_step) - 0.5px), rgba(0, 0, 0, 0) var(--_step));
+    clip-path: none;
+    mask: radial-gradient(circle closest-side, #000 calc(var(--_g) * 100%), rgba(0, 0, 0, 0) calc(var(--_g) * 100% + 0.5px));
+  }
+  .chart-radar-grid-circle > *::after {
+    content: none;
+  }
+  .chart-radar-grid-circle.chart-radar-grid-fill {
+    background: color-mix(in oklch, var(--chart-color, var(--chart-1)) 20%, transparent);
+  }
+  .chart-radar-grid-no-spokes > *::before {
+    content: none;
+  }
+  .chart-radar .chart-series {
+    --_v0: calc(var(--chart-v1, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
+    --_v1: calc(var(--chart-v2, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
+    --_v2: calc(var(--chart-v3, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
+    --_v3: calc(var(--chart-v4, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
+    --_v4: calc(var(--chart-v5, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
+    --_v5: calc(var(--chart-v6, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
+    --_v6: calc(var(--chart-v7, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
+    --_v7: calc(var(--chart-v8, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
+    --_v8: calc(var(--chart-v9, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
+    --_v9: calc(var(--chart-v10, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
+    --_v10: calc(var(--chart-v11, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
+    --_v11: calc(var(--chart-v12, var(--chart-v1, 0)) / var(--chart-max, 100) * var(--_r) * 50%);
+    background-color: var(--chart-color);
+    opacity: var(--sb-chart-fill-opacity);
+    clip-path: polygon(calc(50% + var(--_v0) * var(--_x0)) calc(50% - var(--_v0) * var(--_y0)), calc(50% + var(--_v1) * var(--_x1)) calc(50% - var(--_v1) * var(--_y1)), calc(50% + var(--_v2) * var(--_x2)) calc(50% - var(--_v2) * var(--_y2)), calc(50% + var(--_v3) * var(--_x3)) calc(50% - var(--_v3) * var(--_y3)), calc(50% + var(--_v4) * var(--_x4)) calc(50% - var(--_v4) * var(--_y4)), calc(50% + var(--_v5) * var(--_x5)) calc(50% - var(--_v5) * var(--_y5)), calc(50% + var(--_v6) * var(--_x6)) calc(50% - var(--_v6) * var(--_y6)), calc(50% + var(--_v7) * var(--_x7)) calc(50% - var(--_v7) * var(--_y7)), calc(50% + var(--_v8) * var(--_x8)) calc(50% - var(--_v8) * var(--_y8)), calc(50% + var(--_v9) * var(--_x9)) calc(50% - var(--_v9) * var(--_y9)), calc(50% + var(--_v10) * var(--_x10)) calc(50% - var(--_v10) * var(--_y10)), calc(50% + var(--_v11) * var(--_x11)) calc(50% - var(--_v11) * var(--_y11)));
+  }
+  .chart-radar-lines .chart-series {
+    --_w: calc(var(--sb-chart-stroke-width) / 2);
+    opacity: 1;
+    clip-path: polygon(evenodd, calc(50% + (var(--_v0) + var(--_w)) * var(--_x0)) calc(50% - (var(--_v0) + var(--_w)) * var(--_y0)), calc(50% + (var(--_v1) + var(--_w)) * var(--_x1)) calc(50% - (var(--_v1) + var(--_w)) * var(--_y1)), calc(50% + (var(--_v2) + var(--_w)) * var(--_x2)) calc(50% - (var(--_v2) + var(--_w)) * var(--_y2)), calc(50% + (var(--_v3) + var(--_w)) * var(--_x3)) calc(50% - (var(--_v3) + var(--_w)) * var(--_y3)), calc(50% + (var(--_v4) + var(--_w)) * var(--_x4)) calc(50% - (var(--_v4) + var(--_w)) * var(--_y4)), calc(50% + (var(--_v5) + var(--_w)) * var(--_x5)) calc(50% - (var(--_v5) + var(--_w)) * var(--_y5)), calc(50% + (var(--_v6) + var(--_w)) * var(--_x6)) calc(50% - (var(--_v6) + var(--_w)) * var(--_y6)), calc(50% + (var(--_v7) + var(--_w)) * var(--_x7)) calc(50% - (var(--_v7) + var(--_w)) * var(--_y7)), calc(50% + (var(--_v8) + var(--_w)) * var(--_x8)) calc(50% - (var(--_v8) + var(--_w)) * var(--_y8)), calc(50% + (var(--_v9) + var(--_w)) * var(--_x9)) calc(50% - (var(--_v9) + var(--_w)) * var(--_y9)), calc(50% + (var(--_v10) + var(--_w)) * var(--_x10)) calc(50% - (var(--_v10) + var(--_w)) * var(--_y10)), calc(50% + (var(--_v11) + var(--_w)) * var(--_x11)) calc(50% - (var(--_v11) + var(--_w)) * var(--_y11)), calc(50% + (var(--_v0) + var(--_w)) * var(--_x0)) calc(50% - (var(--_v0) + var(--_w)) * var(--_y0)), calc(50% + (var(--_v0) - var(--_w)) * var(--_x0)) calc(50% - (var(--_v0) - var(--_w)) * var(--_y0)), calc(50% + (var(--_v11) - var(--_w)) * var(--_x11)) calc(50% - (var(--_v11) - var(--_w)) * var(--_y11)), calc(50% + (var(--_v10) - var(--_w)) * var(--_x10)) calc(50% - (var(--_v10) - var(--_w)) * var(--_y10)), calc(50% + (var(--_v9) - var(--_w)) * var(--_x9)) calc(50% - (var(--_v9) - var(--_w)) * var(--_y9)), calc(50% + (var(--_v8) - var(--_w)) * var(--_x8)) calc(50% - (var(--_v8) - var(--_w)) * var(--_y8)), calc(50% + (var(--_v7) - var(--_w)) * var(--_x7)) calc(50% - (var(--_v7) - var(--_w)) * var(--_y7)), calc(50% + (var(--_v6) - var(--_w)) * var(--_x6)) calc(50% - (var(--_v6) - var(--_w)) * var(--_y6)), calc(50% + (var(--_v5) - var(--_w)) * var(--_x5)) calc(50% - (var(--_v5) - var(--_w)) * var(--_y5)), calc(50% + (var(--_v4) - var(--_w)) * var(--_x4)) calc(50% - (var(--_v4) - var(--_w)) * var(--_y4)), calc(50% + (var(--_v3) - var(--_w)) * var(--_x3)) calc(50% - (var(--_v3) - var(--_w)) * var(--_y3)), calc(50% + (var(--_v2) - var(--_w)) * var(--_x2)) calc(50% - (var(--_v2) - var(--_w)) * var(--_y2)), calc(50% + (var(--_v1) - var(--_w)) * var(--_x1)) calc(50% - (var(--_v1) - var(--_w)) * var(--_y1)), calc(50% + (var(--_v0) - var(--_w)) * var(--_x0)) calc(50% - (var(--_v0) - var(--_w)) * var(--_y0)));
+  }
+  .chart-radar .chart-point {
+    --_at: calc(var(--_i) / var(--_n) * 1turn);
+    --_ax: sin(var(--_at));
+    --_ay: cos(var(--_at));
+  }
+  .chart-radar .chart-point:nth-child(1) {
+    --_i: 0;
+  }
+  .chart-radar .chart-point:nth-child(2) {
+    --_i: 1;
+  }
+  .chart-radar .chart-point:nth-child(3) {
+    --_i: 2;
+  }
+  .chart-radar .chart-point:nth-child(4) {
+    --_i: 3;
+  }
+  .chart-radar .chart-point:nth-child(5) {
+    --_i: 4;
+  }
+  .chart-radar .chart-point:nth-child(6) {
+    --_i: 5;
+  }
+  .chart-radar .chart-point:nth-child(7) {
+    --_i: 6;
+  }
+  .chart-radar .chart-point:nth-child(8) {
+    --_i: 7;
+  }
+  .chart-radar .chart-point:nth-child(9) {
+    --_i: 8;
+  }
+  .chart-radar .chart-point:nth-child(10) {
+    --_i: 9;
+  }
+  .chart-radar .chart-point:nth-child(11) {
+    --_i: 10;
+  }
+  .chart-radar .chart-point:nth-child(12) {
+    --_i: 11;
+  }
+  .chart-radar .chart-point::before {
+    position: absolute;
+    inset: 0;
+    pointer-events: auto;
+    content: "";
+    border-radius: 50%;
+    clip-path: polygon(50% 50%, calc(50% + 58% * sin(var(--_at) - 0.5turn / var(--_n))) calc(50% - 58% * cos(var(--_at) - 0.5turn / var(--_n))), calc(50% + 58% * var(--_ax)) calc(50% - 58% * var(--_ay)), calc(50% + 58% * sin(var(--_at) + 0.5turn / var(--_n))) calc(50% - 58% * cos(var(--_at) + 0.5turn / var(--_n))));
+  }
+  .chart-radar .chart-point:focus-visible::before {
+    background-color: color-mix(in oklch, var(--bs-focus-ring-color) 12.5%, transparent);
+  }
+  .chart-radar .chart-point > .chart-tooltip {
+    top: calc(50% - var(--_r) * 27.5% * var(--_ay));
+    left: calc(50% + var(--_r) * 27.5% * var(--_ax));
+    translate: -50% -50%;
+  }
+  .chart-radar .chart-dot {
+    --_d: calc(var(--chart-value, 0) / var(--chart-max, 100) * var(--_r) * 50%);
+    top: calc(50% - var(--_d) * var(--_ay));
+    left: calc(50% + var(--_d) * var(--_ax));
+  }
+  .chart-radar .chart-tick {
+    position: absolute;
+    top: calc(50% - var(--_r) * 50% * var(--_ay));
+    left: calc(50% + var(--_r) * 50% * var(--_ax));
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    translate: calc(-50% + 50% * var(--_ax) + var(--sb-chart-label-offset) * var(--_ax) * 0.5) calc(-50% - 50% * var(--_ay) - var(--sb-chart-label-offset) * var(--_ay) * 0.5);
+  }
+  .chart-radar .chart-tick > * {
+    display: block;
+  }
+  .chart-axis-radius {
+    --_at: calc(90deg - var(--chart-angle, 90) * 1deg);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .chart-axis-radius > * {
+    --_d: calc(var(--chart-value, 0) / var(--chart-max, 100) * var(--_r) * 50%);
+    position: absolute;
+    top: calc(50% - var(--_d) * cos(var(--_at)));
+    left: calc(50% + var(--_d) * sin(var(--_at)));
+    line-height: 1;
+    color: var(--foreground);
+    translate: -50% -50%;
+  }
+  :is(.card, .chart):has(.chart-range > :nth-child(1):checked) .chart-tick[data-chart-ticks]:not([data-chart-ticks~="1"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(.chart-range > :nth-child(2):checked) :is(.chart-segment, .chart-point):has(~ [data-chart-range="2"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(.chart-range > :nth-child(2):checked) .chart-point[data-chart-range="2"] {
+    flex-grow: 0.5;
+    justify-content: flex-start;
+  }
+  :is(.card, .chart):has(.chart-range > :nth-child(2):checked) .chart-tick[data-chart-ticks]:not([data-chart-ticks~="2"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(.chart-range > :nth-child(3):checked) :is(.chart-segment, .chart-point):has(~ [data-chart-range="3"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(.chart-range > :nth-child(3):checked) .chart-point[data-chart-range="3"] {
+    flex-grow: 0.5;
+    justify-content: flex-start;
+  }
+  :is(.card, .chart):has(.chart-range > :nth-child(3):checked) .chart-tick[data-chart-ticks]:not([data-chart-ticks~="3"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(.chart-range > :nth-child(4):checked) :is(.chart-segment, .chart-point):has(~ [data-chart-range="4"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(.chart-range > :nth-child(4):checked) .chart-point[data-chart-range="4"] {
+    flex-grow: 0.5;
+    justify-content: flex-start;
+  }
+  :is(.card, .chart):has(.chart-range > :nth-child(4):checked) .chart-tick[data-chart-ticks]:not([data-chart-ticks~="4"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(1), .chart-tabs > :nth-child(1) > input):checked) [data-chart-show]:not([data-chart-show="1"]),
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(1), .chart-tabs > :nth-child(1) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="1"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(1), .chart-tabs > :nth-child(1) > input):checked) [data-chart-active="1"] {
+    --_active: 1;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(2), .chart-tabs > :nth-child(2) > input):checked) [data-chart-show]:not([data-chart-show="2"]),
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(2), .chart-tabs > :nth-child(2) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="2"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(2), .chart-tabs > :nth-child(2) > input):checked) [data-chart-active="2"] {
+    --_active: 1;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(3), .chart-tabs > :nth-child(3) > input):checked) [data-chart-show]:not([data-chart-show="3"]),
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(3), .chart-tabs > :nth-child(3) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="3"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(3), .chart-tabs > :nth-child(3) > input):checked) [data-chart-active="3"] {
+    --_active: 1;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(4), .chart-tabs > :nth-child(4) > input):checked) [data-chart-show]:not([data-chart-show="4"]),
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(4), .chart-tabs > :nth-child(4) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="4"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(4), .chart-tabs > :nth-child(4) > input):checked) [data-chart-active="4"] {
+    --_active: 1;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(5), .chart-tabs > :nth-child(5) > input):checked) [data-chart-show]:not([data-chart-show="5"]),
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(5), .chart-tabs > :nth-child(5) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="5"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(5), .chart-tabs > :nth-child(5) > input):checked) [data-chart-active="5"] {
+    --_active: 1;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(6), .chart-tabs > :nth-child(6) > input):checked) [data-chart-show]:not([data-chart-show="6"]),
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(6), .chart-tabs > :nth-child(6) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="6"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(6), .chart-tabs > :nth-child(6) > input):checked) [data-chart-active="6"] {
+    --_active: 1;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(7), .chart-tabs > :nth-child(7) > input):checked) [data-chart-show]:not([data-chart-show="7"]),
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(7), .chart-tabs > :nth-child(7) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="7"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(7), .chart-tabs > :nth-child(7) > input):checked) [data-chart-active="7"] {
+    --_active: 1;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(8), .chart-tabs > :nth-child(8) > input):checked) [data-chart-show]:not([data-chart-show="8"]),
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(8), .chart-tabs > :nth-child(8) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="8"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(8), .chart-tabs > :nth-child(8) > input):checked) [data-chart-active="8"] {
+    --_active: 1;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(9), .chart-tabs > :nth-child(9) > input):checked) [data-chart-show]:not([data-chart-show="9"]),
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(9), .chart-tabs > :nth-child(9) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="9"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(9), .chart-tabs > :nth-child(9) > input):checked) [data-chart-active="9"] {
+    --_active: 1;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(10), .chart-tabs > :nth-child(10) > input):checked) [data-chart-show]:not([data-chart-show="10"]),
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(10), .chart-tabs > :nth-child(10) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="10"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(10), .chart-tabs > :nth-child(10) > input):checked) [data-chart-active="10"] {
+    --_active: 1;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(11), .chart-tabs > :nth-child(11) > input):checked) [data-chart-show]:not([data-chart-show="11"]),
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(11), .chart-tabs > :nth-child(11) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="11"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(11), .chart-tabs > :nth-child(11) > input):checked) [data-chart-active="11"] {
+    --_active: 1;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(12), .chart-tabs > :nth-child(12) > input):checked) [data-chart-show]:not([data-chart-show="12"]),
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(12), .chart-tabs > :nth-child(12) > input):checked) .chart-center > [data-chart-active]:not([data-chart-active="12"]) {
+    display: none;
+  }
+  :is(.card, .chart):has(:is(.chart-select > :nth-child(12), .chart-tabs > :nth-child(12) > input):checked) [data-chart-active="12"] {
+    --_active: 1;
+  }
+  .chart-tabs {
+    display: flex;
+  }
+  .chart-tab {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 0.25rem;
+    justify-content: center;
+    padding: 1rem 1.5rem;
+    text-align: start;
+    cursor: pointer;
+    border-block-start: var(--bs-border-width) solid var(--border);
+  }
+  .chart-tab + .chart-tab {
+    border-inline-start: var(--bs-border-width) solid var(--border);
+  }
+  @media (width >= 576px) {
+    .chart-tab {
+      padding: 1.5rem 2rem;
+      border-block-start: 0;
+      border-inline-start: var(--bs-border-width) solid var(--border);
+    }
+  }
+  .chart-tab > input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .chart-tab:has(> input:checked) {
+    background-color: color-mix(in oklch, var(--muted) 50%, transparent);
+  }
+  .chart-tab:has(> input:focus-visible) {
+    z-index: 1;
+    outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+    outline-offset: calc(-1 * var(--bs-focus-ring-width));
+  }
+  .chart-tab-label {
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--muted-foreground);
+  }
+  .chart-tab-value {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (width >= 576px) {
+    .chart-tab-value {
+      font-size: 1.875rem;
+    }
+  }
+  .card-header:has(> .chart-tabs) {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    background-color: transparent;
+    border-block-end: var(--bs-border-width) solid var(--border);
+  }
+  .card-header:has(> .chart-tabs) > :first-child {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.375rem;
+    justify-content: center;
+    padding: 1rem 1.5rem 0.75rem;
+  }
+  @media (width >= 576px) {
+    .card-header:has(> .chart-tabs) {
+      flex-direction: row;
+    }
+    .card-header:has(> .chart-tabs) > :first-child {
+      padding-block: 0;
+    }
+  }
+  .chart-legend {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    width: 100%;
+  }
+  .chart-legend-content {
+    --sb-chart-legend-item-basis: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+  }
+  .chart-legend-item {
+    display: inline-flex;
+    flex-basis: var(--sb-chart-legend-item-basis);
+    gap: 0.375rem;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--foreground);
+  }
+  .chart-legend-item svg {
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    color: var(--muted-foreground);
+  }
+  .chart-legend-swatch {
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: var(--chart-1);
+    border-radius: 2px;
+  }
+  .chart-tooltip {
+    pointer-events: none;
+  }
+  .chart-tooltip-content {
+    --sb-chart-tooltip-bg: var(--background);
+    --sb-chart-tooltip-color: var(--foreground);
+    --sb-chart-tooltip-border: color-mix(in oklch, var(--border) 50%, transparent);
+    --sb-chart-tooltip-radius: var(--bs-radius-5);
+    --sb-chart-tooltip-padding-x: 0.625rem;
+    --sb-chart-tooltip-padding-y: 0.375rem;
+    display: grid;
+    gap: 0.375rem;
+    align-items: start;
+    min-width: 8rem;
+    padding: var(--sb-chart-tooltip-padding-y) var(--sb-chart-tooltip-padding-x);
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--sb-chart-tooltip-color);
+    white-space: nowrap;
+    background-color: var(--sb-chart-tooltip-bg);
+    border: var(--bs-border-width) solid var(--sb-chart-tooltip-border);
+    border-radius: var(--sb-chart-tooltip-radius);
+    box-shadow: var(--bs-box-shadow-lg);
+  }
+  .chart-tooltip-label {
+    font-weight: 500;
+    color: var(--sb-chart-tooltip-color, var(--foreground));
+  }
+  .chart-tooltip-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    width: 100%;
+  }
+  .chart-tooltip-item:has(> :is(.chart-tooltip-indicator-line, .chart-tooltip-indicator-dashed)) {
+    align-items: stretch;
+  }
+  .chart-tooltip-item > svg {
+    flex-shrink: 0;
+    align-self: center;
+    width: 0.625rem;
+    height: 0.625rem;
+    color: var(--muted-foreground);
+  }
+  .chart-tooltip-indicator {
+    --chart-indicator: var(--chart-1);
+    flex-shrink: 0;
+    background-color: var(--chart-indicator);
+    border: var(--bs-border-width) solid var(--chart-indicator);
+    border-radius: 2px;
+  }
+  .chart-tooltip-indicator-dot {
+    width: 0.625rem;
+    height: 0.625rem;
+  }
+  .chart-tooltip-indicator-line {
+    width: 0.25rem;
+  }
+  .chart-tooltip-indicator-dashed {
+    width: 0;
+    background-color: transparent;
+    border-width: 1.5px;
+    border-style: dashed;
+  }
+  .chart-tooltip-name {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    color: var(--muted-foreground);
+  }
+  .chart-tooltip-name:has(> .chart-tooltip-label) {
+    display: grid;
+    gap: 0.375rem;
+  }
+  .chart-tooltip-name:has(> .chart-tooltip-label) + .chart-tooltip-value {
+    align-self: flex-end;
+  }
+  .chart-tooltip-value {
+    margin-inline-start: auto;
+    font-family: var(--bs-font-mono);
+    font-weight: 500;
+    color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  .chart-tooltip-unit {
+    margin-inline-start: 0.125rem;
+    font-family: var(--bs-body-font-family);
+    font-weight: 400;
+    color: var(--muted-foreground);
+  }
+  .chart-tooltip-total {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding-block-start: 0.375rem;
+    font-weight: 500;
+    color: var(--foreground);
+    border-block-start: var(--bs-border-width) solid var(--border);
+  }
+}

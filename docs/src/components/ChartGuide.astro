@@ -220,7 +220,7 @@ const sectors = ["pie", "radial"].includes(type);
         <table class="docs-table">
           <thead><tr><th>Class</th><th>What it is</th></tr></thead>
           <tbody>
-            <tr><td><code>.chart-sector</code></td><td>The sector, in its point. Give it <code>tabindex="0"</code> and an <code>aria-label</code> with its value. <code>.active</code> pushes it out.</td></tr>
+            <tr><td><code>.chart-sector</code></td><td>The sector, in its point. Give it <code>tabindex="0"</code>, <code>role="img"</code> and an <code>aria-label</code> with its value. <code>.active</code> pushes it out.</td></tr>
             <tr><td><code>.chart-track</code></td><td>The sector's whole range in <code>var(--muted)</code>, behind it.</td></tr>
             <tr><td><code>.chart-ring</code></td><td>A full ring behind the chart, between its own <code>--chart-inner</code> and <code>--chart-outer</code>.</td></tr>
             <tr><td><code>.chart-label</code></td><td>{type === "pie" ? <Fragment>A label outside the sector, at its middle. <code>.chart-label-inside</code> puts it on the sector, and <code>.chart-label-lines</code> on the chart draws a line out to each label.</Fragment> : "A label along the ring, from its start."}</td></tr>

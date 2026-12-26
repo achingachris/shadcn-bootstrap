@@ -101,7 +101,7 @@ export default function Page() {
             <Col key={item.id}>
               <article className="d-flex flex-column gap-2 h-100">
                 <a href="#" className="ratio-1x1 position-relative overflow-hidden d-block border text-decoration-none">
-                  <Image src="/placeholder.svg" alt="" className="object-fit-cover position-absolute top-0 start-0 w-100 h-100" />
+                  <Image src="/placeholder.svg" alt={item.name} className="object-fit-cover position-absolute top-0 start-0 w-100 h-100" />
                 </a>
                 <a href="#" className="fw-medium text-decoration-none" style={{ color: "inherit" }}>
                   {item.name}

@@ -31,7 +31,7 @@ export default function Page() {
   const active = [...chapters].reverse().find((chapter) => position >= chapter.seconds) ?? chapters[0]!;
 
   return (
-    <section className="px-7 py-11">
+    <main className="px-7 py-11">
       <div className="mx-auto d-flex flex-column gap-5" style={{ maxWidth: "52rem" }}>
         <header>
           <h1 className="h2 mb-2" style={{ letterSpacing: "-0.03em" }}>
@@ -100,6 +100,6 @@ export default function Page() {
           </ul>
         </div>
       </div>
-    </section>
+    </main>
   );
 }

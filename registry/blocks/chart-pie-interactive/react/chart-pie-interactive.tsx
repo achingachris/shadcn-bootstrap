@@ -26,7 +26,7 @@ export function ChartPieInteractive() {
             <div className="chart-pie" style={{ "--chart-max": "1110", "--sb-chart-polar-size": "18.75rem", "--sb-chart-sector-gap": "5px", "--sb-chart-active-offset": "0.0667", "--sb-chart-active-ring": "0.0867" } as React.CSSProperties}>
               <div className="chart-points" role="list">
                 <div className="chart-point" role="listitem" data-chart-active="1" style={{ "--chart-to": "186", "--chart-inner": "0.4", "--chart-color": "var(--chart-1)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="January: 186"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="January: 186"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -38,7 +38,7 @@ export function ChartPieInteractive() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" data-chart-active="2" style={{ "--chart-from": "186", "--chart-to": "491", "--chart-inner": "0.4", "--chart-color": "var(--chart-2)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="February: 305"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="February: 305"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -50,7 +50,7 @@ export function ChartPieInteractive() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" data-chart-active="3" style={{ "--chart-from": "491", "--chart-to": "728", "--chart-inner": "0.4", "--chart-color": "var(--chart-3)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="March: 237"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="March: 237"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -62,7 +62,7 @@ export function ChartPieInteractive() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" data-chart-active="4" style={{ "--chart-from": "728", "--chart-to": "901", "--chart-inner": "0.4", "--chart-color": "var(--chart-4)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="April: 173"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="April: 173"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -74,7 +74,7 @@ export function ChartPieInteractive() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" data-chart-active="5" style={{ "--chart-from": "901", "--chart-to": "1110", "--chart-inner": "0.4", "--chart-color": "var(--chart-5)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="May: 209"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="May: 209"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">

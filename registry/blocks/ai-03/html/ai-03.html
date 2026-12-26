@@ -13,7 +13,6 @@
     .shell { min-height: 100vh; display: grid; grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr); }
     .sidebar { border-inline-end: 1px solid var(--border); min-height: 0; }
     .active-item { background: var(--accent); color: var(--accent-foreground); }
-    .active-item .fg-3 { color: inherit; opacity: 0.75; }
     @media (max-width: 767.98px) {
       .shell { grid-template-columns: 1fr; }
       .sidebar { border-inline-end: 0; border-bottom: 1px solid var(--border); max-height: 14rem; }
@@ -65,7 +64,7 @@
       </div>
     </aside>
 
-    <section class="d-flex flex-column min-vh-100" style="min-height: 0">
+    <main class="d-flex flex-column min-vh-100" style="min-height: 0">
       <header class="px-4 py-3 border-bottom d-flex align-items-center justify-content-between gap-3">
         <div>
           <h2 class="h5 mb-0" style="letter-spacing: -0.03em">Release notes draft</h2>
@@ -107,7 +106,7 @@
         <label for="ai-03-prompt" class="visually-hidden">Continue conversation</label>
         <textarea class="form-control" id="ai-03-prompt" rows="2" placeholder="Continue this thread..."></textarea>
       </div>
-    </section>
+    </main>
   </div>
 </body>
 </html>

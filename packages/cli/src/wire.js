@@ -183,16 +183,33 @@ export function wire(cwd, config, ctx) {
     return;
   }
 
+  if (framework === "django") return printDjango(styles, ctx);
   wireHtml(cwd, styles, ctx);
 }
 
+/** The tags that load Bootstrap from the CDN. */
+const cdnTags = ({ major, bootstrap: { css, js } }) => ({
+  css: `<link rel="stylesheet" href="${css.href}" integrity="${css.integrity}" crossorigin="anonymous">`,
+  // Bootstrap 6's bundle is a module; Bootstrap 5's is a classic script with Popper in it.
+  js: `<script${major === 5 ? "" : ` type="module"`} src="${js.src}" integrity="${js.integrity}" crossorigin="anonymous"></script>`,
+});
+
+/** Django: prints the tags for the base template, and never edits one. */
+function printDjango(styles, ctx) {
+  const cdn = cdnTags(ctx);
+  // static/css is linked as css/…; the folder above it is what STATICFILES_DIRS has to name.
+  const [, folder, name] = styles.match(/^((?:.*\/)?static)\/(.+)$/) ?? [null, styles, ""];
+  const links = styleFiles(name).map((f) => `<link rel="stylesheet" href="{% static '${f.replace(/^\//, "")}' %}">`);
+  info();
+  printManual("the <head> of your base template, Bootstrap first", ["{% load static %}", cdn.css, ...links]);
+  printManual("the end of its <body>, for Bootstrap's JavaScript", [cdn.js]);
+  printManual(`settings.py, unless STATICFILES_DIRS already has ${folder}/`, [`STATICFILES_DIRS = [BASE_DIR / "${folder}"]`]);
+}
+
 /** Plain HTML: links the files from index.html when there is one, else prints the tags. */
-function wireHtml(cwd, styles, { major, bootstrap: { version, css, js } }) {
-  const cdn = {
-    css: `<link rel="stylesheet" href="${css.href}" integrity="${css.integrity}" crossorigin="anonymous">`,
-    // Bootstrap 6's bundle is a module; Bootstrap 5's is a classic script with Popper in it.
-    js: `<script${major === 5 ? "" : ` type="module"`} src="${js.src}" integrity="${js.integrity}" crossorigin="anonymous"></script>`,
-  };
+function wireHtml(cwd, styles, ctx) {
+  const { major, bootstrap: { version } } = ctx;
+  const cdn = cdnTags(ctx);
   const links = styleFiles(styles).map((f) => `<link rel="stylesheet" href="${f}">`);
   if (!existsSync(join(cwd, HTML_PAGE))) {
     printManual("each page's <head>, Bootstrap first", [cdn.css, ...links]);

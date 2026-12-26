@@ -46,7 +46,7 @@ export default function Page() {
 
   return (
     <div className={styles.shell}>
-      <section className="d-flex flex-column min-vh-100">
+      <main className="d-flex flex-column min-vh-100">
         <header className="px-4 py-3 border-bottom d-flex align-items-center justify-content-between gap-3">
           <div>
             <p className="small fg-3 mb-0">Answer</p>
@@ -119,7 +119,7 @@ export default function Page() {
             </Message>
           </MessageScrollerContent>
         </MessageScroller>
-      </section>
+      </main>
 
       <aside className={`${styles.sources} d-flex flex-column bg-1`}>
         <div className="px-3 py-3">

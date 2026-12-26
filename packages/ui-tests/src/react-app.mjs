@@ -6,6 +6,7 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } f
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { build, runnerImport } from "vite";
+import { ERRORS } from "./page-errors.mjs";
 import { PACKAGE, readExample, ROOT, splitExamples } from "./pages.mjs";
 
 /** Components with behavior tests. Every example of each is on the page, by title. */
@@ -81,7 +82,7 @@ document.readyState === "complete" ? render() : addEventListener("load", render)
   );
   writeFileSync(
     join(dir, "index.html"),
-    `<!doctype html><html lang="en" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React</title></head><body><main class="p-4"></main><script type="module" src="./main.tsx"></script></body></html>`,
+    `<!doctype html><html lang="en" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React</title>${ERRORS}</head><body><main class="p-4"></main><script type="module" src="./main.tsx"></script></body></html>`,
   );
 
   // react and lucide-react come from the typecheck workspace, hoisted or not.

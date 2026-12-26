@@ -1,0 +1,16 @@
+{% extends "app.html" %}
+{% block title %}{% if object %}{{ object }}{% else %}New document{% endif %}{% endblock %}
+{% block heading %}{% if object %}Edit document{% else %}New document{% endif %}{% endblock %}
+{% block content %}
+<form method="post" class="form-page" novalidate>
+  {% csrf_token %}
+  {{ form }}
+  <div class="d-flex flex-wrap gap-3 mt-7">
+    {% include "ui/button.html" with label="Save" type="submit" only %}
+    {% url 'documents:list' as back %}{% include "ui/button.html" with label="Cancel" href=back variant="outline" only %}
+  </div>
+</form>
+{% if object %}<div class="form-page border-top pt-5">
+  {% include "ui/dialog.html" with id="delete-document" trigger="Delete document" trigger_variant="destructive" title="Delete this document?" description="You can't undo this." body="documents/_delete.html" submit="Delete" submit_variant="destructive" form_id="delete-form" %}
+</div>{% endif %}
+{% endblock %}

@@ -8,6 +8,14 @@
 // To override them this block must also be unlayered and load after Bootstrap.
 // If a later alpha moves its tokens into `@layer root`, move this into `@layer custom`.
 
+@use "mixins" as *;
+
+// A focus ring: solid, so it reaches WCAG's 3:1. A theme made with `contrast: "shadcn"` sets
+// --sb-ring-opacity to shadcn/ui's 50%.
+@function ring($color) {
+  @return color-mix(in oklch, #{$color} var(--sb-ring-opacity, 100%), transparent);
+}
+
 // [data-sb-theme] re-evaluates the bridge inside a subtree, so tokens set on that
 // element (a scoped theme, the docs theme generator) reach Bootstrap's --bs-* vars.
 :root,
@@ -53,10 +61,10 @@
   --bs-radius-8: calc(var(--radius) + 6px);
   --bs-radius-9: calc(var(--radius) + 8px);
 
-  // Focus: shadcn uses a 3px ring at 50% of --ring with no offset.
+  // Focus: shadcn's 3px ring with no offset. 3:1 or more on --background and --card.
   --bs-focus-ring-width: 3px;
   --bs-focus-ring-offset: 0;
-  --bs-focus-ring-color: color-mix(in oklch, var(--ring) 50%, transparent);
+  --bs-focus-ring-color: #{ring(var(--ring))};
 
   // Links
   --bs-link-color: var(--primary);
@@ -65,7 +73,7 @@
 
   // Shared button/input metrics: shadcn's h-9 / text-sm controls.
   --bs-btn-input-fg: var(--foreground);
-  --bs-btn-input-bg: light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent));
+  --bs-btn-input-bg: #{$input-fill};
   --bs-btn-input-gap: 0.5rem;
   --bs-btn-input-min-height: 2.25rem;
   --bs-btn-input-padding-y: 0.25rem;
@@ -109,7 +117,7 @@
   --bs-primary-bg-subtle: var(--muted);
   --bs-primary-bg-muted: var(--accent);
   --bs-primary-border: var(--border);
-  --bs-primary-focus-ring: color-mix(in oklch, var(--ring) 50%, transparent);
+  --bs-primary-focus-ring: #{ring(var(--ring))};
   --bs-primary-contrast: var(--primary-foreground);
 
   --bs-secondary-base: var(--secondary);
@@ -119,7 +127,7 @@
   --bs-secondary-bg-subtle: var(--muted);
   --bs-secondary-bg-muted: var(--accent);
   --bs-secondary-border: var(--border);
-  --bs-secondary-focus-ring: color-mix(in oklch, var(--ring) 50%, transparent);
+  --bs-secondary-focus-ring: #{ring(var(--ring))};
   --bs-secondary-contrast: var(--secondary-foreground);
 
   // Status themes share one recipe: the token is the text color and the solid fill, tints
@@ -135,8 +143,8 @@
   --bs-danger-bg-subtle: color-mix(in oklab, var(--destructive) 10%, var(--background));
   --bs-danger-bg-muted: color-mix(in oklab, var(--destructive) 20%, var(--background));
   --bs-danger-border: color-mix(in oklab, var(--destructive) 40%, var(--background));
-  // shadcn's aria-invalid ring: destructive at 20%, 40% in dark mode. Every invalid control uses this one.
-  --bs-danger-focus-ring: light-dark(color-mix(in oklch, var(--destructive) 20%, transparent), color-mix(in oklch, var(--destructive) 40%, transparent));
+  // Every invalid control's ring too.
+  --bs-danger-focus-ring: #{ring(var(--destructive))};
   --bs-danger-contrast: var(--destructive-foreground);
 
   // success, warning and info follow --success, --warning and --info (themes.mjs). Their
@@ -148,7 +156,7 @@
   --bs-success-bg-subtle: color-mix(in oklab, var(--success) 10%, var(--background));
   --bs-success-bg-muted: color-mix(in oklab, var(--success) 20%, var(--background));
   --bs-success-border: color-mix(in oklab, var(--success) 40%, var(--background));
-  --bs-success-focus-ring: color-mix(in oklch, var(--success) 30%, transparent);
+  --bs-success-focus-ring: #{ring(var(--success))};
   --bs-success-contrast: var(--success-foreground);
 
   --bs-warning-base: var(--warning);
@@ -163,7 +171,8 @@
   --bs-warning-bg-subtle: color-mix(in oklab, var(--warning) 10%, var(--background));
   --bs-warning-bg-muted: color-mix(in oklab, var(--warning) 20%, var(--background));
   --bs-warning-border: color-mix(in oklab, var(--warning) 40%, var(--background));
-  --bs-warning-focus-ring: color-mix(in oklch, var(--warning) 30%, transparent);
+  // Amber itself is 2.15:1 on white, so the ring takes the text color.
+  --bs-warning-focus-ring: #{ring(var(--bs-warning-fg))};
   --bs-warning-contrast: var(--warning-foreground);
 
   --bs-info-base: var(--info);
@@ -173,7 +182,7 @@
   --bs-info-bg-subtle: color-mix(in oklab, var(--info) 10%, var(--background));
   --bs-info-bg-muted: color-mix(in oklab, var(--info) 20%, var(--background));
   --bs-info-border: color-mix(in oklab, var(--info) 40%, var(--background));
-  --bs-info-focus-ring: color-mix(in oklch, var(--info) 30%, transparent);
+  --bs-info-focus-ring: #{ring(var(--info))};
   --bs-info-contrast: var(--info-foreground);
 
   // inverse: the page's own colors swapped, --foreground as the fill.
@@ -184,7 +193,7 @@
   --bs-inverse-bg-subtle: var(--muted);
   --bs-inverse-bg-muted: color-mix(in oklab, var(--foreground) 15%, var(--background));
   --bs-inverse-border: color-mix(in oklab, var(--foreground) 40%, var(--background));
-  --bs-inverse-focus-ring: color-mix(in oklch, var(--ring) 50%, transparent);
+  --bs-inverse-focus-ring: #{ring(var(--ring))};
   --bs-inverse-contrast: var(--background);
 
   // Bootstrap's `accent` theme (.theme-accent, .bg-accent, .fg-accent…) is left on its own
@@ -194,6 +203,29 @@
   // shadcn's soft shadows
   --bs-box-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 5%);
   --bs-box-shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%);
+}
+
+// More contrast on request (macOS Increase contrast, Windows contrast themes). Unlayered like the
+// block above, so it also wins over a theme file loaded later.
+@media (prefers-contrast: more) {
+  :root,
+  :host,
+  [data-sb-theme] {
+    --border: light-dark(oklch(0.55 0 0), oklch(0.7 0 0));
+    --input: var(--border);
+    --sidebar-border: var(--border);
+    --muted-foreground: var(--foreground);
+    --sb-ring-opacity: 100%;
+    --sb-menu-ring-opacity: 100%;
+  }
+}
+
+// Browsers leave backgrounds out of prints, so a dark page would come out as pale text on white.
+@media print {
+  :root,
+  [data-bs-theme="dark"] {
+    color-scheme: light;
+  }
 }
 
 // Radius utilities. bootstrap@6.0.0-alpha.2 compiles .rounded-1…9 (and .rounded-size-*,

@@ -39,7 +39,9 @@ export default function Page() {
               <EmptyMedia variant="icon">
                 <Sparkles size={20} aria-hidden="true" />
               </EmptyMedia>
-              <EmptyTitle>Start with a suggestion</EmptyTitle>
+              <EmptyTitle asChild>
+                <h1>Start with a suggestion</h1>
+              </EmptyTitle>
               <EmptyDescription>
                 Chips fill the prompt so you can edit before sending. Nothing leaves until you press Send.
               </EmptyDescription>

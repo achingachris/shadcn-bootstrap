@@ -7,8 +7,11 @@
 //   anchor    button.context-menu-anchor[data-bs-toggle="menu"][tabindex="-1"]
 //             An invisible 0x0 toggle. A small `contextmenu` handler moves it to the
 //             pointer and clicks it, so Bootstrap's menu.js opens the menu there.
-//   trigger   .context-menu-trigger (the area that listens for right clicks)
+//   trigger   .context-menu-trigger[tabindex="0"] (the area that listens for right clicks, and for
+//             Shift+F10 and the Menu key while it or something in it has focus)
 //   content   .menu[role="menu"] with dropdown-menu's items
+@use "../mixins" as *;
+
 @layer custom {
   .context-menu {
     display: contents;
@@ -19,6 +22,7 @@
   .context-menu-anchor {
     position: fixed;
     top: 0;
+    // stylelint-disable-next-line property-disallowed-list -- the helper sets it from clientX
     left: 0;
     width: 0;
     height: 0;
@@ -32,5 +36,9 @@
 
   .context-menu-trigger {
     -webkit-touch-callout: none;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
   }
 }

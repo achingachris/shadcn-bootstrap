@@ -15,7 +15,8 @@ import {
 
 // shadcn's combobox pattern (Popover + Command) on Bootstrap's searchable combobox:
 // the same root and options as Select, an outline-button trigger, a search field,
-// and an empty state. Bootstrap filters the options as you type.
+// and an empty state. Bootstrap filters the options as you type. Select starts Bootstrap's combobox
+// and keeps the arrow keys and the listbox role right for a list inside the popup.
 
 function Combobox(props: React.ComponentProps<typeof Select>) {
   return <Select data-slot="combobox" {...props} />;
@@ -26,14 +27,29 @@ function ComboboxTrigger({
   size = "default",
   disabled,
   children,
+  ref,
   ...props
 }: React.ComponentProps<"button"> & { size?: "sm" | "default" }) {
   const ctx = useSelect();
+  const node = React.useRef<HTMLButtonElement | null>(null);
+  const setRef = React.useCallback(
+    (el: HTMLButtonElement | null) => {
+      node.current = el;
+      if (typeof ref === "function") ref(el);
+      else if (ref) ref.current = el;
+    },
+    [ref],
+  );
+  // Set once mounted, not rendered, as on SelectTrigger: Bootstrap's auto-init would change
+  // server-rendered markup before hydration.
+  React.useEffect(() => {
+    node.current?.setAttribute("data-bs-toggle", "combobox");
+  }, []);
   return (
     <button
+      ref={setRef}
       type="button"
       data-slot="combobox-trigger"
-      data-bs-toggle="combobox"
       role="combobox"
       aria-haspopup="listbox"
       aria-expanded={false}

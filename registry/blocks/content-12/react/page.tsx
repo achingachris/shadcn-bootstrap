@@ -29,7 +29,7 @@ export default function Page() {
   }
 
   return (
-    <section className="px-7 py-11">
+    <main className="px-7 py-11">
       <div className="mx-auto" style={{ maxWidth: "56rem" }}>
         <Row gutter={6}>
           <Col span={12} lg={5}>
@@ -123,6 +123,6 @@ export default function Page() {
           </Col>
         </Row>
       </div>
-    </section>
+    </main>
   );
 }

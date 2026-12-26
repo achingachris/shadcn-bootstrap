@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/DocsLayout.astro
 title: Introduction
-description: The shadcn/ui look and "own your code" workflow for Bootstrap 6.
+description: The shadcn/ui look and "own your code" workflow for React, Next.js, plain HTML and Django, on Bootstrap 6 and Bootstrap 5.3.
 ---
 import Example from "../../components/Example.astro";
 import { catalog, isReleased } from "../../lib/catalog";
@@ -13,9 +13,9 @@ export const builtCount = catalog.components.filter((c) => c.status === "built")
 export const releasedCount = catalog.components.filter((c) => isReleased(c, VERSION)).length;
 export const releasedBlocks = blocks.filter((b) => isReleased({ status: "built", release: b.release }, VERSION)).length;
 
-shadcn-bootstrap gives Bootstrap 6 projects the [shadcn/ui](https://ui.shadcn.com) look. Bootstrap stays stock, loaded from its CDN or npm. shadcn-bootstrap adds CSS on top, and its [CLI](/docs/cli/) copies that CSS into your project so you can edit it.
+shadcn-bootstrap gives Bootstrap projects the [shadcn/ui](https://ui.shadcn.com) look, on Bootstrap 6 (these pages) or [Bootstrap 5.3](/docs/v5/). Bootstrap stays stock, loaded from its CDN or npm. shadcn-bootstrap adds CSS on top, and its [CLI](/docs/cli/) copies that CSS into your project so you can edit it.
 
-It's built for **React and Next.js**. Like shadcn/ui, you get components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that the CLI (`npx shadcn-bootstrap add button`) copies into your project, so you own and edit them. Underneath, each component renders Bootstrap 6 classes, so plain HTML projects can use the same CSS with Bootstrap markup.
+It's built for **React and Next.js**. Like shadcn/ui, you get components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that the CLI (`npx shadcn-bootstrap add button`) copies into your project, so you own and edit them. Underneath, each component renders Bootstrap 6 classes, so plain HTML and Django projects can use the same CSS with Bootstrap markup.
 
 ## Same markup, different look
 
@@ -59,8 +59,9 @@ shadcn/ui's components wrap Radix, which supplies the behavior. Here, Bootstrap 
 
 ## Next steps
 
-- Set up your framework: [React](/docs/frameworks/react/), [Next.js](/docs/frameworks/next/) or [plain HTML](/docs/frameworks/html/)
-- [Installation](/docs/installation/): CDN, npm or the CLI
+- Set up your framework: [React](/docs/frameworks/react/), [Next.js](/docs/frameworks/next/), [plain HTML](/docs/frameworks/html/) or [Django](/docs/frameworks/django/)
+- [Installation](/docs/installation/): the CLI, a CDN or npm
+- [Support](/docs/support/): frameworks, browsers, and how settled each component is
 - [UI Blocks](/docs/blocks/): pages and page sections to start from, from navbars and login pages to dashboards and marketing sections
 - [Theming](/docs/theming/): tokens, base colors and your own colors
 - [Theme generator](/themes/): build a `tokens.css` block visually

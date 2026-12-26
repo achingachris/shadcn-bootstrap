@@ -2,15 +2,19 @@
 // sources for the project's framework plus its CSS, @imports the CSS from
 // <styles>/components/index.css, and records a hash per file in components.json.
 import { join } from "node:path";
-import { FRAMEWORKS, blockDirs, bootstrapMajor, readConfig, writeConfig } from "../project.js";
+import { FRAMEWORKS, blockDirs, bootstrapMajor, fileTypes, readConfig, templatesDir, writeConfig } from "../project.js";
 import { addCssImport, installPackages, report, rewriteImports } from "../files.js";
 import { openRegistry } from "../registry.js";
 import { CliError, dim, info, joinPath, ok, readText, registryName, registryPath, sha256, warn, writeText } from "../util.js";
 
-/** Where a component's file goes: CSS to <styles>/components, sources to the components folder. */
+/**
+ * Where a component's file goes: CSS to <styles>/components, sources to the components folder.
+ * Django templates go to <templates>/ui, and a Python module beside manage.py, where it imports.
+ */
 export function componentTarget(config, name, file) {
   const base = registryPath(file.path, name).split("/").at(-1);
   if (file.type === "css") return `${config.paths.styles}/components/${base}`;
+  if (file.type === "django") return base.endsWith(".py") ? base : `${templatesDir(config)}/ui/${base}`;
   return `${config.paths.components}/${base}`;
 }
 
@@ -22,7 +26,7 @@ export function blockTarget(config, file) {
   const { root, parts } = blockDirs(config);
   const base = registryPath(file.path, "a block file").split("/").at(-1);
   const target = file.target == null ? null : registryPath(file.target, "a block's target");
-  if (file.framework === "html") return target ?? base;
+  if (file.framework === "html") return config.framework === "django" ? `${templatesDir(config)}/${target ?? base}` : (target ?? base);
   if (target) return joinPath(root, target);
   return joinPath(parts, base);
 }
@@ -40,7 +44,7 @@ export async function plan(registry, config, cwd, name) {
   const entry = registry.component(name);
   if (entry) {
     const manifest = await registry.json(`${name}/${name}.json`);
-    const files = manifest.files.filter((f) => f.type === "css" || f.type === source);
+    const files = manifest.files.filter((f) => f.type === "css" || fileTypes(config.framework).includes(f.type));
     return { kind: "component", manifest, files: files.map((f) => ({ ...f, dest: componentTarget(config, name, f) })) };
   }
   const block = registry.block(name);
@@ -111,6 +115,25 @@ async function refuseBootstrap6Only(registry, names) {
   throw new CliError(`Bootstrap 6 only, and this project uses Bootstrap 5:\n${lines.join("\n")}\n  Nothing was changed.`);
 }
 
+const isTemplate = (config) => (file) => file.startsWith(`${templatesDir(config)}/`);
+
+/** What a Django project has to know about the files `add` wrote. */
+function djangoNotes(config, work, hadTemplates) {
+  const files = work.flatMap((w) => w.files);
+  const notes = [];
+  if (!hadTemplates && files.some((f) => isTemplate(config)(f.dest))) {
+    notes.push(`Django finds these templates when DIRS in settings.py's TEMPLATES has BASE_DIR / "${templatesDir(config)}".`);
+  }
+  if (work.some((w) => w.name === "django-forms")) {
+    notes.push("In a form: from bootstrap_forms import BootstrapFormMixin, then class ContactForm(BootstrapFormMixin, forms.Form).");
+  }
+  if (files.some((f) => f.type === "page")) {
+    notes.push("A block's page is a whole document that links its CSS from the CDN. To use it in your site, move its markup into a template that extends yours.");
+  }
+  if (notes.length) info();
+  for (const note of notes) info(dim(note));
+}
+
 export async function add(cwd, names, flags) {
   if (!names.length) throw new CliError(`Name at least one component or block: "npx shadcn-bootstrap add button card".`);
   const config = readConfig(cwd);
@@ -128,6 +151,8 @@ export async function add(cwd, names, flags) {
     });
     throw new CliError(`Not in the registry:\n${hints.join("\n")}\nRun "npx shadcn-bootstrap list" to see what's there.`);
   }
+  const elsewhere = names.map((n) => registry.component(n)).find((c) => c?.framework && c.framework !== config.framework);
+  if (elsewhere) throw new CliError(`${elsewhere.name} is for ${FRAMEWORKS[elsewhere.framework]?.label ?? elsewhere.framework} projects, and this one is ${label}.`);
   // Say so before resolving anything, rather than after a "Resolved" line.
   const unfit = names.filter((n) => registry.block(n) && !blockFits(registry.block(n), source));
   if (unfit.length) {
@@ -147,7 +172,7 @@ export async function add(cwd, names, flags) {
     if (!entry) throw new CliError(`${from} depends on ${n}, which isn't in the registry.`);
     visiting.add(n);
     // A block's HTML page links the whole bundle from the CDN, so it needs no component files.
-    (block && config.framework === "html" ? [] : entry.registryDependencies ?? []).forEach((d) => visit(d, n));
+    (block && source === "html" ? [] : entry.registryDependencies ?? []).forEach((d) => visit(d, n));
     visiting.delete(n);
     order.push(n);
   };
@@ -155,6 +180,8 @@ export async function add(cwd, names, flags) {
   const extra = order.filter((n) => !names.includes(n));
   ok(`Resolved ${names.join(", ")}${extra.length ? dim(` (+ ${extra.join(", ")})`) : ""}`);
 
+  // What the project had before: Django's notes are for the first template only.
+  const hadTemplates = Object.values(config.installed).some((e) => Object.keys(e.files ?? {}).some(isTemplate(config)));
   const packages = new Set();
   const imported = [];
   const indexCss = `${config.paths.styles}/components/index.css`;
@@ -246,6 +273,7 @@ export async function add(cwd, names, flags) {
     if (pinned.length) installPackages(cwd, pinned, { exact: true, skip: flags.install === false });
     if (packages.size) installPackages(cwd, [...packages], { skip: flags.install === false });
   }
+  if (config.framework === "django") return djangoNotes(config, work, hadTemplates);
   const pages = work.flatMap((w) => (w.p.kind === "block" ? w.files.filter((f) => f.type === "page") : []));
   if (!pages.length) return;
   if (config.framework === "react") {

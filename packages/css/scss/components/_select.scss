@@ -63,7 +63,7 @@
     }
 
     &:hover:not(:disabled, .disabled) {
-      --bs-control-bg: light-dark(transparent, color-mix(in oklch, var(--input) 50%, transparent));
+      --bs-control-bg: light-dark(transparent, #{fill(7.5%)});
     }
 
     .combobox-value {
@@ -108,6 +108,8 @@
     --bs-menu-item-color: var(--popover-foreground);
     --bs-menu-item-hover-color: var(--accent-foreground);
     --bs-menu-item-hover-bg: var(--accent);
+    --bs-menu-item-focus-color: var(--accent-foreground);
+    --bs-menu-item-focus-bg: var(--accent);
     --bs-menu-item-active-color: var(--accent-foreground);
     --bs-menu-item-active-bg: var(--accent);
     --bs-menu-item-disabled-color: var(--popover-foreground);
@@ -133,7 +135,7 @@
       }
 
       &:focus-visible {
-        outline: 0;
+        @include menu-focus-ring;
       }
 
       &.disabled,

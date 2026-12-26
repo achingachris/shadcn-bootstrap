@@ -81,7 +81,7 @@ export default function Page() {
         <p className="mb-1 fw-medium" style={{ color: "inherit" }}>
           Sample label
         </p>
-        <p className="small mb-0" style={{ color: "inherit", opacity: 0.85 }}>
+        <p className="small mb-0" style={{ color: "inherit" }}>
           Contrast vs white: {ratioOnWhite.toFixed(2)} · vs black: {ratioOnBlack.toFixed(2)}
         </p>
       </div>

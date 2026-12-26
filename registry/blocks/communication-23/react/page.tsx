@@ -29,7 +29,9 @@ export default function Page() {
             <Gift size={18} aria-hidden="true" />
             <CardDescription className="mb-0">Referral program</CardDescription>
           </div>
-          <CardTitle className="h3 mb-0" style={{ letterSpacing: "-0.03em" }}>Invite friends, unlock rewards</CardTitle>
+          <CardTitle asChild className="h3 mb-0" style={{ letterSpacing: "-0.03em" }}>
+            <h1>Invite friends, unlock rewards</h1>
+          </CardTitle>
         </CardHeader>
         <CardContent className="d-flex flex-column gap-4">
           <div>
@@ -76,7 +78,7 @@ export default function Page() {
                     <p className="mb-0 fw-medium">{r.label}</p>
                     <p className="mb-0 fg-3 small">At {r.at} successful invite{r.at === 1 ? "" : "s"}</p>
                   </div>
-                  <span className={done ? "fw-medium" : "fg-3"} aria-label={done ? "Unlocked" : "Locked"}>
+                  <span className={done ? "fw-medium" : "fg-3"}>
                     {done ? "Unlocked" : "Locked"}
                   </span>
                 </li>

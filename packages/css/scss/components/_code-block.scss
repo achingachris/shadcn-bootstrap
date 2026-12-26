@@ -28,8 +28,8 @@
     overflow: hidden;
     font-size: 0.875rem;
     color: var(--foreground);
-    background-color: light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent));
-    border: 1px solid var(--input);
+    background-color: $input-fill;
+    border: 1px solid var(--border);
     border-radius: var(--bs-radius-6);
 
     &:has(> .code-block-content:focus-visible) {
@@ -274,7 +274,7 @@
     background-color: color-mix(in oklch, var(--destructive) 10%, transparent);
 
     &::after {
-      color: var(--destructive);
+      color: var(--bs-danger-fg-emphasis);
       content: "\2212"; // minus sign
     }
   }

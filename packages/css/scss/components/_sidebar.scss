@@ -46,8 +46,8 @@ $duration: 0.2s;
 $icon: '.sidebar[data-state="collapsed"][data-collapsible="icon"]';
 $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
 
-// The wrapper holding a matching sidebar as a child, or as a grandchild (Angular's <sb-sidebar>
-// host sits between them with display: contents).
+// The wrapper holding a matching sidebar as a child, or as a grandchild (a layout
+// element between them).
 @function with-sidebar($sidebar) {
   @return ".sidebar-wrapper:has(> #{$sidebar}, > * > #{$sidebar})";
 }
@@ -56,7 +56,7 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
   outline: 0;
 
   &:focus-visible {
-    box-shadow: 0 0 0 2px var(--sidebar-ring);
+    outline: 2px solid var(--sidebar-ring);
   }
 }
 
@@ -393,12 +393,15 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 1.25rem;
+    // Looks 20px, but the transparent border makes it a 24px target (WCAG 2.5.8).
+    width: 1.5rem;
     aspect-ratio: 1;
     padding: 0;
+    margin: -2px;
     color: var(--sidebar-foreground);
     background-color: transparent;
-    border: 0;
+    background-clip: padding-box;
+    border: 2px solid transparent;
     border-radius: var(--bs-radius-4);
 
     @include sidebar-ring;
@@ -732,6 +735,14 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
 
   @media (width < $desktop) {
     .tooltip.sidebar-tooltip {
+      display: none;
+    }
+  }
+
+  // Navigation is no use on paper. The page takes the full width.
+  @media print {
+    .sidebar,
+    .sidebar-trigger {
       display: none;
     }
   }

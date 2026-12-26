@@ -2,10 +2,12 @@
 // iframe auto-height, quick page jump, mobile sidebar, chart code dialogs.
 
 import { installCodeBlockCopyHelper } from "./code-block-copy-helper";
+import { installComboboxHelper } from "./combobox-helper";
 import { installContextMenuHelper } from "./context-menu-helper";
 import { installHoverCardHelper } from "./hover-card-helper";
 import { pageMarkdown } from "./page-markdown";
 
+installComboboxHelper(document);
 installContextMenuHelper(document);
 installHoverCardHelper(document);
 installCodeBlockCopyHelper(document);

@@ -1,0 +1,16 @@
+{% extends "app.html" %}
+{% block content %}
+<div class="stat-cards">
+  {% for card in cards %}{% include "ui/card.html" with title=card.value heading="p" description=card.label text=card.note only %}
+  {% endfor %}
+</div>
+
+{% include "ui/card.html" with title="Documents per section type" heading="h2" body="documents/_chart.html" %}
+
+<div class="d-flex align-items-center justify-content-between gap-3">
+  <h2 class="m-0 fs-lg fw-semibold">All documents</h2>
+  {% url 'documents:create' as create_url %}{% include "ui/button.html" with label="New document" href=create_url size="sm" only %}
+</div>
+{% include "ui/table.html" with columns=table_columns rows=page_obj row="documents/_row.html" caption="Sections of the proposal" empty="No documents yet." %}
+{% if is_paginated %}{% include "documents/_pagination.html" %}{% endif %}
+{% endblock %}

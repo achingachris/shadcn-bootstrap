@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema.json#/$defs/django",
+  "name": "django-forms",
+  "title": "Django forms",
+  "description": "BootstrapFormMixin and the templates that render Django's forms with Field's markup.",
+  "framework": "django",
+  "files": [
+    { "path": "bootstrap_forms.py", "type": "django" },
+    { "path": "form.html", "type": "django" },
+    { "path": "field.html", "type": "django", "shared": true },
+    { "path": "choices.html", "type": "django", "shared": true },
+    { "path": "errors.html", "type": "django", "shared": true }
+  ],
+  "registryDependencies": ["field", "input", "textarea", "native-select", "checkbox", "radio-group", "alert"]
+}

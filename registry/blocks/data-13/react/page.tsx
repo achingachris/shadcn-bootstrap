@@ -37,6 +37,7 @@ export default function Page() {
 
   return (
     <main className="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style={{ maxWidth: "74rem" }}>
+      <h1 className="visually-hidden">Workspace files</h1>
       <header className="d-flex flex-wrap align-items-center justify-content-between gap-3 border-bottom pb-3">
         <nav aria-label="Breadcrumb" className="d-flex align-items-center gap-2 small">
           <button type="button" onClick={() => setCwd("root")} className="btn btn-sm btn-text p-0 fw-medium">

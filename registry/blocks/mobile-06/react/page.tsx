@@ -31,7 +31,7 @@ export default function Page() {
 
   return (
     <main className="min-vh-100 d-flex align-items-center justify-content-center p-4 bg-1">
-      <div className={styles.frame} aria-label="Phone preview">
+      <div className={styles.frame} role="group" aria-label="Phone preview">
         <div
           className={`${styles.splash} ${ready ? styles.splashHidden : ""}`}
           aria-hidden={ready}

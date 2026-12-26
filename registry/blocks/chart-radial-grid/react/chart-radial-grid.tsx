@@ -16,7 +16,7 @@ export function ChartRadialGrid() {
             <div className="chart-radial chart-radial-grid" style={{ "--chart-max": "275", "--chart-inner": "0.24", "--chart-outer": "0.8" } as React.CSSProperties}>
               <div className="chart-points" role="list">
                 <div className="chart-point" role="listitem" style={{ "--chart-to": "275", "--chart-inner": "0.251", "--chart-outer": "0.341", "--chart-color": "var(--chart-1)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Chrome: 275"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Chrome: 275"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -28,7 +28,7 @@ export function ChartRadialGrid() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" style={{ "--chart-to": "200", "--chart-inner": "0.363", "--chart-outer": "0.453", "--chart-color": "var(--chart-2)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Safari: 200"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Safari: 200"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -40,7 +40,7 @@ export function ChartRadialGrid() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" style={{ "--chart-to": "187", "--chart-inner": "0.475", "--chart-outer": "0.565", "--chart-color": "var(--chart-3)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Firefox: 187"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Firefox: 187"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -52,7 +52,7 @@ export function ChartRadialGrid() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" style={{ "--chart-to": "173", "--chart-inner": "0.587", "--chart-outer": "0.677", "--chart-color": "var(--chart-4)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Edge: 173"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Edge: 173"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -64,7 +64,7 @@ export function ChartRadialGrid() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" style={{ "--chart-to": "90", "--chart-inner": "0.699", "--chart-outer": "0.789", "--chart-color": "var(--chart-5)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Other: 90"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Other: 90"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">

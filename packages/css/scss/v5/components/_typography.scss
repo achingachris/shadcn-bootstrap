@@ -129,6 +129,7 @@ $plain: ":not(:where([class], .not-prose *))";
       }
 
       &[align="right"] {
+        // stylelint-disable-next-line declaration-property-value-disallowed-list -- the attribute names a physical side
         text-align: right;
       }
     }

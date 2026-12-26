@@ -1,15 +1,17 @@
 ---
 layout: ../../../layouts/DocsLayout.astro
 title: CLI
-description: Set up a React, Next.js or plain HTML project on Bootstrap 5.3 and copy components and their CSS into it.
+description: Set up a React, Next.js, plain HTML or Django project on Bootstrap 5.3 and copy components and their CSS into it.
 ---
 import Terminal from "../../../components/Terminal.astro";
 import CodeBlock from "../../../components/CodeBlock.astro";
 import FrameworkTabs from "../../../components/FrameworkTabs.astro";
-import { bootstrap5, V5_VERSION } from "../../../lib/build-info";
+import { bootstrap5, DJANGO_VERSION, V5_VERSION } from "../../../lib/build-info";
 import { refusedOutput, stopOutput, switchTo5Output, v5Alternative, v5Components, v6OnlyComponents } from "../../../lib/bootstrap5";
 import { addOutput } from "../../../lib/cli-output";
+import { djangoInit } from "../../../lib/django-snippets";
 import { init } from "../../../lib/v5-snippets";
+import { themeCommand, themeFile, themeOutput, themeStdout } from "../../../lib/theme-snippets";
 
 export const config = `{
   "$schema": "https://cdn.jsdelivr.net/npm/shadcn-bootstrap@${V5_VERSION}/dist/registry/schema.json#/$defs/config",
@@ -87,8 +89,8 @@ The CLI is the `bin` of the `shadcn-bootstrap` npm package, so `npx` runs it wit
 1. Detects your framework and writes `components.json`.
 2. Asks for a base color and copies `tokens.css` and `bridge.css`, plus an empty `components/index.css` that `add` fills with `@import`s.
 3. In React and Next.js projects, copies `lib/utils.ts`, the `cn` helper the components use.
-4. Installs Bootstrap {bootstrap5.version} and `@popperjs/core`, which Bootstrap 5's JavaScript needs, with your package manager (npm, pnpm, Yarn or Bun, from the lockfile). TypeScript projects also get `@types/bootstrap`. Plain HTML links Bootstrap from the CDN instead, with Popper in the bundle.
-5. Wires it all into your entry file: Bootstrap's CSS, then `tokens.css`, `bridge.css` and `components/index.css`, ahead of your own stylesheets so they still win, and Bootstrap's JavaScript, loaded in the browser only.
+4. Installs Bootstrap {bootstrap5.version} and `@popperjs/core`, which Bootstrap 5's JavaScript needs, with your package manager (npm, pnpm, Yarn or Bun, from the lockfile). TypeScript projects also get `@types/bootstrap`. Plain HTML and Django link Bootstrap from the CDN instead, with Popper in the bundle.
+5. Wires it all into your entry file: Bootstrap's CSS, then `tokens.css`, `bridge.css` and `components/index.css`, ahead of your own stylesheets so they still win, and Bootstrap's JavaScript, loaded in the browser only. In Django it prints the tags for you to add instead.
 
 In a project that already uses shadcn/ui, `components.json` is shadcn/ui's, and its CLI rejects keys it doesn't know. So `init` leaves that file alone and writes the same settings to `shadcn-bootstrap.json` instead; every command reads it from there.
 
@@ -99,8 +101,9 @@ Every edit checks first, so running `init` again changes nothing that's already 
 | `react` in `package.json` | React (Vite) | `src/components/ui/*.tsx` | `src/styles/` | `src/main.tsx`: CSS imports and `import "bootstrap"` |
 | `next.config.*` or `next` | Next.js (App Router) | `components/ui/*.tsx` | `styles/` | `app/layout.tsx`: CSS imports and `<BootstrapClient />`, a client component it creates in `components/` |
 | none of these | Plain HTML | none (classes only) | `css/` | `index.html`: the `<link>` tags (Bootstrap's with SRI) and Bootstrap's `<script>` |
+| `manage.py` | Django | `templates/ui/*.html` | `static/css/` | Nothing: it prints the tags for your base template |
 
-Detection checks `package.json` and config files in this order: Next.js, React, then plain HTML. With Next.js's Pages Router (no `app/layout`), `init` adds the CSS imports to `pages/_app.tsx` and loads Bootstrap's JavaScript there, guarded by `typeof window`. In plain HTML, a page that links another version of Bootstrap is moved to {bootstrap5.version}, and one that links `bootstrap.rtl.css` keeps the right-to-left file.
+Detection checks `package.json` and config files in this order: Next.js, React, Django, then plain HTML. A Django project with a React frontend in the same folder counts as React: pass `--framework django` there. With Next.js's Pages Router (no `app/layout`), `init` adds the CSS imports to `pages/_app.tsx` and loads Bootstrap's JavaScript there, guarded by `typeof window`. In plain HTML, a page that links another version of Bootstrap is moved to {bootstrap5.version}, and one that links `bootstrap.rtl.css` keeps the right-to-left file.
 
 In Next.js the paths follow your `@/*` alias, so a `src/` project gets `src/components/ui/` and `src/styles/`. Without an `@/*` alias (a fresh Vite React project), the files the CLI copies import each other through relative paths instead.
 
@@ -113,6 +116,10 @@ Vue, Nuxt and Angular are no longer supported. In a project that uses one, every
   </Fragment>
   <Terminal slot="html" title="Plain HTML project" command="npx shadcn-bootstrap init --bootstrap 5" output={init.html} planned={V5_VERSION} />
 </FrameworkTabs>
+
+A Django project gets the CSS in `static/css/`, and the tags to add to its base template. The [Django guide](/docs/v5/frameworks/django/) continues from there:
+
+<Terminal title="Django project" command="npx shadcn-bootstrap init --bootstrap 5" output={djangoInit(5)} planned={DJANGO_VERSION} />
 
 `init` writes this config (Next.js project shown, after `add button`). `files` and `installed` hold a hash of every file as the CLI wrote it, which is how it tells your edits from upstream changes:
 
@@ -134,7 +141,7 @@ If `components.json` pins a release from before {V5_VERSION}, its registry has n
 
 ## add
 
-Copies components and everything they depend on. For each one it writes its CSS to `<styles>/components/` and adds an `@import` for it to `components/index.css`, the file `init` already connected, so there's nothing to import by hand. Framework projects also get the component source (`components/ui/checkbox.tsx` in Next.js, `src/components/ui/checkbox.tsx` in React with Vite).
+Copies components and everything they depend on. For each one it writes its CSS to `<styles>/components/` and adds an `@import` for it to `components/index.css`, the file `init` already connected, so there's nothing to import by hand. Framework projects also get the component source (`components/ui/checkbox.tsx` in Next.js, `src/components/ui/checkbox.tsx` in React with Vite). In a Django project, Button, Card, Dialog and Table come with a template in `templates/ui/`, and `add django-forms` brings [the forms](/docs/v5/frameworks/django/#forms).
 
 <FrameworkTabs label="add checkbox">
   <Terminal slot="react" command="npx shadcn-bootstrap add checkbox" output={addOutput(["checkbox"], "react", 5)} planned={V5_VERSION} title="Next.js project" />
@@ -167,6 +174,24 @@ Lists the components for Bootstrap 5.3 and marks the ones you've installed, then
 
 <Terminal command="npx shadcn-bootstrap list" output={listOutput} planned={V5_VERSION} />
 
+## theme
+
+Converts a shadcn/ui theme to shadcn-bootstrap's tokens. Pass it the CSS file that has your theme (a shadcn/ui project's `globals.css`, or what a theme editor for shadcn/ui exports), with the light values in `:root` and the dark ones in `.dark`:
+
+<CodeBlock lang="css" label="theme.css" code={themeFile} />
+
+In a project with a `components.json` it writes the theme into `tokens.css`. Tokens the theme doesn't set keep your base color's values:
+
+<Terminal command={themeCommand} output={themeOutput} planned={DJANGO_VERSION} title="Next.js project" />
+
+Each color becomes one `light-dark()` pair. `--stdout` prints the result instead of writing it, and so does a folder without a `components.json`:
+
+<Terminal command={`${themeCommand} --stdout`} output={themeStdout(5)} planned={DJANGO_VERSION} />
+
+- It reads OKLCH, `hsl()` and the bare HSL channels of older themes (`262 83% 58%`), which it wraps in `hsl()`. Everything besides `:root` and `.dark` (Tailwind's `@theme`, your own rules) is left out.
+- `light-dark()` only takes colors, so a shadow or a radius with another value in dark mode gets a rule of its own. The command names each one, along with values it can't read.
+- If you've edited `tokens.css`, it stops and asks for `--overwrite`. After that, `init` keeps your theme, and `diff` doesn't compare `tokens.css` with the registry any more.
+
 ## Options
 
 | Option | Commands | What it does |
@@ -174,9 +199,10 @@ Lists the components for Bootstrap 5.3 and marks the ones you've installed, then
 | `--bootstrap 5` | `init` | Sets the project up for Bootstrap 5.3 |
 | `-y`, `--yes` | `init` | Takes the defaults (zinc) and asks nothing. Also the default when there's no terminal to ask in |
 | `--base <color>` | `init` | Base color: `zinc`, `slate`, `gray`, `neutral` or `stone` |
-| `--framework <name>` | `init` | Skips detection: `next`, `react` or `html` |
-| `--overwrite` | `init`, `add` | Replaces files even if you've changed them. With `init --bootstrap 5`, switches a project that's set up for the other version |
+| `--framework <name>` | `init` | Skips detection: `next`, `react`, `html` or `django` |
+| `--overwrite` | `init`, `add`, `theme` | Replaces files even if you've changed them. With `init --bootstrap 5`, switches a project that's set up for the other version |
 | `--no-install` | `init`, `add` | Prints the install commands instead of running them |
+| `--stdout` | `theme` | Prints the converted theme instead of writing it |
 | `--registry <url>` | all | Reads another registry for this run |
 | `--cwd <dir>` | all | Runs in another folder |
 

@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Col, Row } from "@/components/ui/grid";
-import { Separator } from "@/components/ui/separator";
 
 const timeline = [
   { label: "Initiated", detail: "Mar 4 · 09:12", done: true },
@@ -109,12 +108,12 @@ export default function Page() {
             <CardContent>
               <dl className="mb-0">
                 {receipt.map(([label, value], index) => (
-                  <div key={label}>
-                    {index > 0 ? <Separator className="my-3" /> : null}
-                    <div className="d-flex justify-content-between gap-3">
-                      <dt className="fg-3 mb-0">{label}</dt>
-                      <dd className="mb-0 text-end fw-medium">{value}</dd>
-                    </div>
+                  <div
+                    key={label}
+                    className={`d-flex justify-content-between gap-3 ${index > 0 ? "border-top mt-3 pt-3" : ""}`}
+                  >
+                    <dt className="fg-3 mb-0">{label}</dt>
+                    <dd className="mb-0 text-end fw-medium">{value}</dd>
                   </div>
                 ))}
               </dl>

@@ -108,7 +108,7 @@
     align-self: stretch;
     width: 1px;
     margin: 0;
-    background-color: var(--input);
+    background-color: light-dark(var(--border), fill(15%));
     border: 0;
     border-radius: 0;
 

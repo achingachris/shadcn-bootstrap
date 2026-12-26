@@ -89,7 +89,12 @@ export default function Page() {
                             : item.status === "In progress"
                               ? "var(--foreground)"
                               : "var(--muted)",
-                        color: item.status === "Planned" ? "var(--foreground)" : "var(--background)",
+                        color:
+                          item.status === "Done"
+                            ? "oklch(0.145 0 0)"
+                            : item.status === "In progress"
+                              ? "var(--background)"
+                              : "var(--foreground)",
                       }}
                     >
                       <span className="text-truncate fw-medium" style={{ fontSize: "0.75rem" }}>

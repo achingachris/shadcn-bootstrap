@@ -1,8 +1,7 @@
 # Branch flow: feature branches -> dev -> main.
-# Pull requests into main may only come from dev or from release-please's release
-# branch. The `source-branch` check flags other PRs but is not a required check: the main
-# ruleset requires no status checks (release-please's PRs don't trigger CI), so merging
-# from dev or release-please is the maintainer's convention, not a ruleset rule.
+# Pull requests into main may only come from this repository's dev branch or from
+# release-please's release branch. `source-branch` fails on any other one. Keep the job's name:
+# the main ruleset can require it, together with CI's `build` (see AGENTS.md, "Git and releases").
 name: PR target
 
 on:
@@ -18,7 +17,11 @@ jobs:
       - name: Only dev or release-please may target main
         env:
           HEAD: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
         run: |
+          if [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]; then
+            echo "::error::Pull requests from a fork go to dev. Retarget this PR to dev."; exit 1
+          fi
           case "$HEAD" in
             dev|release-please--*) echo "OK: $HEAD -> main" ;;
             *) echo "::error::Pull requests into main must come from dev (got '$HEAD'). Retarget this PR to dev."; exit 1 ;;

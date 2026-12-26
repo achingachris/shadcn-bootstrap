@@ -33,6 +33,9 @@ const defaultMap: Record<string, string> = {
   "Joined At": "joined",
 };
 
+// Ids can't hold spaces: aria-labelledby reads a space as the start of the next id.
+const slug = (text: string) => text.toLowerCase().replace(/\W+/g, "-");
+
 export default function Page() {
   const [exporting, setExporting] = useState<string | null>(null);
   const [mapping, setMapping] = useState(defaultMap);
@@ -109,14 +112,14 @@ export default function Page() {
                   <TableCell className="font-monospace small">{column}</TableCell>
                   <TableCell>
                     <Field>
-                      <FieldLabel className="visually-hidden" id={`map-${column}`}>
+                      <FieldLabel className="visually-hidden" id={`map-${slug(column)}`}>
                         Map {column}
                       </FieldLabel>
                       <Select
                         value={mapping[column]}
                         onValueChange={(value) => setMapping((prev) => ({ ...prev, [column]: value }))}
                       >
-                        <SelectTrigger aria-labelledby={`map-${column}`} data-bs-strategy="fixed">
+                        <SelectTrigger aria-labelledby={`map-${slug(column)}`} data-bs-strategy="fixed">
                           <SelectValue placeholder="Choose field" />
                         </SelectTrigger>
                         <SelectContent>

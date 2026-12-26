@@ -36,6 +36,10 @@
     {
       "path": "react/dialog.tsx",
       "type": "react"
+    },
+    {
+      "path": "django/dialog.html",
+      "type": "django"
     }
   ],
   "registryDependencies": [

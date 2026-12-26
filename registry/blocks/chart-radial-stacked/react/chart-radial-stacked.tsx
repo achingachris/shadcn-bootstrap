@@ -16,7 +16,7 @@ export function ChartRadialStacked() {
             <div className="chart-radial" style={{ "--chart-max": "1830", "--chart-end-angle": "180", "--sb-chart-sector-gap": "2px" } as React.CSSProperties}>
               <div className="chart-points" role="list">
                 <div className="chart-point" role="listitem" style={{ "--chart-to": "570", "--chart-inner": "0.64", "--chart-outer": "0.88", "--chart-corner": "0.04", "--chart-color": "var(--chart-2)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Mobile: 570"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Mobile: 570"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -33,7 +33,7 @@ export function ChartRadialStacked() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" style={{ "--chart-from": "570", "--chart-to": "1830", "--chart-inner": "0.64", "--chart-outer": "0.88", "--chart-corner": "0.04", "--chart-color": "var(--chart-1)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Desktop: 1,260"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Desktop: 1,260"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">

@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/DocsLayout.astro
 title: Introduction
-description: The shadcn/ui look and "own your code" workflow for projects on Bootstrap 5.3.
+description: The shadcn/ui look and "own your code" workflow for React, Next.js, plain HTML and Django projects on Bootstrap 5.3.
 eyebrow: Bootstrap 5.3
 ---
 import Example from "../../../components/Example.astro";
@@ -15,7 +15,7 @@ import { componentHrefV5 } from "../../../lib/versions";
 
 shadcn-bootstrap gives Bootstrap 5.3 projects the [shadcn/ui](https://ui.shadcn.com) look. Bootstrap stays stock, loaded from its CDN or npm. shadcn-bootstrap adds CSS on top, and its [CLI](/docs/v5/cli/) copies that CSS into your project so you can edit it.
 
-In **React and Next.js** you also get shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that the CLI copies into your project. They render Bootstrap 5's own classes and use its JavaScript, so plain HTML projects get the same look from Bootstrap markup, and the markup you already have picks it up.
+In **React and Next.js** you also get shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that the CLI copies into your project. They render Bootstrap 5's own classes and use its JavaScript, so plain HTML and Django projects get the same look from Bootstrap markup, and the markup you already have picks it up.
 
 ## Try it
 
@@ -25,8 +25,9 @@ This is Bootstrap {bootstrap5.version} markup in a page of its own, with the Boo
 
 ## Get started
 
-- Set up your framework: [React](/docs/v5/frameworks/react/), [Next.js](/docs/v5/frameworks/next/) or [plain HTML](/docs/v5/frameworks/html/)
-- [Installation](/docs/v5/installation/): CDN, npm or the CLI, browser support and load order
+- Set up your framework: [React](/docs/v5/frameworks/react/), [Next.js](/docs/v5/frameworks/next/), [plain HTML](/docs/v5/frameworks/html/) or [Django](/docs/v5/frameworks/django/)
+- [Installation](/docs/v5/installation/): the CLI, a CDN or npm, browser support and load order
+- [Support](/docs/v5/support/): frameworks, older browsers, and how settled each component is
 - [Theming](/docs/v5/theming/) and [Dark mode](/docs/v5/dark-mode/): tokens, base colors, your own colors, and following the system
 - [Theme generator](/docs/v5/themes/): build a `tokens.css` block visually
 - [Migrate from shadcn/ui](/docs/v5/migration/): move a Radix UI and Tailwind CSS project

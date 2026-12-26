@@ -77,6 +77,7 @@ export default function Page() {
                         >
                           <span
                             className={`chart-sector${selected === s.key ? " active" : ""}`}
+                            role="button"
                             tabIndex={0}
                             aria-label={`${s.name}: ${s.value}`}
                             aria-pressed={selected === s.key}
@@ -115,12 +116,11 @@ export default function Page() {
                       <button
                         key={s.key}
                         type="button"
-                        className="chart-legend-item border-0 bg-transparent p-0"
+                        className={`chart-legend-item border-0 bg-transparent p-0${selected === s.key ? "" : " fg-3"}`}
                         aria-pressed={selected === s.key}
                         onClick={() => setSelected(s.key)}
-                        style={{ opacity: selected === s.key ? 1 : 0.55 }}
                       >
-                        <span className="chart-legend-swatch" style={{ backgroundColor: s.color }} />
+                        <span className="chart-legend-swatch" style={{ backgroundColor: s.color, opacity: selected === s.key ? 1 : 0.55 }} />
                         {s.name}
                       </button>
                     ))}

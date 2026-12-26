@@ -9,6 +9,7 @@ export default function Page() {
     <SidebarProvider>
       <SidebarLeft />
       <SidebarInset>
+        <h1 className="visually-hidden">Project Management &amp; Task Tracking</h1>
         <header className="position-sticky top-0 d-flex flex-shrink-0 align-items-center gap-3 bg-body" style={{ height: "3.5rem" }}>
           <div className="d-flex flex-grow-1 align-items-center gap-3 px-4">
             <SidebarTrigger />

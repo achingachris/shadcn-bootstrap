@@ -59,8 +59,8 @@ export default function Page() {
       {method === "card" ? (
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="pay-card">Card number</FieldLabel>
-            <Input id="pay-card" inputMode="numeric" autoComplete="cc-number" required />
+            <FieldLabel htmlFor="pay-card-number">Card number</FieldLabel>
+            <Input id="pay-card-number" inputMode="numeric" autoComplete="cc-number" required />
           </Field>
           <div className="d-flex gap-3">
             <Field className="flex-grow-1">

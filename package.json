@@ -1,7 +1,7 @@
 {
   "name": "shadcn-bootstrap",
   "version": "0.0.9",
-  "description": "shadcn/ui-style components for React, Next.js and plain HTML, on Bootstrap 6 and Bootstrap 5.3. Copy them into your project with the CLI and own the code.",
+  "description": "shadcn/ui-style components for React, Next.js, plain HTML and Django, on Bootstrap 6 and Bootstrap 5.3. Copy them into your project with the CLI and own the code.",
   "keywords": [
     "bootstrap",
     "bootstrap6",
@@ -13,6 +13,7 @@
     "react",
     "nextjs",
     "html",
+    "django",
     "bootstrap5",
     "cli"
   ],
@@ -56,7 +57,7 @@
     "./dist/*": "./dist/*"
   },
   "peerDependencies": {
-    "bootstrap": "^5.3.0 || ^6.0.0-alpha.2"
+    "bootstrap": "^5.3.0 || 6.0.0-alpha.2"
   },
   "peerDependenciesMeta": {
     "bootstrap": {
@@ -82,6 +83,9 @@
     "test": "npm run build:css && npm run build:registry && npm run build:cli && vitest run",
     "test:browser": "npm run build:css && npm run build:registry && vitest run --config packages/ui-tests/vitest.config.js",
     "test:visual": "npm run build:css && npm run build:registry && node packages/ui-tests/visual/run.mjs",
+    "size": "node scripts/check-size.mjs",
+    "test:install": "npm run build:css && npm run build:registry && npm run build:cli && node scripts/test-install.mjs",
+    "example:sync": "node scripts/sync-example.mjs",
     "typecheck": "node scripts/typecheck-registry.mjs",
     "typecheck:changed": "node scripts/typecheck-registry.mjs --changed",
     "docs:dev": "npm run dev -w docs",
@@ -105,7 +109,13 @@
     "sharp": "0.35.5",
     "stylelint": "18.1.0",
     "stylelint-config-standard-scss": "18.0.0",
+    "vite": "8.3.8",
     "vitest": "5.1.2",
     "webdriverio": "10.2.0"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
   }
 }

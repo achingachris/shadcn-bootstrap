@@ -102,7 +102,7 @@ export function SettingsDialog() {
               </SidebarGroup>
             </SidebarContent>
           </Sidebar>
-          <main className="d-flex flex-grow-1 flex-column overflow-hidden" style={{ height: "30rem" }}>
+          <div className="d-flex flex-grow-1 flex-column overflow-hidden" style={{ height: "30rem" }}>
             <header className="d-flex flex-shrink-0 align-items-center gap-3" style={{ height: "4rem" }}>
               <div className="d-flex align-items-center gap-3 px-5">
                 <Breadcrumb>
@@ -123,7 +123,7 @@ export function SettingsDialog() {
                 <div key={i} className="bg-1 rounded-7" style={{ aspectRatio: "16 / 9", maxWidth: "48rem" }} />
               ))}
             </div>
-          </main>
+          </div>
         </SidebarProvider>
       </DialogContent>
     </Dialog>

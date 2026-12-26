@@ -12,16 +12,9 @@
   }
 
   .cell {
+    width: 100%;
     aspect-ratio: 1;
     border-radius: 0.15rem;
-    border: 0;
-    padding: 0;
-    min-width: 0;
-  }
-
-  .cell:focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 1px;
   }
 
   .hours {

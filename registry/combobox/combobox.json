@@ -62,5 +62,10 @@
     "--border",
     "--ring",
     "--radius"
+  ],
+  "notes": [
+    "Arrow Down, Arrow Up, Enter and Space open the list; opened with Enter or Space, focus is in the search field. Arrow Down moves from the field to the first match. The arrow keys, Home and End then move through the matches, past disabled ones; Escape closes it.",
+    "Name both controls: the trigger with a <a href=\"/docs/components/label/\">Label</a> or an <code>aria-label</code>, and the list with an <code>aria-label</code>. The search field takes its placeholder as its name in React; in plain HTML give it an <code>aria-label</code>.",
+    "Bootstrap 6 alpha.2 loses the arrow keys when options sit in a <code>.combobox-list</code>, and puts the <code>listbox</code> role on the whole popup, search field included. The React component corrects both. In plain HTML add the script below; it is safe to keep once Bootstrap fixes them."
   ]
 }

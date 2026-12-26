@@ -16,7 +16,7 @@ export function ChartPieSeparatorNone() {
             <div className="chart-pie" style={{ "--chart-max": "925", "--sb-chart-sector-gap": "0px" } as React.CSSProperties}>
               <div className="chart-points" role="list">
                 <div className="chart-point" role="listitem" style={{ "--chart-to": "275", "--chart-color": "var(--chart-1)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Chrome: 275"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Chrome: 275"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -28,7 +28,7 @@ export function ChartPieSeparatorNone() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" style={{ "--chart-from": "275", "--chart-to": "475", "--chart-color": "var(--chart-2)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Safari: 200"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Safari: 200"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -40,7 +40,7 @@ export function ChartPieSeparatorNone() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" style={{ "--chart-from": "475", "--chart-to": "662", "--chart-color": "var(--chart-3)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Firefox: 187"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Firefox: 187"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -52,7 +52,7 @@ export function ChartPieSeparatorNone() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" style={{ "--chart-from": "662", "--chart-to": "835", "--chart-color": "var(--chart-4)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Edge: 173"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Edge: 173"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
@@ -64,7 +64,7 @@ export function ChartPieSeparatorNone() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" style={{ "--chart-from": "835", "--chart-to": "925", "--chart-color": "var(--chart-5)" } as React.CSSProperties}>
-                  <span className="chart-sector" tabIndex={0} aria-label="Other: 90"></span>
+                  <span className="chart-sector" tabIndex={0} role="img" aria-label="Other: 90"></span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">

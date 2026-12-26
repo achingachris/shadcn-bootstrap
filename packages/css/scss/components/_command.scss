@@ -117,7 +117,6 @@ $shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
   }
 
   .command-group {
-    display: block; // Angular's <sb-command-group> host is a custom element, inline by default
     overflow: hidden;
     padding: 0.25rem;
     color: var(--foreground);
@@ -172,8 +171,10 @@ $shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
       }
     }
 
-    &:focus-visible {
-      @include focus-ring;
+    // While you type, focus stays in the input and data-selected marks the item.
+    &:focus-visible,
+    .command:has(.command-input:focus-visible) &:is([data-selected="true"], [aria-selected="true"]) {
+      @include menu-focus-ring;
     }
 
     &:disabled,

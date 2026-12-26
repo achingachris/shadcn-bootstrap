@@ -21,6 +21,8 @@ export function onEveryTarget(component, define, { majors = [6, 5] } = {}) {
         const query = new URLSearchParams(target.source === "react" ? { c: component, e: example } : { example });
         await page.open(target.source === "react" ? `/react/${target.major}/?${query}` : `/head/${target.major}/${component}/${component}?${query}`);
         if (target.source === "react") await page.run(waitForReact);
+        const errors = await page.run(() => window.pageErrors);
+        if (errors.length) throw new Error(`Script errors while the page loads:\n  ${errors.join("\n  ")}`);
         await page.run(addHelpers);
       };
       define({ test, open, ...target });

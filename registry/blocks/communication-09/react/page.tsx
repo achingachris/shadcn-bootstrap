@@ -31,6 +31,7 @@ export default function Page() {
 
   return (
     <main className="p-4 md:p-7 mx-auto" style={{ maxWidth: "32rem" }}>
+      <h1 className="visually-hidden">Status update</h1>
       <Card>
         <CardHeader>
           <div className="d-flex align-items-center gap-3 mb-2">

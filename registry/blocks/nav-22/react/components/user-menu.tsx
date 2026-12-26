@@ -52,6 +52,7 @@ export function UserMenu() {
         </DropdownMenu>
       </header>
       <main className="p-7">
+        <h1 className="visually-hidden">Dashboard</h1>
         <p className="fg-3 mb-0" style={{ maxWidth: "36rem" }}>
           The menu hangs from the avatar. Log out is marked as a destructive action.
         </p>

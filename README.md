@@ -12,7 +12,7 @@
 
 **Docs:** [shadcn-bootstrap.pages.dev](https://shadcn-bootstrap.pages.dev)
 
-The [shadcn/ui](https://ui.shadcn.com) look and "own your code" workflow for **React, Next.js and plain HTML**, on **Bootstrap 6** and **Bootstrap 5.3**.
+The [shadcn/ui](https://ui.shadcn.com) look and "own your code" workflow for **React, Next.js, plain HTML and Django**, on **Bootstrap 6** and **Bootstrap 5.3**.
 
 Like shadcn/ui, you get components with the same structure and props, copied into your project:
 
@@ -29,7 +29,7 @@ Like shadcn/ui, you get components with the same structure and props, copied int
 </Card>
 ```
 
-The components are `.tsx` files that render Bootstrap classes, Bootstrap's JavaScript supplies behavior through `data-bs-*` attributes, and shadcn-bootstrap's CSS supplies the look. Plain HTML projects skip the components and write the Bootstrap markup directly.
+The components are `.tsx` files that render Bootstrap classes, Bootstrap's JavaScript supplies behavior through `data-bs-*` attributes, and shadcn-bootstrap's CSS supplies the look. Plain HTML and Django projects skip the React components and write the Bootstrap markup directly; Django also gets templates for the common ones.
 
 The CSS comes in three layers on top of stock Bootstrap:
 
@@ -41,30 +41,35 @@ Tokens and components sit in Bootstrap 6's `custom` cascade layer, so Bootstrap 
 
 **Status:** early release, `0.0.9` on npm and jsDelivr. <!-- x-release-please-version -->
 
-Targets Bootstrap `6.0.0-alpha.2` (pin exact versions; Alpha 2 includes XSS fixes over Alpha 1). Tokens, bridge and all 66 shadcn/ui components are released, each as CSS plus a React component. See the [docs changelog](https://shadcn-bootstrap.pages.dev/docs/changelog/) for Alpha 2 notes.
+Targets Bootstrap `6.0.0-alpha.2` (exactly that version, since each alpha renames things) and Bootstrap 5.3. Tokens, bridge and all 66 shadcn/ui components are released, each as CSS plus a React component. [Support](https://shadcn-bootstrap.pages.dev/docs/support/) lists the frameworks and browsers, how settled each component is, and what a new version can change. The [changelog](https://shadcn-bootstrap.pages.dev/docs/changelog/) has the upgrade steps.
 
 ## Install with the CLI
 
-From 0.0.8 the package is also a CLI. Run it in your project's folder:
+This is the recommended way: your project gets only the components you use, and you can edit them. Run it in your project's folder:
 
 ```bash
 npx shadcn-bootstrap init
 npx shadcn-bootstrap add button card
 ```
 
-`init` detects the framework (React with Vite, Next.js, or plain HTML), asks for a base color, writes `components.json` (or `shadcn-bootstrap.json`, when `components.json` is shadcn/ui's), copies `tokens.css`, `bridge.css`, an empty `components/index.css` and (React and Next.js) `lib/utils.ts`, installs Bootstrap (plain HTML links it from the CDN instead), and adds the imports to your entry file:
+`init` detects the framework (React with Vite, Next.js, Django, or plain HTML), asks for a base color, writes `components.json` (or `shadcn-bootstrap.json`, when `components.json` is shadcn/ui's), copies `tokens.css`, `bridge.css`, an empty `components/index.css` and (React and Next.js) `lib/utils.ts`, installs Bootstrap (plain HTML links it from the CDN instead), and adds the imports to your entry file:
 
 | Framework | What `init` wires up |
 | --- | --- |
 | React (Vite) | CSS imports and `import "bootstrap";` in `src/main.tsx` |
 | Next.js (App Router) | CSS imports in `app/layout.tsx`, plus `components/bootstrap-client.tsx` rendered before `</body>` |
 | Plain HTML | Bootstrap's CDN files and the three stylesheets in `index.html` |
+| Django | Nothing in your templates: it copies the stylesheets to `static/css/` and prints the tags for your base template |
 
 Running it again changes nothing. `add` copies each component (and the ones it depends on) for your project, with its CSS imported from `components/index.css`, and won't overwrite a file you've edited unless you pass `--overwrite`. `diff` compares your copies with the registry, `list` shows what's available. Blocks install the same way: `npx shadcn-bootstrap add login-01`. Pass `-y` to accept the defaults and `--no-install` to print install commands instead of running them. The [CLI docs](https://shadcn-bootstrap.pages.dev/docs/cli/) cover every option.
+
+In a Django project (5.2 or later), run it next to `manage.py`. `add button card dialog table django-forms` copies templates to `templates/ui/` and a form mixin that renders Django's forms, errors included, in shadcn's style. The [Django guide](https://shadcn-bootstrap.pages.dev/docs/frameworks/django/) has the steps, and [examples/django-dashboard](https://github.com/achingachris/shadcn-bootstrap/tree/main/examples/django-dashboard) is a complete app.
 
 Vue, Nuxt and Angular projects need `npx shadcn-bootstrap@0.0.9`, the last version with those components.
 
 ## Or import the bundle
+
+The bundle has the CSS of every component, up to 35 KB gzipped (42 KB for Bootstrap 5.3) on top of Bootstrap, whether you use it or not. The CLI above ships only what you add.
 
 ```bash
 npm install bootstrap@6.0.0-alpha.2 shadcn-bootstrap
@@ -138,9 +143,13 @@ npm run docs:dev
 | --- | --- |
 | `npm run build` | Builds `dist/css` and validates and builds `dist/registry` |
 | `npm run lint` | Stylelint over the Sass sources |
+| `npm test` | Builds the package, then runs the CLI and registry tests |
+| `npm run size` | Checks the gzipped size of the CSS against its budget |
 | `npm run typecheck` | Type-checks the React component sources |
 | `npm run docs:dev` | Docs site at http://localhost:4321 |
 | `npm run docs:build` | Static docs build in `docs/dist` |
+
+Contributions are welcome: [CONTRIBUTING.md](CONTRIBUTING.md) has the branches, commit titles and checks. Please report security problems privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## License
 

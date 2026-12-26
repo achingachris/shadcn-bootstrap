@@ -65,7 +65,6 @@
     "--muted-foreground",
     "--primary",
     "--destructive",
-    "--input",
     "--ring",
     "--background",
     "--radius"

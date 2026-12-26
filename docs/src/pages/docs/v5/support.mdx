@@ -1,0 +1,88 @@
+---
+layout: ../../../layouts/DocsLayout.astro
+title: Support
+description: The frameworks and browsers shadcn-bootstrap supports on Bootstrap 5.3, how settled each component is, and what a new version can change.
+---
+import SupportTable from "../../../components/SupportTable.astro";
+import { bootstrap5 } from "../../../lib/build-info";
+import { stabilityCount, supportRows } from "../../../lib/support";
+
+## Frameworks
+
+| Framework | What you get |
+| --- | --- |
+| [React](/docs/v5/frameworks/react/) 19, with Vite | Components and the CLI |
+| [Next.js](/docs/v5/frameworks/next/) 15 and later (React 19), App Router | Components and the CLI |
+| [Plain HTML](/docs/v5/frameworks/html/) | Bootstrap markup with the same CSS, and the CLI |
+| [Django](/docs/v5/frameworks/django/) 5.2 and later | Bootstrap markup with the same CSS, templates for the common components, a form mixin, and the CLI |
+
+The CLI needs Node 18 or later. Other server frameworks can use the plain HTML files too, but the CLI doesn't detect them and nothing is tested there. Vue, Nuxt and Angular are [no longer supported](/docs/v5/cli/).
+
+## Bootstrap
+
+Bootstrap 5.3.0 and later 5.3 releases work, and every release is tested with <code>{bootstrap5.version}</code>. 5.2 and earlier don't have the color modes the CSS builds on.
+
+Bootstrap 5.3 stays supported as long as the Bootstrap team maintains it.
+
+## Browsers
+
+<SupportTable of="browsers" />
+
+The automated tests run in a current Firefox, so reports from the other browsers are especially welcome.
+
+### Older browsers
+
+The minimums are the same as on Bootstrap 6, and higher than Bootstrap 5.3's own. The CSS itself reaches further back. We compared every component example in Firefox 128 and 140 with the current Firefox, in light and dark mode: layout and colors match, with these differences:
+
+- **Popover** opens in the middle of the screen instead of next to its trigger, because CSS anchor positioning is missing.
+- **Textarea** keeps its height instead of growing with its text.
+- **Smooth charts** draw straight lines between their points.
+
+Firefox 120 is too old: without `:has()`, cards, alerts, steppers, toggles and input groups lose part of their layout or their state. Chrome, Edge and Safari have the same features from Chrome and Edge 123 and Safari 17.5, but we haven't tested versions below the minimums there.
+
+So older browsers may work for you, with your own testing. Bugs that only show below the minimums aren't fixed. [Installation](/docs/v5/installation/#browser-support) lists the features the CSS relies on.
+
+## Components
+
+{supportRows.filter((r) => r.v5).length} of the {supportRows.length} components work on Bootstrap 5.3, in React, Next.js and plain HTML. The others need JavaScript only Bootstrap 6 has, and so do UI Blocks.
+
+Each one has a stability level:
+
+- **Stable**: it has behavior tests, automated accessibility checks and screenshots, and a person has tested it with a screen reader. A breaking change gets a deprecation first.
+- **Beta**: ready to use, and built on a Bootstrap component or on markup that's settled. Something in the list above is still missing.
+- **Experimental**: Bootstrap has no base for it, so the markup, props and class names are our own and can change in any minor release.
+
+Of the ones on Bootstrap 5.3, {stabilityCount("stable", true)} are stable, {stabilityCount("beta", true)} beta and {stabilityCount("experimental", true)} experimental.{stabilityCount("stable", true) === 0 ? " None is stable yet, because the screen reader pass hasn't been recorded for any of them." : ""}
+
+<SupportTable of="components" />
+
+## Versions
+
+shadcn-bootstrap follows [semantic versioning](https://semver.org/). Versions are `major.minor.patch`, and each part is a whole number, so a tenth patch comes after the ninth.
+
+| Change | Before 1.0 | From 1.0 |
+| --- | --- | --- |
+| Bug, accessibility or style fix | Patch | Patch |
+| New component, block or CLI option | Minor | Minor |
+| Breaking change | Minor | Major |
+
+**Breaking** means that something you use is renamed or removed (a class, token, prop, `data-slot`, CLI option or registry path), or that a new version of Bootstrap is required. A fix can change how a component looks without being breaking.
+
+Before 1.0, any minor release can break something, so pin the exact version, or a range that only takes patches (`~`). The release notes list what to change.
+
+Components you've copied with the CLI are yours: a new version never changes them until you run `add` with `--overwrite`. Pre-releases go out under npm's `next` tag, never `latest`.
+
+## Deprecations
+
+A name that's going away is deprecated first, whenever both can work side by side:
+
+1. The release notes name it and its replacement, and the old one keeps working.
+2. It's removed in a later minor release before 1.0, and in the next major release from 1.0.
+
+When Bootstrap itself renames or drops something, the old name can go in the same release. The release notes say so.
+
+## What 1.0 needs
+
+- A stable Bootstrap 6.
+- Every component marked stable meets the definition [above](#components).
+- The policies on this page, followed for the releases before it.

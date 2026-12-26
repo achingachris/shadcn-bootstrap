@@ -32,7 +32,7 @@ npx shadcn-bootstrap init -y
 npx shadcn-bootstrap add alert-dialog
 ```
 
-`add` resolves `registryDependencies`, copies the sources for the framework in `components.json` plus each CSS file, imports the CSS from `<styles>/components/index.css`, and records a hash per file. It refuses to overwrite a file you edited unless you pass `--overwrite`; `npx shadcn-bootstrap diff <name>` shows your changes against the registry. Then go to Step 5.
+`add` resolves `registryDependencies`, copies the sources for the framework in `components.json` plus each CSS file, imports the CSS from `<styles>/components/index.css`, and records a hash per file. It refuses to overwrite a file you edited unless you pass `--overwrite`; `npx shadcn-bootstrap diff <name>` shows your changes against the registry. In a Django project it copies `templates/ui/<name>.html` for Button, Card, Dialog and Table, and `add django-forms` brings `BootstrapFormMixin` (`shadcn-bootstrap-install`, "Django"). Then go to Step 5.
 
 Copying by hand instead (no CLI, or an older package), everything is in the npm package:
 
@@ -73,6 +73,7 @@ Copy every `react` file from the manifest's `files`, for the component and each 
 | Framework | Source in `dist/registry/<name>/` | Destination |
 | --- | --- | --- |
 | React, Next.js | `react/*.tsx` | `components/ui/` (`src/components/ui/` in Vite) |
+| Django | `django/*.html` (Button, Card, Dialog, Table) | `templates/ui/` |
 | All | `<name>.css` | your styles folder, only if you don't load the bundle |
 
 They also need `dist/registry/lib/utils.ts` at `lib/utils.ts` behind the `@/` alias (`src/lib/utils.ts` in Vite).
@@ -90,6 +91,7 @@ The files are yours now: edit them freely. Upstream changes won't reach them unl
 
 - **CSS**: `import "shadcn-bootstrap"` already contains every component's CSS in your version. If you copied the CSS files instead, import each `<name>.css` after `tokens.css` and `bridge.css`, dependencies' CSS included.
 - **JavaScript**: Dialog, Alert Dialog, Drawer, Sheet, Dropdown Menu, Context Menu, Menubar, Navigation Menu, Select, Combobox, Tabs, Tooltip, Toast, Toggle, Slider, Sidebar, Collapsible, Carousel, Input OTP, Calendar, Date Picker, Navbar (its drawer), Nav Overflow, Scrollspy, Password Strength, Command (its dialog), Breadcrumb (its dropdown), Code Block (its wrap toggle) and Trace (its collapsible rows) rely on Bootstrap's plugins (29 components in all). Close Button only renders `data-bs-dismiss`, which needs the plugin of whatever it closes (Dialog, Drawer, Toast or Alert). The manifest's `bootstrap.js: true` is the authoritative list; `data-bs-` in `<name>.example.html` is not, because some components start the plugin themselves. Bootstrap's JS is ESM and reads `document`, so load it client-side only: `import "bootstrap"` in a Vite entry, `useEffect(() => { import("bootstrap") }, [])` in a Next.js client component.
+- **Plain HTML scripts**: Select with groups, Combobox, Context Menu and Hover Card need the short script shown under Notes on their docs page (keyboard support the React components have built in).
 
 ---
 

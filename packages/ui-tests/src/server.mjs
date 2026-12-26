@@ -10,6 +10,7 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { dirname, extname, join, normalize } from "node:path";
+import { ERRORS } from "./page-errors.mjs";
 import { PACKAGE, readBlock, readExample, ROOT, splitExamples } from "./pages.mjs";
 import { buildReactApp, htmlHelpers } from "./react-app.mjs";
 
@@ -28,9 +29,6 @@ const FREEZE = `<script>(() => {
   window.Date = class extends RealDate { constructor(...args) { args.length ? super(...args) : super(now); } static now() { return now; } };
   let seed = 1;
   Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  window.pageErrors = [];
-  addEventListener("error", (event) => event.message && pageErrors.push(event.message));
-  addEventListener("unhandledrejection", (event) => pageErrors.push(String(event.reason)));
   crypto.randomUUID = () => "00000000-0000-4000-8000-" + String(Math.floor(Math.random() * 1e12)).padStart(12, "0");
 })()</script>`;
 // Scrollbars fade in and out, and scroll anchoring moves the page, on a schedule of their own.
@@ -59,12 +57,13 @@ export async function startServer(roots = { head: ROOT }) {
   };
 
   const componentPage = (root, origin, major, name, file, query) => {
-    let html = readExample(root, major, name, file);
-    if (query.has("example")) {
-      const section = splitExamples(html).find((s) => s.title === query.get("example"));
-      if (!section) throw new Error(`${name} for Bootstrap ${major} has no "${query.get("example")}" example`);
-      html = section.html;
-    }
+    const source = readExample(root, major, name, file);
+    const only = query.get("example");
+    const sections = splitExamples(source).filter(({ title }) => !only || title === only);
+    if (only && !sections.length) throw new Error(`${name} for Bootstrap ${major} has no "${only}" example`);
+    // Room between the examples, as on a real page: an open menu's edge would otherwise count as
+    // crowding the controls of the next one.
+    const html = sections.length ? sections.map((s) => s.html).join('\n<div style="height: 2rem"></div>\n') : source;
     const css = major === 5 && query.get("dir") === "rtl" ? "bootstrap.rtl.min.css" : "bootstrap.min.css";
     // Bootstrap 5 leaves starting tooltips and popovers to the page.
     const script =
@@ -89,7 +88,7 @@ export async function startServer(roots = { head: ROOT }) {
     for (const [name, value] of attrs) {
       html = html.replace(/<html\b([^>]*)>/, (_, rest) => `<html${rest.replace(new RegExp(` ${name}="[^"]*"`), "")} ${name}="${escapeHtml(value)}">`);
     }
-    const head = FONT_FACES + (query.has("freeze") ? FREEZE + STILL : "");
+    const head = ERRORS + FONT_FACES + (query.has("freeze") ? FREEZE + STILL : "");
     return html.replace(/<head>/, () => `<head>${head}`).replace("</head>", () => `${query.has("axe") ? SCAN : ""}</head>`);
   };
 

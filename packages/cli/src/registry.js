@@ -78,7 +78,8 @@ export async function openRegistry(url = registryUrl(), major = 6) {
     version: index.version,
     read,
     json: async (path) => JSON.parse(await read(path)),
-    component: (name) => index.components.find((c) => c.name === name),
+    /** A component, or what Django projects alone get (django-forms, with a `framework`). */
+    component: (name) => [...index.components, ...(index.django ?? [])].find((c) => c.name === name),
     block: (name) => (index.blocks ?? []).find((b) => b.name === name),
     /** For a component only Bootstrap 6 has: what to use instead. */
     unsupported: (name) => index.unsupported?.[name],

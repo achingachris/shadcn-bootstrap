@@ -10,8 +10,8 @@
     --bs-switch-width: 2rem;
     --bs-switch-padding: 0px;
     --bs-switch-border-width: 1px;
-    --bs-switch-border-color: transparent;
-    --bs-switch-bg: light-dark(var(--input), color-mix(in oklch, var(--input) 80%, transparent));
+    --bs-switch-border-color: var(--input); // the fill alone is about 1.3:1
+    --bs-switch-bg: light-dark(var(--border), #{fill(12%)});
     --bs-switch-indicator-bg: light-dark(var(--background), var(--foreground));
     --bs-switch-checked-bg: var(--primary);
     --bs-switch-checked-border-color: transparent;
@@ -20,9 +20,10 @@
     --bs-switch-transition-duration: 0.15s;
     --bs-switch-transition-timing: ease;
 
-    // Gives the wrapper a box when it's an inline element, such as Angular's <sb-switch> host.
     display: inline-flex;
     box-shadow: $shadow-xs;
+
+    @include print-exact;
 
     &::before {
       background-color: var(--bs-theme-contrast, var(--bs-switch-indicator-bg));

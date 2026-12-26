@@ -366,11 +366,11 @@ function polar(o) {
       s.corner && `--chart-corner: ${s.corner}`,
       `--chart-color: ${s.color}`,
     );
-    const label = s.label ? `\n  <span class="chart-label${s.labelInside ? " chart-label-inside" : ""}"${s.labelClass ? "" : ""}>${s.label}</span>` : "";
+    const label = s.label ? `\n  <span class="chart-label${s.labelInside ? " chart-label-inside" : ""}">${s.label}</span>` : "";
     const track = o.track ? `\n  <span class="chart-track"></span>` : "";
     const tip = s.tip ?? (o.tooltip === false || o.bare ? "" : tooltip({ label: s.tooltipLabel, rows: s.rows ?? [{ name: s.name, value: s.value, color: s.color }], indicator: o.indicator ?? "dot", hideLabel: o.hideLabel ?? true }));
     return `<div class="chart-point" role="listitem"${attrs({ "data-chart-active": s.activeOption, style: vars })}>${track}
-  <span class="${["chart-sector", s.active && "active"].filter(Boolean).join(" ")}"${o.bare ? "" : ' tabindex="0"'} aria-label="${s.aria ?? `${s.name}: ${fmt(s.value)}`}"></span>${label}${tip ? "\n" + pad(tip, 2) : ""}
+  <span class="${["chart-sector", s.active && "active"].filter(Boolean).join(" ")}"${o.bare ? "" : ' tabindex="0"'} role="img" aria-label="${s.aria ?? `${s.name}: ${fmt(s.value)}`}"></span>${label}${tip ? "\n" + pad(tip, 2) : ""}
 </div>`;
   };
   const ring = (o.rings ?? []).map((r) => `<div class="chart-ring" style="--chart-inner: ${r[0]}; --chart-outer: ${r[1]}"></div>`).join("\n");
@@ -767,12 +767,13 @@ const previewWidth = (type, slug) => (slug === "interactive" && type !== "pie" ?
 const pascal = (name) => name.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
 
-// Blocks ship in the release they were added in (catalog `release`); a new one in the next patch.
+// Blocks ship in the release they were added in (catalog `release`); a new one in the next minor,
+// since a block is a feature. The first minor after 0.0.x is 0.2.0: npm already has a 0.1.0.
 const catalogFile = join(root, "registry/catalog.json");
 let catalogText = await readFile(catalogFile, "utf8");
 const catalogBlocks = JSON.parse(catalogText).blocks ?? [];
-const [major, minor, patch] = pkg.version.split(".").map(Number);
-const nextRelease = `${major}.${minor}.${patch + 1}`;
+const [major, minor] = pkg.version.split(".").map(Number);
+const nextRelease = major ? `${major}.${minor + 1}.0` : `0.${Math.max(minor + 1, 2)}.0`;
 const releaseOf = (name) => catalogBlocks.find((b) => b.name === name)?.release ?? nextRelease;
 
 /** The plain HTML page: Bootstrap and shadcn-bootstrap from the CDN, the card centered. */

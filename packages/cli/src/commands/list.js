@@ -19,6 +19,7 @@ export async function list(cwd, flags) {
 
   info(bold(`Components${registry.major === 5 ? " for Bootstrap 5" : ""} (shadcn-bootstrap ${registry.version})`));
   for (const c of registry.index.components) row(c, true);
+  if (config?.framework === "django") for (const c of registry.index.django ?? []) row(c, true);
   if (registry.major === 5) {
     info();
     info(bold("Bootstrap 6 only"));

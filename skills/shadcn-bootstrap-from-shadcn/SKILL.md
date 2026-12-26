@@ -8,7 +8,7 @@ guide: /docs/migration/
 
 shadcn-bootstrap targets Bootstrap 6. Components keep shadcn's names, parts and most props, so imports and JSX usually survive. What changes: Radix behavior becomes Bootstrap's JavaScript (`data-bs-*`), and Tailwind classes become Bootstrap 6 utilities. Bootstrap 6 (`6.0.0-alpha.2`) renamed many Bootstrap 5 classes, so check every class name against Bootstrap's installed CSS and shadcn-bootstrap's own.
 
-Set up the project first with the framework skill (`shadcn-bootstrap-react` or `-next`), then copy components with `shadcn-bootstrap-components`.
+Set up the project first with the framework skill (`shadcn-bootstrap-react` or `-next`), then copy components with `shadcn-bootstrap-components`. Move the theme with `npx shadcn-bootstrap theme app/globals.css` (from 0.2.0): it merges `:root` and `.dark` into `light-dark()` tokens in `tokens.css`, and names the values it can't convert.
 
 ## Workflow
 

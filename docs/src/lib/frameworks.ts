@@ -256,8 +256,8 @@ const RULES: Rule[] = [
   // Collapsible (the root is matched in map(); the trigger composes with Button)
   { comp: "CollapsibleContent", module: "collapsible", cls: "collapse", inside: "collapsible", consume: ["show"], drop: ["id"] },
   // Carousel (the root is matched in map(): its options come from data attributes)
-  { comp: "CarouselContent", module: "carousel", cls: "carousel-inner" },
-  { comp: "CarouselItem", module: "carousel", cls: "carousel-item", consume: ["active"], drop: ["role", "aria-roledescription", "aria-label"] },
+  { comp: "CarouselContent", module: "carousel", cls: "carousel-inner", drop: ["tabindex", "role", "aria-label"] },
+  { comp: "CarouselItem", module: "carousel", cls: "carousel-item", consume: ["active"], drop: ["role", "aria-roledescription"] },
   { comp: "CarouselPrevious", module: "carousel", cls: "carousel-previous", tag: "button", noChildren: true,
     consume: ["btn", "btn-outline", "btn-icon", "btn-sm"], drop: ["type", "data-bs-target", "data-bs-slide", "disabled"] },
   { comp: "CarouselNext", module: "carousel", cls: "carousel-next", tag: "button", noChildren: true,
@@ -1246,7 +1246,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     const { props, exprProps, attrs } = datepickerProps(el);
     return base("DatePicker", ["form-control", "date-picker"], {
       props, exprProps,
-      attrs: attrs.filter(([n]) => n !== "type"),
+      attrs: attrs.filter(([n]) => !["type", "role", "aria-haspopup", "aria-expanded"].includes(n)),
       children: [],
     });
   }
@@ -1461,7 +1461,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
   }
   if (has("select-group")) return base(`${selectFamily(el)}Group`, ["select-group"], { attrs: without(el.attrs, "role", "aria-labelledby") });
   if (has("menu-header") && hasAncestor(el, "select-content")) return base(`${selectFamily(el)}Label`, ["menu-header"], { attrs: without(el.attrs, "id") });
-  if (tag === "hr" && has("menu-divider") && hasAncestor(el, "select-content")) return base(`${selectFamily(el)}Separator`, ["menu-divider"]);
+  if (tag === "hr" && has("menu-divider") && hasAncestor(el, "select-content")) return base(`${selectFamily(el)}Separator`, ["menu-divider"], { attrs: without(el.attrs, "role") });
   if (tag === "button" && has("menu-item") && attr(el, "role") === "option") {
     return base(`${selectFamily(el)}Item`, ["menu-item", "selected"], {
       props: [["value", attr(el, "data-bs-value") ?? ""]],
@@ -1476,7 +1476,7 @@ function mapComposite({ el, parent, cls, has, parentHas, base }: MapContext): Ma
     // The root renders the hidden anchor the menu opens from.
     return base(menuPart("ContextMenu", ""), ["context-menu"], { children: dropChildren(el.children, (c) => classesOf(c).includes("context-menu-anchor")) });
   }
-  if (has("context-menu-trigger")) return base(menuPart("ContextMenu", "Trigger"), ["context-menu-trigger"]);
+  if (has("context-menu-trigger")) return base(menuPart("ContextMenu", "Trigger"), ["context-menu-trigger"], { attrs: without(el.attrs, "tabindex", "aria-keyshortcuts", ...(attr(el, "role") === "group" ? ["role"] : [])) });
   if (has("menubar")) return base(menuPart("Menubar", ""), ["menubar"]);
   if (has("menubar-menu")) return base(menuPart("Menubar", "Menu"), ["menubar-menu"]);
   if (tag === "button" && has("menubar-trigger")) {
