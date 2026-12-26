@@ -10,7 +10,7 @@ import { ERRORS } from "./page-errors.mjs";
 import { PACKAGE, readExample, ROOT, splitExamples } from "./pages.mjs";
 
 /** Components with behavior tests. Every example of each is on the page, by title. */
-export const COMPONENTS = ["dialog", "sheet", "drawer", "dropdown-menu", "context-menu", "menubar", "select", "combobox", "tabs", "toast", "tooltip", "hover-card"];
+export const COMPONENTS = ["dialog", "sheet", "drawer", "dropdown-menu", "context-menu", "menubar", "select", "combobox", "tabs", "toast", "tooltip", "hover-card", "carousel", "table", "input-otp"];
 
 const load = async (path) => (await runnerImport(join(ROOT, path), { root: ROOT, configFile: false, logLevel: "error" })).module;
 

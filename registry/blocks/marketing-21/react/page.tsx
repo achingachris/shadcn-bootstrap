@@ -23,7 +23,7 @@ export default function Page() {
       <h2 className="mb-4" style={{ letterSpacing: "-0.03em" }}>
         Where the plans differ
       </h2>
-      <Table className="align-middle mb-0">
+      <Table aria-label="Where the plans differ" className="align-middle mb-0">
         <TableHeader>
           <TableRow>
             <TableHead scope="col">Feature</TableHead>

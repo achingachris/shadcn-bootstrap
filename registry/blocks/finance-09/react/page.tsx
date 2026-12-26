@@ -63,7 +63,7 @@ export default function Page() {
         </div>
 
         <div className="border rounded-3 overflow-hidden mb-4">
-          <Table>
+          <Table aria-label="Line items">
             <TableHeader>
               <TableRow>
                 <TableHead>Description</TableHead>

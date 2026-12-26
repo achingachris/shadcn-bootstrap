@@ -34,7 +34,7 @@
       "version": "0.0.9",
       "files": {
         "static/css/components/table.css": "d5c9dbf00b24f0c0ed2d65984e3bfda73dabcd1ba03251f0acae5a8fb1bc79d8",
-        "templates/ui/table.html": "9c5038e2ec17c3d5d6635841ce1e6789a9543ee57ad117f14b7d1dafbf68f209"
+        "templates/ui/table.html": "3715a7b8a03e02e6bcae37b0c6192bc4095ad9783cc2d38605b339baffb7fb9c"
       }
     },
     "label": {

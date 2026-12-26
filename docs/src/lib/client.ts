@@ -7,11 +7,13 @@ import { installContextMenuHelper } from "./context-menu-helper";
 import { installHoverCardHelper } from "./hover-card-helper";
 import { installMenuFocusHelper } from "./menu-focus-helper";
 import { pageMarkdown } from "./page-markdown";
+import { installTabsHelper } from "./tabs-helper";
 
 installComboboxHelper(document);
 installContextMenuHelper(document);
 installHoverCardHelper(document);
 installMenuFocusHelper(document);
+installTabsHelper(document);
 installCodeBlockCopyHelper(document);
 
 const root = document.documentElement;

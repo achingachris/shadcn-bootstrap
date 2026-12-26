@@ -97,7 +97,9 @@ function InputOTP({
   const [initialValue] = React.useState(value ?? defaultValue);
   const { groups, invalid } = layoutOf(children);
 
-  // Bootstrap's JS is ESM and reads `document`, so it loads on the client, after mount.
+  // Bootstrap's JS is ESM and reads `document`, so it loads on the client, after mount. The root has no
+  // data-bs-otp: Bootstrap would then change server-rendered markup as the page loads, before React
+  // hydrates it.
   React.useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -133,7 +135,6 @@ function InputOTP({
     <div
       ref={root}
       data-slot="input-otp"
-      data-bs-otp=""
       data-bs-groups={groups.length > 1 ? JSON.stringify(groups) : undefined}
       data-bs-type={pattern ? types[pattern] : undefined}
       data-bs-mask={mask ? "true" : undefined}

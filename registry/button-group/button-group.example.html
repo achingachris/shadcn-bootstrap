@@ -6,6 +6,7 @@
 </div>
 
 <!-- example: Nested -->
+<style>.flip-rtl:dir(rtl) { transform: scaleX(-1); }</style>
 <div class="btn-group" role="group" aria-label="Pager">
   <div class="btn-group" role="group">
     <button type="button" class="btn btn-outline btn-sm">1</button>
@@ -13,8 +14,8 @@
     <button type="button" class="btn btn-outline btn-sm">3</button>
   </div>
   <div class="btn-group" role="group">
-    <button type="button" class="btn btn-outline btn-icon btn-sm" aria-label="Previous"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-    <button type="button" class="btn btn-outline btn-icon btn-sm" aria-label="Next"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button type="button" class="btn btn-outline btn-icon btn-sm" aria-label="Previous"><svg class="flip-rtl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" class="btn btn-outline btn-icon btn-sm" aria-label="Next"><svg class="flip-rtl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
   </div>
 </div>
 
