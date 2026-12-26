@@ -24,7 +24,7 @@ export default function Page() {
   return (
     <main className="p-4 md:p-7 mx-auto" style={{ maxWidth: "52rem" }}>
       <div className="mb-4">
-        <Button type="button" variant="ghost" size="sm" asChild>
+        <Button variant="ghost" size="sm" asChild>
           <a href="#">
             <ArrowLeft size={14} aria-hidden="true" />
             Back to activity

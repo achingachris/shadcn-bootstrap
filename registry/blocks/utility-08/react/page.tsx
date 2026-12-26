@@ -68,7 +68,7 @@ export default function Page() {
               <ul className="list-unstyled mb-0">
                 {articles.map((article, index) => (
                   <li key={article.id} className={`py-2 ${index > 0 ? "border-top" : ""}`}>
-                    <a href="#article" className="small">
+                    <a href="#" className="small">
                       {article.title}
                     </a>
                   </li>

@@ -9,7 +9,8 @@
   ],
   "registryDependencies": [
     "button",
-    "field"
+    "field",
+    "slider"
   ],
   "dependencies": [],
   "meta": {

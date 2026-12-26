@@ -37,7 +37,7 @@ export default function Page() {
       cmd === "help"
         ? "Commands: status, version, clear"
         : cmd === "version"
-          ? "shadcn-bootstrap cli 0.0.6 (bootstrap 6.0.0-alpha.2)"
+          ? "sb 2.18.0"
           : cmd === "status"
             ? "All 4 regions healthy · 0 active incidents"
             : `Command not found: ${cmd}. Try 'help'.`;

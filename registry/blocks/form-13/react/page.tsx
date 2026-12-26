@@ -96,6 +96,7 @@ export default function Page() {
               type="button"
               size="sm"
               variant={activeView === view.id ? "default" : "outline"}
+              aria-pressed={activeView === view.id}
               onClick={() => {
                 setActiveView(view.id);
                 setFilters(view.filters);

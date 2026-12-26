@@ -16,9 +16,11 @@ export default function Page() {
             A banner is shorter than a hero. It announces the page, then gets out of the way so the catalog can start.
           </p>
           <div className="d-flex flex-wrap gap-2">
-            <Button className="gap-2">
-              See what changed
-              <ArrowRight />
+            <Button className="gap-2" asChild>
+              <a href="#">
+                See what changed
+                <ArrowRight />
+              </a>
             </Button>
             <Button variant="outline">Remind me later</Button>
           </div>

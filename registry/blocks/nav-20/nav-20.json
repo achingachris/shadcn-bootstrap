@@ -5,7 +5,7 @@
   "title": "Nav 20",
   "description": "A stepper.",
   "categories": ["nav"],
-  "registryDependencies": ["button", "input", "stepper"],
+  "registryDependencies": ["button", "input", "label", "stepper"],
   "dependencies": [],
   "meta": { "iframeHeight": "560px" },
   "files": [

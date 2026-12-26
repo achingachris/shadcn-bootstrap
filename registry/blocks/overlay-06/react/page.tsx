@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/drawer";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Stepper, StepperDescription, StepperIndicator, StepperItem, StepperTitle } from "@/components/ui/stepper";
 
 export default function Page() {
@@ -94,12 +95,14 @@ export default function Page() {
               {step === 2 ? (
                 <fieldset className="d-flex flex-column gap-3 border-0 p-0 m-0">
                   <legend className="form-label mb-0">Role</legend>
-                  {["Admin", "Editor", "Viewer"].map((role) => (
-                    <label key={role} className="d-flex align-items-center gap-3 border rounded-3 px-4 py-3">
-                      <input type="radio" name="invite-role" className="radio" defaultChecked={role === "Editor"} />
-                      <span>{role}</span>
-                    </label>
-                  ))}
+                  <RadioGroup name="invite-role" defaultValue="Editor" aria-label="Role" className="gap-3">
+                    {["Admin", "Editor", "Viewer"].map((role) => (
+                      <label key={role} className="d-flex align-items-center gap-3 border rounded-3 px-4 py-3">
+                        <RadioGroupItem value={role} />
+                        <span>{role}</span>
+                      </label>
+                    ))}
+                  </RadioGroup>
                 </fieldset>
               ) : null}
 

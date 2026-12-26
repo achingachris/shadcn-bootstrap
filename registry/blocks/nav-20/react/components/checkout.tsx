@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Stepper, StepperIndicator, StepperItem, StepperTitle } from "@/components/ui/stepper";
 
 const steps = [
@@ -15,6 +16,7 @@ const steps = [
 
 export function Checkout() {
   const [step, setStep] = React.useState(1);
+  const [values, setValues] = React.useState<Record<string, string>>({});
   const current = steps[step - 1];
 
   return (
@@ -39,8 +41,17 @@ export function Checkout() {
         }}
       >
         <div className="d-grid gap-2">
-          <label className="form-label mb-0" htmlFor={current.id}>{current.field}</label>
-          <Input id={current.id} type={current.type} placeholder={current.placeholder} />
+          <Label className="mb-0" htmlFor={current.id}>{current.field}</Label>
+          <Input
+            id={current.id}
+            type={current.type}
+            placeholder={current.placeholder}
+            value={values[current.id] ?? ""}
+            onChange={(event) => {
+              const { value } = event.target;
+              setValues((prev) => ({ ...prev, [current.id]: value }));
+            }}
+          />
         </div>
         <div className="d-flex gap-2">
           <Button type="button" variant="outline" disabled={step === 1} onClick={() => setStep((value) => Math.max(1, value - 1))}>

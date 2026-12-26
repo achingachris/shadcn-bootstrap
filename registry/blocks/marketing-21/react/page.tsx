@@ -1,5 +1,7 @@
 import { Check, Minus } from "lucide-react";
 
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
 const plans = ["Starter", "Team", "Company"];
 const rows: [string, ...Array<string | boolean>][] = [
   ["Projects", "1", "Unlimited", "Unlimited"],
@@ -21,34 +23,32 @@ export default function Page() {
       <h2 className="mb-4" style={{ letterSpacing: "-0.03em" }}>
         Where the plans differ
       </h2>
-      <div className="table-responsive">
-        <table className="table align-middle mb-0">
-          <thead>
-            <tr>
-              <th scope="col">Feature</th>
-              {plans.map((plan) => (
-                <th key={plan} scope="col" className={plan === "Team" ? "bg-1" : undefined}>
-                  {plan}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(([feature, ...values]) => (
-              <tr key={feature}>
-                <th scope="row" className="fw-medium">
-                  {feature}
-                </th>
-                {values.map((value, index) => (
-                  <td key={plans[index]} className={plans[index] === "Team" ? "bg-1" : undefined}>
-                    <Cell value={value} emphasize={plans[index] === "Team"} />
-                  </td>
-                ))}
-              </tr>
+      <Table className="align-middle mb-0">
+        <TableHeader>
+          <TableRow>
+            <TableHead scope="col">Feature</TableHead>
+            {plans.map((plan) => (
+              <TableHead key={plan} scope="col" className={plan === "Team" ? "bg-1" : undefined}>
+                {plan}
+              </TableHead>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map(([feature, ...values]) => (
+            <TableRow key={feature}>
+              <TableHead scope="row" className="fw-medium">
+                {feature}
+              </TableHead>
+              {values.map((value, index) => (
+                <TableCell key={plans[index]} className={plans[index] === "Team" ? "bg-1" : undefined}>
+                  <Cell value={value} emphasize={plans[index] === "Team"} />
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
     </section>
   );
 }

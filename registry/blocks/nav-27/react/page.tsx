@@ -1,11 +1,13 @@
+import { Button } from "@/components/ui/button";
+
 const links = ["Product", "Pricing", "Docs", "Blog", "Changelog", "Careers"];
 
 export default function Page() {
   return (
     <div className="d-flex min-vh-100 flex-column">
-      <a className="visually-hidden-focusable btn btn-solid theme-primary position-absolute top-0 start-0 m-3 z-3" href="#content">
-        Skip to content
-      </a>
+      <Button className="visually-hidden-focusable position-absolute top-0 start-0 m-3 z-3" asChild>
+        <a href="#content">Skip to content</a>
+      </Button>
       <header className="border-bottom">
         <nav className="d-flex flex-wrap gap-3 px-4 py-3" aria-label="Main">
           <a className="fw-medium text-decoration-none" href="#">Acme</a>

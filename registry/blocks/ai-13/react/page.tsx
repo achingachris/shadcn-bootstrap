@@ -54,7 +54,7 @@ export default function Page() {
           <MessageHeader>Assistant</MessageHeader>
           <Bubble variant="secondary">
             <BubbleContent>
-              Use an unlayered bridge after Bootstrap, map colors onto `--bs-*`, and keep font tokens inside theme files so scoped themes can override them.
+              Use an unlayered bridge after Bootstrap, map colors onto <code>--bs-*</code>, and keep font tokens inside theme files so scoped themes can override them.
             </BubbleContent>
           </Bubble>
           <MessageFooter>

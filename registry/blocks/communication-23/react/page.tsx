@@ -5,6 +5,7 @@ import { Check, Copy, Gift } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 
@@ -43,11 +44,10 @@ export default function Page() {
           </div>
 
           <div className="d-flex gap-2">
-            <input
+            <Input
               readOnly
               value={link}
               aria-label="Referral link"
-              className="form-control"
             />
             <Button
               type="button"

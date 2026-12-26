@@ -91,7 +91,7 @@ export default function Page() {
                     >
                       [1]
                     </a>
-                    . Map shadcn color tokens onto `--bs-*` variables, and leave fonts out of the unlayered block
+                    . Map shadcn color tokens onto <code>--bs-*</code> variables, and leave fonts out of the unlayered block
                     <a
                       href="#source-2"
                       className={styles.cite}
@@ -146,7 +146,7 @@ export default function Page() {
                     </span>
                     {source.title}
                   </p>
-                  <Button type="button" variant="ghost" size="icon-sm" asChild aria-label={`Open ${source.title}`}>
+                  <Button variant="ghost" size="icon-sm" asChild aria-label={`Open ${source.title}`}>
                     <a href={source.href}>
                       <ExternalLink size={14} aria-hidden="true" />
                     </a>

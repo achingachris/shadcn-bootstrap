@@ -18,17 +18,19 @@ export default function Page() {
   const [value, setValue] = useState("Can @");
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const [dismissed, setDismissed] = useState(false);
+
   const mentionQuery = useMemo(() => {
     const match = value.match(/@([\w.-]*)$/);
     return match ? match[1].toLowerCase() : null;
   }, [value]);
 
   const suggestions = useMemo(() => {
-    if (mentionQuery === null) return [];
+    if (mentionQuery === null || dismissed) return [];
     return people.filter(
       (p) => p.handle.includes(mentionQuery) || p.name.toLowerCase().includes(mentionQuery),
     );
-  }, [mentionQuery]);
+  }, [mentionQuery, dismissed]);
 
   const insertMention = (handle: string) => {
     setValue((prev) => prev.replace(/@([\w.-]*)$/, `@${handle} `));
@@ -55,6 +57,7 @@ export default function Page() {
             onChange={(e) => {
               setValue(e.target.value);
               setActiveIndex(0);
+              setDismissed(false);
             }}
             aria-autocomplete="list"
             aria-controls={suggestions.length ? "mention-list" : undefined}
@@ -71,7 +74,7 @@ export default function Page() {
                 e.preventDefault();
                 insertMention(suggestions[activeIndex].handle);
               } else if (e.key === "Escape") {
-                setValue((prev) => prev.replace(/@([\w.-]*)$/, "@"));
+                setDismissed(true);
               }
             }}
           />

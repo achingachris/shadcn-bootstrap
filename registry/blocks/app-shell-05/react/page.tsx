@@ -33,6 +33,7 @@ export default function Page() {
               type="button"
               size="sm"
               variant={presetIndex === index ? "default" : "outline"}
+              aria-pressed={presetIndex === index}
               onClick={() => setPresetIndex(index)}
             >
               {item.label}
@@ -62,7 +63,7 @@ order by 2 desc;`}
             </pre>
           </ResizablePanel>
 
-          <ResizableHandle withHandle />
+          <ResizableHandle withHandle aria-label="Resize" />
 
           <ResizablePanel style={{ "--sb-resizable-panel-size": `${100 - preset.left}%` } as CSSProperties}>
             <ResizablePanelGroup direction="vertical" className="h-100">
@@ -84,7 +85,7 @@ order by 2 desc;`}
                 </div>
               </ResizablePanel>
 
-              <ResizableHandle withHandle />
+              <ResizableHandle withHandle aria-label="Resize" />
 
               <ResizablePanel style={{ "--sb-resizable-panel-size": `${100 - preset.top}%` } as CSSProperties} className="p-4 bg-1">
                 <p className="fg-3 small mb-1 fw-medium">Console</p>

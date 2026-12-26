@@ -7,7 +7,8 @@ import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui
 import { Input } from "@/components/ui/input";
 
 function ageFrom(dob: string) {
-  const born = new Date(dob);
+  // With a time, the date is read in the visitor's time zone; without one, in UTC.
+  const born = new Date(`${dob}T00:00`);
   if (Number.isNaN(born.getTime())) return null;
   const today = new Date();
   let age = today.getFullYear() - born.getFullYear();

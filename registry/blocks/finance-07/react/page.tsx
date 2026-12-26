@@ -50,7 +50,7 @@ export default function Page() {
                 $2,480.00
               </p>
               <Button type="button">Pay out now</Button>
-              <p className="fg-3 small mb-0">Instant payouts take about one business day.</p>
+              <p className="fg-3 small mb-0">Payouts take about one business day.</p>
             </CardContent>
           </Card>
         </Col>

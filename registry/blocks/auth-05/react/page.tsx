@@ -35,7 +35,7 @@ export default function Page() {
               {(["signin", "enroll"] as const).map((item) => {
                 const active = flow === item;
                 return (
-                  <button
+                  <Button
                     key={item}
                     type="button"
                     role="tab"
@@ -44,7 +44,8 @@ export default function Page() {
                       setFlow(item);
                       setStatus("idle");
                     }}
-                    className="btn btn-sm"
+                    variant="ghost"
+                    size="sm"
                     style={{
                       background: active ? "var(--background)" : "transparent",
                       color: active ? "var(--foreground)" : "var(--background)",
@@ -53,7 +54,7 @@ export default function Page() {
                     }}
                   >
                     {item === "signin" ? "Sign in" : "Add key"}
-                  </button>
+                  </Button>
                 );
               })}
             </div>

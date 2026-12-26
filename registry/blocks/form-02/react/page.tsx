@@ -56,6 +56,7 @@ export default function Page() {
       <RadioGroup
         value={mode}
         onValueChange={(value) => setMode(value as "saved" | "new")}
+        aria-label="Address mode"
         className="d-flex flex-column gap-2"
       >
         <label className="d-flex align-items-start gap-3 border p-3 mb-0" style={{ borderRadius: "var(--radius)", cursor: "pointer" }}>
@@ -100,7 +101,7 @@ export default function Page() {
         <Card>
           <CardHeader>
             <CardTitle>New address</CardTitle>
-            <CardDescription>State and postal labels follow the country.</CardDescription>
+            <CardDescription>State, province, and postal labels follow the country.</CardDescription>
           </CardHeader>
           <CardContent>
             <form
@@ -144,7 +145,7 @@ export default function Page() {
                   {showState ? (
                     <Col span={12} md={4}>
                       <Field>
-                        <FieldLabel htmlFor="state">State</FieldLabel>
+                        <FieldLabel htmlFor="state">{country === "CA" ? "Province" : "State"}</FieldLabel>
                         <Input id="state" autoComplete="address-level1" required />
                       </Field>
                     </Col>

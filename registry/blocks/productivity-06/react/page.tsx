@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Col, Row } from "@/components/ui/grid";
 import { Input } from "@/components/ui/input";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 
 const attendees = [
   { id: "a1", name: "Amara Osei", initials: "AO", busy: ["10:00", "14:00"] },
@@ -52,17 +53,16 @@ export default function Page() {
           </Field>
           <Field>
             <FieldLabel htmlFor="meeting-duration">Duration (minutes)</FieldLabel>
-            <select
+            <NativeSelect
               id="meeting-duration"
-              className="form-control"
               value={duration}
               onChange={(e) => setDuration(e.target.value)}
             >
-              <option value="15">15</option>
-              <option value="30">30</option>
-              <option value="45">45</option>
-              <option value="60">60</option>
-            </select>
+              <NativeSelectOption value="15">15</NativeSelectOption>
+              <NativeSelectOption value="30">30</NativeSelectOption>
+              <NativeSelectOption value="45">45</NativeSelectOption>
+              <NativeSelectOption value="60">60</NativeSelectOption>
+            </NativeSelect>
           </Field>
           <div className="d-flex flex-column gap-2">
             <p className="small fw-medium mb-0">Attendees</p>
@@ -98,6 +98,7 @@ export default function Page() {
                   <li key={item.slot} className={idx > 0 ? "border-top" : ""}>
                     <button
                       type="button"
+                      aria-pressed={isSelected}
                       disabled={!everyoneFree || booked}
                       onClick={() => {
                         setSelected(item.slot);

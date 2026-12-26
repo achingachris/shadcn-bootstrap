@@ -6,14 +6,14 @@ import { Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const CODE = "SPRING20";
-const END_AT = Date.now() + 1000 * 60 * 60 * 18 + 1000 * 60 * 42;
+const DURATION = 1000 * 60 * (60 * 18 + 42);
 
 function pad(value: number) {
   return String(value).padStart(2, "0");
 }
 
-function remaining(endAt: number) {
-  const ms = Math.max(0, endAt - Date.now());
+function remaining(left: number) {
+  const ms = Math.max(0, left);
   const total = Math.floor(ms / 1000);
   const hours = Math.floor(total / 3600);
   const minutes = Math.floor((total % 3600) / 60);
@@ -22,13 +22,15 @@ function remaining(endAt: number) {
 }
 
 export default function Page() {
-  const [time, setTime] = useState(() => remaining(END_AT));
+  const [time, setTime] = useState(() => remaining(DURATION));
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
-    const id = window.setInterval(() => setTime(remaining(END_AT)), 1000);
+    // The clock is read in the browser: a page rendered on the server earlier would show another time.
+    const endAt = Date.now() + DURATION;
+    const id = window.setInterval(() => setTime(remaining(endAt - Date.now())), 1000);
     return () => window.clearInterval(id);
   }, []);
 
@@ -46,7 +48,6 @@ export default function Page() {
     <section
       className="px-4 py-5 md:px-7 d-flex flex-wrap align-items-center justify-content-between gap-4 border-bottom"
       style={{ background: "var(--foreground)", color: "var(--background)" }}
-      aria-live="polite"
     >
       <div className="d-flex flex-column gap-1">
         <p className="small mb-0 text-uppercase" style={{ letterSpacing: "0.08em", color: "inherit", opacity: 0.7 }}>

@@ -48,13 +48,12 @@ export default function Page() {
           <Button type="button" variant="outline" size="icon" aria-label="Previous slide" onClick={() => go(index - 1)}>
             <ChevronLeft aria-hidden="true" />
           </Button>
-          <div className={styles.thumbs} role="tablist" aria-label="Slide thumbnails">
+          <div className={styles.thumbs} role="group" aria-label="Slide thumbnails">
             {slides.map((slide, slideIndex) => (
               <button
                 key={slide.id}
                 type="button"
                 className={styles.thumb}
-                role="tab"
                 aria-current={slideIndex === index ? "true" : undefined}
                 aria-label={`Show slide ${slideIndex + 1}: ${slide.caption}`}
                 onClick={() => setIndex(slideIndex)}

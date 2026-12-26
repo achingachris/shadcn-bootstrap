@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 const milestones = [
   { name: "Bootstrap 6 token bridge", owner: "Design Systems", start: 0, span: 3, status: "Done" },
   { name: "App Shell & Dashboard blocks", owner: "Core UI", start: 2, span: 4, status: "In progress" },
-  { name: "Vue 3 & Angular 20 CLI", owner: "Tooling", start: 4, span: 4, status: "In progress" },
+  { name: "CLI for monorepos", owner: "Tooling", start: 4, span: 4, status: "In progress" },
   { name: "Enterprise audit exports", owner: "Security", start: 6, span: 3, status: "Planned" },
   { name: "v1.0 stable release", owner: "Release", start: 9, span: 3, status: "Planned" },
 ];
@@ -31,13 +31,13 @@ export default function Page() {
           </h1>
         </div>
         <div className="d-inline-flex border p-1 gap-1" style={{ borderRadius: "var(--radius)" }} role="group" aria-label="Timeframe zoom">
-          <Button type="button" size="sm" variant={half === "full" ? "default" : "ghost"} onClick={() => setHalf("full")}>
+          <Button type="button" size="sm" variant={half === "full" ? "default" : "ghost"} aria-pressed={half === "full"} onClick={() => setHalf("full")}>
             Full year
           </Button>
-          <Button type="button" size="sm" variant={half === "h1" ? "default" : "ghost"} onClick={() => setHalf("h1")}>
+          <Button type="button" size="sm" variant={half === "h1" ? "default" : "ghost"} aria-pressed={half === "h1"} onClick={() => setHalf("h1")}>
             H1
           </Button>
-          <Button type="button" size="sm" variant={half === "h2" ? "default" : "ghost"} onClick={() => setHalf("h2")}>
+          <Button type="button" size="sm" variant={half === "h2" ? "default" : "ghost"} aria-pressed={half === "h2"} onClick={() => setHalf("h2")}>
             H2
           </Button>
         </div>

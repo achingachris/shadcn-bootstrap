@@ -7,7 +7,7 @@
   "categories": [
     "marketing"
   ],
-  "registryDependencies": [],
+  "registryDependencies": ["button"],
   "dependencies": [],
   "meta": {
     "iframeHeight": "520px"

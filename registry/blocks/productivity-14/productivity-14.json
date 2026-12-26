@@ -5,7 +5,7 @@
   "title": "API playground",
   "description": "An API playground with a request builder and a response panel.",
   "categories": ["productivity"],
-  "registryDependencies": ["badge", "button", "field", "grid", "input", "tabs", "textarea"],
+  "registryDependencies": ["badge", "button", "field", "grid", "input", "native-select", "tabs", "textarea"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "720px" },
   "files": [

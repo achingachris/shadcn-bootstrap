@@ -58,7 +58,7 @@ export default function Page() {
       </header>
 
       <Tabs defaultValue="draw">
-        <TabsList>
+        <TabsList aria-label="Signature">
           <TabsTrigger value="draw">Draw</TabsTrigger>
           <TabsTrigger value="type">Type</TabsTrigger>
         </TabsList>

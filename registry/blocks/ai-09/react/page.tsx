@@ -88,7 +88,7 @@ export default function Page() {
                           <TraceIcon>
                             <Terminal size={14} />
                           </TraceIcon>
-                          <TraceTitle>Ran `pnpm build --filter docs`</TraceTitle>
+                          <TraceTitle>Ran <code>pnpm build --filter docs</code></TraceTitle>
                           <TraceDescription>14s</TraceDescription>
                         </TraceLine>
                       </TraceCollapsibleTrigger>
@@ -137,7 +137,7 @@ hint: clear .turbo and retry`}
 
               <Bubble variant="secondary">
                 <BubbleContent>
-                  The cache key for `docs:dist` changed after the theme token rename, but the remote cache still served the previous key. Clear `.turbo` or bump the cache namespace, then redeploy.
+                  The cache key for <code>docs:dist</code> changed after the theme token rename, but the remote cache still served the previous key. Clear <code>.turbo</code> or bump the cache namespace, then redeploy.
                 </BubbleContent>
               </Bubble>
             </MessageContent>

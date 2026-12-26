@@ -3,6 +3,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 
 import { Col, Row } from "@/components/ui/grid";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
 function renderMarkdown(source: string) {
@@ -91,9 +92,9 @@ export default function Page() {
 
       <Row gutter={4}>
         <Col span={12} md={6}>
-          <label htmlFor="md-source" className="form-label">
+          <Label htmlFor="md-source">
             Source
-          </label>
+          </Label>
           <Textarea
             id="md-source"
             rows={16}

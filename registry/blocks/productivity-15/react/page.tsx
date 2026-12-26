@@ -38,7 +38,7 @@ const seed: Deployment[] = [
     commit: "7fb31aa",
     message: "fix(docs): calendar booking copy",
     author: "Noah",
-    duration: "—",
+    duration: "-",
     when: "Just now",
   },
   {
@@ -100,6 +100,7 @@ export default function Page() {
               type="button"
               size="sm"
               variant={filter === item ? "secondary" : "outline"}
+              aria-pressed={filter === item}
               onClick={() => setFilter(item)}
             >
               {item}

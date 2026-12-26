@@ -84,7 +84,7 @@ export default function Page() {
               <CardTitle>Traffic by channel</CardTitle>
               <CardDescription>Sessions for the selected range</CardDescription>
               <CardAction>
-                <ToggleGroup type="single" value={range} onValueChange={(v) => v && setRange(v as Range)} variant="outline" spacing={0}>
+                <ToggleGroup type="single" aria-label="Range" value={range} onValueChange={(v) => v && setRange(v as Range)} variant="outline" spacing={0}>
                   <ToggleGroupItem value="7d">7d</ToggleGroupItem>
                   <ToggleGroupItem value="30d">30d</ToggleGroupItem>
                   <ToggleGroupItem value="90d">90d</ToggleGroupItem>

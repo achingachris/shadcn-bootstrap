@@ -103,7 +103,7 @@ export default function Page() {
         ) : null}
 
         <div className="d-flex align-items-center justify-content-between gap-2">
-          <ButtonGroup>
+          <ButtonGroup aria-label="Add to message">
             <Button
               type="button"
               variant="outline"

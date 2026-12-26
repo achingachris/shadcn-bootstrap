@@ -51,12 +51,13 @@ export default function Page() {
             const Icon = item.icon;
             const current = active === item.id;
             return (
-              <button
+              <Button
                 key={item.id}
                 type="button"
                 aria-current={current ? "page" : undefined}
                 onClick={() => setActive(item.id)}
-                className="btn btn-text w-100 justify-content-between px-2"
+                variant="ghost"
+                className="w-100 justify-content-between px-2"
                 style={
                   current
                     ? { background: "var(--foreground)", color: "var(--background)" }
@@ -72,7 +73,7 @@ export default function Page() {
                     {item.count}
                   </span>
                 ) : null}
-              </button>
+              </Button>
             );
           })}
         </nav>

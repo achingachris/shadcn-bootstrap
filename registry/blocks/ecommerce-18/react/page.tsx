@@ -142,6 +142,12 @@ export default function Page() {
                 />
                 <Label htmlFor="billing-same">Billing address matches shipping</Label>
               </div>
+              {sameAsShipping ? null : (
+                <Field>
+                  <FieldLabel htmlFor="billing-address">Billing address</FieldLabel>
+                  <Input id="billing-address" required autoComplete="billing street-address" />
+                </Field>
+              )}
             </section>
 
             <Button type="submit" className="align-self-start">

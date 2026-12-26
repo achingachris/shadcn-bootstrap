@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
+import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 const TOTAL_ROWS = 1000;
 const ROW_HEIGHT = 40;
@@ -41,7 +42,7 @@ export default function Page() {
           </h1>
         </div>
         <span className="fg-3 small font-monospace">
-          Rendering rows {startIndex + 1} to {endIndex} of {TOTAL_ROWS.toLocaleString()}
+          Rendering rows {startIndex + 1} to {endIndex} of {TOTAL_ROWS.toLocaleString("en-US")}
         </span>
       </header>
 
@@ -53,43 +54,44 @@ export default function Page() {
         role="region"
         aria-label="Virtualized request log table"
       >
+        {/* Not <Table>: its own scroll container would keep the header from sticking to this one. */}
         <table className="table mb-0">
-          <thead style={{ position: "sticky", top: 0, zIndex: 1, background: "var(--background)" }}>
-            <tr>
-              <th scope="col">Event ID</th>
-              <th scope="col">Endpoint</th>
-              <th scope="col">Region</th>
-              <th scope="col">Status</th>
-              <th scope="col" className="text-end">
+          <TableHeader style={{ position: "sticky", top: 0, zIndex: 1, background: "var(--background)" }}>
+            <TableRow>
+              <TableHead scope="col">Event ID</TableHead>
+              <TableHead scope="col">Endpoint</TableHead>
+              <TableHead scope="col">Region</TableHead>
+              <TableHead scope="col">Status</TableHead>
+              <TableHead scope="col" className="text-end">
                 Latency
-              </th>
-            </tr>
-          </thead>
-          <tbody>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {topPad > 0 ? (
-              <tr aria-hidden="true">
-                <td colSpan={5} style={{ height: `${topPad}px`, padding: 0, border: 0 }} />
-              </tr>
+              <TableRow aria-hidden="true">
+                <TableCell colSpan={5} style={{ height: `${topPad}px`, padding: 0, border: 0 }} />
+              </TableRow>
             ) : null}
             {slice.map((row) => (
-              <tr key={row.id} style={{ height: `${ROW_HEIGHT}px` }}>
-                <td className="font-monospace small fw-medium">{row.id}</td>
-                <td className="font-monospace small">{row.path}</td>
-                <td className="font-monospace small fg-3">{row.region}</td>
-                <td>
+              <TableRow key={row.id} style={{ height: `${ROW_HEIGHT}px` }}>
+                <TableCell className="font-monospace small fw-medium">{row.id}</TableCell>
+                <TableCell className="font-monospace small">{row.path}</TableCell>
+                <TableCell className="font-monospace small fg-3">{row.region}</TableCell>
+                <TableCell>
                   <Badge variant={row.status.startsWith("5") ? "destructive" : row.status.startsWith("4") ? "default" : "outline"}>
                     {row.status}
                   </Badge>
-                </td>
-                <td className="text-end font-monospace small">{row.latency}</td>
-              </tr>
+                </TableCell>
+                <TableCell className="text-end font-monospace small">{row.latency}</TableCell>
+              </TableRow>
             ))}
             {bottomPad > 0 ? (
-              <tr aria-hidden="true">
-                <td colSpan={5} style={{ height: `${bottomPad}px`, padding: 0, border: 0 }} />
-              </tr>
+              <TableRow aria-hidden="true">
+                <TableCell colSpan={5} style={{ height: `${bottomPad}px`, padding: 0, border: 0 }} />
+              </TableRow>
             ) : null}
-          </tbody>
+          </TableBody>
         </table>
       </div>
     </main>

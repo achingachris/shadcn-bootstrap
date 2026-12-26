@@ -40,10 +40,10 @@ export default function Page() {
           </h1>
         </div>
         <div className="d-inline-flex border p-1 gap-1" style={{ borderRadius: "var(--radius)" }} role="group" aria-label="Leaderboard period">
-          <Button type="button" size="sm" variant={period === "week" ? "default" : "ghost"} onClick={() => setPeriod("week")}>
+          <Button type="button" size="sm" variant={period === "week" ? "default" : "ghost"} aria-pressed={period === "week"} onClick={() => setPeriod("week")}>
             This week
           </Button>
-          <Button type="button" size="sm" variant={period === "quarter" ? "default" : "ghost"} onClick={() => setPeriod("quarter")}>
+          <Button type="button" size="sm" variant={period === "quarter" ? "default" : "ghost"} aria-pressed={period === "quarter"} onClick={() => setPeriod("quarter")}>
             This quarter
           </Button>
         </div>

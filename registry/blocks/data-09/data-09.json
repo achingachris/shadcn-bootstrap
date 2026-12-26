@@ -3,7 +3,7 @@
   "name": "data-09",
   "type": "registry:block",
   "title": "Data 09",
-  "description": "A list with keyboard-accessible swipe/reveal action trays for pin, archive, and delete.",
+  "description": "A list whose rows reveal pin, archive, and delete actions from a button.",
   "categories": [
     "data"
   ],

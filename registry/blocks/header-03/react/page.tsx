@@ -27,9 +27,11 @@ export default function Page() {
         <p className="mb-0" style={{ color: "rgb(255 255 255 / 82%)", maxWidth: "32rem", fontSize: "1.0625rem", lineHeight: 1.6 }}>
           Swap the image for your own. The type stays at the bottom, over a gradient, so it reads on a light or a dark picture.
         </p>
-        <Button size="lg" className="gap-2">
-          Read the story
-          <ArrowRight />
+        <Button size="lg" className="gap-2" asChild>
+          <a href="#">
+            Read the story
+            <ArrowRight />
+          </a>
         </Button>
       </div>
     </section>
