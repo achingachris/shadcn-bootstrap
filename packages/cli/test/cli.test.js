@@ -92,6 +92,17 @@ describe("CLI", () => {
     expect(again.out).toContain("local changes");
   });
 
+  it("reads --option=value whole, and refuses a value on an option that takes none", () => {
+    const dir = project(HTML);
+    const out = run(dir, ["init", "-y", "--registry=http://127.0.0.1:9/r?a=b=c"]).out;
+    expect(out).toContain("http://127.0.0.1:9/r?a=b=c");
+    const bad = run(dir, ["init", "-y", "--overwrite=false"]);
+    expect(bad.status).toBe(1);
+    expect(bad.out).toContain("--overwrite takes no value");
+    expect(run(dir, ["init", "-y", "--base="]).out).toContain("--base needs a value");
+    expect(existsSync(join(dir, "components.json"))).toBe(false);
+  });
+
   it("prints the documented flags only and refuses a --cwd that doesn't exist", () => {
     const dir = project(HTML);
     const bad = run(dir, ["list", "--no-foo"]);

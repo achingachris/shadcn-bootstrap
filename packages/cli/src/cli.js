@@ -55,13 +55,17 @@ function parse(argv) {
     else if (a === "-v") flags.version = true;
     else if (a === "--no-install") flags.install = false;
     else if (a.startsWith("--")) {
-      const [key, inline] = a.slice(2).split("=", 2);
+      const eq = a.indexOf("=");
+      const key = a.slice(2, eq < 0 ? undefined : eq);
+      const inline = eq < 0 ? undefined : a.slice(eq + 1);
       if (takesValue.has(key)) {
         const value = inline ?? argv[++i];
-        if (value === undefined || value.startsWith("-")) throw new CliError(`--${key} needs a value.`);
+        if (!value || value.startsWith("-")) throw new CliError(`--${key} needs a value.`);
         flags[key] = value;
-      } else if (["yes", "overwrite", "stdout", "help", "version"].includes(key)) flags[key] = true;
-      else throw new CliError(`Unknown option --${key}. Run "npx shadcn-bootstrap --help".`);
+      } else if (["yes", "overwrite", "stdout", "help", "version"].includes(key)) {
+        if (inline !== undefined) throw new CliError(`--${key} takes no value.`);
+        flags[key] = true;
+      } else throw new CliError(`Unknown option --${key}. Run "npx shadcn-bootstrap --help".`);
     } else if (a.startsWith("-")) throw new CliError(`Unknown option ${a}. Run "npx shadcn-bootstrap --help".`);
     else args.push(a);
   }

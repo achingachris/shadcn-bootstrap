@@ -59,6 +59,9 @@ describe("a project on an older release", () => {
       expect(out, args[0]).toContain(`${NOTE} ${OLD}`);
       expect(out, args[0]).toContain(`npx shadcn-bootstrap@${VERSION} ${MOVE.join(" ")}`);
     }
+    writeFileSync(join(dir, "theme.css"), ":root { --radius: 1rem; }\n");
+    expect(run(dir, ["theme", "theme.css", "--stdout"]).out).not.toContain(NOTE);
+    expect(run(dir, ["theme", "theme.css"]).out).toContain(`${NOTE} ${OLD}`);
     // Only told: it still reads the old release.
     expect(json(dir, "components.json").registry).toBe(registryUrl(OLD));
     expect(run(dir, ["diff", "button"]).out).toContain(`button matches the registry (${OLD})`);
