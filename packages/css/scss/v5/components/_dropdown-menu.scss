@@ -14,6 +14,8 @@
 //
 // Without the components, a menu with a sub-menu needs data-bs-auto-close="outside" on its trigger.
 
+@use "../mixins" as *;
+
 // lucide's chevron-down
 $chevron: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m6 9 6 6 6-6'/%3e%3c/svg%3e");
 // Bootstrap's breakpoint infixes, for .dropdown-menu-md-end and the like
@@ -80,10 +82,8 @@ $breakpoints: ("": 0, "-sm": 576px, "-md": 768px, "-lg": 992px, "-xl": 1200px, "
   cursor: default;
   user-select: none;
 
-  // Transparent, so only forced colors shows it: they drop the background that marks the item.
   &:focus-visible {
-    outline: 2px solid transparent;
-    outline-offset: -2px;
+    @include menu-focus-ring;
   }
 
   // shadcn's [&_svg]: 16px, muted, never the click target.
@@ -113,6 +113,10 @@ $breakpoints: ("": 0, "-sm": 576px, "-md": 768px, "-lg": 992px, "-xl": 1200px, "
 
     svg {
       color: inherit;
+    }
+
+    &:focus-visible {
+      @include menu-focus-ring(var(--destructive));
     }
 
     // .text-danger reads this variable.

@@ -149,8 +149,8 @@
     }
   },
   "files": {
-    "static/css/tokens.css": "bc151e72382612362ad333c58c57223aa9312b8b7534f80b6242005ea27b01c5",
-    "static/css/bridge.css": "60f2dc687340741d0affe531ab3f5d5a86afdf9cada58b027737cdff03820465",
+    "static/css/tokens.css": "b24030c7bda13bababeaf58974d9defc36f2858e69d123fff06e6b688a27bfa0",
+    "static/css/bridge.css": "e796c437f09167582be0897a514e57938b1e4957d6903b63b19c466816a5d286",
     "static/css/components/index.css": "3cfa2dc13555c2fb47cc47f1f0c4261a4e9ff3e0e68b78fcf472af1721d7f1af"
   }
 }

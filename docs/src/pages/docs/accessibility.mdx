@@ -48,7 +48,7 @@ The ring is solid where shadcn/ui draws it at 50%, and `--ring` is a little dark
 
 The ring is an `outline`, which forced colors mode keeps and recolors, so focus stays visible there too.
 
-Items in menus, Select and Command mark the focused one with the `--accent` fill instead of a ring, as in shadcn/ui. That fill is faint (about 1.1:1 against the menu), so set a stronger `--accent` if your users need one.
+In menus, Select, Combobox and Command, the item you reach with the keyboard has the `--accent` fill and a 2px ring inside its edge, at least 3:1 against the fill and the menu. Pointing at an item only fills it. shadcn/ui shows the fill alone: the "shadcn/ui" contrast setting does the same, or set `--sb-menu-ring-opacity` to `0%`.
 
 ## Labels and names
 

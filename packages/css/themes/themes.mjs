@@ -345,7 +345,7 @@ function accentRing(accent, tokens) {
   });
 }
 
-/** Resolve a theme to { tokenName: [light, dark] } plus radius, font stacks and ring opacity. */
+/** Resolve a theme to { tokenName: [light, dark] } plus radius, font stacks and ring opacities. */
 export function resolveTheme({
   base = DEFAULT_THEME.base,
   accent = DEFAULT_THEME.accent,
@@ -376,7 +376,9 @@ export function resolveTheme({
   }
   // shadcn/ui draws its rings at half strength. The bridge reads this for every focus ring.
   const ringOpacity = contrastMode === "shadcn" ? "50%" : "100%";
-  return { tokens, radius, fonts: { sans: fontStack(font), mono: fonts.mono }, ringOpacity };
+  // The focused item of a menu has a ring too, where shadcn/ui only fills it.
+  const menuRingOpacity = contrastMode === "shadcn" ? "0%" : "100%";
+  return { tokens, radius, fonts: { sans: fontStack(font), mono: fonts.mono }, ringOpacity, menuRingOpacity };
 }
 
 /**
@@ -385,7 +387,7 @@ export function resolveTheme({
  * @param {object} opts   selector (default ":root"), layer (wrap in @layer custom), header (comment)
  */
 export function renderTheme(theme = DEFAULT_THEME, { selector = ":root", layer = true, header = true } = {}) {
-  const { tokens, radius, fonts: stacks, ringOpacity } = resolveTheme(theme);
+  const { tokens, radius, fonts: stacks, ringOpacity, menuRingOpacity } = resolveTheme(theme);
   const t = { ...DEFAULT_THEME, ...theme };
   const indent = layer ? "    " : "  ";
   const lines = [
@@ -393,6 +395,7 @@ export function renderTheme(theme = DEFAULT_THEME, { selector = ":root", layer =
     `${indent}--font-sans: ${stacks.sans};`,
     `${indent}--font-mono: ${stacks.mono};`,
     `${indent}--sb-ring-opacity: ${ringOpacity};`,
+    `${indent}--sb-menu-ring-opacity: ${menuRingOpacity};`,
   ];
   for (const [name, [light, dark]] of Object.entries(tokens)) {
     lines.push(`${indent}--${name}: ${light === dark ? light : `light-dark(${light}, ${dark})`};`);

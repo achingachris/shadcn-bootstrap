@@ -15,6 +15,13 @@ const bundles = {
   "Bootstrap 6": {
     ...readCss(join(css, "shadcn-bootstrap.css")),
     rings: ["primary", "secondary", "danger", "success", "warning", "info", "inverse"],
+    menuItems: [
+      [".menu-item:focus-visible", "--accent"],
+      [".menu-item.theme-danger:focus-visible", "tint"],
+      [".menu.select-content .menu-item:focus-visible", "--accent"],
+      [".menu[role=listbox] .menu-item.active", "--accent"],
+      [".command-item:focus-visible", "--accent"],
+    ],
     borders: [
       [".form-control", "--bs-control-border-color"],
       [".check", "--bs-check-border-color"],
@@ -28,6 +35,11 @@ const bundles = {
   "Bootstrap 5.3": {
     ...readCss(join(css, "v5/shadcn-bootstrap.css")),
     rings: ["primary", "secondary", "danger", "success", "warning", "info", "light", "dark"],
+    menuItems: [
+      [".dropdown-item:focus-visible", "--accent"],
+      [".dropdown-item.text-danger:focus-visible", "tint"],
+      [".command-item:focus-visible", "--accent"],
+    ],
     borders: [
       [".form-control", "border-color"],
       [".form-select", "border-color"],
@@ -63,6 +75,18 @@ describe.each(cases)("%s, %s, %s", (name, palette, mode) => {
       }
     }
     expect(ratio("--sidebar-ring", "--sidebar"), "sidebar ring").toBeGreaterThanOrEqual(EDGE);
+  });
+
+  test("the focused item of a menu", () => {
+    // The outline shorthand holds the color last; the tint is the destructive item's highlight.
+    const ring = (selector) => declared(selector, "outline").replace(/^2px solid /, "");
+    const tint = `color-mix(in oklch, var(--destructive) ${mode === "light" ? "10%" : "20%"}, transparent)`;
+    for (const [selector, fill] of bundle.menuItems) {
+      for (const surface of ["--popover", "--background"]) {
+        expect(ratio(ring(selector), surface), `${selector} on ${surface}`).toBeGreaterThanOrEqual(EDGE);
+        expect(ratio(ring(selector), surface, fill === "tint" ? tint : fill), `${selector} on its fill, ${surface}`).toBeGreaterThanOrEqual(EDGE);
+      }
+    }
   });
 
   test("control borders", () => {
@@ -137,8 +161,13 @@ function themeRatios(theme) {
   return modes.map((mode) => ({ mode, ratio: measure(vars, mode), ring }));
 }
 
+const menuRing = readCss(join(css, "shadcn-bootstrap.css")).declared(".menu-item:focus-visible", "outline").replace(/^2px solid /, "");
+
 function expectRing(theme) {
   for (const { mode, ratio, ring } of themeRatios(theme)) {
+    for (const surface of ["--popover", "--accent"]) {
+      expect(ratio(menuRing, surface), `${JSON.stringify(theme)} ${mode} menu ring on ${surface}`).toBeGreaterThanOrEqual(EDGE);
+    }
     for (const surface of ["--background", "--card"]) {
       expect(ratio(ring, surface), `${JSON.stringify(theme)} ${mode} ring on ${surface}`).toBeGreaterThanOrEqual(EDGE);
     }
@@ -182,6 +211,7 @@ describe("theme generator", () => {
     expect(tokens.ring).toEqual(["oklch(0.705 0.015 286.067)", "oklch(0.552 0.016 285.938)"]);
     expect(ringOpacity).toBe("50%");
     expect(renderTheme({ contrast: "shadcn" })).toContain("--sb-ring-opacity: 50%;");
+    expect(renderTheme({ contrast: "shadcn" })).toContain("--sb-menu-ring-opacity: 0%;");
   });
 
   test("an unknown contrast is an error", () => {

@@ -87,7 +87,7 @@ Base color and accent also take a custom color (a color picker or a hex value). 
 
 A font sets `--font-sans` to that family followed by a system fallback stack. The token only names the font: the generator prints the `<link>` tags that load it from Google Fonts next to the CSS, and those go in the page's `<head>` (or load the same family another way, such as self-hosted files or `next/font`).
 
-Contrast is "WCAG AA" by default: `--input` (control borders) and `--ring` reach 3:1 against the page and cards, and `--muted-foreground` reaches 4.5:1. "shadcn/ui" brings back shadcn/ui's lighter values for those tokens and sets `--sb-ring-opacity` to 50%, which is below AA. When you set `--ring`, `--input` or a `--bs-theme-focus-ring` by hand, keep it at 3:1 or more against `--background` and `--card`.
+Contrast is "WCAG AA" by default: `--input` (control borders) and `--ring` reach 3:1 against the page and cards, and `--muted-foreground` reaches 4.5:1. "shadcn/ui" brings back shadcn/ui's lighter values for those tokens and sets `--sb-ring-opacity` to 50% and `--sb-menu-ring-opacity` to 0% (no ring on the focused menu item), which is below AA. When you set `--ring`, `--input` or a `--bs-theme-focus-ring` by hand, keep it at 3:1 or more against `--background` and `--card`.
 
 Copy its output and either save it as your `tokens.css` or paste it after the shadcn-bootstrap bundle. The output starts with Bootstrap's layer-order statement and wraps `:root` in `@layer custom`, exactly like the shipped files; the generator and the build share one source, so it matches byte for byte.
 
