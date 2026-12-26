@@ -16,7 +16,7 @@ const TARGETS = [
  * after it, so there is somewhere for focus to escape to. `open(page, name, "fixture")` loads a React page of fixtures/.
  */
 export function onEveryTarget(component, define, { majors = [6, 5], sources = ["react", "html"] } = {}) {
-  const targets = shard(TARGETS.filter((t) => majors.includes(t.major) && sources.includes(t.source)), component);
+  const targets = shard(TARGETS.filter((t) => majors.includes(t.major) && sources.includes(t.source)), { name: component });
   // The server compiles a React app when it is first asked for, on every CPU for a few seconds. Ask
   // before any test of the file runs: a test that measures time would measure the compiler.
   beforeAll(() => Promise.all(targets.filter((t) => t.source === "react").map((t) => fetch(`${inject("server")}/react/${t.major}/`))));

@@ -4,14 +4,16 @@
 // overlay can't drop out of the suite unseen.
 import { describe, expect } from "vitest";
 import { test } from "../src/browser.mjs";
-import { componentPages, distinctBlockPages, largestFirst, shard } from "../src/pages.mjs";
+import { componentPages, distinctBlockPages, scanCost, shard } from "../src/pages.mjs";
 import { unopened, violations } from "./exceptions.js";
 
 const PHONE = { width: 375, height: 812 };
 // dashboard-01 has 75 triggers and loads again for most of them: 150 s or more on a busy CI runner when no
 // other Firefox is free to help.
 const PAGE_TIMEOUT = 360_000;
-const pages = largestFirst([...componentPages(), ...distinctBlockPages()]);
+const cost = new Map([...componentPages(), ...distinctBlockPages()].map((name) => [name, scanCost(name)]));
+// The slowest pages first: they start while there is other work to fill the wait.
+const pages = [...cost.keys()].sort((a, b) => cost.get(b) - cost.get(a));
 
 /**
  * Opens everything on the page and scans each state. Calls `report` for each axe result. Each trigger
@@ -91,7 +93,7 @@ async function scanPage(page, borrow, name, exceptions, report) {
 }
 
 describe("axe", () => {
-  test.for(shard(pages))("%s", { timeout: PAGE_TIMEOUT }, async (name, { page, borrow }) => {
+  test.for(shard(pages, { cost: (name) => cost.get(name) }))("%s", { timeout: PAGE_TIMEOUT }, async (name, { page, borrow }) => {
     const exceptions = violations.filter((e) => e.pages.includes(name));
     const allowed = unopened.filter((e) => e.pages.includes(name));
     const needed = new Set();

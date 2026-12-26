@@ -61,28 +61,31 @@ export function distinctBlockPages(root = ROOT) {
 }
 
 /**
- * The pages with the most markup first. They take longest, so they start while there is other work to
- * fill the wait, and `shard()` deals them out evenly.
+ * About how long axe takes on a page, in no unit: every trigger the test opens loads the page again.
+ * dashboard-01, 460 KB with 75 triggers, takes as long as a hundred others.
  */
-export function largestFirst(pages, root = ROOT) {
-  const size = (page) => {
-    const [first, name, file] = page.split("/");
-    return (first === "blocks" ? readBlock(root, name) : readExample(root, Number(first), name, file)).length;
-  };
-  const sizes = new Map(pages.map((page) => [page, size(page)]));
-  return [...pages].sort((a, b) => sizes.get(b) - sizes.get(a));
+export function scanCost(page, root = ROOT) {
+  const [first, name, file] = page.split("/");
+  const html = first === "blocks" ? readBlock(root, name) : readExample(root, Number(first), name, file);
+  return html.length * (2 + html.split("data-bs-toggle=").length - 1);
 }
 
 /**
  * This run's part of a list when `SHARD` is set: `SHARD=2/4` is the second of four. CI splits the suites so.
- * Short lists take a `name` to start from, or the first parts would get them all.
+ * Each item goes to the part with the least to do, so give `cost` for items that differ a lot, costliest
+ * first. Short lists take a `name` to start from, or the first parts would get them all.
  */
-export function shard(list, name = "") {
+export function shard(list, { name = "", cost = () => 1 } = {}) {
   if (!process.env.SHARD) return list;
   const [, n, of] = process.env.SHARD.match(/^([1-9]\d*)\/([1-9]\d*)$/)?.map(Number) ?? [];
   if (!n || n > of) throw new Error(`SHARD is "${process.env.SHARD}", not something like 2/4`);
   const start = [...name].reduce((sum, c) => sum + c.charCodeAt(0), 0);
-  return list.filter((_, i) => (start + i) % of === n - 1);
+  const parts = Array.from({ length: of }, (_, i) => ({ n: ((start + i) % of) + 1, load: 0 }));
+  return list.filter((item) => {
+    const part = parts.reduce((least, p) => (p.load < least.load ? p : least));
+    part.load += cost(item);
+    return part.n === n;
+  });
 }
 
 /** The sections of an example file, `<!-- example: Title -->` by title. */
