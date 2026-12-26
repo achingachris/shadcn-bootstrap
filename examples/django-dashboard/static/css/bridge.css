@@ -151,6 +151,8 @@
     --input: var(--border);
     --sidebar-border: var(--border);
     --muted-foreground: var(--foreground);
+    --ring: var(--border);
+    --sidebar-ring: var(--border);
     --sb-ring-opacity: 100%;
     --sb-menu-ring-opacity: 100%;
   }
@@ -533,5 +535,30 @@
   }
   [data-sb-theme] {
     font-family: var(--bs-body-font-family);
+  }
+}
+@layer custom {
+  .theme-danger:is(.theme-subtle, .badge-subtle, .btn-subtle, .avatar-subtle, .chip, .alert:not(.theme-danger), .list-group-item, .table, .table :is(tr, td, th), .accordion-item[open] > .accordion-header, .nav-link.active, .btn-text:is(:hover, :active, .active, .btn-check:has(input:checked)), a.badge-outline:hover),
+  .bg-subtle-danger {
+    --bs-danger-fg: var(--bs-danger-fg-emphasis);
+  }
+  .theme-success:is(.theme-subtle, .badge-subtle, .btn-subtle, .avatar-subtle, .chip, .alert:not(.theme-danger), .list-group-item, .table, .table :is(tr, td, th), .accordion-item[open] > .accordion-header, .nav-link.active, .btn-text:is(:hover, :active, .active, .btn-check:has(input:checked)), a.badge-outline:hover),
+  .bg-subtle-success {
+    --bs-success-fg: var(--bs-success-fg-emphasis);
+  }
+  .bg-muted-danger {
+    --bs-danger-fg: var(--bs-danger-fg-emphasis);
+  }
+  .bg-muted-success {
+    --bs-success-fg: var(--bs-success-fg-emphasis);
+  }
+  .bg-muted-info {
+    --bs-info-fg: var(--bs-info-fg-emphasis);
+  }
+  .bg-muted-accent {
+    --bs-accent-fg: var(--bs-accent-fg-emphasis);
+  }
+  :is(.theme-danger, .theme-success) :is(.theme-subtle, .badge-subtle, .btn-subtle, .avatar-subtle, .chip, .alert:not(.theme-danger), .list-group-item, .table, .table :is(tr, td, th), .accordion-item[open] > .accordion-header, .nav-link.active, .btn-text:is(:hover, :active, .active, .btn-check:has(input:checked)), a.badge-outline:hover) {
+    --bs-theme-fg: var(--bs-theme-fg-emphasis);
   }
 }

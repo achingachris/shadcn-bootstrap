@@ -215,6 +215,9 @@
     --input: var(--border);
     --sidebar-border: var(--border);
     --muted-foreground: var(--foreground);
+    // shadcn/ui's own ring, which a theme can ask for, is 2.6:1 even when drawn solid.
+    --ring: var(--border);
+    --sidebar-ring: var(--border);
     --sb-ring-opacity: 100%;
     --sb-menu-ring-opacity: 100%;
   }

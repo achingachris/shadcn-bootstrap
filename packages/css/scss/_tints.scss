@@ -1,0 +1,36 @@
+// Colored text on a tint of its own color. --bs-danger-fg and --bs-success-fg reach 4.5:1 on the
+// page, but only 4.2:1 on --bs-*-bg-subtle in light mode. Wherever Bootstrap pairs the two, the text
+// takes --bs-*-fg-emphasis, a step darker (lighter in dark mode). Text on the page keeps its color.
+//
+// Part of bridge.css too, because .theme-subtle and Bootstrap's components work without our partials.
+// Bootstrap 5 already puts its emphasis colors on tints: see v5/_bridge.scss for the exception.
+
+// What paints --bs-theme-bg-subtle behind --bs-theme-fg. A destructive alert stays on --card.
+$tints: ".theme-subtle, .badge-subtle, .btn-subtle, .avatar-subtle, .chip, .alert:not(.theme-danger), .list-group-item";
+$tints: "#{$tints}, .table, .table :is(tr, td, th), .accordion-item[open] > .accordion-header, .nav-link.active";
+$tints: "#{$tints}, .btn-text:is(:hover, :active, .active, .btn-check:has(input:checked)), a.badge-outline:hover";
+
+// The colors that miss 4.5:1 on their subtle tint, and those that miss it on their muted tint.
+$subtle: "danger", "success";
+$muted: "danger", "success", "info", "accent";
+
+@layer custom {
+  // Bootstrap sets --bs-theme-fg in a higher layer, from the variable changed here.
+  @each $theme in $subtle {
+    .theme-#{$theme}:is(#{$tints}),
+    .bg-subtle-#{$theme} {
+      --bs-#{$theme}-fg: var(--bs-#{$theme}-fg-emphasis);
+    }
+  }
+
+  @each $theme in $muted {
+    .bg-muted-#{$theme} {
+      --bs-#{$theme}-fg: var(--bs-#{$theme}-fg-emphasis);
+    }
+  }
+
+  // The theme class is on a parent. An element with one of its own keeps it, for the same reason.
+  :is(.theme-danger, .theme-success) :is(#{$tints}) {
+    --bs-theme-fg: var(--bs-theme-fg-emphasis);
+  }
+}

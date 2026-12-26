@@ -28,6 +28,7 @@ export function readCss(file) {
   return {
     vars: { ...layered, ...unlayered },
     contrastMore,
+    declares: (selector, prop) => plain.some((rule) => rule.selectors.includes(selector) && rule.nodes.some((node) => node.prop === prop)),
     /** The last value of `prop` in the rules for exactly `selector` (as Sass prints it). */
     declared(selector, prop) {
       const decls = plain.filter((rule) => rule.selectors.includes(selector)).flatMap((rule) => rule.nodes.filter((node) => node.prop === prop));

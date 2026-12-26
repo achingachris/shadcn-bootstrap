@@ -202,6 +202,14 @@ caption {
   }
 }
 
+// `.bg-danger-subtle.text-danger`: the plain color is 4.2:1 on its tint in light mode, so the text
+// takes the one Bootstrap has for it, .text-danger-emphasis.
+@each $theme in "success", "danger" {
+  .bg-#{$theme}-subtle {
+    --bs-#{$theme}-fg: var(--bs-#{$theme}-fg-emphasis);
+  }
+}
+
 // `.bg-primary.text-white` means "readable on primary". shadcn's primary is near white in dark mode
 // and its secondary is pale in light mode, so the text takes the fill's own contrast color.
 @each $theme in "primary", "secondary", "success", "danger", "warning", "info" {

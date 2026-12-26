@@ -47,6 +47,29 @@
     background-color: color-mix(in oklch, var(--bs-theme-bg) 80%, transparent);
   }
 
+  // Bootstrap's tinted and outlined colors, restated because .badge above sets the same tokens for
+  // the default badge, in a higher layer.
+  .badge-subtle[class*="theme-"] {
+    --bs-badge-color: var(--bs-theme-fg);
+    --bs-badge-bg: var(--bs-theme-bg-subtle);
+  }
+
+  .badge-outline[class*="theme-"] {
+    --bs-badge-color: var(--bs-theme-fg);
+    --bs-badge-bg: transparent;
+    --bs-badge-border-color: var(--bs-theme-border);
+  }
+
+  // These have no solid fill to fade on hover. They take the next tint, under text that reads on it.
+  a.badge.badge-subtle:hover {
+    color: var(--bs-theme-fg-emphasis);
+    background-color: var(--bs-theme-bg-muted);
+  }
+
+  a.badge.badge-outline[class*="theme-"]:hover {
+    background-color: var(--bs-theme-bg-subtle);
+  }
+
   .badge-outline:not([class*="theme-"]) {
     --bs-badge-color: var(--foreground);
     --bs-badge-bg: transparent;
