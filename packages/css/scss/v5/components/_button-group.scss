@@ -156,7 +156,7 @@ $last: ":nth-last-child(1 of :not(.dropdown-menu))";
   flex: 0 0 auto;
   align-self: stretch;
   width: 1px;
-  background-color: var(--input);
+  background-color: light-dark(var(--border), fill(15%));
 
   .btn-group-vertical > & {
     width: auto;

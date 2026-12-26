@@ -3,7 +3,6 @@
 //
 //   <select class="form-control"><option>…</option></select>
 //   size sm: add .form-control-sm
-// stylelint-disable selector-no-qualifying-type
 @layer custom {
   select.form-control {
     // Bootstrap draws the caret from these, and swaps in the -dark one under

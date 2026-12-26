@@ -148,14 +148,14 @@ export const themeScss = `@use "bootstrap/scss/bootstrap" with (
       "bg-subtle": light-dark(var(--teal-100), var(--teal-900)),
       "bg-muted": light-dark(var(--teal-200), var(--teal-800)),
       "border": light-dark(var(--teal-300), var(--teal-600)),
-      "focus-ring": color-mix(in oklch, var(--teal-500) 50%, transparent),
+      "focus-ring": var(--teal-600),
       "contrast": var(--white)
     ),
     "accent": null
   )
 );`;
 
-export const themeDemo = `<div class="d-flex flex-wrap align-items-center gap-2" style="--bs-theme-base: var(--bs-teal-600); --bs-theme-fg: light-dark(var(--bs-teal-700), var(--bs-teal-400)); --bs-theme-fg-emphasis: light-dark(var(--bs-teal-800), var(--bs-teal-200)); --bs-theme-bg: var(--bs-teal-600); --bs-theme-bg-subtle: light-dark(var(--bs-teal-100), var(--bs-teal-900)); --bs-theme-bg-muted: light-dark(var(--bs-teal-200), var(--bs-teal-800)); --bs-theme-border: light-dark(var(--bs-teal-300), var(--bs-teal-600)); --bs-theme-focus-ring: color-mix(in oklch, var(--bs-teal-500) 50%, transparent); --bs-theme-contrast: var(--bs-white)">
+export const themeDemo = `<div class="d-flex flex-wrap align-items-center gap-2" style="--bs-theme-base: var(--bs-teal-600); --bs-theme-fg: light-dark(var(--bs-teal-700), var(--bs-teal-400)); --bs-theme-fg-emphasis: light-dark(var(--bs-teal-800), var(--bs-teal-200)); --bs-theme-bg: var(--bs-teal-600); --bs-theme-bg-subtle: light-dark(var(--bs-teal-100), var(--bs-teal-900)); --bs-theme-bg-muted: light-dark(var(--bs-teal-200), var(--bs-teal-800)); --bs-theme-border: light-dark(var(--bs-teal-300), var(--bs-teal-600)); --bs-theme-focus-ring: var(--bs-teal-600); --bs-theme-contrast: var(--bs-white)">
   <button type="button" class="btn btn-solid">Brand</button>
   <button type="button" class="btn btn-outline">Outline</button>
   <span class="badge">Badge</span>

@@ -9,7 +9,7 @@
     --bs-control-font-size: 1rem;
     --bs-control-line-height: 1.5rem;
     --bs-control-fg: var(--foreground);
-    --bs-control-bg: light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent));
+    --bs-control-bg: #{$input-fill};
     --bs-control-border-color: var(--input);
     --bs-control-border-radius: var(--bs-radius-5);
     --bs-control-placeholder-color: var(--muted-foreground);

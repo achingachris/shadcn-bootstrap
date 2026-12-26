@@ -37,7 +37,7 @@ $fill-rtl: linear-gradient(
     }
   }
 
-  // shadcn shows a 4px ring on hover and focus, in --ring at 50%.
+  // shadcn shows a 4px ring on hover and focus, in --ring.
   .form-range-input {
     &:hover::-webkit-slider-thumb,
     &:focus-visible::-webkit-slider-thumb {

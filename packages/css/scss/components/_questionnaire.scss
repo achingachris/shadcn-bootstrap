@@ -22,8 +22,8 @@
     --sb-questionnaire-choice-padding-x: 1rem;
     --sb-questionnaire-choice-padding-y: 0.75rem;
     --sb-questionnaire-choice-radius: var(--bs-radius-6);
-    --sb-questionnaire-choice-bg: color-mix(in oklch, var(--input) 20%, transparent);
-    --sb-questionnaire-choice-hover-bg: color-mix(in oklch, var(--input) 40%, transparent);
+    --sb-questionnaire-choice-bg: #{light-dark(fill(2.2%), fill(3%))};
+    --sb-questionnaire-choice-hover-bg: #{light-dark(fill(4.4%), fill(6%))};
     --sb-questionnaire-choice-checked-bg: color-mix(in oklch, var(--primary) 10%, transparent);
     --sb-questionnaire-choice-checked-border: color-mix(in oklch, var(--primary) 40%, transparent);
 
@@ -120,7 +120,7 @@
     cursor: pointer;
     user-select: none;
     background-color: var(--sb-questionnaire-choice-bg);
-    border: var(--bs-border-width) solid var(--input);
+    border: var(--bs-border-width) solid var(--border);
     border-radius: var(--sb-questionnaire-choice-radius);
     outline: 0;
     transition: color 0.1s, background-color 0.1s, border-color 0.1s;
@@ -176,6 +176,11 @@
   .questionnaire-choice-description {
     font-weight: 400;
     color: var(--muted-foreground);
+
+    // Muted text is under 4.5:1 on the checked fill.
+    .questionnaire-choice:has(> :is(.radio, .check):checked) & {
+      color: var(--bs-fg-2);
+    }
   }
 
   .questionnaire-choice-shortcut {

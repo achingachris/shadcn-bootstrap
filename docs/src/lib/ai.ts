@@ -84,7 +84,7 @@ export function componentPrompt(c: ComponentPromptInput): string {
 }
 
 export interface ThemePromptInput {
-  /** The theme in words: "base color Zinc, accent Blue, radius 0.625rem, font Inter". */
+  /** The theme in words: "base color Zinc, accent Blue, radius 0.625rem, font Inter, contrast WCAG AA". */
   summary: string;
   /** The generator's CSS output (tokens.css). */
   css: string;

@@ -18,14 +18,11 @@
     --bs-form-floating-input-padding-b: 0.5rem;
     --bs-form-floating-label-height: 1.25rem;
     // The textarea label's backdrop must be opaque: it hides text scrolling under the label.
-    --bs-form-floating-label-bg: light-dark(var(--background), color-mix(in oklch, var(--input) 30%, var(--background)));
+    --bs-form-floating-label-bg: light-dark(var(--background), color-mix(in srgb, var(--foreground) 4.5%, var(--background)));
     --bs-form-floating-label-disabled-bg: var(--bs-form-floating-label-bg);
     // 0.875rem -> 0.75rem (text-sm -> text-xs), up into the top padding.
     --bs-form-floating-label-transform: scale(0.857) translateY(-0.625rem);
     --bs-form-floating-transition-duration: 0.15s;
-
-    // Block even on a custom element (Angular's <sb-floating-label>).
-    display: block;
 
     > label {
       font-size: 0.875rem;
@@ -55,7 +52,6 @@
       --bs-form-floating-height: 5.5rem;
     }
 
-    // stylelint-disable-next-line selector-no-qualifying-type
     > textarea.form-control {
       height: auto;
       min-height: var(--bs-form-floating-height);
@@ -64,6 +60,6 @@
 
   // Inside a card the textarea label's backdrop is the card's color.
   .card .form-floating {
-    --bs-form-floating-label-bg: light-dark(var(--card), color-mix(in oklch, var(--input) 30%, var(--card)));
+    --bs-form-floating-label-bg: light-dark(var(--card), color-mix(in srgb, var(--foreground) 4.5%, var(--card)));
   }
 }

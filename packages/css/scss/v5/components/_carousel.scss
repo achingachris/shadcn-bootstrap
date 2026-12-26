@@ -70,6 +70,7 @@ $arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBo
 .carousel-play-pause {
   position: absolute;
   top: calc(100% + 0.5rem);
+  // stylelint-disable-next-line property-disallowed-list -- centered with translate
   left: 50%;
   border-radius: 9999px;
   translate: -50% 0;
@@ -207,19 +208,18 @@ $arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBo
   transform: scaleX(-1);
 }
 
+.carousel-indicators {
+  margin-block-end: 0.5rem;
+}
+
+// 8px dots. Bootstrap clips the fill to the padding box, so the border makes each a 24px target
+// (WCAG 2.5.8).
 .carousel-indicators [data-bs-target] {
-  position: relative;
   width: 0.5rem;
   height: 0.5rem;
-  border: 0;
+  margin-inline: 0;
+  border: 0.5rem solid transparent;
   border-radius: 9999px;
-
-  // A bigger hit area than the dot.
-  &::after {
-    position: absolute;
-    inset: -0.5rem -3px;
-    content: "";
-  }
 
   &:focus-visible {
     @include focus-ring(2px);
