@@ -31,12 +31,12 @@ npm install
 | `npm run build` | Builds `dist/css`, validates and builds `dist/registry`, copies the CLI to `dist/bin`, regenerates `agents/IMPLEMENTATION_PLAN.md` |
 | `npm run build:css -- --v5` | Rebuilds only `dist/css/v5` (the Bootstrap 5.3 bundle and bridge) |
 | `npm run lint` | Stylelint over `packages/css/**/*.scss` |
-| `npm test` | Builds the CSS, registry and CLI, then runs the Vitest suites of the CLI (`packages/cli/test/`) and the CSS (`packages/css/test/`: contrast in the built CSS of both bundles) |
+| `npm test` | Builds the CSS, registry and CLI, then runs the Vitest suites that need no browser: the CLI (`packages/cli/test/`), the CSS (`packages/css/test/`: contrast in the built CSS of both bundles) and the helper scripts copied into HTML blocks (`packages/ui-tests/test/`) |
 | `npm run size` | Checks the gzipped CSS in `dist/` against its budget (`scripts/check-size.mjs`): 35 KB for the Bootstrap 6 bundle, 42 KB for 5.3, 4 KB for Bootstrap 6's tokens and bridge |
-| `npm run test:browser` | Behavior and axe checks in Firefox. Needs Firefox and geckodriver |
+| `npm run test:browser` | Keyboard and focus behavior (`-- behavior`) and axe on every example and HTML block (`-- a11y`), in headless Firefox, about 4 minutes. Add `-t 6/select` for one page. Needs Firefox and geckodriver on the `PATH`, or `FIREFOX_BIN` and `GECKODRIVER_PATH` |
 | `npm run test:install` | Installs the packed tarball in fresh Next.js, Vite, plain HTML and Django projects, on Bootstrap 6 and 5.3, and builds or checks them. `-- --framework next --bootstrap 5` runs one project. Django needs Python 3 and PyPI |
 | `npm run example:sync` | Copies the CLI's files into `examples/django-dashboard` again from `dist/`: run `npm run build` first. `npm test` fails while they are behind |
-| `npm run test:visual` | Compares screenshots with their baselines, in Firefox |
+| `npm run test:visual` | Compares screenshots of this checkout with a build of `origin/dev` (`-- --base <ref>` for another), in Firefox. No baselines are stored; the diffs are in `packages/ui-tests/.visual/report/index.html`. Run it after a Bootstrap bump |
 | `npm run typecheck` | Type-checks every registry component against React 19 (`tsc`). Covers the Bootstrap 6 and 5.3 versions. Pass `--component <name>` (repeatable) for those components and their dependencies, `--v5` for the Bootstrap 5.3 versions only, and `--block <name>` (repeatable) for those blocks. The full run is slow; CI runs it on every PR |
 | `npm run typecheck:changed` | Type-checks only what your branch changed since `origin/dev` (committed and uncommitted): a block, a component plus the components and blocks that use it, the Bootstrap 5.3 version of a changed component. Changes to `registry/_lib/`, `typecheck/`, the typecheck script or `package.json` run everything. Pass another base after `--`, e.g. `npm run typecheck:changed -- main`. This is the one to run while working |
 | `npm run docs:dev` | Docs site at http://localhost:4321 (also `.claude/launch.json` → `docs`) |
@@ -46,7 +46,7 @@ npm install
 
 The theme generator's font picker lists every Google Fonts family when `GOOGLE_FONTS_API_KEY` is set: copy `docs/.env.example` to `docs/.env` (gitignored) locally, and set the same variable in the Cloudflare Pages project (Settings → Variables and Secrets, for Production and Preview). The key is read at build time only (`docs/src/lib/google-fonts.ts`) and written into nothing: pages get the list as `/themes/fonts.json`. Without a key (CI, forks) the build uses the short list in `docs/src/lib/google-fonts-fallback.json`. Never give the variable a `PUBLIC_` prefix or read it in a client script.
 
-CI (`.github/workflows/ci.yml`) runs its jobs in parallel on Node 24, each after its own `npm ci`: `typecheck` (`npm run typecheck`), `test` (`npm audit` on the published package, `npm run lint`, `npm test`, `npm run size`), `docs` (`npm run docs:build`), `browser` (`npm run test:browser`), `install` (`npm run test:install`, one run per framework and Bootstrap version), `django-example` (the example app's tests, Python 3.13) and `visual` (`npm run test:visual`). The `build` job passes only when all of them did, except `visual`, which only reports: its screenshots are in the run's `visual-diffs` artifact. `build` is the required status check on `dev`, so keep its name and add any new job to its `needs`. A new push to a pull request cancels that PR's run in progress; runs on `main` and `dev` always finish.
+CI (`.github/workflows/ci.yml`) runs its jobs in parallel on Node 24, each after its own `npm ci`: `typecheck` (`npm run typecheck`), `test` (`npm audit` on the published package, `npm run lint`, `npm test`, `npm run size`), `docs` (`npm run docs:build`), `browser` (`npm run test:browser`), `install` (`npm run test:install`, one run per framework and Bootstrap version), `django-example` (the example app's tests, Python 3.13) and `visual` (`npm run test:visual`). The `build` job passes only when all of them did, except `visual`, which only reports, on pull requests: the changes are in the run's summary, the screenshots in its `visual-diffs` artifact. `build` is the required status check on `dev`, so keep its name and add any new job to its `needs`. A new push to a pull request cancels that PR's run in progress; runs on `main` and `dev` always finish.
 
 Actions are pinned to a full commit SHA with the version in a comment. Dependabot (`.github/dependabot.yml`) opens weekly PRs into `dev` for them, for the Django example's `requirements.txt` and for npm, except `bootstrap` and `bootstrap5`: a new Bootstrap version is a planned upgrade, and `package.json`'s peer range names the one Bootstrap 6 version we tested (`6.0.0-alpha.2`), so change both together.
 
@@ -78,6 +78,7 @@ registry/_v5/unsupported.json      What to use instead of the Bootstrap 6 only c
 registry/_lib/utils.ts             cn() helper the components use
 packages/cli/src/                  The CLI (`init`, `add`, `diff`, `list`, `theme`): plain ESM, no dependencies, Node 18+. Copied to dist/bin/ (the package's `bin`)
 scripts/                           build-css, build-registry, build-cli, build-plan, build-chart-examples, build-brand, typecheck-registry, check-size, test-install, sync-example (+ lib.mjs)
+packages/ui-tests/                 Browser tests in Firefox (behavior, axe, screenshots) and how to run them (README.md). axe results that are wrong go in a11y/exceptions.js, per page
 typecheck/                         Compilers and tsconfig for `npm run typecheck` (npm workspace, never published)
 docs/                              Astro docs site (npm workspace)
 docs/src/lib/bootstrap-coverage.ts Every page of Bootstrap 6's docs and where we cover it: drives the Customize, Layout, Content, Forms and Utilities menus, <BootstrapRef /> and /docs/bootstrap/
@@ -215,7 +216,7 @@ Blocks are listed in `blocks` in `registry/catalog.json` (a status per framework
 
 ## Verifying changes
 
-- `npm test` runs the CLI's Vitest suite (`packages/cli/test/`). Otherwise verification is: `npm run build` (the registry build fails on invalid manifests), `npm run lint`, `npm run typecheck:changed`, and a look at affected pages in the browser.
+- `npm test` runs the suites that need no browser. After changing a component's markup, behavior or colors, run its pages in the browser suite too: `npm run test:browser -- -t select`. Otherwise verification is: `npm run build` (the registry build fails on invalid manifests), `npm run lint`, `npm run typecheck:changed`, and a look at affected pages in the browser.
 - Keep checks proportional to the change. CI runs the full `npm run typecheck`, `npm test` and `npm run docs:build` on every PR, so don't repeat them locally after a small change:
   - CSS/SCSS-only changes: `npm run build:css` and `npm run lint`. No typecheck needed.
   - Component or block sources: `npm run typecheck:changed`, not the full `npm run typecheck`.
