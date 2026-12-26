@@ -1,6 +1,6 @@
-// The script a plain-HTML page adds for behavior the React components carry themselves (and for
-// Code Block's copy button, which React leaves to a click handler), as the Bootstrap 6 and 5.3 component pages show it. The docs run the same functions
-// on every page and preview.
+// The script a plain HTML page adds for behavior the React components carry themselves (and for
+// Code Block's copy button, which React leaves to a click handler), as the Bootstrap 6 and 5.3
+// component pages show it. The docs run the same functions on every page and preview.
 import { installCodeBlockCopyHelper } from "./code-block-copy-helper";
 import { installComboboxHelper } from "./combobox-helper";
 import { installContextMenuHelper } from "./context-menu-helper";
