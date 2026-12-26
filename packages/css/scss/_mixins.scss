@@ -21,6 +21,13 @@
 // shadcn's `shadow-xs`, used on inputs and outline buttons.
 $shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 5%);
 
+// Tailwind's `shadow-md` and `shadow-lg`, on menus, popovers, dialogs and sheets.
+$shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+
+// lucide `x`, drawn through Bootstrap's .btn-close mask.
+$close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M18 6 6 18'/%3e%3cpath d='m6 6 12 12'/%3e%3c/svg%3e");
+
 // Fills for controls. shadcn/ui takes them from --input (dark:bg-input/30, hover at /50); here
 // --input is a border color that has to reach 3:1, so they mix --foreground at the strength that
 // gives shadcn/ui's fills. $input-fill is transparent in light mode, as in shadcn/ui.

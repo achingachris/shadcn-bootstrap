@@ -16,6 +16,11 @@
     overflow: hidden;
     transition: color 0.15s, background-color 0.15s, box-shadow 0.15s;
   }
+  @media (prefers-reduced-motion: reduce) {
+    .badge {
+      transition: none;
+    }
+  }
   .badge svg {
     flex-shrink: 0;
     width: 0.75rem;

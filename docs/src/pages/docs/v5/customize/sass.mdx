@@ -112,7 +112,13 @@ And the maps and values that shape layout:
 
 A few values come from the bridge whatever you compile: the body font, the border radius scale, the focus ring, the eight theme colors, and the surface, text and border colors. Change those with tokens.
 
-shadcn-bootstrap's own CSS writes Bootstrap's default breakpoints as plain media queries: the input's font size switches at 768px, the Sidebar's desktop layout starts there, and Dialog's footer row starts at 576px. If you change `$grid-breakpoints`, check those components.
+shadcn-bootstrap's own CSS writes Bootstrap's default breakpoints as plain media queries. If you change `$grid-breakpoints`, check these components:
+
+| Breakpoint | Components |
+| --- | --- |
+| `sm` (576px) | Alert Dialog, Breadcrumb, Card, Chart, Dialog |
+| `md` (768px) | Drawer, Empty, Input, Input Group, Native Select, Sidebar |
+| Every one | Carousel, Dialog, Drawer, Dropdown Menu, List Group and Stepper, in their responsive classes (`.modal-fullscreen-md-down`, `.offcanvas-lg`, `.dropdown-menu-md-end`) |
 
 ## Maps
 

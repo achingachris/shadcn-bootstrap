@@ -39,7 +39,6 @@
 // A menu item may hold a dropdown menu (.dropdown-menu, display: contents) or a collapsible
 // (.collapsible) around its button and action; the item rules below see through both. .sidebar-icon-hidden hides anything (a group, a
 // card) while the sidebar is collapsed to icons, like shadcn's group-data-[collapsible=icon]:hidden.
-@use "../mixins" as *;
 
 $desktop: 768px; // Bootstrap's md, which .md:drawer switches at.
 $duration: 0.2s;
@@ -208,6 +207,10 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
       border: 0;
       outline: 0;
       transition: background-color $duration linear;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
 
       &::after {
         position: absolute;

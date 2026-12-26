@@ -21,7 +21,7 @@
     --bs-datepicker-border-color: var(--border);
     --bs-datepicker-border-width: 1px;
     --bs-datepicker-border-radius: var(--bs-radius-6);
-    --bs-datepicker-box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+    --bs-datepicker-box-shadow: #{$shadow-md};
     --bs-datepicker-font-size: 0.875rem;
     --bs-datepicker-min-width: 16.5rem;
     --bs-datepicker-header-font-weight: 500;

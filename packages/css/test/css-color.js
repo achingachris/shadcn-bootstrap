@@ -2,6 +2,7 @@
 // light-dark(), color-mix(), then alpha compositing and WCAG 2 contrast.
 import { readFileSync } from "node:fs";
 import postcss from "postcss";
+import { linearContrast, oklabToLinear } from "../themes/themes.mjs";
 
 /** The rules of a CSS file: declared(selector, prop) and the custom properties set on :root. */
 export function readCss(file) {
@@ -54,17 +55,6 @@ const number = (text) => (text.endsWith("%") ? parseFloat(text) / 100 : parseFlo
 // Colors are { lab: [L, a, b], alpha }, in OKLab.
 const fromOklch = (l, c, h, alpha = 1) => ({ lab: [l, c * Math.cos((h * Math.PI) / 180), c * Math.sin((h * Math.PI) / 180)], alpha });
 
-function toLinear([L, a, b]) {
-  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  return [
-    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
-  ].map((v) => Math.min(Math.max(v, 0), 1));
-}
-
 const encode = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
 const decode = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 
@@ -115,13 +105,11 @@ export function resolve(value, vars, mode) {
 
 /** Paints colors on top of each other, the first at the bottom: linear-light [r, g, b]. */
 function paint(layers) {
-  const rgb = layers.map(({ lab, alpha }) => ({ srgb: toLinear(lab).map(encode), alpha }));
+  const rgb = layers.map(({ lab, alpha }) => ({ srgb: oklabToLinear(...lab).map(encode), alpha }));
   return rgb.reduce((under, { srgb, alpha }) => srgb.map((v, i) => v * alpha + under[i] * (1 - alpha)), [1, 1, 1]).map(decode);
 }
 
 /** WCAG contrast of the last color against the ones below it, bottom first. */
 export function contrastOn(surfaces, color) {
-  const luminance = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  const [hi, lo] = [luminance(paint(surfaces)), luminance(paint([...surfaces, color]))].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
+  return linearContrast(paint(surfaces), paint([...surfaces, color]));
 }

@@ -15,9 +15,10 @@ const bundles = {
   "Bootstrap 6": {
     ...readCss(join(css, "shadcn-bootstrap.css")),
     rings: ["primary", "secondary", "danger", "success", "warning", "info", "inverse"],
+    destructiveItem: { fill: [".menu-item.theme-danger:hover", "background-color"], text: [".menu-item.theme-danger:hover", "color"] },
     menuItems: [
       [".menu-item:focus-visible", "--accent"],
-      [".menu-item.theme-danger:focus-visible", "tint"],
+      [".menu-item.theme-danger:focus-visible", "destructive item"],
       [".menu.select-content .menu-item:focus-visible", "--accent"],
       [".menu[role=listbox] .menu-item.active", "--accent"],
       [".command-item:focus-visible", "--accent"],
@@ -35,9 +36,10 @@ const bundles = {
   "Bootstrap 5.3": {
     ...readCss(join(css, "v5/shadcn-bootstrap.css")),
     rings: ["primary", "secondary", "danger", "success", "warning", "info", "light", "dark"],
+    destructiveItem: { fill: [".dropdown-item.text-danger", "--bs-dropdown-link-hover-bg"], text: [".dropdown-item.text-danger:hover", "--bs-danger-fg"] },
     menuItems: [
       [".dropdown-item:focus-visible", "--accent"],
-      [".dropdown-item.text-danger:focus-visible", "tint"],
+      [".dropdown-item.text-danger:focus-visible", "destructive item"],
       [".command-item:focus-visible", "--accent"],
     ],
     borders: [
@@ -78,13 +80,13 @@ describe.each(cases)("%s, %s, %s", (name, palette, mode) => {
   });
 
   test("the focused item of a menu", () => {
-    // The outline shorthand holds the color last; the tint is the destructive item's highlight.
+    // The outline shorthand holds the color last.
     const ring = (selector) => declared(selector, "outline").replace(/^2px solid /, "");
-    const tint = `color-mix(in oklch, var(--destructive) ${mode === "light" ? "10%" : "20%"}, transparent)`;
-    for (const [selector, fill] of bundle.menuItems) {
+    for (const [selector, name] of bundle.menuItems) {
+      const fill = name === "destructive item" ? declared(...bundle.destructiveItem.fill) : name;
       for (const surface of ["--popover", "--background"]) {
         expect(ratio(ring(selector), surface), `${selector} on ${surface}`).toBeGreaterThanOrEqual(EDGE);
-        expect(ratio(ring(selector), surface, fill === "tint" ? tint : fill), `${selector} on its fill, ${surface}`).toBeGreaterThanOrEqual(EDGE);
+        expect(ratio(ring(selector), surface, fill), `${selector} on its fill, ${surface}`).toBeGreaterThanOrEqual(EDGE);
       }
     }
   });
@@ -117,9 +119,9 @@ describe.each(cases)("%s, %s, %s", (name, palette, mode) => {
     const error = { bg: declared(".attachment-error", "--sb-attachment-bg"), text: declared(".attachment-error", "--sb-attachment-color") };
     expect(ratio(error.text, "--background", error.bg), "failed attachment").toBeGreaterThanOrEqual(TEXT);
 
-    // The highlighted destructive item of a menu: a tint of --destructive on the popover.
-    const tint = mode === "light" ? "10%" : "20%";
-    expect(ratio("--bs-danger-fg-emphasis", "--popover", `color-mix(in oklch, var(--destructive) ${tint}, transparent)`), "destructive menu item").toBeGreaterThanOrEqual(TEXT);
+    // The highlighted destructive item of a menu.
+    const { fill, text } = bundle.destructiveItem;
+    expect(ratio(declared(...text), "--popover", declared(...fill)), "destructive menu item").toBeGreaterThanOrEqual(TEXT);
 
     const choice = (state) => declared(".questionnaire", `--sb-questionnaire-choice-${state}`);
     for (const state of ["bg", "hover-bg"]) {
@@ -149,6 +151,21 @@ describe.each(cases)("%s, %s, %s", (name, palette, mode) => {
       expect(more("--muted-foreground", surface), `muted text on ${surface}`).toBeGreaterThanOrEqual(7);
     }
   });
+});
+
+// Published values, so a slip in the color maths can't hide a failure above.
+test("the color maths agrees with known contrast ratios", () => {
+  const on = (surface, color) => contrastOn([resolve(surface, {}, "light")], resolve(color, {}, "light"));
+  const [white, black] = ["oklch(1 0 0)", "oklch(0 0 0)"];
+  expect(on(white, black)).toBeCloseTo(21, 2);
+  expect(on(white, white)).toBe(1);
+  // sRGB red, lime, blue and #767676, the lightest gray that reaches 4.5:1 on white.
+  expect(on(white, "oklch(0.62796 0.25768 29.234)")).toBeCloseTo(4, 1);
+  expect(on(white, "oklch(0.86644 0.29483 142.495)")).toBeCloseTo(1.37, 1);
+  expect(on(white, "oklch(0.45201 0.31321 264.052)")).toBeCloseTo(8.59, 1);
+  expect(on(white, "oklch(0.56552 0 0)")).toBeCloseTo(4.54, 1);
+  // Half-transparent black over white is #808080 (rgb blending, not linear light).
+  expect(on(white, "color-mix(in oklch, oklch(0 0 0) 50%, transparent)")).toBeCloseTo(3.98, 1);
 });
 
 // The theme generator's themes, from the functions it calls.
