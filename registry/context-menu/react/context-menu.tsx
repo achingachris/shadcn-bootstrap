@@ -62,7 +62,8 @@ function openFromKeyboard(trigger: Element, focused: HTMLElement) {
   const bottom = Math.min(box.bottom, window.innerHeight);
   anchor.addEventListener(
     "shown.bs.menu",
-    () => trigger.closest(".context-menu")?.querySelector<HTMLElement>(".menu-item:not(.disabled, :disabled)")?.focus(),
+    // The area can hold a menu of its own, such as a Dropdown Menu: only look in the one after it.
+    () => trigger.closest(".context-menu")?.querySelector<HTMLElement>(":scope > .menu .menu-item:not(.disabled, :disabled)")?.focus(),
     { once: true },
   );
   openContextMenu(trigger, box.left + box.width / 2, (top + bottom) / 2);
@@ -153,6 +154,10 @@ function ContextMenuTrigger({ className, asChild = false, disabled, onContextMen
     return React.cloneElement(children, {
       ...attrs,
       ...(child.tabIndex !== undefined && { tabIndex: child.tabIndex }),
+      onContextMenu: (event: React.MouseEvent<HTMLDivElement>) => {
+        child.onContextMenu?.(event);
+        handler(event);
+      },
       onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => {
         child.onKeyDown?.(event);
         keyHandler(event);
