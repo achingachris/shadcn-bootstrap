@@ -78,7 +78,19 @@ function Tabs({ className, value, defaultValue, onValueChange, orientation = "ho
   );
 }
 
-function TabsList({ className, variant = "default", ...props }: React.ComponentProps<"div"> & { variant?: "default" | "line" }) {
+// Bootstrap's ArrowRight is always the next tab, which is the one on the left in a right-to-left list.
+// Hand it the other arrow there. On the way down, before Bootstrap's listener on the tab itself.
+function swapArrows(event: React.KeyboardEvent<HTMLElement>) {
+  const { key, target, currentTarget: list, nativeEvent } = event;
+  if ((key !== "ArrowLeft" && key !== "ArrowRight") || !nativeEvent.isTrusted || event.defaultPrevented) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || !(target as Element).matches("[data-bs-toggle=tab]")) return;
+  if (list.getAttribute("aria-orientation") === "vertical" || getComputedStyle(list).direction !== "rtl") return;
+  event.preventDefault();
+  event.stopPropagation();
+  target.dispatchEvent(new KeyboardEvent("keydown", { key: key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft", cancelable: true }));
+}
+
+function TabsList({ className, variant = "default", onKeyDownCapture, ...props }: React.ComponentProps<"div"> & { variant?: "default" | "line" }) {
   const ctx = React.useContext(TabsContext);
   return (
     <div
@@ -87,6 +99,10 @@ function TabsList({ className, variant = "default", ...props }: React.ComponentP
       role="tablist"
       aria-orientation={ctx?.orientation}
       className={cn("nav tabs-list", variant === "line" && "tabs-list-line", className)}
+      onKeyDownCapture={(event) => {
+        onKeyDownCapture?.(event);
+        swapArrows(event);
+      }}
       {...props}
     />
   );

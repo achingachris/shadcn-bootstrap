@@ -50,6 +50,33 @@ onEveryTarget("tabs", ({ test, open }) => {
     await expectSelected(page, expect, 0, "ArrowUp");
   });
 
+  test("right to left, ArrowLeft is the next tab and ArrowRight the previous", async ({ page, expect }) => {
+    await open(page, "Line"); // Three tabs: with two, both arrows reach the other one.
+    await page.run(() => (document.documentElement.dir = "rtl"));
+    const last = (await tabs(page)).length - 1;
+    await focus(page, "main [role=tab][aria-selected=true]");
+    await page.press("ArrowLeft");
+    await expectSelected(page, expect, 1, "ArrowLeft");
+    await page.press("ArrowRight");
+    await expectSelected(page, expect, 0, "ArrowRight");
+    await page.press("ArrowRight");
+    await expectSelected(page, expect, last, "ArrowRight on the first tab");
+    await page.press("Home");
+    await expectSelected(page, expect, 0, "Home");
+  });
+
+  test("right to left, a vertical list keeps its keys", async ({ page, expect }) => {
+    await open(page, "Vertical");
+    await page.run(() => (document.documentElement.dir = "rtl"));
+    await focus(page, "main [role=tab][aria-selected=true]");
+    await page.press("ArrowDown");
+    await expectSelected(page, expect, 1, "ArrowDown");
+    await page.press("ArrowUp");
+    await expectSelected(page, expect, 0, "ArrowUp");
+    await page.press("ArrowRight");
+    await expectSelected(page, expect, 1, "ArrowRight");
+  });
+
   test("a disabled tab is skipped", async ({ page, expect }) => {
     await open(page, "Disabled");
     const all = await tabs(page);

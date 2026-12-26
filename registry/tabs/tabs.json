@@ -48,5 +48,8 @@
       "name": "line",
       "classes": "nav tabs-list tabs-list-line"
     }
+  ],
+  "notes": [
+    "In a right-to-left page the left arrow moves to the next tab, which is on that side. Bootstrap always takes the right arrow for that. The React component swaps the two; in plain HTML, right-to-left pages need the script below, which does the same. Vertical tabs keep Bootstrap's keys."
   ]
 }

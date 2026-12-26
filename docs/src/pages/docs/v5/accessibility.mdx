@@ -18,7 +18,8 @@ shadcn/ui builds on Radix, which handles focus, keyboard and ARIA in JavaScript.
 | Context Menu | The same keys as Dropdown Menu. Shift+F10 or the Menu key opens it on its first item, and focus returns to the trigger when it closes (plain HTML needs the script on [its page](/docs/v5/components/context-menu/#notes)) |
 | Navigation Menu | Tab moves through the triggers and links, Enter or Space opens a trigger, Escape closes the panel. The arrow keys do not move between links: they aren't `.dropdown-item`s, which Bootstrap's keyboard handling works on |
 | Native Select | The browser's own `<select>`: keyboard, typeahead and the phone's picker |
-| Tabs | `role="tablist"`, arrow keys, Home and End between tabs, the panel linked with `aria-controls` |
+| Tabs | `role="tablist"`, arrow keys, Home and End between tabs, the panel linked with `aria-controls`; right to left, the left arrow is the next tab (plain HTML needs the script on [its page](/docs/v5/components/tabs/#notes)) |
+| Table | A table too wide for its container scrolls sideways, and its container takes keyboard focus while it does (plain HTML needs [three attributes](/docs/v5/components/table/#notes)) |
 | Accordion | Native `<details>` and `<summary>`: keyboard and open state come from the browser |
 | Collapsible | Bootstrap's collapse, with `aria-expanded` on the trigger |
 | Popover | The native `popover` attribute: light dismiss, Escape, top layer |

@@ -7,6 +7,7 @@ import { installContextMenuHelper } from "./context-menu-helper";
 import { installDropdownMenuHelper } from "./dropdown-menu-helper";
 import { installHoverCardHelper } from "./hover-card-helper";
 import { installMenuFocusHelper } from "./menu-focus-helper";
+import { installTabsHelper } from "./tabs-helper";
 import { installTooltipHelper } from "./tooltip-helper";
 
 type Helper = (doc: Document) => void;
@@ -19,6 +20,7 @@ const helpers: Record<string, Helper[]> = {
   "dropdown-menu": [installMenuFocusHelper],
   menubar: [installMenuFocusHelper],
   "hover-card": [installHoverCardHelper],
+  tabs: [installTabsHelper],
 };
 
 /** On Bootstrap 5.3, where these differ. */
