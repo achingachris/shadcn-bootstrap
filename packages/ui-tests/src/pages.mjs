@@ -61,6 +61,19 @@ export function distinctBlockPages(root = ROOT) {
 }
 
 /**
+ * The pages with the most markup first. They take longest, so they start while there is other work to
+ * fill the wait, and `shard()` deals them out evenly.
+ */
+export function largestFirst(pages, root = ROOT) {
+  const size = (page) => {
+    const [first, name, file] = page.split("/");
+    return (first === "blocks" ? readBlock(root, name) : readExample(root, Number(first), name, file)).length;
+  };
+  const sizes = new Map(pages.map((page) => [page, size(page)]));
+  return [...pages].sort((a, b) => sizes.get(b) - sizes.get(a));
+}
+
+/**
  * This run's part of a list when `SHARD` is set: `SHARD=2/4` is the second of four. CI splits the suites so.
  * Short lists take a `name` to start from, or the first parts would get them all.
  */
