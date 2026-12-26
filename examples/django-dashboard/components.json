@@ -112,7 +112,7 @@
     "chart": {
       "version": "0.0.9",
       "files": {
-        "static/css/components/chart.css": "ee1080d63534d55087eeab1c8fa1283a0ca0c57f5cc3bc13e575d985a7cc5d77"
+        "static/css/components/chart.css": "8249454ac75fdf678811e9d96fc569a9b0db66fe26f1cef63793e2c0de35b4f5"
       }
     },
     "pagination": {
