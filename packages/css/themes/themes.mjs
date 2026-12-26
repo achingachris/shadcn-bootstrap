@@ -407,6 +407,3 @@ export function renderTheme(theme = DEFAULT_THEME, { selector = ":root", layer =
     : "";
   return layer ? `${head}${LAYER_ORDER}\n\n@layer custom {\n${block}\n}\n` : `${head}${block}\n`;
 }
-
-/** Token names in display order (for docs tables). */
-export const tokenNames = ["radius", ...Object.keys(baseColors.zinc.tokens)];
