@@ -14,9 +14,10 @@ shadcn/ui builds on Radix, which handles focus, keyboard and ARIA in JavaScript.
 | Component | What you get |
 | --- | --- |
 | Dialog, Alert Dialog, Sheet, Drawer | Native `<dialog>` opened with `showModal()`: focus moves in, the page behind is inert, Escape closes, focus returns to the trigger |
-| Dropdown Menu, Context Menu, Menubar | Arrow keys, Home and End, Escape closes, sub-menus open with the arrow key. Bootstrap's menus have no type-to-jump (typeahead) |
+| Dropdown Menu, Menubar | Arrow keys, Home and End, Escape closes, sub-menus open with the arrow key. Bootstrap's menus have no type-to-jump (typeahead) |
+| Context Menu | The same keys as Dropdown Menu. Shift+F10 or the Menu key opens it on its first item, and focus returns to the trigger when it closes (plain HTML needs the script on [its page](/docs/components/context-menu/#notes)) |
 | Navigation Menu | Tab moves through the triggers and links, Enter or Space opens a trigger, Escape closes the panel. The arrow keys do not move between links: its links are not `.menu-item`s, which Bootstrap's menu keyboard handling works on |
-| Select, Combobox | `role="combobox"` and `listbox`, arrow keys, `aria-expanded` and `aria-selected` kept in sync. Only Combobox has a search field that filters the list; Select does not filter |
+| Select, Combobox | `role="combobox"` and `listbox`, with `aria-expanded` and `aria-selected` kept in sync. Arrow Up or Down opens the list; the arrow keys, Home and End move through all its options, grouped ones too. Only Combobox has a search field that filters the list. Plain HTML with groups or a search field needs the script on the [Select](/docs/components/select/#notes) or [Combobox](/docs/components/combobox/#notes) page |
 | Tabs | `role="tablist"`, arrow keys between tabs, the panel linked with `aria-controls` |
 | Accordion | Native `<details>` and `<summary>`: keyboard and open state come from the browser |
 | Collapsible | Bootstrap's collapse, with `aria-expanded` on the trigger |

@@ -14,7 +14,8 @@ shadcn/ui builds on Radix, which handles focus, keyboard and ARIA in JavaScript.
 | Component | What you get |
 | --- | --- |
 | Dialog, Alert Dialog, Sheet, Drawer | Bootstrap's Modal and Offcanvas: Tab stays inside, Escape closes, focus returns to the trigger, `role="dialog"` and `aria-modal` while open |
-| Dropdown Menu, Context Menu, Menubar | Arrow keys, Escape closes. The components add Home, End and submenus that open with the arrow key. There is no type-to-jump (typeahead) |
+| Dropdown Menu, Menubar | Arrow keys, Escape closes. The components add Home, End and submenus that open with the arrow key. There is no type-to-jump (typeahead) |
+| Context Menu | The same keys as Dropdown Menu. Shift+F10 or the Menu key opens it on its first item, and focus returns to the trigger when it closes (plain HTML needs the script on [its page](/docs/v5/components/context-menu/#notes)) |
 | Navigation Menu | Tab moves through the triggers and links, Enter or Space opens a trigger, Escape closes the panel. The arrow keys do not move between links: they aren't `.dropdown-item`s, which Bootstrap's keyboard handling works on |
 | Native Select | The browser's own `<select>`: keyboard, typeahead and the phone's picker |
 | Tabs | `role="tablist"`, arrow keys, Home and End between tabs, the panel linked with `aria-controls` |
