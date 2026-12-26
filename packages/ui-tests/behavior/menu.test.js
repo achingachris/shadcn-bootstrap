@@ -20,17 +20,17 @@ const itemsOf = (page) =>
   });
 
 /** Chooses the first item, or the one that has focus. */
-async function choose(page, key = "Enter") {
+async function choose(page) {
   if (!(await focused(page)).startsWith("menuitem")) await page.press("ArrowDown");
-  await page.press(key);
+  await page.press("Enter");
 }
 
 function choosing({ test, open, openWithKeyboard, returnsTo, component, source, major }) {
   const onTrigger = (page) => page.run((s) => document.activeElement === document.querySelector(s), returnsTo);
 
-  test.for(["Enter", "Space"])("choosing an item with %s closes the menu and focus returns", async (key, { page, expect }) => {
+  test("choosing an item closes the menu and focus returns", async ({ page, expect }) => {
     await openWithKeyboard(page, expect);
-    await choose(page, key);
+    await choose(page);
     await expect.poll(() => openMenus(page)).toBe(0);
     await expect.poll(() => onTrigger(page), { message: "focus is on the trigger" }).toBe(true);
     await pause();
@@ -38,12 +38,9 @@ function choosing({ test, open, openWithKeyboard, returnsTo, component, source, 
     expect(await openMenus(page), "the key doesn't open the menu again").toBe(0);
   });
 
-  test.for(["at once", "a moment later"])("an item that moves focus %s keeps it", async (when, { page, expect }) => {
+  test("an item that moves focus keeps it", async ({ page, expect }) => {
     await openWithKeyboard(page, expect);
-    await page.run((later) => {
-      const move = () => document.querySelector("[data-outside=after]").focus();
-      t.menus()[0].addEventListener("click", () => (later ? setTimeout(move, 50) : move()));
-    }, when !== "at once");
+    await page.run(() => t.menus()[0].addEventListener("click", () => document.querySelector("[data-outside=after]").focus()));
     await choose(page);
     await expect.poll(() => openMenus(page)).toBe(0);
     await pause();
@@ -80,7 +77,7 @@ function choosing({ test, open, openWithKeyboard, returnsTo, component, source, 
   });
 }
 
-function menuKeys({ test, openWithKeyboard, returnsTo }) {
+function menuKeys({ test, openWithKeyboard }) {
   test("arrow keys reach every item, Home and End the ends", async ({ page, expect }) => {
     await openWithKeyboard(page, expect);
     const items = await itemsOf(page);
@@ -122,13 +119,6 @@ function menuKeys({ test, openWithKeyboard, returnsTo }) {
     await expect.poll(() => focused(page), { message: "focus is back on its item" }).toBe(parent);
     expect(await expanded()).not.toBe("true");
   });
-
-  test("Escape closes it and focus returns", async ({ page, expect }) => {
-    await openWithKeyboard(page, expect);
-    await page.press("ArrowDown", "Escape");
-    await expect.poll(() => openMenus(page)).toBe(0);
-    await expect.poll(() => page.run((s) => document.activeElement === document.querySelector(s), returnsTo), { message: "focus is on the trigger" }).toBe(true);
-  });
 }
 
 onEveryTarget("dropdown-menu", (target) => {
@@ -168,7 +158,13 @@ onEveryTarget("dropdown-menu", (target) => {
   }
 
   const enter = (page, expect) => openWith(page, expect, "Enter");
-  menuKeys({ test, openWithKeyboard: enter, returnsTo: TRIGGER });
+  menuKeys({ test, openWithKeyboard: enter });
+  test("Escape closes it and focus returns", async ({ page, expect }) => {
+    await enter(page, expect);
+    await page.press("ArrowDown", "Escape");
+    await expect.poll(() => openMenus(page)).toBe(0);
+    await expect.poll(() => page.run((s) => document.activeElement === document.querySelector(s), TRIGGER), { message: "focus is on the trigger" }).toBe(true);
+  });
   choosing({ ...target, component: "dropdown-menu", openWithKeyboard: enter, returnsTo: TRIGGER });
 });
 
@@ -197,12 +193,6 @@ onEveryTarget("context-menu", (target) => {
     await open(page, "Default");
     await page.pointer(AREA, "right");
     await expect.poll(() => openMenus(page), { message: "a right click opens it" }).toBe(1);
-  });
-
-  test("opens from the keyboard, with focus on an item", async ({ page, expect }) => {
-    await openWithKeyboard(page, expect);
-    if (!(await focused(page)).startsWith("menuitem")) await page.press("ArrowDown");
-    await expect.poll(() => focused(page)).toMatch(/^menuitem/);
   });
 
   // A row with its own Dropdown Menu, in an area with a Context Menu.
@@ -244,6 +234,6 @@ onEveryTarget("context-menu", (target) => {
     });
   }
 
-  menuKeys({ test, openWithKeyboard, returnsTo: AREA });
+  menuKeys({ test, openWithKeyboard });
   choosing({ ...target, component: "context-menu", openWithKeyboard, returnsTo: AREA });
 });

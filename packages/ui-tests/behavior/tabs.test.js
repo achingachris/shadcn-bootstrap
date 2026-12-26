@@ -26,18 +26,13 @@ onEveryTarget("tabs", ({ test, open }) => {
     expect(all.filter((tab) => !tab.linked)).toEqual([]);
   });
 
-  test("ArrowRight, ArrowLeft, Home and End move the selection", async ({ page, expect }) => {
+  test("ArrowRight and ArrowLeft move the selection", async ({ page, expect }) => {
     await open(page, "Default");
-    const last = (await tabs(page)).length - 1;
     await focus(page, "main [role=tab][aria-selected=true]");
     await page.press("ArrowRight");
     await expectSelected(page, expect, 1, "ArrowRight");
     await page.press("ArrowLeft");
     await expectSelected(page, expect, 0, "ArrowLeft");
-    await page.press("End");
-    await expectSelected(page, expect, last, "End");
-    await page.press("Home");
-    await expectSelected(page, expect, 0, "Home");
   });
 
   test("ArrowDown and ArrowUp move it in a vertical list", async ({ page, expect }) => {

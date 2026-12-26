@@ -5,7 +5,7 @@
 import sharp from "sharp";
 import { describe } from "vitest";
 import { test } from "../src/browser.mjs";
-import { componentPages } from "../src/pages.mjs";
+import { componentPages, shard } from "../src/pages.mjs";
 
 const MODES = {
   light: { theme: "light" },
@@ -75,7 +75,7 @@ function collect() {
 }
 
 describe("focus indicator", () => {
-  test.for(componentPages())("%s", async (name, { page }) => {
+  test.for(shard(componentPages()))("%s", async (name, { page }) => {
     const problems = new Map();
     let mode;
     let seen;

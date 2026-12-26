@@ -6,12 +6,14 @@ Three suites that need a real browser. They run in headless Firefox through Webd
 | --- | --- |
 | `npm run test:browser` | `behavior/` and `a11y/`, after building the CSS and the registry |
 | `npm run test:browser -- behavior` | Keyboard and focus behavior: Dialog, Sheet, Drawer, Dropdown Menu, Menubar, Context Menu, Select, Combobox, Tabs, Toast, Tooltip, Hover Card. React components and plain HTML, Bootstrap 6 and 5.3 |
-| `npm run test:browser -- a11y` | axe-core on every `*.example.html` (6 and 5.3) and every HTML block, light and dark, as loaded at 1280px and 375px and with each overlay open |
+| `npm run test:browser -- a11y` | axe-core on every `*.example.html` (6 and 5.3) and every HTML block that isn't a copy of a gallery chart, light and dark, as loaded at 1280px and 375px and with each overlay open |
 | `npm run test:browser -- focus` | Every control in every `*.example.html` (6 and 5.3) shows a focus indicator of 3:1 or more: with a real Tab key in light, dark and forced colors and at 375px, then inside each menu, dialog and panel in forced colors |
 | `npm run test:browser -- forced` | The selected item of each component takes the system's selection colors in forced colors |
 | `npm run test:visual` | Screenshots of this checkout against those of a base build |
 
 Add `-t <text>` to run some tests: `npm run test:browser -- a11y -t 6/select`, `npm run test:visual -- -t blocks/login-03`.
+
+`SHARD=2/4 npm run test:browser` runs the second of four parts, which is how CI spreads the suites over runners. Every list of pages or targets goes through `shard()` in `src/pages.mjs`; a new suite that doesn't runs in full on each of them.
 
 ## Firefox and geckodriver
 
@@ -38,6 +40,8 @@ Rules tagged `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22a` and `wcag22aa
 On each page the test finds everything that opens something (`src/client.js`): menus and submenus, dialogs, drawers, tooltips, popovers, hover cards, context menus, comboboxes, date pickers, collapses, tabs, `<details>`. It opens them one by one, including those inside others, and scans what appeared. Triggers with the same markup are opened once. Then the page is scanned again at 375px, where a table can scroll or text wrap, and whatever couldn't be opened at 1280px is tried there, which covers drawers only phones have. A trigger that opens nothing fails the page, so an overlay can't drop out of the suite unnoticed. So does a script error, at load or later.
 
 `a11y/exceptions.js` holds results axe gets wrong (`violations`: pages, one rule, a selector and the reason) and triggers that rightly open nothing (`unopened`). An entry that a page no longer needs fails that page.
+
+`npm run build:charts` writes the `chart-<type>-<variant>` blocks from the same markup as the galleries, so scanning both would test each chart twice. `distinctBlockPages()` compares them and leaves a block out only while its chart is in the gallery as it is.
 
 ### Focus and forced colors
 

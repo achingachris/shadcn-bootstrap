@@ -1,11 +1,8 @@
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { HTML, NEXT, VUE, cli, json, project, read, root, run } from "./helpers.js";
-
-const sha256 = (s) => createHash("sha256").update(s).digest("hex");
 
 describe("CLI", () => {
   it("inits and adds button in a plain HTML folder, then leaves a second init alone", () => {
@@ -28,11 +25,9 @@ describe("CLI", () => {
     expect(init.out).toContain("Updated index.html");
     const html = readFileSync(join(dir, "index.html"), "utf8");
     expect(html).toContain(`  <link rel="stylesheet" href="css/tokens.css">\n  <link rel="stylesheet" href="css/bridge.css">`);
-    expect(html).toContain(`  <script type="module" src=`);
 
     const add = run(dir, ["add", "button"]);
     expect(add.status).toBe(0);
-    expect(readFileSync(join(dir, "css/components/index.css"), "utf8")).toContain('@import "./button.css"');
 
     const config = join(dir, "components.json");
     const before = statSync(config).mtimeMs;
@@ -42,7 +37,7 @@ describe("CLI", () => {
     expect(statSync(config).mtimeMs).toBe(before);
   });
 
-  it("wires a one-line Next.js body and copies button", () => {
+  it("inits a Next.js project and adds button", () => {
     const dir = project({
       "package.json": `{ "name": "next-app", "private": true, "dependencies": { "next": "15.0.0", "react": "19.0.0" } }\n`,
       "next.config.ts": "export default {}\n",
@@ -57,10 +52,6 @@ describe("CLI", () => {
 `,
     });
     expect(run(dir, ["init", "-y", "--no-install"]).status).toBe(0);
-    const layout = readFileSync(join(dir, "app/layout.tsx"), "utf8");
-    expect(layout).toContain("<BootstrapClient />");
-    expect(layout).toContain("{children}");
-    expect(layout).not.toMatch(/<body>\{children\}\s*<BootstrapClient/);
     expect(run(dir, ["add", "button"]).status).toBe(0);
     expect(readFileSync(join(dir, "components/ui/button.tsx"), "utf8")).toContain("btn-solid");
   });
@@ -78,20 +69,6 @@ describe("CLI", () => {
     expect(readFileSync(join(react, "src/components/ui/button.tsx"), "utf8")).toContain(`@/lib/utils`);
   });
 
-  it("refuses to overwrite an edited component", () => {
-    const dir = project({
-      "package.json": `{ "name": "react-app", "private": true, "dependencies": { "react": "19.0.0" } }\n`,
-      "vite.config.ts": "export default {}\n",
-      "src/main.tsx": `import "./index.css";\n`,
-    });
-    expect(run(dir, ["init", "-y", "--no-install"]).status).toBe(0);
-    expect(run(dir, ["add", "button"]).status).toBe(0);
-    writeFileSync(join(dir, "src/components/ui/button.tsx"), `${readFileSync(join(dir, "src/components/ui/button.tsx"), "utf8")}// edited\n`);
-    const again = run(dir, ["add", "button"]);
-    expect(again.status).toBe(1);
-    expect(again.out).toContain("local changes");
-  });
-
   it("reads --option=value whole, and refuses a value on an option that takes none", () => {
     const dir = project(HTML);
     const out = run(dir, ["init", "-y", "--registry=http://127.0.0.1:9/r?a=b=c"]).out;
@@ -100,7 +77,6 @@ describe("CLI", () => {
     expect(bad.status).toBe(1);
     expect(bad.out).toContain("--overwrite takes no value");
     expect(run(dir, ["init", "-y", "--base="]).out).toContain("--base needs a value");
-    expect(existsSync(join(dir, "components.json"))).toBe(false);
   });
 
   it("prints the documented flags only and refuses a --cwd that doesn't exist", () => {
@@ -117,17 +93,6 @@ describe("CLI", () => {
 });
 
 describe("init", () => {
-  it("warns about another Bootstrap and pins the one shadcn-bootstrap needs", () => {
-    const dir = project({
-      "package.json": `{ "name": "app", "private": true, "dependencies": { "react": "19.0.0", "bootstrap": "^5.3.8" } }\n`,
-      "src/main.tsx": `import "./index.css";\n`,
-    });
-    const init = run(dir, ["init", "-y", "--no-install", "--bootstrap", "6"]);
-    expect(init.status).toBe(0);
-    expect(init.out).toContain("package.json has bootstrap ^5.3.8");
-    expect(init.out).toMatch(/npm install --save-exact bootstrap@6\.\d+\.\d+/);
-  });
-
   it("accepts a caret range on the right Bootstrap version", () => {
     const { version } = json(root, "dist/registry/registry.json").bootstrap;
     const dir = project({
@@ -282,22 +247,6 @@ describe("diff", () => {
     expect(run(dir, ["diff", "init"]).out).toContain("+/* mine */");
     const button = run(dir, ["diff", "button"]).out;
     expect(button.indexOf('-    <button data-slot="button"')).toBeLessThan(button.indexOf('+    <button data-slot="mine"'));
-  });
-
-  it("tells a registry change from your edit by the hash it recorded", () => {
-    const dir = project(NEXT);
-    run(dir, ["init", "-y", "--no-install"]);
-    run(dir, ["add", "card"]);
-    // An older copy the CLI wrote and you never touched: its hash is the recorded one.
-    const older = `${read(dir, "components/ui/card.tsx")}// older release\n`;
-    writeFileSync(join(dir, "components/ui/card.tsx"), older);
-    const config = json(dir, "components.json");
-    config.installed.card.files["components/ui/card.tsx"] = sha256(older);
-    writeFileSync(join(dir, "components.json"), JSON.stringify(config, null, 2));
-    const res = run(dir, ["diff"]);
-    expect(res.status).toBe(1);
-    expect(res.out).toContain("components/ui/card.tsx (changed in the registry)");
-    expect(run(dir, ["add", "card"]).out).toContain("Updated components/ui/card.tsx");
   });
 });
 

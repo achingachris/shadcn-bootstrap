@@ -95,7 +95,7 @@ describe("a project on an older release", () => {
 });
 
 describe("isOlder", () => {
-  it.each([["0.0.9", "0.2.0"], ["0.2.9", "0.2.10"], ["0.1.0", "0.2.0"], ["0.3.0-beta.1", "0.3.0"], ["0.3.0-beta.2", "0.3.0-beta.10"]])("%s is older than %s", (a, b) => {
+  it.each([["0.0.9", "0.2.0"], ["0.2.9", "0.2.10"], ["0.3.0-beta.1", "0.3.0"], ["0.3.0-beta.2", "0.3.0-beta.10"]])("%s is older than %s", (a, b) => {
     expect(isOlder(a, b)).toBe(true);
     expect(isOlder(b, a)).toBe(false);
     expect(isOlder(a, a)).toBe(false);

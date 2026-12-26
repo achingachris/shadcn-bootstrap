@@ -12,6 +12,8 @@ export const browserTests = {
   isolate: false,
   sequence: { concurrent: true },
   maxConcurrency: Number(process.env.FIREFOX_COUNT) || Math.max(2, availableParallelism()),
+  // A shard (src/pages.mjs) can leave a small file without tests.
+  passWithNoTests: Boolean(process.env.SHARD),
   testTimeout: 180_000,
   hookTimeout: 120_000,
   // How long expect.poll() waits. Vitest's 1 s is less than a busy CI runner can freeze Firefox for.

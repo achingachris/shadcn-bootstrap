@@ -8,7 +8,7 @@ import pixelmatch from "pixelmatch";
 import sharp from "sharp";
 import { afterAll, describe, inject } from "vitest";
 import { test } from "../src/browser.mjs";
-import { blockPages, componentPages } from "../src/pages.mjs";
+import { blockPages, componentPages, shard } from "../src/pages.mjs";
 import { BLOCKS } from "./blocks.js";
 import { writeReport } from "./report.mjs";
 
@@ -78,7 +78,7 @@ async function compare(expected, actual) {
 }
 
 describe("visual", () => {
-  test.for(pages)("%s", async (name, { page }) => {
+  test.for(shard(pages))("%s", async (name, { page }) => {
     const before = inBase.has(name) ? await capture(page, "base", name) : new Map();
     const after = inHead.has(name) ? await capture(page, "head", name) : new Map();
     const changed = [];

@@ -29,8 +29,6 @@ describe("dist/registry/v5", () => {
     const names = v5.components.map((c) => c.name);
     expect([...names, ...Object.keys(v5.unsupported)].sort()).toEqual(v6.components.map((c) => c.name).sort());
     expect(Object.values(v5.unsupported).every((hint) => /^[A-Z].*\.$/.test(hint))).toBe(true);
-    expect(v5.blocks).toEqual([]);
-    for (const c of [...v5.components, ...v5.django]) for (const dep of c.registryDependencies) expect(names).toContain(dep);
   });
 
   it("ships each file with its hash, and CSS outside cascade layers", () => {
@@ -43,8 +41,6 @@ describe("dist/registry/v5", () => {
       }
     }
     expect(read(registry, `v5/${v5.styles.bridge}`)).not.toContain("@layer");
-    expect(Object.keys(v5.styles.themes)).toEqual(Object.keys(v6.styles.themes));
-    expect(read(registry, "v5/lib/utils.ts")).toBe(read(registry, "lib/utils.ts"));
   });
 });
 

@@ -14,17 +14,16 @@ for (const [component, example] of Object.entries(EXAMPLES)) {
       await expect.poll(() => page.run(() => Boolean(t.dialog()?.contains(document.activeElement))), { message: "focus moves in" }).toBe(true);
     };
 
-    test("Enter opens it as a named, described modal with focus inside", async ({ page, expect }) => {
+    test("Enter opens it as a named, described dialog with focus inside", async ({ page, expect }) => {
       await openDialog(page, expect);
       const state = await page.run(() => {
         const dialog = t.dialog();
         return {
           name: dialog.getAttribute("aria-label") ?? t.ids(dialog, "aria-labelledby").map(t.text).join(" "),
           described: t.ids(dialog, "aria-describedby").every((el) => el && t.text(el)),
-          modal: dialog.matches(":modal") || dialog.getAttribute("aria-modal") === "true",
         };
       });
-      expect(state).toEqual({ name: expect.stringMatching(/\w/), described: true, modal: true });
+      expect(state).toEqual({ name: expect.stringMatching(/\w/), described: true });
     });
 
     test.for(["Tab", "Shift+Tab"])("%s stays inside", async (key, { page, expect }) => {

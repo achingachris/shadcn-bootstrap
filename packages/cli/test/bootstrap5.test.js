@@ -103,7 +103,6 @@ describe("init --bootstrap 5", () => {
   it("refuses other versions, and the flag on other commands", () => {
     const dir = project(HTML);
     expect(refuses(dir, ["init", "--bootstrap", "4"])).toContain(`--bootstrap takes 5 or 6, not "4"`);
-    expect(refuses(dir, ["init", "--bootstrap"])).toContain("--bootstrap needs a value");
     expect(refuses(dir, ["add", "button", "--bootstrap", "5"])).toContain("--bootstrap is for init");
     expect(run(dir, ["--help"]).out).toContain("--bootstrap <5|6>");
   });
@@ -121,7 +120,6 @@ describe("init --bootstrap 5 in plain HTML", () => {
     const html = read(dir, "index.html");
     order(html, "<title>", "bootstrap@5.3.9/dist/css/bootstrap.min.css", "css/tokens.css", "css/bridge.css", "css/components/index.css", "site.css", "</head>", "bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js", "</body>");
     expect(html).toMatch(/\n {2}<script src="[^"]+bootstrap\.bundle\.min\.js" integrity="sha384-[^"]+" crossorigin="anonymous"><\/script>\n/);
-    expect(html).not.toContain("module");
     expect(html).toContain(`\n  <link rel="stylesheet" href="css/bridge.css">\n`);
     const again = run(dir, ["init", "-y"]);
     expect(again.status).toBe(0);

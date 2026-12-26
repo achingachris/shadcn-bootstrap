@@ -1,15 +1,16 @@
-// axe-core on every component example (Bootstrap 6 and 5.3) and every HTML block, in light and dark:
+// axe-core on every component example (Bootstrap 6 and 5.3) and every HTML block that isn't a copy of a
+// gallery chart, in light and dark:
 // the page as it loads, at 1280px and on a phone, then each thing it can open. A trigger that opens nothing fails too, so an
 // overlay can't drop out of the suite unseen.
 import { describe, expect } from "vitest";
 import { test } from "../src/browser.mjs";
-import { blockPages, componentPages } from "../src/pages.mjs";
+import { componentPages, distinctBlockPages, shard } from "../src/pages.mjs";
 import { unopened, violations } from "./exceptions.js";
 
 const PHONE = { width: 375, height: 812 };
 // dashboard-01 has 75 triggers and loads again for most of them: 150 s or more on a busy CI runner.
 const PAGE_TIMEOUT = 360_000;
-const pages = [...componentPages(), ...blockPages()];
+const pages = [...componentPages(), ...distinctBlockPages()];
 
 /** Opens everything on the page and scans each state. Calls `report` for each axe result. */
 async function scanPage(page, name, exceptions, report) {
@@ -59,7 +60,7 @@ async function scanPage(page, name, exceptions, report) {
 }
 
 describe("axe", () => {
-  test.for(pages)("%s", { timeout: PAGE_TIMEOUT }, async (name, { page }) => {
+  test.for(shard(pages))("%s", { timeout: PAGE_TIMEOUT }, async (name, { page }) => {
     const exceptions = violations.filter((e) => e.pages.includes(name));
     const allowed = unopened.filter((e) => e.pages.includes(name));
     const needed = new Set();

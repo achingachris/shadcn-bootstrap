@@ -1,6 +1,7 @@
 // Shared by the behavior tests: where each component is tested, and what the page says about focus.
 import { describe } from "vitest";
 import { test } from "./browser.mjs";
+import { shard } from "./pages.mjs";
 
 /** The React components and the plain HTML markup, on both Bootstrap versions. */
 const TARGETS = [
@@ -15,7 +16,7 @@ const TARGETS = [
  * after it, so there is somewhere for focus to escape to. `open(page, name, "fixture")` loads a React page of fixtures/.
  */
 export function onEveryTarget(component, define, { majors = [6, 5], sources = ["react", "html"] } = {}) {
-  for (const target of TARGETS.filter((t) => majors.includes(t.major) && sources.includes(t.source))) {
+  for (const target of shard(TARGETS.filter((t) => majors.includes(t.major) && sources.includes(t.source)))) {
     describe(`${component}: ${target.name}`, () => {
       const open = async (page, example, from = component) => {
         const query = new URLSearchParams(target.source === "react" ? { c: from, e: example } : { example });

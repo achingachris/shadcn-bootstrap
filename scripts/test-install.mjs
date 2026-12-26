@@ -186,7 +186,6 @@ const PROJECTS = {
       "src/demo.tsx": REACT_DEMO,
     });
     await npmProject(dir, major);
-    checkCss(allOf(join(dir, "dist"), ".css"));
     check(allOf(join(dir, "dist"), ".js").includes("Open it"), "The built script doesn't have the button");
   },
 

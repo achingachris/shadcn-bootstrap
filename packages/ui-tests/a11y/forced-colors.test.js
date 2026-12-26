@@ -2,6 +2,7 @@
 // component still looks different: it takes the system's selection colors.
 import { describe, expect } from "vitest";
 import { test } from "../src/browser.mjs";
+import { shard } from "../src/pages.mjs";
 
 const BOTH = {
   tabs: [".tabs-list:not(.tabs-list-line) .nav-link.active", ".tabs-list-line .nav-link.active"],
@@ -21,7 +22,7 @@ const pages = {
 };
 
 describe("selected items in forced colors", () => {
-  test.for(Object.entries(pages))("%s", async ([name, selectors], { page }) => {
+  test.for(shard(Object.entries(pages)))("%s", async ([name, selectors], { page }) => {
     await page.open(`/head/${name}?freeze`, { forcedColors: true });
     const result = await page.run((list) => {
       const colors = (el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color];

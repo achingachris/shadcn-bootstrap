@@ -38,6 +38,36 @@ export function readBlock(root, name) {
   return readFileSync(join(registry(root, 6), "blocks", name, "html", `${name}.html`), "utf8");
 }
 
+/**
+ * Block pages without the chart blocks that only repeat a gallery chart. `npm run build:charts` writes
+ * both from the same markup, so testing `6/chart/<type>` tests them. A chart block that differs from its
+ * gallery stays, and so does the first at each width, for the page around the chart.
+ */
+export function distinctBlockPages(root = ROOT) {
+  const squeeze = (html) => html.replace(/\s+/g, "");
+  const galleries = new Map();
+  const widths = new Set();
+  return blockPages(root).filter((page) => {
+    const name = page.slice("blocks/".length);
+    const { meta } = JSON.parse(readFileSync(join(registry(root, 6), "blocks", name, `${name}.json`), "utf8"));
+    if (!meta?.chart) return true;
+    const type = meta.chart.split("/")[0];
+    if (!galleries.has(type)) galleries.set(type, squeeze(readExample(root, 6, "chart", type)));
+    const chart = readBlock(root, name).match(/<div class="w-100"[^>]*>([\s\S]*)<\/div>\s*<\/main>/)?.[1];
+    const repeats = chart && galleries.get(type).includes(squeeze(chart)) && widths.has(meta.previewWidth);
+    widths.add(meta.previewWidth);
+    return !repeats;
+  });
+}
+
+/** This run's part of a list when `SHARD` is set: `SHARD=2/4` is the second of four. CI splits the suites so. */
+export function shard(list) {
+  if (!process.env.SHARD) return list;
+  const [, n, of] = process.env.SHARD.match(/^([1-9]\d*)\/([1-9]\d*)$/)?.map(Number) ?? [];
+  if (!n || n > of) throw new Error(`SHARD is "${process.env.SHARD}", not something like 2/4`);
+  return list.filter((_, i) => i % of === n - 1);
+}
+
 /** The sections of an example file, `<!-- example: Title -->` by title. */
 export function splitExamples(html) {
   const parts = html.split(/<!-- example: (.*?) -->/);

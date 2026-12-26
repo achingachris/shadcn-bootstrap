@@ -75,10 +75,18 @@ jobs:
           key: docs-highlight-${{ github.sha }}
 
   # Behavior and accessibility in Firefox. The runner image has Firefox and geckodriver on the PATH;
-  # the suites start one Firefox per CPU (packages/ui-tests/README.md).
+  # the suites start one Firefox per CPU (packages/ui-tests/README.md). They are the slowest job by far,
+  # so several runners share them: to add one, add its number to the list.
   browser:
+    name: browser (${{ matrix.shard }})
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -130,12 +138,19 @@ jobs:
 
   # A report, not a gate: it isn't in build's needs and can't fail the run. It screenshots the pull
   # request and the branch it targets, both built here. What differs is listed in the run's summary;
-  # the pictures are in its "visual-diffs" artifact (open index.html).
+  # the pictures are in its "visual-diffs" artifacts, one per runner (open index.html).
   visual:
+    name: visual (${{ matrix.shard }})
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    env:
+      SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -152,7 +167,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: visual-diffs
+          name: visual-diffs-${{ matrix.shard }}
           path: packages/ui-tests/.visual/report/
           include-hidden-files: true
           if-no-files-found: ignore
