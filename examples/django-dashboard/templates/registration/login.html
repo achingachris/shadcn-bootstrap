@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block body %}
+<main class="d-flex flex-column align-items-center justify-content-center gap-5 p-5" style="min-height: 100svh">
+  {% include "ui/card.html" with title="Log in to your account" heading="h1" description="Enter your username and password." body="registration/_login_form.html" class="login" %}
+  {% include "_color_mode.html" %}
+</main>
+{% endblock %}

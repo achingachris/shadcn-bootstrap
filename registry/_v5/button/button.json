@@ -31,6 +31,10 @@
     {
       "path": "react/button.tsx",
       "type": "react"
+    },
+    {
+      "path": "django/button.html",
+      "type": "django"
     }
   ],
   "registryDependencies": [],

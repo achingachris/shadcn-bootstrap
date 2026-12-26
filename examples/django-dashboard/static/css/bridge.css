@@ -1,0 +1,536 @@
+/*! shadcn-bootstrap v0.0.9 | MIT | shadcn/ui-style CSS for Bootstrap 6 */
+@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;
+:root,
+:host,
+[data-sb-theme] {
+  --bs-body-font-family: var(--font-sans, system-ui, sans-serif);
+  --bs-font-mono: var(--font-mono, ui-monospace, monospace);
+  --bs-code-color: var(--foreground);
+  --bs-heading-color: var(--foreground);
+  --bs-bg-body: var(--background);
+  --bs-bg-1: color-mix(in oklch, var(--muted) 50%, var(--background));
+  --bs-bg-2: var(--muted);
+  --bs-bg-3: var(--accent);
+  --bs-bg-4: var(--border);
+  --bs-fg-body: var(--foreground);
+  --bs-fg-1: var(--foreground);
+  --bs-fg-2: color-mix(in oklch, var(--foreground) 70%, var(--muted-foreground));
+  --bs-fg-3: var(--muted-foreground);
+  --bs-fg-4: color-mix(in oklch, var(--muted-foreground) 70%, var(--background));
+  --bs-border-color: var(--border);
+  --bs-border-color-translucent: var(--border);
+  --bs-border-body: var(--border);
+  --bs-border-muted: var(--border);
+  --bs-border-subtle: var(--border);
+  --bs-border-emphasized: var(--input);
+  --bs-hr-border-color: var(--border);
+  --bs-radius-1: calc(var(--radius) * 0.25);
+  --bs-radius-2: calc(var(--radius) * 0.375);
+  --bs-radius-3: calc(var(--radius) - 4px);
+  --bs-radius-4: calc(var(--radius) - 2px);
+  --bs-radius-5: calc(var(--radius) - 2px);
+  --bs-radius-6: var(--radius);
+  --bs-radius-7: calc(var(--radius) + 4px);
+  --bs-radius-8: calc(var(--radius) + 6px);
+  --bs-radius-9: calc(var(--radius) + 8px);
+  --bs-focus-ring-width: 3px;
+  --bs-focus-ring-offset: 0;
+  --bs-focus-ring-color: color-mix(in oklch, var(--ring) var(--sb-ring-opacity, 100%), transparent);
+  --bs-link-color: var(--primary);
+  --bs-link-hover-color: var(--primary);
+  --bs-link-underline-offset: 4px;
+  --bs-btn-input-fg: var(--foreground);
+  --bs-btn-input-bg: light-dark(transparent, color-mix(in oklch, var(--foreground) 4.5%, transparent));
+  --bs-btn-input-gap: 0.5rem;
+  --bs-btn-input-min-height: 2.25rem;
+  --bs-btn-input-padding-y: 0.25rem;
+  --bs-btn-input-padding-x: 1rem;
+  --bs-btn-input-font-size: 0.875rem;
+  --bs-btn-input-font-weight: 500;
+  --bs-btn-input-line-height: 1.25rem;
+  --bs-btn-input-border-radius: var(--bs-radius-5);
+  --bs-btn-input-xs-min-height: 1.75rem;
+  --bs-btn-input-xs-padding-x: 0.5rem;
+  --bs-btn-input-xs-font-size: 0.75rem;
+  --bs-btn-input-xs-border-radius: var(--bs-radius-5);
+  --bs-btn-input-sm-gap: 0.375rem;
+  --bs-btn-input-sm-min-height: 2rem;
+  --bs-btn-input-sm-padding-y: 0.25rem;
+  --bs-btn-input-sm-padding-x: 0.75rem;
+  --bs-btn-input-sm-font-size: 0.875rem;
+  --bs-btn-input-sm-line-height: 1.25rem;
+  --bs-btn-input-sm-border-radius: var(--bs-radius-5);
+  --bs-btn-input-lg-gap: 0.5rem;
+  --bs-btn-input-lg-min-height: 2.5rem;
+  --bs-btn-input-lg-padding-y: 0.5rem;
+  --bs-btn-input-lg-padding-x: 1.5rem;
+  --bs-btn-input-lg-font-size: 0.875rem;
+  --bs-btn-input-lg-line-height: 1.25rem;
+  --bs-btn-input-lg-border-radius: var(--bs-radius-5);
+  --bs-control-checked-bg: var(--primary);
+  --bs-control-checked-border-color: var(--primary);
+  --bs-control-active-bg: var(--primary);
+  --bs-control-active-border-color: var(--primary);
+  --bs-control-disabled-bg: var(--muted);
+  --bs-control-disabled-opacity: 0.5;
+  --bs-primary-base: var(--primary);
+  --bs-primary-fg: var(--primary);
+  --bs-primary-fg-emphasis: var(--foreground);
+  --bs-primary-bg: var(--primary);
+  --bs-primary-bg-subtle: var(--muted);
+  --bs-primary-bg-muted: var(--accent);
+  --bs-primary-border: var(--border);
+  --bs-primary-focus-ring: color-mix(in oklch, var(--ring) var(--sb-ring-opacity, 100%), transparent);
+  --bs-primary-contrast: var(--primary-foreground);
+  --bs-secondary-base: var(--secondary);
+  --bs-secondary-fg: var(--muted-foreground);
+  --bs-secondary-fg-emphasis: var(--secondary-foreground);
+  --bs-secondary-bg: var(--secondary);
+  --bs-secondary-bg-subtle: var(--muted);
+  --bs-secondary-bg-muted: var(--accent);
+  --bs-secondary-border: var(--border);
+  --bs-secondary-focus-ring: color-mix(in oklch, var(--ring) var(--sb-ring-opacity, 100%), transparent);
+  --bs-secondary-contrast: var(--secondary-foreground);
+  --bs-danger-base: var(--destructive);
+  --bs-danger-fg: var(--destructive);
+  --bs-danger-fg-emphasis: color-mix(in oklab, var(--destructive) 80%, var(--foreground));
+  --bs-danger-bg: light-dark(var(--destructive), color-mix(in oklch, var(--destructive) 60%, transparent));
+  --bs-danger-bg-subtle: color-mix(in oklab, var(--destructive) 10%, var(--background));
+  --bs-danger-bg-muted: color-mix(in oklab, var(--destructive) 20%, var(--background));
+  --bs-danger-border: color-mix(in oklab, var(--destructive) 40%, var(--background));
+  --bs-danger-focus-ring: color-mix(in oklch, var(--destructive) var(--sb-ring-opacity, 100%), transparent);
+  --bs-danger-contrast: var(--destructive-foreground);
+  --bs-success-base: var(--success);
+  --bs-success-fg: var(--success);
+  --bs-success-fg-emphasis: color-mix(in oklab, var(--success) 80%, var(--foreground));
+  --bs-success-bg: var(--success);
+  --bs-success-bg-subtle: color-mix(in oklab, var(--success) 10%, var(--background));
+  --bs-success-bg-muted: color-mix(in oklab, var(--success) 20%, var(--background));
+  --bs-success-border: color-mix(in oklab, var(--success) 40%, var(--background));
+  --bs-success-focus-ring: color-mix(in oklch, var(--success) var(--sb-ring-opacity, 100%), transparent);
+  --bs-success-contrast: var(--success-foreground);
+  --bs-warning-base: var(--warning);
+  --bs-warning-fg: light-dark(color-mix(in oklab, var(--warning) 60%, var(--foreground)), var(--warning));
+  --bs-warning-fg-emphasis: light-dark(
+    color-mix(in oklab, var(--warning) 50%, var(--foreground)),
+    color-mix(in oklab, var(--warning) 80%, var(--foreground))
+  );
+  --bs-warning-bg: var(--warning);
+  --bs-warning-bg-subtle: color-mix(in oklab, var(--warning) 10%, var(--background));
+  --bs-warning-bg-muted: color-mix(in oklab, var(--warning) 20%, var(--background));
+  --bs-warning-border: color-mix(in oklab, var(--warning) 40%, var(--background));
+  --bs-warning-focus-ring: color-mix(in oklch, var(--bs-warning-fg) var(--sb-ring-opacity, 100%), transparent);
+  --bs-warning-contrast: var(--warning-foreground);
+  --bs-info-base: var(--info);
+  --bs-info-fg: var(--info);
+  --bs-info-fg-emphasis: color-mix(in oklab, var(--info) 80%, var(--foreground));
+  --bs-info-bg: var(--info);
+  --bs-info-bg-subtle: color-mix(in oklab, var(--info) 10%, var(--background));
+  --bs-info-bg-muted: color-mix(in oklab, var(--info) 20%, var(--background));
+  --bs-info-border: color-mix(in oklab, var(--info) 40%, var(--background));
+  --bs-info-focus-ring: color-mix(in oklch, var(--info) var(--sb-ring-opacity, 100%), transparent);
+  --bs-info-contrast: var(--info-foreground);
+  --bs-inverse-base: var(--foreground);
+  --bs-inverse-fg: var(--foreground);
+  --bs-inverse-fg-emphasis: var(--foreground);
+  --bs-inverse-bg: var(--foreground);
+  --bs-inverse-bg-subtle: var(--muted);
+  --bs-inverse-bg-muted: color-mix(in oklab, var(--foreground) 15%, var(--background));
+  --bs-inverse-border: color-mix(in oklab, var(--foreground) 40%, var(--background));
+  --bs-inverse-focus-ring: color-mix(in oklch, var(--ring) var(--sb-ring-opacity, 100%), transparent);
+  --bs-inverse-contrast: var(--background);
+  --bs-box-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 5%);
+  --bs-box-shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%);
+}
+
+@media (prefers-contrast: more) {
+  :root,
+  :host,
+  [data-sb-theme] {
+    --border: light-dark(oklch(0.55 0 0), oklch(0.7 0 0));
+    --input: var(--border);
+    --sidebar-border: var(--border);
+    --muted-foreground: var(--foreground);
+    --sb-ring-opacity: 100%;
+  }
+}
+@media print {
+  :root,
+  [data-bs-theme=dark] {
+    color-scheme: light;
+  }
+}
+.rounded-0 {
+  --bs-rounded-size: 0;
+}
+
+.rounded-1 {
+  --bs-rounded-size: var(--bs-radius-1);
+}
+
+.rounded-2 {
+  --bs-rounded-size: var(--bs-radius-2);
+}
+
+.rounded-3 {
+  --bs-rounded-size: var(--bs-radius-3);
+}
+
+.rounded-4 {
+  --bs-rounded-size: var(--bs-radius-4);
+}
+
+.rounded-5 {
+  --bs-rounded-size: var(--bs-radius-5);
+}
+
+.rounded-6 {
+  --bs-rounded-size: var(--bs-radius-6);
+}
+
+.rounded-7 {
+  --bs-rounded-size: var(--bs-radius-7);
+}
+
+.rounded-8 {
+  --bs-rounded-size: var(--bs-radius-8);
+}
+
+.rounded-9 {
+  --bs-rounded-size: var(--bs-radius-9);
+}
+
+.rounded {
+  --bs-rounded-size: var(--bs-radius-5);
+}
+
+.rounded-circle {
+  --bs-rounded-size: 50%;
+}
+
+.rounded-pill {
+  --bs-rounded-size: var(--bs-radius-pill);
+}
+
+.rounded-size-0 {
+  --bs-rounded-size: 0;
+}
+
+.rounded-size-1 {
+  --bs-rounded-size: var(--bs-radius-1);
+}
+
+.rounded-size-2 {
+  --bs-rounded-size: var(--bs-radius-2);
+}
+
+.rounded-size-3 {
+  --bs-rounded-size: var(--bs-radius-3);
+}
+
+.rounded-size-4 {
+  --bs-rounded-size: var(--bs-radius-4);
+}
+
+.rounded-size-5 {
+  --bs-rounded-size: var(--bs-radius-5);
+}
+
+.rounded-size-6 {
+  --bs-rounded-size: var(--bs-radius-6);
+}
+
+.rounded-size-7 {
+  --bs-rounded-size: var(--bs-radius-7);
+}
+
+.rounded-size-8 {
+  --bs-rounded-size: var(--bs-radius-8);
+}
+
+.rounded-size-9 {
+  --bs-rounded-size: var(--bs-radius-9);
+}
+
+.rounded-size {
+  --bs-rounded-size: var(--bs-radius-5);
+}
+
+.rounded-size-circle {
+  --bs-rounded-size: 50%;
+}
+
+.rounded-size-pill {
+  --bs-rounded-size: var(--bs-radius-pill);
+}
+
+.rounded-top-0 {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.rounded-top-1 {
+  border-start-start-radius: var(--bs-radius-1);
+  border-start-end-radius: var(--bs-radius-1);
+}
+
+.rounded-top-2 {
+  border-start-start-radius: var(--bs-radius-2);
+  border-start-end-radius: var(--bs-radius-2);
+}
+
+.rounded-top-3 {
+  border-start-start-radius: var(--bs-radius-3);
+  border-start-end-radius: var(--bs-radius-3);
+}
+
+.rounded-top-4 {
+  border-start-start-radius: var(--bs-radius-4);
+  border-start-end-radius: var(--bs-radius-4);
+}
+
+.rounded-top-5 {
+  border-start-start-radius: var(--bs-radius-5);
+  border-start-end-radius: var(--bs-radius-5);
+}
+
+.rounded-top-6 {
+  border-start-start-radius: var(--bs-radius-6);
+  border-start-end-radius: var(--bs-radius-6);
+}
+
+.rounded-top-7 {
+  border-start-start-radius: var(--bs-radius-7);
+  border-start-end-radius: var(--bs-radius-7);
+}
+
+.rounded-top-8 {
+  border-start-start-radius: var(--bs-radius-8);
+  border-start-end-radius: var(--bs-radius-8);
+}
+
+.rounded-top-9 {
+  border-start-start-radius: var(--bs-radius-9);
+  border-start-end-radius: var(--bs-radius-9);
+}
+
+.rounded-top {
+  border-start-start-radius: var(--bs-rounded-size, var(--bs-radius-5));
+  border-start-end-radius: var(--bs-rounded-size, var(--bs-radius-5));
+}
+
+.rounded-top-circle {
+  border-start-start-radius: 50%;
+  border-start-end-radius: 50%;
+}
+
+.rounded-top-pill {
+  border-start-start-radius: var(--bs-radius-pill);
+  border-start-end-radius: var(--bs-radius-pill);
+}
+
+.rounded-end-0 {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.rounded-end-1 {
+  border-start-end-radius: var(--bs-radius-1);
+  border-end-end-radius: var(--bs-radius-1);
+}
+
+.rounded-end-2 {
+  border-start-end-radius: var(--bs-radius-2);
+  border-end-end-radius: var(--bs-radius-2);
+}
+
+.rounded-end-3 {
+  border-start-end-radius: var(--bs-radius-3);
+  border-end-end-radius: var(--bs-radius-3);
+}
+
+.rounded-end-4 {
+  border-start-end-radius: var(--bs-radius-4);
+  border-end-end-radius: var(--bs-radius-4);
+}
+
+.rounded-end-5 {
+  border-start-end-radius: var(--bs-radius-5);
+  border-end-end-radius: var(--bs-radius-5);
+}
+
+.rounded-end-6 {
+  border-start-end-radius: var(--bs-radius-6);
+  border-end-end-radius: var(--bs-radius-6);
+}
+
+.rounded-end-7 {
+  border-start-end-radius: var(--bs-radius-7);
+  border-end-end-radius: var(--bs-radius-7);
+}
+
+.rounded-end-8 {
+  border-start-end-radius: var(--bs-radius-8);
+  border-end-end-radius: var(--bs-radius-8);
+}
+
+.rounded-end-9 {
+  border-start-end-radius: var(--bs-radius-9);
+  border-end-end-radius: var(--bs-radius-9);
+}
+
+.rounded-end {
+  border-start-end-radius: var(--bs-rounded-size, var(--bs-radius-5));
+  border-end-end-radius: var(--bs-rounded-size, var(--bs-radius-5));
+}
+
+.rounded-end-circle {
+  border-start-end-radius: 50%;
+  border-end-end-radius: 50%;
+}
+
+.rounded-end-pill {
+  border-start-end-radius: var(--bs-radius-pill);
+  border-end-end-radius: var(--bs-radius-pill);
+}
+
+.rounded-bottom-0 {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.rounded-bottom-1 {
+  border-end-start-radius: var(--bs-radius-1);
+  border-end-end-radius: var(--bs-radius-1);
+}
+
+.rounded-bottom-2 {
+  border-end-start-radius: var(--bs-radius-2);
+  border-end-end-radius: var(--bs-radius-2);
+}
+
+.rounded-bottom-3 {
+  border-end-start-radius: var(--bs-radius-3);
+  border-end-end-radius: var(--bs-radius-3);
+}
+
+.rounded-bottom-4 {
+  border-end-start-radius: var(--bs-radius-4);
+  border-end-end-radius: var(--bs-radius-4);
+}
+
+.rounded-bottom-5 {
+  border-end-start-radius: var(--bs-radius-5);
+  border-end-end-radius: var(--bs-radius-5);
+}
+
+.rounded-bottom-6 {
+  border-end-start-radius: var(--bs-radius-6);
+  border-end-end-radius: var(--bs-radius-6);
+}
+
+.rounded-bottom-7 {
+  border-end-start-radius: var(--bs-radius-7);
+  border-end-end-radius: var(--bs-radius-7);
+}
+
+.rounded-bottom-8 {
+  border-end-start-radius: var(--bs-radius-8);
+  border-end-end-radius: var(--bs-radius-8);
+}
+
+.rounded-bottom-9 {
+  border-end-start-radius: var(--bs-radius-9);
+  border-end-end-radius: var(--bs-radius-9);
+}
+
+.rounded-bottom {
+  border-end-start-radius: var(--bs-rounded-size, var(--bs-radius-5));
+  border-end-end-radius: var(--bs-rounded-size, var(--bs-radius-5));
+}
+
+.rounded-bottom-circle {
+  border-end-start-radius: 50%;
+  border-end-end-radius: 50%;
+}
+
+.rounded-bottom-pill {
+  border-end-start-radius: var(--bs-radius-pill);
+  border-end-end-radius: var(--bs-radius-pill);
+}
+
+.rounded-start-0 {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.rounded-start-1 {
+  border-start-start-radius: var(--bs-radius-1);
+  border-end-start-radius: var(--bs-radius-1);
+}
+
+.rounded-start-2 {
+  border-start-start-radius: var(--bs-radius-2);
+  border-end-start-radius: var(--bs-radius-2);
+}
+
+.rounded-start-3 {
+  border-start-start-radius: var(--bs-radius-3);
+  border-end-start-radius: var(--bs-radius-3);
+}
+
+.rounded-start-4 {
+  border-start-start-radius: var(--bs-radius-4);
+  border-end-start-radius: var(--bs-radius-4);
+}
+
+.rounded-start-5 {
+  border-start-start-radius: var(--bs-radius-5);
+  border-end-start-radius: var(--bs-radius-5);
+}
+
+.rounded-start-6 {
+  border-start-start-radius: var(--bs-radius-6);
+  border-end-start-radius: var(--bs-radius-6);
+}
+
+.rounded-start-7 {
+  border-start-start-radius: var(--bs-radius-7);
+  border-end-start-radius: var(--bs-radius-7);
+}
+
+.rounded-start-8 {
+  border-start-start-radius: var(--bs-radius-8);
+  border-end-start-radius: var(--bs-radius-8);
+}
+
+.rounded-start-9 {
+  border-start-start-radius: var(--bs-radius-9);
+  border-end-start-radius: var(--bs-radius-9);
+}
+
+.rounded-start {
+  border-start-start-radius: var(--bs-rounded-size, var(--bs-radius-5));
+  border-end-start-radius: var(--bs-rounded-size, var(--bs-radius-5));
+}
+
+.rounded-start-circle {
+  border-start-start-radius: 50%;
+  border-end-start-radius: 50%;
+}
+
+.rounded-start-pill {
+  border-start-start-radius: var(--bs-radius-pill);
+  border-end-start-radius: var(--bs-radius-pill);
+}
+
+@layer custom {
+  body {
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  [data-sb-theme] {
+    font-family: var(--bs-body-font-family);
+  }
+}

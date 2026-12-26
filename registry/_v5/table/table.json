@@ -27,6 +27,11 @@
       "path": "react/table.tsx",
       "type": "react",
       "shared": true
+    },
+    {
+      "path": "django/table.html",
+      "type": "django",
+      "shared": true
     }
   ],
   "registryDependencies": [],

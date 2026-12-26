@@ -82,6 +82,8 @@
     "lint": "stylelint \"packages/css/**/*.scss\"",
     "test": "npm run build:css && npm run build:registry && npm run build:cli && vitest run",
     "size": "node scripts/check-size.mjs",
+    "test:install": "npm run build:css && npm run build:registry && npm run build:cli && node scripts/test-install.mjs",
+    "example:sync": "node scripts/sync-example.mjs",
     "typecheck": "node scripts/typecheck-registry.mjs",
     "typecheck:changed": "node scripts/typecheck-registry.mjs --changed",
     "docs:dev": "npm run dev -w docs",

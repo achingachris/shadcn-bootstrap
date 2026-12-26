@@ -1,0 +1,86 @@
+/*! shadcn-bootstrap v0.0.9 | MIT | shadcn/ui-style CSS for Bootstrap 6 */
+@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;
+@layer custom {
+  .dialog {
+    --bs-dialog-padding: 0;
+    --bs-dialog-color: var(--foreground);
+    --bs-dialog-bg: var(--background);
+    --bs-dialog-border-color: var(--border);
+    --bs-dialog-box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --bs-dialog-transition-duration: 0.2s;
+    --bs-dialog-backdrop-bg: rgb(0 0 0 / 50%);
+    --bs-dialog-backdrop-blur: 0;
+    --bs-dialog-header-padding: 0;
+    --bs-dialog-header-border-width: 0;
+    --bs-dialog-footer-padding: 0;
+    --bs-dialog-footer-border-width: 0;
+    --bs-dialog-footer-gap: 0.5rem;
+    gap: 1rem;
+    padding: 1.5rem;
+    white-space: normal;
+  }
+  .dialog:not(.dialog-sm, .dialog-lg, .dialog-xl, .dialog-2xl, [class*=dialog-fullscreen]) {
+    --bs-dialog-width: 32rem;
+  }
+  .dialog:not([class*=dialog-fullscreen]) {
+    --bs-dialog-margin: 1rem;
+    --bs-dialog-border-radius: var(--bs-radius-6);
+  }
+  .dialog:not(.dialog-instant, .dialog-slide-up, .dialog-slide-down) {
+    transform: scale(0.95);
+  }
+  .dialog[open]:not(.hiding) {
+    transform: none;
+    transition-property: opacity, transform;
+  }
+  .dialog[open].dialog-static:not(.hiding) {
+    transform: scale(1.02);
+  }
+  .dialog > .btn-close {
+    --bs-btn-close-size: 1rem;
+    --bs-btn-close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M18 6 6 18'/%3e%3cpath d='m6 6 12 12'/%3e%3c/svg%3e");
+    --bs-btn-close-opacity: 0.7;
+    --bs-btn-close-hover-opacity: 1;
+    --bs-btn-close-focus-opacity: 1;
+    position: absolute;
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+    border-radius: 0.125rem;
+  }
+  .dialog > .btn-close:focus-visible {
+    outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+    outline-offset: 2px;
+  }
+  .dialog-header {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: stretch;
+    text-align: center;
+  }
+  .dialog-title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .dialog-description {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+  .dialog-footer {
+    flex-flow: column-reverse nowrap;
+    align-items: stretch;
+  }
+  @media (width >= 576px) {
+    .dialog-header {
+      text-align: start;
+    }
+    .dialog-footer {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+    }
+  }
+}

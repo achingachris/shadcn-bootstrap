@@ -61,7 +61,10 @@ async function initChanges(registry, config, cwd) {
     const c = compare(cwd, dest, theirs, `${path} (${registry.version})`, recorded[dest]);
     if (c) out.push(c);
   };
-  await check(`${styles}/tokens.css`, registry.index.styles?.themes?.[config.theme]);
+  // A theme of the user's own (the theme command) has no copy in the registry to compare with.
+  const tokens = `${styles}/tokens.css`;
+  if (!config.customTheme) await check(tokens, registry.index.styles?.themes?.[config.theme]);
+  else if (!existsSync(join(cwd, tokens))) out.push({ dest: tokens, missing: true });
   await check(`${styles}/bridge.css`, registry.index.styles?.bridge);
   const source = FRAMEWORKS[config.framework].source;
   const lib = (registry.index.lib ?? []).find((l) => l.frameworks.includes(source));

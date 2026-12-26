@@ -44,6 +44,11 @@
       "path": "react/card.tsx",
       "type": "react",
       "shared": true
+    },
+    {
+      "path": "django/card.html",
+      "type": "django",
+      "shared": true
     }
   ],
   "registryDependencies": [],

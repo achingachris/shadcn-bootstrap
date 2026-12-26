@@ -1,0 +1,20 @@
+/* Component styles. shadcn-bootstrap add appends an @import here for each component. */
+@import "./button.css";
+@import "./card.css";
+@import "./dialog.css";
+@import "./table.css";
+@import "./label.css";
+@import "./field.css";
+@import "./input.css";
+@import "./textarea.css";
+@import "./native-select.css";
+@import "./checkbox.css";
+@import "./radio-group.css";
+@import "./alert.css";
+@import "./badge.css";
+@import "./chart.css";
+@import "./pagination.css";
+@import "./separator.css";
+@import "./tooltip.css";
+@import "./sidebar.css";
+@import "./toast.css";

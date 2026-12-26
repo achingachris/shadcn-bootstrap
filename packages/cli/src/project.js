@@ -7,7 +7,12 @@ export const FRAMEWORKS = {
   next: { label: "Next.js", source: "react" },
   react: { label: "React (Vite)", source: "react" },
   html: { label: "Plain HTML", source: "html" },
+  // Django writes the same markup as plain HTML, and also gets the registry's templates.
+  django: { label: "Django", source: "html", templates: true },
 };
+
+/** The manifest file types a framework's projects get besides CSS. */
+export const fileTypes = (framework) => [FRAMEWORKS[framework].source, ...(FRAMEWORKS[framework].templates ? ["django"] : [])];
 
 /** Frameworks earlier versions supported. Still detected, so their projects aren't taken for plain HTML. */
 export const RETIRED = { vue: "Vue", nuxt: "Nuxt", angular: "Angular" };
@@ -52,13 +57,18 @@ export function findBootstrap5(cwd, framework) {
     const version = /\d/.test(declared) ? declared : readJson(join(cwd, "node_modules/bootstrap/package.json"))?.version;
     if (/^\D*5\b/.test(version ?? "")) return `package.json has bootstrap ${declared}`;
   }
-  if (framework !== "html") return null;
-  const link = bootstrapTags(readText(join(cwd, HTML_PAGE)) ?? "").find((t) => /^5\b/.test(t.version ?? ""));
-  return link ? `${HTML_PAGE} links Bootstrap ${link.version}` : null;
+  const page = { html: HTML_PAGE, django: DJANGO_BASE }[framework];
+  if (!page) return null;
+  const link = bootstrapTags(readText(join(cwd, page)) ?? "").find((t) => /^5\b/.test(t.version ?? ""));
+  return link ? `${page} links Bootstrap ${link.version}` : null;
 }
 
 /** The page init links the styles from in a plain HTML project. */
 export const HTML_PAGE = "index.html";
+/** A Django project's usual base template. Read to find Bootstrap 5, never edited. */
+const DJANGO_BASE = "templates/base.html";
+/** Whether the folder is a Django project's. A JavaScript framework in it is detected first. */
+export const isDjango = (cwd) => existsSync(join(cwd, "manage.py"));
 
 /** An HTML page with its comments blanked out: what is in one loads nothing. Every index stays the same. */
 export const blankComments = (html) => html.replace(/<!--[\s\S]*?-->/g, (comment) => " ".repeat(comment.length));
@@ -89,6 +99,7 @@ export function detectFramework(cwd) {
   if (has(cwd, "angular.json") || deps["@angular/core"]) return "angular";
   if (deps.react) return "react";
   if (deps.vue) return "vue";
+  if (isDjango(cwd)) return "django";
   return "html";
 }
 
@@ -111,6 +122,8 @@ export function defaultPaths(cwd, framework) {
   switch (framework) {
     case "html":
       return { styles: "css" };
+    case "django":
+      return { styles: "static/css", templates: "templates" };
     default:
       return { styles: joinPath(base, "styles"), components: joinPath(base, "components/ui"), utils: joinPath(base, "lib/utils") };
   }
@@ -125,6 +138,9 @@ export function blockDirs(config) {
   const ui = config.paths.components ?? "components/ui";
   return { root: ui.replace(/\/?components\/ui$/, ""), parts: ui.replace(/\/ui$/, "") };
 }
+
+/** The folder of a Django project's templates. Components go to ui/ in it. */
+export const templatesDir = (config) => config.paths.templates ?? "templates";
 
 export const CONFIG = "components.json";
 /** Where the settings go when components.json is shadcn/ui's: its CLI rejects keys it doesn't know. */

@@ -30,11 +30,11 @@ describe("dist/registry/v5", () => {
     expect([...names, ...Object.keys(v5.unsupported)].sort()).toEqual(v6.components.map((c) => c.name).sort());
     expect(Object.values(v5.unsupported).every((hint) => /^[A-Z].*\.$/.test(hint))).toBe(true);
     expect(v5.blocks).toEqual([]);
-    for (const c of v5.components) for (const dep of c.registryDependencies) expect(names).toContain(dep);
+    for (const c of [...v5.components, ...v5.django]) for (const dep of c.registryDependencies) expect(names).toContain(dep);
   });
 
   it("ships each file with its hash, and CSS outside cascade layers", () => {
-    for (const { name } of v5.components) {
+    for (const { name } of [...v5.components, ...v5.django]) {
       for (const file of json(registry, `v5/${name}/${name}.json`).files) {
         expect(file).not.toHaveProperty("shared");
         const text = read(registry, `v5/${name}/${file.path}`);
@@ -73,6 +73,8 @@ describe("build-registry", () => {
     ];
     write(dir, {
       "registry/_v5/unsupported.json": JSON.stringify({ alert: "Use card.", nope: "Use alert." }),
+      "registry/_v5/_django/django-forms.json": JSON.stringify({ ...json(root, "registry/_v5/_django/django-forms.json"), files: [{ path: "form.html", type: "django" }], registryDependencies: ["alert"] }),
+      "registry/_v5/_django/form.html": `{% comment %} class="btn-solid" {% endcomment %}<div class="alert theme-danger">{{ errors }}</div>\n`,
       "registry/_v5/alert/alert.json": JSON.stringify({ ...json(root, "registry/alert/alert.json"), files, registryDependencies: ["select", "missing"], variants: [{ name: "x", classes: "alert theme-info" }] }),
       "registry/_v5/alert/alert.example.html": `<div class="alert md:d-flex d-md-flex" id="btn-outline">Text</div>\n`,
       "registry/_v5/alert/react/alert.tsx": `export const a = <a data-slot="menu-item" className={cn("alert", on ? "btn-solid" : "btn-primary")} />; // menu-divider\n`,
@@ -92,11 +94,13 @@ describe("build-registry", () => {
       `alert: react/alert.tsx uses .btn-solid, which only Bootstrap 6 defines`,
       `alert: react/alert-title.tsx uses .theme-danger, which only Bootstrap 6 defines`,
       `alert: alert.json variants uses .theme-info, which only Bootstrap 6 defines`,
+      `django-forms: form.html uses .theme-danger, which only Bootstrap 6 defines`,
       `unsupported.json: "alert" has a Bootstrap 5 version`,
       `unsupported.json: "nope" isn't a component`,
     ];
     expect(errors, errors.join("\n")).toHaveLength(expected.length);
     for (const message of expected) expect(errors.join("\n")).toContain(message);
     expect(existsSync(join(dir, "dist"))).toBe(false);
-  });
+    // It compiles every v5 partial, which a busy machine doesn't do in Vitest's 5 seconds.
+  }, 30_000);
 });

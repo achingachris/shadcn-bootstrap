@@ -22,6 +22,10 @@
     {
       "path": "react/table.tsx",
       "type": "react"
+    },
+    {
+      "path": "django/table.html",
+      "type": "django"
     }
   ],
   "registryDependencies": [],
