@@ -6,7 +6,7 @@ guide: /docs/changelog/
 
 # Upgrade shadcn-bootstrap and Bootstrap 6
 
-shadcn-bootstrap targets Bootstrap 6. Both it and Bootstrap 6 are pre-release, so treat every upgrade as possibly breaking: before 1.0, a minor bump (`0.0.x` to `0.1.0`) can change markup, class names or component APIs, and each Bootstrap 6 alpha can rename classes.
+shadcn-bootstrap targets Bootstrap 6. Both it and Bootstrap 6 are pre-release, so treat every upgrade as possibly breaking: before 1.0, a minor bump (`0.2.x` to `0.3.0`) can change markup, class names or component APIs, and each Bootstrap 6 alpha can rename classes.
 
 What an upgrade touches depends on how the project uses shadcn-bootstrap:
 

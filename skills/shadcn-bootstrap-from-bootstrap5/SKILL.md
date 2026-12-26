@@ -72,7 +72,7 @@ From a CDN, use Bootstrap 6's `bootstrap.min.css` and `bootstrap.bundle.min.js`,
 ## Step 3: Update the JavaScript
 
 - **ESM only.** Bootstrap 6's JavaScript is an ES module. A script tag needs `type="module"`; there is no `window.bootstrap` global from a classic script. Import what you use: `import { Dialog, Tooltip } from "bootstrap"`.
-- **Client only.** It reads `document` at import, so in server-rendered apps load it in the browser (a client component, `onMounted`, `afterNextRender`).
+- **Client only.** It reads `document` at import, so in server-rendered apps load it in the browser (a client component's `useEffect`).
 - **Renamed plugins.** `Modal` is `Dialog`, `Offcanvas` is `Drawer`, `Dropdown` is `Menu`. `Alert`, `Button`, `Carousel`, `Collapse`, `Popover`, `ScrollSpy`, `Tab`, `Toast` and `Tooltip` keep their names. New: `Combobox`, `Datepicker`, `OtpInput`, `Range`, `Strength`, `NavOverflow`, `Toggler`.
 - **Renamed attributes and events.** `data-bs-toggle="modal"` becomes `"dialog"`, `"offcanvas"` becomes `"drawer"`, `"dropdown"` becomes `"menu"`; the same for `data-bs-dismiss`. Events follow the plugin name: `show.bs.modal` is `show.bs.dialog`, `hidden.bs.offcanvas` is `hidden.bs.drawer`.
 - **Tooltips and popovers start themselves.** Bootstrap 6 creates them on first hover, focus or click of a `[data-bs-toggle="tooltip"]` or `[data-bs-toggle="popover"]`, so delete the Bootstrap 5 loop that called `new bootstrap.Tooltip(el)` for each one.
