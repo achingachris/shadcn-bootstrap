@@ -30,11 +30,11 @@
               <th class="text-end">Actions</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="data-02-flags">
             <tr>
               <td>
-                <button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="true" aria-label="Expand checkout.express_ach">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                <button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="collapse" data-bs-target="#data-02-flag-1" aria-expanded="true" aria-controls="data-02-flag-1" aria-label="Expand checkout.express_ach">
+                  <svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 90deg"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
               </td>
               <td class="font-monospace small fw-medium">checkout.express_ach</td>
@@ -48,13 +48,13 @@
                 </button>
               </td>
             </tr>
-            <tr class="bg-1">
+            <tr class="bg-1 collapse show" id="data-02-flag-1" data-bs-parent="#data-02-flags">
               <td colspan="6" class="small fg-3"><strong class="fg-body">Release note:</strong> Enabled for all US accounts after latency check.</td>
             </tr>
             <tr>
               <td>
-                <button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Expand editor.realtime_cursors">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                <button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="collapse" data-bs-target="#data-02-flag-2" aria-expanded="false" aria-controls="data-02-flag-2" aria-label="Expand editor.realtime_cursors">
+                  <svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 90deg"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
               </td>
               <td class="font-monospace small fw-medium">editor.realtime_cursors</td>
@@ -68,10 +68,13 @@
                 </button>
               </td>
             </tr>
+            <tr class="bg-1 collapse" id="data-02-flag-2" data-bs-parent="#data-02-flags">
+              <td colspan="6" class="small fg-3"><strong class="fg-body">Release note:</strong> Gradual ramp across Team and Enterprise tiers.</td>
+            </tr>
             <tr>
               <td>
-                <button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Expand webhooks.batch_v2">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                <button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="collapse" data-bs-target="#data-02-flag-3" aria-expanded="false" aria-controls="data-02-flag-3" aria-label="Expand webhooks.batch_v2">
+                  <svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 90deg"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
               </td>
               <td class="font-monospace small fw-medium">webhooks.batch_v2</td>
@@ -85,10 +88,13 @@
                 </button>
               </td>
             </tr>
+            <tr class="bg-1 collapse" id="data-02-flag-3" data-bs-parent="#data-02-flags">
+              <td colspan="6" class="small fg-3"><strong class="fg-body">Release note:</strong> Canary testing in eu-west before global rollout.</td>
+            </tr>
             <tr>
               <td>
-                <button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Expand search.semantic_rank">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                <button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="collapse" data-bs-target="#data-02-flag-4" aria-expanded="false" aria-controls="data-02-flag-4" aria-label="Expand search.semantic_rank">
+                  <svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 90deg"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
               </td>
               <td class="font-monospace small fw-medium">search.semantic_rank</td>
@@ -102,10 +108,14 @@
                 </button>
               </td>
             </tr>
+            <tr class="bg-1 collapse" id="data-02-flag-4" data-bs-parent="#data-02-flags">
+              <td colspan="6" class="small fg-3"><strong class="fg-body">Release note:</strong> Holding for index rebuild on Sunday.</td>
+            </tr>
           </tbody>
         </table>
       </div>
     </div>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
 </body>
 </html>

@@ -43,7 +43,7 @@ export default function Page() {
         </div>
       </header>
 
-      <div className="border overflow-x-auto" style={{ borderRadius: "var(--radius)" }}>
+      <div className="border overflow-x-auto" role="region" aria-label="Roadmap" tabIndex={0} style={{ borderRadius: "var(--radius)" }}>
         <div style={{ minWidth: "46rem" }}>
           <div className="d-flex border-bottom bg-1 small fg-3 fw-medium">
             <div className="p-3 border-end" style={{ width: "16rem", flexShrink: 0 }}>

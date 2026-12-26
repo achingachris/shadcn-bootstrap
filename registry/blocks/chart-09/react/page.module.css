@@ -20,4 +20,8 @@
     white-space: nowrap;
     color: var(--chart-3);
   }
+
+  [dir="rtl"] .medianLabel {
+    translate: 50% -100%;
+  }
 }

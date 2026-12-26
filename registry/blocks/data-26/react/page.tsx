@@ -70,6 +70,7 @@ export default function Page() {
         </header>
 
         <div
+          dir="ltr"
           className="p-4 font-monospace small d-flex flex-column gap-2"
           style={{
             background: "var(--foreground)",

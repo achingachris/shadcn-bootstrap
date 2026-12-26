@@ -118,6 +118,7 @@ export default function Page() {
               {status ? <Badge variant="outline">{status}</Badge> : <span className="fg-3 small">Waiting</span>}
             </div>
             <pre
+              dir="ltr"
               className="flex-grow-1 mb-0 p-4 font-monospace small overflow-auto"
               style={{ whiteSpace: "pre-wrap", minHeight: "16rem" }}
             >

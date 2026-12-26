@@ -28,52 +28,65 @@
         <button type="button" class="chip chip-outline" aria-pressed="false">ERROR</button>
       </div>
     </header>
-    <div class="border font-monospace small" style="border-radius: var(--radius)">
+    <div class="border font-monospace small" id="data-25-logs" style="border-radius: var(--radius)">
       <div>
-        <button type="button" aria-expanded="false" class="w-100 text-start border-0 bg-transparent px-3 py-2 d-flex flex-wrap align-items-center gap-3" style="cursor: pointer">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        <button type="button" data-bs-toggle="collapse" data-bs-target="#data-25-log-1" aria-expanded="false" aria-controls="data-25-log-1" class="w-100 text-start border-0 bg-transparent px-3 py-2 d-flex flex-wrap align-items-center gap-3" style="cursor: pointer">
+          <svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 90deg"><path d="m9 18 6-6-6-6"/></svg>
           <span class="fg-3">12:41:02.114</span>
           <span class="badge badge-outline">INFO</span>
           <span class="fg-3">edge-proxy</span>
           <span class="fg-body">TLS handshake completed</span>
         </button>
-
+        <pre dir="ltr" class="collapse m-0 px-4 py-3 bg-1 border-top overflow-x-auto" id="data-25-log-1" data-bs-parent="#data-25-logs" style="font-size: 0.78rem">{
+  "region": "eu-west-1",
+  "protocol": "h3",
+  "ms": 14
+}</pre>
       </div>
       <div class="border-top">
-        <button type="button" aria-expanded="false" class="w-100 text-start border-0 bg-transparent px-3 py-2 d-flex flex-wrap align-items-center gap-3" style="cursor: pointer">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        <button type="button" data-bs-toggle="collapse" data-bs-target="#data-25-log-2" aria-expanded="false" aria-controls="data-25-log-2" class="w-100 text-start border-0 bg-transparent px-3 py-2 d-flex flex-wrap align-items-center gap-3" style="cursor: pointer">
+          <svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 90deg"><path d="m9 18 6-6-6-6"/></svg>
           <span class="fg-3">12:41:03.890</span>
           <span class="badge ">WARN</span>
           <span class="fg-3">webhook-worker</span>
           <span class="fg-body">Retry scheduled after 429 from target</span>
         </button>
-
+        <pre dir="ltr" class="collapse m-0 px-4 py-3 bg-1 border-top overflow-x-auto" id="data-25-log-2" data-bs-parent="#data-25-logs" style="font-size: 0.78rem">{
+  "attempt": 2,
+  "tenant": "org_northwind",
+  "backoffMs": 4000
+}</pre>
       </div>
       <div class="border-top">
-        <button type="button" aria-expanded="true" class="w-100 text-start border-0 bg-transparent px-3 py-2 d-flex flex-wrap align-items-center gap-3" style="cursor: pointer">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <button type="button" data-bs-toggle="collapse" data-bs-target="#data-25-log-3" aria-expanded="true" aria-controls="data-25-log-3" class="w-100 text-start border-0 bg-transparent px-3 py-2 d-flex flex-wrap align-items-center gap-3" style="cursor: pointer">
+          <svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 90deg"><path d="m9 18 6-6-6-6"/></svg>
           <span class="fg-3">12:41:05.004</span>
           <span class="badge theme-danger">ERROR</span>
           <span class="fg-3">billing-sync</span>
           <span class="fg-body">Stripe webhook signature mismatch</span>
         </button>
-        <pre class="m-0 px-4 py-3 bg-1 border-top overflow-x-auto" style="font-size: 0.78rem">{
+        <pre dir="ltr" class="collapse show m-0 px-4 py-3 bg-1 border-top overflow-x-auto" id="data-25-log-3" data-bs-parent="#data-25-logs" style="font-size: 0.78rem">{
   "eventId": "evt_91x8a",
   "status": 400,
   "secretVersion": "v3"
 }</pre>
       </div>
       <div class="border-top">
-        <button type="button" aria-expanded="false" class="w-100 text-start border-0 bg-transparent px-3 py-2 d-flex flex-wrap align-items-center gap-3" style="cursor: pointer">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        <button type="button" data-bs-toggle="collapse" data-bs-target="#data-25-log-4" aria-expanded="false" aria-controls="data-25-log-4" class="w-100 text-start border-0 bg-transparent px-3 py-2 d-flex flex-wrap align-items-center gap-3" style="cursor: pointer">
+          <svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 90deg"><path d="m9 18 6-6-6-6"/></svg>
           <span class="fg-3">12:41:06.422</span>
           <span class="badge badge-outline">INFO</span>
           <span class="fg-3">auth-gateway</span>
           <span class="fg-body">SCIM directory delta synced</span>
         </button>
-
+        <pre dir="ltr" class="collapse m-0 px-4 py-3 bg-1 border-top overflow-x-auto" id="data-25-log-4" data-bs-parent="#data-25-logs" style="font-size: 0.78rem">{
+  "added": 3,
+  "updated": 1,
+  "removed": 0
+}</pre>
       </div>
     </div>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
 </body>
 </html>

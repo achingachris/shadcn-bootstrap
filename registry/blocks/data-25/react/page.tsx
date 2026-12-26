@@ -71,7 +71,7 @@ export default function Page() {
                 <span className="fg-body">{entry.message}</span>
               </button>
               {open ? (
-                <pre className="m-0 px-4 py-3 bg-1 border-top overflow-x-auto" style={{ fontSize: "0.78rem" }}>
+                <pre dir="ltr" className="m-0 px-4 py-3 bg-1 border-top overflow-x-auto" style={{ fontSize: "0.78rem" }}>
                   {JSON.stringify(entry.payload, null, 2)}
                 </pre>
               ) : null}

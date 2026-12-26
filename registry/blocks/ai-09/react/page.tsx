@@ -93,7 +93,7 @@ export default function Page() {
                         </TraceLine>
                       </TraceCollapsibleTrigger>
                       <TraceCollapsibleContent>
-                        <pre className="mb-0 font-monospace small p-2 bg-1 border" style={{ borderRadius: "var(--radius)" }}>
+                        <pre dir="ltr" className="mb-0 font-monospace small p-2 bg-1 border" style={{ borderRadius: "var(--radius)" }}>
 {`$ pnpm build --filter docs
 error: cache key mismatch for docs:dist
 hint: clear .turbo and retry`}

@@ -52,7 +52,7 @@ export default function Page() {
               </span>
               hero.tsx
             </div>
-            <pre className={styles.code}>
+            <pre dir="ltr" className={styles.code} role="region" aria-label="Code sample" tabIndex={0}>
               <code>{snippet}</code>
             </pre>
           </div>

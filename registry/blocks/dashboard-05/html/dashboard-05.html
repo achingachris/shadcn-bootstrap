@@ -26,16 +26,16 @@
       <div class="table-container">
         <table class="table">
           <thead><tr><th style="width: 2.5rem"></th><th>Order</th><th>Customer</th><th>Plan</th><th>Status</th><th class="text-end">Amount</th></tr></thead>
-          <tbody>
+          <tbody id="dashboard-05-orders">
             <tr>
-              <td><button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="true" aria-label="Toggle details for ORD-8841"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></td>
+              <td><button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="collapse" data-bs-target="#dashboard-05-ord-8841" aria-expanded="true" aria-controls="dashboard-05-ord-8841" aria-label="Toggle details for ORD-8841"><svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 90deg"><path d="m9 18 6-6-6-6"/></svg></button></td>
               <td class="font-monospace small fw-medium">ORD-8841</td>
               <td><span class="fw-medium d-block">Northwind Health</span><span class="fg-3 small">billing@northwind.io</span></td>
               <td class="fg-3 small">Enterprise Annual</td>
               <td><span class="badge theme-secondary">Paid</span></td>
               <td class="text-end font-monospace fw-medium">$4,800.00</td>
             </tr>
-            <tr class="bg-1">
+            <tr class="bg-1 collapse show" id="dashboard-05-ord-8841" data-bs-parent="#dashboard-05-orders">
               <td colspan="6">
                 <div class="d-flex flex-wrap justify-content-between gap-3 py-1 px-2 small">
                   <span><span class="fg-3">Date:</span> May 2, 2026</span>
@@ -45,41 +45,78 @@
               </td>
             </tr>
             <tr>
-              <td><button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Toggle details for ORD-8840"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></td>
+              <td><button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="collapse" data-bs-target="#dashboard-05-ord-8840" aria-expanded="false" aria-controls="dashboard-05-ord-8840" aria-label="Toggle details for ORD-8840"><svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 90deg"><path d="m9 18 6-6-6-6"/></svg></button></td>
               <td class="font-monospace small fw-medium">ORD-8840</td>
               <td><span class="fw-medium d-block">Kestrel Labs</span><span class="fg-3 small">ap@kestrel.dev</span></td>
               <td class="fg-3 small">Team Monthly</td>
               <td><span class="badge theme-secondary">Paid</span></td>
               <td class="text-end font-monospace fw-medium">$420.00</td>
             </tr>
+            <tr class="bg-1 collapse" id="dashboard-05-ord-8840" data-bs-parent="#dashboard-05-orders">
+              <td colspan="6">
+                <div class="d-flex flex-wrap justify-content-between gap-3 py-1 px-2 small">
+                  <span><span class="fg-3">Date:</span> May 2, 2026</span>
+                  <span><span class="fg-3">Payment method:</span> Visa ending 8821</span>
+                  <a href="#" class="fw-medium text-decoration-underline fg-body">Download receipt PDF</a>
+                </div>
+              </td>
+            </tr>
             <tr>
-              <td><button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Toggle details for ORD-8839"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></td>
+              <td><button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="collapse" data-bs-target="#dashboard-05-ord-8839" aria-expanded="false" aria-controls="dashboard-05-ord-8839" aria-label="Toggle details for ORD-8839"><svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 90deg"><path d="m9 18 6-6-6-6"/></svg></button></td>
               <td class="font-monospace small fw-medium">ORD-8839</td>
               <td><span class="fw-medium d-block">Solstice Freight</span><span class="fg-3 small">finance@solstice.co</span></td>
               <td class="fg-3 small">Team Annual</td>
               <td><span class="badge ">Pending</span></td>
               <td class="text-end font-monospace fw-medium">$2,880.00</td>
             </tr>
+            <tr class="bg-1 collapse" id="dashboard-05-ord-8839" data-bs-parent="#dashboard-05-orders">
+              <td colspan="6">
+                <div class="d-flex flex-wrap justify-content-between gap-3 py-1 px-2 small">
+                  <span><span class="fg-3">Date:</span> May 1, 2026</span>
+                  <span><span class="fg-3">Payment method:</span> Wire transfer</span>
+                  <a href="#" class="fw-medium text-decoration-underline fg-body">Download receipt PDF</a>
+                </div>
+              </td>
+            </tr>
             <tr>
-              <td><button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Toggle details for ORD-8838"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></td>
+              <td><button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="collapse" data-bs-target="#dashboard-05-ord-8838" aria-expanded="false" aria-controls="dashboard-05-ord-8838" aria-label="Toggle details for ORD-8838"><svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 90deg"><path d="m9 18 6-6-6-6"/></svg></button></td>
               <td class="font-monospace small fw-medium">ORD-8838</td>
               <td><span class="fw-medium d-block">Veridian Media</span><span class="fg-3 small">ops@veridian.tv</span></td>
               <td class="fg-3 small">Pro Monthly</td>
               <td><span class="badge badge-outline">Refunded</span></td>
               <td class="text-end font-monospace fw-medium">$96.00</td>
             </tr>
+            <tr class="bg-1 collapse" id="dashboard-05-ord-8838" data-bs-parent="#dashboard-05-orders">
+              <td colspan="6">
+                <div class="d-flex flex-wrap justify-content-between gap-3 py-1 px-2 small">
+                  <span><span class="fg-3">Date:</span> Apr 30, 2026</span>
+                  <span><span class="fg-3">Payment method:</span> Mastercard ending 0194</span>
+                  <a href="#" class="fw-medium text-decoration-underline fg-body">Download receipt PDF</a>
+                </div>
+              </td>
+            </tr>
             <tr>
-              <td><button type="button" class="btn btn-text btn-icon btn-sm" aria-expanded="false" aria-label="Toggle details for ORD-8837"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></td>
+              <td><button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="collapse" data-bs-target="#dashboard-05-ord-8837" aria-expanded="false" aria-controls="dashboard-05-ord-8837" aria-label="Toggle details for ORD-8837"><svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--sb-collapsible-icon-rotate: 90deg"><path d="m9 18 6-6-6-6"/></svg></button></td>
               <td class="font-monospace small fw-medium">ORD-8837</td>
-              <td><span class="fw-medium d-block">Alder & Pine</span><span class="fg-3 small">accounts@alderpine.com</span></td>
+              <td><span class="fw-medium d-block">Alder &amp; Pine</span><span class="fg-3 small">accounts@alderpine.com</span></td>
               <td class="fg-3 small">Enterprise Monthly</td>
               <td><span class="badge theme-secondary">Paid</span></td>
               <td class="text-end font-monospace fw-medium">$1,250.00</td>
+            </tr>
+            <tr class="bg-1 collapse" id="dashboard-05-ord-8837" data-bs-parent="#dashboard-05-orders">
+              <td colspan="6">
+                <div class="d-flex flex-wrap justify-content-between gap-3 py-1 px-2 small">
+                  <span><span class="fg-3">Date:</span> Apr 29, 2026</span>
+                  <span><span class="fg-3">Payment method:</span> ACH ending 9903</span>
+                  <a href="#" class="fw-medium text-decoration-underline fg-body">Download receipt PDF</a>
+                </div>
+              </td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
 </body>
 </html>

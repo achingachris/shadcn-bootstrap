@@ -144,6 +144,7 @@ export default function Page() {
               </Button>
             </div>
             <pre
+              dir="ltr"
               className="mb-0 p-4 font-monospace small flex-grow-1 overflow-auto bg-1"
               style={{ whiteSpace: "pre-wrap", minHeight: "16rem", borderRadius: "0 0 var(--radius) var(--radius)" }}
             >

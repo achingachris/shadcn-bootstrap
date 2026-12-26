@@ -52,7 +52,7 @@ export default function Page() {
                 Run
               </Button>
             </div>
-            <pre className="mb-0 small font-monospace fg-2" style={{ whiteSpace: "pre-wrap" }}>
+            <pre dir="ltr" className="mb-0 small font-monospace fg-2" style={{ whiteSpace: "pre-wrap" }}>
 {`select workspace_id,
        count(*) as briefs_shipped,
        avg(review_hours) as median_hours
