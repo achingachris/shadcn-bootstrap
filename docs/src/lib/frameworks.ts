@@ -643,7 +643,9 @@ function map(el: El, parent: El | null = null): Mapped | null {
     const table = childEls(el).find((c) => c.tag === "table" && classesOf(c).includes("table"));
     if (table && childEls(el).length === 1) {
       COMPONENTS.Table ??= { module: "table" };
-      return { ...base("Table", ["table-container"]), attrs: without(table.attrs), classes: classesOf(table).filter((c) => c !== "table"), children: table.children };
+      // <Table> makes its container a tab stop itself, and names it by its caption or its own aria-label.
+      const label = findAll(table.children, (c) => c.tag === "caption").length ? null : attr(el, "aria-label");
+      return { ...base("Table", ["table-container"]), attrs: [...without(table.attrs), ...(label ? [["aria-label", label] as Attr] : [])], classes: classesOf(table).filter((c) => c !== "table"), children: table.children };
     }
   }
   // Aspect Ratio: ratio-16x9 etc. or --bs-ratio -> ratio={16 / 9}.

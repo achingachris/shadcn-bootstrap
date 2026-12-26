@@ -93,7 +93,7 @@ export const tableView = `def invoices(request):
         ],
         "rows": [["INV-002", "$150.00"], ["INV-001", "$50.00"]],
     })`;
-export const tableOutput = `<div class="table-container" style="width: 24rem">
+export const tableOutput = `<div class="table-container" tabindex="0" role="group" aria-label="Your invoices" style="width: 24rem">
   <table class="table">
     <caption>Your invoices</caption>
     <thead>
