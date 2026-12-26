@@ -1,6 +1,6 @@
 # shadcn-bootstrap: Implementation Plan
 
-Last updated 9 Dec 2026 · owner: Chris Achinga
+Last updated 26 Dec 2026 · owner: Chris Achinga
 
 > Internal working plan for maintainers and coding agents. Not linked from the README or the docs site. The component tables are generated from `registry/catalog.json` by `npm run build` (template: `agents/IMPLEMENTATION_PLAN.template.md`); edit the template, not this file.
 
@@ -12,13 +12,15 @@ This is the working plan for building shadcn-bootstrap. It turns the Build & Rel
 
 Give Bootstrap 6 projects the shadcn/ui look and the shadcn "own your code" workflow. shadcn-bootstrap adds design tokens, a bridge onto Bootstrap's `--bs-*` variables, per-component CSS, and shadcn-style components, copied into your project (by the CLI from 0.0.8, or by hand from `node_modules/shadcn-bootstrap/dist/registry/`).
 
-**Primary audience: React and Next.js apps.** They get components with shadcn's structure and props (`<Button variant="outline" size="sm">`, `<Card>`, `<CardHeader>`, `<CardTitle>`…) that render Bootstrap 6 classes. Bootstrap's own JavaScript (`data-bs-*` attributes, delegated on `document`) supplies the behavior. **Plain HTML projects** keep the Bootstrap markup and use the same CSS.
+**Primary audience: React and Next.js apps.** They get components with shadcn's structure and props (`<Button variant="outline" size="sm">`, `<Card>`, `<CardHeader>`, `<CardTitle>`…) that render Bootstrap 6 classes. Bootstrap's own JavaScript (`data-bs-*` attributes, delegated on `document`) supplies the behavior. **Plain HTML and Django projects** keep the Bootstrap markup and use the same CSS.
 
-**Shipped (0.0.5 on npm and jsDelivr):** tokens + bridge, all 66 of shadcn's components as CSS plus React, Vue and Angular components (0.0.4), the Bootstrap-only components and Footer (0.0.5), the first 27 React/Next.js blocks (dashboard, login, signup, sidebar; 0.0.5), the registry (`dist/registry`), a precompiled CSS bundle, per-framework setup guides, the docs site with a theme generator, a shadcn/ui migration guide and agent skills. Everything else in the catalog is built in the repository and ships in 0.0.6 (`release: "0.0.6"`): Image and the other 416 React/Next.js blocks.
+**Shipped (0.0.9 on npm and jsDelivr):** tokens + bridge, all 66 of shadcn's components, the Bootstrap-only components and Footer as CSS plus React components, more than 500 blocks for React, Next.js and plain HTML, the registry (`dist/registry`), a precompiled CSS bundle, the `init` / `add` / `diff` / `list` CLI, Bootstrap 5.3 versions of the components, per-framework setup guides, the docs site with a theme generator, a shadcn/ui migration guide and agent skills.
 
-**0.0.8** shipped the `init` / `add` / `diff` / `list` CLI with framework detection (#32). **Next (0.0.9):** chart blocks (#48), Vue and Angular versions of every block (#44, #45, #68, #69), and the fixes the framework example apps turned up (#22). **0.2.0** removes the Vue and Angular versions (0.0.9 is the last release with them; their sources stay on the `legacy/vue-angular` branch). **v1.0 bar:** CLI, every component verified in real framework apps (#22) and the accessibility follow-ups (#27).
+**Next (0.2.0):** removes the Vue and Angular versions (0.0.9 is the last release with them; their sources stay on the `legacy/vue-angular` branch), meets WCAG 2.2 AA contrast, adds the `theme` command and Django support to the CLI, limits the Bootstrap peer range to tested versions, and tests components and installs in CI. It follows 0.0.9 because 0.0.41 and 0.1.0 were published by mistake and semver ranks both above 0.0.9.
 
-**Out of scope for v1:** components published as npm packages (they're copied, as in shadcn), Svelte/Solid components, forking or recompiling Bootstrap, Bootstrap 5.2 and earlier, blocks for Bootstrap 5.3, chart libraries (charts are CSS only), server-framework templates (Django, Jinja and others).
+**v1.0 bar:** a stable Bootstrap 6, every component marked stable meeting its definition (behavior tests, axe, screenshots, a recorded screen reader pass), and the written version, deprecation and support policy (`/docs/support/`) followed for the releases before it.
+
+**Out of scope for v1:** components published as npm packages (they're copied, as in shadcn), Svelte/Solid components, forking or recompiling Bootstrap, Bootstrap 5.2 and earlier, blocks for Bootstrap 5.3, chart libraries (charts are CSS only), components for server frameworks other than Django.
 
 ## Decisions and corrections
 
@@ -32,7 +34,7 @@ Checked against `bootstrap@6.0.0-alpha.2` (npm `next` tag) on 5 Dec 2026.
 | Token source | Tokens live in `packages/css/themes/themes.mjs` (data + `renderTheme()`), not SCSS. The build and the docs theme generator import the same module, so the generator outputs exactly what ships. |
 | Package | One npm package at the repo root (`package.json`), building into root `dist/`. The release plan's `packages/css/package.json` and `packages/css/registry/` paths are dropped. |
 | Component CSS | Single source: `packages/css/scss/components/_<name>.scss`. `registry/<name>/` holds only the manifest and example HTML; the registry build compiles `dist/registry/<name>/<name>.css`. |
-| v1 bar | The release plan said Tiers 1 + 2 were the v1.0 bar (55 components once Calendar and Date Picker moved to Tier 2: Bootstrap 6 ships a Datepicker). All 66 are built and released as of 0.0.4, so the bar is now the CLI, verification in real framework apps and accessibility. |
+| v1 bar | The release plan said Tiers 1 + 2 were the v1.0 bar (55 components once Calendar and Date Picker moved to Tier 2: Bootstrap 6 ships a Datepicker). All 66 are built and released as of 0.0.4, so the bar moved to a stable Bootstrap 6, tested components and a written support policy (see Goal). |
 | Bootstrap 6 renames | `.form-check` → `.check` / `.radio`; `.form-switch` → `.switch`; `.form-select` → `select.form-control`; `.modal` → `.dialog`; `.offcanvas` → `.drawer`; `.dropdown` → `.menu`; `.ratio` → `.ratio-16x9` etc. New: `.chip` (presentation), `.stepper`, `.otp`, `.prose`, `.avatar`, `.combobox` / `.combobox-control` (Alpha 2 replaces Chip input), `.dialog-2xl`; Datepicker under `scss/forms`. |
 | Variants | shadcn variants map to Bootstrap 6 classes, not new class names: default = `.btn-solid.theme-primary`, destructive = `.theme-danger`, outline = `.btn-outline`, ghost = `.btn-text`. Un-themed `.btn-outline` / `.btn-text` are restyled to shadcn's neutral outline/ghost. |
 | Primary audience | React and Next.js, with shadcn's component structure. Vue and Angular were supported from 0.0.4 to 0.0.9 and dropped after it. Plain HTML keeps Bootstrap markup. |
@@ -41,7 +43,11 @@ Checked against `bootstrap@6.0.0-alpha.2` (npm `next` tag) on 5 Dec 2026.
 | Docs syntax | Every component example has **React / Next.js** and **HTML** tabs. The React version is generated from the one HTML example at build time (`docs/src/lib/frameworks.ts` maps Bootstrap markup to components), so it can't drift. One choice applies site-wide. |
 | Docs stack | Astro (decided). MDX prose; every HTML/CSS snippet renders its output; commands show their output. |
 | Bootstrap 5.3 | Supported next to Bootstrap 6, which stays the default (decided 25 Dec 2026; built in the repository, ships in 0.0.9). A registry of its own (`registry/_v5/` to `dist/registry/v5/`) with the same component names, props and tokens, sharing every file that works unchanged; its CSS (`packages/css/scss/v5/` to `dist/css/v5/`) is unlayered, because Bootstrap 5 is. The CLI picks the version once (`init --bootstrap 5`) and stores it in `components.json`. All components except Select, Combobox, Calendar, Date Picker, Input OTP, Password Strength and Nav Overflow, which need Bootstrap 6 JavaScript. Blocks are Bootstrap 6 only. The docs have a version switcher: `/docs/v5/<path>/` is the 5.3 version of `/docs/<path>/`. |
-| Tests | Vitest for the CLI: unit tests for wiring and config, plus `init` + `add button` on fixture projects for each framework. |
+| Versions | Semver from 0.2.0: `fix:` is a patch, `feat:` a minor, a breaking change a minor before 1.0 and a major after it. `docs:` and `chore:` open no release. Pre-releases go out under npm's `next` tag. Rules in AGENTS.md, "Git and releases". |
+| Bootstrap range | `^5.3.0 \|\| 6.0.0-alpha.2`: exactly the Bootstrap 6 version that was tested. Each alpha is a planned upgrade; Dependabot skips `bootstrap` and `bootstrap5`. |
+| Stability | One level per component on `/docs/support/`: `stability` in the catalog, else `beta`, or `experimental` in tiers 3 and 4. Nothing is `stable` until its screen reader pass is recorded. |
+| Browsers | Chrome and Edge 138, Firefox 147, Safari 26 for both builds. Measured on 26 Dec 2026: the Bootstrap 5.3 examples render the same in Firefox 128 and 140, except that Popover opens in the middle of the screen, Textarea doesn't grow and smooth charts are straight; Firefox 120 breaks (no `:has()`). The minimums stay, because older Chrome, Edge and Safari weren't tested. |
+| Tests | Vitest for the CLI: unit tests for wiring and config, plus `init` + `add button` on fixture projects for each framework. Behavior and axe tests in Firefox through WebdriverIO, install tests in fresh Next.js, Vite and Django projects, and screenshots as a report. |
 
 ## Repo layout
 
@@ -146,11 +152,16 @@ Releases are automated with release-please (see AGENTS.md, "Git and releases"). 
 - [x] The same workflow's `publish` job runs `npm ci`, `npm run build` and `npm publish` through npm trusted publishing (OIDC, no token); npm's staged publishing may hold a version for the maintainer's approval
 - [x] `.github/workflows/pr-target.yml`: only `dev` or release-please's branch may open a PR into `main`
 - [x] Released: 0.0.1 (starter set), 0.0.2, 0.0.3, 0.0.4 (all 66 components, forced with a `Release-As:` footer), 0.0.41 (also forced), 0.0.5 (Bootstrap-only components, Footer and the first blocks, also forced)
-- [ ] Visual tests and a smoke test of `npx shadcn-bootstrap@<v> list` before publishing (the second needs the CLI)
+- [x] Lint and tests run in the publish job before `npm publish`; actions are pinned to commit SHAs
+- [ ] CI on release-please's PR through a GitHub App (the workflow is ready; the App and the `main` ruleset are the maintainer's)
+- [ ] Remove `release-as` from `release-please-config.json` once 0.2.0 is out
+- [ ] A smoke test of `npx shadcn-bootstrap@<v> list` before publishing
 - [ ] Purge jsDelivr `@latest` after release (manual; not automated)
 - [ ] SRI hashes for shadcn-bootstrap's own CDN files in release notes
 - [x] v0.0.6: Image and the remaining blocks (their catalog `release`; forced with `Release-As: 0.0.6` in #71)
 - [x] v0.0.8: CLI
+- [x] v0.0.9: Bootstrap 5.3 versions, chart blocks
+- [ ] v0.2.0 (forced with `release-as`)
 
 ### Phase 7: Docs + launch
 - [x] Astro site: landing, introduction, installation, theming, dark mode, CLI, components index (all 77), component pages, theme generator, charts, changelog, migration guide, AI page with agent skills (`/docs/ai/`), a header jump-to search
@@ -176,7 +187,7 @@ Everything Bootstrap 6 documents, presented the shadcn/ui way. `docs/src/lib/boo
 
 ## Components
 
-Status: ✅ built · 🟡 in progress · ⬜ planned. Every catalog component is built. Batch 0 is the starter set (released in 0.0.1), batches 1 to 6 the rest of shadcn's 66 (0.0.4); 0.0.5 added the Bootstrap-only components and Footer; the Release column is the version each ships in (components at `0.0.6` are built but unreleased until then).
+Status: ✅ built · 🟡 in progress · ⬜ planned. Every catalog component is built. Batch 0 is the starter set (released in 0.0.1), batches 1 to 6 the rest of shadcn's 66 (0.0.4); 0.0.5 added the Bootstrap-only components and Footer; the Release column is the version each ships in.
 
 ### Tier 1: CSS on existing Bootstrap parts (34, 34 built)
 
@@ -829,11 +840,11 @@ Status per framework: ✅ built · ⬜ planned. ★ featured on `/docs/blocks/`.
 - [ ] WCAG AA contrast for every theme
 - [ ] `npx shadcn-bootstrap init && add button` in fresh Next.js, Vite React and plain HTML projects
 - [ ] Framework guides checked against the current Next.js and Vite releases
-- [x] npm package live (0.0.41), jsDelivr URLs resolving
+- [x] npm package live, jsDelivr URLs resolving
 - [ ] CLI on Node 18+ (macOS, Linux, Windows)
 - [ ] SRI hashes in docs and release notes
 - [x] README: CDN install, npm install, theming
-- [ ] README: CLI install (once the CLI ships)
+- [x] README: CLI install
 - [x] Docs deployed (Vercel) with theme generator
 - [x] CHANGELOG (generated by release-please)
 - [ ] CONTRIBUTING (adding a component to the registry; AGENTS.md covers it for now)

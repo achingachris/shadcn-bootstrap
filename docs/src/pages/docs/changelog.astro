@@ -1,18 +1,19 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
 import { bootstrap, V5_RELEASED, V5_VERSION, VERSION } from "../../lib/build-info";
-import { builtComponents, isReleased } from "../../lib/catalog";
+import { builtComponents, isReleased, versionAtMost } from "../../lib/catalog";
 import { blocks } from "../../lib/blocks";
 import { changelogEntries } from "../../lib/changelog";
 import { releaseNotes } from "../../lib/release-notes";
 import ReleaseNotes from "../../components/ReleaseNotes.astro";
 
 const publishedVersions = new Set(changelogEntries.map((e) => e.version));
-/** Every release something on this branch is waiting for: components, blocks and Bootstrap 5.3 support. */
+/** Every release something on this branch is waiting for: components, blocks, Bootstrap 5.3 support and written notes. */
 const pendingReleases = [
   ...builtComponents.filter((c) => !isReleased(c, VERSION)).map((c) => c.release),
   ...blocks.filter((b) => !isReleased({ status: "built", release: b.release } as never, VERSION)).map((b) => b.release),
   ...(V5_RELEASED ? [] : [V5_VERSION]),
+  ...Object.keys(releaseNotes).filter((v) => !versionAtMost(v, VERSION)),
 ];
 /** The earliest of them (null once everything built is released). */
 const nextRelease =

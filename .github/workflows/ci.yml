@@ -15,14 +15,17 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Actions are pinned to a full commit SHA, since a tag can be moved. Dependabot updates the SHA and
+# the version comment together (.github/dependabot.yml).
+#
 # Each job has its own runner, so the run takes as long as its slowest job.
 jobs:
   typecheck:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -33,51 +36,103 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+      # What people install: the published package alone, without the docs and typecheck workspaces.
+      - run: npm audit --omit=dev --audit-level=high --workspaces=false
       - run: npm run lint
       # Builds the CSS, registry and CLI, then runs Vitest.
       - run: npm test
+      # Reads the dist/ that npm test built.
+      - run: npm run size
 
   docs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       # Highlighted code blocks, one file per block named by its content: a stale entry is never
       # used. Pull requests read dev's; only pushes save, since a PR's copy helps no other branch.
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: node_modules/.cache/docs-highlight
           key: docs-highlight-${{ github.sha }}
           restore-keys: docs-highlight-
       - run: npm run docs:build
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: github.event_name == 'push'
         with:
           path: node_modules/.cache/docs-highlight
           key: docs-highlight-${{ github.sha }}
 
-  # "build" is the required status check on dev: keep the job's name. It passes only when every
-  # other job did. always() matters: GitHub counts a skipped required check as passed.
+  # Behavior and accessibility in Firefox. The runner image has Firefox and geckodriver.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:browser
+
+  # The packed tarball in fresh Next.js, Vite and Django projects.
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:install
+
+  # A report, not a gate: it isn't in build's needs and can't fail the run. When a screenshot
+  # differs from its baseline, download the "visual-diffs" artifact from the run's page.
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:visual
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: visual-diffs
+          path: packages/ui-tests/visual/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # "build" is the required status check on dev and main: keep the job's name. It passes only
+  # when every job in needs did. always() matters: GitHub counts a skipped required check as passed.
   build:
     if: always()
-    needs: [typecheck, test, docs]
+    needs: [typecheck, test, docs, browser, install]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Every job passed
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          RESULTS: ${{ toJSON(needs) }}
         run: |
-          echo "typecheck, test, docs: $RESULTS"
-          [ "$RESULTS" = "success success success" ]
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          echo "$RESULTS" | jq -e 'all(.[]; .result == "success")' > /dev/null
