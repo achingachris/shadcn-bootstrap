@@ -30,6 +30,10 @@
   border-radius: var(--bs-border-radius);
   transition: color 0.15s, background-color 0.15s, opacity 0.15s;
 
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
   &::before {
     flex-shrink: 0;
     width: var(--sb-close-button-icon-size);

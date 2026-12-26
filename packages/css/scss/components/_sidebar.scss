@@ -208,6 +208,10 @@ $offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
       outline: 0;
       transition: background-color $duration linear;
 
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+
       &::after {
         position: absolute;
         inset-block: 0;

@@ -43,6 +43,10 @@
     mask-image: none;
     transition: color 0.15s, background-color 0.15s, opacity 0.15s;
 
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
     &::before {
       width: var(--bs-btn-close-size);
       height: var(--bs-btn-close-size);

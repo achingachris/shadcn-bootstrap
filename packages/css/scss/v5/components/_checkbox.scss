@@ -26,6 +26,10 @@ $dash: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox
   box-shadow: $shadow-xs;
   transition: background-color 0.15s, border-color 0.15s;
 
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
   &:active {
     filter: none;
   }

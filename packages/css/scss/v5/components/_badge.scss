@@ -27,6 +27,10 @@
   border: var(--bs-border-width) solid var(--sb-badge-border-color);
   transition: color 0.15s, background-color 0.15s, box-shadow 0.15s;
 
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
   svg {
     flex-shrink: 0;
     width: 0.75rem;
