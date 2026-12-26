@@ -47,7 +47,7 @@ shadcn-bootstrap is three layers of CSS, loaded after Bootstrap, plus a componen
 
 Everything sits in Bootstrap 6's `custom` [cascade layer](https://developer.mozilla.org/docs/Web/CSS/@layer). It beats Bootstrap's components no matter how specific their selectors are, and still loses to Bootstrap's utilities, so `mt-3` or `d-none` keep working.
 
-One exception: Bootstrap 6 alpha.2 emits its `:root` tokens outside any layer, and unlayered CSS beats every layer. So the bridge's `:root` block is unlayered too, which is why shadcn-bootstrap must load **after** Bootstrap.
+One exception: Bootstrap 6 alpha.2 emits its `:root` tokens outside any layer, and unlayered CSS beats every layer. So the bridge's `:root` block (and the few rules that make `.rounded-*` follow `--radius`) is unlayered too, which is why shadcn-bootstrap must load **after** Bootstrap.
 
 ## Status
 
