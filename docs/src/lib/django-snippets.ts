@@ -158,7 +158,7 @@ export const formTemplate = `<form method="post">
   {% include "ui/button.html" with label="Send" type="submit" class="mt-4" only %}
 </form>`;
 
-/** The form after an empty email, no plan and unchecked terms were sent. */
+/** The form after an incomplete email, no plan and unchecked terms were sent. */
 export const formOutput = (major: Major) => {
   const [radio, check] = major === 5 ? ["form-check-input", "form-check-input"] : ["radio", "check"];
   const error = (id: string, text = "This field is required.") => `<div class="field-error errorlist" role="alert" id="${id}_error">${text}</div>`;
