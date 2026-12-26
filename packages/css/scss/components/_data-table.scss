@@ -39,7 +39,6 @@
   }
 
   .data-table-content {
-    display: block; // Angular's <sb-data-table-content> host is a custom element, inline by default
     overflow: hidden;
     border: var(--bs-border-width) solid var(--sb-data-table-content-border-color);
     border-radius: var(--sb-data-table-content-border-radius);

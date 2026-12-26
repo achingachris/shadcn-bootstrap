@@ -15,7 +15,6 @@
 @layer custom {
   .table-container {
     position: relative;
-    display: block; // Angular's <sb-table> host is a custom element, inline by default
     width: 100%;
     overflow-x: auto;
   }

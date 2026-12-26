@@ -24,7 +24,7 @@
     --sb-trace-font-size: 0.875rem;
     --sb-trace-color: var(--muted-foreground);
     --sb-trace-color-error: var(--destructive);
-    --sb-trace-description-color: color-mix(in oklch, var(--muted-foreground) 70%, transparent);
+    --sb-trace-description-color: var(--sb-trace-color);
     --sb-trace-content-color: var(--muted-foreground);
     --sb-trace-content-border: var(--border);
     --sb-trace-radius: var(--bs-radius-4);
@@ -44,6 +44,7 @@
       width: fit-content;
       max-width: 100%;
       min-width: 0;
+      min-height: 1.5rem; // a 24px target (WCAG 2.5.8)
       color: var(--sb-trace-color);
       text-align: start;
       text-decoration: none;
@@ -105,17 +106,16 @@
     }
   }
 
-  .trace-line-pending,
-  .trace-line[data-status="pending"] {
+  // Pending: only the icon fades. Faded text would be under 4.5:1.
+  .trace-line-pending .trace-icon,
+  .trace-line[data-status="pending"] .trace-icon {
     opacity: 0.6;
   }
 
-  // Running title: reuse Bootstrap's placeholder-pulse (same timing as .skeleton).
+  // Running title: pulses between two colors that both read (same timing as .skeleton).
   .trace-line-running .trace-title,
   .trace-line[data-status="running"] .trace-title {
-    --bs-placeholder-opacity-min: 0.5;
-
-    animation: placeholder-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    animation: sb-trace-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 
     @media (prefers-reduced-motion: reduce) {
       animation: none;
@@ -176,6 +176,7 @@
     width: fit-content;
     max-width: 100%;
     min-width: 0;
+    min-height: 1.5rem; // a 24px target (WCAG 2.5.8)
     padding: 0;
     font: inherit;
     color: var(--sb-trace-color);

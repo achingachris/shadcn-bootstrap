@@ -8,13 +8,13 @@
 .form-switch {
   --sb-switch-height: 1.15rem;
   --sb-switch-width: 2rem;
-  --sb-switch-bg: light-dark(var(--input), color-mix(in oklch, var(--input) 80%, transparent));
+  --sb-switch-bg: light-dark(var(--border), #{fill(12%)});
   --sb-switch-thumb-bg: light-dark(var(--background), var(--foreground));
   --sb-switch-thumb-checked-bg: light-dark(var(--background), var(--primary-foreground));
   --sb-form-check-indent: calc(var(--sb-switch-width) + 0.5rem);
 
   &:not(.form-check) {
-    display: inline-flex; // gives Angular's <sb-switch> host a box
+    display: inline-flex;
     flex-shrink: 0;
     padding: 0;
 
@@ -31,9 +31,13 @@
     margin-block: calc((1.25rem - var(--sb-switch-height)) / 2);
     cursor: pointer;
     background-image: none;
-    border-color: transparent;
+    border-color: var(--input); // the fill alone is about 1.3:1
     border-radius: 10rem;
     transition: background-color 0.15s, border-color 0.15s;
+
+    &:checked {
+      border-color: transparent;
+    }
 
     &:focus-visible {
       border-color: var(--ring);

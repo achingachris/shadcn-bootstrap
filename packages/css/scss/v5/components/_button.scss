@@ -46,6 +46,15 @@
   .badge {
     top: 0;
   }
+
+  // The ring is a box-shadow, which forced colors mode drops.
+  @media (forced-colors: active) {
+    &:focus-visible,
+    .btn-check:focus-visible + & {
+      outline: 2px solid;
+      outline-offset: 2px;
+    }
+  }
 }
 
 // Bootstrap 6's extra small button, 1.5rem high.
@@ -116,10 +125,10 @@
 // The neutral outline button. In .btn-check groups the checked one gets the accent fill.
 .btn-outline-secondary {
   --bs-btn-color: var(--foreground);
-  --bs-btn-bg: light-dark(var(--background), color-mix(in oklch, var(--input) 30%, transparent));
-  --bs-btn-border-color: light-dark(var(--border), var(--input));
+  --bs-btn-bg: light-dark(var(--background), #{fill(4.5%)});
+  --bs-btn-border-color: var(--input);
   --bs-btn-hover-color: var(--accent-foreground);
-  --bs-btn-hover-bg: light-dark(var(--accent), color-mix(in oklch, var(--input) 50%, transparent));
+  --bs-btn-hover-bg: #{$input-fill-hover};
   --bs-btn-hover-border-color: var(--bs-btn-border-color);
   --bs-btn-active-color: var(--bs-btn-hover-color);
   --bs-btn-active-bg: var(--bs-btn-hover-bg);

@@ -40,6 +40,11 @@
 
   &:is([class*="text-bg-"], .text-white, .text-light) {
     --bs-card-subtitle-color: #{color-mix(in oklab, currentcolor 80%, transparent)};
+    --bs-card-cap-bg: rgb(0 0 0 / 5%); // a lighter cap takes light text under 4.5:1
+
+    .blockquote-footer {
+      color: inherit;
+    }
   }
 
   // A plain image on the card's edge follows its corners, as shadcn/ui's does.
