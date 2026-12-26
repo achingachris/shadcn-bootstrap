@@ -4,7 +4,7 @@
 import { join } from "node:path";
 import { FRAMEWORKS, blockDirs, bootstrapMajor, fileTypes, readConfig, templatesDir, writeConfig } from "../project.js";
 import { addCssImport, installPackages, report, rewriteImports } from "../files.js";
-import { openRegistry } from "../registry.js";
+import { notePinned, openRegistry } from "../registry.js";
 import { CliError, dim, info, joinPath, ok, readText, registryName, registryPath, sha256, warn, writeText } from "../util.js";
 
 /**
@@ -137,6 +137,7 @@ function djangoNotes(config, work, hadTemplates) {
 export async function add(cwd, names, flags) {
   if (!names.length) throw new CliError(`Name at least one component or block: "npx shadcn-bootstrap add button card".`);
   const config = readConfig(cwd);
+  notePinned(config, flags);
   const registry = await openRegistry(flags.registry ?? config.registry, bootstrapMajor(config));
   const source = FRAMEWORKS[config.framework].source;
   const label = FRAMEWORKS[config.framework].label;

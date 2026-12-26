@@ -1,10 +1,11 @@
 // list: the registry's components and blocks, marking what's installed.
 import { FRAMEWORKS, bootstrapMajor, hasConfig, readConfig } from "../project.js";
-import { openRegistry, registryUrl } from "../registry.js";
+import { notePinned, openRegistry, registryUrl } from "../registry.js";
 import { bold, dim, green, info } from "../util.js";
 
 export async function list(cwd, flags) {
   const config = hasConfig(cwd) ? readConfig(cwd) : null;
+  notePinned(config, flags);
   const registry = await openRegistry(flags.registry ?? config?.registry ?? registryUrl(), bootstrapMajor(config));
   const installed = config?.installed ?? {};
   const source = config ? FRAMEWORKS[config.framework].source : null;

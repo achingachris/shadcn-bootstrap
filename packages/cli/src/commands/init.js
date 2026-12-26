@@ -9,7 +9,7 @@ import {
   CONFIG, FRAMEWORKS, OWN_CONFIG, RETIRED, aliasRoot, bootstrapMajor, checkFramework, configFile, defaultPaths, detectFramework, findBootstrap5, isDjango,
   lightDarkSetting, readConfig, usesTypeScript, writeConfig,
 } from "../project.js";
-import { openRegistry, registryUrl } from "../registry.js";
+import { notePinned, openRegistry, registryUrl } from "../registry.js";
 import { CliError, ask, bold, dim, info, joinPath, ok, readJson, readText, relImport, sha256, warn } from "../util.js";
 import { wire } from "../wire.js";
 
@@ -81,6 +81,7 @@ export async function init(cwd, flags) {
   const major = chooseBootstrap(cwd, framework, existing, flags);
   const switching = existing != null && bootstrapMajor(existing) !== major;
 
+  notePinned(existing, flags);
   const registry = await openRegistry(flags.registry ?? existing?.registry ?? registryUrl(), major);
   const { bootstrap } = registry.index;
   if (major === 5 || switching) ok(`Bootstrap: ${bootstrap.version}`);
@@ -167,5 +168,8 @@ export async function init(cwd, flags) {
   }
   if (switching && Object.keys(config.installed).length) return reportSwitch(cwd, registry, config);
   info();
+  if (existing && existing.registry !== registry.url && Object.keys(config.installed).length) {
+    return info(`Next: ${bold("npx shadcn-bootstrap diff")} lists the components that changed, and ${bold("add <name>")} updates one.`);
+  }
   info(`Next: ${bold("npx shadcn-bootstrap add button card")}`);
 }

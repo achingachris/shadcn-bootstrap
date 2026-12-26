@@ -56,6 +56,8 @@ export const CLI_RELEASED = atLeast(VERSION, CLI_VERSION);
 export const V5_RELEASED = atLeast(VERSION, V5_VERSION);
 /** Whether the published package supports Django and has the `theme` command. */
 export const DJANGO_RELEASED = atLeast(VERSION, DJANGO_VERSION);
+/** The release the "Update your copies" sections move a project to. */
+export const UPDATE_VERSION = DJANGO_RELEASED ? VERSION : DJANGO_VERSION;
 /** The package version to install for Bootstrap 5.3: the published one, once it has the support. */
 export const V5_PACKAGE = V5_RELEASED ? VERSION : V5_VERSION;
 
