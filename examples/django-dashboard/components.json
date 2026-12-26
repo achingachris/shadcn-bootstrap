@@ -106,7 +106,7 @@
     "badge": {
       "version": "0.0.9",
       "files": {
-        "static/css/components/badge.css": "9e607abb45cb0f1fcd597b29deb44d1727f98559b325a561d79358e975cd1c7f"
+        "static/css/components/badge.css": "7e53551561d590638d5a47a50eee3293fd1f42deda8a0b04dba6f8ebae4c49a0"
       }
     },
     "chart": {
@@ -138,7 +138,7 @@
     "sidebar": {
       "version": "0.0.9",
       "files": {
-        "static/css/components/sidebar.css": "bbf4d3ff0bee3004324bb6b0f02d9b62b32aed8f047251e1a4c10b74f12495a0"
+        "static/css/components/sidebar.css": "e52ce0efd503a82413e78d4ee2870f92451cae23cd4496850c24900c4d963de2"
       }
     },
     "toast": {
