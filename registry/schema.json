@@ -80,9 +80,10 @@
                 "enum": [
                   "css",
                   "example",
-                  "react"
+                  "react",
+                  "django"
                 ],
-                "description": "css: copied for every framework. example: docs reference markup. react: component source, copied into components/ui/."
+                "description": "css: copied for every framework. example: docs reference markup. react: component source, copied into components/ui/. django: a template, copied into templates/ui/ in Django projects."
               },
               "shared": {
                 "const": true,
@@ -127,6 +128,69 @@
           "description": "Short notes for the component's docs page (limitations, accessibility, plain-HTML steps). HTML: inline elements such as <code> and <a>.",
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "django": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Files for Django projects that belong to no single component (registry/_django/).",
+      "required": [
+        "name",
+        "title",
+        "description",
+        "framework",
+        "files",
+        "registryDependencies"
+      ],
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "framework": {
+          "const": "django"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "type"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "type": {
+                "const": "django",
+                "description": "A template, copied into templates/ui/, or a Python module (.py), copied beside manage.py."
+              },
+              "shared": {
+                "const": true,
+                "description": "In registry/_v5/_django/ only: the file is the Bootstrap 6 one, used unchanged."
+              }
+            }
+          }
+        },
+        "registryDependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/name"
+          }
         }
       }
     },
@@ -456,12 +520,17 @@
           "enum": [
             "next",
             "react",
-            "html"
+            "html",
+            "django"
           ]
         },
         "theme": {
           "type": "string",
           "description": "Base color of tokens.css."
+        },
+        "customTheme": {
+          "type": "boolean",
+          "description": "tokens.css holds a theme that `shadcn-bootstrap theme` wrote on top of the base color."
         },
         "paths": {
           "type": "object",
@@ -477,6 +546,10 @@
             "utils": {
               "type": "string",
               "description": "Path of the cn() helper, without extension (React)."
+            },
+            "templates": {
+              "type": "string",
+              "description": "Folder for templates (Django): components go to ui/ in it."
             }
           },
           "required": [

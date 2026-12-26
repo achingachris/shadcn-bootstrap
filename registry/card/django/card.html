@@ -1,0 +1,21 @@
+{% comment %}
+Card.
+
+  {% include "ui/card.html" with title="Invoices" description="Last 30 days" body="invoices/_summary.html" %}
+
+title, description, heading (the title's tag, h3 by default), class
+text: a paragraph for the body
+body, action, footer: names of templates to include there. They see the page's variables, and none
+  of the names above, so a card inside a card starts clean.
+{% endcomment %}<div class="card{% if class %} {{ class }}{% endif %}">
+  {% if title or description or action %}<div class="card-header">
+    {% if title %}<{{ heading|default:'h3' }} class="card-title">{{ title }}</{{ heading|default:'h3' }}>{% endif %}
+    {% if description %}<p class="card-description">{{ description }}</p>{% endif %}
+    {% if action %}<div class="card-action">{% include action with title="" description="" heading="" class="" text="" body="" action="" footer="" %}</div>{% endif %}
+  </div>{% endif %}
+  {% if text or body %}<div class="card-body">
+    {% if text %}<p class="mb-0">{{ text }}</p>{% endif %}
+    {% if body %}{% include body with title="" description="" heading="" class="" text="" body="" action="" footer="" %}{% endif %}
+  </div>{% endif %}
+  {% if footer %}<div class="card-footer">{% include footer with title="" description="" heading="" class="" text="" body="" action="" footer="" %}</div>{% endif %}
+</div>
