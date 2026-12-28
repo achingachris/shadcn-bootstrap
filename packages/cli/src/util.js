@@ -50,6 +50,37 @@ export function registryName(name) {
   return name;
 }
 
+/**
+ * An npm package from a component's or block's `dependencies`: a name, with a version, range or
+ * tag if it has one. Windows runs the install through a shell, where `&` or `|` would start another
+ * command, and a leading `-` would be an option of the package manager's.
+ */
+export function registryPackage(spec, what) {
+  if (typeof spec !== "string" || !/^(@[a-z0-9~][a-z0-9._~-]*\/)?[a-z0-9~][a-z0-9._~-]*(@[~^]?[a-zA-Z0-9][a-zA-Z0-9.+-]*)?$/.test(spec)) {
+    throw new CliError(`The registry gave an invalid npm package for ${what}: ${JSON.stringify(spec)}. Nothing was written.`);
+  }
+  return spec;
+}
+
+/** The registry's Bootstrap version, which goes into an install command, and the CDN files, which go into HTML tags. */
+export function registryBootstrap(bootstrap) {
+  const check = (field, value, pattern) => {
+    if (typeof value === "string" && pattern.test(value)) return;
+    throw new CliError(`The registry gave an invalid bootstrap.${field}: ${JSON.stringify(value)}. Nothing was written.`);
+  };
+  // No quotes, angle brackets, spaces or braces: the tags are also printed for a Django template.
+  const url = /^https:\/\/[a-zA-Z0-9][a-zA-Z0-9.-]*(:\d+)?\/[\w.~:/?#[\]@!$&()*+,;=%-]+$/;
+  const integrity = /^sha(256|384|512)-[A-Za-z0-9+/]+={0,2}$/;
+  check("version", bootstrap.version, /^\d+\.\d+\.\d+(-[a-zA-Z0-9.-]+)?$/);
+  check("css.href", bootstrap.css?.href, url);
+  check("css.integrity", bootstrap.css?.integrity, integrity);
+  check("js.src", bootstrap.js?.src, url);
+  check("js.integrity", bootstrap.js?.integrity, integrity);
+}
+
+/** Whether a path from the project's own settings stays in the project: relative, and no `..`. */
+export const staysInside = (p) => typeof p === "string" && !p.includes("\0") && !/^([\\/]|[a-zA-Z]:)/.test(p) && !p.split(/[\\/]/).includes("..");
+
 export const readText = (file) => (existsSync(file) ? readFileSync(file, "utf8") : null);
 
 export function writeText(file, contents) {

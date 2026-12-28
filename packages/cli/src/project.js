@@ -1,7 +1,7 @@
 // Works out what kind of project the CLI runs in and where files go there.
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { CliError, joinPath, readJson, readText, writeText } from "./util.js";
+import { CliError, joinPath, readJson, readText, staysInside, writeText } from "./util.js";
 
 export const FRAMEWORKS = {
   next: { label: "Next.js", source: "react" },
@@ -137,11 +137,12 @@ export function detectFramework(cwd) {
 /**
  * The folder `@/` points at, read from tsconfig/jsconfig `paths`, and whether that alias
  * exists. Without it, the CLI rewrites `@/` imports in the files it copies to relative paths.
+ * An alias for a folder outside the project doesn't count: the CLI writes under this folder.
  */
 export function aliasRoot(cwd, framework) {
   for (const file of ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"]) {
     const target = readJson(join(cwd, file))?.compilerOptions?.paths?.["@/*"]?.[0];
-    if (target) return { base: target.replace(/^\.\/?/, "").replace(/\/?\*$/, ""), alias: true };
+    if (target && staysInside(target)) return { base: target.replace(/^\.\/?/, "").replace(/\/?\*$/, ""), alias: true };
   }
   if (framework === "next") return { base: has(cwd, "src/app", "src/pages") ? "src" : "", alias: false };
   return { base: "src", alias: false };
@@ -219,6 +220,12 @@ export function readConfig(cwd) {
   checkFramework(config.framework);
   if (!FRAMEWORKS[config.framework]) throw new CliError(`${file} has an unknown framework "${config.framework}".`);
   config.paths ??= defaultPaths(cwd, config.framework);
+  // A cloned project brings its own settings, and the CLI writes to the folders they name.
+  for (const [key, path] of Object.entries(config.paths)) {
+    if (path != null && !staysInside(path)) {
+      throw new CliError(`${file} has a path outside the project: paths.${key} is ${JSON.stringify(path)}.\n  Use a folder in the project, relative to ${file}. Nothing was changed.`);
+    }
+  }
   config.installed ??= {};
   // An entry with no files is a block whose files another one took over: not installed.
   for (const [name, entry] of Object.entries(config.installed)) {

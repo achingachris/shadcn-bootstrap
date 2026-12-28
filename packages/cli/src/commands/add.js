@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { FRAMEWORKS, blockDirs, bootstrapMajor, fileTypes, readConfig, templatesDir, writeConfig } from "../project.js";
 import { addCssImport, installPackages, report, rewriteImports } from "../files.js";
 import { notePinned, openRegistry } from "../registry.js";
-import { CliError, dim, info, joinPath, ok, readText, registryName, registryPath, sha256, warn, writeText } from "../util.js";
+import { CliError, dim, info, joinPath, ok, readText, registryName, registryPackage, registryPath, sha256, warn, writeText } from "../util.js";
 
 /**
  * Where a component's file goes: CSS to <styles>/components, sources to the components folder.
@@ -204,7 +204,9 @@ export async function add(cwd, names, flags) {
       if (requested && !flags.overwrite && ["edited", "other", "foreign"].includes(s.state)) conflicts.push({ dest: f.dest, s });
       files.push({ ...f, contents, s });
     }
-    work.push({ name, p, requested, recorded, files });
+    const deps = p.kind === "block" ? blockPackages(p.manifest, source) : p.manifest.dependencies ?? [];
+    for (const dep of deps) registryPackage(dep, name);
+    work.push({ name, p, requested, recorded, files, deps });
   }
   if (conflicts.length) {
     const edited = conflicts.some((c) => c.s.state === "edited");
@@ -214,7 +216,7 @@ export async function add(cwd, names, flags) {
     throw new CliError(`${conflicts.map((c) => conflictLine(c.dest, c.s)).join(".\n  ")}.\n  ${hint}`);
   }
 
-  for (const { name, p, requested, recorded, files: planned } of work) {
+  for (const { name, p, requested, recorded, files: planned, deps } of work) {
     const previous = config.installed[name];
     if (!planned.length) {
       // Grid in plain HTML: no CSS of its own, and no source for this framework.
@@ -252,7 +254,6 @@ export async function add(cwd, names, flags) {
     }
     // Files the item had here and no longer has: another release or Bootstrap version split it differently.
     leftOver.push(...Object.keys(recorded).filter((dest) => !planned.some((f) => f.dest === dest) && existsSync(join(cwd, dest))).map((dest) => ({ name, dest })));
-    const deps = p.kind === "block" ? blockPackages(p.manifest, source) : p.manifest.dependencies ?? [];
     for (const dep of deps) packages.add(dep);
     // A component whose files were already there from elsewhere (shadcn/ui's button.tsx) isn't ours to record.
     if (foreign && !previous) {
