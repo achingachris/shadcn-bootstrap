@@ -97,6 +97,8 @@ Detection checks `package.json` and config files in this order: Next.js, React, 
 
 In Next.js the paths follow your `@/*` alias, so a `src/` project gets `src/components/ui/` and `src/styles/`. Without an `@/*` alias (a fresh Vite React project), the files the CLI copies import each other through relative paths instead.
 
+The folders in `paths` have to be inside the project: the CLI stops at an absolute path or one with `..`.
+
 Vue, Nuxt and Angular are no longer supported. In a project that uses one, every command stops without changing anything and names the last version with those components: `npx shadcn-bootstrap@0.0.9`.
 
 <FrameworkTabs label="Project type">
@@ -238,4 +240,4 @@ Each color becomes one `light-dark()` pair. `--stdout` prints the result instead
 
 ## Custom registries
 
-Point `registry` in `components.json` at your own URL (the folder that holds `registry.json`), or pass `--registry` for one run. Unlike shadcn/ui's namespaced registries, it replaces the default one rather than adding to it, so it needs everything `init` and `add` read: `bootstrap`, `styles`, `lib`, and every component and block. The components for Bootstrap 5.3 are a second registry of the same shape in its `v5/` folder, which you only need for `--bootstrap 5` projects. The CLI refuses any file path or block target in it that is absolute or climbs out with `..`. The format is the JSON Schema at `dist/registry/schema.json`, which also describes `components.json` (`$defs/config`).
+Point `registry` in `components.json` at your own URL (the folder that holds `registry.json`), or pass `--registry` for one run. Unlike shadcn/ui's namespaced registries, it replaces the default one rather than adding to it, so it needs everything `init` and `add` read: `bootstrap`, `styles`, `lib`, and every component and block. The components for Bootstrap 5.3 are a second registry of the same shape in its `v5/` folder, which you only need for `--bootstrap 5` projects. The CLI refuses any file path or block target in it that is absolute or climbs out with `..`. It also refuses a dependency that isn't an npm package name (with a version, if any), and a `bootstrap` entry whose version, `https:` URLs or integrity hashes aren't valid. The format is the JSON Schema at `dist/registry/schema.json`, which also describes `components.json` (`$defs/config`).

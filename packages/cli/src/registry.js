@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CliError, info, registryPath, sha256, warn, writeText } from "./util.js";
+import { CliError, info, registryBootstrap, registryPath, sha256, warn, writeText } from "./util.js";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
 const pkg = JSON.parse(readFileSync(join(here, "../../package.json"), "utf8"));
@@ -93,6 +93,8 @@ export async function openRegistry(url = registryUrl(), major = 6) {
   }
 
   const index = JSON.parse(await read("registry.json"));
+  // Before 0.0.8 it was the version alone. init stops at those registries, and list reads them.
+  if (index.bootstrap && typeof index.bootstrap === "object") registryBootstrap(index.bootstrap);
   return {
     url,
     major,
