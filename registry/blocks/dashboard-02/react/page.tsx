@@ -13,17 +13,17 @@ type Range = "7d" | "30d" | "90d";
 const datasets: Record<
   Range,
   {
-    kpis: [string, string, string, boolean][];
+    kpis: [string, string, string][];
     bars: [string, number, number][];
     channels: [string, string, string, string][];
   }
 > = {
   "7d": {
     kpis: [
-      ["Sessions", "48,910", "+9.4%", true],
-      ["Signups", "1,842", "+14.1%", true],
-      ["Conversion", "3.77%", "+0.4 pts", true],
-      ["Avg. latency", "142 ms", "-6.2%", true],
+      ["Sessions", "48,910", "+9.4%"],
+      ["Signups", "1,842", "+14.1%"],
+      ["Conversion", "3.77%", "+0.4 pts"],
+      ["Avg. latency", "142 ms", "-6.2%"],
     ],
     bars: [
       ["Mon", 58, 28],
@@ -43,10 +43,10 @@ const datasets: Record<
   },
   "30d": {
     kpis: [
-      ["Sessions", "194,200", "+12.8%", true],
-      ["Signups", "7,410", "+16.3%", true],
-      ["Conversion", "3.82%", "+0.5 pts", true],
-      ["Avg. latency", "149 ms", "+3.1%", false],
+      ["Sessions", "194,200", "+12.8%"],
+      ["Signups", "7,410", "+16.3%"],
+      ["Conversion", "3.82%", "+0.5 pts"],
+      ["Avg. latency", "149 ms", "+3.1%"],
     ],
     bars: [
       ["W1", 62, 34],
@@ -63,10 +63,10 @@ const datasets: Record<
   },
   "90d": {
     kpis: [
-      ["Sessions", "562,840", "+24.1%", true],
-      ["Signups", "21,190", "+28.7%", true],
-      ["Conversion", "3.76%", "+0.7 pts", true],
-      ["Avg. latency", "156 ms", "-11.4%", true],
+      ["Sessions", "562,840", "+24.1%"],
+      ["Signups", "21,190", "+28.7%"],
+      ["Conversion", "3.76%", "+0.7 pts"],
+      ["Avg. latency", "156 ms", "-11.4%"],
     ],
     bars: [
       ["Mar", 66, 36],
@@ -98,7 +98,7 @@ export default function Page() {
         <div className="d-flex flex-wrap align-items-center gap-2">
           <div className="d-inline-flex border p-1 gap-1" style={{ borderRadius: "var(--radius)" }} role="group" aria-label="Date range">
             {(["7d", "30d", "90d"] as Range[]).map((key) => (
-              <Button key={key} type="button" size="sm" variant={range === key ? "default" : "ghost"} onClick={() => setRange(key)}>
+              <Button key={key} type="button" size="sm" variant={range === key ? "default" : "ghost"} aria-pressed={range === key} onClick={() => setRange(key)}>
                 {key}
               </Button>
             ))}
@@ -111,14 +111,14 @@ export default function Page() {
       </header>
 
       <Row className="g-0 border-bottom">
-        {data.kpis.map(([label, value, delta, positive]) => (
+        {data.kpis.map(([label, value, delta]) => (
           <Col key={label} span={6} lg={3} className="pb-4 pe-4">
             <span className="fg-3 small d-block mb-1">{label}</span>
             <strong className="h2 d-block mb-1" style={{ letterSpacing: "-0.04em", fontVariantNumeric: "tabular-nums" }}>
               {value}
             </strong>
             <span className="small d-inline-flex align-items-center gap-1 fg-3">
-              {positive ? <ArrowUp size={13} aria-hidden="true" /> : <ArrowDown size={13} aria-hidden="true" />}
+              {delta.startsWith("+") ? <ArrowUp size={13} aria-hidden="true" /> : <ArrowDown size={13} aria-hidden="true" />}
               {delta} vs prior {range}
             </span>
           </Col>

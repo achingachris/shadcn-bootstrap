@@ -60,6 +60,11 @@
     }
   }
 
+  // On a colored tint, --muted-foreground is under 4.5:1.
+  .alert:is(.theme-success, .theme-warning, .theme-info, .theme-accent) .alert-description {
+    color: inherit;
+  }
+
   // shadcn's destructive alert keeps the card surface and only tints the text.
   .alert.theme-danger {
     color: var(--destructive);

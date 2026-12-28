@@ -5,6 +5,8 @@
 //
 // Track is --primary at 20%, the bar is --primary, fully rounded, 0.5rem tall.
 // Bootstrap's own extras (.progress-bar-striped, .theme-* on the bar) keep working.
+@use "../mixins" as *;
+
 @layer custom {
   .progress,
   .progress-stacked {
@@ -18,6 +20,8 @@
 
     position: relative;
     width: 100%;
+
+    @include print-exact;
   }
 
   .progress-bar {

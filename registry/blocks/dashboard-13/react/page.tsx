@@ -53,7 +53,7 @@ export default function Page() {
       </Row>
 
       <div className="border" style={{ borderRadius: "var(--radius)" }}>
-        <Table>
+        <Table aria-label="Regions">
           <TableHeader>
             <TableRow>
               <TableHead>Region</TableHead>

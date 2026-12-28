@@ -22,8 +22,8 @@
   --bs-pagination-focus-bg: transparent;
   --bs-pagination-focus-box-shadow: none;
   --bs-pagination-active-color: var(--foreground);
-  --bs-pagination-active-bg: light-dark(var(--background), color-mix(in oklch, var(--input) 30%, transparent));
-  --bs-pagination-active-border-color: light-dark(var(--border), var(--input));
+  --bs-pagination-active-bg: light-dark(var(--background), #{fill(4.5%)});
+  --bs-pagination-active-border-color: var(--input);
   --bs-pagination-disabled-color: var(--foreground);
   --bs-pagination-disabled-bg: transparent;
   --bs-pagination-disabled-border-color: transparent;
@@ -50,6 +50,8 @@
   &.active,
   .active > & {
     box-shadow: $shadow-xs;
+
+    @include forced-selected;
   }
 
   &.disabled,

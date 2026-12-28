@@ -1,0 +1,35 @@
+{% comment %}
+Table.
+
+  {% include "ui/table.html" with columns=columns rows=rows caption="Your invoices" only %}
+  {% include "ui/table.html" with columns=columns rows=page_obj row="invoices/_row.html" only %}
+
+columns: a list of labels, or of dicts: label, class, url (makes the header a link that sorts) and
+  sort ("ascending" or "descending" on the sorted one)
+rows: a list of lists of cells. With row, any list: the template named in row gets each one as
+  item, and writes its <tr>.
+caption, class, empty (what to say with no rows)
+label: names the table for screen readers when there is no caption. A table wider than its container
+  scrolls sideways, and takes focus so the arrow keys can scroll it.
+
+End with "only", so a variable of the page with one of these names (caption, class) stays out. A row's
+template then sees only what you pass here.
+{% endcomment %}<div class="table-container" tabindex="0" role="group" aria-label="{% firstof caption label 'Table' %}">
+  <table class="table{% if class %} {{ class }}{% endif %}">
+    {% if caption %}<caption>{{ caption }}</caption>{% endif %}
+    <thead>
+      <tr>
+        {% for column in columns %}<th scope="col"{% if column.class %} class="{{ column.class }}"{% endif %}{% if column.sort %} aria-sort="{{ column.sort }}"{% endif %}>{% if column.url %}<a class="text-decoration-none" href="{{ column.url }}">{{ column.label }}{% if column.sort %} <span aria-hidden="true">{% if column.sort == 'descending' %}&darr;{% else %}&uarr;{% endif %}</span>{% endif %}</a>{% else %}{{ column.label|default:column }}{% endif %}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in rows %}{% if row %}{% include row %}{% else %}<tr>
+        {% for cell in item %}<td>{{ cell }}</td>
+        {% endfor %}
+      </tr>{% endif %}
+      {% empty %}<tr><td colspan="{{ columns|length }}" class="text-center">{{ empty|default:'Nothing here yet.' }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

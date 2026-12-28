@@ -25,38 +25,6 @@
     {
       "path": "react/input-group.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/InputGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/InputGroupAddon.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/InputGroupButton.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/InputGroupText.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/InputGroupInput.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/InputGroupTextarea.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/input-group.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [
@@ -69,6 +37,7 @@
     "--ring",
     "--muted-foreground",
     "--destructive",
+    "--foreground",
     "--radius"
   ]
 }

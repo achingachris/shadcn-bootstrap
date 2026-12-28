@@ -41,45 +41,6 @@
     {
       "path": "react/carousel.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Carousel.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CarouselContent.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CarouselItem.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/CarouselNext.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CarouselPrevious.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CarouselPlayPause.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/carousel.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

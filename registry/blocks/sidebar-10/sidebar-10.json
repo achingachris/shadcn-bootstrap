@@ -7,7 +7,6 @@
   "categories": ["sidebar", "dashboard"],
   "registryDependencies": ["sidebar", "breadcrumb", "separator", "button", "popover", "collapsible", "dropdown-menu"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "800px", "shadcn": "sidebar-10" },
   "files": [
     { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/dashboard/page.tsx" },
@@ -20,22 +19,6 @@
     { "path": "react/components/nav-secondary.tsx", "type": "component", "framework": "react" },
     { "path": "react/components/nav-workspaces.tsx", "type": "component", "framework": "react" },
     { "path": "react/components/team-switcher.tsx", "type": "component", "framework": "react" },
-    { "path": "vue/pages/dashboard/index.vue", "type": "page", "framework": "vue", "target": "pages/dashboard/index.vue" },
-    { "path": "vue/components/AppSidebar.vue", "type": "component", "framework": "vue" },
-    { "path": "vue/components/NavActions.vue", "type": "component", "framework": "vue" },
-    { "path": "vue/components/NavFavorites.vue", "type": "component", "framework": "vue" },
-    { "path": "vue/components/NavMain.vue", "type": "component", "framework": "vue" },
-    { "path": "vue/components/NavSecondary.vue", "type": "component", "framework": "vue" },
-    { "path": "vue/components/NavWorkspaces.vue", "type": "component", "framework": "vue" },
-    { "path": "vue/components/TeamSwitcher.vue", "type": "component", "framework": "vue" },
-    { "path": "angular/app/dashboard/dashboard-page.ts", "type": "page", "framework": "angular", "target": "app/dashboard/dashboard-page.ts" },
-    { "path": "angular/components/app-sidebar.ts", "type": "component", "framework": "angular" },
-    { "path": "angular/components/nav-actions.ts", "type": "component", "framework": "angular" },
-    { "path": "angular/components/nav-favorites.ts", "type": "component", "framework": "angular" },
-    { "path": "angular/components/nav-main.ts", "type": "component", "framework": "angular" },
-    { "path": "angular/components/nav-secondary.ts", "type": "component", "framework": "angular" },
-    { "path": "angular/components/nav-workspaces.ts", "type": "component", "framework": "angular" },
-    { "path": "angular/components/team-switcher.ts", "type": "component", "framework": "angular" },
     { "path": "html/sidebar-10.html", "type": "page", "framework": "html", "target": "dashboard.html" }
   ]
 }

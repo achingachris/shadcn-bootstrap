@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { InputGroup, InputGroupAddon } from "@/components/ui/input-group";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
@@ -63,15 +64,17 @@ export default function Page() {
             </div>
             <div className="d-flex align-items-center gap-4">
               <div className="text-end">
-                <span className="font-monospace small fw-medium d-block">{item.events.toLocaleString()}</span>
+                <span className="font-monospace small fw-medium d-block">{item.events.toLocaleString("en-US")}</span>
                 <span className="fg-3" style={{ fontSize: "0.75rem" }}>
                   events / 30d
                 </span>
               </div>
-              <a href="#" className="btn btn-sm btn-outline d-inline-flex align-items-center gap-1">
-                Configure
-                <ArrowUpRight size={13} aria-hidden="true" />
-              </a>
+              <Button size="sm" variant="outline" className="d-inline-flex align-items-center gap-1" asChild>
+                <a href="#">
+                  Configure
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              </Button>
             </div>
           </article>
         ))}

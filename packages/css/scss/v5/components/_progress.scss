@@ -8,3 +8,16 @@
     --bs-progress-height: 1rem;
   }
 }
+
+// Forced colors drop both fills, so draw them with system colors, as Bootstrap 6 does.
+@media (forced-colors: active) {
+  .progress,
+  .progress-stacked {
+    outline: 1px solid transparent;
+  }
+
+  .progress-bar {
+    color: HighlightText;
+    background-color: Highlight;
+  }
+}

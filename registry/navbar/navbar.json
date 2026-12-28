@@ -48,50 +48,6 @@
     {
       "path": "react/navbar.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Navbar.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/NavbarActions.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/NavbarBrand.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/NavbarContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/NavbarItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/NavbarLink.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/NavbarNav.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/NavbarToggle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/navbar.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

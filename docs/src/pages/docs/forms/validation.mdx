@@ -31,7 +31,7 @@ export const invalid = `<div class="field-group" style="max-width: 24rem">
 
 <Example title="An invalid field next to a valid one" code={invalid} minHeight="12rem" frameworks />
 
-In React and Vue, pass `data-invalid` to `<Field>` and put the message in `<FieldError>`; in Angular, set `data-invalid` on `<sb-field>` and use `<sb-field-error>`. The framework tabs above show each version.
+In React, pass `data-invalid` to `<Field>` and put the message in `<FieldError>`. The tabs above show both versions.
 
 ## Server-side errors
 
@@ -92,7 +92,7 @@ export const client = `<form class="field-group" id="val-form" novalidate style=
 
 <Example title="Press Create account with the fields empty" code={client} frame minHeight="16rem" />
 
-Form libraries (React Hook Form, VeeValidate, Angular's reactive forms) do the same work: bind their error state to `aria-invalid`, `data-invalid` and the error message.
+Form libraries (React Hook Form, TanStack Form) do the same work: bind their error state to `aria-invalid`, `data-invalid` and the error message.
 
 ## Bootstrap's data-bs-validate
 

@@ -1,10 +1,139 @@
 // Shared helpers for component partials.
 
-// shadcn's focus treatment: a 3px ring in --ring at 50% alpha, no offset gap.
+// shadcn's focus treatment: a 3px ring in --ring, no offset gap.
 @mixin focus-ring($offset: 0) {
   outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
   outline-offset: $offset;
 }
 
+// Focus on the search field of a list: a bottom border twice as thick. A change of color alone would be
+// too faint next to --border, and forced colors mode drops it. The padding keeps the text centered.
+@mixin search-focus {
+  padding-block-start: var(--bs-border-width);
+  border-block-end: calc(2 * var(--bs-border-width)) solid var(--ring);
+}
+
+// For a ring drawn as a box-shadow, which forced colors mode drops.
+@mixin forced-focus-ring {
+  @media (forced-colors: active) {
+    outline: 2px solid CanvasText;
+    outline-offset: 2px;
+  }
+}
+
+// A ring over a photo or a color of its own, where --ring alone can be too close to what's behind it.
+// One of the two tones always stands out.
+@mixin two-tone-focus-ring {
+  outline: 2px solid var(--foreground);
+  box-shadow: 0 0 0 4px var(--background);
+}
+
+// The keyboard-focused item of a menu or list, inside its edge so nothing clips it. Mixed with some
+// --foreground, because the item's --accent fill leaves --ring just under 3:1 for a light accent.
+// The "shadcn" contrast sets --sb-menu-ring-opacity to 0%: shadcn/ui marks the item with the fill alone.
+@mixin menu-focus-ring($color: var(--ring)) {
+  outline: 2px solid color-mix(in oklch, color-mix(in oklab, #{$color} 90%, var(--foreground)) var(--sb-menu-ring-opacity, 100%), transparent);
+  outline-offset: -2px;
+
+  @media (forced-colors: active) {
+    outline-color: CanvasText;
+  }
+}
+
 // shadcn's `shadow-xs`, used on inputs and outline buttons.
 $shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 5%);
+
+// Tailwind's `shadow-md` and `shadow-lg`, on menus, popovers, dialogs and sheets.
+$shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+
+// lucide `x`, drawn through Bootstrap's .btn-close mask.
+$close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M18 6 6 18'/%3e%3cpath d='m6 6 12 12'/%3e%3c/svg%3e");
+
+// The X of a .btn-close, on ::before. Bootstrap masks the button itself, which cuts off its focus ring.
+@mixin close-icon {
+  background-color: transparent;
+  mask-image: none;
+
+  &::before {
+    display: block;
+    width: var(--bs-btn-close-size);
+    height: var(--bs-btn-close-size);
+    content: "";
+    background-color: currentcolor;
+    mask: var(--bs-btn-close-icon) center / contain no-repeat;
+  }
+
+  // Bootstrap paints the button itself in CanvasText here; paint only the icon.
+  @media (forced-colors: active) {
+    background-color: transparent;
+
+    &::before {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+  }
+}
+
+// The close X in the top end corner of a dialog, a sheet or the navbar's drawer.
+@mixin corner-close {
+  --bs-btn-close-size: 1rem;
+  --bs-btn-close-icon: #{$close-icon};
+  --bs-btn-close-opacity: 0.7;
+  --bs-btn-close-hover-opacity: 1;
+  --bs-btn-close-focus-opacity: 1;
+
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  border-radius: 0.125rem;
+
+  @include close-icon;
+
+  &:focus-visible {
+    @include focus-ring(2px);
+  }
+}
+
+// Fills for controls. shadcn/ui takes them from --input (dark:bg-input/30, hover at /50); here
+// --input is a border color that has to reach 3:1, so they mix --foreground at the strength that
+// gives shadcn/ui's fills. $input-fill is transparent in light mode, as in shadcn/ui.
+@function fill($strength) {
+  @return color-mix(in oklch, var(--foreground) #{$strength}, transparent);
+}
+
+$input-fill: light-dark(transparent, fill(4.5%));
+$input-fill-hover: light-dark(var(--accent), fill(7.5%));
+
+// Lists of checks, radios and switches sit closer together than other fields. A form that has one
+// checkbox among its inputs isn't such a list: every field has to hold only these controls and text.
+@mixin field-check-list($controls) {
+  $other: ".form-field > :not(#{$controls}, .form-label, .field-title, .form-field-content, .form-text, .field-error)";
+  $sibling: ":not(.form-field, .field-separator)";
+
+  .field-group:has(> .form-field > :is(#{$controls})):not(:has(> #{$sibling}, > #{$other})),
+  .field-set:has(> .field-group > .form-field > :is(#{$controls})):not(:has(> .field-group > #{$sibling}, > .field-group > #{$other})) {
+    gap: 0.75rem;
+  }
+}
+
+// What a green fill mixes with on hover instead of transparent, which is too light under white text.
+$success-fade: light-dark(oklch(0 0 0), transparent);
+
+// Browsers leave out backgrounds in print. This keeps the ones that carry meaning: a checked box, a
+// bar in a chart.
+@mixin print-exact {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+// Forced colors mode drops the fill that marks a selected item. Use the system's own selection colors.
+@mixin forced-selected {
+  @media (forced-colors: active) {
+    --bs-focus-ring-color: CanvasText;
+
+    color: HighlightText;
+    background-color: Highlight;
+    forced-color-adjust: none;
+  }
+}

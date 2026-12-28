@@ -13,7 +13,7 @@ export function ChartRadarGridCircleFill() {
       <CardContent>
         <ChartContainer>
           <div className="chart-plot" role="group" aria-label="Desktop visitors, January to June 2024">
-            <div className="chart-radar" style={{ "--chart-axes": "6", "--chart-max": "320" } as React.CSSProperties}>
+            <div className="chart-radar" style={{ "--sb-chart-axes": "6", "--sb-chart-max": "320" } as React.CSSProperties}>
               <div className="chart-radar-grid chart-radar-grid-circle chart-radar-grid-fill">
                 <span></span>
                 <span></span>
@@ -22,7 +22,7 @@ export function ChartRadarGridCircleFill() {
                 <span></span>
                 <span></span>
               </div>
-              <div className="chart-series" style={{ "--chart-color": "var(--chart-1)", "--sb-chart-fill-opacity": "0.5", "--chart-v1": "186", "--chart-v2": "285", "--chart-v3": "237", "--chart-v4": "203", "--chart-v5": "209", "--chart-v6": "264" } as React.CSSProperties}></div>
+              <div className="chart-series" style={{ "--sb-chart-series-color": "var(--chart-1)", "--sb-chart-fill-opacity": "0.5", "--sb-chart-v1": "186", "--sb-chart-v2": "285", "--sb-chart-v3": "237", "--sb-chart-v4": "203", "--sb-chart-v5": "209", "--sb-chart-v6": "264" } as React.CSSProperties}></div>
               <div className="chart-points" role="list">
                 <div className="chart-point" role="listitem" tabIndex={0}>
                   <span className="chart-tick">January</span>
@@ -30,7 +30,7 @@ export function ChartRadarGridCircleFill() {
                     <ChartTooltipContent>
                       <div className="chart-tooltip-label">January</div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">186</span>
                       </div>
@@ -43,7 +43,7 @@ export function ChartRadarGridCircleFill() {
                     <ChartTooltipContent>
                       <div className="chart-tooltip-label">February</div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">285</span>
                       </div>
@@ -56,7 +56,7 @@ export function ChartRadarGridCircleFill() {
                     <ChartTooltipContent>
                       <div className="chart-tooltip-label">March</div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">237</span>
                       </div>
@@ -69,7 +69,7 @@ export function ChartRadarGridCircleFill() {
                     <ChartTooltipContent>
                       <div className="chart-tooltip-label">April</div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">203</span>
                       </div>
@@ -82,7 +82,7 @@ export function ChartRadarGridCircleFill() {
                     <ChartTooltipContent>
                       <div className="chart-tooltip-label">May</div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">209</span>
                       </div>
@@ -95,7 +95,7 @@ export function ChartRadarGridCircleFill() {
                     <ChartTooltipContent>
                       <div className="chart-tooltip-label">June</div>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">264</span>
                       </div>

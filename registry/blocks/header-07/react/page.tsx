@@ -31,12 +31,14 @@ export default function Page() {
           A framed screenshot under the claim. Replace the frame with a real capture when you have one.
         </p>
         <div className="d-flex flex-wrap justify-content-center gap-2">
-          <Button size="lg" className="gap-2">
-            Open the app
-            <ArrowRight />
+          <Button size="lg" className="gap-2" asChild>
+            <a href="#">
+              Open the app
+              <ArrowRight />
+            </a>
           </Button>
-          <Button size="lg" variant="outline">
-            Watch a tour
+          <Button size="lg" variant="outline" asChild>
+            <a href="#">Watch a tour</a>
           </Button>
         </div>
       </div>

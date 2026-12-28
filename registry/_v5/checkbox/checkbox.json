@@ -23,19 +23,6 @@
     {
       "path": "react/checkbox.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Checkbox.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/checkbox.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

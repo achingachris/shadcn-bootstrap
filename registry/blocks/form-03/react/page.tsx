@@ -72,7 +72,7 @@ export default function Page() {
               id="card-number"
               inputMode="numeric"
               autoComplete="cc-number"
-              placeholder="ACCT-000035"
+              placeholder="4242 4242 4242 4242"
               value={number}
               onChange={(e) => setNumber(formatCard(e.target.value))}
               required

@@ -84,8 +84,9 @@ function Carousel({ className, id, opts, autoplay, setApi, ref, ...props }: Caro
   );
 }
 
+/** The scrolling row of slides. It takes focus, so the arrow keys work when no slide holds a link or button. */
 function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="carousel-content" className={cn("carousel-inner", className)} {...props} />;
+  return <div data-slot="carousel-content" tabIndex={0} role="group" aria-label="Slides" className={cn("carousel-inner", className)} {...props} />;
 }
 
 function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {

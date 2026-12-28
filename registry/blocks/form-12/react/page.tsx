@@ -34,6 +34,8 @@ function counts(list: Item[], key: keyof Item) {
   }, {});
 }
 
+const slug = (text: string) => text.toLowerCase().replace(/\W+/g, "-");
+
 export default function Page() {
   const [categories, setCategories] = useState<string[]>([]);
   const [statuses, setStatuses] = useState<string[]>([]);
@@ -87,11 +89,11 @@ export default function Page() {
                   <Field key={name} orientation="horizontal" className="align-items-center justify-content-between gap-2">
                     <div className="d-flex align-items-center gap-2">
                       <Checkbox
-                        id={`cat-${name}`}
+                        id={`cat-${slug(name)}`}
                         checked={categories.includes(name)}
                         onCheckedChange={() => toggle(categories, name, setCategories)}
                       />
-                      <FieldLabel htmlFor={`cat-${name}`} className="mb-0">
+                      <FieldLabel htmlFor={`cat-${slug(name)}`} className="mb-0">
                         {name}
                       </FieldLabel>
                     </div>
@@ -107,11 +109,11 @@ export default function Page() {
                   <Field key={name} orientation="horizontal" className="align-items-center justify-content-between gap-2">
                     <div className="d-flex align-items-center gap-2">
                       <Checkbox
-                        id={`status-${name}`}
+                        id={`status-${slug(name)}`}
                         checked={statuses.includes(name)}
                         onCheckedChange={() => toggle(statuses, name, setStatuses)}
                       />
-                      <FieldLabel htmlFor={`status-${name}`} className="mb-0">
+                      <FieldLabel htmlFor={`status-${slug(name)}`} className="mb-0">
                         {name}
                       </FieldLabel>
                     </div>

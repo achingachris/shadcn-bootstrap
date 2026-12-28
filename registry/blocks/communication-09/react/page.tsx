@@ -21,16 +21,15 @@ export default function Page() {
   const [open, setOpen] = useState(false);
 
   const toggle = (id: string) => {
-    setMine((prev) => {
-      const next = !prev[id];
-      setCounts((c) => ({ ...c, [id]: Math.max(0, (c[id] ?? 0) + (next ? 1 : -1)) }));
-      return { ...prev, [id]: next };
-    });
+    const next = !mine[id];
+    setMine((prev) => ({ ...prev, [id]: next }));
+    setCounts((prev) => ({ ...prev, [id]: Math.max(0, (prev[id] ?? 0) + (next ? 1 : -1)) }));
     setOpen(false);
   };
 
   return (
     <main className="p-4 md:p-7 mx-auto" style={{ maxWidth: "32rem" }}>
+      <h1 className="visually-hidden">Status update</h1>
       <Card>
         <CardHeader>
           <div className="d-flex align-items-center gap-3 mb-2">
@@ -72,7 +71,7 @@ export default function Page() {
             </Button>
             {open ? (
               <div
-                role="listbox"
+                role="group"
                 aria-label="Reaction picker"
                 className="position-absolute border bg-body p-2 d-flex gap-1 shadow-sm"
                 style={{ bottom: "calc(100% + 0.5rem)", insetInlineStart: 0, borderRadius: "var(--radius)", zIndex: 2 }}

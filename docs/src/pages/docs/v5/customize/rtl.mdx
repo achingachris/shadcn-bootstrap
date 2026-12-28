@@ -45,6 +45,8 @@ With npm, import `bootstrap/dist/css/bootstrap.rtl.css` instead of `bootstrap/di
 
 Bootstrap's JavaScript reads `<html>`'s `dir` only: dropdown, tooltip and popover placement, and the direction of a carousel, don't follow a `dir` set on a wrapper.
 
+Tabs don't read a direction at all: Bootstrap's right arrow always goes to the next tab, which is on the left in RTL. The React component swaps the two arrows, following the direction of its own list. In plain HTML, add the script on [the Tabs page](/docs/v5/components/tabs/#notes).
+
 ## Mix directions
 
 `dir` on any element mirrors shadcn-bootstrap's components inside it. The [Direction](/docs/v5/components/direction/) component is shadcn's `DirectionProvider`: a wrapper with `display: contents`, so it adds `dir` without adding a box to the layout.
@@ -101,6 +103,6 @@ export const logicalHtml = `<div class="d-grid gap-2" style="width: 22rem">
 
 <V5Example title="border-inline-start" css={logicalCss} code={logicalHtml} minHeight="8rem" />
 
-For anything that has to know the direction, such as an icon that points forward, use `:dir(rtl)`, which matches whatever the nearest `dir` says.
+For anything that has to know the direction, such as an icon that points forward, use `:dir(rtl)`, which matches whatever the nearest `dir` says. The [Item](/docs/v5/components/item/) examples flip their chevrons with it.
 
 <BootstrapRef v5={{ "RTL": "getting-started/rtl" }} />

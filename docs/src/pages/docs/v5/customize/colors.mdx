@@ -55,7 +55,7 @@ For each theme color the bridge sets Bootstrap's own variables and a few more, w
 | `--bs-{color}-border-subtle` | Borders of a tint | `--border` | `--border` | `--destructive` at 40% |
 | `--bs-{color}-contrast` | Text on a solid fill (added) | `--primary-foreground` | `--secondary-foreground` | `--destructive-foreground` |
 | `--bs-{color}-fg` | Colored text (added) | `--primary` | `--muted-foreground` | `--destructive` |
-| `--bs-{color}-focus-ring` | Focus rings (added) | `--ring` at 50% | `--ring` at 50% | `--destructive` at 20%, 40% in dark mode |
+| `--bs-{color}-focus-ring` | Focus rings (added) | `--ring` | `--ring` | `--destructive` |
 
 `success`, `warning` and `info` follow the `danger` column with their own token.
 
@@ -84,6 +84,8 @@ The classes come in pairs that stay readable in light and dark mode:
 | `.text-primary`, `.link-primary` | Colored text and links on the page background |
 | `.bg-primary` | The fill alone. Prefer `.text-bg-primary`, which sets the text too |
 
+`.text-danger` and `.text-success` switch to their emphasis color inside `.bg-danger-subtle` and `.bg-success-subtle`, where the plain one is under WCAG AA's 4.5:1.
+
 export const styles = `<div class="d-grid gap-2" style="width: 22rem">
   <div class="bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded p-3 small">
     <p class="fw-medium mb-1">bg-primary-subtle text-primary-emphasis</p>
@@ -105,7 +107,7 @@ Add an opacity with `.bg-opacity-50`, `.text-opacity-75`, `.border-opacity-25` o
 
 `.bg-primary.text-white` means "readable on primary" in Bootstrap 5 markup, and shadcn's primary is near white in dark mode. The bridge gives that pair the fill's own contrast color, so markup you already have stays readable.
 
-shadcn's components only use three colors: default (`primary`), `secondary` and `destructive` (`danger`). Their React, Vue and Angular versions set the classes from the `variant` prop, so `<Button variant="destructive">` renders `.btn.btn-danger`.
+shadcn's components only use three colors: default (`primary`), `secondary` and `destructive` (`danger`). The React components set the classes from the `variant` prop, so `<Button variant="destructive">` renders `.btn.btn-danger`.
 
 ## Surfaces, text and borders
 

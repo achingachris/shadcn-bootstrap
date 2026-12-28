@@ -29,42 +29,6 @@
     {
       "path": "react/breadcrumb.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Breadcrumb.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/BreadcrumbEllipsis.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/BreadcrumbItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/BreadcrumbLink.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/BreadcrumbList.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/BreadcrumbPage.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/BreadcrumbSeparator.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/breadcrumb.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

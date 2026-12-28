@@ -102,13 +102,15 @@ export default function Page() {
                         {Object.keys(knownDomains).map((sample, index) => (
                           <span key={sample}>
                             {index > 0 ? ", " : ""}
-                            <button
+                            <Button
                               type="button"
-                              className="btn btn-link btn-sm p-0 align-baseline"
+                              variant="link"
+                              size="sm"
+                              className="p-0 align-baseline"
                               onClick={() => setIdentifier(sample)}
                             >
                               {sample}
-                            </button>
+                            </Button>
                           </span>
                         ))}
                         .

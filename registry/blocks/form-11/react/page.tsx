@@ -56,7 +56,7 @@ export default function Page() {
           <Input
             aria-label="Search catalog"
             aria-autocomplete="list"
-            aria-controls="suggest-list"
+            aria-controls={groups.length > 0 && query.trim() ? "suggest-list" : undefined}
             placeholder="Search components, blocks, docs"
             value={query}
             onChange={(e) => {
@@ -66,45 +66,47 @@ export default function Page() {
           />
         </InputGroup>
 
-        {query.trim() ? (
+        {query.trim() && groups.length === 0 ? (
+          <p className="small fg-3 border mt-2 mb-0 px-4 py-3" style={{ borderRadius: "var(--radius)" }} role="status">
+            {`No matches for "${query.trim()}".`}
+          </p>
+        ) : null}
+
+        {query.trim() && groups.length > 0 ? (
           <div
             id="suggest-list"
             role="listbox"
+            aria-label="Suggestions"
             className="border mt-2 p-2"
             style={{ borderRadius: "var(--radius)" }}
           >
-            {groups.length === 0 ? (
-              <p className="small fg-3 mb-0 px-2 py-2">{`No matches for "${query.trim()}".`}</p>
-            ) : (
-              groups.map((group) => (
-                <div key={group.group} className="mb-2">
-                  <p className="small fg-3 text-uppercase px-2 mb-1" style={{ letterSpacing: "0.06em" }}>
-                    {group.group}
-                  </p>
-                  <ul className="list-unstyled mb-0">
-                    {group.items.map((item) => (
-                      <li key={item}>
-                        <button
-                          type="button"
-                          role="option"
-                          aria-selected={active === item}
-                          className={`w-100 text-start border-0 py-2 px-2 ${
-                            active === item ? "bg-1" : "bg-transparent"
-                          }`}
-                          style={{ borderRadius: "var(--radius)", cursor: "pointer" }}
-                          onClick={() => {
-                            setActive(item);
-                            setQuery(item);
-                          }}
-                        >
-                          {highlight(item, query.trim())}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))
-            )}
+            {groups.map((group) => (
+              <div key={group.group} className="mb-2" role="group" aria-labelledby={`suggest-${group.group.toLowerCase()}`}>
+                <p
+                  id={`suggest-${group.group.toLowerCase()}`}
+                  className="small fg-3 text-uppercase px-2 mb-1"
+                  style={{ letterSpacing: "0.06em" }}
+                >
+                  {group.group}
+                </p>
+                {group.items.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    role="option"
+                    aria-selected={active === item}
+                    className={`w-100 text-start border-0 py-2 px-2 ${active === item ? "bg-1" : "bg-transparent"}`}
+                    style={{ borderRadius: "var(--radius)", cursor: "pointer" }}
+                    onClick={() => {
+                      setActive(item);
+                      setQuery(item);
+                    }}
+                  >
+                    {highlight(item, query.trim())}
+                  </button>
+                ))}
+              </div>
+            ))}
           </div>
         ) : null}
       </div>

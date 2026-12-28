@@ -4,7 +4,7 @@
 // doesn't follow the operating system, so "System" has to look it up.
 import { bootstrap5, V5_PACKAGE } from "./build-info";
 import { addOutput, type CliFramework } from "./cli-output";
-import { angular, initV5, next, noFlashScript, react, vue } from "./framework-snippets";
+import { initV5, next, noFlashScript, react } from "./framework-snippets";
 
 export const installCommand = `npm install --save-exact bootstrap@${bootstrap5.version} shadcn-bootstrap@${V5_PACKAGE}
 npm install @popperjs/core@^2.11.8`;
@@ -41,18 +41,10 @@ export const jsDemoHtml = `<div style="width: 20rem">
 const demoComponents = ["button", "card", "input", "label"];
 const addDemo = (framework: CliFramework) => addOutput(demoComponents, framework, 5);
 
-export const init = {
-  ...initV5,
-  react: initV5.vue
-    .replace("Vue (Vite)", "React (Vite)")
-    .replace("src/main.ts", "src/main.tsx")
-    .replace("\n\nNext:", `\n\nNo "@/*" path alias found in tsconfig.json, so components import each other through relative paths.\n\nNext:`),
-};
+export const init = initV5;
 export const add = {
   next: addDemo("react"),
   react: addDemo("react").replaceAll("components/ui/", "src/components/ui/").replaceAll("styles/components/", "src/styles/components/"),
-  vue: addDemo("vue"),
-  angular: addDemo("angular"),
   html: addDemo("html"),
 };
 
@@ -134,6 +126,4 @@ function toggle(source: string): string {
 export const modeToggle = {
   next: toggle(next.modeToggle),
   react: toggle(react.modeToggle),
-  vue: toggle(vue.modeToggle),
-  angular: toggle(angular.modeToggle),
 };

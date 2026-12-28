@@ -16,18 +16,6 @@
       "target": "app/settings/invites/page.tsx"
     },
     {
-      "path": "vue/pages/settings/invites/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/settings/invites/index.vue"
-    },
-    {
-      "path": "angular/app/settings/invites/invites-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/settings/invites/invites-page.ts"
-    },
-    {
       "path": "html/settings-10.html",
       "type": "page",
       "framework": "html",

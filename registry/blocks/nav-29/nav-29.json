@@ -7,15 +7,10 @@
   "categories": ["nav"],
   "registryDependencies": ["button"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "560px" },
   "files": [
     { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/page.tsx" },
     { "path": "react/components/back-to-top.tsx", "type": "component", "framework": "react" },
-    { "path": "vue/pages/index.vue", "type": "page", "framework": "vue", "target": "pages/index.vue" },
-    { "path": "vue/components/BackToTop.vue", "type": "component", "framework": "vue" },
-    { "path": "angular/app/home/home-page.ts", "type": "page", "framework": "angular", "target": "app/home/home-page.ts" },
-    { "path": "angular/components/back-to-top.ts", "type": "component", "framework": "angular" },
     { "path": "html/nav-29.html", "type": "page", "framework": "html", "target": "nav.html" }
   ]
 }

@@ -40,13 +40,18 @@ export function unlayer(css) {
   return sass.compileString(tree.toString(), { syntax: "css" }).css;
 }
 
+/** Bridge variables without a reader in Bootstrap 5.3 or our CSS for it. */
+export const V6_ONLY = /^--bs-(btn-input-(?!bg$)|control-|inverse-|[a-z]+-base$)/;
+
 /**
  * The Bootstrap 5 bridge. It builds on the Bootstrap 6 one, whose .rounded-* rules only repair
- * Bootstrap 6's own radius utilities, so they are left out.
+ * Bootstrap 6's own radius utilities, so they are left out. So are the variables only Bootstrap 6's
+ * components read (packages/css/test/v5-bridge.test.js checks that nothing here does).
  */
 export function compileV5Bridge() {
   const tree = postcss.parse(compileScss('@use "v5/bridge";').css);
   tree.walkRules(/^\.rounded/, (rule) => rule.remove());
+  tree.walkDecls(V6_ONLY, (decl) => decl.remove());
   return unlayer(tree);
 }
 

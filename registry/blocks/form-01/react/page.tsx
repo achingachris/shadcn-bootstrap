@@ -41,7 +41,9 @@ export default function Page() {
     <main className="p-4 md:p-7 mx-auto" style={{ maxWidth: "28rem" }}>
       <Card>
         <CardHeader>
-          <CardTitle>Change password</CardTitle>
+          <CardTitle asChild>
+            <h1>Change password</h1>
+          </CardTitle>
           <CardDescription>Pick a new password you do not use anywhere else.</CardDescription>
         </CardHeader>
         <CardContent>

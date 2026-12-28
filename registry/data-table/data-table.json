@@ -27,38 +27,6 @@
     {
       "path": "react/data-table.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/DataTable.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DataTableToolbar.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DataTableContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DataTableColumnHeader.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DataTableEmpty.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DataTablePagination.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/data-table.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

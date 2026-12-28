@@ -25,18 +25,6 @@
       "target": "app/dashboard/goals/page.tsx"
     },
     {
-      "path": "vue/pages/dashboard/goals/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/dashboard/goals/index.vue"
-    },
-    {
-      "path": "angular/app/dashboard/goals/goals-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/dashboard/goals/goals-page.ts"
-    },
-    {
       "path": "html/dashboard-07.html",
       "type": "page",
       "framework": "html",

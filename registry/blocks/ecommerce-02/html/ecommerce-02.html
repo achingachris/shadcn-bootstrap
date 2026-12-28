@@ -10,42 +10,44 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .hover-swap {
-      position: relative;
-      overflow: hidden;
-    }
+    @layer custom {
+      .hover-swap {
+        position: relative;
+        overflow: hidden;
+      }
 
-    .hover-swap img {
-      display: block;
-      inline-size: 100%;
-      block-size: 100%;
-      object-fit: cover;
-      transition: opacity 200ms ease;
-    }
-
-    .hover-swap .hover-primary,
-    .hover-swap .hover-alt {
-      position: absolute;
-      inset: 0;
-    }
-
-    .hover-swap .hover-alt {
-      opacity: 0;
-    }
-
-    .hover-swap:hover .hover-primary,
-    .hover-swap:focus-within .hover-primary {
-      opacity: 0;
-    }
-
-    .hover-swap:hover .hover-alt,
-    .hover-swap:focus-within .hover-alt {
-      opacity: 1;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
       .hover-swap img {
-        transition: none;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        transition: opacity 200ms ease;
+      }
+
+      .hover-swap .hover-primary,
+      .hover-swap .hover-alt {
+        position: absolute;
+        inset: 0;
+      }
+
+      .hover-swap .hover-alt {
+        opacity: 0;
+      }
+
+      .hover-swap:hover .hover-primary,
+      .hover-swap:focus-within .hover-primary {
+        opacity: 0;
+      }
+
+      .hover-swap:hover .hover-alt,
+      .hover-swap:focus-within .hover-alt {
+        opacity: 1;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hover-swap img {
+          transition: none;
+        }
       }
     }
   </style>

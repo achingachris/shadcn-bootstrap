@@ -45,6 +45,10 @@
     background-color: var(--primary);
     border-radius: 50%;
     mask: none;
+
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
   }
 
   &:checked::before {

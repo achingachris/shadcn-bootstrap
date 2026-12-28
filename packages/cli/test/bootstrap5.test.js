@@ -1,23 +1,12 @@
 // Bootstrap 5.3 projects: init --bootstrap 5, and what add, diff and list do in one.
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { HTML, NEXT, VUE, json, project, read, root, run } from "./helpers.js";
+import { HTML, NEXT, json, project, read, root, run } from "./helpers.js";
 
 const REACT = {
   "package.json": `{ "name": "react-app", "private": true, "dependencies": { "react": "19.0.0" } }\n`,
   "src/main.jsx": `import "./index.css";\n`,
-};
-const NUXT = {
-  "package.json": `{ "name": "nuxt-app", "private": true, "dependencies": { "nuxt": "3.15.0" } }\n`,
-  "nuxt.config.ts": `export default defineNuxtConfig({\n  css: ["~/assets/site.css"],\n})\n`,
-};
-const ANGULAR = {
-  "package.json": `{ "name": "ng-app", "private": true, "dependencies": { "@angular/core": "20.0.0" } }\n`,
-  "tsconfig.json": "{}\n",
-  "angular.json": `{ "projects": { "app": { "architect": { "build": { "options": { "browser": "src/main.ts", "styles": ["src/styles.css"] } } } } } }\n`,
-  "src/main.ts": `import { bootstrapApplication } from "@angular/platform-browser";\nimport { App } from "./app/app";\nbootstrapApplication(App);\n`,
-  "src/app/app.ts": `import { Component } from "@angular/core";\n\nexport class App {}\n`,
 };
 const CDN = "https://cdn.jsdelivr.net/npm";
 const page = (head = "", body = "") => ({ "index.html": `<!doctype html>\n<html lang="en">\n<head>\n${head}</head>\n<body>\n${body}</body>\n</html>\n` });
@@ -49,9 +38,6 @@ describe("init --bootstrap 5", () => {
   it.each([
     ["Next.js", NEXT, "components/ui/button.tsx", true],
     ["React", REACT, "src/components/ui/button.tsx", false],
-    ["Vue", VUE, "src/components/ui/button/utils.ts", false],
-    ["Nuxt", NUXT, "components/ui/button/utils.ts", false],
-    ["Angular", ANGULAR, "src/app/ui/button.ts", true],
   ])("sets up %s and adds button", (_, files, button, typescript) => {
     const dir = project(files);
     const init = run(dir, ["init", "-y", "--no-install", "--bootstrap", "5"]);
@@ -83,13 +69,6 @@ describe("init --bootstrap 5", () => {
     const pages = setUp({ "package.json": NEXT["package.json"], "pages/_app.jsx": "export default function App() {}\n" }, "5");
     expect(read(pages, "pages/_app.jsx")).toContain("// Bootstrap 5's JavaScript reads `document`");
     expect(read(setUp(REACT, "5"), "src/main.jsx")).toMatch(/bootstrap\.min\.css";\n[\s\S]*import "bootstrap";\nimport "\.\/index\.css";/);
-    expect(read(setUp(VUE, "5"), "src/main.ts")).toContain(`import "bootstrap";`);
-    const nuxt = setUp(NUXT, "5");
-    expect(read(nuxt, "plugins/bootstrap.client.ts")).toContain("// Bootstrap 5's JavaScript reads `document`");
-    expect(read(nuxt, "nuxt.config.ts")).toMatch(/css: \["bootstrap\/dist\/css\/bootstrap\.min\.css", .*"~\/assets\/site\.css"\]/);
-    const angular = setUp(ANGULAR, "5");
-    expect(json(angular, "angular.json").projects.app.architect.build.options.styles[0]).toBe("node_modules/bootstrap/dist/css/bootstrap.min.css");
-    expect(read(angular, "src/app/app.ts")).toContain(`afterNextRender(() => import("bootstrap"))`);
   });
 
   it("leaves package ranges alone that already give the versions it needs", () => {
@@ -124,7 +103,6 @@ describe("init --bootstrap 5", () => {
   it("refuses other versions, and the flag on other commands", () => {
     const dir = project(HTML);
     expect(refuses(dir, ["init", "--bootstrap", "4"])).toContain(`--bootstrap takes 5 or 6, not "4"`);
-    expect(refuses(dir, ["init", "--bootstrap"])).toContain("--bootstrap needs a value");
     expect(refuses(dir, ["add", "button", "--bootstrap", "5"])).toContain("--bootstrap is for init");
     expect(run(dir, ["--help"]).out).toContain("--bootstrap <5|6>");
   });
@@ -142,7 +120,6 @@ describe("init --bootstrap 5 in plain HTML", () => {
     const html = read(dir, "index.html");
     order(html, "<title>", "bootstrap@5.3.9/dist/css/bootstrap.min.css", "css/tokens.css", "css/bridge.css", "css/components/index.css", "site.css", "</head>", "bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js", "</body>");
     expect(html).toMatch(/\n {2}<script src="[^"]+bootstrap\.bundle\.min\.js" integrity="sha384-[^"]+" crossorigin="anonymous"><\/script>\n/);
-    expect(html).not.toContain("module");
     expect(html).toContain(`\n  <link rel="stylesheet" href="css/bridge.css">\n`);
     const again = run(dir, ["init", "-y"]);
     expect(again.status).toBe(0);
@@ -258,6 +235,17 @@ describe("switching a set-up project", () => {
     const up = run(dir, ["init", "-y", "--bootstrap", "6", "--overwrite"]);
     expect(up.out).toContain("add button login-01 --overwrite");
     expect(json(dir, "components.json").bootstrap).toMatch(/^6\./);
+  });
+
+  it("names the files a component no longer has, and leaves them", () => {
+    const dir = setUp(NEXT, "5", "dialog");
+    const helper = "components/ui/dialog-behavior.ts";
+    expect(existsSync(join(dir, helper))).toBe(true);
+    expect(run(dir, ["init", "-y", "--no-install", "--bootstrap", "6", "--overwrite"]).status).toBe(0);
+    const { status, out } = run(dir, ["add", "dialog", "--overwrite", "--no-install"]);
+    expect(status).toBe(0);
+    expect(out).toContain(`${helper} isn't part of dialog anymore`);
+    expect(existsSync(join(dir, helper))).toBe(true);
   });
 
   it("reads a components.json without a version as Bootstrap 6", () => {

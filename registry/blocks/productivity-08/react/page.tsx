@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Col, Row } from "@/components/ui/grid";
 import { Input } from "@/components/ui/input";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 
@@ -75,6 +76,7 @@ export default function Page() {
                 key={node.id}
                 type="button"
                 className={styles.node}
+                aria-pressed={node.id === selected.id}
                 data-selected={node.id === selected.id}
                 style={{ left: `${node.x}%`, top: `${node.y}%`, opacity: node.enabled ? 1 : 0.55 }}
                 onClick={() => setSelectedId(node.id)}
@@ -104,16 +106,15 @@ export default function Page() {
             </Field>
             <Field>
               <FieldLabel htmlFor="node-kind">Kind</FieldLabel>
-              <select
+              <NativeSelect
                 id="node-kind"
-                className="form-control"
                 value={selected.kind}
                 onChange={(e) => updateSelected({ kind: e.target.value as NodeItem["kind"] })}
               >
-                <option>Trigger</option>
-                <option>Filter</option>
-                <option>Action</option>
-              </select>
+                <NativeSelectOption>Trigger</NativeSelectOption>
+                <NativeSelectOption>Filter</NativeSelectOption>
+                <NativeSelectOption>Action</NativeSelectOption>
+              </NativeSelect>
             </Field>
             <Separator />
             <label className="d-flex align-items-center justify-content-between gap-3" style={{ cursor: "pointer" }}>

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import { Image } from "@/components/ui/image";
+import { cn } from "@/lib/utils";
 
 import styles from "./page.module.css";
 
@@ -31,7 +32,7 @@ export default function Page() {
   const active = [...chapters].reverse().find((chapter) => position >= chapter.seconds) ?? chapters[0]!;
 
   return (
-    <section className="px-7 py-11">
+    <main className="px-7 py-11">
       <div className="mx-auto d-flex flex-column gap-5" style={{ maxWidth: "52rem" }}>
         <header>
           <h1 className="h2 mb-2" style={{ letterSpacing: "-0.03em" }}>
@@ -78,9 +79,11 @@ export default function Page() {
               const isActive = chapter.id === active.id;
               return (
                 <li key={chapter.id}>
-                  <button
+                  <Button
                     type="button"
-                    className={`btn btn-text btn-sm w-100 justify-content-between px-3 ${isActive ? styles.chapterActive : ""}`}
+                    variant="ghost"
+                    size="sm"
+                    className={cn("w-100 justify-content-between px-3", isActive && styles.chapterActive)}
                     aria-current={isActive ? "true" : undefined}
                     onClick={() => {
                       setPosition(chapter.seconds);
@@ -92,7 +95,7 @@ export default function Page() {
                       {chapter.label}
                     </span>
                     <span className="fg-3 font-tabular-nums">{chapter.start}</span>
-                  </button>
+                  </Button>
                   {index < chapters.length - 1 ? <Separator className="my-1" /> : null}
                 </li>
               );
@@ -100,6 +103,6 @@ export default function Page() {
           </ul>
         </div>
       </div>
-    </section>
+    </main>
   );
 }

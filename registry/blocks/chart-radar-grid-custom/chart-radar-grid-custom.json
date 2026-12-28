@@ -23,16 +23,6 @@
       "framework": "react"
     },
     {
-      "path": "vue/ChartRadarGridCustom.vue",
-      "type": "component",
-      "framework": "vue"
-    },
-    {
-      "path": "angular/chart-radar-grid-custom.ts",
-      "type": "component",
-      "framework": "angular"
-    },
-    {
       "path": "html/chart-radar-grid-custom.html",
       "type": "page",
       "framework": "html",

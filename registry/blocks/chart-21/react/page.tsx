@@ -1,5 +1,3 @@
-"use client";
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Col, Row } from "@/components/ui/grid";
 
@@ -36,16 +34,16 @@ export default function Page() {
               <CardDescription>Sessions by weekday and hour of day</CardDescription>
             </CardHeader>
             <CardContent className="overflow-x-auto">
-              <div className={styles.grid} role="grid" aria-label="Activity heatmap by weekday and hour">
+              <div className={styles.grid} role="table" aria-label="Activity heatmap by weekday and hour">
                 {days.map((day, di) => (
                   <div key={day} role="row" style={{ display: "contents" }}>
-                    <span className={styles.day}>{day}</span>
+                    <span className={styles.day} role="rowheader">{day}</span>
                     {hours.map((hour) => {
                       const level = intensity(di, hour);
                       return (
-                        <button
+                        <span
                           key={`${day}-${hour}`}
-                          type="button"
+                          role="cell"
                           className={styles.cell}
                           style={{ background: colors[level] }}
                           title={`${day} ${hour}:00 · level ${level}`}

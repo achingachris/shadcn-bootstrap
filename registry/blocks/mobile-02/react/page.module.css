@@ -18,6 +18,8 @@
     inset: 0;
     background: color-mix(in oklab, var(--foreground) 42%, transparent);
     z-index: 2;
+    border: 0;
+    padding: 0;
   }
 
   .sheet {

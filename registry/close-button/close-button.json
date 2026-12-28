@@ -22,22 +22,6 @@
     {
       "path": "react/close-button.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/CloseButton.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/close-button.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

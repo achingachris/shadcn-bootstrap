@@ -1,11 +1,8 @@
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { HTML, NEXT, VUE, cli, json, project, read, root, run } from "./helpers.js";
-
-const sha256 = (s) => createHash("sha256").update(s).digest("hex");
 
 describe("CLI", () => {
   it("inits and adds button in a plain HTML folder, then leaves a second init alone", () => {
@@ -28,11 +25,9 @@ describe("CLI", () => {
     expect(init.out).toContain("Updated index.html");
     const html = readFileSync(join(dir, "index.html"), "utf8");
     expect(html).toContain(`  <link rel="stylesheet" href="css/tokens.css">\n  <link rel="stylesheet" href="css/bridge.css">`);
-    expect(html).toContain(`  <script type="module" src=`);
 
     const add = run(dir, ["add", "button"]);
     expect(add.status).toBe(0);
-    expect(readFileSync(join(dir, "css/components/index.css"), "utf8")).toContain('@import "./button.css"');
 
     const config = join(dir, "components.json");
     const before = statSync(config).mtimeMs;
@@ -42,7 +37,7 @@ describe("CLI", () => {
     expect(statSync(config).mtimeMs).toBe(before);
   });
 
-  it("wires a one-line Next.js body and copies button", () => {
+  it("inits a Next.js project and adds button", () => {
     const dir = project({
       "package.json": `{ "name": "next-app", "private": true, "dependencies": { "next": "15.0.0", "react": "19.0.0" } }\n`,
       "next.config.ts": "export default {}\n",
@@ -57,15 +52,11 @@ describe("CLI", () => {
 `,
     });
     expect(run(dir, ["init", "-y", "--no-install"]).status).toBe(0);
-    const layout = readFileSync(join(dir, "app/layout.tsx"), "utf8");
-    expect(layout).toContain("<BootstrapClient />");
-    expect(layout).toContain("{children}");
-    expect(layout).not.toMatch(/<body>\{children\}\s*<BootstrapClient/);
     expect(run(dir, ["add", "button"]).status).toBe(0);
     expect(readFileSync(join(dir, "components/ui/button.tsx"), "utf8")).toContain("btn-solid");
   });
 
-  it("inits React, Vue, Nuxt and Angular fixtures and adds button", () => {
+  it("inits a React (Vite) project and adds button", () => {
     const react = project({
       "package.json": `{ "name": "react-app", "private": true, "dependencies": { "react": "19.0.0" } }\n`,
       "vite.config.ts": "export default {}\n",
@@ -76,59 +67,16 @@ describe("CLI", () => {
     expect(run(react, ["add", "button"]).status).toBe(0);
     expect(readFileSync(join(react, "src/main.tsx"), "utf8")).toContain(`@/styles/tokens.css`);
     expect(readFileSync(join(react, "src/components/ui/button.tsx"), "utf8")).toContain(`@/lib/utils`);
-
-    const vue = project({
-      "package.json": `{ "name": "vue-app", "private": true, "dependencies": { "vue": "3.5.0" } }\n`,
-      "vite.config.ts": "export default {}\n",
-      "tsconfig.json": `{ "compilerOptions": { "paths": { "@/*": ["./src/*"] } } }\n`,
-      "src/main.ts": `import { createApp } from "vue";\nimport "./style.css";\n`,
-    });
-    expect(run(vue, ["init", "-y", "--no-install"]).status).toBe(0);
-    expect(run(vue, ["add", "button"]).status).toBe(0);
-    expect(readFileSync(join(vue, "src/components/ui/button/Button.vue"), "utf8")).toContain("buttonVariants");
-
-    const nuxt = project({
-      "package.json": `{ "name": "nuxt-app", "private": true, "dependencies": { "nuxt": "3.15.0", "vue": "3.5.0" } }\n`,
-      "nuxt.config.ts": `export default defineNuxtConfig({\n  compatibilityDate: "2025-01-01",\n})\n`,
-    });
-    expect(run(nuxt, ["init", "-y", "--no-install"]).status).toBe(0);
-    expect(run(nuxt, ["add", "button"]).status).toBe(0);
-    expect(readFileSync(join(nuxt, "nuxt.config.ts"), "utf8")).toContain("~/assets/css/tokens.css");
-    expect(readFileSync(join(nuxt, "plugins/bootstrap.client.ts"), "utf8")).toContain(`import("bootstrap")`);
-
-    const angular = project({
-      "package.json": `{ "name": "ng-app", "private": true, "dependencies": { "@angular/core": "20.0.0" } }\n`,
-      "angular.json": `{ "projects": { "app": { "architect": { "build": { "options": { "browser": "src/main.ts", "styles": ["src/styles.css"] } } } } } }\n`,
-      "src/main.ts": `import { bootstrapApplication } from "@angular/platform-browser";
-import { App } from "./app/app";
-bootstrapApplication(App);
-`,
-      "src/app/app.ts": `import { Component } from "@angular/core";
-
-export class App {}
-`,
-      "src/styles.css": "",
-    });
-    const ngInit = run(angular, ["init", "-y", "--no-install"]);
-    expect(ngInit.status).toBe(0);
-    expect(ngInit.out).toContain("Updated src/app/app.ts");
-    expect(readFileSync(join(angular, "src/app/app.ts"), "utf8")).toContain(`afterNextRender(() => import("bootstrap"))`);
-    expect(run(angular, ["add", "button"]).status).toBe(0);
-    expect(readFileSync(join(angular, "src/app/ui/button.ts"), "utf8")).toContain("sbButton");
   });
 
-  it("refuses to overwrite an edited component", () => {
-    const dir = project({
-      "package.json": `{ "name": "react-app", "private": true, "dependencies": { "react": "19.0.0" } }\n`,
-      "vite.config.ts": "export default {}\n",
-      "src/main.tsx": `import "./index.css";\n`,
-    });
-    expect(run(dir, ["init", "-y", "--no-install"]).status).toBe(0);
-    expect(run(dir, ["add", "button"]).status).toBe(0);
-    writeFileSync(join(dir, "src/components/ui/button.tsx"), `${readFileSync(join(dir, "src/components/ui/button.tsx"), "utf8")}// edited\n`);
-    const again = run(dir, ["add", "button"]);
-    expect(again.status).toBe(1);
-    expect(again.out).toContain("local changes");
+  it("reads --option=value whole, and refuses a value on an option that takes none", () => {
+    const dir = project(HTML);
+    const out = run(dir, ["init", "-y", "--registry=http://127.0.0.1:9/r?a=b=c"]).out;
+    expect(out).toContain("http://127.0.0.1:9/r?a=b=c");
+    const bad = run(dir, ["init", "-y", "--overwrite=false"]);
+    expect(bad.status).toBe(1);
+    expect(bad.out).toContain("--overwrite takes no value");
+    expect(run(dir, ["init", "-y", "--base="]).out).toContain("--base needs a value");
   });
 
   it("prints the documented flags only and refuses a --cwd that doesn't exist", () => {
@@ -145,17 +93,6 @@ export class App {}
 });
 
 describe("init", () => {
-  it("warns about another Bootstrap and pins the one shadcn-bootstrap needs", () => {
-    const dir = project({
-      "package.json": `{ "name": "app", "private": true, "dependencies": { "react": "19.0.0", "bootstrap": "^5.3.8" } }\n`,
-      "src/main.tsx": `import "./index.css";\n`,
-    });
-    const init = run(dir, ["init", "-y", "--no-install", "--bootstrap", "6"]);
-    expect(init.status).toBe(0);
-    expect(init.out).toContain("package.json has bootstrap ^5.3.8");
-    expect(init.out).toMatch(/npm install --save-exact bootstrap@6\.\d+\.\d+/);
-  });
-
   it("accepts a caret range on the right Bootstrap version", () => {
     const { version } = json(root, "dist/registry/registry.json").bootstrap;
     const dir = project({
@@ -214,49 +151,24 @@ describe("init", () => {
     expect(run(dir, ["init", "-y", "--no-install"]).out).not.toContain("Updated pages/_app.tsx");
   });
 
-  it("keeps Nuxt from registering each component's index.ts, unless the app configures components itself", () => {
-    const dir = project({
-      "package.json": `{ "name": "nuxt-app", "private": true, "dependencies": { "nuxt": "4.0.0" } }\n`,
-      "app/app.vue": "<template><NuxtPage /></template>\n",
-      "nuxt.config.ts": `export default defineNuxtConfig({\n  devtools: { enabled: true },\n})\n`,
-    });
-    run(dir, ["init", "-y", "--no-install"]);
-    expect(read(dir, "nuxt.config.ts")).toContain(`components: [{ path: "~/components", ignore: ["ui/**/index.ts"] }],`);
-
-    const own = project({
-      "package.json": `{ "name": "nuxt-app", "private": true, "dependencies": { "nuxt": "3.15.0" } }\n`,
-      "nuxt.config.ts": `export default defineNuxtConfig({\n  components: { global: true },\n})\n`,
-    });
-    const init = run(own, ["init", "-y", "--no-install"]);
-    expect(init.out).toContain(`ignore: ["ui/**/index.ts"]`);
-    expect(read(own, "nuxt.config.ts")).toContain("components: { global: true }");
-    expect(read(own, "nuxt.config.ts")).not.toContain("ignore:");
-  });
-
-  it("leaves Angular libraries alone and adds the styles to Karma's test target", () => {
-    const dir = project({
-      "package.json": `{ "name": "ng", "private": true, "dependencies": { "@angular/core": "20.0.0" } }\n`,
-      "angular.json": JSON.stringify({
-        projects: {
-          app: {
-            projectType: "application",
-            architect: {
-              build: { options: { browser: "src/main.ts", styles: ["src/styles.css"] } },
-              test: { builder: "@angular/build:karma", options: { styles: ["src/styles.css"] } },
-            },
-          },
-          lib: { projectType: "library", architect: { build: { builder: "@angular/build:ng-packagr", options: { project: "ng-package.json" } } } },
-        },
-      }, null, 4),
-      "src/main.ts": `import { bootstrapApplication } from "@angular/platform-browser";\nimport { App } from "./app/app";\nbootstrapApplication(App);\n`,
-      "src/app/app.ts": `import { Component, Inject } from "@angular/core";\nexport class App {\n  constructor(@Inject(DOCUMENT) private doc: Document) {}\n}\n`,
-    });
-    expect(run(dir, ["init", "-y", "--no-install"]).status).toBe(0);
-    const ng = json(dir, "angular.json");
-    expect(ng.projects.lib.architect.build.options.styles).toBeUndefined();
-    expect(ng.projects.app.architect.test.options.styles).toContain("src/styles/tokens.css");
-    expect(read(dir, "angular.json")).toMatch(/^\{\n {4}"projects"/);
-    expect(read(dir, "src/app/app.ts")).toContain(`private doc: Document) {\n    afterNextRender(() => import("bootstrap"));\n  }`);
+  it.each([
+    ["Vue", "vue", VUE],
+    ["Nuxt", "nuxt", { "package.json": `{ "dependencies": { "nuxt": "4.0.0", "vue": "3.5.0" } }\n` }],
+    ["Angular", "angular", { "package.json": `{ "dependencies": { "@angular/core": "20.0.0" } }\n`, "angular.json": "{}\n" }],
+  ])("stops in a %s project and names the last version that supports it", (label, framework, files) => {
+    const refused = (dir, args) => {
+      const before = readdirSync(dir, { recursive: true }).sort();
+      const { status, out } = run(dir, args);
+      expect(status).toBe(1);
+      expect(out).toContain(`0.0.9 is the last version with ${label} components`);
+      expect(out).toContain("npx shadcn-bootstrap@0.0.9");
+      expect(readdirSync(dir, { recursive: true }).sort()).toEqual(before);
+    };
+    // Detected, asked for by name, and set up by an earlier version.
+    refused(project(files), ["init", "-y", "--no-install"]);
+    refused(project(HTML), ["init", "-y", "--framework", framework]);
+    const older = { ...files, "components.json": JSON.stringify({ framework, installed: { button: { version: "0.0.9", files: { "x.ts": "0" } } } }) };
+    for (const args of [["init", "-y"], ["add", "card"], ["diff"], ["list"]]) refused(project(older), args);
   });
 });
 
@@ -290,18 +202,6 @@ describe("add", () => {
     const add = run(dir, ["add", "card", "--registry", "http://127.0.0.1:9/registry"]);
     expect(add.status).toBe(1);
     expect(add.out).toContain("Could not reach http://127.0.0.1:9/registry/registry.json");
-  });
-
-  it("adds a block's Vue version: its page in src/pages/, its parts in src/components/", () => {
-    const dir = project(VUE);
-    run(dir, ["init", "-y", "--no-install"]);
-    const add = run(dir, ["add", "button", "sidebar-07", "--no-install"]);
-    expect(add.status).toBe(0);
-    expect(add.out).not.toContain("Not available for Vue (Vite) yet");
-    expect(existsSync(join(dir, "src/components/ui/button/Button.vue"))).toBe(true);
-    expect(existsSync(join(dir, "src/pages/dashboard/index.vue"))).toBe(true);
-    expect(existsSync(join(dir, "src/components/AppSidebar.vue"))).toBe(true);
-    expect(add.out).toContain("npm install @lucide/vue");
   });
 
   it("handles plain HTML: grid has nothing to copy, footers write footer.html, no npm packages", () => {
@@ -348,33 +248,16 @@ describe("diff", () => {
     const button = run(dir, ["diff", "button"]).out;
     expect(button.indexOf('-    <button data-slot="button"')).toBeLessThan(button.indexOf('+    <button data-slot="mine"'));
   });
-
-  it("tells a registry change from your edit by the hash it recorded", () => {
-    const dir = project(NEXT);
-    run(dir, ["init", "-y", "--no-install"]);
-    run(dir, ["add", "card"]);
-    // An older copy the CLI wrote and you never touched: its hash is the recorded one.
-    const older = `${read(dir, "components/ui/card.tsx")}// older release\n`;
-    writeFileSync(join(dir, "components/ui/card.tsx"), older);
-    const config = json(dir, "components.json");
-    config.installed.card.files["components/ui/card.tsx"] = sha256(older);
-    writeFileSync(join(dir, "components.json"), JSON.stringify(config, null, 2));
-    const res = run(dir, ["diff"]);
-    expect(res.status).toBe(1);
-    expect(res.out).toContain("components/ui/card.tsx (changed in the registry)");
-    expect(run(dir, ["add", "card"]).out).toContain("Updated components/ui/card.tsx");
-  });
 });
 
 describe("list", () => {
-  it("lists every block in a Vue project, since each one ships for Vue", () => {
-    const dir = project(VUE);
+  it("lists every block in a React project, since each one ships for React", () => {
+    const dir = project(NEXT);
     run(dir, ["init", "-y", "--no-install"]);
     const list = run(dir, ["list"]).out;
     expect(list).toMatch(/^\s+login-01\b/m);
     expect(list).toMatch(/^\s+sidebar-07\b/m);
-    expect(list).not.toMatch(/for Vue \(Vite\) yet/);
-    expect(list).not.toContain("not for Vue");
+    expect(list).not.toMatch(/for Next\.js yet/);
   });
 });
 

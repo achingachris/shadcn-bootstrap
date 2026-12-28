@@ -3,7 +3,7 @@
   "name": "form-22",
   "type": "registry:block",
   "title": "Color Picker",
-  "description": "Swatches and hex input with a contrast check against the page.",
+  "description": "Swatches and hex input with a contrast check for white and black text.",
   "categories": ["forms"],
   "registryDependencies": ["button", "field", "input"],
   "dependencies": [],
@@ -20,18 +20,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/theme/color/page.module.css"
-    },
-    {
-      "path": "vue/pages/theme/color/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/theme/color/index.vue"
-    },
-    {
-      "path": "angular/app/theme/color/color-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/theme/color/color-page.ts"
     },
     {
       "path": "html/form-22.html",

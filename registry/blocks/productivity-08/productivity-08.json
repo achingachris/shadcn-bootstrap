@@ -13,20 +13,13 @@
     "field",
     "grid",
     "input",
+    "native-select",
     "separator",
     "switch"
   ],
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "680px"
   },
@@ -42,18 +35,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/productivity/workflow/page.module.css"
-    },
-    {
-      "path": "vue/pages/productivity/workflow/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/productivity/workflow/index.vue"
-    },
-    {
-      "path": "angular/app/productivity/workflow/workflow-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/productivity/workflow/workflow-page.ts"
     },
     {
       "path": "html/productivity-08.html",

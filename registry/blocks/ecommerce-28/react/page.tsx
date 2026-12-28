@@ -34,7 +34,7 @@ export default function Page() {
             </p>
           </div>
           <div className="md:text-end">
-            <p className="mb-0 fw-medium">Receipt</p>
+            <h1 className="fs-md fw-medium lh-md mb-0">Receipt</h1>
             <p className="fg-3 small mb-0">Order ACM-48291</p>
             <p className="fg-3 small mb-0">Mar 9, 2026</p>
           </div>

@@ -16,14 +16,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "1120px"
   },
@@ -33,18 +25,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/content/glossary/page.tsx"
-    },
-    {
-      "path": "vue/pages/content/glossary/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/content/glossary/index.vue"
-    },
-    {
-      "path": "angular/app/content/glossary/glossary-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/content/glossary/glossary-page.ts"
     },
     {
       "path": "html/content-05.html",

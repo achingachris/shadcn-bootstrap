@@ -101,6 +101,7 @@ export default function Page() {
               <button
                 key={field.id}
                 type="button"
+                aria-pressed={selectedId === field.id}
                 onClick={() => setSelectedId(field.id)}
                 className={`d-flex align-items-center gap-2 text-start border-0 w-100 py-3 px-3 ${
                   selectedId === field.id ? "bg-1" : "bg-transparent"

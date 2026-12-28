@@ -24,30 +24,6 @@
     {
       "path": "react/tooltip.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Tooltip.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TooltipContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TooltipProvider.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/TooltipTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/tooltip.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

@@ -12,9 +12,9 @@ export default function Page() {
     <div className="d-flex min-vh-100 flex-column">
       <SiteHeader />
       <main>
-        {sections.map((section) => (
+        {sections.map((section, index) => (
           <section key={section.id} id={section.id} className="d-flex flex-column gap-3 p-7" style={{ minHeight: "70vh" }}>
-            <h1 className="h3 mb-0">{section.title}</h1>
+            {index === 0 ? <h1 className="h3 mb-0">{section.title}</h1> : <h2 className="h3 mb-0">{section.title}</h2>}
             <p className="fg-3 mb-0" style={{ maxWidth: "36rem" }}>{section.body}</p>
             <div className="bg-1 rounded-7 flex-grow-1" />
           </section>

@@ -1,5 +1,3 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -102,7 +100,7 @@ export default function Page() {
                   </DialogContent>
                 </Dialog>
               ) : (
-                <Button type="button" variant="outline" size="sm" className="align-self-start" asChild>
+                <Button variant="outline" size="sm" className="align-self-start" asChild>
                   <a href="#">View</a>
                 </Button>
               )}

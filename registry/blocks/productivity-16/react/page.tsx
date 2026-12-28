@@ -40,7 +40,7 @@ const jobs: Job[] = [
     name: "Typecheck",
     stage: "Verify",
     status: "running",
-    duration: "—",
+    duration: "-",
     log: "$ npm run typecheck\nChecking React…\n",
   },
   {
@@ -48,7 +48,7 @@ const jobs: Job[] = [
     name: "Docs build",
     stage: "Build",
     status: "pending",
-    duration: "—",
+    duration: "-",
     log: "Waiting for Typecheck…\n",
   },
   {
@@ -56,7 +56,7 @@ const jobs: Job[] = [
     name: "Publish dry-run",
     stage: "Release",
     status: "pending",
-    duration: "—",
+    duration: "-",
     log: "Waiting for Docs build…\n",
   },
 ];
@@ -110,6 +110,7 @@ export default function Page() {
               <li key={job.id} className={idx > 0 ? "border-top" : ""}>
                 <button
                   type="button"
+                  aria-current={job.id === selected.id ? "true" : undefined}
                   onClick={() => setSelectedId(job.id)}
                   className={`w-100 text-start border-0 p-3 d-flex align-items-center justify-content-between gap-3 ${
                     job.id === selected.id ? "bg-1" : "bg-transparent"
@@ -143,6 +144,7 @@ export default function Page() {
               </Button>
             </div>
             <pre
+              dir="ltr"
               className="mb-0 p-4 font-monospace small flex-grow-1 overflow-auto bg-1"
               style={{ whiteSpace: "pre-wrap", minHeight: "16rem", borderRadius: "0 0 var(--radius) var(--radius)" }}
             >

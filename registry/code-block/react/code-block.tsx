@@ -102,7 +102,7 @@ function CodeBlockContent({
       tabIndex={0}
       style={{
         ...(lineNumbers && { counterReset: `line ${startLine - 1}` }),
-        ...(lineNumbers && digits > 3 && ({ "--code-block-gutter": `${digits}ch` } as React.CSSProperties)),
+        ...(lineNumbers && digits > 3 && ({ "--sb-code-block-gutter": `${digits}ch` } as React.CSSProperties)),
         ...style,
       }}
       className={cn("code-block-content", lineNumbers && "code-block-numbered", wrap && "code-block-wrap", className)}

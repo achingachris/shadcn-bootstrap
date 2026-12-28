@@ -8,7 +8,8 @@
     "data"
   ],
   "registryDependencies": [
-    "input"
+    "input",
+    "table"
   ],
   "dependencies": [],
   "meta": {
@@ -20,18 +21,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/spreadsheet/page.tsx"
-    },
-    {
-      "path": "vue/pages/data/spreadsheet/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/data/spreadsheet/index.vue"
-    },
-    {
-      "path": "angular/app/data/spreadsheet/spreadsheet-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/data/spreadsheet/spreadsheet-page.ts"
     },
     {
       "path": "html/data-04.html",

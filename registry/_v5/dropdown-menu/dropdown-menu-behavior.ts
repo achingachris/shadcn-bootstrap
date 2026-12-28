@@ -1,7 +1,7 @@
 import type { Dropdown as BootstrapDropdown } from "bootstrap";
 
 // What Bootstrap 5's Dropdown doesn't do and these menus need: submenus, arrow keys that stay in one
-// menu, Home and End, and these options on the trigger:
+// menu, Home and End, focus back on the trigger once an item is chosen, and these options on the trigger:
 //   data-bs-placement="bottom-end"               a side (top, bottom, start, end), optionally -start or -end
 //   data-bs-placement="bottom-start md:end-end"  a different one from a breakpoint up
 //   data-bs-strategy="fixed"                     position: fixed, so a scrolling parent doesn't clip the menu
@@ -41,9 +41,35 @@ function popperConfig(trigger: HTMLElement, defaultPlacement?: string): PopperCo
   };
 }
 
-/** Call it on the element around a trigger and its .dropdown-menu, on the client. Returns the cleanup. */
-export function connectMenu(root: HTMLElement): () => void {
+/**
+ * Choosing an item with the keyboard closes the menu, and Bootstrap leaves focus in the hidden menu.
+ * This moves it to `home` first. It runs before the item's own handlers, so whatever they focus
+ * keeps it, and a dialog they open gives focus back to `home`. Returns the cleanup.
+ */
+function returnFocus(menu: HTMLElement, home: () => HTMLElement | null | undefined): () => void {
+  const listener = (event: MouseEvent) => {
+    // No detail: Enter, Space or a screen reader, not the pointer.
+    const item = event.detail === 0 && (event.target as Element).closest<HTMLElement>(".dropdown-item");
+    if (!item || item.matches(".submenu > *") || !menu.contains(item) || !item.contains(document.activeElement)) return;
+    const target = home();
+    target?.focus();
+    // Still open (data-bs-auto-close="outside"): back to the item.
+    setTimeout(() => {
+      if (target && document.activeElement === target && item.checkVisibility()) item.focus();
+    });
+  };
+  // On window: Bootstrap opens a data-bs-toggle="modal" item's dialog in document's capture phase.
+  window.addEventListener("click", listener, true);
+  return () => window.removeEventListener("click", listener, true);
+}
+
+/**
+ * Call it on the element around a trigger and its .dropdown-menu, on the client. Returns the cleanup.
+ * `home` is what gets focus once an item is chosen with the keyboard: the trigger, unless you say otherwise.
+ */
+export function connectMenu(root: HTMLElement, home: () => HTMLElement | null | undefined = () => root.querySelector<HTMLElement>(toggle)): () => void {
   const controller = new AbortController();
+  controller.signal.addEventListener("abort", returnFocus(root, home));
   void import("bootstrap").then(({ Dropdown }) => {
     if (!controller.signal.aborted) attach(root, Dropdown, controller.signal);
   });

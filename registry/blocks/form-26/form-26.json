@@ -7,7 +7,6 @@
   "categories": ["forms"],
   "registryDependencies": ["field"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "480px" },
   "files": [
     {
@@ -21,18 +20,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/reviews/rating/page.module.css"
-    },
-    {
-      "path": "vue/pages/reviews/rating/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/reviews/rating/index.vue"
-    },
-    {
-      "path": "angular/app/reviews/rating/rating-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/reviews/rating/rating-page.ts"
     },
     {
       "path": "html/form-26.html",

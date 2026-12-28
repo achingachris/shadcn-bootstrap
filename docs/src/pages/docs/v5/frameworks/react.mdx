@@ -5,6 +5,7 @@ eyebrow: Frameworks
 description: Use shadcn-bootstrap components in a React app built with Vite, on Bootstrap 5.3.
 ---
 import Example from "../../../../components/Example.astro";
+import CodeBlock from "../../../../components/CodeBlock.astro";
 import Terminal from "../../../../components/Terminal.astro";
 import BootstrapRef from "../../../../components/BootstrapRef.astro";
 import { V5_VERSION } from "../../../../lib/build-info";
@@ -67,5 +68,11 @@ Bootstrap 5.3 is light until `data-bs-theme="dark"` is set, so **System** looks 
 <Example title="Output: toggles the preview" label="src/components/mode-toggle.tsx" lang="tsx" code={modeToggle.react} srcdoc={v5Frame(modeToggleHtml)} minHeight="8rem" />
 
 To restore the saved mode without a flash, and to follow the system from the first visit, put the script from [Dark mode](/docs/v5/dark-mode/#follow-the-system) in `index.html`'s `<head>`.
+
+### Light or dark on part of a page
+
+With `data-bs-theme` on `<html>`, there is nothing to set up. To give one section its own mode (`<section data-bs-theme="dark">`), tell Vite which browsers you build for. Vite 8 otherwise rewrites the tokens' `light-dark()` for older browsers in `npm run build`, in a way that reads the mode once, on the root: the section looks right in development and keeps the page's colors in production. These versions are the first with `light-dark()`, all below shadcn-bootstrap's [browser floor](/docs/v5/installation/#browser-support), so you lose none.
+
+<CodeBlock code={react.cssTarget} lang="ts" label="vite.config.ts" />
 
 <BootstrapRef v5={{ "Vite": "getting-started/vite", "JavaScript": "getting-started/javascript" }} />

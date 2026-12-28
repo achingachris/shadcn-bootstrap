@@ -1,5 +1,3 @@
-"use client";
-
 import { Bold, Italic, Link2, List, Redo2, Undo2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -28,7 +26,7 @@ export default function Page() {
         <TooltipProvider>
           <div className="border rounded-3 mb-4">
             <div className="d-flex flex-wrap align-items-center gap-2 border-bottom px-3 py-2">
-              <ButtonGroup>
+              <ButtonGroup aria-label="Formatting">
                 {actions.map(({ label, shortcut, icon: Icon }) => (
                   <Tooltip key={label}>
                     <TooltipTrigger asChild>

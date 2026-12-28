@@ -10,31 +10,33 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .pull {
-      margin-block: 2.5rem;
-      padding-block: 1.5rem;
-      border-block: 1px solid var(--border);
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.25;
-      text-wrap: balance;
-    }
-    .pull-cite {
-      display: block;
-      margin-top: 0.75rem;
-      font-size: 0.875rem;
-      font-weight: 400;
-      letter-spacing: 0;
-      color: var(--bs-fg-3);
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .pull { transition: border-color 150ms ease; }
+    @layer custom {
+      .pull {
+        margin-block: 2.5rem;
+        padding-block: 1.5rem;
+        border-block: 1px solid var(--border);
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.25;
+        text-wrap: balance;
+      }
+      .pull-cite {
+        display: block;
+        margin-top: 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 400;
+        letter-spacing: 0;
+        color: var(--bs-fg-3);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .pull { transition: border-color 150ms ease; }
+      }
     }
   </style>
 </head>
 <body>
-  <section class="px-7 py-11">
+  <main class="px-7 py-11">
     <article class="mx-auto d-flex flex-column gap-4" style="max-width: 40rem">
       <header>
         <p class="text-muted mb-2 small">Essay</p>
@@ -50,7 +52,7 @@
       </div>
       <figure class="not-prose pull">
         <blockquote class="mb-0 border-0 p-0">
-          <p class="mb-0">"Write for the person who will skim once, then decide whether to stay."</p>
+          <p class="mb-0">&ldquo;Write for the person who will skim once, then decide whether to stay.&rdquo;</p>
         </blockquote>
         <figcaption class="pull-cite">From the third draft of this essay</figcaption>
       </figure>
@@ -61,7 +63,7 @@
       <div class="separator" role="none"></div>
       <p class="text-muted mb-0 small">Tip: do not invent a quote for the layout. If nothing in the draft is strong enough to pull, leave the space empty.</p>
     </article>
-  </section>
+  </main>
 
 </body>
 </html>

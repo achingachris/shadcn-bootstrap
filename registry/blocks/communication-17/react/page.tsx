@@ -69,7 +69,7 @@ export default function Page() {
       </header>
       <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search people" aria-label="Search people" />
       <Tabs defaultValue="followers">
-        <TabsList className="w-100">
+        <TabsList aria-label="Connections" className="w-100">
           <TabsTrigger value="followers">Followers · {followers.length}</TabsTrigger>
           <TabsTrigger value="following">Following · {following.length}</TabsTrigger>
         </TabsList>

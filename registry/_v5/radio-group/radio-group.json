@@ -23,29 +23,6 @@
     {
       "path": "react/radio-group.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/RadioGroup.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/RadioGroupItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/radio-group.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

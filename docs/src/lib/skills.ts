@@ -34,8 +34,8 @@ function frontmatter(md: string): Record<string, string> {
   return out;
 }
 
-/** In the docs' framework order: install, React, Next.js, Vue, Angular, then the rest (contributor skill last). */
-const ORDER = ["install", "react", "next", "vue", "angular", "components", "theming", "from-shadcn", "from-bootstrap5", "upgrade", "agents", "component"];
+/** In the docs' framework order: install, React, Next.js, then the rest (contributor skill last). */
+const ORDER = ["install", "react", "next", "components", "theming", "from-shadcn", "from-bootstrap5", "upgrade", "agents", "component"];
 const rank = (name: string) => {
   const i = ORDER.indexOf(name.replace(/^shadcn-bootstrap-/, ""));
   return i === -1 ? ORDER.length : i;

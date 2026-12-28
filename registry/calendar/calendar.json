@@ -25,22 +25,6 @@
     {
       "path": "react/calendar.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Calendar.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/calendar.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

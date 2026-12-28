@@ -21,7 +21,7 @@ export function Notes() {
   }
 
   return (
-    <div className="d-flex min-vh-100 flex-column gap-4 p-7">
+    <main className="d-flex min-vh-100 flex-column gap-4 p-7">
       <div>
         <h1 className="h3 mb-2">Notes</h1>
         <p className="fg-3 mb-0" style={{ maxWidth: "36rem" }}>
@@ -52,6 +52,6 @@ export function Notes() {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-    </div>
+    </main>
   );
 }

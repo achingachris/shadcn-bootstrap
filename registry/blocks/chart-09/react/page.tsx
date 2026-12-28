@@ -81,7 +81,7 @@ export default function Page() {
                   <div className="chart-plot" role="group" aria-label="Histogram of response times">
                     <div
                       className="chart-bars"
-                      style={vars({ "--chart-max": maxCount, "--sb-chart-bar-radius": "2px", "--sb-chart-bar-category-gap": "0.05" })}
+                      style={vars({ "--sb-chart-max": maxCount, "--sb-chart-bar-radius": "2px", "--sb-chart-bar-category-gap": "0.05" })}
                     >
                       <div className="chart-grid" />
                       <div className="chart-points" role="list">
@@ -89,7 +89,7 @@ export default function Page() {
                           <div key={bin.tick} className="chart-point" role="listitem" tabIndex={0}>
                             <span
                               className="chart-bar"
-                              style={vars({ "--chart-value": bin.value, "--chart-color": "var(--chart-1)" })}
+                              style={vars({ "--sb-chart-value": bin.value, "--sb-chart-series-color": "var(--chart-1)" })}
                             />
                             <span className="chart-tick" aria-hidden="true">
                               {bin.tick}
@@ -100,7 +100,7 @@ export default function Page() {
                                 <div className="chart-tooltip-item">
                                   <span
                                     className="chart-tooltip-indicator chart-tooltip-indicator-dot"
-                                    style={vars({ "--chart-indicator": "var(--chart-1)" })}
+                                    style={vars({ "--sb-chart-indicator": "var(--chart-1)" })}
                                   />
                                   <span className="chart-tooltip-name">Count</span>
                                   <span className="chart-tooltip-value">{bin.value}</span>

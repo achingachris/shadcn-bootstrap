@@ -11,7 +11,7 @@ const sections = [
 
 export default function Page() {
   return (
-    <div className="d-flex">
+    <main className="d-flex">
       <article className="flex-grow-1 px-7 py-6" style={{ maxWidth: "42rem" }}>
         <h1 className="h3 mb-4">Getting started</h1>
         {sections.map((section) => (
@@ -31,6 +31,6 @@ export default function Page() {
           ))}
         </Scrollspy>
       </aside>
-    </div>
+    </main>
   );
 }

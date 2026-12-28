@@ -7,7 +7,6 @@
   "categories": ["overlays"],
   "registryDependencies": ["button", "dialog", "field", "grid", "input", "textarea"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "720px" },
   "files": [
     {
@@ -21,18 +20,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/overlays/fullscreen-dialog/page.module.css"
-    },
-    {
-      "path": "vue/pages/overlays/fullscreen-dialog/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/overlays/fullscreen-dialog/index.vue"
-    },
-    {
-      "path": "angular/app/overlays/fullscreen-dialog/fullscreen-dialog-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/overlays/fullscreen-dialog/fullscreen-dialog-page.ts"
     },
     {
       "path": "html/overlay-04.html",

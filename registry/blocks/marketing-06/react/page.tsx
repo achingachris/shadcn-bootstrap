@@ -17,7 +17,7 @@ export default function Page() {
       </h2>
       <div className={styles.masonry}>
         {quotes.map(([text, by]) => (
-          <figure key={by} className={`${styles.item} mb-0`}>
+          <figure key={by} className={styles.item}>
             <blockquote className="mb-2" style={{ fontSize: text.length < 60 ? "1.5rem" : "1.05rem", letterSpacing: "-0.02em", lineHeight: 1.35 }}>
               {text}
             </blockquote>

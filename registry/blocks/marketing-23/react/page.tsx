@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
+import { Slider } from "@/components/ui/slider";
 
 const rate = 8;
 
@@ -25,17 +26,7 @@ export default function Page() {
         </p>
         <Field>
           <FieldLabel htmlFor="seats">Seats, {seats}</FieldLabel>
-          <div className="form-range">
-            <input
-              id="seats"
-              className="form-range-input"
-              type="range"
-              min={1}
-              max={80}
-              value={seats}
-              onChange={(event) => setSeats(Number(event.target.value))}
-            />
-          </div>
+          <Slider id="seats" min={1} max={80} value={seats} onValueChange={setSeats} />
           <p className="fg-3 small mb-0">
             {seats} × ${rate}
           </p>

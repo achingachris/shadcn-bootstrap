@@ -78,7 +78,7 @@ To drop Bootstrap components you never use, compile it from Sass with only the p
 
 ## Import only the JavaScript you use
 
-This is for plain HTML projects with a bundler. In React, Next.js, Vue and Angular, keep `import("bootstrap")`, which `init` sets up: some of the components import it too, and a plugin loaded from both places answers every click twice.
+This is for plain HTML projects with a bundler. In React and Next.js, keep `import("bootstrap")`, which `init` sets up: some of the components import it too, and a plugin loaded from both places answers every click twice.
 
 Bootstrap's bundle (`bootstrap.bundle.min.js`) and `import "bootstrap"` register every plugin. Import the plugins you use instead. Each file registers its `data-bs-*` attributes when it loads:
 

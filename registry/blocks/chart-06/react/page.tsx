@@ -1,5 +1,3 @@
-"use client";
-
 import * as React from "react";
 
 import {
@@ -44,7 +42,7 @@ export default function Page() {
                   <div
                     className="chart-bars chart-bars-horizontal"
                     style={vars({
-                      "--chart-max": max,
+                      "--sb-chart-max": max,
                       "--sb-chart-bar-radius": "4px",
                       "--sb-chart-axis-width": "4.5rem",
                       "--sb-chart-label-offset": "0.5rem",
@@ -57,7 +55,7 @@ export default function Page() {
                         <div key={point.name} className="chart-point" role="listitem" tabIndex={0}>
                           <span
                             className="chart-bar"
-                            style={vars({ "--chart-value": point.value, "--chart-color": colors[i] })}
+                            style={vars({ "--sb-chart-value": point.value, "--sb-chart-series-color": colors[i] })}
                           >
                             <span className="chart-label">{point.value.toLocaleString("en-US")}</span>
                           </span>
@@ -68,7 +66,7 @@ export default function Page() {
                               <div className="chart-tooltip-item">
                                 <span
                                   className="chart-tooltip-indicator chart-tooltip-indicator-dot"
-                                  style={vars({ "--chart-indicator": colors[i] })}
+                                  style={vars({ "--sb-chart-indicator": colors[i] })}
                                 />
                                 <span className="chart-tooltip-name">Sessions</span>
                                 <span className="chart-tooltip-value">{point.value.toLocaleString("en-US")}</span>

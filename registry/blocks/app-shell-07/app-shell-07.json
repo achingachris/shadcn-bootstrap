@@ -8,19 +8,12 @@
     "app-shell"
   ],
   "registryDependencies": [
-    "badge"
+    "badge",
+    "button"
   ],
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "660px"
   },
@@ -36,18 +29,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/shell/docs/page.module.css"
-    },
-    {
-      "path": "vue/pages/shell/docs/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/shell/docs/index.vue"
-    },
-    {
-      "path": "angular/app/shell/docs/docs-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/shell/docs/docs-page.ts"
     },
     {
       "path": "html/app-shell-07.html",

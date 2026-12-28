@@ -15,14 +15,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "620px"
   },
@@ -32,18 +24,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/wishlist/page.tsx"
-    },
-    {
-      "path": "vue/pages/wishlist/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/wishlist/index.vue"
-    },
-    {
-      "path": "angular/app/wishlist/wishlist-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/wishlist/wishlist-page.ts"
     },
     {
       "path": "html/ecommerce-29.html",

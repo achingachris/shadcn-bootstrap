@@ -27,36 +27,6 @@
       "path": "react/marker.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Marker.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/MarkerContent.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/MarkerIcon.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/marker.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],

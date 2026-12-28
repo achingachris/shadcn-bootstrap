@@ -5,7 +5,7 @@
   "title": "Payment method selector",
   "description": "Payment method selector for card, PayPal, and M-Pesa.",
   "categories": ["ecommerce"],
-  "registryDependencies": ["button", "field", "input", "label", "radio-group"],
+  "registryDependencies": ["button", "field", "input", "radio-group"],
   "dependencies": [],
   "meta": { "iframeHeight": "720px" },
   "files": [
@@ -14,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/checkout/payment/page.tsx"
-    },
-    {
-      "path": "vue/pages/checkout/payment/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/checkout/payment/index.vue"
-    },
-    {
-      "path": "angular/app/checkout/payment/payment-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/checkout/payment/payment-page.ts"
     },
     {
       "path": "html/ecommerce-22.html",

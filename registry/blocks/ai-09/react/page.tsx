@@ -29,7 +29,7 @@ export default function Page() {
   const [expanded, setExpanded] = useState(true);
 
   return (
-    <div className="min-vh-100 d-flex flex-column bg-body">
+    <main className="min-vh-100 d-flex flex-column bg-body">
       <header className="px-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-3">
         <div>
           <p className="small fg-3 mb-0">Agent turn</p>
@@ -83,17 +83,17 @@ export default function Page() {
                     </TraceLine>
 
                     <TraceCollapsible defaultOpen>
-                      <TraceCollapsibleTrigger asChild>
+                      <TraceCollapsibleTrigger>
                         <TraceLine>
                           <TraceIcon>
                             <Terminal size={14} />
                           </TraceIcon>
-                          <TraceTitle>Ran `pnpm build --filter docs`</TraceTitle>
+                          <TraceTitle>Ran <code>pnpm build --filter docs</code></TraceTitle>
                           <TraceDescription>14s</TraceDescription>
                         </TraceLine>
                       </TraceCollapsibleTrigger>
                       <TraceCollapsibleContent>
-                        <pre className="mb-0 font-monospace small p-2 bg-1 border" style={{ borderRadius: "var(--radius)" }}>
+                        <pre dir="ltr" className="mb-0 font-monospace small p-2 bg-1 border" style={{ borderRadius: "var(--radius)" }}>
 {`$ pnpm build --filter docs
 error: cache key mismatch for docs:dist
 hint: clear .turbo and retry`}
@@ -109,7 +109,7 @@ hint: clear .turbo and retry`}
                     </TraceLine>
 
                     <TraceCollapsible>
-                      <TraceCollapsibleTrigger asChild>
+                      <TraceCollapsibleTrigger>
                         <TraceLine>
                           <TraceIcon>
                             <Wrench size={14} />
@@ -137,13 +137,13 @@ hint: clear .turbo and retry`}
 
               <Bubble variant="secondary">
                 <BubbleContent>
-                  The cache key for `docs:dist` changed after the theme token rename, but the remote cache still served the previous key. Clear `.turbo` or bump the cache namespace, then redeploy.
+                  The cache key for <code>docs:dist</code> changed after the theme token rename, but the remote cache still served the previous key. Clear <code>.turbo</code> or bump the cache namespace, then redeploy.
                 </BubbleContent>
               </Bubble>
             </MessageContent>
           </Message>
         </MessageScrollerContent>
       </MessageScroller>
-    </div>
+    </main>
   );
 }

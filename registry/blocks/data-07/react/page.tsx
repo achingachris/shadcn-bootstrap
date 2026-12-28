@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 const rows = [
   { key: "Tenant ID", value: "org_01j8r4x9n2m0k7", mono: true, copyable: true },
   { key: "Workspace name", value: "Acme Engineering", mono: false, copyable: false },
-  { key: "Primary region", value: "eu-west-1 (Frankfurt)", mono: true, copyable: false },
+  { key: "Primary region", value: "eu-central-1 (Frankfurt)", mono: true, copyable: false },
   { key: "SSO provider", value: "Okta SAML 2.0", mono: false, copyable: false, badge: "Verified" },
   { key: "Webhook secret", value: "whsec_example_secret", mono: true, copyable: true },
   { key: "Billing contact", value: "finance@acme.io", mono: false, copyable: true },

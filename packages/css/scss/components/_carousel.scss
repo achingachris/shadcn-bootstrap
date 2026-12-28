@@ -58,6 +58,7 @@ $carousel-counts: (1, 2, 3, 4);
   .carousel-play-pause {
     position: absolute;
     inset-block-start: calc(100% + 0.5rem);
+    // stylelint-disable-next-line property-disallowed-list -- centered with translate
     left: 50%;
     border-radius: 9999px;
     translate: -50% 0;

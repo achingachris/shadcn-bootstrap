@@ -1,21 +1,16 @@
 // Type-checks the registry's component sources in the layout the CLI copies them into:
-//   React   registry/*/react/*       -> components/ui/            (tsc, React 19)
-//   Vue     registry/<name>/vue/*    -> components/ui/<name>/     (vue-tsc, Vue 3)
-//   Angular registry/*/angular/*.ts  -> one flat folder           (ngc, Angular 20, strictTemplates)
-// with registry/_lib/utils.ts at lib/utils.ts and `@/*` mapped to the project root.
-// Blocks (registry/blocks/<name>/<framework>/*) are each staged in a folder of their own at their
-// install targets, with `@/components/ui/*` and `@/lib/*` pointing at that framework's shared stage.
+// registry/*/react/* -> components/ui/ (tsc, React 19), with registry/_lib/utils.ts at lib/utils.ts
+// and `@/*` mapped to the project root.
+// Blocks (registry/blocks/<name>/react/*) are each staged in a folder of their own at their
+// install targets, with `@/components/ui/*` and `@/lib/*` pointing at the shared stage.
 // Two blocks may both ship components/login-form.tsx, so a block's own `@/…` imports are rewritten
 // to relative paths inside its folder; that lets one compiler run check many blocks at once
 // (TYPECHECK_BLOCKS_PER_RUN per run, default 200) instead of starting a compiler per block. The runs go in
-// parallel, one per CPU (TYPECHECK_JOBS):
-//   React   app/…/page.tsx, components/*          (tsc)
-//   Vue     pages/*.vue, components/*.vue          (vue-tsc)
-//   Angular app/…/*-page.ts, app/components/*.ts   (ngc, strictTemplates)
+// parallel, one per CPU (TYPECHECK_JOBS).
 // The Bootstrap 5.3 components (registry/_v5) are checked the same way in runs of their own, with
 // `bootstrap` resolved to @types/bootstrap. Their manifests say which files are the Bootstrap 6 ones.
 //
-// Usage: node scripts/typecheck-registry.mjs [react] [vue] [angular]   (default: all three)
+// Usage: node scripts/typecheck-registry.mjs [react]
 //        [--v5]                  only the Bootstrap 5.3 components
 //        [--component <name>]…   only those components and their registryDependencies (6, or 5.3 with --v5)
 //        [--block <name>]…       only those blocks, and not the shared component runs
@@ -33,7 +28,7 @@ import { parseArgs, stripVTControlCharacters } from "node:util";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const REGISTRY = join(ROOT, "registry");
 const WORKSPACE = join(ROOT, "typecheck");
-const FRAMEWORKS = ["react", "vue", "angular"];
+const FRAMEWORKS = ["react"];
 
 const changedBase = takeChanged(process.argv.slice(2));
 const { values: flags, positionals: wanted } = readArgs();
@@ -201,11 +196,9 @@ function bin(pkg, name) {
 }
 const COMPILERS = {
   react: () => bin("typescript", "tsc"),
-  vue: () => bin("vue-tsc", "vue-tsc"),
-  angular: () => bin("@angular/compiler-cli", "ngc"),
 };
 
-// Stage inside the repo so `react`, `vue`, `@angular/*` and `bootstrap` resolve from node_modules.
+// Stage inside the repo so `react` and `bootstrap` resolve from node_modules.
 // One folder per run keeps concurrent runs apart.
 mkdirSync(join(WORKSPACE, ".stage"), { recursive: true });
 const RUN = mkdtempSync(join(WORKSPACE, ".stage", "run-"));
@@ -264,32 +257,9 @@ const CONFIGS = {
     compilerOptions: { jsx: "react-jsx", paths: { "@/*": [`./${dir}/*`] } },
     include: [`${dir}/**/*.ts`, `${dir}/**/*.tsx`],
   }),
-  vue: (dir) => ({
-    compilerOptions: { jsx: "preserve", paths: { "@/*": [`./${dir}/*`] } },
-    include: [`${dir}/**/*.ts`, `${dir}/**/*.vue`],
-  }),
-  angular: (dir) => ({
-    compilerOptions: {
-      experimentalDecorators: true,
-      useDefineForClassFields: false,
-      // On in every project `ng new` creates.
-      noImplicitOverride: true,
-      noImplicitReturns: true,
-      noPropertyAccessFromIndexSignature: true,
-      paths: {},
-    },
-    include: [`${dir}/*.ts`],
-    angularCompilerOptions: {
-      strictTemplates: true,
-      strictInjectionParameters: true,
-      strictInputAccessModifiers: true,
-    },
-  }),
 };
 const TARGETS = {
   react: () => ["components", "ui"],
-  vue: (name) => ["components", "ui", name],
-  angular: () => [],
 };
 // node_modules/bootstrap is Bootstrap 6 here, with its own types.
 const bootstrap5Types = () => posix(relative(RUN, join(dirname(require.resolve("@types/bootstrap/package.json")), "index.d.ts")));
@@ -306,7 +276,7 @@ for (const major of majors) {
       }
     }
     if (![...sources.keys()].some((key) => key.startsWith(dir + sep))) continue; // nothing for this framework
-    if (fw !== "angular") stage(join(REGISTRY, "_lib", "utils.ts"), join(RUN, dir, "lib", "utils.ts"));
+    stage(join(REGISTRY, "_lib", "utils.ts"), join(RUN, dir, "lib", "utils.ts"));
     const config = { extends: base, ...CONFIGS[fw](dir) };
     if (major === 5) config.compilerOptions.paths.bootstrap = [bootstrap5Types()];
     writeFileSync(join(RUN, `tsconfig.${dir}.json`), JSON.stringify(config, null, 2));
@@ -318,7 +288,6 @@ for (const major of majors) {
 // under <fw>-blocks/<name>/, the shared ui and lib. Where a file without a target goes (blockDirs
 // in packages/cli/src/project.js), how each framework's tsconfig reads the stage, and which `@/…`
 // imports are the block's own (`local`, rewritten to relative paths) or shared (`keep`, left to `paths`).
-const ANGULAR = CONFIGS.angular("angular");
 const BLOCK_SETUP = {
   react: {
     parts: "components",
@@ -330,25 +299,6 @@ const BLOCK_SETUP = {
       resolveJsonModule: true,
       paths: { "@/components/ui/*": ["./react/components/ui/*"], "@/lib/*": ["./react/lib/*"] },
     },
-  },
-  vue: {
-    parts: "components",
-    include: ["ts", "vue"],
-    keep: ["@/components/ui/", "@/lib/"],
-    local: ["@/", ""],
-    compilerOptions: {
-      jsx: "preserve",
-      paths: { "@/components/ui/*": ["./vue/components/ui/*"], "@/lib/*": ["./vue/lib/*"] },
-    },
-  },
-  angular: {
-    parts: "app/components",
-    include: ["ts"],
-    keep: ["@/components/ui/"],
-    // The CLI rewrites `@/components/…` to relative imports in an Angular project; so does this.
-    local: ["@/components/", "app/components/"],
-    compilerOptions: { ...ANGULAR.compilerOptions, paths: { "@/components/ui/*": ["./angular/*"] } },
-    extra: { angularCompilerOptions: ANGULAR.angularCompilerOptions },
   },
 };
 
@@ -379,7 +329,7 @@ for (const fw of frameworks) {
     const dir = join(RUN, root, name);
     for (const f of own) {
       const to = join(dir, f.target ?? join(setup.parts, f.path.split("/").at(-1)));
-      const code = /\.(ts|tsx|vue)$/.test(to);
+      const code = /\.(ts|tsx)$/.test(to);
       stage(join(BLOCKS, name, f.path), to, code ? localImports(fw, dir, to) : undefined);
     }
     staged.push(name);
@@ -393,7 +343,7 @@ for (const fw of frameworks) {
     if (fw === "react") include.push(`${root}/css-modules.d.ts`);
     writeFileSync(
       join(RUN, config),
-      JSON.stringify({ extends: base, compilerOptions: setup.compilerOptions, include, ...setup.extra }, null, 2),
+      JSON.stringify({ extends: base, compilerOptions: setup.compilerOptions, include }, null, 2),
     );
     const label = chunk.length === 1 ? `${fw} block ${chunk[0]}` : `${fw} blocks ${chunk[0]} … ${chunk.at(-1)} (${chunk.length})`;
     blockRuns.push({ label, compiler: COMPILERS[fw], config, prefixes: chunk.map((name) => join(root, name) + sep) });
@@ -411,7 +361,6 @@ const runs = onlyBlocks.length ? blockRuns : [...componentRuns, ...blockRuns];
 const parsedJobs = Number.parseInt(process.env.TYPECHECK_JOBS ?? "", 10);
 const JOBS = parsedJobs > 0 ? parsedJobs : Math.max(1, Math.min(availableParallelism(), Math.floor(totalmem() / 2 ** 30 / 1.5)));
 // Colour only on a terminal: plain `file(line,col): error TS…` lines let CI annotate the sources.
-// ngc colours its diagnostics regardless of --pretty, so strip them too.
 const tty = Boolean(process.stdout.isTTY);
 
 const children = new Set();

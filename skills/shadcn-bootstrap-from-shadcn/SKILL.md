@@ -1,6 +1,6 @@
 ---
 name: shadcn-bootstrap-from-shadcn
-description: Convert shadcn/ui code (Radix UI plus Tailwind CSS) or examples copied from ui.shadcn.com into shadcn-bootstrap. Covers mapping each component (all 66 shadcn/ui components are built; check catalog release vs installed version), API differences from the Radix versions (no open or onOpenChange, data-bs-* behavior, ComboboxControl for multiple values, placement on the trigger), and translating Tailwind utilities to Bootstrap 6 utilities (spacing steps, the md:d-flex style responsive prefix, fg-3 for muted text). Use when porting a shadcn/ui page, block or component to Bootstrap, replacing Tailwind classes with Bootstrap 6 classes, migrating from shadcn/ui or shadcn-vue to shadcn-bootstrap, or asking what the Bootstrap version of a shadcn component or Tailwind class is.
+description: Convert shadcn/ui code (Radix UI plus Tailwind CSS) or examples copied from ui.shadcn.com into shadcn-bootstrap. Covers mapping each component (all 66 shadcn/ui components are built; check catalog release vs installed version), API differences from the Radix versions (no open or onOpenChange, data-bs-* behavior, ComboboxControl for multiple values, placement on the trigger), and translating Tailwind utilities to Bootstrap 6 utilities (spacing steps, the md:d-flex style responsive prefix, fg-3 for muted text). Use when porting a shadcn/ui page, block or component to Bootstrap, replacing Tailwind classes with Bootstrap 6 classes, migrating from shadcn/ui to shadcn-bootstrap, or asking what the Bootstrap version of a shadcn component or Tailwind class is.
 guide: /docs/migration/
 ---
 
@@ -8,7 +8,7 @@ guide: /docs/migration/
 
 shadcn-bootstrap targets Bootstrap 6. Components keep shadcn's names, parts and most props, so imports and JSX usually survive. What changes: Radix behavior becomes Bootstrap's JavaScript (`data-bs-*`), and Tailwind classes become Bootstrap 6 utilities. Bootstrap 6 (`6.0.0-alpha.2`) renamed many Bootstrap 5 classes, so check every class name against Bootstrap's installed CSS and shadcn-bootstrap's own.
 
-Set up the project first with the framework skill (`shadcn-bootstrap-react`, `-next`, `-vue`, `-angular`), then copy components with `shadcn-bootstrap-components`.
+Set up the project first with the framework skill (`shadcn-bootstrap-react` or `-next`), then copy components with `shadcn-bootstrap-components`. Move the theme with `npx shadcn-bootstrap theme app/globals.css` (from 0.2.0): it merges `:root` and `.dark` into `light-dark()` tokens in `tokens.css`, and names the values it can't convert.
 
 ## Workflow
 
@@ -68,8 +68,6 @@ Different, because Bootstrap's JavaScript owns the behavior:
 - **Command**: static list, no `cmdk`. Filtering, the empty state and keyboard navigation between items are yours.
 - **Resizable**: `direction` instead of `orientation`, panel sizes come from `--sb-resizable-panel-size`, and handles do not drag yet.
 - **Data Table**: `DataTable`, `DataTableToolbar`, `DataTableColumnHeader` and `DataTablePagination` map props to classes. They hold no sorting, filtering or selection state.
-- **Vue** (from shadcn-vue): `as` instead of `as-child`; `v-model` on form controls, with `default-checked` (Checkbox, Switch) or `default-value` (Input, Textarea) for uncontrolled ones.
-- **Angular** (from spartan/ui or similar): `sb` prefix, directives on native elements (`<button sbButton>`, `<input sbInput>`), elements for composites (`<sb-card>`, `<sb-switch>`).
 
 Every component needs Bootstrap's JavaScript loaded on the client for its `data-bs-*` behavior.
 

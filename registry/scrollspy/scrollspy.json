@@ -26,26 +26,6 @@
     {
       "path": "react/scrollspy.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Scrollspy.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ScrollspyLink.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ScrollspyTitle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/scrollspy.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

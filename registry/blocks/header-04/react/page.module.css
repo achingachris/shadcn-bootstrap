@@ -25,6 +25,7 @@
   .play {
     position: absolute;
     top: 50%;
+    /* stylelint-disable-next-line property-disallowed-list -- centered with translate */
     left: 50%;
     display: inline-flex;
     align-items: center;

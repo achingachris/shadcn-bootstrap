@@ -35,6 +35,8 @@ const filters: { id: TxType; label: string }[] = [
   { id: "out", label: "Money out" },
 ];
 
+const slug = (text: string) => text.toLowerCase().replace(/\W+/g, "-");
+
 export default function Page() {
   const [filter, setFilter] = useState<TxType>("all");
   const [query, setQuery] = useState("");
@@ -99,8 +101,8 @@ export default function Page() {
       ) : (
         <div className="d-flex flex-column gap-5">
           {grouped.map((group) => (
-            <section key={group.day} aria-labelledby={`day-${group.day}`}>
-              <h2 id={`day-${group.day}`} className="h6 fg-3 mb-2 text-uppercase" style={{ letterSpacing: "0.06em" }}>
+            <section key={group.day} aria-labelledby={`day-${slug(group.day)}`}>
+              <h2 id={`day-${slug(group.day)}`} className="h6 fg-3 mb-2 text-uppercase" style={{ letterSpacing: "0.06em" }}>
                 {group.day}
               </h2>
               <ul className="list-unstyled mb-0">

@@ -162,12 +162,13 @@ function Sidebar({ side = "left", variant = "sidebar", collapsible = "offcanvas"
     );
   }
 
+  // A <section>, so the name has a role to go with: Bootstrap only sets role="dialog" on an open drawer.
   return (
-    <div
+    <section
       ref={(node) => {
-        root.current = node;
-        if (typeof ref === "function") ref(node);
-        else if (ref) ref.current = node;
+        root.current = node as HTMLDivElement | null;
+        if (typeof ref === "function") ref(root.current);
+        else if (ref) ref.current = root.current;
       }}
       {...data}
       tabIndex={-1}
@@ -177,7 +178,7 @@ function Sidebar({ side = "left", variant = "sidebar", collapsible = "offcanvas"
       id={id}
     >
       {inner}
-    </div>
+    </section>
   );
 }
 

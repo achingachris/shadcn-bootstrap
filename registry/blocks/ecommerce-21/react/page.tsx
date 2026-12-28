@@ -3,7 +3,6 @@
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const methods = [
@@ -55,9 +54,9 @@ export default function Page() {
               <RadioGroupItem value={item.id} id={`ship-${item.id}`} />
             </div>
             <div className="flex-grow-1 min-w-0">
-              <Label htmlFor={`ship-${item.id}`} className="fw-medium">
+              <span className="form-label fw-medium">
                 {item.title}
-              </Label>
+              </span>
               <p className="fg-3 small mb-0">{item.eta}</p>
             </div>
             <span className="fw-medium" style={{ fontVariantNumeric: "tabular-nums" }}>

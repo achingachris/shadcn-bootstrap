@@ -17,10 +17,10 @@
       <h1 class="h3 mb-0" style="letter-spacing: -0.03em">Chat input</h1>
     </header>
     <form class="border p-3 d-flex flex-column gap-3" style="border-radius: var(--radius)">
-      <div class="d-flex gap-2 flex-wrap" aria-label="Attachments">
-        <div class="border px-2 py-1 d-flex align-items-center gap-2" style="border-radius: var(--radius)">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.379a6 6 0 1 0 8.485 8.485l8.379-8.379"/></svg>
-          <div><p class="small mb-0">brief.pdf</p><span class="fg-3" style="font-size: 0.7rem">240 KB</span></div>
+      <div class="d-flex gap-2 flex-wrap attachment-group" role="group" aria-label="Attachments">
+        <div class="border px-2 py-1 d-flex align-items-center gap-2 attachment attachment-sm" style="border-radius: var(--radius)">
+          <div class="attachment-media"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.379a6 6 0 1 0 8.485 8.485l8.379-8.379"/></svg></div>
+          <div class="attachment-content"><div class="attachment-title small mb-0">brief.pdf</div><span class="fg-3" style="font-size: 0.7rem">240 KB</span></div>
           <button type="button" class="btn btn-text btn-icon btn-sm" aria-label="Remove brief.pdf"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
         </div>
       </div>
@@ -29,7 +29,7 @@
         <textarea class="form-control" id="chat-message" rows="3" placeholder="Write a reply. Shift+Enter for a new line."></textarea>
       </div>
       <div class="d-flex align-items-center justify-content-between gap-2">
-        <div class="btn-group" role="group">
+        <div class="btn-group" role="group" aria-label="Add to message">
           <button type="button" class="btn btn-outline btn-sm" aria-label="Attach file"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.379a6 6 0 1 0 8.485 8.485l8.379-8.379"/></svg></button>
           <button type="button" class="btn btn-outline btn-sm" aria-label="Insert emoji" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg></button>
         </div>

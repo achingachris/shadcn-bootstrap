@@ -1,5 +1,3 @@
-"use client";
-
 import { ExternalLink, Repeat2 } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";

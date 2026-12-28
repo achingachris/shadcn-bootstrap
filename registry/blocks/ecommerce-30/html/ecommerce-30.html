@@ -10,29 +10,31 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .scroller {
-      display: flex;
-      gap: 1rem;
-      overflow-x: auto;
-      padding-block-end: 0.5rem;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .scroller > .card {
-      flex: 0 0 10.5rem;
-      scroll-snap-align: start;
-      height: auto;
-      padding: 0;
-      background: transparent;
-      border: 0;
-      border-radius: 0;
-      box-shadow: none;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
+    @layer custom {
       .scroller {
-        scroll-snap-type: none;
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        padding-block-end: 0.5rem;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .scroller > .scroller-card {
+        flex: 0 0 10.5rem;
+        scroll-snap-align: start;
+        height: auto;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .scroller {
+          scroll-snap-type: none;
+        }
       }
     }
   </style>
@@ -48,7 +50,7 @@
     </header>
 
     <div class="scroller" role="list">
-      <article class="card" role="listitem">
+      <article class="scroller-card" role="listitem">
         <a href="#" class="text-decoration-none d-flex flex-column gap-2" style="color: inherit">
           <div class="ratio-1x1 position-relative overflow-hidden d-block border">
             <img src="https://shadcn-bootstrap.pages.dev/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
@@ -59,7 +61,7 @@
           </div>
         </a>
       </article>
-      <article class="card" role="listitem">
+      <article class="scroller-card" role="listitem">
         <a href="#" class="text-decoration-none d-flex flex-column gap-2" style="color: inherit">
           <div class="ratio-1x1 position-relative overflow-hidden d-block border">
             <img src="https://shadcn-bootstrap.pages.dev/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
@@ -70,7 +72,7 @@
           </div>
         </a>
       </article>
-      <article class="card" role="listitem">
+      <article class="scroller-card" role="listitem">
         <a href="#" class="text-decoration-none d-flex flex-column gap-2" style="color: inherit">
           <div class="ratio-1x1 position-relative overflow-hidden d-block border">
             <img src="https://shadcn-bootstrap.pages.dev/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
@@ -81,7 +83,7 @@
           </div>
         </a>
       </article>
-      <article class="card" role="listitem">
+      <article class="scroller-card" role="listitem">
         <a href="#" class="text-decoration-none d-flex flex-column gap-2" style="color: inherit">
           <div class="ratio-1x1 position-relative overflow-hidden d-block border">
             <img src="https://shadcn-bootstrap.pages.dev/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
@@ -92,7 +94,7 @@
           </div>
         </a>
       </article>
-      <article class="card" role="listitem">
+      <article class="scroller-card" role="listitem">
         <a href="#" class="text-decoration-none d-flex flex-column gap-2" style="color: inherit">
           <div class="ratio-1x1 position-relative overflow-hidden d-block border">
             <img src="https://shadcn-bootstrap.pages.dev/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">
@@ -103,7 +105,7 @@
           </div>
         </a>
       </article>
-      <article class="card" role="listitem">
+      <article class="scroller-card" role="listitem">
         <a href="#" class="text-decoration-none d-flex flex-column gap-2" style="color: inherit">
           <div class="ratio-1x1 position-relative overflow-hidden d-block border">
             <img src="https://shadcn-bootstrap.pages.dev/placeholder.svg" alt="" class="object-fit-cover position-absolute top-0 start-0 w-100 h-100">

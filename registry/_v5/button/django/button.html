@@ -1,0 +1,13 @@
+{% comment %}
+Button: a <button>, or a link that looks like one when href is given.
+
+  {% include "ui/button.html" with label="Save" type="submit" only %}
+  {% include "ui/button.html" with label="Cancel" href=back variant="outline" only %}
+
+label, type (button by default), href, name, value, disabled, class
+variant: default, secondary, destructive, outline, ghost or link
+size: sm or lg
+attrs: a dict of other attributes, such as {"data-bs-dismiss": "modal"}
+
+End with "only", so a variable of the page with one of these names (value, class) stays out.
+{% endcomment %}{% if href %}<a href="{{ href }}"{% else %}<button type="{{ type|default:'button' }}"{% if name %} name="{{ name }}"{% endif %}{% if value %} value="{{ value }}"{% endif %}{% if disabled %} disabled{% endif %}{% endif %} class="btn {% if variant == 'secondary' %}btn-secondary{% elif variant == 'destructive' %}btn-danger{% elif variant == 'outline' %}btn-outline-secondary{% elif variant == 'ghost' %}btn-text{% elif variant == 'link' %}btn-link{% else %}btn-primary{% endif %}{% if size == 'sm' %} btn-sm{% elif size == 'lg' %} btn-lg{% endif %}{% if class %} {{ class }}{% endif %}"{% for attr, setting in attrs.items %} {{ attr }}="{{ setting }}"{% endfor %}>{{ label }}</{% if href %}a{% else %}button{% endif %}>

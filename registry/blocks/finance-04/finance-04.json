@@ -7,7 +7,6 @@
   "categories": ["finance"],
   "registryDependencies": ["avatar", "button", "field", "input", "tabs"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "820px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/finance/transfer/page.tsx"
-    },
-    {
-      "path": "vue/pages/finance/transfer/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/finance/transfer/index.vue"
-    },
-    {
-      "path": "angular/app/finance/transfer/transfer-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/finance/transfer/transfer-page.ts"
     },
     {
       "path": "html/finance-04.html",

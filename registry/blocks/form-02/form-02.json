@@ -8,11 +8,8 @@
   "registryDependencies": ["button", "card", "field", "grid", "input", "radio-group", "select"],
   "dependencies": ["lucide-react"],
   "meta": { "iframeHeight": "820px" },
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "files": [
     { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/checkout/address/page.tsx" },
-    { "path": "vue/pages/checkout/address/index.vue", "type": "page", "framework": "vue", "target": "pages/checkout/address/index.vue" },
-    { "path": "angular/app/checkout/address/address-page.ts", "type": "page", "framework": "angular", "target": "app/checkout/address/address-page.ts" },
     { "path": "html/form-02.html", "type": "page", "framework": "html", "target": "address.html" }
   ]
 }

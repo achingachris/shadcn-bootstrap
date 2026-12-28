@@ -42,7 +42,7 @@ const sections = [
 
 export default function Page() {
   return (
-    <section className="px-7 py-11">
+    <main className="px-7 py-11">
       <div className="mx-auto" style={{ maxWidth: "64rem" }}>
         <header className="mb-7" style={{ maxWidth: "40rem" }}>
           <p className="fg-3 small mb-2">Effective May 1, 2026</p>
@@ -95,6 +95,6 @@ export default function Page() {
           </Col>
         </Row>
       </div>
-    </section>
+    </main>
   );
 }

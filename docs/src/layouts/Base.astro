@@ -6,7 +6,7 @@ import { bootstrap, tokensCss } from "../lib/build-info";
 import { logoVersion } from "../lib/logo.mjs";
 
 interface Props { title: string; description?: string }
-const { title, description = "The shadcn/ui look and own-your-code workflow for Bootstrap 6." } = Astro.props;
+const { title, description = "The shadcn/ui look and own-your-code workflow for React, Next.js, plain HTML and Django, on Bootstrap 6 and Bootstrap 5.3." } = Astro.props;
 const fullTitle = title === "shadcn-bootstrap" ? title : `${title} · shadcn-bootstrap`;
 // Social cards need absolute URLs; `site` comes from astro.config.mjs.
 const pageUrl = new URL(Astro.url.pathname, Astro.site);

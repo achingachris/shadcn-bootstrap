@@ -11,7 +11,9 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
     <div className={cn("d-flex flex-column gap-7", className)} {...props}>
       <Card>
         <CardHeader className="text-center">
-          <CardTitle className="text-lg">Welcome back</CardTitle>
+          <CardTitle asChild className="text-lg">
+            <h1>Welcome back</h1>
+          </CardTitle>
           <CardDescription>Login with your Apple or Google account</CardDescription>
         </CardHeader>
         <CardContent>

@@ -11,6 +11,7 @@ export default function Page() {
         <div className="d-flex flex-grow-1">
           <AppSidebar />
           <SidebarInset>
+            <h1 className="visually-hidden">Data Fetching</h1>
             <div className="d-flex flex-grow-1 flex-column gap-5 p-5">
               <Row cols={{ base: 1, md: 3 }} gutter={5}>
                 <Col>

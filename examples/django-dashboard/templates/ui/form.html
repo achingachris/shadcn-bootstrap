@@ -1,0 +1,11 @@
+{% comment %}
+What {{ form }} renders for a form with BootstrapFormMixin: the errors that belong to no field,
+then each field (ui/field.html). You write the <form>, {% csrf_token %} and the buttons.
+{% endcomment %}{% if errors %}<div class="alert theme-danger mb-5" role="alert">{% for error in errors %}
+  <div class="alert-title">{{ error }}</div>{% endfor %}
+</div>{% endif %}
+{% if fields %}<div class="field-group">
+  {% for field, field_errors in fields %}{{ field.as_field_group }}
+  {% endfor %}
+</div>{% endif %}
+{% for field in hidden_fields %}{{ field }}{% endfor %}

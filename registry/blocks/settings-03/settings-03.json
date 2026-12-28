@@ -7,7 +7,6 @@
   "categories": ["settings"],
   "registryDependencies": ["alert", "badge", "button", "switch", "table"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "780px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/settings/security/page.tsx"
-    },
-    {
-      "path": "vue/pages/settings/security/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/settings/security/index.vue"
-    },
-    {
-      "path": "angular/app/settings/security/security-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/settings/security/security-page.ts"
     },
     {
       "path": "html/settings-03.html",

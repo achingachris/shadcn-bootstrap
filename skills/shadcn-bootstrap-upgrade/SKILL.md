@@ -6,7 +6,7 @@ guide: /docs/changelog/
 
 # Upgrade shadcn-bootstrap and Bootstrap 6
 
-shadcn-bootstrap targets Bootstrap 6. Both it and Bootstrap 6 are pre-release, so treat every upgrade as possibly breaking: before 1.0, a minor bump (`0.0.x` to `0.1.0`) can change markup, class names or component APIs, and each Bootstrap 6 alpha can rename classes.
+shadcn-bootstrap targets Bootstrap 6. Both it and Bootstrap 6 are pre-release, so treat every upgrade as possibly breaking: before 1.0, a minor bump (`0.2.x` to `0.3.0`) can change markup, class names or component APIs, and each Bootstrap 6 alpha can rename classes.
 
 What an upgrade touches depends on how the project uses shadcn-bootstrap:
 
@@ -96,7 +96,7 @@ Change the version in every jsDelivr URL, for Bootstrap and for shadcn-bootstrap
 
 ## Step 6: Merge changes into copied components
 
-The files in `components/ui/` (or `src/app/ui/` in Angular) are yours, and may hold your edits. If you installed them with the CLI (`components.json`, or `shadcn-bootstrap.json` next to shadcn/ui's, has an `installed` list), `npx shadcn-bootstrap diff` lists the files that differ from the registry `components.json` pins, and `npx shadcn-bootstrap diff <name>` shows the changes, each file marked `your edits` or `changed in the registry`; pass `--registry <new version's URL>` to compare against it, then point `registry` in `components.json` at that URL. Unedited files can simply be re-added with `npx shadcn-bootstrap add <name>`: `add` updates the files you haven't changed and stops at the ones you have. Don't reach for `--overwrite` here: it also replaces the edited components that `<name>` depends on. For each edited one, merge what changed upstream between the old and new registry into your copy:
+The files in `components/ui/` are yours, and may hold your edits. If you installed them with the CLI (`components.json`, or `shadcn-bootstrap.json` next to shadcn/ui's, has an `installed` list), `npx shadcn-bootstrap diff` lists the files that differ from the registry `components.json` pins, and `npx shadcn-bootstrap diff <name>` shows the changes, each file marked `your edits` or `changed in the registry`; that is the release the project was set up with, not the newest. To move it, run `npx shadcn-bootstrap@<target> init --registry https://cdn.jsdelivr.net/npm/shadcn-bootstrap@<target>/dist/registry` (`npx shadcn-bootstrap@latest diff` prints this command): it points `components.json` at the target and updates `tokens.css`, `bridge.css` and `lib/utils.ts` unless you edited them. `diff` then compares with the target. Unedited files can simply be re-added with `npx shadcn-bootstrap add <name>`: `add` updates the files you haven't changed and stops at the ones you have. Don't reach for `--overwrite` here: it also replaces the edited components that `<name>` depends on. For each edited one, merge what changed upstream between the old and new registry into your copy:
 
 ```sh
 # git merge-file <your file> <old upstream> <new upstream>: writes the merge into your file
@@ -107,7 +107,7 @@ git merge-file components/ui/button.tsx \
 
 - A file you never edited ends up identical to the new upstream file.
 - Where both changed the same lines, `git merge-file` leaves conflict markers. Resolve them like a git conflict, keeping your intent and the new upstream markup.
-- Vue components are in `vue/` (one folder per component), Angular in `angular/`, and React in `react/`. Do the same for `lib/utils.ts` against `registry/lib/utils.ts`, and for any component CSS you copied.
+- Do the same for `lib/utils.ts` against `registry/lib/utils.ts`, and for any component CSS you copied.
 - Check each manifest (`registry/<name>/<name>.json`) for new `registryDependencies` and copy any you don't have yet.
 
 To see whether you need to merge at all, compare the old and new upstream first:

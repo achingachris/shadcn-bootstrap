@@ -64,7 +64,7 @@ export default function Page() {
   };
 
   return (
-    <div className="min-vh-100 d-flex flex-column bg-body">
+    <main className="min-vh-100 d-flex flex-column bg-body">
       <header className="px-4 py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-3">
         <div>
           <p className="small fg-3 mb-0">Response controls</p>
@@ -143,7 +143,7 @@ export default function Page() {
                     disabled={version === 0}
                     aria-label="Previous version"
                   >
-                    Prev
+                    Previous
                   </Button>
                   <span className="small fg-3 px-1" style={{ fontVariantNumeric: "tabular-nums" }}>
                     {version + 1}/{texts.length}
@@ -184,6 +184,6 @@ export default function Page() {
           </Message>
         </MessageScrollerContent>
       </MessageScroller>
-    </div>
+    </main>
   );
 }

@@ -65,7 +65,7 @@ export const brandCss = `:root {
   --bs-btn-disabled-color: var(--brand-foreground);
   --bs-btn-disabled-bg: var(--brand);
   --bs-btn-disabled-border-color: transparent;
-  --sb-btn-focus-ring: color-mix(in oklch, var(--brand) 30%, transparent);
+  --sb-btn-focus-ring: var(--brand);
 }
 
 .text-bg-brand {
@@ -100,7 +100,7 @@ shadcn-bootstrap uses shadcn's token names. Components read them directly, and t
 
 Defaults below are the **zinc** base color. "Now" shows a swatch of the value in the mode you're viewing.
 
-<TokenTable />
+<TokenTable v5 />
 
 Each surface token has a matching foreground token for text on top of it: `--background` with `--foreground`, `--primary` with `--primary-foreground`, `--card` with `--card-foreground`, and so on.
 
@@ -125,6 +125,12 @@ Five base colors ship as theme files: **zinc** (default), **slate**, **stone**, 
 />
 
 For accent colors, radius, a font or a base and accent built from your own colors, use the [theme generator](/docs/v5/themes/). It outputs a block like the one above.
+
+## Contrast
+
+The default tokens meet WCAG AA: `--input` (the border of inputs, checkboxes and outline buttons) and `--ring` reach 3:1 against the page and cards, and `--muted-foreground` reaches 4.5:1 on `--muted`. shadcn/ui's own values are lighter. To use them, pick "shadcn/ui" under Contrast in the [theme generator](/docs/v5/themes/): it changes those three tokens (and `--sidebar-ring`, which follows `--ring`) and sets `--sb-ring-opacity` to 50%, the strength shadcn/ui draws its ring at. It also sets `--sb-menu-ring-opacity` to 0%, so the focused item of a menu has a fill and no ring. [Accessibility](/docs/v5/accessibility/#color-contrast) lists the measured ratios.
+
+`--input` only colors borders. The faint fills that shadcn/ui takes from it in dark mode are mixed from `--foreground` here, so a stronger border doesn't change them.
 
 ## Status colors
 

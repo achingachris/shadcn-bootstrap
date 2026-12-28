@@ -25,21 +25,6 @@
       "path": "react/spinner.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Spinner.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/spinner.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],

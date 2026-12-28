@@ -27,6 +27,10 @@
   border: var(--bs-border-width) solid var(--sb-badge-border-color);
   transition: color 0.15s, background-color 0.15s, box-shadow 0.15s;
 
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
   svg {
     flex-shrink: 0;
     width: 0.75rem;
@@ -35,14 +39,18 @@
   }
 
   &:focus-visible {
-    outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
-    outline-offset: 0;
+    @include focus-ring;
   }
 
   // .text-bg-* and .bg-* read the opacity variable; the plain badge has no utility.
   &:is(a):hover {
     --bs-bg-opacity: 0.9;
     --sb-badge-bg: color-mix(in oklch, var(--primary) 90%, transparent);
+
+    &:is(.text-bg-success, .bg-success) {
+      --bs-bg-opacity: 1;
+      --bs-success-bg: #{color-mix(in oklab, var(--success) 90%, $success-fade)};
+    }
   }
 }
 

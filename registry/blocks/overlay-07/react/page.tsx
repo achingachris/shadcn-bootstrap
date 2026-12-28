@@ -41,7 +41,7 @@ export default function Page() {
                   <PopoverDescription>Shown on the card and in filters.</PopoverDescription>
                 </PopoverHeader>
                 <form
-                  className="d-flex flex-column gap-3"
+                  className="d-flex flex-column gap-3 mt-3"
                   onSubmit={(event) => {
                     event.preventDefault();
                     const next = value.trim();

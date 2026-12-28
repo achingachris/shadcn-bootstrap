@@ -67,6 +67,7 @@ export default function Page() {
                       type="button"
                       size="sm"
                       variant={category === item ? "default" : "outline"}
+                      aria-pressed={category === item}
                       onClick={() => setCategory(item)}
                     >
                       {item}

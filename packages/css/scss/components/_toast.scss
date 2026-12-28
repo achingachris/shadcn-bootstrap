@@ -25,6 +25,8 @@
 // pinned toaster left in <body> shows under it and can't be clicked. The Toaster components move
 // themselves into the open modal and back. In plain HTML, append the toaster to the dialog while
 // it is open: it keeps its place on screen, since it is position: fixed.
+@use "../mixins" as *;
+
 @layer custom {
   .toast {
     --bs-toast-padding-x: 1rem;
@@ -133,8 +135,7 @@
     }
 
     &:focus-visible {
-      outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
-      outline-offset: 0;
+      @include focus-ring;
     }
 
     svg {
@@ -174,10 +175,14 @@
     }
 
     &[data-position^="bottom"] { bottom: 1.5rem; }
+
+    // stylelint-disable property-disallowed-list -- positions named after a physical side, as in Sonner
     &[data-position$="left"] { left: 1.5rem; }
     &[data-position$="right"] { right: 1.5rem; }
+    // stylelint-enable property-disallowed-list
 
     &[data-position$="center"] {
+      // stylelint-disable-next-line property-disallowed-list -- centered with translate
       left: 50%;
       translate: -50% 0;
     }
@@ -217,6 +222,12 @@
     &[data-position^="top"] {
       > .toast.show:nth-last-child(2 of .show) { translate: 0 var(--bs-toast-spacing); }
       > .toast.show:nth-last-child(3 of .show) { translate: 0 calc(2 * var(--bs-toast-spacing)); }
+    }
+  }
+
+  @media print {
+    .toast-container {
+      display: none;
     }
   }
 }

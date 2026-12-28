@@ -3,7 +3,7 @@ import { LoginForm } from "@/components/login-form";
 
 export default function LoginPage() {
   return (
-    <div className="d-flex min-vh-100 flex-column align-items-center justify-content-center gap-7 bg-2 p-7 md:p-11">
+    <main className="d-flex min-vh-100 flex-column align-items-center justify-content-center gap-7 bg-2 p-7 md:p-11">
       <div className="d-flex w-100 flex-column gap-7" style={{ maxWidth: "24rem" }}>
         <a href="#" className="d-flex align-items-center gap-3 align-self-center fw-medium fg-body text-decoration-none">
           <div
@@ -16,6 +16,6 @@ export default function LoginPage() {
         </a>
         <LoginForm />
       </div>
-    </div>
+    </main>
   );
 }

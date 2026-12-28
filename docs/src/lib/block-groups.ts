@@ -1,6 +1,6 @@
-// Block categories that are split into sections on /docs/blocks/<category>/: the page lead and
-// the sections, each a list of block names in display order. A block that is in the catalog but
-// in no section here is not shown on its category page, so add new blocks to a section.
+// The lead of each category page, /docs/blocks/<category>/, and the sections it is split into:
+// each a list of block names in display order. The docs build fails on a block that
+// no section lists, so add new blocks to one.
 export interface BlockGroup {
   title: string;
   id: string;
@@ -8,6 +8,14 @@ export interface BlockGroup {
 }
 
 export const blockLeads: Record<string, string> = {
+  "dashboard": "Operational dashboards: analytics overviews, KPI cards, activity streams, transactions, quotas, goals, team views, revenue, system health, and leaderboards.",
+  "app-shell": "Application shells, multi-pane layouts, settings, docs, editors, empty states, error pages, maintenance, offline mode, and status pages.",
+  "data": "Data display blocks: tables, spreadsheets, pivots, lists, cards, trees, timelines, Kanban, calendars, roadmaps, maps, diffs, logs, terminals, JSON, and tags.",
+  "sidebar": "Sidebar layouts: grouped and collapsible navigation, submenus, icons only, floating and inset, on the right or on both sides.",
+  "nav": "Navigation for a product: navbars, sidebars, tabs, pagination, wayfinding, menus, and the small pieces around a page.",
+  "auth": "Account and onboarding pages: login, signup, verification, SSO, passkeys, password recovery, and guided workspace setup.",
+  "headers": "Page headers and heroes: a centered or split opening, a photograph, a film, an illustration, a form, a product shot, a code sample, a moving background, and the compact headers a product page uses.",
+  "marketing": "Marketing sections: proof, features, pricing, calls to action, the company, events, writing, and contact.",
   "charts": "Chart blocks: one card per chart type with its title, legend, and controls, from lines and bars to Sankey, treemap, candlestick, and a tile map. The chart types the Chart component draws use it; the rest are plain SVG and CSS on the same tokens.",
   "forms": "Forms and inputs: account and billing forms, surveys and wizards, search and filters, uploads and editors, and the pickers a form needs, each with visible labels, inline validation, and keyboard support.",
   "settings": "Settings and admin pages: account, appearance, billing and plans, team and access, developer tools, and data controls, each a section you can drop into a settings layout.",
@@ -23,6 +31,55 @@ export const blockLeads: Record<string, string> = {
 };
 
 export const blockGroups: Record<string, BlockGroup[]> = {
+  "dashboard": [
+    { title: "Overviews & metrics", id: "overviews", names: ["dashboard-01", "dashboard-02", "dashboard-03", "dashboard-10", "dashboard-12"] },
+    { title: "Operations & streams", id: "operations", names: ["dashboard-04", "dashboard-05", "dashboard-08", "dashboard-09", "dashboard-13"] },
+    { title: "Planning & teams", id: "planning", names: ["dashboard-06", "dashboard-07", "dashboard-11", "dashboard-14"] },
+  ],
+  "app-shell": [
+    { title: "App layouts", id: "layouts", names: ["app-shell-01", "app-shell-02", "app-shell-03", "app-shell-04", "app-shell-05", "app-shell-06", "app-shell-07", "app-shell-08", "app-shell-09"] },
+    { title: "Empty states", id: "empty-states", names: ["app-shell-10", "app-shell-11", "app-shell-12", "app-shell-13"] },
+    { title: "System & status", id: "system", names: ["app-shell-14", "app-shell-15", "app-shell-16", "app-shell-17", "app-shell-18"] },
+  ],
+  "data": [
+    { title: "Tables & grids", id: "tables", names: ["data-01", "data-02", "data-03", "data-04", "data-05", "data-06"] },
+    { title: "Lists, cards & trees", id: "lists", names: ["data-07", "data-08", "data-09", "data-10", "data-11", "data-12", "data-13"] },
+    { title: "Schedules & workflows", id: "schedules", names: ["data-14", "data-15", "data-16", "data-17", "data-18", "data-19", "data-20"] },
+    { title: "Maps & locations", id: "maps", names: ["data-21", "data-22"] },
+    { title: "Developer & metadata", id: "developer", names: ["data-23", "data-24", "data-25", "data-26", "data-27", "data-28", "data-29", "data-30"] },
+  ],
+  "nav": [
+    { title: "Navbar", id: "navbar", names: ["nav-01", "nav-02", "nav-03", "nav-04", "nav-05", "nav-06", "nav-07"] },
+    { title: "Sidebar", id: "sidebar", names: ["nav-08", "nav-09", "nav-10", "nav-11"] },
+    { title: "Tabs", id: "tabs", names: ["nav-14", "nav-15", "nav-16", "nav-12"] },
+    { title: "Pagination", id: "pagination", names: ["nav-17", "nav-18", "nav-19"] },
+    { title: "Wayfinding", id: "wayfinding", names: ["nav-13", "nav-20", "nav-28", "nav-29"] },
+    { title: "Menus", id: "menus", names: ["nav-21", "nav-22", "nav-23", "nav-24", "nav-25"] },
+    { title: "Page chrome", id: "chrome", names: ["nav-26", "nav-27", "nav-30"] },
+  ],
+  "headers": [
+    { title: "Hero", id: "hero", names: ["header-01", "header-02", "header-03", "header-04", "header-05", "header-06", "header-07", "header-08", "header-09", "header-10", "header-17"] },
+    { title: "Page header", id: "page-header", names: ["header-11", "header-12", "header-13", "header-14"] },
+    { title: "Sections", id: "sections", names: ["header-15", "header-16"] },
+  ],
+  "marketing": [
+    { title: "Proof", id: "proof", names: ["marketing-01", "marketing-02", "marketing-03", "marketing-04", "marketing-05", "marketing-06", "marketing-07", "marketing-08"] },
+    { title: "Features", id: "features", names: ["marketing-09", "marketing-10", "marketing-11", "marketing-12", "marketing-13", "marketing-14", "marketing-15", "marketing-16", "marketing-17", "marketing-18"] },
+    { title: "Pricing", id: "pricing", names: ["marketing-19", "marketing-20", "marketing-21", "marketing-22", "marketing-23"] },
+    { title: "Calls to action", id: "cta", names: ["marketing-24", "marketing-25", "marketing-26", "marketing-27", "marketing-28", "marketing-29", "marketing-30", "marketing-31", "marketing-32", "marketing-33"] },
+    { title: "Company", id: "company", names: ["marketing-34", "marketing-35", "marketing-36", "marketing-37", "marketing-38", "marketing-39", "marketing-40", "marketing-41", "marketing-42"] },
+    { title: "Events", id: "events", names: ["marketing-43", "marketing-44", "marketing-45", "marketing-46", "marketing-47", "marketing-48", "marketing-49"] },
+    { title: "Writing", id: "writing", names: ["marketing-50", "marketing-51", "marketing-52", "marketing-53"] },
+    { title: "Contact", id: "contact", names: ["marketing-54", "marketing-55", "marketing-56", "marketing-57"] },
+  ],
+  "auth": [
+    { title: "Login", id: "login", names: ["login-01", "login-02", "login-03", "login-04", "login-05"] },
+    { title: "Signup", id: "signup", names: ["signup-01", "signup-02", "signup-03", "signup-04", "signup-05"] },
+    { title: "Verification & access", id: "verification", names: ["auth-01", "auth-02", "auth-03", "auth-04", "auth-05", "auth-06", "auth-07", "auth-08"] },
+    { title: "Reset password", id: "reset-password", names: ["reset-password-01"] },
+    { title: "Forgot password", id: "forgot-password", names: ["forgot-password-01"] },
+    { title: "Onboarding", id: "onboarding", names: ["onboarding-01", "onboarding-02", "onboarding-03", "onboarding-04", "onboarding-05", "onboarding-06", "onboarding-07"] },
+  ],
   "charts": [
     { title: "Trends", id: "trends", names: ["chart-01", "chart-02", "chart-03", "chart-04"] },
     { title: "Comparison", id: "comparison", names: ["chart-05", "chart-06", "chart-07", "chart-08", "chart-09", "chart-10", "chart-11"] },

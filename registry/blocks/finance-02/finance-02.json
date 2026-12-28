@@ -7,7 +7,6 @@
   "categories": ["finance"],
   "registryDependencies": ["badge", "chip", "input", "input-group"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "840px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/finance/transactions/page.tsx"
-    },
-    {
-      "path": "vue/pages/finance/transactions/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/finance/transactions/index.vue"
-    },
-    {
-      "path": "angular/app/finance/transactions/transactions-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/finance/transactions/transactions-page.ts"
     },
     {
       "path": "html/finance-02.html",

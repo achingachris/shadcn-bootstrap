@@ -14,10 +14,8 @@
 //
 // Without the components, a menu with a sub-menu needs data-bs-auto-close="outside" on its trigger.
 
-// lucide's chevron-down
-$chevron: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m6 9 6 6 6-6'/%3e%3c/svg%3e");
-// Bootstrap's breakpoint infixes, for .dropdown-menu-md-end and the like
-$breakpoints: ("": 0, "-sm": 576px, "-md": 768px, "-lg": 992px, "-xl": 1200px, "-xxl": 1400px);
+@use "sass:map";
+@use "../mixins" as *;
 
 // Radix's root renders no box. In a navbar it needs one, because Bootstrap positions the menu with CSS there.
 .dropdown-contents {
@@ -26,11 +24,6 @@ $breakpoints: ("": 0, "-sm": 576px, "-md": 768px, "-lg": 992px, "-xl": 1200px, "
   &:not(.navbar *) {
     display: contents;
   }
-}
-
-// Angular's sub-menu hosts are custom elements, inline by default.
-.submenu {
-  display: block;
 }
 
 .dropdown-menu {
@@ -85,10 +78,8 @@ $breakpoints: ("": 0, "-sm": 576px, "-md": 768px, "-lg": 992px, "-xl": 1200px, "
   cursor: default;
   user-select: none;
 
-  // Transparent, so only forced colors shows it: they drop the background that marks the item.
   &:focus-visible {
-    outline: 2px solid transparent;
-    outline-offset: -2px;
+    @include menu-focus-ring;
   }
 
   // shadcn's [&_svg]: 16px, muted, never the click target.
@@ -107,7 +98,8 @@ $breakpoints: ("": 0, "-sm": 576px, "-md": 768px, "-lg": 992px, "-xl": 1200px, "
     opacity: 0.5;
   }
 
-  // Destructive (shadcn variant="destructive"): red text, red-tinted highlight.
+  // Destructive (shadcn variant="destructive"): red text, red-tinted highlight. On the tint the
+  // text is a darker red (lighter in dark mode), for 4.5:1.
   &.text-danger {
     --bs-dropdown-link-hover-bg: light-dark(
       color-mix(in oklch, var(--destructive) 10%, transparent),
@@ -118,6 +110,23 @@ $breakpoints: ("": 0, "-sm": 576px, "-md": 768px, "-lg": 992px, "-xl": 1200px, "
     svg {
       color: inherit;
     }
+
+    &:focus-visible {
+      @include menu-focus-ring(var(--destructive));
+    }
+
+    // .text-danger reads this variable.
+    &:hover,
+    &:focus,
+    &:active,
+    &.active {
+      --bs-danger-fg: var(--bs-danger-fg-emphasis);
+    }
+  }
+
+  // Green on --accent is a hair under 4.5:1.
+  &.text-success:is(:hover, :focus, :active, .active) {
+    --bs-success-fg: var(--bs-success-fg-emphasis);
   }
 }
 
@@ -252,7 +261,14 @@ $breakpoints: ("": 0, "-sm": 576px, "-md": 768px, "-lg": 992px, "-xl": 1200px, "
   }
 }
 
-@each $infix, $width in $breakpoints {
+// .dropdown-menu-start and -end from a breakpoint up (.dropdown-menu-md-end); the first pair has none.
+@each $name, $width in map.merge((null: 0), $breakpoints) {
+  $infix: "";
+
+  @if $name {
+    $infix: "-#{$name}";
+  }
+
   @media (width >= $width) {
     .dropdown-menu#{$infix}-start[data-bs-popper]:dir(rtl) {
       inset-inline: 0 auto;

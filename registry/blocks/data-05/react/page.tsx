@@ -41,10 +41,10 @@ export default function Page() {
           </h1>
         </div>
         <div className="d-inline-flex border p-1 gap-1" style={{ borderRadius: "var(--radius)" }} role="group" aria-label="Group rows by">
-          <Button type="button" size="sm" variant={groupBy === "region" ? "default" : "ghost"} onClick={() => setGroupBy("region")}>
+          <Button type="button" size="sm" variant={groupBy === "region" ? "default" : "ghost"} aria-pressed={groupBy === "region"} onClick={() => setGroupBy("region")}>
             Group by region
           </Button>
-          <Button type="button" size="sm" variant={groupBy === "plan" ? "default" : "ghost"} onClick={() => setGroupBy("plan")}>
+          <Button type="button" size="sm" variant={groupBy === "plan" ? "default" : "ghost"} aria-pressed={groupBy === "plan"} onClick={() => setGroupBy("plan")}>
             Group by plan
           </Button>
         </div>
@@ -76,7 +76,7 @@ export default function Page() {
               <TableCell className="text-end font-monospace">${totals.q1}k</TableCell>
               <TableCell className="text-end font-monospace">${totals.q2}k</TableCell>
               <TableCell className="text-end font-monospace">${totals.q3}k</TableCell>
-              <TableCell className="text-end font-monospace">${totals.total}k</TableCell>
+              <TableCell className="text-end font-monospace">${totals.total.toLocaleString("en-US")}k</TableCell>
             </TableRow>
           </TableBody>
         </Table>

@@ -7,7 +7,6 @@
   "categories": ["finance"],
   "registryDependencies": ["button", "chip", "field", "input", "native-select"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "760px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/finance/expenses/page.tsx"
-    },
-    {
-      "path": "vue/pages/finance/expenses/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/finance/expenses/index.vue"
-    },
-    {
-      "path": "angular/app/finance/expenses/expenses-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/finance/expenses/expenses-page.ts"
     },
     {
       "path": "html/finance-10.html",

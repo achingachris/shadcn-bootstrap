@@ -48,6 +48,7 @@ export default function Page() {
 
   return (
     <main className="p-4 md:p-7 d-flex justify-content-center">
+      <h1 className="visually-hidden">Share project</h1>
       <Dialog>
         <DialogTrigger asChild>
           <Button type="button">Share project</Button>

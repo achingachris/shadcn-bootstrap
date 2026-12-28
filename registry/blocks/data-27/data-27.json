@@ -13,14 +13,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "460px"
   },
@@ -30,18 +22,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/json-viewer/page.tsx"
-    },
-    {
-      "path": "vue/pages/data/json-viewer/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/data/json-viewer/index.vue"
-    },
-    {
-      "path": "angular/app/data/json-viewer/json-viewer-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/data/json-viewer/json-viewer-page.ts"
     },
     {
       "path": "html/data-27.html",

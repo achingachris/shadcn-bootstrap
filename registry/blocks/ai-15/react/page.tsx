@@ -133,7 +133,7 @@ export default function Page() {
                     <p className="small fg-3 mb-1">{item.url}</p>
                     <p className="mb-0">{item.snippet}</p>
                   </div>
-                  <Button type="button" size="icon-sm" variant="ghost" asChild aria-label={`Open ${item.title}`}>
+                  <Button size="icon-sm" variant="ghost" asChild aria-label={`Open ${item.title}`}>
                     <a href={`https://${item.url}`}>
                       <ExternalLink size={14} aria-hidden="true" />
                     </a>

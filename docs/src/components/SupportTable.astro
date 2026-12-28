@@ -1,0 +1,45 @@
+---
+// The tables of /docs/support/ and its Bootstrap 5.3 version, from lib/support.ts:
+// <SupportTable of="browsers" /> and <SupportTable of="components" />.
+import { browsers, supportRows, type Stability } from "../lib/support";
+import { isV5Page } from "../lib/versions";
+
+interface Props { of: "browsers" | "components" }
+const { of } = Astro.props;
+const v5Page = isV5Page(Astro.url.pathname);
+
+const levels: Record<Stability, { text: string; cls: string }> = {
+  stable: { text: "Stable", cls: "badge" },
+  beta: { text: "Beta", cls: "badge theme-secondary" },
+  experimental: { text: "Experimental", cls: "badge badge-outline" },
+};
+---
+<div class="docs-table-wrap">
+  {of === "browsers" ? (
+    <table class="docs-table">
+      <thead><tr><th>Browser</th><th>Minimum</th></tr></thead>
+      <tbody>{browsers.map((b) => <tr><td>{b.name}</td><td>{b.version}</td></tr>)}</tbody>
+    </table>
+  ) : (
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>Component</th>
+          {!v5Page && <th>Bootstrap 6</th>}
+          <th>Bootstrap 5.3</th>
+          <th>Stability</th>
+        </tr>
+      </thead>
+      <tbody>
+        {supportRows.map((r) => (
+          <tr>
+            <td><a href={v5Page ? r.hrefV5 : r.href}>{r.title}</a></td>
+            {!v5Page && <td>Yes</td>}
+            <td>{r.v5 ? "Yes" : v5Page ? `No. ${r.alternative}` : "No"}</td>
+            <td><span class={levels[r.stability].cls}>{levels[r.stability].text}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+</div>

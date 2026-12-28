@@ -8,7 +8,7 @@ export default function Page() {
       <SidebarInset>
         <header className="d-flex flex-shrink-0 align-items-center gap-3 border-bottom px-4" style={{ height: "3.5rem" }}>
           <SidebarTrigger />
-          <span className="fw-medium">Inbox</span>
+          <h1 className="fs-md fw-medium lh-md mb-0">Inbox</h1>
         </header>
         <div className="d-flex flex-grow-1 flex-column gap-3 p-5">
           <p className="fg-3 mb-0" style={{ maxWidth: "36rem" }}>

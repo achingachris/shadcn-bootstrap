@@ -25,30 +25,6 @@
     {
       "path": "react/resizable.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/ResizablePanelGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ResizablePanel.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ResizableHandle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/resizable.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

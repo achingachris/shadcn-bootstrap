@@ -10,19 +10,21 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .shell { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem); }
-    .sources { border-inline-start: 1px solid var(--border); min-height: 0; }
-    .cite { font-variant-numeric: tabular-nums; font-size: 0.7em; vertical-align: super; margin-inline-start: 0.1em; text-decoration: none; }
-    .cite:hover, .cite:focus-visible { text-decoration: underline; }
-    @media (max-width: 991.98px) {
-      .shell { grid-template-columns: 1fr; }
-      .sources { border-inline-start: 0; border-top: 1px solid var(--border); }
+    @layer custom {
+      .shell { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem); }
+      .sources { border-inline-start: 1px solid var(--border); min-height: 0; }
+      .cite { font-variant-numeric: tabular-nums; font-size: 0.7em; vertical-align: super; margin-inline-start: 0.1em; text-decoration: none; }
+      .cite:hover, .cite:focus-visible { text-decoration: underline; }
+      @media (max-width: 991.98px) {
+        .shell { grid-template-columns: 1fr; }
+        .sources { border-inline-start: 0; border-top: 1px solid var(--border); }
+      }
     }
   </style>
 </head>
 <body>
   <div class="shell">
-    <section class="d-flex flex-column min-vh-100">
+    <main class="d-flex flex-column min-vh-100">
       <header class="px-4 py-3 border-bottom d-flex align-items-center justify-content-between gap-3">
         <div>
           <p class="small fg-3 mb-0">Answer</p>
@@ -38,7 +40,7 @@
             </div>
             <div class="message-content">
               
-              <div class="bubble"><div class="bubble-content">How should we wire shadcn tokens onto Bootstrap 6?</div></div>
+              <div class="bubble bubble-end"><div class="bubble-content">How should we wire shadcn tokens onto Bootstrap 6?</div></div>
               
             </div>
           </div>
@@ -54,15 +56,15 @@
           </div>
         </div>
       </div>
-    </section>
+    </main>
 
     <aside class="sources d-flex flex-column bg-1">
       <div class="px-3 py-3">
         <h2 class="h6 mb-0">Sources</h2>
         <p class="small fg-3 mb-0">Jump from a number in the answer</p>
       </div>
-      <hr>
-      <div class="scroll-area flex-grow-1" role="region" aria-label="Citation list" style="min-height: 0">
+      <div class="separator" role="none"></div>
+      <div class="scroll-area flex-grow-1" role="region" tabindex="0" aria-label="Citation list" style="min-height: 0">
         <ol class="list-unstyled p-3 d-flex flex-column gap-3 mb-0">
           <li id="source-1" class="border p-3" style="border-radius: var(--radius)">
             <div class="d-flex align-items-start justify-content-between gap-2 mb-2">

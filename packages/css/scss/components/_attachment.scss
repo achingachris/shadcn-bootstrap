@@ -88,7 +88,7 @@
   .attachment-error {
     --sb-attachment-bg: color-mix(in oklch, var(--destructive) 8%, transparent);
     --sb-attachment-border-color: color-mix(in oklch, var(--destructive) 40%, var(--border));
-    --sb-attachment-color: var(--destructive);
+    --sb-attachment-color: var(--bs-danger-fg-emphasis); // --destructive is 4.1:1 on this tint
   }
 
   .attachment-media {
@@ -176,7 +176,7 @@
   }
 
   .attachment-error .attachment-description {
-    color: var(--destructive);
+    color: inherit;
   }
 
   .attachment-actions {

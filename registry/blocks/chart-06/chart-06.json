@@ -24,18 +24,6 @@
       "target": "app/charts/chart-06/page.tsx"
     },
     {
-      "path": "vue/pages/charts/chart-06/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/charts/chart-06/index.vue"
-    },
-    {
-      "path": "angular/app/charts/chart-06/chart-06-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/charts/chart-06/chart-06-page.ts"
-    },
-    {
       "path": "html/chart-06.html",
       "type": "page",
       "framework": "html",

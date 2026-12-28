@@ -24,26 +24,6 @@
       "path": "react/scroll-area.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/ScrollArea.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/ScrollBar.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/scroll-area.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],

@@ -31,50 +31,6 @@
     {
       "path": "react/drawer.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Drawer.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DrawerClose.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DrawerContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DrawerDescription.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DrawerFooter.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DrawerHeader.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DrawerTitle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DrawerTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/drawer.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

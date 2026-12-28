@@ -13,9 +13,6 @@
 // box), so the box is skipped for a .btn-close that is a direct child of .dialog or .drawer.
 @use "../mixins" as *;
 
-// lucide `x`, the same icon Dialog and Sheet use.
-$close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M18 6 6 18'/%3e%3cpath d='m6 6 12 12'/%3e%3c/svg%3e");
-
 @layer custom {
   .btn-close {
     --bs-btn-close-color: var(--foreground);
@@ -41,18 +38,14 @@ $close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' v
     height: var(--sb-close-button-size);
     color: var(--bs-btn-close-color);
     cursor: pointer;
-    background-color: transparent;
     border-radius: var(--bs-radius-5);
-    mask-image: none;
     transition: color 0.15s, background-color 0.15s, opacity 0.15s;
 
-    &::before {
-      width: var(--bs-btn-close-size);
-      height: var(--bs-btn-close-size);
-      content: "";
-      background-color: currentcolor;
-      mask: var(--bs-btn-close-icon) center / contain no-repeat;
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
+
+    @include close-icon;
 
     &:hover {
       color: var(--accent-foreground);
@@ -61,16 +54,6 @@ $close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' v
 
     &:focus-visible {
       @include focus-ring;
-    }
-
-    // Bootstrap paints the button itself in CanvasText here; paint only the icon.
-    @media (forced-colors: active) {
-      background-color: transparent;
-
-      &::before {
-        forced-color-adjust: none;
-        background-color: ButtonText;
-      }
     }
   }
 

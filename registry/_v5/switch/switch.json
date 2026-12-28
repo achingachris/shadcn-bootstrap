@@ -24,19 +24,6 @@
     {
       "path": "react/switch.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Switch.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/switch.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [
@@ -50,6 +37,7 @@
     "--background",
     "--foreground",
     "--destructive",
-    "--ring"
+    "--ring",
+    "--border"
   ]
 }

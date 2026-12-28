@@ -19,7 +19,7 @@ export default function Page() {
     "Nineteen React blocks covering tasks, time, notes, media, and ops tooling for shadcn-bootstrap.",
   );
   const [body, setBody] = useState(
-    "This release fills the productivity category with focused demos: lists, editors, grids, and timelines that reuse the same Bootstrap 6 classes across frameworks.",
+    "This release fills the productivity category with focused demos: lists, editors, grids, and timelines that reuse the same Bootstrap 6 classes.",
   );
   const [status, setStatus] = useState("Draft");
   const [saved, setSaved] = useState(true);

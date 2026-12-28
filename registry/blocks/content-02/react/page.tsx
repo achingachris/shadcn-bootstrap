@@ -5,7 +5,7 @@ import styles from "./page.module.css";
 
 export default function Page() {
   return (
-    <section className="px-7 py-11">
+    <main className="px-7 py-11">
       <article className="mx-auto d-flex flex-column gap-4" style={{ maxWidth: "40rem" }}>
         <header>
           <TypographyMuted className="mb-2 small">Essay</TypographyMuted>
@@ -66,6 +66,6 @@ export default function Page() {
           space empty.
         </TypographyMuted>
       </article>
-    </section>
+    </main>
   );
 }

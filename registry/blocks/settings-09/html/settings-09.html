@@ -141,5 +141,29 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
+  <script>
+    // Focus goes back to a menu's button after an item is chosen with the keyboard.
+    (function installMenuFocusHelper(doc) {
+      // While the click is on its way down, so before the item's own handlers: whatever they focus keeps
+      // it, and a dialog they open gives focus back to the button. On window, since Bootstrap opens a
+      // data-bs-toggle="dialog" item's dialog in document's capture phase.
+      doc.defaultView.addEventListener("click", (event) => {
+        // No detail: Enter, Space or a screen reader, not the pointer.
+        const item = event.detail === 0 && event.target.closest(".menu-item:not([role=option])");
+        if (!item || item.matches(".submenu > *") || !item.contains(doc.activeElement))
+          return;
+        const open = [...doc.querySelectorAll('[data-bs-toggle="menu"][aria-expanded="true"]')];
+        const button = open.find((el) => el.parentElement?.contains(item)) ?? open[0];
+        if (!button || button.tabIndex < 0)
+          return;
+        button.focus();
+        // Still open (data-bs-auto-close="outside"): back to the item.
+        setTimeout(() => {
+          if (doc.activeElement === button && item.checkVisibility())
+            item.focus();
+        });
+      }, true);
+    })(document);
+  </script>
 </body>
 </html>

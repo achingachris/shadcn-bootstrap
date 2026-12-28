@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Col, Row } from "@/components/ui/grid";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 
 interface Update {
@@ -66,17 +67,16 @@ export default function Page() {
             <Badge variant="outline">Started 14:38</Badge>
           </div>
         </div>
-        <select
-          className="form-control"
+        <NativeSelect
           value={severity}
           onChange={(e) => setSeverity(e.target.value)}
           aria-label="Severity"
           style={{ width: "8rem" }}
         >
-          <option>SEV-1</option>
-          <option>SEV-2</option>
-          <option>SEV-3</option>
-        </select>
+          <NativeSelectOption>SEV-1</NativeSelectOption>
+          <NativeSelectOption>SEV-2</NativeSelectOption>
+          <NativeSelectOption>SEV-3</NativeSelectOption>
+        </NativeSelect>
       </header>
 
       <Row className="g-4">
@@ -143,7 +143,7 @@ export default function Page() {
                     <span className="border rounded-circle bg-body" style={{ width: "0.65rem", height: "0.65rem", marginTop: "0.35rem" }} />
                     {idx < updates.length - 1 && <span className="flex-grow-1 border-start" style={{ width: 1 }} />}
                   </div>
-                  <div className={`pb-4 ${idx === updates.length - 1 ? "pb-0" : ""}`}>
+                  <div className={idx === updates.length - 1 ? "pb-0" : "pb-4"}>
                     <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
                       <span className="font-monospace small">{item.time}</span>
                       <Badge variant="outline">{item.status}</Badge>

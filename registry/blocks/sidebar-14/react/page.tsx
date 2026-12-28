@@ -14,6 +14,7 @@ export default function Page() {
   return (
     <SidebarProvider>
       <SidebarInset>
+        <h1 className="visually-hidden">Data Fetching</h1>
         <header className="d-flex flex-shrink-0 align-items-center gap-3 border-bottom px-5" style={{ height: "4rem" }}>
           <Breadcrumb>
             <BreadcrumbList>

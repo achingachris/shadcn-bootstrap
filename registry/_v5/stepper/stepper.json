@@ -30,46 +30,6 @@
       "path": "react/stepper.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Stepper.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/StepperItem.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/StepperIndicator.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/StepperTitle.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/StepperDescription.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/stepper.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],

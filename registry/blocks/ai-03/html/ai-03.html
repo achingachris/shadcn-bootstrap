@@ -10,31 +10,32 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .shell { min-height: 100vh; display: grid; grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr); }
-    .sidebar { border-inline-end: 1px solid var(--border); min-height: 0; }
-    .active-item { background: var(--accent); color: var(--accent-foreground); }
-    .active-item .fg-3 { color: inherit; opacity: 0.75; }
-    @media (max-width: 767.98px) {
-      .shell { grid-template-columns: 1fr; }
-      .sidebar { border-inline-end: 0; border-bottom: 1px solid var(--border); max-height: 14rem; }
+    @layer custom {
+      .shell { min-height: 100vh; display: grid; grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr); }
+      .shell-sidebar { border-inline-end: 1px solid var(--border); min-height: 0; }
+      .active-item { background: var(--accent); color: var(--accent-foreground); }
+      @media (max-width: 767.98px) {
+        .shell { grid-template-columns: 1fr; }
+        .shell-sidebar { border-inline-end: 0; border-bottom: 1px solid var(--border); max-height: 14rem; }
+      }
     }
   </style>
 </head>
 <body>
   <div class="shell">
-    <aside class="sidebar d-flex flex-column bg-1">
+    <aside class="shell-sidebar d-flex flex-column bg-1">
       <div class="p-3 d-flex flex-column gap-3">
         <div class="d-flex align-items-center justify-content-between gap-2">
           <h1 class="h6 mb-0" style="letter-spacing: -0.03em">History</h1>
           <button type="button" class="btn btn-outline btn-sm" aria-label="New chat"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New</button>
         </div>
         <div class="position-relative">
-          <span class="fg-3 position-absolute" style="inset-inline-start: 0.75rem; top: 50%; transform: translateY(-50%)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <svg class="fg-3 position-absolute" style="inset-inline-start: 0.75rem; top: 50%; transform: translateY(-50%)" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input class="form-control ps-7" type="search" placeholder="Search conversations" aria-label="Search conversations">
         </div>
       </div>
-      <hr>
-      <div class="scroll-area flex-grow-1" role="region" aria-label="Conversation list" style="min-height: 0">
+      <div class="separator" role="none"></div>
+      <div class="scroll-area flex-grow-1" role="region" tabindex="0" aria-label="Conversation list" style="min-height: 0">
         <div class="p-2 d-flex flex-column gap-3">
           <div class="d-flex flex-column gap-1">
             <p class="small fg-3 px-2 mb-1 text-uppercase" style="letter-spacing: 0.06em">Today</p>
@@ -65,7 +66,7 @@
       </div>
     </aside>
 
-    <section class="d-flex flex-column min-vh-100" style="min-height: 0">
+    <main class="d-flex flex-column min-vh-100" style="min-height: 0">
       <header class="px-4 py-3 border-bottom d-flex align-items-center justify-content-between gap-3">
         <div>
           <h2 class="h5 mb-0" style="letter-spacing: -0.03em">Release notes draft</h2>
@@ -107,7 +108,7 @@
         <label for="ai-03-prompt" class="visually-hidden">Continue conversation</label>
         <textarea class="form-control" id="ai-03-prompt" rows="2" placeholder="Continue this thread..."></textarea>
       </div>
-    </section>
+    </main>
   </div>
 </body>
 </html>

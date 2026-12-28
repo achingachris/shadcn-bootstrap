@@ -1,5 +1,3 @@
-"use client";
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Col, Row } from "@/components/ui/grid";
 
@@ -27,14 +25,14 @@ export default function Page() {
               <CardDescription>Growth (x) · margin (y) · bubble size is revenue</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className={styles.plot} role="img" aria-label="Bubble chart of markets by growth, margin, and revenue">
+              <div className={styles.plot} role="group" aria-label="Bubble chart of markets by growth, margin, and revenue">
                 {bubbles.map((b) => {
                   const d = diameter(b.size);
                   return (
                     <button
                       key={b.name}
                       type="button"
-                      className={`${styles.bubble} border-0 p-0`}
+                      className={`${styles.bubble} p-0`}
                       style={{
                         insetInlineStart: `${b.x}%`,
                         insetBlockEnd: `${b.y}%`,

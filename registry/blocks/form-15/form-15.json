@@ -17,14 +17,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "720px"
   },
@@ -40,18 +32,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/settings/avatar/page.module.css"
-    },
-    {
-      "path": "vue/pages/settings/avatar/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/settings/avatar/index.vue"
-    },
-    {
-      "path": "angular/app/settings/avatar/avatar-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/settings/avatar/avatar-page.ts"
     },
     {
       "path": "html/form-15.html",

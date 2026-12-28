@@ -7,7 +7,6 @@
   "categories": ["utility"],
   "registryDependencies": ["alert", "button"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "520px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/utility/offline-banner/page.tsx"
-    },
-    {
-      "path": "vue/pages/utility/offline-banner/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/utility/offline-banner/index.vue"
-    },
-    {
-      "path": "angular/app/utility/offline-banner/offline-banner-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/utility/offline-banner/offline-banner-page.ts"
     },
     {
       "path": "html/utility-01.html",

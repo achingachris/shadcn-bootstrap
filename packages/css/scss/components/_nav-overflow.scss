@@ -17,9 +17,6 @@
 
 @layer custom {
   .nav-overflow {
-    // Angular renders this as a custom element (inline by default), and an inline box can't be
-    // the size container Bootstrap measures.
-    display: block;
     // Inline-size containment leaves it no content width, so outside a flex row (where
     // Bootstrap's flex: 1 1 0 sizes it) it fills its container instead of collapsing to 0.
     width: 100%;
@@ -51,6 +48,11 @@
 
       &.active:hover {
         background-color: var(--bs-nav-link-hover-bg);
+      }
+
+      &.active,
+      &.active:hover {
+        @include forced-selected;
       }
 
       &:focus:not(:hover, :focus-visible, [aria-expanded="true"]) {

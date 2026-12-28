@@ -13,15 +13,15 @@ export function ChartBarMixed() {
       <CardContent>
         <ChartContainer>
           <div className="chart-plot" role="group" aria-label="Visitors by browser, January to June 2024">
-            <div className="chart-bars chart-bars-horizontal" style={{ "--chart-max": "300", "--sb-chart-bar-radius": "5px", "--sb-chart-axis-width": "3.75rem" } as React.CSSProperties}>
+            <div className="chart-bars chart-bars-horizontal" style={{ "--sb-chart-max": "300", "--sb-chart-bar-radius": "5px", "--sb-chart-axis-width": "3.75rem" } as React.CSSProperties}>
               <div className="chart-points" role="list">
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "275" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "275" } as React.CSSProperties}></span>
                   <span className="chart-tick">Chrome</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Visitors</span>
                         <span className="chart-tooltip-value">275</span>
                       </div>
@@ -29,12 +29,12 @@ export function ChartBarMixed() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "200", "--chart-color": "var(--chart-2)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "200", "--sb-chart-series-color": "var(--chart-2)" } as React.CSSProperties}></span>
                   <span className="chart-tick">Safari</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-2)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Visitors</span>
                         <span className="chart-tooltip-value">200</span>
                       </div>
@@ -42,12 +42,12 @@ export function ChartBarMixed() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "187", "--chart-color": "var(--chart-3)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "187", "--sb-chart-series-color": "var(--chart-3)" } as React.CSSProperties}></span>
                   <span className="chart-tick">Firefox</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-3)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-3)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Visitors</span>
                         <span className="chart-tooltip-value">187</span>
                       </div>
@@ -55,12 +55,12 @@ export function ChartBarMixed() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "173", "--chart-color": "var(--chart-4)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "173", "--sb-chart-series-color": "var(--chart-4)" } as React.CSSProperties}></span>
                   <span className="chart-tick">Edge</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-4)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-4)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Visitors</span>
                         <span className="chart-tooltip-value">173</span>
                       </div>
@@ -68,12 +68,12 @@ export function ChartBarMixed() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "90", "--chart-color": "var(--chart-5)" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "90", "--sb-chart-series-color": "var(--chart-5)" } as React.CSSProperties}></span>
                   <span className="chart-tick">Other</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-5)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-5)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Visitors</span>
                         <span className="chart-tooltip-value">90</span>
                       </div>

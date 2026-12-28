@@ -10,8 +10,7 @@
 //
 // DialogContent adds .modal-dialog-auto, so a width or a size class (.modal-lg) works on the content.
 
-// Bootstrap's breakpoints, for .modal-fullscreen-md-down and the like
-$breakpoints: ("sm": 576px, "md": 768px, "lg": 992px, "xl": 1200px, "xxl": 1400px);
+@use "../mixins" as *;
 
 .modal {
   --bs-modal-width: 32rem;

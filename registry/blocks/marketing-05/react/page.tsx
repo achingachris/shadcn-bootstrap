@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { Button } from "@/components/ui/button";
+
 const quotes = [
   ["We stopped keeping the plan in three tools. The review happens where the work is.", "Amina Okonkwo", "Northwind"],
   ["The weekly note replaced a meeting. My team got the hour back.", "Jordan Kim", "Lumen"],
@@ -22,12 +24,13 @@ export default function Page() {
         {quotes.map((quote, quoteIndex) => {
           const selected = quoteIndex === index;
           return (
-            <button
+            <Button
               key={quote[1]}
               type="button"
               role="tab"
               aria-selected={selected}
-              className="btn btn-sm"
+              variant="ghost"
+              size="sm"
               style={{
                 cursor: "pointer",
                 background: selected ? "var(--foreground)" : "transparent",
@@ -37,7 +40,7 @@ export default function Page() {
               onClick={() => setIndex(quoteIndex)}
             >
               {quote[1]}
-            </button>
+            </Button>
           );
         })}
       </div>

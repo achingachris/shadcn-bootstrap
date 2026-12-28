@@ -114,7 +114,7 @@ shadcn-bootstrap keeps shadcn/ui's component names, parts and most props, so mos
 | Behavior | Radix UI (React state: `open`, `onOpenChange`) | Bootstrap 5.3 JavaScript (`data-bs-toggle`, `data-bs-dismiss`) |
 | Styling | Tailwind CSS classes | Bootstrap 5.3 classes plus shadcn-bootstrap's CSS |
 | `cn()` | `clsx` + `tailwind-merge` | Joins classes only; nothing to merge |
-| Frameworks | React (shadcn-vue for Vue, spartan for Angular) | React, Next.js, Vue and Angular from one registry |
+| Frameworks | React and Next.js | React, Next.js, plain HTML and Django, on Bootstrap 6 or 5.3 |
 
 Of the {shadcnComponents.length} shadcn/ui components, {shadcnComponents.length - missing.length} have a Bootstrap 5.3 version. For the others, use this instead:
 
@@ -135,7 +135,7 @@ Install both side by side with Tailwind for now. You remove Tailwind at the end,
 
 <Terminal command={installCommand} output={installOutput} />
 
-Then follow your framework's guide for where the CSS and JavaScript load: [React](/docs/v5/frameworks/react/), [Next.js](/docs/v5/frameworks/next/), [Vue](/docs/v5/frameworks/vue/) or [Angular](/docs/v5/frameworks/angular/). The parts that matter for a migration:
+Then follow your framework's guide for where the CSS and JavaScript load: [React](/docs/v5/frameworks/react/) or [Next.js](/docs/v5/frameworks/next/). The parts that matter for a migration:
 
 - **CSS**: Bootstrap first, then shadcn-bootstrap, then your own. `npx shadcn-bootstrap init --bootstrap 5` adds the imports to your entry file, or import the bundle yourself.
 - **JavaScript**: import `bootstrap` on the client only (its JavaScript reads `document`). In Next.js that's a client component in the root layout. Without it, triggers render but nothing opens.
@@ -148,7 +148,7 @@ While Tailwind is still installed, expect differences until it's gone. Its prefl
 
 shadcn-bootstrap reads the same token names as shadcn/ui, so a theme carries over almost as is. The difference is dark mode: shadcn/ui defines tokens twice, in `:root` and `.dark`. shadcn-bootstrap defines each color once with `light-dark(light, dark)`, and Bootstrap's `data-bs-theme` attribute picks the side.
 
-For each token you changed from shadcn/ui's defaults, merge its `:root` and `.dark` values into one `light-dark()`, and load the block after shadcn-bootstrap. Leave out the tokens you never changed: the defaults already match shadcn/ui's.
+For each token you changed from shadcn/ui's defaults, merge its `:root` and `.dark` values into one `light-dark()`, and load the block after shadcn-bootstrap. Leave out the tokens you never changed: the defaults already match shadcn/ui's. The CLI does the merge for you: [`npx shadcn-bootstrap theme globals.css`](/docs/v5/cli/#theme) converts the whole file.
 
 <V5Example title="Your colors and radius, carried over" css={customTokens} code={tokenDemo} v6={tokenDemoV6} minHeight="10rem" />
 
@@ -180,7 +180,7 @@ The exceptions come from Bootstrap's JavaScript owning the behavior instead of R
 | Resizable | `orientation`, draggable handles | `direction`, sizes from `--sb-resizable-panel-size`; handles don't drag yet |
 | Chart | `ChartContainer config={…}` around Recharts | No `config`; container, tooltip and legend are styling. Point series at `var(--chart-1)` to `var(--chart-5)`. Area, bar, line, pie, radar and radial charts can be [drawn in CSS](/docs/v5/charts/area/) with no library |
 
-Here is a Dialog after the swap. Run it: the trigger and the close buttons work through `data-bs-*` with no state in your component. The tabs show the same thing for each framework.
+Here is a Dialog after the swap. Run it: the trigger and the close buttons work through `data-bs-*` with no state in your component. The tabs show it in React and in HTML.
 
 <V5Example title="Output: Bootstrap's JavaScript opens it" code={dialog} v6={dialogV6} />
 
@@ -199,11 +199,6 @@ Here is a Dialog after the swap. Run it: the trigger and the close buttons work 
 | `react-resizable-panels` | Keep it if panels must drag |
 | `@tanstack/react-table` | Keep it; Data Table is the chrome around Table |
 | `lucide-react` | Keep it; components don't depend on an icon library |
-
-### Vue and Angular
-
-- **From shadcn-vue**: `as` instead of `as-child`, and `v-model` on form controls, with `default-checked` (Checkbox, Switch) and `default-value` (Input, Textarea) for uncontrolled ones.
-- **From spartan/ui or similar**: standalone components with an `sb` prefix. Directives go on native elements (`<button sbButton>`, `<input sbInput>`) and composites are elements (`<sb-card>`, `<sb-switch>`).
 
 ## 4. Translate Tailwind classes
 

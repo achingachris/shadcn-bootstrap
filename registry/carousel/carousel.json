@@ -36,46 +36,13 @@
     {
       "path": "react/carousel.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Carousel.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CarouselContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CarouselItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CarouselNext.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CarouselPrevious.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/CarouselPlayPause.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/carousel.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [
     "button"
   ],
-  "cssVars": []
+  "cssVars": [],
+  "notes": [
+    "The row of slides takes focus, so the arrow keys and screen readers reach slides that hold no link or button. Give the carousel an <code>aria-label</code> that says what it shows, and each slide one with its position (\"1 of 5\")."
+  ]
 }

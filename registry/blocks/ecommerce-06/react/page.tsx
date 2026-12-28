@@ -42,12 +42,11 @@ export default function Page() {
             <div className="ratio-1x1 position-relative overflow-hidden d-block border bg-2">
               <Image src={images[activeImage]} alt="" className="object-fit-cover position-absolute top-0 start-0 w-100 h-100" />
             </div>
-            <div className="d-flex gap-2" role="list">
+            <div className="d-flex gap-2" role="group" aria-label="Product images">
               {images.map((src, index) => (
                 <button
                   key={src + index}
                   type="button"
-                  role="listitem"
                   className="border p-0 overflow-hidden"
                   style={{
                     inlineSize: "4.5rem",
@@ -83,16 +82,16 @@ export default function Page() {
               <Label className="mb-2 d-block">Color: {colors.find((item) => item.id === color)?.label}</Label>
               <div className="d-flex flex-wrap gap-2" role="radiogroup" aria-label="Color">
                 {colors.map((item) => (
-                  <button
+                  <Button
                     key={item.id}
                     type="button"
                     role="radio"
                     aria-checked={color === item.id}
-                    className="btn btn-outline"
+                    variant="outline"
                     onClick={() => setColor(item.id)}
                   >
                     {item.label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
@@ -147,16 +146,16 @@ export default function Page() {
               </div>
               <div className="d-flex flex-wrap gap-2" role="radiogroup" aria-label="Size">
                 {sizes.map((item) => (
-                  <button
+                  <Button
                     key={item}
                     type="button"
                     role="radio"
                     aria-checked={size === item}
-                    className={`btn ${size === item ? "btn-solid" : "btn-outline"}`}
+                    variant={size === item ? "default" : "outline"}
                     onClick={() => setSize(item)}
                   >
                     {item}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>

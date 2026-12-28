@@ -14,14 +14,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "640px"
   },
@@ -37,18 +29,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/editor/rich/page.module.css"
-    },
-    {
-      "path": "vue/pages/editor/rich/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/editor/rich/index.vue"
-    },
-    {
-      "path": "angular/app/editor/rich/rich-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/editor/rich/rich-page.ts"
     },
     {
       "path": "html/form-16.html",

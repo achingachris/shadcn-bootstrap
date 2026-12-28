@@ -53,6 +53,10 @@
     outline: 0;
     transition: color 0.15s, background-color 0.15s, box-shadow 0.15s;
 
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
     &:hover,
     &:focus {
       color: var(--accent-foreground);
@@ -69,6 +73,11 @@
       &:focus {
         background-color: var(--accent);
       }
+    }
+
+    &.active,
+    &.active:is(:hover, :focus) {
+      @include forced-selected;
     }
 
     &:focus-visible {
@@ -123,6 +132,10 @@
     outline: 0;
     transition: color 0.15s, background-color 0.15s, box-shadow 0.15s;
 
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
     &:hover,
     &:focus {
       color: var(--accent-foreground);
@@ -138,6 +151,11 @@
       &:focus {
         background-color: var(--accent);
       }
+    }
+
+    &:is(.active, [aria-current="page"]),
+    &:is(.active, [aria-current="page"]):is(:hover, :focus) {
+      @include forced-selected;
     }
 
     &:focus-visible {

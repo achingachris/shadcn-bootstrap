@@ -76,6 +76,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    // stylelint-disable-next-line property-disallowed-list -- undoes Bootstrap's right
     right: auto;
     bottom: 0;
     inset-inline-end: 0;

@@ -12,7 +12,7 @@ const threads = [
   { id: "1", title: "Alpha.2 class rename checklist", tags: ["Bootstrap", "Docs"], replies: 18, activity: "12m", pinned: true, author: "Jon" },
   { id: "2", title: "Should charts keep Recharts out forever?", tags: ["Charts", "RFC"], replies: 42, activity: "1h", pinned: false, author: "Mei" },
   { id: "3", title: "RTL audit for sidebar menus", tags: ["A11y", "CSS"], replies: 9, activity: "3h", pinned: false, author: "Elena" },
-  { id: "4", title: "CLI install targets for Vue SFCs", tags: ["CLI", "Vue"], replies: 6, activity: "Yesterday", pinned: false, author: "Samir" },
+  { id: "4", title: "CLI install targets in a monorepo", tags: ["CLI", "React"], replies: 6, activity: "Yesterday", pinned: false, author: "Samir" },
   { id: "5", title: "Empty state copy for notification center", tags: ["UX", "Copy"], replies: 3, activity: "2d", pinned: false, author: "Amina" },
 ];
 

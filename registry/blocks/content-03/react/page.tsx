@@ -36,7 +36,7 @@ const callouts = [
 
 export default function Page() {
   return (
-    <section className="px-7 py-11">
+    <main className="px-7 py-11">
       <div className="mx-auto d-flex flex-column gap-5" style={{ maxWidth: "40rem" }}>
         <header>
           <h1 className="h2 mb-2" style={{ letterSpacing: "-0.03em" }}>
@@ -62,15 +62,15 @@ export default function Page() {
             return (
               <Alert key={callout.key} className={`d-flex gap-3 ${callout.theme}`}>
                 <Icon size={18} className="flex-shrink-0 mt-1" aria-hidden="true" />
-                <div className="min-w-0">
+                <div className="min-w-0 fg-body">
                   <AlertTitle>{callout.title}</AlertTitle>
-                  <AlertDescription>{callout.body}</AlertDescription>
+                  <AlertDescription className="fg-body">{callout.body}</AlertDescription>
                 </div>
               </Alert>
             );
           })}
         </div>
       </div>
-    </section>
+    </main>
   );
 }

@@ -55,6 +55,7 @@ function ResizableHandle({
       data-slot="resizable-handle"
       role="separator"
       aria-orientation={orientation ?? (direction === "vertical" ? "horizontal" : "vertical")}
+      aria-label="Resize"
       className={cn("resizable-handle", className)}
       {...props}
     >

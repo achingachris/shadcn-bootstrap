@@ -1,0 +1,11 @@
+/*! shadcn-bootstrap v0.0.9 | MIT | shadcn/ui-style CSS for Bootstrap 6 */
+@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;
+@layer custom {
+  textarea.form-control {
+    --bs-control-padding-y: 0.5rem;
+    --bs-control-min-height: 4rem;
+    display: block;
+    field-sizing: content;
+    resize: vertical;
+  }
+}

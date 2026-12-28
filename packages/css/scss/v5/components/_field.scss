@@ -1,6 +1,7 @@
 // Field: shadcn's field layout. Same markup as with Bootstrap 6; Bootstrap 5 has no .form-field, so
 // its base is here, along with the spacing around Bootstrap 5's checks, radios and switches.
 @use "../../components/field";
+@use "../mixins" as *;
 
 .form-field:not(.form-field-horizontal) {
   display: grid;
@@ -19,13 +20,4 @@
   }
 }
 
-.form-field-content > .form-label {
-  margin-bottom: 0;
-  line-height: 1.375;
-}
-
-// Lists of checks, radios and switches sit closer together.
-.field-set:has(> .field-group > .form-field > :is(.form-check-input, .form-switch)),
-.field-group:has(> .form-field > :is(.form-check-input, .form-switch)) {
-  gap: 0.75rem;
-}
+@include field-check-list(".form-check-input, .form-switch");

@@ -91,6 +91,7 @@ export default function Page() {
               type="button"
               size="sm"
               variant={filter === item ? "secondary" : "outline"}
+              aria-pressed={filter === item}
               onClick={() => setFilter(item)}
             >
               {item}

@@ -26,26 +26,6 @@
     {
       "path": "react/context-menu.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/ContextMenu.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ContextMenuTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/context-menu.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [
@@ -54,6 +34,8 @@
   "cssVars": [],
   "notes": [
     "It opens on the browser's <code>contextmenu</code> event: a right click on desktop, a long press on Android. Safari on iPhone and iPad fires no <code>contextmenu</code> event for a long press, so there it doesn't open. Give touch users another way to the same actions, such as a <a href=\"/docs/components/dropdown-menu/\">Dropdown Menu</a> button.",
-    "Bootstrap's menu can't open at the pointer from markup alone. The React, Vue and Angular components move a hidden toggle to the pointer and click it; in plain HTML add the script below, which does the same."
+    "With the keyboard, focus the trigger and press Shift+F10 or the Menu key. The menu opens on its first item, and focus goes back to the trigger when it closes. Mac keyboards have no Menu key and people may not know the shortcut, so offer the same actions elsewhere too, such as in a <a href=\"/docs/components/dropdown-menu/\">Dropdown Menu</a>.",
+    "The trigger takes focus, so give it an <code>aria-label</code> that says what the menu acts on (\"Photo\"). It has <code>role=\"group\"</code>; with <code>asChild</code> the child keeps its own role. In plain HTML write <code>tabindex=\"0\"</code>, <code>role=\"group\"</code> and <code>aria-keyshortcuts=\"Shift+F10\"</code> on it.",
+    "Bootstrap's menu can't open at the pointer from markup alone. The React component moves a hidden toggle to the pointer and clicks it; in plain HTML add the script below, which does the same and handles the keyboard."
   ]
 }

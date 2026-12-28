@@ -34,7 +34,6 @@
   }
 
   .resizable-panel {
-    display: block; // Angular's <sb-resizable-panel> host is a custom element, inline by default
     flex: 1 1 var(--sb-resizable-panel-size, 0%);
     min-inline-size: 0;
     min-block-size: 0;

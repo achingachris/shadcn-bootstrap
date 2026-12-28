@@ -58,6 +58,7 @@ export default function Page() {
                 <li key={t.id}>
                   <button
                     type="button"
+                    aria-current={t.id === activeId ? "true" : undefined}
                     data-active={t.id === activeId}
                     className={`w-100 text-start border-0 p-3 d-flex gap-3 ${styles.threadBtn}`}
                     style={{ background: "transparent", color: "var(--foreground)", cursor: "pointer" }}

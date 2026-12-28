@@ -5,7 +5,7 @@ import { Image, Figure, FigureCaption } from "@/components/ui/image";
 
 export default function Page() {
   return (
-    <section className="px-7 py-11">
+    <main className="px-7 py-11">
       <article className="mx-auto d-flex flex-column gap-5" style={{ maxWidth: "42rem" }}>
         <header className="d-flex flex-column gap-3">
           <div className="d-flex flex-wrap align-items-center gap-2">
@@ -95,6 +95,6 @@ export default function Page() {
           </ol>
         </footer>
       </article>
-    </section>
+    </main>
   );
 }

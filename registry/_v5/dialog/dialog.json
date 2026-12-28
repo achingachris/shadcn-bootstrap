@@ -38,63 +38,8 @@
       "type": "react"
     },
     {
-      "path": "dialog-behavior.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/Dialog.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/DialogClose.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DialogContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DialogDescription.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/DialogFooter.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DialogHeader.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DialogPortal.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DialogTitle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/DialogTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "dialog-behavior.ts",
-      "type": "angular"
-    },
-    {
-      "path": "angular/dialog.ts",
-      "type": "angular"
+      "path": "django/dialog.html",
+      "type": "django"
     }
   ],
   "registryDependencies": [

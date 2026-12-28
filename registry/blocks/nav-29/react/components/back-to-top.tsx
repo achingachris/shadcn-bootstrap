@@ -18,10 +18,10 @@ export function BackToTop() {
   }, []);
 
   return (
-    <div>
-      {sections.map((title) => (
+    <main>
+      {sections.map((title, index) => (
         <section key={title} className="d-flex flex-column gap-3 p-7" style={{ minHeight: "70vh" }}>
-          <h1 className="h3 mb-0">{title}</h1>
+          {index === 0 ? <h1 className="h3 mb-0">{title}</h1> : <h2 className="h3 mb-0">{title}</h2>}
           <p className="fg-3 mb-0" style={{ maxWidth: "36rem" }}>
             Scroll down. A button appears at the end of the screen and returns you to the top.
           </p>
@@ -41,6 +41,6 @@ export function BackToTop() {
           <ArrowUp />
         </Button>
       )}
-    </div>
+    </main>
   );
 }

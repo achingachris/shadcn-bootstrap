@@ -224,6 +224,8 @@ export function ModeToggle() {
 
 The head script from Step 2 restores the choice on the next visit. With no saved choice the page follows the OS.
 
+To set a mode on part of a page (`<section data-bs-theme="dark">`), add `"browserslist": ["chrome 123", "firefox 120", "safari 17.5"]` to `package.json`. Without it Next.js 16's build rewrites `light-dark()` and the section keeps the page's colors. A mode on `<html>` needs nothing.
+
 ---
 
 ## Step 7: Verify

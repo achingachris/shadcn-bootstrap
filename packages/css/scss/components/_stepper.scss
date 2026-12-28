@@ -89,6 +89,8 @@
     color: var(--bs-theme-bg, var(--bs-stepper-active-bg));
     background-color: var(--sb-stepper-indicator-bg);
     border-color: var(--bs-theme-bg, var(--bs-stepper-active-bg));
+
+    @include forced-selected;
   }
 
   .stepper-title {
@@ -104,7 +106,6 @@
   }
 
   // Steps that link to their page (Bootstrap's "with anchors").
-  // stylelint-disable-next-line selector-no-qualifying-type
   a.stepper-item {
     text-decoration: none;
     border-radius: var(--bs-radius-5);

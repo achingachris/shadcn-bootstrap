@@ -22,14 +22,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "760px"
   },
@@ -45,18 +37,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/ai/copilot/page.module.css"
-    },
-    {
-      "path": "vue/pages/ai/copilot/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/ai/copilot/index.vue"
-    },
-    {
-      "path": "angular/app/ai/copilot/copilot-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/ai/copilot/copilot-page.ts"
     },
     {
       "path": "html/ai-04.html",

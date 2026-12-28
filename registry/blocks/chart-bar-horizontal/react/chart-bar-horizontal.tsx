@@ -13,15 +13,15 @@ export function ChartBarHorizontal() {
       <CardContent>
         <ChartContainer>
           <div className="chart-plot" role="group" aria-label="Desktop visitors, January to June 2024">
-            <div className="chart-bars chart-bars-horizontal" style={{ "--chart-max": "320", "--sb-chart-bar-radius": "5px" } as React.CSSProperties}>
+            <div className="chart-bars chart-bars-horizontal" style={{ "--sb-chart-max": "320", "--sb-chart-bar-radius": "5px" } as React.CSSProperties}>
               <div className="chart-points" role="list">
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "186" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "186" } as React.CSSProperties}></span>
                   <span className="chart-tick">Jan</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">186</span>
                       </div>
@@ -29,12 +29,12 @@ export function ChartBarHorizontal() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "305" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "305" } as React.CSSProperties}></span>
                   <span className="chart-tick">Feb</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">305</span>
                       </div>
@@ -42,12 +42,12 @@ export function ChartBarHorizontal() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "237" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "237" } as React.CSSProperties}></span>
                   <span className="chart-tick">Mar</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">237</span>
                       </div>
@@ -55,12 +55,12 @@ export function ChartBarHorizontal() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "73" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "73" } as React.CSSProperties}></span>
                   <span className="chart-tick">Apr</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">73</span>
                       </div>
@@ -68,12 +68,12 @@ export function ChartBarHorizontal() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "209" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "209" } as React.CSSProperties}></span>
                   <span className="chart-tick">May</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">209</span>
                       </div>
@@ -81,12 +81,12 @@ export function ChartBarHorizontal() {
                   </ChartTooltip>
                 </div>
                 <div className="chart-point" role="listitem" tabIndex={0}>
-                  <span className="chart-bar" style={{ "--chart-value": "214" } as React.CSSProperties}></span>
+                  <span className="chart-bar" style={{ "--sb-chart-value": "214" } as React.CSSProperties}></span>
                   <span className="chart-tick">Jun</span>
                   <ChartTooltip>
                     <ChartTooltipContent>
                       <div className="chart-tooltip-item">
-                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
+                        <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={{ "--sb-chart-indicator": "var(--chart-1)" } as React.CSSProperties}></span>
                         <span className="chart-tooltip-name">Desktop</span>
                         <span className="chart-tooltip-value">214</span>
                       </div>

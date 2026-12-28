@@ -31,18 +31,6 @@
       "framework": "react"
     },
     {
-      "path": "vue/pages/utility/a11y-settings/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/utility/a11y-settings/index.vue"
-    },
-    {
-      "path": "angular/app/utility/a11y-settings/a11y-settings-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/utility/a11y-settings/a11y-settings-page.ts"
-    },
-    {
       "path": "html/utility-05.html",
       "type": "page",
       "framework": "html",

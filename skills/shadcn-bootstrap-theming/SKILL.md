@@ -19,7 +19,7 @@ So you change tokens, never `--bs-*` values one by one. All three are in the bun
 - [ ] Step 1: Pick the approach
 - [ ] Step 2: Override tokens
 - [ ] Step 3: Switch the base color
-- [ ] Step 4: Use the theme generator for accent, radius and font
+- [ ] Step 4: Use the theme generator for accent, radius, contrast and font
 - [ ] Step 5: Add a theme color
 - [ ] Step 6: Scope a theme to part of a page
 - [ ] Step 7: Set up dark mode
@@ -33,6 +33,7 @@ So you change tokens, never `--bs-*` values one by one. All three are in the bun
 | --- | --- |
 | Tweak one or two tokens | Override them after shadcn-bootstrap loads (Step 2) |
 | Another neutral palette | Load a base color theme file (Step 3) |
+| A theme made for shadcn/ui (`:root` and `.dark`) | `npx shadcn-bootstrap theme theme.css` (from 0.2.0): converts it and writes `tokens.css`; `--stdout` prints it |
 | Brand accent, radius and font | Generate a block at `/themes/` (Step 4) |
 | A color Bootstrap uses but shadcn lacks | Map new tokens onto `--bs-<color>-*` (Step 5) |
 | Different theme in one region | `[data-sb-theme]` (Step 6) |
@@ -78,13 +79,15 @@ Use the version you installed (`npm view shadcn-bootstrap version`) in CDN URLs.
 
 ---
 
-## Step 4: Use the theme generator for accent, radius and font
+## Step 4: Use the theme generator for accent, radius, contrast and font
 
 The docs' theme generator at `/themes/` combines a base color, an accent (`default`, `blue`, `green`, `orange`, `red`, `rose`, `violet`, `yellow`), a radius (presets from `0` to `1` rem, or any value up to `1.5` rem on the slider) and a font from Google Fonts, and previews the result live. An accent replaces `--primary`, `--primary-foreground`, `--ring` and the matching `--sidebar-*` tokens.
 
 Base color and accent also take a custom color (a color picker or a hex value). A custom base tints the neutrals with that color's hue; a custom accent becomes `--primary`, with a lighter step for dark mode and a foreground picked for contrast.
 
 A font sets `--font-sans` to that family followed by a system fallback stack. The token only names the font: the generator prints the `<link>` tags that load it from Google Fonts next to the CSS, and those go in the page's `<head>` (or load the same family another way, such as self-hosted files or `next/font`).
+
+Contrast is "WCAG AA" by default: `--input` (control borders) and `--ring` reach 3:1 against the page and cards, and `--muted-foreground` reaches 4.5:1. "shadcn/ui" brings back shadcn/ui's lighter values for those tokens and sets `--sb-ring-opacity` to 50% and `--sb-menu-ring-opacity` to 0% (no ring on the focused menu item), which is below AA. When you set `--ring`, `--input` or a `--bs-theme-focus-ring` by hand, keep it at 3:1 or more against `--background` and `--card`.
 
 Copy its output and either save it as your `tokens.css` or paste it after the shadcn-bootstrap bundle. The output starts with Bootstrap's layer-order statement and wraps `:root` in `@layer custom`, exactly like the shipped files; the generator and the build share one source, so it matches byte for byte.
 
@@ -108,7 +111,7 @@ Bootstrap 6 components accept `.theme-*` classes. The bridge already maps `prima
   --bs-theme-bg-subtle: color-mix(in oklab, var(--brand) 10%, var(--background));
   --bs-theme-bg-muted: color-mix(in oklab, var(--brand) 20%, var(--background));
   --bs-theme-border: color-mix(in oklab, var(--brand) 40%, var(--background));
-  --bs-theme-focus-ring: color-mix(in oklch, var(--brand) 30%, transparent);
+  --bs-theme-focus-ring: var(--brand);
   --bs-theme-contrast: var(--brand-foreground);
 }
 ```
@@ -150,6 +153,8 @@ Every color token has a light and a dark value. Bootstrap 6 sets `color-scheme: 
 
 Force a mode with Bootstrap's `data-bs-theme` attribute: on `<html>` for the page, or on any element for its subtree (`<div data-bs-theme="dark">`).
 
+On a subtree, Vite 8 and Next.js 16 need one setting, or their production build rewrites `light-dark()` and the subtree keeps the page's colors: `build: { cssTarget: ["chrome123", "firefox120", "safari17.5"] }` in `vite.config.ts`, or `"browserslist": ["chrome 123", "firefox 120", "safari 17.5"]` in a Next.js project's `package.json`. A mode on `<html>` needs nothing.
+
 A toggle only sets `data-bs-theme` on `<html>` and remembers the choice. Start from the OS preference so the first click always flips what the user sees:
 
 ```js
@@ -167,7 +172,7 @@ To avoid a flash of the wrong mode, apply the saved value in an inline script in
 <script>try{const m=localStorage.getItem("color-mode");if(m)document.documentElement.setAttribute("data-bs-theme",m)}catch(e){}</script>
 ```
 
-With no saved value the attribute stays unset and the OS decides. The framework skills show the toggle as a React, Vue and Angular component; in Next.js add `suppressHydrationWarning` to `<html>`.
+With no saved value the attribute stays unset and the OS decides. The framework skills show the toggle as a React component; in Next.js add `suppressHydrationWarning` to `<html>`.
 
 ---
 

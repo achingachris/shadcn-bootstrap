@@ -22,18 +22,6 @@
       "target": "app/overlays/nps/page.module.css"
     },
     {
-      "path": "vue/pages/overlays/nps/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/overlays/nps/index.vue"
-    },
-    {
-      "path": "angular/app/overlays/nps/nps-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/overlays/nps/nps-page.ts"
-    },
-    {
       "path": "html/overlay-20.html",
       "type": "page",
       "framework": "html",

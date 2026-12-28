@@ -38,6 +38,7 @@ export default function Page() {
             <li key={file.name}>
               <ContextMenu>
                 <ContextMenuTrigger
+                  aria-label={file.name}
                   className="d-flex align-items-center gap-3 border-bottom py-3 px-2"
                   style={{ cursor: "context-menu" }}
                 >

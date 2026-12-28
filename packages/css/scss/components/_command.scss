@@ -15,8 +15,6 @@
 //   dialog.dialog.command-dialog > .command               (CommandDialog)
 @use "../mixins" as *;
 
-$shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
-
 @layer custom {
   .command {
     --sb-command-bg: var(--popover);
@@ -67,7 +65,7 @@ $shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
 
     // The input drops its outline (as in shadcn); the wrapper's bottom border shows focus.
     &:has(> .command-input:focus-visible) {
-      border-block-end-color: var(--ring);
+      @include search-focus;
     }
 
     > svg {
@@ -117,7 +115,7 @@ $shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
   }
 
   .command-group {
-    display: block; // Angular's <sb-command-group> host is a custom element, inline by default
+    flex-shrink: 0; // the list scrolls; groups keep their height
     overflow: hidden;
     padding: 0.25rem;
     color: var(--foreground);
@@ -172,8 +170,10 @@ $shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
       }
     }
 
-    &:focus-visible {
-      @include focus-ring;
+    // While you type, focus stays in the input and data-selected marks the item.
+    &:focus-visible,
+    .command:has(.command-input:focus-visible) &:is([data-selected="true"], [aria-selected="true"]) {
+      @include menu-focus-ring;
     }
 
     &:disabled,

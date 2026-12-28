@@ -43,10 +43,10 @@ export default function Page() {
             <Badge variant={unreadCount > 0 ? "default" : "outline"}>{unreadCount} unread</Badge>
           </div>
           <div className="d-flex align-items-center gap-2">
-            <Button type="button" size="sm" variant={tab === "all" ? "secondary" : "ghost"} onClick={() => setTab("all")}>
+            <Button type="button" size="sm" variant={tab === "all" ? "secondary" : "ghost"} aria-pressed={tab === "all"} onClick={() => setTab("all")}>
               All
             </Button>
-            <Button type="button" size="sm" variant={tab === "unread" ? "secondary" : "ghost"} onClick={() => setTab("unread")}>
+            <Button type="button" size="sm" variant={tab === "unread" ? "secondary" : "ghost"} aria-pressed={tab === "unread"} onClick={() => setTab("unread")}>
               Unread
             </Button>
             <Button type="button" size="sm" variant="outline" onClick={markAllRead} disabled={unreadCount === 0}>

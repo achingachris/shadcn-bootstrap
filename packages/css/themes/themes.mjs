@@ -13,13 +13,22 @@ export const LAYER_ORDER =
 
 // `base` and `accent` take a name from baseColors / accentColors or a hex color ("#4f46e5").
 // `font` is null (the default stack) or { family, category } for the family that leads --font-sans.
-export const DEFAULT_THEME = { base: "zinc", accent: "default", radius: 0.625, font: null };
+// `contrast` is a name from contrastModes.
+export const DEFAULT_THEME = { base: "zinc", accent: "default", radius: 0.625, font: null, contrast: "aa" };
+
+// "aa" meets WCAG 2.2 AA: 4.5:1 for muted text on muted surfaces, 3:1 for input borders and focus
+// rings. "shadcn" keeps shadcn/ui's own, lighter values for those three, which don't.
+export const contrastModes = {
+  aa: { label: "WCAG AA" },
+  shadcn: { label: "shadcn/ui" },
+};
 
 const WHITE = "oklch(1 0 0)";
 const NEAR_WHITE = "oklch(0.985 0 0)";
 
 // Per base color: the handful of shadcn values that differ between palettes.
 // Everything else is derived in buildBase() the same way shadcn's themes are built.
+// The values are shadcn/ui's; aaSeeds() darkens the three that miss WCAG AA.
 const BASE_SEEDS = {
   zinc: {
     label: "Zinc",
@@ -78,6 +87,29 @@ const BASE_SEEDS = {
   },
 };
 
+/** "oklch(0.552 0.016 285.938)" -> [0.552, 0.016, 285.938]. An alpha part is dropped. */
+export const parseOklch = (color) => color.match(/[\d.]+/g).slice(0, 3).map(Number);
+
+const withLightness = (color, lightness) => {
+  const [, chroma, hue] = parseOklch(color);
+  return `oklch(${lightness} ${chroma} ${hue})`;
+};
+
+// What `contrast: "aa"` changes, at the palette's own chroma and hue. `focus` and `input` are seeds
+// of their own: shadcn/ui's ring doubles as the dark muted text, and its light input as the border.
+// White at 34% would do for the dark input on zinc, but not on slate and gray (2.97:1).
+const aaSeeds = (s) => ({
+  mutedFg: withLightness(s.mutedFg, s.aaMuted ?? 0.54),
+  focus: [withLightness(s.ring, 0.64), withLightness(s.ring, 0.64)],
+  input: [withLightness(s.border, 0.66), "oklch(1 0 0 / 36%)"],
+});
+
+const shadcnSeeds = (s) => ({
+  mutedFg: s.mutedFg,
+  focus: [s.ring, s.mutedFg],
+  input: [s.border, "oklch(1 0 0 / 15%)"],
+});
+
 // Status colors (not in shadcn/ui, which only has destructive): Tailwind's green, amber and
 // sky, the same for every base color. The bridge maps them onto Bootstrap's success, warning
 // and info themes. Like --destructive, each one is a solid fill under its -foreground token,
@@ -92,7 +124,8 @@ const STATUS_TOKENS = {
   "info-foreground": ["oklch(0.977 0.013 236.62)", "oklch(0.293 0.066 243.157)"], // sky-50, sky-950
 };
 
-function buildBase(s) {
+function buildBase(s, contrastMode = DEFAULT_THEME.contrast) {
+  const { mutedFg, focus, input } = contrastMode === "shadcn" ? shadcnSeeds(s) : aaSeeds(s);
   // [light, dark] pairs, in shadcn's token order.
   return {
     background: [WHITE, s.fg],
@@ -106,15 +139,15 @@ function buildBase(s) {
     secondary: [s.secondary, s.secondaryDark],
     "secondary-foreground": [s.primary, s.fgDark],
     muted: [s.secondary, s.secondaryDark],
-    "muted-foreground": [s.mutedFg, s.ring],
+    "muted-foreground": [mutedFg, s.ring],
     accent: [s.secondary, s.secondaryDark],
     "accent-foreground": [s.primary, s.fgDark],
     destructive: ["oklch(0.577 0.245 27.325)", "oklch(0.704 0.191 22.216)"],
     "destructive-foreground": [WHITE, WHITE],
     ...STATUS_TOKENS,
     border: [s.border, "oklch(1 0 0 / 10%)"],
-    input: [s.border, "oklch(1 0 0 / 15%)"],
-    ring: [s.ring, s.mutedFg],
+    input,
+    ring: focus,
     "chart-1": ["oklch(0.646 0.222 41.116)", "oklch(0.488 0.243 264.376)"],
     "chart-2": ["oklch(0.6 0.118 184.704)", "oklch(0.696 0.17 162.48)"],
     "chart-3": ["oklch(0.398 0.07 227.392)", "oklch(0.769 0.188 70.08)"],
@@ -127,7 +160,7 @@ function buildBase(s) {
     "sidebar-accent": [s.secondary, s.secondaryDark],
     "sidebar-accent-foreground": [s.primary, s.fgDark],
     "sidebar-border": [s.border, "oklch(1 0 0 / 10%)"],
-    "sidebar-ring": [s.ring, s.mutedFg],
+    "sidebar-ring": focus,
   };
 }
 
@@ -135,7 +168,7 @@ export const baseColors = Object.fromEntries(
   Object.entries(BASE_SEEDS).map(([name, seed]) => [name, { label: seed.label, tokens: buildBase(seed) }]),
 );
 
-// Accent colors replace primary (and the ring / sidebar primary that follow it).
+// Accent colors replace primary (and the ring / sidebar primary that follow it; see accentRing()).
 // "default" keeps the base color's near-black / near-white primary.
 export const accentColors = {
   default: { label: "Default", light: null, dark: null },
@@ -238,44 +271,51 @@ const oklch = (l, c, h) => (c < 0.0005 ? `oklch(${round(l)} 0 0)` : `oklch(${rou
  * A base color from one hex value: neutrals tinted with its hue. The value plays the part of
  * the palette's 500 step (zinc-500, slate-500), so its chroma is capped at slate's.
  */
-export function customBase(hex) {
+export function customBase(hex, contrastMode) {
   const [, chroma, hue] = hexToOklch(hex);
   const tint = Math.min(chroma, 0.05);
   const step = (l, ratio) => oklch(l, tint * ratio, hue);
   return {
     label: "Custom",
-    tokens: buildBase({
-      fg: step(0.14, 0.9),
-      primary: step(0.21, 0.9),
-      secondary: step(0.967, 0.15),
-      mutedFg: step(0.553, 1),
-      border: step(0.925, 0.28),
-      ring: step(0.706, 0.87),
-      secondaryDark: step(0.275, 0.89),
-      fgDark: step(0.985, 0.065),
-    }),
+    tokens: buildBase(
+      {
+        fg: step(0.14, 0.9),
+        primary: step(0.21, 0.9),
+        secondary: step(0.967, 0.15),
+        mutedFg: step(0.553, 1),
+        border: step(0.925, 0.28),
+        ring: step(0.706, 0.87),
+        secondaryDark: step(0.275, 0.89),
+        fgDark: step(0.985, 0.065),
+        aaMuted: 0.535, // at 0.54, muted text on a teal or cyan base is a hair under 4.5:1
+      },
+      contrastMode,
+    ),
   };
 }
 
-/** WCAG relative luminance of an oklch color, clipped to sRGB. */
-function luminance(l, c, h) {
-  const a = c * Math.cos((h * Math.PI) / 180);
-  const b = c * Math.sin((h * Math.PI) / 180);
+/** An OKLab color as linear-light [r, g, b], clipped to sRGB. */
+export function oklabToLinear(l, a, b) {
   const lc = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const mc = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const sc = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  const clip = (v) => Math.min(Math.max(v, 0), 1);
-  return (
-    0.2126 * clip(4.0767416621 * lc - 3.3077115913 * mc + 0.2309699292 * sc) +
-    0.7152 * clip(-1.2684380046 * lc + 2.6097574011 * mc - 0.3413193965 * sc) +
-    0.0722 * clip(-0.0041960863 * lc - 0.7034186147 * mc + 1.707614701 * sc)
-  );
+  return [
+    4.0767416621 * lc - 3.3077115913 * mc + 0.2309699292 * sc,
+    -1.2684380046 * lc + 2.6097574011 * mc - 0.3413193965 * sc,
+    -0.0041960863 * lc - 0.7034186147 * mc + 1.707614701 * sc,
+  ].map((v) => Math.min(Math.max(v, 0), 1));
+}
+
+/** WCAG contrast ratio between two linear-light [r, g, b] colors. */
+export function linearContrast(one, two) {
+  const [hi, lo] = [one, two].map(([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b).sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
 }
 
 /** WCAG contrast ratio between two oklch colors ([l, c, h] each). */
 export function contrast(one, two) {
-  const [hi, lo] = [luminance(...one), luminance(...two)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
+  const linear = ([l, c, h]) => oklabToLinear(l, c * Math.cos((h * Math.PI) / 180), c * Math.sin((h * Math.PI) / 180));
+  return linearContrast(linear(one), linear(two));
 }
 
 /**
@@ -297,45 +337,68 @@ export function customAccent(hex) {
   return { label: "Custom", light: [oklch(l, c, h), on(l)], dark: [oklch(darkL, c, h), on(darkL)] };
 }
 
-/** Resolve a theme to { tokenName: [light, dark] } plus radius and font stacks. */
+/**
+ * The accent as a focus ring, per mode, or the base color's own ring where the accent is under
+ * 3:1 on the page, a card or the sidebar (yellow in light mode, a dark custom accent on a card).
+ */
+function accentRing(accent, tokens) {
+  return [0, 1].map((mode) => {
+    const visible = ["background", "card", "sidebar"].every((surface) => contrast(parseOklch(accent[mode]), parseOklch(tokens[surface][mode])) >= 3);
+    return visible ? accent[mode] : tokens.ring[mode];
+  });
+}
+
+/** Resolve a theme to { tokenName: [light, dark] } plus radius, font stacks and ring opacities. */
 export function resolveTheme({
   base = DEFAULT_THEME.base,
   accent = DEFAULT_THEME.accent,
   radius = DEFAULT_THEME.radius,
   font = DEFAULT_THEME.font,
+  contrast: contrastMode = DEFAULT_THEME.contrast,
 } = {}) {
-  const baseTheme = Object.hasOwn(baseColors, base) ? baseColors[base] : isHex(base) ? customBase(base) : null;
-  if (!baseTheme) throw new Error(`Unknown base color "${base}"`);
+  if (!Object.hasOwn(contrastModes, contrastMode)) throw new Error(`Unknown contrast "${contrastMode}"`);
+  const baseTokens = Object.hasOwn(BASE_SEEDS, base)
+    ? buildBase(BASE_SEEDS[base], contrastMode)
+    : isHex(base)
+      ? customBase(base, contrastMode).tokens
+      : null;
+  if (!baseTokens) throw new Error(`Unknown base color "${base}"`);
   const accentTheme = Object.hasOwn(accentColors, accent) ? accentColors[accent] : isHex(accent) ? customAccent(accent) : null;
   if (!accentTheme) throw new Error(`Unknown accent color "${accent}"`);
 
-  const tokens = { ...baseTheme.tokens };
+  const tokens = { ...baseTokens };
   if (accentTheme.light) {
     const [lp, lpf] = accentTheme.light;
     const [dp, dpf] = accentTheme.dark;
     tokens.primary = [lp, dp];
     tokens["primary-foreground"] = [lpf, dpf];
-    tokens.ring = [lp, dp];
+    tokens.ring = contrastMode === "shadcn" ? [lp, dp] : accentRing([lp, dp], tokens);
     tokens["sidebar-primary"] = [lp, dp];
     tokens["sidebar-primary-foreground"] = [lpf, dpf];
-    tokens["sidebar-ring"] = [lp, dp];
+    tokens["sidebar-ring"] = tokens.ring;
   }
-  return { tokens, radius, fonts: { sans: fontStack(font), mono: fonts.mono } };
+  // shadcn/ui draws its rings at half strength. The bridge reads this for every focus ring.
+  const ringOpacity = contrastMode === "shadcn" ? "50%" : "100%";
+  // The focused item of a menu has a ring too, where shadcn/ui only fills it.
+  const menuRingOpacity = contrastMode === "shadcn" ? "0%" : "100%";
+  return { tokens, radius, fonts: { sans: fontStack(font), mono: fonts.mono }, ringOpacity, menuRingOpacity };
 }
 
 /**
  * Render a theme as CSS.
- * @param {object} theme  { base, accent, radius, font }
+ * @param {object} theme  { base, accent, radius, font, contrast }
  * @param {object} opts   selector (default ":root"), layer (wrap in @layer custom), header (comment)
  */
 export function renderTheme(theme = DEFAULT_THEME, { selector = ":root", layer = true, header = true } = {}) {
-  const { tokens, radius, fonts: stacks } = resolveTheme(theme);
+  const { tokens, radius, fonts: stacks, ringOpacity, menuRingOpacity } = resolveTheme(theme);
   const t = { ...DEFAULT_THEME, ...theme };
   const indent = layer ? "    " : "  ";
   const lines = [
     `${indent}--radius: ${radius}rem;`,
     `${indent}--font-sans: ${stacks.sans};`,
     `${indent}--font-mono: ${stacks.mono};`,
+    `${indent}--sb-ring-opacity: ${ringOpacity};`,
+    `${indent}--sb-menu-ring-opacity: ${menuRingOpacity};`,
   ];
   for (const [name, [light, dark]] of Object.entries(tokens)) {
     lines.push(`${indent}--${name}: ${light === dark ? light : `light-dark(${light}, ${dark})`};`);
@@ -343,10 +406,7 @@ export function renderTheme(theme = DEFAULT_THEME, { selector = ":root", layer =
   const block = `${layer ? "  " : ""}${selector} {\n${lines.join("\n")}\n${layer ? "  " : ""}}`;
   const font = fontName(t.font);
   const head = header
-    ? `/* shadcn-bootstrap theme: base=${t.base} accent=${t.accent} radius=${t.radius}rem${font ? ` font=${font}` : ""} */\n`
+    ? `/* shadcn-bootstrap theme: base=${t.base} accent=${t.accent} radius=${t.radius}rem${font ? ` font=${font}` : ""}${t.contrast === DEFAULT_THEME.contrast ? "" : ` contrast=${t.contrast}`} */\n`
     : "";
   return layer ? `${head}${LAYER_ORDER}\n\n@layer custom {\n${block}\n}\n` : `${head}${block}\n`;
 }
-
-/** Token names in display order (for docs tables). */
-export const tokenNames = ["radius", ...Object.keys(baseColors.zinc.tokens)];

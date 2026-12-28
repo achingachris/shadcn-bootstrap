@@ -1,4 +1,4 @@
-// cn: joins class names, skipping falsy values. Shared by the React and Vue components.
+// cn: joins class names, skipping falsy values. Shared by the React components.
 // Install path: lib/utils.ts (written by `shadcn-bootstrap init`).
 export type ClassValue = string | number | null | undefined | false | ClassValue[] | { [className: string]: unknown };
 

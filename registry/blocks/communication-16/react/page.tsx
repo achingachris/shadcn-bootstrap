@@ -1,5 +1,3 @@
-"use client";
-
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Col, Row } from "@/components/ui/grid";
@@ -47,7 +45,7 @@ export default function Page() {
         <Separator />
         <div className="p-4">
           <Tabs defaultValue="posts">
-            <TabsList>
+            <TabsList aria-label="Profile">
               <TabsTrigger value="posts">Posts</TabsTrigger>
               <TabsTrigger value="about">About</TabsTrigger>
               <TabsTrigger value="media">Media</TabsTrigger>

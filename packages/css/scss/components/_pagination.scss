@@ -8,6 +8,8 @@
 //         a.btn.btn-outline.btn-icon[aria-current="page"]   (PaginationLink isActive)
 //         a.btn.btn-text.pagination-previous      (PaginationPrevious; .pagination-next likewise)
 //         span.pagination-ellipsis                (PaginationEllipsis)
+@use "../mixins" as *;
+
 @layer custom {
   .pagination-nav {
     display: flex;
@@ -21,6 +23,10 @@
     gap: 0.25rem;
     align-items: center;
     margin-block-end: 0;
+
+    .btn[aria-current="page"] {
+      @include forced-selected;
+    }
   }
 
   .pagination-previous,

@@ -14,14 +14,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "480px"
   },
@@ -31,18 +23,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/map/page.tsx"
-    },
-    {
-      "path": "vue/pages/data/map/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/data/map/index.vue"
-    },
-    {
-      "path": "angular/app/data/map/map-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/data/map/map-page.ts"
     },
     {
       "path": "html/data-21.html",

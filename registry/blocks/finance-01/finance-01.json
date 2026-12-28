@@ -7,7 +7,6 @@
   "categories": ["finance"],
   "registryDependencies": ["badge", "button", "card", "grid", "separator"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "780px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/finance/wallet/page.tsx"
-    },
-    {
-      "path": "vue/pages/finance/wallet/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/finance/wallet/index.vue"
-    },
-    {
-      "path": "angular/app/finance/wallet/wallet-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/finance/wallet/wallet-page.ts"
     },
     {
       "path": "html/finance-01.html",

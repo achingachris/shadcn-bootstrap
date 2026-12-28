@@ -57,6 +57,7 @@ export default function Page() {
               <li key={item.id} className="border-bottom">
                 <button
                   type="button"
+                  aria-current={active ? "true" : undefined}
                   onClick={() => {
                     setSelectedId(item.id);
                     setMobileDetail(true);

@@ -1,16 +1,18 @@
 ---
 layout: ../../layouts/DocsLayout.astro
 title: CLI
-description: Set up a React, Next.js, Vue, Angular or plain HTML project and copy components and their CSS into it.
+description: Set up a React, Next.js, plain HTML or Django project and copy components and their CSS into it.
 ---
 import Terminal from "../../components/Terminal.astro";
 import CodeBlock from "../../components/CodeBlock.astro";
 import FrameworkTabs from "../../components/FrameworkTabs.astro";
-import { next, react, vue, angular, htmlInit } from "../../lib/framework-snippets";
-import { bootstrap, CLI_VERSION, CLI_RELEASED, V5_RELEASED, V5_VERSION } from "../../lib/build-info";
+import { next, react, htmlInit } from "../../lib/framework-snippets";
+import { bootstrap, CLI_VERSION, CLI_RELEASED, DJANGO_VERSION, V5_RELEASED, V5_VERSION } from "../../lib/build-info";
 import { stopOutput, switchTo5Output } from "../../lib/bootstrap5";
-import { addBlockOutput, addOutput, listOutput } from "../../lib/cli-output";
+import { addBlockOutput, addOutput, listOutput, updateCommand, updateOutput } from "../../lib/cli-output";
 import { blocks } from "../../lib/blocks";
+import { djangoInit } from "../../lib/django-snippets";
+import { themeCommand, themeFile, themeOutput, themeStdout } from "../../lib/theme-snippets";
 
 export const login01 = blocks.find((b) => b.name === "login-01").manifest;
 
@@ -44,9 +46,10 @@ export const snippet2 = `{
 export const snippet3 = `✔ Resolved button
 ✖ components/ui/button.tsx has local changes.
   Run "npx shadcn-bootstrap diff" to see your changes, or pass --overwrite to replace it.`;
-export const snippet4 = `--- button.css (${CLI_VERSION})
+export const snippet4 = `styles/components/button.css: your edits
+--- button.css (${CLI_VERSION})
 +++ styles/components/button.css (yours)
-@@ -23,7 +23,7 @@
+@@ -38,7 +38,7 @@
      pointer-events: none;
    }
    .btn-solid:hover {
@@ -75,9 +78,9 @@ Sets up the project in one go:
 
 1. Detects your framework and writes `components.json`.
 2. Asks for a base color and copies `tokens.css` and `bridge.css`, plus an empty `components/index.css` that `add` fills with `@import`s.
-3. In React and Vue projects, copies `lib/utils.ts`, the `cn` helper the components use.
-4. Installs Bootstrap at the version the registry was built against, with your package manager (npm, pnpm, Yarn or Bun, from the lockfile). Plain HTML links it from the CDN instead.
-5. Wires it all into your entry file: Bootstrap's CSS, then `tokens.css`, `bridge.css` and `components/index.css`, ahead of your own stylesheets so they still win, and Bootstrap's JavaScript, loaded in the browser only.
+3. In React and Next.js projects, copies `lib/utils.ts`, the `cn` helper the components use.
+4. Installs Bootstrap at the version the registry was built against, with your package manager (npm, pnpm, Yarn or Bun, from the lockfile). Plain HTML and Django link it from the CDN instead.
+5. Wires it all into your entry file: Bootstrap's CSS, then `tokens.css`, `bridge.css` and `components/index.css`, ahead of your own stylesheets so they still win, and Bootstrap's JavaScript, loaded in the browser only. In Django it prints the tags for you to add instead.
 
 In a project that already uses shadcn/ui, `components.json` is shadcn/ui's, and its CLI rejects keys it doesn't know. So `init` leaves that file alone and writes the same settings to `shadcn-bootstrap.json` instead; every command reads it from there.
 
@@ -87,24 +90,26 @@ Every edit checks first, so running `init` again changes nothing that's already 
 | --- | --- | --- | --- | --- |
 | `react` in `package.json` | React (Vite) | `src/components/ui/*.tsx` | `src/styles/` | `src/main.tsx`: CSS imports and `import "bootstrap"` |
 | `next.config.*` or `next` | Next.js (App Router) | `components/ui/*.tsx` | `styles/` | `app/layout.tsx`: CSS imports and `<BootstrapClient />`, a client component it creates in `components/` |
-| `vue` in `package.json` | Vue (Vite) | `src/components/ui/<name>/*.vue` | `src/styles/` | `src/main.ts`: CSS imports and `import "bootstrap"` |
-| `nuxt.config.*` or `nuxt` | Nuxt | `components/ui/<name>/*.vue` | `assets/css/` | `css` in `nuxt.config.ts`, a `components` entry that keeps Nuxt from also registering each component's `index.ts`, and a `plugins/bootstrap.client.ts` it creates |
-| `angular.json` or `@angular/core` | Angular | `src/app/ui/*.ts` | `src/styles/` | `styles` in `angular.json`, and `afterNextRender(() => import("bootstrap"))` in the root component |
 | none of these | Plain HTML | none (classes only) | `css/` | `index.html`: the `<link>` tags (Bootstrap's with SRI) and Bootstrap's `<script type="module">` |
+| `manage.py` | Django | `templates/ui/*.html` | `static/css/` | Nothing: it prints the tags for your base template |
 
-Detection checks `package.json` and config files in this order: Next.js, Nuxt, Angular, React, Vue, then plain HTML. With Next.js's Pages Router (no `app/layout`), `init` adds the CSS imports to `pages/_app.tsx` and loads Bootstrap's JavaScript there, guarded by `typeof window`. If your `package.json` lists another version of Bootstrap, `init` says so and installs the one shadcn-bootstrap needs. If that version is Bootstrap 5, it [asks which one you want](#bootstrap-53) first.
+Detection checks `package.json` and config files in this order: Next.js, React, Django, then plain HTML. A Django project with a React frontend in the same folder counts as React: pass `--framework django` there. With Next.js's Pages Router (no `app/layout`), `init` adds the CSS imports to `pages/_app.tsx` and loads Bootstrap's JavaScript there, guarded by `typeof window`. If your `package.json` lists another version of Bootstrap, `init` says so and installs the one shadcn-bootstrap needs. If that version is Bootstrap 5, it [asks which one you want](#bootstrap-53) first.
 
-In Next.js the paths follow your `@/*` alias, so a `src/` project gets `src/components/ui/` and `src/styles/`. Nuxt 4 puts everything under `app/`. Without an `@/*` alias (a fresh Vite React project), the files the CLI copies import each other through relative paths instead.
+In Next.js the paths follow your `@/*` alias, so a `src/` project gets `src/components/ui/` and `src/styles/`. Without an `@/*` alias (a fresh Vite React project), the files the CLI copies import each other through relative paths instead.
+
+Vue, Nuxt and Angular are no longer supported. In a project that uses one, every command stops without changing anything and names the last version with those components: `npx shadcn-bootstrap@0.0.9`.
 
 <FrameworkTabs label="Project type">
   <Fragment slot="react">
     <Terminal title="Next.js project" command="npx shadcn-bootstrap init" output={next.init} planned />
     <Terminal title="React project (Vite)" command="npx shadcn-bootstrap init" output={react.init} planned />
   </Fragment>
-  <Terminal slot="vue" title="Vue project" command="npx shadcn-bootstrap init" output={vue.init} planned />
-  <Terminal slot="angular" title="Angular project" command="npx shadcn-bootstrap init" output={angular.init} planned />
   <Terminal slot="html" title="Plain HTML project" command="npx shadcn-bootstrap init" output={htmlInit} planned />
 </FrameworkTabs>
+
+A Django project gets the CSS in `static/css/`, and the tags to add to its base template. The [Django guide](/docs/frameworks/django/) continues from there:
+
+<Terminal title="Django project" command="npx shadcn-bootstrap init" output={djangoInit(6)} planned={DJANGO_VERSION} />
 
 `init` writes this config (Next.js project shown, after `add button`). `files` and `installed` hold a hash of every file as the CLI wrote it, which is how it tells your edits from upstream changes:
 
@@ -118,13 +123,13 @@ In Next.js the paths follow your `@/*` alias, so a `src/` project gets `src/comp
 
 {!V5_RELEASED && <blockquote><p><code>--bootstrap</code> ships in shadcn-bootstrap <strong>{V5_VERSION}</strong>.</p></blockquote>}
 
-`init` sets up Bootstrap 6. `init --bootstrap 5` sets up Bootstrap 5.3 instead, writes that version to `bootstrap` in `components.json`, and `add`, `diff` and `list` follow it. The [Bootstrap 5.3 docs](/docs/v5/) cover what you get.
+`init` sets up Bootstrap 6. `init --bootstrap 5` sets up Bootstrap 5.3 instead, writes that version to `bootstrap` in `components.json`, and every other command follows it. The [Bootstrap 5.3 docs](/docs/v5/) cover what you get.
 
-In a project that already uses Bootstrap 5, `init` without the flag stops rather than guess. It looks in `package.json` and, in plain HTML, at the Bootstrap links in `index.html`:
+In a project that already uses Bootstrap 5, `init` without the flag stops rather than guess. It looks in `package.json` and at the Bootstrap links in plain HTML's `index.html` or Django's `templates/base.html`:
 
 <Terminal command="npx shadcn-bootstrap init" output={stopOutput} planned={V5_VERSION} title="Next.js project" />
 
-To switch a project that's already set up, in either direction, add `--overwrite`. `init` replaces the files it copied (`tokens.css`, `bridge.css`, `lib/utils.ts`, your edits included), moves Bootstrap to the other version and prints the `add` command that copies your components again. Files of components and blocks the other version doesn't have stay where they are, for you to replace and delete, along with their `@import` in `components/index.css`:
+To switch a project that's already set up, in either direction, add `--overwrite`. `init` replaces the files it copied (`tokens.css`, `bridge.css`, `lib/utils.ts`, your edits included), moves Bootstrap to the other version and prints the `add` command that copies your components again. If a component has fewer files in the version you moved to, `add` names the ones to delete. Files of components and blocks the other version doesn't have stay where they are, for you to replace and delete, along with their `@import` in `components/index.css`:
 
 <Terminal command="npx shadcn-bootstrap init --bootstrap 5 --overwrite" output={switchTo5Output} planned={V5_VERSION} title="Plain HTML project" />
 
@@ -132,16 +137,14 @@ If `components.json` pins a release from before {V5_VERSION}, its registry has n
 
 ## add
 
-Copies components and blocks, and everything they depend on. For each component it writes its CSS to `<styles>/components/` and adds an `@import` for it to `components/index.css`, the file `init` already connected, so there's nothing to import by hand. Framework projects also get the component source (`components/ui/checkbox.tsx` in Next.js, `src/components/ui/checkbox.tsx` in React with Vite, `src/components/ui/checkbox/Checkbox.vue`, `src/app/ui/checkbox.ts`).
+Copies components and blocks, and everything they depend on. For each component it writes its CSS to `<styles>/components/` and adds an `@import` for it to `components/index.css`, the file `init` already connected, so there's nothing to import by hand. Framework projects also get the component source (`components/ui/checkbox.tsx` in Next.js, `src/components/ui/checkbox.tsx` in React with Vite). In a Django project, Button, Card, Dialog and Table come with a template in `templates/ui/`, and `add django-forms` brings [the forms](/docs/frameworks/django/#forms).
 
 <Terminal command="npx shadcn-bootstrap add checkbox" output={addOutput(["checkbox"], "react")} planned title="Next.js project" />
 
-Blocks work the same way. `add login-01` copies the components the block uses, writes its page to `app/login/page.tsx` and its parts to `components/`, then installs any npm packages it imports (`sidebar-07`, for one, needs `lucide-react`). Blocks that share a file (`app/dashboard/page.tsx`, `components/app-sidebar.tsx`) don't overwrite each other: `add` stops and names the block the file belongs to, and `--overwrite` hands it over (a block left with no files is no longer listed as installed). In a Vue project it writes the page to `src/pages/login/index.vue` (`app/pages/` in Nuxt 4 and `pages/` in Nuxt 3, which route it for you) and its parts to `src/components/`, and installs `@lucide/vue` for the blocks with icons. In an Angular project the page is a standalone component, `src/app/login/login-page.ts`, its parts go to `src/app/components/`, and the blocks with icons install `@lucide/angular`; add the page to your routes. In a plain HTML project it writes the block's page, `login.html`, which links everything from the CDN. Every block ships for React, Vue, Angular and plain HTML; [the npm packages blocks install](/docs/blocks/#packages) are listed on the UI Blocks page.
+Blocks work the same way. `add login-01` copies the components the block uses, writes its page to `app/login/page.tsx` and its parts to `components/`, then installs any npm packages it imports (`sidebar-07`, for one, needs `lucide-react`). Blocks that share a file (`app/dashboard/page.tsx`, `components/app-sidebar.tsx`) don't overwrite each other: `add` stops and names the block the file belongs to, and `--overwrite` hands it over (a block left with no files is no longer listed as installed). In a plain HTML project it writes the block's page, `login.html`, which links everything from the CDN, and in Django the same page as `templates/login.html`. Every block ships for React and plain HTML; [the npm packages blocks install](/docs/blocks/#packages) are listed on the UI Blocks page.
 
 <FrameworkTabs label="add login-01">
   <Terminal slot="react" title="Next.js project" command="npx shadcn-bootstrap add login-01" output={addBlockOutput(login01, "react")} planned />
-  <Terminal slot="vue" title="Vue project" command="npx shadcn-bootstrap add login-01" output={addBlockOutput(login01, "vue")} planned />
-  <Terminal slot="angular" title="Angular project" command="npx shadcn-bootstrap add login-01" output={addBlockOutput(login01, "angular")} planned />
   <Terminal slot="html" title="Plain HTML project" command="npx shadcn-bootstrap add login-01" output={addBlockOutput(login01, "html")} planned />
 </FrameworkTabs>
 
@@ -163,13 +166,33 @@ A dependency you've edited is kept as it is, and `add` carries on:
 
 ## diff
 
-Compares your copies with the registry. With no name it lists the installed components whose files differ, and `init` when `tokens.css`, `bridge.css` or `lib/utils.ts` do; with a name (`button`, or `init` for those three) it prints the changes. Each file says why it differs: `your edits`, or `changed in the registry` when your copy is still the one the CLI wrote and the registry has moved on (after you point `registry` at a newer version). It exits with 1 when anything differs, so a CI step can check that nobody edited the copies.
+Compares your copies with the registry. With no name it lists the installed components whose files differ, and `init` when `tokens.css`, `bridge.css` or `lib/utils.ts` do; with a name (`button`, or `init` for those three) it prints the changes. Each file says why it differs: `your edits`, or `changed in the registry` when your copy is still the one the CLI wrote and the registry has moved on (after you [move the project to a newer release](#update-your-copies)). It exits with 1 when anything differs, so a CI step can check that nobody edited the copies.
 
 <Terminal
   command="npx shadcn-bootstrap diff button"
   output={snippet4}
   planned
 />
+
+## Update your copies
+
+A project stays on the release it was set up with (`registry` in `components.json`), whichever version of the CLI you run. So updating takes two steps: move the project, then update the components. In a project on an older release, every command names the newer one and prints the command that moves it:
+
+<Terminal command="npx shadcn-bootstrap@latest diff" output={updateOutput().check} planned={DJANGO_VERSION} title="Plain HTML project" />
+
+Commit your work, then run the command it prints. `init` points `components.json` at the new release and updates the files it copied (`tokens.css`, `bridge.css`, `lib/utils.ts`), except those you've edited. It doesn't touch your components:
+
+<Terminal command={updateCommand} output={updateOutput().move} planned={DJANGO_VERSION} title="Plain HTML project" />
+
+Now `diff` compares with the new release:
+
+<Terminal command="npx shadcn-bootstrap diff" output={updateOutput().changed} planned={DJANGO_VERSION} title="Plain HTML project" />
+
+`diff button` shows what changed, and `add button` updates it, along with the components it needs:
+
+<Terminal command="npx shadcn-bootstrap add button" output={updateOutput().add} planned={DJANGO_VERSION} title="Plain HTML project" />
+
+`add` stops at a component you've edited. Copy the changes `diff card` shows into your file by hand, or run `add card --overwrite` to replace it with the new one. `--overwrite` also replaces your edits in the components it depends on. The [changelog](/docs/changelog/) says what else to change for each release.
 
 ## list
 
@@ -181,6 +204,24 @@ Lists the components and blocks and marks the ones you've installed.
   planned
 />
 
+## theme
+
+Converts a shadcn/ui theme to shadcn-bootstrap's tokens. Pass it the CSS file that has your theme (a shadcn/ui project's `globals.css`, or what a theme editor for shadcn/ui exports), with the light values in `:root` and the dark ones in `.dark`:
+
+<CodeBlock lang="css" label="theme.css" code={themeFile} />
+
+In a project with a `components.json` it writes the theme into `tokens.css`. Tokens the theme doesn't set keep your base color's values:
+
+<Terminal command={themeCommand} output={themeOutput} planned={DJANGO_VERSION} title="Next.js project" />
+
+Each color becomes one `light-dark()` pair. `--stdout` prints the result instead of writing it, and so does a folder without a `components.json`:
+
+<Terminal command={`${themeCommand} --stdout`} output={themeStdout(6)} planned={DJANGO_VERSION} />
+
+- It reads OKLCH, `hsl()` and the bare HSL channels of older themes (`262 83% 58%`), which it wraps in `hsl()`. Everything besides `:root` and `.dark` (Tailwind's `@theme`, your own rules) is left out.
+- `light-dark()` only takes colors, so a shadow or a radius with another value in dark mode gets a rule of its own. The command names each one, along with dark values it can't read and tokens inside `@media` rules, which it skips.
+- If you've edited `tokens.css`, it stops and asks for `--overwrite`. After that, `init` keeps your theme, and `diff` doesn't compare `tokens.css` with the registry any more.
+
 ## Options
 
 | Option | Commands | What it does |
@@ -188,10 +229,11 @@ Lists the components and blocks and marks the ones you've installed.
 | `-y`, `--yes` | `init` | Takes the defaults (zinc) and asks nothing. Also the default when there's no terminal to ask in |
 | `--base <color>` | `init` | Base color: `zinc`, `slate`, `gray`, `neutral` or `stone` |
 | `--bootstrap <5\|6>` | `init` | Bootstrap version: `6` (default) or `5` for [Bootstrap 5.3](#bootstrap-53) |
-| `--framework <name>` | `init` | Skips detection: `next`, `react`, `vue`, `nuxt`, `angular` or `html` |
-| `--overwrite` | `init`, `add` | Replaces files even if you've changed them. With `init --bootstrap`, switches a project to the other version |
+| `--framework <name>` | `init` | Skips detection: `next`, `react`, `html` or `django` |
+| `--overwrite` | `init`, `add`, `theme` | Replaces files even if you've changed them. With `init --bootstrap`, switches a project to the other version |
 | `--no-install` | `init`, `add` | Prints the install command instead of running it |
-| `--registry <url>` | all | Reads another registry for this run |
+| `--stdout` | `theme` | Prints the converted theme instead of writing it |
+| `--registry <url>` | all | Reads another registry for this run. `init` saves it in `components.json` |
 | `--cwd <dir>` | all | Runs in another folder |
 
 ## Custom registries

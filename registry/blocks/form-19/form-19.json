@@ -16,18 +16,6 @@
       "target": "app/schedule/date/page.tsx"
     },
     {
-      "path": "vue/pages/schedule/date/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/schedule/date/index.vue"
-    },
-    {
-      "path": "angular/app/schedule/date/date-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/schedule/date/date-page.ts"
-    },
-    {
       "path": "html/form-19.html",
       "type": "page",
       "framework": "html",

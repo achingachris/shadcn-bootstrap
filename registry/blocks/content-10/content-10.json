@@ -28,18 +28,6 @@
       "target": "app/content/before-after/page.module.css"
     },
     {
-      "path": "vue/pages/content/before-after/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/content/before-after/index.vue"
-    },
-    {
-      "path": "angular/app/content/before-after/before-after-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/content/before-after/before-after-page.ts"
-    },
-    {
       "path": "html/content-10.html",
       "type": "page",
       "framework": "html",

@@ -1,5 +1,3 @@
-"use client";
-
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,7 +14,7 @@ export default function Page() {
 
         <ol className="list-unstyled border-top mb-0">
           <li className="border-bottom py-4">
-            <p className="mb-1">
+            <div className="mb-1">
               <HoverCard openDelay={200} closeDelay={150}>
                 <HoverCardTrigger href="#" className="fw-medium text-decoration-none">
                   Amina Otieno
@@ -43,7 +41,7 @@ export default function Page() {
                 </HoverCardContent>
               </HoverCard>{" "}
               merged the billing export branch.
-            </p>
+            </div>
             <p className="fg-3 small mb-0">2 hours ago</p>
           </li>
           <li className="border-bottom py-4">

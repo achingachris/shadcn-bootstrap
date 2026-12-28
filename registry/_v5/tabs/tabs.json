@@ -36,41 +36,6 @@
       "path": "react/tabs.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Tabs.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TabsContent.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TabsList.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/TabsTrigger.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/tabs.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],
@@ -83,7 +48,6 @@
     "--primary",
     "--primary-foreground",
     "--border",
-    "--input",
     "--ring",
     "--radius"
   ],
@@ -96,5 +60,8 @@
       "name": "line",
       "classes": "nav tabs-list tabs-list-line"
     }
+  ],
+  "notes": [
+    "In a right-to-left page the left arrow moves to the next tab, which is on that side. Bootstrap always takes the right arrow for that. The React component swaps the two; in plain HTML, right-to-left pages need the script below, which does the same. Vertical tabs keep Bootstrap's keys."
   ]
 }

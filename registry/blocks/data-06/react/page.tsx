@@ -44,7 +44,7 @@ export default function Page() {
       </header>
 
       <div className="border" style={{ borderRadius: "var(--radius)" }}>
-        <Table>
+        <Table aria-label="Comparison table">
           <TableHeader>
             <TableRow>
               <TableHead style={{ minWidth: "14rem" }}>Specification</TableHead>

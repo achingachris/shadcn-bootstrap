@@ -22,22 +22,6 @@
     {
       "path": "react/message-scroller.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/MessageScroller.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/MessageScrollerContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/message-scroller.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

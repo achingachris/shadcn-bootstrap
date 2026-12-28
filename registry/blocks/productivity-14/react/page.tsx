@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Col, Row } from "@/components/ui/grid";
 import { Input } from "@/components/ui/input";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -48,19 +49,18 @@ export default function Page() {
       </header>
 
       <div className="d-flex flex-wrap gap-2">
-        <select
-          className="form-control"
+        <NativeSelect
           value={method}
           onChange={(e) => setMethod(e.target.value)}
           aria-label="HTTP method"
           style={{ width: "7rem" }}
         >
           {["GET", "POST", "PUT", "PATCH", "DELETE"].map((item) => (
-            <option key={item} value={item}>
+            <NativeSelectOption key={item} value={item}>
               {item}
-            </option>
+            </NativeSelectOption>
           ))}
-        </select>
+        </NativeSelect>
         <Input
           value={url}
           onChange={(e) => setUrl(e.target.value)}
@@ -77,7 +77,7 @@ export default function Page() {
       <Row className="g-4">
         <Col lg={6}>
           <Tabs defaultValue="headers">
-            <TabsList>
+            <TabsList aria-label="Request">
               <TabsTrigger value="headers">Headers</TabsTrigger>
               <TabsTrigger value="body">Body</TabsTrigger>
             </TabsList>
@@ -118,6 +118,7 @@ export default function Page() {
               {status ? <Badge variant="outline">{status}</Badge> : <span className="fg-3 small">Waiting</span>}
             </div>
             <pre
+              dir="ltr"
               className="flex-grow-1 mb-0 p-4 font-monospace small overflow-auto"
               style={{ whiteSpace: "pre-wrap", minHeight: "16rem" }}
             >

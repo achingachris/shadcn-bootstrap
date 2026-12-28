@@ -1,0 +1,52 @@
+/* What this app adds to the copied components: dashboard-01's layout, which Bootstrap has no
+   utilities for. In @layer custom, like the components, so utilities still win. */
+@layer custom {
+  .main {
+    container: main / inline-size;
+  }
+
+  .stat-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+
+    @container main (width >= 36rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @container main (width >= 64rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .stat-cards .card-title {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .form-page {
+    width: 100%;
+    max-width: 40rem;
+  }
+
+  .login {
+    width: 100%;
+    max-width: 24rem;
+  }
+
+  .skip-link:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .skip-link:focus {
+    position: fixed;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.5rem;
+    z-index: 2000;
+  }
+}

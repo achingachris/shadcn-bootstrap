@@ -86,41 +86,6 @@
       "path": "react/chart.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/ChartContainer.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/ChartTooltip.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/ChartTooltipContent.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/ChartLegend.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/ChartLegendContent.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/chart.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],

@@ -9,45 +9,29 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
-  <style>
-    .backdrop { background: color-mix(in oklch, var(--foreground) 42%, transparent); }
-    .panel {
-      max-width: 34rem; width: 100%; background: var(--background); color: var(--foreground);
-      border-radius: calc(var(--radius) + 4px);
-      box-shadow: 0 18px 48px color-mix(in oklch, var(--foreground) 18%, transparent);
-    }
-    @media (prefers-reduced-motion: reduce) { .panel { box-shadow: none; } }
-  </style>
 </head>
 <body>
-  <main class="min-vh-100 position-relative p-4 md:p-7">
-    <div class="mx-auto" style="max-width: 40rem" aria-hidden="true">
+  <main class="min-vh-100 p-4 md:p-7">
+    <div class="mx-auto" style="max-width: 40rem">
       <p class="fg-3 small mb-1">Billing</p>
       <h1 class="h2 mb-3" style="letter-spacing: -0.04em">Your plan</h1>
       <p class="mb-4">You are on Starter. Upgrade when you need more seats or advanced reports.</p>
-      <button type="button" class="btn btn-solid theme-primary">Compare upgrade</button>
-    </div>
-
-    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-4 backdrop" role="presentation">
-      <div role="dialog" aria-modal="true" aria-labelledby="upgrade-title" class="p-4 md:p-5 panel">
-        <div class="d-flex align-items-start justify-content-between gap-3 mb-4">
-          <div>
-            <span class="badge badge-outline mb-2">Upgrade</span>
-            <h2 id="upgrade-title" class="h4 mb-1" style="letter-spacing: -0.03em">Move to Pro</h2>
-            <p class="fg-3 small mb-0">Keep your data. Unlock the next tier today.</p>
-          </div>
-          <button type="button" class="btn btn-text btn-icon btn-sm" aria-label="Close upgrade dialog"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="btn btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#upgrade-dialog" aria-haspopup="dialog" aria-controls="upgrade-dialog">Compare upgrade</button>
+      <dialog class="dialog" id="upgrade-dialog" open aria-labelledby="upgrade-title" aria-describedby="upgrade-desc" style="width: min(100%, 34rem)">
+        <div class="dialog-header">
+          <span class="badge badge-outline align-self-start">Upgrade</span>
+          <h2 class="dialog-title" id="upgrade-title">Move to Pro</h2>
+          <p class="dialog-description" id="upgrade-desc">Keep your data. Unlock the next tier today.</p>
         </div>
-
-        <div class="d-grid grid-cols-2 gap-3 mb-4">
+        <div class="d-grid grid-cols-2 gap-3">
           <div class="border rounded-3 p-3">
             <p class="fg-3 small mb-1">Current</p>
             <p class="fw-semibold mb-1">Starter</p>
             <p class="mb-3"><span class="h4 mb-0" style="letter-spacing: -0.03em">$12</span><span class="fg-3 small">/mo</span></p>
             <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-              <li class="d-flex align-items-start gap-2 small"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 1 workspace</li>
-              <li class="d-flex align-items-start gap-2 small"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 3 seats</li>
-              <li class="d-flex align-items-start gap-2 small"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Basic reports</li>
+              <li class="d-flex align-items-start gap-2 small"><svg class="flex-shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 1 workspace</li>
+              <li class="d-flex align-items-start gap-2 small"><svg class="flex-shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 3 seats</li>
+              <li class="d-flex align-items-start gap-2 small"><svg class="flex-shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Basic reports</li>
             </ul>
           </div>
           <div class="rounded-3 p-3" style="background: var(--foreground); color: var(--background)">
@@ -55,22 +39,22 @@
             <p class="fw-semibold mb-1" style="color: inherit">Pro</p>
             <p class="mb-3" style="color: inherit"><span class="h4 mb-0" style="color: inherit; letter-spacing: -0.03em">$29</span><span class="small" style="opacity: 0.78">/mo</span></p>
             <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-              <li class="d-flex align-items-start gap-2 small"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Unlimited workspaces</li>
-              <li class="d-flex align-items-start gap-2 small"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 10 seats</li>
-              <li class="d-flex align-items-start gap-2 small"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Advanced reports</li>
-              <li class="d-flex align-items-start gap-2 small"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Priority support</li>
+              <li class="d-flex align-items-start gap-2 small"><svg class="flex-shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Unlimited workspaces</li>
+              <li class="d-flex align-items-start gap-2 small"><svg class="flex-shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 10 seats</li>
+              <li class="d-flex align-items-start gap-2 small"><svg class="flex-shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Advanced reports</li>
+              <li class="d-flex align-items-start gap-2 small"><svg class="flex-shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Priority support</li>
             </ul>
           </div>
         </div>
-
-        <hr class="mb-4">
-
-        <div class="d-flex flex-wrap gap-2">
-          <button type="button" class="btn btn-solid theme-primary flex-grow-1">Upgrade to Pro</button>
-          <button type="button" class="btn btn-outline flex-grow-1">Stay on Starter</button>
+        <div class="dialog-footer">
+          <button type="button" class="btn btn-outline" data-bs-dismiss="dialog">Stay on Starter</button>
+          <button type="button" class="btn btn-solid theme-primary">Upgrade to Pro</button>
         </div>
-      </div>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </dialog>
     </div>
   </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
 </body>
 </html>

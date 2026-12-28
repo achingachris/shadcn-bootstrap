@@ -37,6 +37,7 @@ export function Announcement() {
         </NavbarContent>
       </Navbar>
       <main className="p-7">
+        <h1 className="visually-hidden">Home</h1>
         <p className="fg-3 mb-0" style={{ maxWidth: "36rem" }}>
           The bar sits above the navbar and leaves when it is dismissed. It is a region, so it has a name.
         </p>

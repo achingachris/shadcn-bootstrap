@@ -23,16 +23,6 @@
       "framework": "react"
     },
     {
-      "path": "vue/ChartAreaStackedExpand.vue",
-      "type": "component",
-      "framework": "vue"
-    },
-    {
-      "path": "angular/chart-area-stacked-expand.ts",
-      "type": "component",
-      "framework": "angular"
-    },
-    {
       "path": "html/chart-area-stacked-expand.html",
       "type": "page",
       "framework": "html",

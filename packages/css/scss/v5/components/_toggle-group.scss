@@ -37,11 +37,15 @@
       color: var(--bs-btn-active-color);
       background-color: var(--bs-btn-active-bg);
       border-color: var(--bs-btn-active-border-color);
+
+      @include forced-selected;
     }
 
     &:has(> input:focus-visible) {
       z-index: 3; // the ring stays above the neighbors
       box-shadow: var(--bs-btn-focus-box-shadow);
+
+      @include forced-focus-ring;
     }
 
     &:has(> input:disabled) {

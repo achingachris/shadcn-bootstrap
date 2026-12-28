@@ -84,7 +84,7 @@ export default function Page() {
           </p>
         ) : null}
         <div className="border" style={{ borderRadius: "var(--radius)" }}>
-          <Table>
+          <Table aria-label="Data requests">
             <TableHeader>
               <TableRow>
                 <TableHead>Type</TableHead>

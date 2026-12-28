@@ -30,7 +30,7 @@ export function LanguageSwitcher() {
         <span className="fw-medium">Acme</span>
         <DropdownMenu className="ms-auto">
           <DropdownMenuTrigger asChild data-bs-placement="bottom-end" data-bs-offset="0,8">
-            <Button variant="outline" size="sm" className="gap-2" aria-label={`Language: ${language.name}`}>
+            <Button variant="outline" size="sm" className="gap-2" aria-label={`Language: ${language.code} (${language.name})`}>
               <Globe />
               {language.code}
             </Button>

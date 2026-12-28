@@ -27,36 +27,6 @@
       "path": "react/resizable.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/ResizablePanelGroup.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/ResizablePanel.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/ResizableHandle.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/resizable.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],

@@ -21,12 +21,10 @@
         <span class="input-group-text" data-align="inline-start"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
         <input class="form-control" aria-label="Search catalog" aria-autocomplete="list" aria-controls="suggest-list" placeholder="Search components, blocks, docs" value="cal">
       </div>
-      <div id="suggest-list" role="listbox" class="border mt-2 p-2" style="border-radius: var(--radius)">
-        <div class="mb-2">
-          <p class="small fg-3 text-uppercase px-2 mb-1" style="letter-spacing: 0.06em">Components</p>
-          <ul class="list-unstyled mb-0">
-            <li><button type="button" role="option" aria-selected="false" class="w-100 text-start border-0 py-2 px-2 bg-transparent" style="border-radius: var(--radius); cursor: pointer"><mark class="bg-subtle-warning px-0">Cal</mark>endar</button></li>
-          </ul>
+      <div id="suggest-list" role="listbox" aria-label="Suggestions" class="border mt-2 p-2" style="border-radius: var(--radius)">
+        <div class="mb-2" role="group" aria-labelledby="suggest-components">
+          <p id="suggest-components" class="small fg-3 text-uppercase px-2 mb-1" style="letter-spacing: 0.06em">Components</p>
+          <button type="button" role="option" aria-selected="false" class="w-100 text-start border-0 py-2 px-2 bg-transparent" style="border-radius: var(--radius); cursor: pointer"><mark class="bg-subtle-warning px-0">Cal</mark>endar</button>
         </div>
       </div>
     </div>

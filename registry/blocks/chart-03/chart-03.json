@@ -16,14 +16,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "640px"
   },
@@ -39,18 +31,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/charts/chart-03/page.module.css"
-    },
-    {
-      "path": "vue/pages/charts/chart-03/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/charts/chart-03/index.vue"
-    },
-    {
-      "path": "angular/app/charts/chart-03/chart-03-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/charts/chart-03/chart-03-page.ts"
     },
     {
       "path": "html/chart-03.html",

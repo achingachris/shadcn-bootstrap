@@ -60,7 +60,7 @@ What it can't switch are the few rules Bootstrap writes for `[data-bs-theme="dar
 
 ## Add a toggle
 
-A toggle sets `data-bs-theme` on `<html>` and remembers the choice. Give it a **System** option too: it forgets the choice and looks the system's mode up. Removing the attribute isn't enough, since that means light. Run the snippet in the preview; it toggles that preview only. Each framework guide has the same toggle as a component: [React](/docs/v5/frameworks/react/#dark-mode), [Next.js](/docs/v5/frameworks/next/#dark-mode), [Vue](/docs/v5/frameworks/vue/#dark-mode), [Angular](/docs/v5/frameworks/angular/#dark-mode).
+A toggle sets `data-bs-theme` on `<html>` and remembers the choice. Give it a **System** option too: it forgets the choice and looks the system's mode up. Removing the attribute isn't enough, since that means light. Run the snippet in the preview; it toggles that preview only. The React and Next.js guides have the same toggle as a component: [React](/docs/v5/frameworks/react/#dark-mode), [Next.js](/docs/v5/frameworks/next/#dark-mode).
 
 <V5Example code={modeToggleHtml} title="Light, Dark and System" minHeight="8rem" />
 
@@ -87,7 +87,7 @@ export const midnightCss = `[data-bs-theme="midnight"] {
   --accent: oklch(0.33 0.055 265);
   --accent-foreground: oklch(0.96 0.01 265);
   --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
+  --input: oklch(1 0 0 / 36%);
   --ring: oklch(0.75 0.13 245);
 }`;
 
@@ -126,6 +126,10 @@ export const midnightV6 = `<div data-bs-theme="midnight" class="bg-body rounded-
 ## Sass: `$color-mode-type`
 
 If you compile Bootstrap from Sass, `$color-mode-type` decides what its dark rules hang on: the attribute (`data`, the default) or `@media (prefers-color-scheme: dark)` (`media-query`). With `media-query` Bootstrap follows the system and ignores `data-bs-theme`. The tokens still follow the attribute, so add the CSS from [Follow the system](#follow-the-system) and leave the attribute out. See [Sass](/docs/v5/customize/sass/).
+
+## Part of a page in production
+
+A nested `data-bs-theme` works as is on a page that links the CSS files. Vite 8 and Next.js 16 rewrite `light-dark()` for older browsers in a production build, and the nested section then keeps the page's colors. One setting stops that: `cssTarget` in [Vite](/docs/v5/frameworks/react/#light-or-dark-on-part-of-a-page), `browserslist` in [Next.js](/docs/v5/frameworks/next/#light-or-dark-on-part-of-a-page). `init` prints it when your project needs it. A mode set on `<html>` works with or without it.
 
 ## Why `light-dark()`
 

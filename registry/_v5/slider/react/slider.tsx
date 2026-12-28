@@ -24,14 +24,32 @@ function Slider({
   step = 1,
   onValueChange,
   onChange,
+  ref,
   ...props
 }: SliderProps) {
   const [inner, setInner] = React.useState(defaultValue ?? min);
+  const input = React.useRef<HTMLInputElement>(null);
+  React.useImperativeHandle(ref, () => input.current as HTMLInputElement);
   const current = value ?? inner;
   const fill = max > min ? (current - min) / (max - min) : 0;
 
+  // React keeps the value, so resetting the form has to put the first one back.
+  const [initial] = React.useState(inner);
+  React.useEffect(() => {
+    let timeout: number | undefined;
+    const onReset = (event: Event) => {
+      if (event.target === input.current?.form) timeout = window.setTimeout(() => !event.defaultPrevented && setInner(initial));
+    };
+    document.addEventListener("reset", onReset);
+    return () => {
+      window.clearTimeout(timeout);
+      document.removeEventListener("reset", onReset);
+    };
+  }, [initial]);
+
   return (
     <input
+      ref={input}
       type="range"
       data-slot="slider"
       className={cn("form-range", className)}

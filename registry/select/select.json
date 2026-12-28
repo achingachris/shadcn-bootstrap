@@ -36,50 +36,6 @@
     {
       "path": "react/select.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Select.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/SelectContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/SelectGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/SelectItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/SelectLabel.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/SelectSeparator.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/SelectTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/SelectValue.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/select.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [
@@ -95,6 +51,13 @@
     "--input",
     "--ring",
     "--destructive",
+    "--foreground",
+    "--sb-menu-ring-opacity",
     "--radius"
+  ],
+  "notes": [
+    "Arrow Down, Arrow Up, Enter and Space open the list. Arrow Down opens it on the first option and Arrow Up on the last. The arrow keys, Home and End then move through every option, across groups and past disabled ones; Escape closes it. There is no type-to-jump (typeahead).",
+    "Name the trigger: a <a href=\"/docs/components/label/\">Label</a> for its <code>id</code>, or an <code>aria-label</code>.",
+    "Bootstrap 6 alpha.2 loses these keys when options sit in a <code>.select-group</code>. The React component corrects it. In plain HTML add the script below when you use groups; it is safe to keep once Bootstrap fixes it."
   ]
 }

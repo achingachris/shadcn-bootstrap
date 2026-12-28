@@ -26,11 +26,11 @@ interface Entry {
 }
 
 const entries: Entry[] = [
-  { id: "f1", name: "Blocks", kind: "folder", size: "—", updated: "Today", parent: "root" },
-  { id: "f2", name: "Themes", kind: "folder", size: "—", updated: "Yesterday", parent: "root" },
+  { id: "f1", name: "Blocks", kind: "folder", size: "-", updated: "Today", parent: "root" },
+  { id: "f2", name: "Themes", kind: "folder", size: "-", updated: "Yesterday", parent: "root" },
   { id: "f3", name: "README.md", kind: "file", size: "12 KB", updated: "Today", parent: "root" },
   { id: "f4", name: "AGENTS.md", kind: "file", size: "48 KB", updated: "Today", parent: "root" },
-  { id: "f5", name: "productivity-01", kind: "folder", size: "—", updated: "Today", parent: "f1" },
+  { id: "f5", name: "productivity-01", kind: "folder", size: "-", updated: "Today", parent: "f1" },
   { id: "f6", name: "productivity-01.json", kind: "file", size: "1 KB", updated: "Today", parent: "f1" },
   { id: "f7", name: "page.tsx", kind: "file", size: "6 KB", updated: "Today", parent: "f5" },
   { id: "f8", name: "themes.mjs", kind: "file", size: "22 KB", updated: "Mon", parent: "f2" },

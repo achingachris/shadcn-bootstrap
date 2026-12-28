@@ -22,18 +22,6 @@
       "target": "app/overlays/spinners/page.module.css"
     },
     {
-      "path": "vue/pages/overlays/spinners/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/overlays/spinners/index.vue"
-    },
-    {
-      "path": "angular/app/overlays/spinners/spinners-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/overlays/spinners/spinners-page.ts"
-    },
-    {
       "path": "html/overlay-16.html",
       "type": "page",
       "framework": "html",

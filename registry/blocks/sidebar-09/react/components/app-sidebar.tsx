@@ -234,7 +234,7 @@ export function AppSidebar({ className, ...props }: React.ComponentProps<typeof 
               <Switch id={unreadsId} className="shadow-none" />
             </div>
           </div>
-          <SidebarInput placeholder="Type to search..." />
+          <SidebarInput placeholder="Type to search..." aria-label="Search mail" />
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup className="px-0">

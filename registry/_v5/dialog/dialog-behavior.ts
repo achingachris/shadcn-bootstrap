@@ -35,7 +35,9 @@ export function connectDialog(element: HTMLElement): () => void {
 
   on("hidden", () => {
     open = false;
-    if (document.activeElement !== document.body || !(opener instanceof HTMLElement)) return;
+    // The browser may not have noticed yet that the control with focus is hidden with the dialog.
+    const lost = document.activeElement === document.body || element.contains(document.activeElement);
+    if (!lost || !(opener instanceof HTMLElement)) return;
     // A menu item is hidden again by now: go back to its menu's trigger.
     const target = opener.checkVisibility() ? opener : opener.closest(".dropdown")?.querySelector<HTMLElement>('[data-bs-toggle="dropdown"]');
     target?.focus();

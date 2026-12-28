@@ -7,11 +7,18 @@
 # because releases created with GITHUB_TOKEN don't start other workflows. The file
 # name must stay publish.yml: npm's trusted publisher is registered for it.
 #
-# Versions here run 0.0.4, 0.0.41 ... 0.0.49, 0.0.5. npm ranks them as integers, so
-# 0.0.5 sorts below 0.0.41 and npm won't apply the `latest` tag on its own. The
-# publish step passes `--tag latest` explicitly. To publish a release whose npm
-# publish failed, run this workflow by hand (Actions > Publish > Run workflow) with
-# the release's tag.
+# Versions are semver: `fix:` bumps the patch, `feat:` the minor, a breaking change the minor
+# before 1.0 and the major after it. `docs:`, `chore:`, `test:` and `ci:` commits don't open
+# a release. A pre-release (0.3.0-beta.1) goes out under the `next` dist-tag, everything else
+# under `latest`. AGENTS.md, "Git and releases", has the rules.
+#
+# To publish a release whose npm publish failed, run this workflow by hand (Actions > Publish
+# > Run workflow) with the release's tag.
+#
+# Pull requests opened with GITHUB_TOKEN don't start workflows, so CI never runs on the release
+# PR. With a GitHub App configured (the RELEASE_APP_CLIENT_ID variable and the
+# RELEASE_APP_PRIVATE_KEY secret), release-please uses the App's token and CI runs. Without them
+# it falls back to GITHUB_TOKEN.
 name: Publish
 
 on:
@@ -41,9 +48,18 @@ jobs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
-      - id: release
-        uses: googleapis/release-please-action@v4
+      - id: app-token
+        if: vars.RELEASE_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - id: release
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          token: ${{ steps.app-token.outputs.token || github.token }}
           target-branch: main
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
@@ -58,16 +74,40 @@ jobs:
       contents: read
       id-token: write # OIDC token for npm trusted publishing
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      # No cache: this job can publish, so it takes nothing an earlier run left behind.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-          cache: npm
+          package-manager-cache: false
       # Trusted publishing needs npm 11.5.1+, staged publishing 11.15+.
       - run: npm install -g npm@11
       - run: npm ci
+      - run: npm run lint
+      # Builds the CSS, registry and CLI, then runs Vitest.
+      - run: npm test
       - run: npm run build
-      - run: npm publish --tag latest
+      - name: Publish to npm
+        env:
+          RELEASE_TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "v$version" != "$RELEASE_TAG" ]; then
+            echo "::error::$RELEASE_TAG has version $version in package.json."
+            exit 1
+          fi
+          case "$version" in
+            *-*) tag=next ;;
+            *)
+              # Publishing an older release late must not move `latest` back.
+              latest=$(npm view shadcn-bootstrap dist-tags.latest)
+              newest=$(printf '%s\n' "$version" "$latest" | sort -V | tail -n 1)
+              if [ "$newest" = "$version" ]; then tag=latest; else tag=previous; fi
+              ;;
+          esac
+          echo "Publishing $version under the $tag tag"
+          npm publish --tag "$tag"

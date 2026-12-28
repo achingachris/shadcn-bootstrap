@@ -37,8 +37,13 @@ type TraceLineProps = React.ComponentProps<"span"> & {
 };
 
 function TraceLine({ className, status, children, ...props }: TraceLineProps) {
+  // As the child of <TraceCollapsibleTrigger asChild>, the line is what opens the details: only a
+  // button takes focus and may carry aria-expanded.
+  const isTrigger = "data-bs-toggle" in props;
+  const Comp = (isTrigger ? "button" : "span") as "span";
   return (
-    <span
+    <Comp
+      {...(isTrigger && { type: "button" })}
       data-slot="trace-line"
       data-status={status}
       className={cn("trace-line", status && statuses[status], className)}
@@ -46,7 +51,7 @@ function TraceLine({ className, status, children, ...props }: TraceLineProps) {
     >
       {status && <span className="visually-hidden">{statusLabels[status]}</span>}
       {children}
-    </span>
+    </Comp>
   );
 }
 

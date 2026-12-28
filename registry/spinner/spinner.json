@@ -22,18 +22,6 @@
     {
       "path": "react/spinner.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Spinner.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/spinner.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

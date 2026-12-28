@@ -27,18 +27,6 @@
       "target": "app/settings/webhooks/page.tsx"
     },
     {
-      "path": "vue/pages/settings/webhooks/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/settings/webhooks/index.vue"
-    },
-    {
-      "path": "angular/app/settings/webhooks/webhooks-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/settings/webhooks/webhooks-page.ts"
-    },
-    {
       "path": "html/settings-13.html",
       "type": "page",
       "framework": "html",

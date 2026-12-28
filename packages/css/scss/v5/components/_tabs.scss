@@ -100,6 +100,11 @@
   }
 }
 
+// As specific as Bootstrap's .nav-tabs, .nav-pills and .nav-underline colors, and after them.
+.nav .nav-link.active {
+  @include forced-selected;
+}
+
 .nav-fill,
 .nav-justified {
   --bs-nav-link-justify: center;

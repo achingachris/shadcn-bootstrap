@@ -18,12 +18,12 @@
         <h1 class="h2 mb-0" style="letter-spacing: -0.04em">Leaderboard</h1>
       </div>
       <div class="d-inline-flex border p-1 gap-1" style="border-radius: var(--radius)" role="group" aria-label="Leaderboard period">
-        <button type="button" class="btn btn-solid theme-primary btn-sm">This week</button>
-        <button type="button" class="btn btn-text btn-sm">This quarter</button>
+        <button type="button" class="btn btn-solid theme-primary btn-sm" aria-pressed="true">This week</button>
+        <button type="button" class="btn btn-text btn-sm" aria-pressed="false">This quarter</button>
       </div>
     </header>
     <div class="row g-3">
-      <div class="col-12 md:col-4">
+      <div class="md:col-4">
         <article class="border p-4 h-100 d-flex flex-column gap-3" style="border-radius: var(--radius)">
           <div class="d-flex align-items-center justify-content-between">
             <span class="badge "><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>#1</span>
@@ -39,7 +39,7 @@
           <strong class="h3 mb-0" style="letter-spacing: -0.03em; font-variant-numeric: tabular-nums">$84,200</strong>
         </article>
       </div>
-      <div class="col-12 md:col-4">
+      <div class="md:col-4">
         <article class="border p-4 h-100 d-flex flex-column gap-3" style="border-radius: var(--radius)">
           <div class="d-flex align-items-center justify-content-between">
             <span class="badge badge-outline">#2</span>
@@ -55,7 +55,7 @@
           <strong class="h3 mb-0" style="letter-spacing: -0.03em; font-variant-numeric: tabular-nums">$61,500</strong>
         </article>
       </div>
-      <div class="col-12 md:col-4">
+      <div class="md:col-4">
         <article class="border p-4 h-100 d-flex flex-column gap-3" style="border-radius: var(--radius)">
           <div class="d-flex align-items-center justify-content-between">
             <span class="badge badge-outline">#3</span>
@@ -73,8 +73,8 @@
       </div>
     </div>
     <div class="border" style="border-radius: var(--radius)">
-      <div class="table-container">
-        <table class="table mb-0">
+      <div class="table-container" tabindex="0" role="group" aria-label="Leaderboard">
+        <table class="table">
           <thead><tr><th style="width: 3.5rem">Rank</th><th>Representative</th><th>Segment</th><th class="text-end">Deals</th><th class="text-end">Closed won</th></tr></thead>
           <tbody>
             <tr><td class="font-monospace fg-3">#1</td><td class="fw-medium">Amara Osei</td><td class="fg-3 small">Enterprise</td><td class="text-end font-monospace">6</td><td class="text-end font-monospace fw-medium">$84,200</td></tr>

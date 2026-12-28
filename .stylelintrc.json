@@ -1,6 +1,7 @@
 {
   "extends": [
-    "stylelint-config-standard-scss"
+    "stylelint-config-standard-scss",
+    "./stylelint-logical.json"
   ],
   "rules": {
     "custom-property-pattern": null,

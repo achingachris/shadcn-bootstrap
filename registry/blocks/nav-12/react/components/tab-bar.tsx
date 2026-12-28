@@ -17,10 +17,10 @@ export function TabBar() {
   const tab = tabs.find((item) => item.id === current) ?? tabs[0];
 
   return (
-    <div className="d-flex min-vh-100 align-items-center justify-content-center p-4 bg-1">
+    <main className="d-flex min-vh-100 align-items-center justify-content-center p-4 bg-1">
       <div className={styles.phone}>
-        <header className="d-flex align-items-center border-bottom px-4 fw-medium" style={{ height: "3.5rem" }}>
-          {tab.label}
+        <header className="d-flex align-items-center border-bottom px-4" style={{ height: "3.5rem" }}>
+          <h1 className="fs-md fw-medium lh-md mb-0">{tab.label}</h1>
         </header>
         <div className={styles.body}>
           <p className="mb-0">{tab.body}</p>
@@ -43,6 +43,6 @@ export function TabBar() {
           })}
         </nav>
       </div>
-    </div>
+    </main>
   );
 }

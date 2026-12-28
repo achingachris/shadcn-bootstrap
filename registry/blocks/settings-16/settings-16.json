@@ -27,18 +27,6 @@
       "target": "app/settings/sso/page.tsx"
     },
     {
-      "path": "vue/pages/settings/sso/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/settings/sso/index.vue"
-    },
-    {
-      "path": "angular/app/settings/sso/sso-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/settings/sso/sso-page.ts"
-    },
-    {
       "path": "html/settings-16.html",
       "type": "page",
       "framework": "html",

@@ -30,6 +30,9 @@ export default function Page() {
         <p className="fg-3 mb-0" style={{ fontVariantNumeric: "tabular-nums" }}>
           {items.length} item{items.length === 1 ? "" : "s"}
         </p>
+        <p className="visually-hidden" role="status">
+          {moved ? `${moved} moved to cart` : ""}
+        </p>
       </header>
 
       {items.length === 0 ? (
@@ -60,12 +63,12 @@ export default function Page() {
                       type="button"
                       size="sm"
                       onClick={() => {
-                        setMoved(item.id);
+                        setMoved(item.name);
                         setItems((prev) => prev.filter((row) => row.id !== item.id));
                       }}
                     >
                       <ShoppingBag size={14} aria-hidden="true" />
-                      {moved === item.id ? "Moved" : "Move to cart"}
+                      Move to cart
                     </Button>
                     <Button
                       type="button"

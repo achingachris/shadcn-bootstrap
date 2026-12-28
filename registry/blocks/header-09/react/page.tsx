@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -24,9 +23,11 @@ export default function Page() {
           The gradient drifts behind the type. When the reader prefers less motion, it holds still.
         </p>
         <div className="d-flex flex-wrap justify-content-center gap-2">
-          <Button size="lg" className="gap-2">
-            Get started
-            <ArrowRight />
+          <Button size="lg" className="gap-2" asChild>
+            <a href="#">
+              Get started
+              <ArrowRight />
+            </a>
           </Button>
           <Button
             size="lg"
@@ -42,8 +43,9 @@ export default function Page() {
               "--bs-btn-active-bg": "rgb(255 255 255 / 20%)",
               "--bs-btn-active-border-color": "white",
             } as React.CSSProperties}
+            asChild
           >
-            See the still version
+            <a href="#">See the still version</a>
           </Button>
         </div>
       </div>

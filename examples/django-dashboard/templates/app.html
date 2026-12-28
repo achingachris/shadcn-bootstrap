@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block body %}
+<a class="skip-link btn btn-solid theme-primary" href="#content">Skip to content</a>
+<div class="sidebar-wrapper" style="--sb-sidebar-width: 16rem; --header-height: 3rem">
+  <dialog class="sidebar md:drawer drawer-start" id="sidebar" aria-label="Sidebar" data-state="expanded" data-collapsible="offcanvas" data-variant="inset" data-side="left">
+    <div class="sidebar-inner">
+      <div class="sidebar-header">
+        <ul class="sidebar-menu">
+          <li class="sidebar-menu-item"><a href="{% url 'documents:list' %}" class="sidebar-menu-button p-2"><span class="fs-md fw-semibold">Acme Inc.</span></a></li>
+        </ul>
+      </div>
+      <div class="sidebar-content">
+        <nav class="sidebar-group" aria-label="Main">
+          <div class="sidebar-group-content">
+            <ul class="sidebar-menu">
+              {% url 'documents:list' as list_url %}{% url 'documents:create' as create_url %}
+              <li class="sidebar-menu-item">
+                <a href="{{ list_url }}" class="sidebar-menu-button{% if request.path == list_url %} active{% endif %}"{% if request.path == list_url %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18"/><path d="M3 12h18"/><path d="M3 19h18"/></svg><span>Documents</span></a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="{{ create_url }}" class="sidebar-menu-button{% if request.path == create_url %} active{% endif %}"{% if request.path == create_url %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>New document</span></a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <div class="d-flex align-items-center justify-content-between gap-3 p-2 fs-sm">
+          <span class="text-truncate">{{ user.get_username }}</span>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}{% include "ui/button.html" with label="Log out" type="submit" variant="outline" size="sm" only %}</form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <main class="sidebar-inset" id="content" tabindex="-1">
+    <header class="d-flex flex-shrink-0 align-items-center gap-3 border-bottom px-5" style="height: var(--header-height)">
+      <span class="sidebar-trigger">
+        <button type="button" class="btn btn-text btn-icon btn-sm sidebar-trigger-mobile" data-bs-toggle="drawer" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open the sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
+      </span>
+      <h1 class="m-0 fs-md fw-medium">{% block heading %}Documents{% endblock %}</h1>
+      <div class="ms-auto">{% include "_color_mode.html" %}</div>
+    </header>
+    <div class="main d-flex flex-column gap-5 p-5">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import { Bold, Italic, List, ListOrdered, Underline } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -13,8 +12,6 @@ function run(command: string, value?: string) {
 }
 
 export default function Page() {
-  const editorRef = useRef<HTMLDivElement>(null);
-
   return (
     <main className="p-4 md:p-7 mx-auto d-flex flex-column gap-3" style={{ maxWidth: "40rem" }}>
       <header>
@@ -25,7 +22,13 @@ export default function Page() {
       </header>
 
       <div className="border" style={{ borderRadius: "var(--radius)" }}>
-        <div className="d-flex flex-wrap align-items-center gap-1 p-2 border-bottom" role="toolbar" aria-label="Formatting">
+        <div
+          className="d-flex flex-wrap align-items-center gap-1 p-2 border-bottom"
+          role="toolbar"
+          aria-label="Formatting"
+          // Keeps the selection in the editor while a button is pressed.
+          onMouseDown={(event) => event.preventDefault()}
+        >
           <Button type="button" size="sm" variant="ghost" aria-label="Bold" onClick={() => run("bold")}>
             <Bold size={14} aria-hidden="true" />
           </Button>
@@ -44,14 +47,12 @@ export default function Page() {
           </Button>
         </div>
         <div
-          ref={editorRef}
           className={styles.editor}
           contentEditable
           suppressContentEditableWarning
           role="textbox"
           aria-multiline="true"
           aria-label="Post body"
-          data-placeholder="Write your post"
         >
           <p>Ship the form blocks with clear labels and short helper text.</p>
         </div>

@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "badge",
+    "button",
     "input",
     "input-group",
     "native-select"
@@ -16,14 +17,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "540px"
   },
@@ -33,18 +26,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/data/card-list/page.tsx"
-    },
-    {
-      "path": "vue/pages/data/card-list/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/data/card-list/index.vue"
-    },
-    {
-      "path": "angular/app/data/card-list/card-list-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/data/card-list/card-list-page.ts"
     },
     {
       "path": "html/data-11.html",

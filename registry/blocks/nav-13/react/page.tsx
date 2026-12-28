@@ -9,7 +9,7 @@ import {
 
 export default function Page() {
   return (
-    <div className="d-flex min-vh-100 flex-column gap-4 p-7">
+    <main className="d-flex min-vh-100 flex-column gap-4 p-7">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -36,6 +36,6 @@ export default function Page() {
         </p>
         <div className="bg-1 rounded-7" style={{ height: "12rem" }} />
       </div>
-    </div>
+    </main>
   );
 }

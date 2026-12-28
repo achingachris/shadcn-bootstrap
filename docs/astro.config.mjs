@@ -12,9 +12,9 @@ const registryDir = join(repoRoot, "registry");
 
 // Docs rule: every snippet shows its output. HTML/CSS snippets go through <Example>
 // (rendered output above the code) and shell commands through <Terminal> (output below).
-// Framework code (JSX/TSX, Vue SFCs) also goes through <Example> with its rendered output.
+// Framework code (JSX/TSX) also goes through <Example> with its rendered output.
 // A bare fenced block for any of those languages in an .mdx page fails the build.
-const BANNED_FENCE = /^\s*(`{3,}|~{3,})\s*(html|css|scss|sass|jsx|tsx|vue|bash|sh|shell|zsh|console)\b/im;
+const BANNED_FENCE = /^\s*(`{3,}|~{3,})\s*(html|css|scss|sass|jsx|tsx|bash|sh|shell|zsh|console)\b/im;
 
 /** @returns {import("vite").Plugin} */
 function snippetsNeedOutput() {
@@ -27,7 +27,7 @@ function snippetsNeedOutput() {
       if (match) {
         const line = code.slice(0, match.index).split("\n").length;
         this.error(
-          `${id}:${line}: bare \`\`\`${match[2]} fence. Snippets must show their output: use <Example> for HTML/CSS/JSX/Vue or <Terminal> for commands.`,
+          `${id}:${line}: bare \`\`\`${match[2]} fence. Snippets must show their output: use <Example> for HTML/CSS/JSX or <Terminal> for commands.`,
         );
       }
     },
@@ -79,8 +79,13 @@ export default defineConfig({
   // Pages render in worker threads, one per CPU: most of the build is syntax highlighting, which
   // is CPU-bound. Astro's default leaves a CPU for the main thread, which only waits here.
   experimental: { parallelPrerender: { workers: availableParallelism() } },
-  // Footer moved from Components to UI Blocks; keep its old address working.
+  // Old addresses: Footer moved from Components to UI Blocks, and the Vue and Angular guides are gone
+  // (0.0.9 is the last version with those components).
   redirects: {
+    "/docs/frameworks/vue/": "/docs/cli/",
+    "/docs/frameworks/angular/": "/docs/cli/",
+    "/docs/v5/frameworks/vue/": "/docs/v5/cli/",
+    "/docs/v5/frameworks/angular/": "/docs/v5/cli/",
     "/docs/components/footer/": "/docs/blocks/footer/",
     "/docs/blocks/login/": "/docs/blocks/auth/",
     "/docs/blocks/signup/": "/docs/blocks/auth/",

@@ -98,6 +98,7 @@ export default function Page() {
                 <li key={note.id} className={idx > 0 ? "border-top" : ""}>
                   <button
                     type="button"
+                    aria-current={note.id === selected.id ? "true" : undefined}
                     onClick={() => setSelectedId(note.id)}
                     className={`w-100 text-start border-0 p-3 d-flex flex-column gap-1 ${
                       note.id === selected.id ? "bg-1" : "bg-transparent"

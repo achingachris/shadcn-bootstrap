@@ -61,6 +61,8 @@
 
     &.active {
       border-inline-start-color: var(--sb-scrollspy-indicator);
+
+      @include forced-selected;
     }
 
     &:focus-visible {

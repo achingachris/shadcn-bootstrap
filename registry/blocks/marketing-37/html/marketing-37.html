@@ -10,29 +10,32 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .rail {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0;
-      padding: 0;
-      margin: 0;
-      list-style: none;
-    }
-    .item {
-      padding: 1.25rem 1.5rem 1.5rem 0;
-      border-top: 1px solid var(--border);
-    }
-    .year {
-      margin-bottom: 0.75rem;
-      font-size: clamp(2.25rem, 4vw, 3.25rem);
-      font-variant-numeric: tabular-nums;
-      font-weight: 500;
-      line-height: 1;
-      letter-spacing: -0.05em;
-    }
-    @media (min-width: 992px) {
+    @layer custom {
       .rail {
-        grid-template-columns: repeat(4, 1fr);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .rail-item {
+        padding-block: 1.25rem 1.5rem;
+        padding-inline: 0 1.5rem;
+        border-top: 1px solid var(--border);
+      }
+      .year {
+        margin-bottom: 0.75rem;
+        font-size: clamp(2.25rem, 4vw, 3.25rem);
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -0.05em;
+      }
+      @media (min-width: 992px) {
+        .rail {
+          grid-template-columns: repeat(4, 1fr);
+        }
       }
     }
   </style>
@@ -41,22 +44,22 @@
   <section class="px-7 py-11">
     <h2 class="visually-hidden">A short history</h2>
     <ol class="rail">
-      <li class="item">
+      <li class="rail-item">
         <p class="year">2019</p>
         <h3 class="h5 mb-2">The first project</h3>
         <p class="fg-3 mb-0">We built Acme to run our own work, and we kept the parts we opened every day.</p>
       </li>
-      <li class="item">
+      <li class="rail-item">
         <p class="year">2021</p>
         <h3 class="h5 mb-2">Other teams</h3>
         <p class="fg-3 mb-0">Northwind asked to use it. We charged for seats and answered the mail ourselves.</p>
       </li>
-      <li class="item">
+      <li class="rail-item">
         <p class="year">2023</p>
         <h3 class="h5 mb-2">The review</h3>
         <p class="fg-3 mb-0">Approval moved onto the project. The side thread went away.</p>
       </li>
-      <li class="item">
+      <li class="rail-item">
         <p class="year">2026</p>
         <h3 class="h5 mb-2">Still small</h3>
         <p class="fg-3 mb-0">The same product, more teams, and a Friday note that still goes out.</p>

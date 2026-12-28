@@ -10,10 +10,12 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .sb-layout { display: grid; grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr); min-height: 36rem; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-    .sb-list { border-inline-end: 1px solid var(--border); background: var(--muted); }
-    .sb-thread-btn[data-active="true"] { background: var(--background); }
-    @media (max-width: 767.98px) { .sb-layout { grid-template-columns: 1fr; min-height: auto; } .sb-list { border-inline-end: 0; border-bottom: 1px solid var(--border); max-height: 14rem; } }
+    @layer custom {
+      .sb-layout { display: grid; grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr); min-height: 36rem; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+      .sb-list { border-inline-end: 1px solid var(--border); background: var(--muted); }
+      .sb-thread-btn[data-active="true"] { background: var(--background); }
+      @media (max-width: 767.98px) { .sb-layout { grid-template-columns: 1fr; min-height: auto; } .sb-list { border-inline-end: 0; border-bottom: 1px solid var(--border); max-height: 14rem; } }
+    }
   </style>
 </head>
 <body>
@@ -23,16 +25,16 @@
         <div class="p-3 d-flex flex-column gap-3">
           <div class="d-flex align-items-center justify-content-between">
             <h1 class="h6 mb-0">Messages</h1>
-            <span class="badge badge-outline">3 new</span>
+            <span class="badge badge-outline">2 new</span>
           </div>
           <div class="position-relative">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="position-absolute top-50 translate-middle-y ms-3 fg-3"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input class="form-control" placeholder="Search threads" aria-label="Search threads" style="padding-inline-start: 2.25rem">
+            <input class="form-control ps-9" placeholder="Search threads" aria-label="Search threads" style="padding-inline-start: 2.25rem">
           </div>
         </div>
         <div class="scroll-area" style="height: 24rem" tabindex="0" role="region" aria-label="Thread list">
           <ul class="list-unstyled mb-0">
-            <li><button type="button" data-active="true" class="w-100 text-start border-0 p-3 d-flex gap-3 sb-thread-btn" style="background: transparent; color: var(--foreground); cursor: pointer"><span class="avatar"><span class="avatar-fallback">DC</span></span><span class="min-w-0 flex-grow-1"><span class="d-flex justify-content-between gap-2"><span class="fw-medium small text-truncate">Design critique</span><span class="fg-3" style="font-size: 0.75rem">2m</span></span><span class="d-flex justify-content-between gap-2 mt-1"><span class="fg-3 text-truncate" style="font-size: 0.8rem">Ship the cover variants before Friday.</span><span class="badge">2</span></span></span></button></li>
+            <li><button type="button" data-active="true" class="w-100 text-start border-0 p-3 d-flex gap-3 sb-thread-btn" aria-current="true" style="background: transparent; color: var(--foreground); cursor: pointer"><span class="avatar"><span class="avatar-fallback">DC</span></span><span class="min-w-0 flex-grow-1"><span class="d-flex justify-content-between gap-2"><span class="fw-medium small text-truncate">Design critique</span><span class="fg-3" style="font-size: 0.75rem">2m</span></span><span class="d-flex justify-content-between gap-2 mt-1"><span class="fg-3 text-truncate" style="font-size: 0.8rem">Ship the cover variants before Friday.</span><span class="badge">2</span></span></span></button></li>
             <li><button type="button" data-active="false" class="w-100 text-start border-0 p-3 d-flex gap-3 sb-thread-btn" style="background: transparent; color: var(--foreground); cursor: pointer"><span class="avatar"><span class="avatar-fallback">ML</span></span><span class="min-w-0 flex-grow-1"><span class="d-flex justify-content-between gap-2"><span class="fw-medium small text-truncate">Mei Lin</span><span class="fg-3" style="font-size: 0.75rem">18m</span></span><span class="d-flex justify-content-between gap-2 mt-1"><span class="fg-3 text-truncate" style="font-size: 0.8rem">Attached the pricing sheet.</span></span></span></button></li>
             <li><button type="button" data-active="false" class="w-100 text-start border-0 p-3 d-flex gap-3 sb-thread-btn" style="background: transparent; color: var(--foreground); cursor: pointer"><span class="avatar"><span class="avatar-fallback">RN</span></span><span class="min-w-0 flex-grow-1"><span class="d-flex justify-content-between gap-2"><span class="fw-medium small text-truncate">Release notes</span><span class="fg-3" style="font-size: 0.75rem">1h</span></span><span class="d-flex justify-content-between gap-2 mt-1"><span class="fg-3 text-truncate" style="font-size: 0.8rem">Can we keep the changelog short?</span></span></span></button></li>
             <li><button type="button" data-active="false" class="w-100 text-start border-0 p-3 d-flex gap-3 sb-thread-btn" style="background: transparent; color: var(--foreground); cursor: pointer"><span class="avatar"><span class="avatar-fallback">SR</span></span><span class="min-w-0 flex-grow-1"><span class="d-flex justify-content-between gap-2"><span class="fw-medium small text-truncate">Samir Rahman</span><span class="fg-3" style="font-size: 0.75rem">Yesterday</span></span><span class="d-flex justify-content-between gap-2 mt-1"><span class="fg-3 text-truncate" style="font-size: 0.8rem">Staging is green on EU.</span><span class="badge">1</span></span></span></button></li>

@@ -63,13 +63,14 @@ export default function Page() {
               const value = index + 1;
               const active = (hover || rating) >= value;
               return (
-                <button
+                <Button
                   key={value}
                   type="button"
                   role="radio"
                   aria-checked={rating === value}
                   aria-label={`${value} star${value === 1 ? "" : "s"}`}
-                  className="btn btn-text p-1"
+                  variant="ghost"
+                  className="p-1"
                   onMouseEnter={() => setHover(value)}
                   onMouseLeave={() => setHover(0)}
                   onFocus={() => setHover(value)}
@@ -77,7 +78,7 @@ export default function Page() {
                   onClick={() => setRating(value)}
                 >
                   <Star size={22} fill={active ? "currentColor" : "none"} aria-hidden="true" />
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -118,14 +119,15 @@ export default function Page() {
                 <span className="text-truncate" style={{ maxInlineSize: "8rem" }}>
                   {name}
                 </span>
-                <button
+                <Button
                   type="button"
-                  className="btn btn-text p-0"
+                  variant="ghost"
+                  className="p-0"
                   aria-label={`Remove ${name}`}
                   onClick={() => setPhotos((prev) => prev.filter((item) => item !== name))}
                 >
                   <X size={14} aria-hidden="true" />
-                </button>
+                </Button>
               </div>
             ))}
             {photos.length < 3 ? (

@@ -56,7 +56,7 @@ export default function Page() {
                     {completed}/{tasks.length}
                   </p>
                   <p className="fg-3 small mb-0">
-                    {completed === tasks.length ? "All steps complete." : `${tasks.length - completed} steps remaining`}
+                    {completed === tasks.length ? "All steps complete." : `${tasks.length - completed} ${tasks.length - completed === 1 ? "step" : "steps"} remaining`}
                   </p>
                 </div>
 

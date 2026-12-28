@@ -28,26 +28,6 @@
       "path": "react/toggle.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Toggle.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/toggle.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [

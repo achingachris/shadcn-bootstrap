@@ -23,26 +23,6 @@
       "path": "react/direction.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/DirectionProvider.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/direction.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],

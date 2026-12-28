@@ -8,6 +8,8 @@
 //     .form-field-content > .form-label, .form-text
 //     .form-text      (FieldDescription)
 //     .field-error    (FieldError)
+@use "../mixins" as *;
+
 @layer custom {
   .field-set {
     display: flex;
@@ -22,8 +24,7 @@
       margin-block-start: -1rem;
     }
 
-    // Lists of checks, radios and switches sit closer together.
-    &:has(> .radio-group, > .field-group > .form-field > :is(.check, .radio, .switch)) {
+    &:has(> .radio-group) {
       gap: 0.75rem;
     }
   }
@@ -50,14 +51,12 @@
     width: 100%;
     container-type: inline-size;
 
-    &:has(> .form-field > :is(.check, .radio, .switch)) {
-      gap: 0.75rem;
-    }
-
     > .field-group {
       gap: 1rem;
     }
   }
+
+  @include field-check-list(".check, .radio, .switch");
 
   .form-field {
     gap: 0.75rem;
@@ -111,6 +110,11 @@
     flex-direction: column;
     gap: 0.375rem;
     line-height: 1.375;
+
+    > .form-label {
+      margin-bottom: 0;
+      line-height: 1.375;
+    }
   }
 
   .field-title {

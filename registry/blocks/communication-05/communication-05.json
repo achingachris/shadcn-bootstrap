@@ -18,14 +18,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "720px"
   },
@@ -35,18 +27,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/communication/email/page.tsx"
-    },
-    {
-      "path": "vue/pages/communication/email/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/communication/email/index.vue"
-    },
-    {
-      "path": "angular/app/communication/email/email-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/communication/email/email-page.ts"
     },
     {
       "path": "html/communication-05.html",

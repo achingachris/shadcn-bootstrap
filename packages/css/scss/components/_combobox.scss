@@ -18,6 +18,8 @@
 //       </div>
 //     </div>
 //   </div>
+@use "../mixins" as *;
+
 @layer custom {
   .combobox-trigger {
     justify-content: space-between;
@@ -64,7 +66,7 @@
 
       // The input drops its outline (as in shadcn); the wrapper's bottom border shows focus.
       &:has(> .combobox-search-input:focus-visible) {
-        border-block-end-color: var(--ring);
+        @include search-focus;
       }
 
       svg {
@@ -119,7 +121,7 @@
     --bs-control-border-color: var(--input);
     --bs-control-border-radius: var(--bs-radius-4);
 
-    // The ring is the bridge's (--ring at 50%), as on every other control; only the border is solid.
+    // The ring is the bridge's, as on every other control.
     &:focus-within {
       border-color: var(--ring);
     }
@@ -140,6 +142,11 @@
       --bs-chip-color: var(--secondary-foreground);
       --bs-chip-border-color: transparent;
     }
+  }
+
+  // Its list: focus stays in the input, and Bootstrap marks the item the arrow keys reached.
+  .menu[role="listbox"] .menu-item.active {
+    @include menu-focus-ring;
   }
 
   .form-ghost.combobox-input,

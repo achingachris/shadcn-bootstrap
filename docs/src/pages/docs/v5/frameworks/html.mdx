@@ -96,6 +96,8 @@ export const tooltip = `${tooltipTrigger}
 
 [Popover](/docs/v5/components/popover/) uses the browser's own `popover` attribute and needs no script. Bootstrap's own `data-bs-toggle="popover"` works too, and is started like a tooltip, with `bootstrap.Popover`. Carousel and Scrollspy start by themselves when the page loads; for markup you add after that, call `getOrCreateInstance(element)`.
 
+[Dropdown Menu](/docs/v5/components/dropdown-menu/#notes), [Menubar](/docs/v5/components/menubar/#notes), [Tooltip](/docs/v5/components/tooltip/#notes), [Context Menu](/docs/v5/components/context-menu/#notes) and [Hover Card](/docs/v5/components/hover-card/#notes) need a short script of their own, which the React versions have built in. So does the copy button of [Code Block](/docs/v5/components/code-block/#notes). Copy it from the Notes on the component's page. [Tabs](/docs/v5/components/tabs/#notes) need one only in right-to-left pages.
+
 To open a dialog from your own code, use the `bootstrap` global: `bootstrap.Modal.getOrCreateInstance("#invite").show()`.
 
 ## Dark mode

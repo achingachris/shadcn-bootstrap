@@ -69,7 +69,7 @@ export default function Page() {
                 <div className="chart-plot" role="group" aria-label="Stacked acquisition by month">
                   <div
                     className="chart-bars chart-bars-stacked"
-                    style={vars({ "--chart-max": max, "--sb-chart-bar-radius": "4px" })}
+                    style={vars({ "--sb-chart-max": max, "--sb-chart-bar-radius": "4px" })}
                   >
                     <div className="chart-grid" />
                     <div className="chart-points" role="list">
@@ -79,7 +79,7 @@ export default function Page() {
                             <span
                               key={s.key}
                               className="chart-bar"
-                              style={vars({ "--chart-value": point[s.key], "--chart-color": s.color })}
+                              style={vars({ "--sb-chart-value": point[s.key], "--sb-chart-series-color": s.color })}
                             />
                           ))}
                           <span className="chart-tick" aria-hidden="true">
@@ -92,7 +92,7 @@ export default function Page() {
                                 <div key={s.key} className="chart-tooltip-item">
                                   <span
                                     className="chart-tooltip-indicator chart-tooltip-indicator-dot"
-                                    style={vars({ "--chart-indicator": s.color })}
+                                    style={vars({ "--sb-chart-indicator": s.color })}
                                   />
                                   <span className="chart-tooltip-name">{s.label}</span>
                                   <span className="chart-tooltip-value">{point[s.key]}</span>

@@ -21,12 +21,6 @@
 // (always a drawer). Needs drawer.css for the drawer surface.
 @use "../mixins" as *;
 
-// Tailwind's shadow-lg, as on shadcn's Sheet.
-$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
-
-// lucide `x`, drawn through Bootstrap's .btn-close mask (as in Sheet).
-$close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M18 6 6 18'/%3e%3cpath d='m6 6 12 12'/%3e%3c/svg%3e");
-
 @layer custom {
   .navbar {
     --bs-navbar-padding-x: 0;
@@ -152,6 +146,11 @@ $close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' v
         background-color: var(--bs-nav-link-hover-bg);
       }
 
+      &.active,
+      &.active:hover {
+        @include forced-selected;
+      }
+
       // Bootstrap highlights :focus; shadcn's ghost buttons only show focus from the keyboard.
       &:focus:not(:hover, :focus-visible) {
         background-color: transparent;
@@ -217,20 +216,7 @@ $close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' v
 
     // Close X, top end (as in Sheet).
     > .btn-close {
-      --bs-btn-close-size: 1rem;
-      --bs-btn-close-icon: #{$close-icon};
-      --bs-btn-close-opacity: 0.7;
-      --bs-btn-close-hover-opacity: 1;
-      --bs-btn-close-focus-opacity: 1;
-
-      position: absolute;
-      inset-block-start: 1rem;
-      inset-inline-end: 1rem;
-      border-radius: 0.125rem;
-
-      &:focus-visible {
-        @include focus-ring(2px);
-      }
+      @include corner-close;
     }
   }
 
@@ -238,6 +224,11 @@ $close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' v
   // the drawer header.
   .navbar-content:not([open]) > .btn-close {
     display: none;
+  }
+
+  // Firefox lets Tab stop on a <dialog> that is shown inline without being open.
+  .navbar-content:not([open]):focus-visible {
+    @include focus-ring;
   }
 
   @media (prefers-reduced-motion: reduce) {

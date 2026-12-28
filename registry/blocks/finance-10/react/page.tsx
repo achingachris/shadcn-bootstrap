@@ -24,7 +24,7 @@ const seed: Expense[] = [
   { id: "2", title: "Figma seats", category: "Software", amount: 180, date: "Mar 3" },
   { id: "3", title: "Client lunch", category: "Meals", amount: 68.2, date: "Mar 2" },
   { id: "4", title: "Printer paper", category: "Office", amount: 24, date: "Mar 1" },
-  { id: "5", title: "Hotel night", category: "Travel", amount: 210, date: "Feb 28" },
+  { id: "5", title: "Hotel night", category: "Travel", amount: 210, date: "Mar 1" },
 ];
 
 const categories: Array<Category | "All"> = ["All", "Travel", "Software", "Meals", "Office"];

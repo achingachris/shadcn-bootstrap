@@ -10,29 +10,31 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .wrap {
-      position: relative;
-    }
+    @layer custom {
+      .wrap {
+        position: relative;
+      }
 
-    .avg {
-      position: absolute;
-      inset-inline: 0;
-      z-index: 2;
-      height: 0;
-      border-block-start: 1.5px dashed var(--chart-3);
-      pointer-events: none;
-    }
+      .avg {
+        position: absolute;
+        inset-inline: 0;
+        z-index: 2;
+        height: 0;
+        border-block-start: 1.5px dashed var(--chart-3);
+        pointer-events: none;
+      }
 
-    .avg-label {
-      position: absolute;
-      inset-inline-end: 0;
-      translate: 0 -120%;
-      font-size: 0.75rem;
-      color: var(--chart-3);
-    }
+      .avg-label {
+        position: absolute;
+        inset-inline-end: 0;
+        translate: 0 -120%;
+        font-size: 0.75rem;
+        color: var(--chart-3);
+      }
 
-    .muted {
-      opacity: 0.45;
+      .muted {
+        opacity: 0.45;
+      }
     }
   </style>
 </head>
@@ -52,17 +54,17 @@
               </div>
               <div class="chart" style="--sb-chart-aspect-ratio: auto; --sb-chart-min-height: 16rem">
                 <div class="chart-plot" role="group" aria-label="Tickets closed per weekday with average line">
-                  <div class="chart-bars" style="--chart-max: 240; --sb-chart-bar-radius: 4px">
+                  <div class="chart-bars" style="--sb-chart-max: 240; --sb-chart-bar-radius: 4px">
                     <div class="chart-grid"></div>
                     <div class="chart-points" role="list">
                         <div class="chart-point" role="listitem" tabindex="0">
-                          <span class="chart-bar muted" style="--chart-value: 142; --chart-color: var(--chart-2)"></span>
+                          <span class="chart-bar muted" style="--sb-chart-value: 142; --sb-chart-series-color: var(--chart-2)"></span>
                           <span class="chart-tick" aria-hidden="true">Mon</span>
                           <div class="chart-tooltip">
                             <div class="chart-tooltip-content">
                               <div class="chart-tooltip-label">Monday</div>
                               <div class="chart-tooltip-item">
-                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--sb-chart-indicator: var(--chart-1)"></span>
                                 <span class="chart-tooltip-name">Closed</span>
                                 <span class="chart-tooltip-value">142</span>
                               </div>
@@ -70,13 +72,13 @@
                           </div>
                         </div>
                         <div class="chart-point" role="listitem" tabindex="0">
-                          <span class="chart-bar muted" style="--chart-value: 168; --chart-color: var(--chart-2)"></span>
+                          <span class="chart-bar muted" style="--sb-chart-value: 168; --sb-chart-series-color: var(--chart-2)"></span>
                           <span class="chart-tick" aria-hidden="true">Tue</span>
                           <div class="chart-tooltip">
                             <div class="chart-tooltip-content">
                               <div class="chart-tooltip-label">Tuesday</div>
                               <div class="chart-tooltip-item">
-                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--sb-chart-indicator: var(--chart-1)"></span>
                                 <span class="chart-tooltip-name">Closed</span>
                                 <span class="chart-tooltip-value">168</span>
                               </div>
@@ -84,13 +86,13 @@
                           </div>
                         </div>
                         <div class="chart-point" role="listitem" tabindex="0">
-                          <span class="chart-bar" style="--chart-value: 210; --chart-color: var(--chart-1)"></span>
+                          <span class="chart-bar" style="--sb-chart-value: 210; --sb-chart-series-color: var(--chart-1)"></span>
                           <span class="chart-tick" aria-hidden="true">Wed</span>
                           <div class="chart-tooltip">
                             <div class="chart-tooltip-content">
                               <div class="chart-tooltip-label">Wednesday</div>
                               <div class="chart-tooltip-item">
-                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--sb-chart-indicator: var(--chart-1)"></span>
                                 <span class="chart-tooltip-name">Closed</span>
                                 <span class="chart-tooltip-value">210</span>
                               </div>
@@ -98,13 +100,13 @@
                           </div>
                         </div>
                         <div class="chart-point" role="listitem" tabindex="0">
-                          <span class="chart-bar muted" style="--chart-value: 156; --chart-color: var(--chart-2)"></span>
+                          <span class="chart-bar muted" style="--sb-chart-value: 156; --sb-chart-series-color: var(--chart-2)"></span>
                           <span class="chart-tick" aria-hidden="true">Thu</span>
                           <div class="chart-tooltip">
                             <div class="chart-tooltip-content">
                               <div class="chart-tooltip-label">Thursday</div>
                               <div class="chart-tooltip-item">
-                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--sb-chart-indicator: var(--chart-1)"></span>
                                 <span class="chart-tooltip-name">Closed</span>
                                 <span class="chart-tooltip-value">156</span>
                               </div>
@@ -112,13 +114,13 @@
                           </div>
                         </div>
                         <div class="chart-point" role="listitem" tabindex="0">
-                          <span class="chart-bar muted" style="--chart-value: 188; --chart-color: var(--chart-2)"></span>
+                          <span class="chart-bar muted" style="--sb-chart-value: 188; --sb-chart-series-color: var(--chart-2)"></span>
                           <span class="chart-tick" aria-hidden="true">Fri</span>
                           <div class="chart-tooltip">
                             <div class="chart-tooltip-content">
                               <div class="chart-tooltip-label">Friday</div>
                               <div class="chart-tooltip-item">
-                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--sb-chart-indicator: var(--chart-1)"></span>
                                 <span class="chart-tooltip-name">Closed</span>
                                 <span class="chart-tooltip-value">188</span>
                               </div>
@@ -126,13 +128,13 @@
                           </div>
                         </div>
                         <div class="chart-point" role="listitem" tabindex="0">
-                          <span class="chart-bar muted" style="--chart-value: 124; --chart-color: var(--chart-2)"></span>
+                          <span class="chart-bar muted" style="--sb-chart-value: 124; --sb-chart-series-color: var(--chart-2)"></span>
                           <span class="chart-tick" aria-hidden="true">Sat</span>
                           <div class="chart-tooltip">
                             <div class="chart-tooltip-content">
                               <div class="chart-tooltip-label">Saturday</div>
                               <div class="chart-tooltip-item">
-                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--sb-chart-indicator: var(--chart-1)"></span>
                                 <span class="chart-tooltip-name">Closed</span>
                                 <span class="chart-tooltip-value">124</span>
                               </div>
@@ -140,13 +142,13 @@
                           </div>
                         </div>
                         <div class="chart-point" role="listitem" tabindex="0">
-                          <span class="chart-bar muted" style="--chart-value: 98; --chart-color: var(--chart-2)"></span>
+                          <span class="chart-bar muted" style="--sb-chart-value: 98; --sb-chart-series-color: var(--chart-2)"></span>
                           <span class="chart-tick" aria-hidden="true">Sun</span>
                           <div class="chart-tooltip">
                             <div class="chart-tooltip-content">
                               <div class="chart-tooltip-label">Sunday</div>
                               <div class="chart-tooltip-item">
-                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+                                <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--sb-chart-indicator: var(--chart-1)"></span>
                                 <span class="chart-tooltip-name">Closed</span>
                                 <span class="chart-tooltip-value">98</span>
                               </div>

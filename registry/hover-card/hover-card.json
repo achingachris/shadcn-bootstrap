@@ -25,26 +25,6 @@
     {
       "path": "react/hover-card.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/HoverCard.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/HoverCardContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/HoverCardTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/hover-card.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [
@@ -57,6 +37,6 @@
     "--radius"
   ],
   "notes": [
-    "Escape hides an open card until the pointer leaves and comes back, or focus leaves the card and comes back, as WCAG 1.4.13 (Content on Hover or Focus) asks. The React, Vue and Angular components handle it with <code>data-dismissed</code> on the root. The card itself opens with CSS alone, so in plain HTML add the script below for Escape."
+    "Escape hides an open card until the pointer leaves and comes back, or focus leaves the card and comes back, as WCAG 1.4.13 (Content on Hover or Focus) asks. The React component handles it with <code>data-dismissed</code> on the root. The card itself opens with CSS alone, so in plain HTML add the script below for Escape."
   ]
 }

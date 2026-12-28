@@ -32,66 +32,6 @@
       "path": "react/field.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Field.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/FieldContent.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/FieldDescription.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/FieldError.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/FieldGroup.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/FieldLabel.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/FieldLegend.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/FieldSeparator.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/FieldSet.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/FieldTitle.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/field.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [

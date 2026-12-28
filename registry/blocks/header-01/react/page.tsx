@@ -22,12 +22,14 @@ export default function Page() {
         One claim in the middle of the page, two actions, and a short line of proof under them.
       </p>
       <div className="d-flex flex-wrap justify-content-center gap-2">
-        <Button size="lg" className="gap-2">
-          Get started
-          <ArrowRight />
+        <Button size="lg" className="gap-2" asChild>
+          <a href="#">
+            Get started
+            <ArrowRight />
+          </a>
         </Button>
-        <Button size="lg" variant="outline">
-          Read the docs
+        <Button size="lg" variant="outline" asChild>
+          <a href="#">Read the docs</a>
         </Button>
       </div>
       <div className="d-flex align-items-center gap-3 mt-2">

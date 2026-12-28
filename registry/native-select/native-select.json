@@ -22,26 +22,6 @@
     {
       "path": "react/native-select.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/NativeSelect.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/NativeSelectOptGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/NativeSelectOption.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/native-select.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

@@ -1,5 +1,3 @@
-"use client";
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Col, Row } from "@/components/ui/grid";
 
@@ -24,12 +22,6 @@ function level(week: number, day: number) {
 }
 
 export default function Page() {
-  const cells = Array.from({ length: weeks * days }, (_, i) => {
-    const week = Math.floor(i / days);
-    const day = i % days;
-    return { week, day, level: level(week, day), key: `${week}-${day}` };
-  });
-
   return (
     <section className="px-7 py-11">
       <Row>
@@ -40,7 +32,7 @@ export default function Page() {
               <CardDescription>1,284 activities in the last year</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className={styles.wrap}>
+              <div className={styles.wrap} role="region" aria-label="Contributions by day" tabIndex={0}>
                 <div className={styles.months} aria-hidden="true">
                   {months.map((m) => (
                     <span key={m} className={styles.month}>
@@ -48,16 +40,20 @@ export default function Page() {
                     </span>
                   ))}
                 </div>
-                <div className={styles.graph} role="img" aria-label="Contribution graph for the past year">
-                  {cells.map((c) => (
-                    <button
-                      key={c.key}
-                      type="button"
-                      className={styles.cell}
-                      style={{ background: colors[c.level] }}
-                      title={`Week ${c.week + 1}, day ${c.day + 1}: level ${c.level}`}
-                      aria-label={`Week ${c.week + 1}, weekday ${c.day + 1}, intensity ${c.level} of 4`}
-                    />
+                <div className={styles.graph} role="table" aria-label="Contribution graph for the past year, 1,284 activities">
+                  {Array.from({ length: weeks }, (_, week) => (
+                    <div key={week} role="row" style={{ display: "contents" }}>
+                      {Array.from({ length: days }, (_, day) => (
+                        <span
+                          key={day}
+                          role="cell"
+                          className={styles.cell}
+                          style={{ background: colors[level(week, day)] }}
+                          title={`Week ${week + 1}, day ${day + 1}: level ${level(week, day)}`}
+                          aria-label={`Week ${week + 1}, weekday ${day + 1}, intensity ${level(week, day)} of 4`}
+                        />
+                      ))}
+                    </div>
                   ))}
                 </div>
               </div>

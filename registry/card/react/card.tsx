@@ -1,6 +1,15 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+// Children passed from a Server Component can arrive as a lazy reference instead of an element
+// (Next.js does this in development). asChild unwraps it before merging props into it.
+function resolveChild(child: React.ReactNode): React.ReactNode {
+  const lazy = child as { $$typeof?: symbol; _payload?: PromiseLike<React.ReactNode> } | null;
+  return lazy?.$$typeof === Symbol.for("react.lazy") && typeof lazy._payload?.then === "function"
+    ? React.use(lazy._payload)
+    : child;
+}
+
 type CardProps = React.ComponentProps<"div"> & {
   /** `sm` tightens every inset. */
   size?: "default" | "sm";
@@ -52,8 +61,25 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="card-header" className={cn("card-header", className)} {...props} />;
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="card-title" className={cn("card-title", className)} {...props} />;
+type CardTitleProps = React.ComponentProps<"div"> & {
+  /** Put the title's styles on the single child element, such as an <h2>, instead of a <div>. */
+  asChild?: boolean;
+};
+
+function CardTitle({ className, asChild = false, children, ...props }: CardTitleProps) {
+  if (asChild) children = resolveChild(children);
+  if (asChild && React.isValidElement<{ className?: string }>(children)) {
+    return React.cloneElement(children, {
+      ...(props as Record<string, unknown>),
+      "data-slot": "card-title",
+      className: cn("card-title", className, children.props.className),
+    } as React.Attributes & { className: string });
+  }
+  return (
+    <div data-slot="card-title" className={cn("card-title", className)} {...props}>
+      {children}
+    </div>
+  );
 }
 
 /** Muted text under the title in a CardHeader. */

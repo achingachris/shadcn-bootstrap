@@ -28,46 +28,6 @@
       "path": "react/data-table.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/DataTable.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/DataTableToolbar.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/DataTableContent.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/DataTableColumnHeader.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/DataTableEmpty.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/DataTablePagination.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/data-table.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [

@@ -41,58 +41,6 @@
     {
       "path": "react/combobox.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Combobox.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxEmpty.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxInput.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxList.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxControl.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxControlInput.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxControlItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxControlList.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ComboboxTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/combobox.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [
@@ -113,6 +61,12 @@
     "--destructive",
     "--border",
     "--ring",
+    "--sb-menu-ring-opacity",
     "--radius"
+  ],
+  "notes": [
+    "Arrow Down, Arrow Up, Enter and Space open the list; opened with Enter or Space, focus is in the search field. Arrow Down moves from the field to the first match. The arrow keys, Home and End then move through the matches, past disabled ones; Escape closes it.",
+    "Name both controls: the trigger with a <a href=\"/docs/components/label/\">Label</a> or an <code>aria-label</code>, and the list with an <code>aria-label</code>. The search field takes its placeholder as its name in React; in plain HTML give it an <code>aria-label</code>.",
+    "Bootstrap 6 alpha.2 loses the arrow keys when options sit in a <code>.combobox-list</code>, and puts the <code>listbox</code> role on the whole popup, search field included. Enter in the search field would also submit the form around it. The React component corrects all three. In plain HTML add the script below; it is safe to keep once Bootstrap fixes them."
   ]
 }

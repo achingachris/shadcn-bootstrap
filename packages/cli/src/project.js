@@ -6,11 +6,27 @@ import { CliError, joinPath, readJson, readText, writeText } from "./util.js";
 export const FRAMEWORKS = {
   next: { label: "Next.js", source: "react" },
   react: { label: "React (Vite)", source: "react" },
-  vue: { label: "Vue (Vite)", source: "vue" },
-  nuxt: { label: "Nuxt", source: "vue" },
-  angular: { label: "Angular", source: "angular" },
   html: { label: "Plain HTML", source: "html" },
+  // Django writes the same markup as plain HTML, and also gets the registry's templates.
+  django: { label: "Django", source: "html", templates: true },
 };
+
+/** The manifest file types a framework's projects get besides CSS. */
+export const fileTypes = (framework) => [FRAMEWORKS[framework].source, ...(FRAMEWORKS[framework].templates ? ["django"] : [])];
+
+/** Frameworks earlier versions supported. Still detected, so their projects aren't taken for plain HTML. */
+export const RETIRED = { vue: "Vue", nuxt: "Nuxt", angular: "Angular" };
+const LAST_WITH_RETIRED = "0.0.9";
+
+/** Stops at a framework this version has no components for, naming the last version that does. */
+export function checkFramework(name) {
+  if (!Object.hasOwn(RETIRED, name)) return;
+  throw new CliError(
+    `${RETIRED[name]} isn't supported anymore: shadcn-bootstrap ${LAST_WITH_RETIRED} is the last version with ${RETIRED[name]} components.\n` +
+      `  Use it by name: npx shadcn-bootstrap@${LAST_WITH_RETIRED} <command>\n` +
+      `  Nothing was changed.`,
+  );
+}
 
 const has = (cwd, ...names) => names.some((n) => existsSync(join(cwd, n)));
 const hasToolConfig = (cwd, base) => {
@@ -30,6 +46,37 @@ export function dependencies(cwd) {
   return { ...pkg.dependencies, ...pkg.devDependencies, ...pkg.peerDependencies };
 }
 
+/** The major version of an npm package a project uses, from package.json or the installed copy. Null when neither says. */
+function packageMajor(cwd, name) {
+  const declared = dependencies(cwd)[name] ?? "";
+  const version = /\d/.test(declared) ? declared : readJson(join(cwd, "node_modules", name, "package.json"))?.version;
+  return Number(version?.match(/\d+/)?.[0]) || null;
+}
+
+/**
+ * The setting that makes a project's production build keep light-dark(), when the build rewrites it
+ * and the project doesn't set it yet. Vite 8 and Next.js 16 (Turbopack) minify CSS with Lightning
+ * CSS, which by default turns light-dark() into a pair of variables read once, on the root: an
+ * element with its own data-bs-theme then keeps the page's colors. Earlier versions leave it alone.
+ */
+export function lightDarkSetting(cwd, framework) {
+  if (framework === "react") {
+    const config = ["ts", "js", "mts", "mjs", "cts", "cjs"].map((ext) => `vite.config.${ext}`).find((f) => has(cwd, f));
+    if (!dependencies(cwd).vite || (packageMajor(cwd, "vite") ?? 8) < 8) return null;
+    if (config && /\bcss(?:Target|Minify)\b/.test(readText(join(cwd, config)))) return null;
+    return { file: config ?? "vite.config.ts", tool: "Vite", setting: `build: { cssTarget: ["chrome123", "firefox120", "safari17.5"] }` };
+  }
+  if (framework === "next") {
+    const pkg = packageJson(cwd) ?? {};
+    const build = pkg.scripts?.build ?? "";
+    const turbopack = /--turbo/.test(build) || ((packageMajor(cwd, "next") ?? 16) >= 16 && !/--webpack\b/.test(build));
+    if (!turbopack) return null;
+    if (pkg.browserslist || has(cwd, ".browserslistrc", "browserslist")) return null;
+    return { file: "package.json", tool: "Next.js", setting: `"browserslist": ["chrome 123", "firefox 120", "safari 17.5"]` };
+  }
+  return null;
+}
+
 /** The Bootstrap major version a project was set up for (components.json's `bootstrap`). */
 export const bootstrapMajor = (config) => (/^\D*5\b/.test(config?.bootstrap ?? "") ? 5 : 6);
 
@@ -41,13 +88,18 @@ export function findBootstrap5(cwd, framework) {
     const version = /\d/.test(declared) ? declared : readJson(join(cwd, "node_modules/bootstrap/package.json"))?.version;
     if (/^\D*5\b/.test(version ?? "")) return `package.json has bootstrap ${declared}`;
   }
-  if (framework !== "html") return null;
-  const link = bootstrapTags(readText(join(cwd, HTML_PAGE)) ?? "").find((t) => /^5\b/.test(t.version ?? ""));
-  return link ? `${HTML_PAGE} links Bootstrap ${link.version}` : null;
+  const page = { html: HTML_PAGE, django: DJANGO_BASE }[framework];
+  if (!page) return null;
+  const link = bootstrapTags(readText(join(cwd, page)) ?? "").find((t) => /^5\b/.test(t.version ?? ""));
+  return link ? `${page} links Bootstrap ${link.version}` : null;
 }
 
 /** The page init links the styles from in a plain HTML project. */
 export const HTML_PAGE = "index.html";
+/** A Django project's usual base template. Read to find Bootstrap 5, never edited. */
+const DJANGO_BASE = "templates/base.html";
+/** Whether the folder is a Django project's. A JavaScript framework in it is detected first. */
+export const isDjango = (cwd) => existsSync(join(cwd, "manage.py"));
 
 /** An HTML page with its comments blanked out: what is in one loads nothing. Every index stays the same. */
 export const blankComments = (html) => html.replace(/<!--[\s\S]*?-->/g, (comment) => " ".repeat(comment.length));
@@ -78,6 +130,7 @@ export function detectFramework(cwd) {
   if (has(cwd, "angular.json") || deps["@angular/core"]) return "angular";
   if (deps.react) return "react";
   if (deps.vue) return "vue";
+  if (isDjango(cwd)) return "django";
   return "html";
 }
 
@@ -86,10 +139,6 @@ export function detectFramework(cwd) {
  * exists. Without it, the CLI rewrites `@/` imports in the files it copies to relative paths.
  */
 export function aliasRoot(cwd, framework) {
-  if (framework === "nuxt") {
-    // Nuxt defines `@` itself as its source folder: app/ in Nuxt 4, the project root before.
-    return { base: has(cwd, "app/app.vue") ? "app" : "", alias: true };
-  }
   for (const file of ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"]) {
     const target = readJson(join(cwd, file))?.compilerOptions?.paths?.["@/*"]?.[0];
     if (target) return { base: target.replace(/^\.\/?/, "").replace(/\/?\*$/, ""), alias: true };
@@ -104,10 +153,8 @@ export function defaultPaths(cwd, framework) {
   switch (framework) {
     case "html":
       return { styles: "css" };
-    case "angular":
-      return { styles: "src/styles", components: "src/app/ui" };
-    case "nuxt":
-      return { styles: joinPath(base, "assets/css"), components: joinPath(base, "components/ui"), utils: joinPath(base, "lib/utils") };
+    case "django":
+      return { styles: "static/css", templates: "templates" };
     default:
       return { styles: joinPath(base, "styles"), components: joinPath(base, "components/ui"), utils: joinPath(base, "lib/utils") };
   }
@@ -115,19 +162,16 @@ export function defaultPaths(cwd, framework) {
 
 /**
  * Where a block's files go, worked out from the components folder: `root` is what a file's
- * target is relative to, `parts` the folder for files without a target. React and Vue:
- * components/ui gives root "" and parts components (src/ in Vite, app/ in Nuxt 4), so
- * app/login/page.tsx and pages/login/index.vue land beside components/. Angular: src/app/ui gives
- * root src (targets read app/login/login-page.ts) and parts src/app/components, next to ui/.
+ * target is relative to, `parts` the folder for files without a target. components/ui gives root
+ * "" and parts components (src/ in Vite), so app/login/page.tsx lands beside components/.
  */
 export function blockDirs(config) {
   const ui = config.paths.components ?? "components/ui";
-  if (config.framework === "angular") {
-    const app = ui.replace(/\/?[^/]+$/, "");
-    return { root: app.replace(/\/?[^/]+$/, ""), parts: joinPath(app, "components") };
-  }
   return { root: ui.replace(/\/?components\/ui$/, ""), parts: ui.replace(/\/ui$/, "") };
 }
+
+/** The folder of a Django project's templates. Components go to ui/ in it. */
+export const templatesDir = (config) => config.paths.templates ?? "templates";
 
 export const CONFIG = "components.json";
 /** Where the settings go when components.json is shadcn/ui's: its CLI rejects keys it doesn't know. */
@@ -172,6 +216,7 @@ export function readConfig(cwd) {
     throw new CliError(`${file} is not valid JSON: ${err.message}`);
   }
   if (!config.framework) throw new CliError(`${file} has no "framework". Run "npx shadcn-bootstrap init" to set it up.`);
+  checkFramework(config.framework);
   if (!FRAMEWORKS[config.framework]) throw new CliError(`${file} has an unknown framework "${config.framework}".`);
   config.paths ??= defaultPaths(cwd, config.framework);
   config.installed ??= {};

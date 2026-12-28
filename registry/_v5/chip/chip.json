@@ -28,31 +28,6 @@
       "path": "react/chip.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Chip.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/ChipRemove.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/chip.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],

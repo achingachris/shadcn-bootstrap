@@ -25,18 +25,6 @@
       "target": "app/data/org-chart/page.tsx"
     },
     {
-      "path": "vue/pages/data/org-chart/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/data/org-chart/index.vue"
-    },
-    {
-      "path": "angular/app/data/org-chart/org-chart-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/data/org-chart/org-chart-page.ts"
-    },
-    {
       "path": "html/data-20.html",
       "type": "page",
       "framework": "html",

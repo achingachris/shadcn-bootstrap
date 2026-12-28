@@ -31,54 +31,6 @@
     {
       "path": "react/field.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Field.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FieldContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FieldDescription.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FieldError.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FieldGroup.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FieldLabel.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FieldLegend.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FieldSeparator.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FieldSet.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/FieldTitle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/field.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

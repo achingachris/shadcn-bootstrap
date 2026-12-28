@@ -14,14 +14,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "640px"
   },
@@ -31,18 +23,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/search/autocomplete/page.tsx"
-    },
-    {
-      "path": "vue/pages/search/autocomplete/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/search/autocomplete/index.vue"
-    },
-    {
-      "path": "angular/app/search/autocomplete/autocomplete-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/search/autocomplete/autocomplete-page.ts"
     },
     {
       "path": "html/form-11.html",

@@ -5,9 +5,8 @@
   "title": "Context menu file row",
   "description": "Context menu on a file row inside a simple file list.",
   "categories": ["overlays"],
-  "registryDependencies": ["context-menu", "dropdown-menu"],
+  "registryDependencies": ["context-menu"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "560px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/overlays/context-menu/page.tsx"
-    },
-    {
-      "path": "vue/pages/overlays/context-menu/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/overlays/context-menu/index.vue"
-    },
-    {
-      "path": "angular/app/overlays/context-menu/context-menu-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/overlays/context-menu/context-menu-page.ts"
     },
     {
       "path": "html/overlay-11.html",

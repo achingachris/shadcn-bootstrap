@@ -51,7 +51,7 @@ export const bridgeDemo = `<div class="d-grid gap-3" style="width: 20rem">
 
 ### One file per component
 
-Each component's CSS is a separate file in the npm package, at `node_modules/shadcn-bootstrap/dist/registry/<name>/<name>.css`. Every file starts with the layer order, so they load in any order after `tokens.css` and `bridge.css`. Some build on another component's file (Alert Dialog needs Dialog's, Sheet needs Drawer's); each component page lists its dependencies under **CSS variables**.
+Each component's CSS is a separate file in the npm package, at `node_modules/shadcn-bootstrap/dist/registry/<name>/<name>.css`. Every file starts with the layer order, so they load in any order after `tokens.css` and `bridge.css`. Some build on another component's file (Alert Dialog needs Dialog's, Sheet needs Drawer's); each component page lists them after "Depends on".
 
 The CLI copies exactly those files and their dependencies, and imports each from `components/index.css`:
 
@@ -103,10 +103,10 @@ Which plugin each shadcn-bootstrap component needs:
 | `combobox.js` | Select, Combobox |
 | `datepicker.js` | Calendar, Date Picker |
 | `tooltip.js` | Tooltip, Sidebar (collapsed labels) |
-| `collapse.js` | Collapsible |
+| `collapse.js` | Collapsible, Trace (in React) |
 | `tab.js` | Tabs |
 | `toast.js` | Toast |
-| `button.js` | Toggle, Code Block (copy state) |
+| `button.js` | Toggle, Code Block (wrap toggle) |
 | `toggler.js` | Sidebar (collapse to icons) |
 | `otp-input.js` | Input OTP |
 | `range.js` | Slider |

@@ -78,3 +78,9 @@
 .toast-action.btn {
   --bs-btn-padding-y: calc(0.125rem - var(--bs-btn-border-width));
 }
+
+@media print {
+  .toast-container {
+    display: none;
+  }
+}

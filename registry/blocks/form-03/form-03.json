@@ -11,8 +11,6 @@
   "files": [
     { "path": "react/page.tsx", "type": "page", "framework": "react", "target": "app/billing/card/page.tsx" },
     { "path": "react/page.module.css", "type": "file", "framework": "react", "target": "app/billing/card/page.module.css" },
-    { "path": "vue/pages/billing/card/index.vue", "type": "page", "framework": "vue", "target": "pages/billing/card/index.vue" },
-    { "path": "angular/app/billing/card/card-page.ts", "type": "page", "framework": "angular", "target": "app/billing/card/card-page.ts" },
     { "path": "html/form-03.html", "type": "page", "framework": "html", "target": "card.html" }
   ]
 }

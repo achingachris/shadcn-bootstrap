@@ -10,11 +10,13 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .fab {
-      position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      z-index: 1020;
+    @layer custom {
+      .fab {
+        position: fixed;
+        inset-inline-end: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 1020;
+      }
     }
   </style>
 </head>
@@ -44,9 +46,9 @@
           <div class="form-field" role="group">
             <label class="form-label">Category</label>
             <div class="d-flex flex-wrap gap-2" role="group" aria-label="Category">
-              <button type="button" class="btn btn-outline btn-sm">Bug</button>
-              <button type="button" class="btn btn-solid theme-primary btn-sm">Idea</button>
-              <button type="button" class="btn btn-outline btn-sm">Question</button>
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="false">Bug</button>
+              <button type="button" class="btn btn-solid theme-primary btn-sm" aria-pressed="true">Idea</button>
+              <button type="button" class="btn btn-outline btn-sm" aria-pressed="false">Question</button>
             </div>
           </div>
           <div class="form-field" role="group">

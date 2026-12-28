@@ -7,7 +7,6 @@
   "categories": ["utility"],
   "registryDependencies": ["alert", "button", "dialog"],
   "dependencies": ["lucide-react"],
-  "frameworkDependencies": { "vue": ["@lucide/vue"], "angular": ["@lucide/angular"] },
   "meta": { "iframeHeight": "560px" },
   "files": [
     {
@@ -15,18 +14,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/utility/update-banner/page.tsx"
-    },
-    {
-      "path": "vue/pages/utility/update-banner/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/utility/update-banner/index.vue"
-    },
-    {
-      "path": "angular/app/utility/update-banner/update-banner-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/utility/update-banner/update-banner-page.ts"
     },
     {
       "path": "html/utility-02.html",

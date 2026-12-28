@@ -7,39 +7,33 @@ import { DatePickerTrigger } from "@/components/ui/date-picker";
 import { Field, FieldLabel } from "@/components/ui/field";
 
 function iso(date: Date) {
-  return date.toISOString().slice(0, 10);
+  return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((part) => String(part).padStart(2, "0")).join("-");
 }
 
-function startOfWeek(date: Date) {
-  const next = new Date(date);
-  const day = next.getDay();
-  next.setDate(next.getDate() - day);
-  next.setHours(12, 0, 0, 0);
-  return next;
+/** A day counted from today, or from the first of this month. */
+function day(offset: number, from: "today" | "month" = "today") {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), (from === "month" ? 1 : now.getDate()) + offset);
 }
 
-function ranges() {
-  const today = new Date();
-  today.setHours(12, 0, 0, 0);
-  const weekStart = startOfWeek(today);
-  const weekEnd = new Date(weekStart);
-  weekEnd.setDate(weekStart.getDate() + 6);
-  const monthStart = new Date(today.getFullYear(), today.getMonth(), 1, 12);
-  const monthEnd = new Date(today.getFullYear(), today.getMonth() + 1, 0, 12);
-  const last7 = new Date(today);
-  last7.setDate(today.getDate() - 6);
-  return [
-    { id: "7d", label: "Last 7 days", from: iso(last7), to: iso(today) },
-    { id: "week", label: "This week", from: iso(weekStart), to: iso(weekEnd) },
-    { id: "month", label: "This month", from: iso(monthStart), to: iso(monthEnd) },
-  ];
-}
+const quick = [
+  { id: "7d", label: "Last 7 days", dates: () => [day(-6), day(0)] },
+  { id: "week", label: "This week", dates: () => [day(-day(0).getDay()), day(6 - day(0).getDay())] },
+  {
+    id: "month",
+    label: "This month",
+    dates: () => [day(0, "month"), new Date(day(0).getFullYear(), day(0).getMonth() + 1, 0)],
+  },
+];
 
 export default function Page() {
-  const quick = ranges();
-  const [range, setRange] = useState(quick[0]);
-  const [active, setActive] = useState(quick[0].id);
+  const [range, setRange] = useState<string[]>([]);
+  const [active, setActive] = useState("7d");
+  const [from, to] = range;
   const triggerRef = useRef<HTMLButtonElement>(null);
+
+  // Today depends on the visitor's time zone, so it's set in the browser, not on the server.
+  useEffect(() => setRange(quick[0].dates().map(iso)), []);
 
   useEffect(() => {
     const el = triggerRef.current;
@@ -47,13 +41,13 @@ export default function Page() {
     const onChange = (event: Event) => {
       const dates = (event as Event & { dates?: string[] }).dates;
       if (dates && dates.length >= 2) {
-        setRange({ id: "custom", label: "Custom", from: dates[0], to: dates[dates.length - 1] });
+        setRange([dates[0], dates[dates.length - 1]]);
         setActive("custom");
       }
     };
     el.addEventListener("change.bs.datepicker", onChange);
     return () => el.removeEventListener("change.bs.datepicker", onChange);
-  }, [range.from, range.to]);
+  }, [from, to]);
 
   return (
     <main className="p-4 md:p-7 mx-auto d-flex flex-column gap-4" style={{ maxWidth: "32rem" }}>
@@ -71,8 +65,9 @@ export default function Page() {
             type="button"
             size="sm"
             variant={active === item.id ? "default" : "outline"}
+            aria-pressed={active === item.id}
             onClick={() => {
-              setRange(item);
+              setRange(item.dates().map(iso));
               setActive(item.id);
             }}
           >
@@ -87,18 +82,18 @@ export default function Page() {
         <DatePickerTrigger
           id="range-trigger"
           aria-labelledby="range-label range-trigger"
-          key={`${range.from}-${range.to}`}
+          key={`${from}-${to}`}
           ref={triggerRef}
           mode="range"
           numberOfMonths={2}
-          defaultSelected={[range.from, range.to]}
+          defaultSelected={range}
           placeholder="Pick a range"
           className="w-100 justify-content-start"
         />
       </Field>
 
       <p className="small fg-3 mb-0" role="status">
-        {range.from} to {range.to}
+        {range.join(" to ")}
       </p>
     </main>
   );

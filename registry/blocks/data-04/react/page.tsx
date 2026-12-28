@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { Input } from "@/components/ui/input";
+import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 const cols = ["A", "B", "C", "D"] as const;
 const rowHeaders = ["Item", "Q1 ($)", "Q2 ($)", "Q3 ($)"];
@@ -44,31 +45,31 @@ export default function Page() {
       </header>
 
       <div className="border overflow-x-auto" style={{ borderRadius: "var(--radius)" }}>
-        <table className="table table-bordered mb-0">
-          <thead>
-            <tr className="bg-1 small fg-3">
-              <th scope="col" style={{ width: "2.5rem" }} className="text-center font-monospace">
+        <Table className="table-bordered mb-0">
+          <TableHeader>
+            <TableRow className="bg-1 small fg-3">
+              <TableHead scope="col" style={{ width: "2.5rem" }} className="text-center font-monospace">
                 #
-              </th>
+              </TableHead>
               {rowHeaders.map((label, i) => (
-                <th key={label} scope="col">
+                <TableHead key={label} scope="col">
                   <span className="font-monospace me-2">{cols[i]}</span>
                   {label}
-                </th>
+                </TableHead>
               ))}
-              <th scope="col" className="text-end font-monospace">
+              <TableHead scope="col" className="text-end font-monospace">
                 E · Total
-              </th>
-            </tr>
-          </thead>
-          <tbody>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {grid.map((row, r) => (
-              <tr key={r}>
-                <th scope="row" className="text-center font-monospace small fg-3 bg-1 align-middle">
+              <TableRow key={r}>
+                <TableHead scope="row" className="text-center font-monospace small fg-3 bg-1 align-middle">
                   {r + 1}
-                </th>
+                </TableHead>
                 {row.map((cell, c) => (
-                  <td key={c} className="p-1">
+                  <TableCell key={c} className="p-1">
                     <Input
                       value={cell}
                       onFocus={() => setActive({ r, c })}
@@ -76,29 +77,29 @@ export default function Page() {
                       aria-label={`Cell ${cols[c]}${r + 1}`}
                       className={`border-0 shadow-none ${c > 0 ? "text-end font-monospace" : "fw-medium"}`}
                     />
-                  </td>
+                  </TableCell>
                 ))}
-                <td className="text-end font-monospace align-middle fw-medium bg-1">
-                  ${rowSum(r).toLocaleString()}
-                </td>
-              </tr>
+                <TableCell className="text-end font-monospace align-middle fw-medium bg-1">
+                  ${rowSum(r).toLocaleString("en-US")}
+                </TableCell>
+              </TableRow>
             ))}
-          </tbody>
-          <tfoot>
-            <tr className="bg-1 fw-semibold">
-              <td className="text-center font-monospace small fg-3">Σ</td>
-              <td>Subtotal</td>
+          </TableBody>
+          <TableFooter>
+            <TableRow className="bg-1 fw-semibold">
+              <TableCell className="text-center font-monospace small fg-3">Σ</TableCell>
+              <TableCell>Subtotal</TableCell>
               {[1, 2, 3].map((c) => (
-                <td key={c} className="text-end font-monospace">
-                  ${colSum(c).toLocaleString()}
-                </td>
+                <TableCell key={c} className="text-end font-monospace">
+                  ${colSum(c).toLocaleString("en-US")}
+                </TableCell>
               ))}
-              <td className="text-end font-monospace">
-                ${(colSum(1) + colSum(2) + colSum(3)).toLocaleString()}
-              </td>
-            </tr>
-          </tfoot>
-        </table>
+              <TableCell className="text-end font-monospace">
+                ${(colSum(1) + colSum(2) + colSum(3)).toLocaleString("en-US")}
+              </TableCell>
+            </TableRow>
+          </TableFooter>
+        </Table>
       </div>
     </main>
   );

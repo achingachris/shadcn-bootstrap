@@ -33,63 +33,6 @@
     {
       "path": "react/alert-dialog.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/AlertDialog.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/AlertDialogAction.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AlertDialogCancel.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AlertDialogContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AlertDialogDescription.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/AlertDialogFooter.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AlertDialogHeader.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AlertDialogMedia.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/AlertDialogTitle.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/AlertDialogTrigger.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/alert-dialog.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

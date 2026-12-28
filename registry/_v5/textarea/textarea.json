@@ -22,21 +22,6 @@
       "path": "react/textarea.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Textarea.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/textarea.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [

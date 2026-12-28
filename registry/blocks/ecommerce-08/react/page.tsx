@@ -46,16 +46,16 @@ export default function Page() {
         <Label className="mb-2 d-block">Color</Label>
         <div className="d-flex flex-wrap gap-2" role="radiogroup" aria-label="Color">
           {colors.map((item) => (
-            <button
+            <Button
               key={item.id}
               type="button"
               role="radio"
               aria-checked={color === item.id}
-              className={`btn ${color === item.id ? "btn-solid" : "btn-outline"}`}
+              variant={color === item.id ? "default" : "outline"}
               onClick={() => setColor(item.id)}
             >
               {item.label}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -64,19 +64,19 @@ export default function Page() {
         <Label className="mb-2 d-block">Waist</Label>
         <div className="d-flex flex-wrap gap-2" role="radiogroup" aria-label="Waist size">
           {sizeAvailability.map((item) => (
-            <button
+            <Button
               key={item.size}
               type="button"
               role="radio"
               aria-checked={size === item.size}
               aria-disabled={!item.available}
               disabled={!item.available}
-              className={`btn ${size === item.size ? "btn-solid" : "btn-outline"}`}
+              variant={size === item.size ? "default" : "outline"}
               style={!item.available ? { textDecoration: "line-through", opacity: 0.45 } : undefined}
               onClick={() => item.available && setSize(item.size)}
             >
               {item.size}
-            </button>
+            </Button>
           ))}
         </div>
       </div>

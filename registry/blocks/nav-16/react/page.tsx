@@ -9,7 +9,7 @@ const panes = [
 
 export default function Page() {
   return (
-    <div className="d-flex min-vh-100 flex-column gap-4 p-7">
+    <main className="d-flex min-vh-100 flex-column gap-4 p-7">
       <div>
         <h1 className="h3 mb-2">Settings</h1>
         <p className="fg-3 mb-0">The tabs run down the side. The panel sits next to them.</p>
@@ -29,6 +29,6 @@ export default function Page() {
           </TabsContent>
         ))}
       </Tabs>
-    </div>
+    </main>
   );
 }

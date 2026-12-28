@@ -10,29 +10,31 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .spotlight {
-      position: relative;
-      z-index: 2;
-      outline: 2px solid var(--foreground);
-      outline-offset: 4px;
-      border-radius: calc(var(--radius) + 2px);
-      background: var(--background);
-    }
-    .veil {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      background: color-mix(in oklch, var(--foreground) 28%, transparent);
-    }
-    .coach {
-      position: absolute;
-      z-index: 3;
-      width: min(100%, 18rem);
-      margin-top: 0.75rem;
-    }
-    @media (prefers-reduced-motion: reduce) {
+    @layer custom {
       .spotlight {
-        transition: none;
+        position: relative;
+        z-index: 2;
+        outline: 2px solid var(--foreground);
+        outline-offset: 4px;
+        border-radius: calc(var(--radius) + 2px);
+        background: var(--background);
+      }
+      .veil {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        background: color-mix(in oklch, var(--foreground) 28%, transparent);
+      }
+      .coach {
+        position: absolute;
+        z-index: 3;
+        width: min(100%, 18rem);
+        margin-top: 0.75rem;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spotlight {
+          transition: none;
+        }
       }
     }
   </style>

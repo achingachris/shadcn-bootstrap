@@ -35,6 +35,8 @@ export const page = `<!doctype html>
 
 Bootstrap's JavaScript reads the direction in two ways. Menu and tooltip placement, submenu arrow keys and carousel arrow keys and slide direction check `<html>`'s `dir` only, so a `dir` on a wrapper doesn't change them. The Drawer's swipe direction, the Datepicker and the Combobox control read the direction of their own element, so they follow a `dir` set closer to them. Set `dir` on `<html>` for a fully RTL page.
 
+Tabs are the exception: Bootstrap's right arrow always goes to the next tab, which is on the left in RTL. The React component swaps the two arrows, following the direction of its own list. In plain HTML, add the script on [the Tabs page](/docs/components/tabs/#notes).
+
 ## Mix directions
 
 `dir` on any element mirrors the CSS inside it. The [Direction](/docs/components/direction/) component is shadcn's `DirectionProvider`: a wrapper with `display: contents`, so it adds `dir` without adding a box to the layout.
@@ -83,7 +85,7 @@ export const logicalHtml = `<div class="d-grid gap-3" style="width: 22rem">
 
 <Example title="border-inline-start" css={logicalCss} code={logicalHtml} minHeight="8rem" />
 
-For anything that has to know the direction, such as an icon that points forward, use `:dir(rtl)`, which matches whatever the nearest `dir` says.
+For anything that has to know the direction, such as an icon that points forward, use `:dir(rtl)`, which matches whatever the nearest `dir` says. The [Item](/docs/components/item/) examples flip their chevrons with it.
 
 To check a page, set `dir="rtl"` on `<html>` in your browser's developer tools. Look at spacing, icons that point somewhere, and overlays.
 

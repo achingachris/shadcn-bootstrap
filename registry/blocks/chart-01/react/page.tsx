@@ -84,7 +84,7 @@ export default function Page() {
               <CardTitle>Traffic by channel</CardTitle>
               <CardDescription>Sessions for the selected range</CardDescription>
               <CardAction>
-                <ToggleGroup type="single" value={range} onValueChange={(v) => v && setRange(v as Range)} variant="outline" spacing={0}>
+                <ToggleGroup type="single" aria-label="Range" value={range} onValueChange={(v) => v && setRange(v as Range)} variant="outline" spacing={0}>
                   <ToggleGroupItem value="7d">7d</ToggleGroupItem>
                   <ToggleGroupItem value="30d">30d</ToggleGroupItem>
                   <ToggleGroupItem value="90d">90d</ToggleGroupItem>
@@ -94,19 +94,19 @@ export default function Page() {
             <CardContent>
               <ChartContainer style={vars({ "--sb-chart-aspect-ratio": "auto", "--sb-chart-min-height": "16rem" })}>
                 <div className="chart-plot" role="group" aria-label={`Desktop and mobile sessions, ${ranges[range].label}`}>
-                  <div className="chart-line chart-smooth" style={vars({ "--chart-max": max })}>
+                  <div className="chart-line chart-smooth" style={vars({ "--sb-chart-max": max })}>
                     <div className="chart-grid" />
                     {visible.map((s) => (
-                      <div key={s.key} className="chart-series" style={vars({ "--chart-color": s.color })}>
+                      <div key={s.key} className="chart-series" style={vars({ "--sb-chart-series-color": s.color })}>
                         {data.slice(1).map((_, i) => (
                           <span
                             key={i}
                             className="chart-segment"
                             style={vars({
-                              "--chart-prev": data[i - 1]?.[s.key],
-                              "--chart-from": data[i][s.key],
-                              "--chart-to": data[i + 1][s.key],
-                              "--chart-next": data[i + 2]?.[s.key],
+                              "--sb-chart-prev": data[i - 1]?.[s.key],
+                              "--sb-chart-from": data[i][s.key],
+                              "--sb-chart-to": data[i + 1][s.key],
+                              "--sb-chart-next": data[i + 2]?.[s.key],
                             })}
                           />
                         ))}
@@ -116,7 +116,7 @@ export default function Page() {
                       {data.map((point) => (
                         <div key={point.label} className="chart-point" role="listitem" tabIndex={0}>
                           {visible.map((s) => (
-                            <span key={s.key} className="chart-dot" style={vars({ "--chart-value": point[s.key], "--chart-color": s.color })} />
+                            <span key={s.key} className="chart-dot" style={vars({ "--sb-chart-value": point[s.key], "--sb-chart-series-color": s.color })} />
                           ))}
                           <span className="chart-tick" aria-hidden="true">{point.tick}</span>
                           <ChartTooltip>
@@ -124,7 +124,7 @@ export default function Page() {
                               <div className="chart-tooltip-label">{point.label}</div>
                               {visible.map((s) => (
                                 <div key={s.key} className="chart-tooltip-item">
-                                  <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={vars({ "--chart-indicator": s.color })} />
+                                  <span className="chart-tooltip-indicator chart-tooltip-indicator-dot" style={vars({ "--sb-chart-indicator": s.color })} />
                                   <span className="chart-tooltip-name">{s.label}</span>
                                   <span className="chart-tooltip-value">{point[s.key].toLocaleString("en-US")}</span>
                                 </div>

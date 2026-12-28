@@ -107,12 +107,16 @@
 
 .table-container {
   position: relative;
-  display: block; // Angular's <sb-table> host is a custom element, inline by default
   width: 100%;
   overflow-x: auto;
 
   > .table {
     margin-bottom: 0;
     white-space: nowrap;
+  }
+
+  // It scrolls sideways when the table is wider, and takes focus then. Inside, so nothing clips the ring.
+  &:focus-visible {
+    @include focus-ring(-3px);
   }
 }

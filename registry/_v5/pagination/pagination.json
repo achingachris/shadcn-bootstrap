@@ -32,48 +32,6 @@
     {
       "path": "react/pagination.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Pagination.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/PaginationContent.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/PaginationEllipsis.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/PaginationItem.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/PaginationLink.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/PaginationNext.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/PaginationPrevious.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/pagination.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

@@ -10,14 +10,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .doc-section {
-      min-height: 70vh;
-      scroll-margin-top: 1.5rem;
+    @layer custom {
+      .doc-section {
+        min-height: 70vh;
+        scroll-margin-top: 1.5rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="d-flex" data-bs-spy="scroll" data-bs-target="#scrollspy-toc" data-bs-smooth-scroll="true" data-bs-root-margin="0px 0px -40%" tabindex="0">
+  <main class="d-flex" data-bs-spy="scroll" data-bs-target="#scrollspy-toc" data-bs-smooth-scroll="true" data-bs-root-margin="0px 0px -40%" tabindex="0">
     <article class="flex-grow-1 px-7 py-6" style="max-width: 42rem">
       <h1 class="h3 mb-4">Getting started</h1>
       <section id="overview" class="doc-section">
@@ -51,7 +53,7 @@
         <a class="nav-link scrollspy-link" href="#blocks">Blocks</a>
       </nav>
     </aside>
-  </div>
+  </main>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous" type="module"></script>
 </body>
 </html>

@@ -21,18 +21,6 @@
     {
       "path": "react/textarea.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Textarea.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/textarea.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

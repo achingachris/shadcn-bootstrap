@@ -17,14 +17,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "620px"
   },
@@ -34,18 +26,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/two-factor/page.tsx"
-    },
-    {
-      "path": "vue/pages/two-factor/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/two-factor/index.vue"
-    },
-    {
-      "path": "angular/app/two-factor/two-factor-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/two-factor/two-factor-page.ts"
     },
     {
       "path": "html/auth-04.html",

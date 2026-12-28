@@ -36,11 +36,13 @@ export default function Page() {
             const Icon = f.icon;
             const active = folder === f.id;
             return (
-              <button
+              <Button
                 key={f.id}
                 type="button"
                 onClick={() => setFolder(f.id)}
-                className="btn btn-text btn-sm w-100 justify-content-between"
+                variant="ghost"
+                size="sm"
+                className="w-100 justify-content-between"
                 style={active ? { background: "var(--background)", fontWeight: 600 } : undefined}
               >
                 <span className="d-flex align-items-center gap-2">
@@ -48,7 +50,7 @@ export default function Page() {
                   {f.label}
                 </span>
                 {f.count > 0 ? <span className="fg-3 small">{f.count}</span> : null}
-              </button>
+              </Button>
             );
           })}
         </nav>
@@ -66,6 +68,7 @@ export default function Page() {
               <li key={t.id} className="border-bottom">
                 <button
                   type="button"
+                  aria-current={active ? "true" : undefined}
                   onClick={() => setSelectedId(t.id)}
                   className="w-100 text-start border-0 p-3 d-flex flex-column gap-1"
                   style={{

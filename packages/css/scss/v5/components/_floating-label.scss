@@ -11,10 +11,7 @@
 .form-floating {
   // The textarea label's backdrop must be opaque: it hides text scrolling under the label.
   --sb-floating-label-surface: var(--background);
-  --sb-floating-label-bg: light-dark(var(--sb-floating-label-surface), color-mix(in oklch, var(--input) 30%, var(--sb-floating-label-surface)));
-
-  // Block even on a custom element (Angular's <sb-floating-label>).
-  display: block;
+  --sb-floating-label-bg: light-dark(var(--sb-floating-label-surface), color-mix(in srgb, var(--foreground) 4.5%, var(--sb-floating-label-surface)));
 
   > label {
     inset-inline: 0 auto;
@@ -39,7 +36,6 @@
     padding-inline: 0.75rem 2.25rem;
   }
 
-  // stylelint-disable-next-line selector-no-qualifying-type
   > textarea.form-control {
     height: auto;
     min-height: 5.5rem;

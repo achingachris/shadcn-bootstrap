@@ -29,34 +29,6 @@
     {
       "path": "react/grid.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Container.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/Row.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/Col.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/grid.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

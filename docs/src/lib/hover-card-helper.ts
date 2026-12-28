@@ -1,7 +1,7 @@
 // Lets Escape dismiss a Hover Card in plain HTML (WCAG 1.4.13, Content on Hover or Focus). The
 // card opens with CSS alone; Escape sets data-dismissed on .hover-card, which hides it until the
-// pointer comes back or focus moves in from outside. The React, Vue and Angular HoverCard do the
-// same themselves. It's the snippet the Hover Card page tells plain-HTML users to add; the docs
+// pointer comes back or focus moves in from outside. The React HoverCard does the
+// same itself. It's the snippet the Hover Card page tells plain-HTML users to add; the docs
 // load it so the examples and previews work.
 // Self-contained (no imports, no outer references): frameDoc() embeds it with toString().
 export function installHoverCardHelper(doc: Document): void {

@@ -33,51 +33,6 @@
       "path": "react/avatar.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Avatar.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/AvatarImage.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/AvatarFallback.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/AvatarBadge.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/AvatarGroup.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/AvatarGroupCount.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/avatar.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [],
@@ -89,6 +44,6 @@
     "--background"
   ],
   "notes": [
-    "The React, Vue and Angular components hide the fallback from assistive tech (<code>aria-hidden</code>) while the image is loaded, so screen readers read the image's alt text and not the initials after it. In plain HTML, put <code>aria-hidden=\"true\"</code> on a fallback that sits under an image with alt text."
+    "The React component hides the fallback from assistive tech (<code>aria-hidden</code>) while the image is loaded, so screen readers read the image's alt text and not the initials after it. In plain HTML, put <code>aria-hidden=\"true\"</code> on a fallback that sits under an image with alt text."
   ]
 }

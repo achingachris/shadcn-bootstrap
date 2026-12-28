@@ -21,19 +21,6 @@
     {
       "path": "react/slider.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/Slider.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/slider.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

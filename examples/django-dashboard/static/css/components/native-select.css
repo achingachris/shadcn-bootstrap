@@ -1,0 +1,37 @@
+/*! shadcn-bootstrap v0.0.9 | MIT | shadcn/ui-style CSS for Bootstrap 6 */
+@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;
+@layer custom {
+  select.form-control {
+    --bs-control-padding-x: 0.75rem;
+    --bs-control-select-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --bs-control-select-bg-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1a1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --bs-control-select-bg-position: right 0.75rem center;
+    --bs-control-select-bg-size: 1rem 1rem;
+    cursor: pointer;
+  }
+  select.form-control:dir(rtl) {
+    --bs-control-select-bg-position: left 0.75rem center;
+  }
+  select.form-control[multiple], select.form-control[size]:not([size="1"]) {
+    --bs-control-select-bg: none;
+    --bs-control-select-bg-dark: none;
+    padding-inline-end: var(--bs-control-padding-x);
+  }
+  select.form-control:disabled {
+    cursor: not-allowed;
+  }
+  select.form-control option,
+  select.form-control optgroup {
+    color: var(--popover-foreground);
+    background-color: var(--popover);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-bs-theme]) select.form-control:not([data-bs-theme=light] *) {
+      --bs-control-select-bg: var(--bs-control-select-bg-dark);
+    }
+  }
+  select.form-control.form-control-sm {
+    --bs-control-min-height: 2rem;
+    --bs-control-padding-y: 0.125rem;
+  }
+}

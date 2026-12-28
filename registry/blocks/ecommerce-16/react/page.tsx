@@ -41,16 +41,16 @@ export default function Page() {
               <FieldLabel id="amount-label">Amount</FieldLabel>
               <div className="d-flex flex-wrap gap-2" role="radiogroup" aria-labelledby="amount-label">
                 {amounts.map((value) => (
-                  <button
+                  <Button
                     key={value}
                     type="button"
                     role="radio"
                     aria-checked={amount === value}
-                    className={`btn ${amount === value ? "btn-solid" : "btn-outline"}`}
+                    variant={amount === value ? "default" : "outline"}
                     onClick={() => setAmount(value)}
                   >
                     {formatPrice(value)}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </Field>

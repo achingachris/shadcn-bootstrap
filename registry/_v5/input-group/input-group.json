@@ -28,46 +28,6 @@
       "path": "react/input-group.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/InputGroup.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/InputGroupAddon.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/InputGroupButton.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/InputGroupText.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/InputGroupInput.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/InputGroupTextarea.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/input-group.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [

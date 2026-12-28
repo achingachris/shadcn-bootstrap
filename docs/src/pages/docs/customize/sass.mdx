@@ -75,7 +75,7 @@ Without it nothing errors, and nothing matches: Bootstrap reads `--theme-bg` whi
 
 Import the compiled `css/bootstrap.css` where you would import Bootstrap's CSS, then `shadcn-bootstrap`, as in [Installation](/docs/installation/). The order is what matters.
 
-Run only Bootstrap's file through the prefixer. shadcn's tokens (`--primary`, `--background`, `--radius`) have no prefix on purpose, and prefixing them breaks every component. For the same reason, don't `@use` shadcn-bootstrap's CSS in the Sass file you prefix, and if your bundler (Vite, Next.js, Angular) runs PostCSS over every stylesheet, keep this plugin out of its config: compile and prefix Bootstrap as its own script, and import the result.
+Run only Bootstrap's file through the prefixer. shadcn's tokens (`--primary`, `--background`, `--radius`) have no prefix on purpose, and prefixing them breaks every component. For the same reason, don't `@use` shadcn-bootstrap's CSS in the Sass file you prefix, and if your bundler (Vite, Next.js) runs PostCSS over every stylesheet, keep this plugin out of its config: compile and prefix Bootstrap as its own script, and import the result.
 
 ## Layer order
 
@@ -126,7 +126,13 @@ And the maps and values that shape layout:
 
 A few values are overridden by the bridge whatever you compile: the body font, the `--bs-radius-*` scale, the focus ring, every theme color except `accent`, and the surface, text and border colors. Change those with tokens.
 
-shadcn-bootstrap's own CSS writes a few of Bootstrap's default breakpoints as plain media queries: the input's font size switches at 768px, the Sidebar's desktop layout starts at 768px, and Dialog's footer row starts at 576px. If you change `$breakpoints`, check those components.
+shadcn-bootstrap's own CSS writes Bootstrap's default breakpoints as plain media queries. If you change `$breakpoints`, check these components:
+
+| Breakpoint | Components |
+| --- | --- |
+| `sm` (576px) | Alert Dialog, Breadcrumb, Carousel, Chart, Dialog |
+| `md` (768px) | Carousel, Drawer, Empty, Input, Sidebar |
+| `lg`, `xl` and `2xl` | Carousel |
 
 ## Theme colors
 
@@ -148,14 +154,14 @@ export const themeScss = `@use "bootstrap/scss/bootstrap" with (
       "bg-subtle": light-dark(var(--teal-100), var(--teal-900)),
       "bg-muted": light-dark(var(--teal-200), var(--teal-800)),
       "border": light-dark(var(--teal-300), var(--teal-600)),
-      "focus-ring": color-mix(in oklch, var(--teal-500) 50%, transparent),
+      "focus-ring": var(--teal-600),
       "contrast": var(--white)
     ),
     "accent": null
   )
 );`;
 
-export const themeDemo = `<div class="d-flex flex-wrap align-items-center gap-2" style="--bs-theme-base: var(--bs-teal-600); --bs-theme-fg: light-dark(var(--bs-teal-700), var(--bs-teal-400)); --bs-theme-fg-emphasis: light-dark(var(--bs-teal-800), var(--bs-teal-200)); --bs-theme-bg: var(--bs-teal-600); --bs-theme-bg-subtle: light-dark(var(--bs-teal-100), var(--bs-teal-900)); --bs-theme-bg-muted: light-dark(var(--bs-teal-200), var(--bs-teal-800)); --bs-theme-border: light-dark(var(--bs-teal-300), var(--bs-teal-600)); --bs-theme-focus-ring: color-mix(in oklch, var(--bs-teal-500) 50%, transparent); --bs-theme-contrast: var(--bs-white)">
+export const themeDemo = `<div class="d-flex flex-wrap align-items-center gap-2" style="--bs-theme-base: var(--bs-teal-600); --bs-theme-fg: light-dark(var(--bs-teal-700), var(--bs-teal-400)); --bs-theme-fg-emphasis: light-dark(var(--bs-teal-800), var(--bs-teal-200)); --bs-theme-bg: var(--bs-teal-600); --bs-theme-bg-subtle: light-dark(var(--bs-teal-100), var(--bs-teal-900)); --bs-theme-bg-muted: light-dark(var(--bs-teal-200), var(--bs-teal-800)); --bs-theme-border: light-dark(var(--bs-teal-300), var(--bs-teal-600)); --bs-theme-focus-ring: var(--bs-teal-600); --bs-theme-contrast: var(--bs-white)">
   <button type="button" class="btn btn-solid">Brand</button>
   <button type="button" class="btn btn-outline">Outline</button>
   <span class="badge">Badge</span>

@@ -7,7 +7,7 @@
     margin-inline: auto;
     overflow: hidden;
     border-radius: var(--radius);
-    background: var(--bg-1);
+    background: var(--bs-bg-1);
     border: 1px solid var(--border);
   }
 

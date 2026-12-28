@@ -16,6 +16,8 @@ const events = [
   { day: 22, time: "13:00", title: "Sprint 15 planning", tag: "Planning" },
 ];
 
+// May 2026 starts on a Friday, the fifth column.
+const firstColumn = 5;
 const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 export default function Page() {
@@ -35,7 +37,7 @@ export default function Page() {
         </div>
         <div className="d-inline-flex border p-1 gap-1" style={{ borderRadius: "var(--radius)" }} role="group" aria-label="Calendar view">
           {(["Month", "Week", "Day", "Agenda"] as ViewMode[]).map((mode) => (
-            <Button key={mode} type="button" size="sm" variant={view === mode ? "default" : "ghost"} onClick={() => setView(mode)}>
+            <Button key={mode} type="button" size="sm" variant={view === mode ? "default" : "ghost"} aria-pressed={view === mode} onClick={() => setView(mode)}>
               {mode}
             </Button>
           ))}
@@ -50,16 +52,17 @@ export default function Page() {
                 {d}
               </div>
             ))}
-            {Array.from({ length: 28 }, (_, i) => i + 1).map((day) => {
+            {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => {
               const items = events.filter((e) => e.day === day);
               const active = selectedDay === day;
               return (
                 <button
                   key={day}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setSelectedDay(day)}
                   className={`text-start border-0 border-bottom border-end p-2 d-flex flex-column gap-1 ${active ? "bg-1" : "bg-body"}`}
-                  style={{ minHeight: "5.25rem", cursor: "pointer" }}
+                  style={{ minHeight: "5.25rem", cursor: "pointer", gridColumnStart: day === 1 ? firstColumn : undefined }}
                 >
                   <span className={`small font-monospace ${active ? "fw-bold" : "fg-3"}`}>{day}</span>
                   {items.map((ev) => (

@@ -41,7 +41,7 @@ export default function Page() {
           >
             <div>
               <p className="small mb-2" style={{ opacity: 0.7 }}>
-                Wednesday, May 2 · Acme Workspace
+                Wednesday, May 6 · Acme Workspace
               </p>
               <h1 className="h2 mb-2" style={{ color: "inherit", letterSpacing: "-0.04em" }}>
                 Good morning, Amara.

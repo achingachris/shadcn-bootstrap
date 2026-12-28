@@ -33,7 +33,7 @@ export default function Page() {
           <h1 className="h2 mb-1" style={{ letterSpacing: "-0.04em" }}>
             Tokens and cost
           </h1>
-          <p className="fg-3 mb-0">Context window for Flash 4 · {WINDOW.toLocaleString()} tokens</p>
+          <p className="fg-3 mb-0">Context window for Flash 4 · {WINDOW.toLocaleString("en-US")} tokens</p>
         </div>
         <Badge variant="outline">{tone}</Badge>
       </header>
@@ -43,7 +43,7 @@ export default function Page() {
           <CardTitle>Context used</CardTitle>
           <CardDescription>
             <span style={{ fontVariantNumeric: "tabular-nums" }}>
-              {used.toLocaleString()} / {WINDOW.toLocaleString()}
+              {used.toLocaleString("en-US")} / {WINDOW.toLocaleString("en-US")}
             </span>
           </CardDescription>
         </CardHeader>
@@ -51,7 +51,7 @@ export default function Page() {
           <div>
             <Progress value={percent} aria-label="Context window usage" className="mb-2" />
             <p className="small fg-3 mb-0" style={{ fontVariantNumeric: "tabular-nums" }}>
-              {percent}% of the window · {(WINDOW - used).toLocaleString()} remaining
+              {percent}% of the window · {(WINDOW - used).toLocaleString("en-US")} remaining
             </p>
           </div>
 
@@ -67,7 +67,7 @@ export default function Page() {
                 </div>
               </div>
               <p className="mb-0 fw-medium" style={{ fontVariantNumeric: "tabular-nums" }}>
-                {promptTokens.toLocaleString()}
+                {promptTokens.toLocaleString("en-US")}
               </p>
             </div>
             <div className="d-flex align-items-center justify-content-between gap-3">
@@ -79,7 +79,7 @@ export default function Page() {
                 </div>
               </div>
               <p className="mb-0 fw-medium" style={{ fontVariantNumeric: "tabular-nums" }}>
-                {completionTokens.toLocaleString()}
+                {completionTokens.toLocaleString("en-US")}
               </p>
             </div>
             <div className="d-flex align-items-center justify-content-between gap-3">

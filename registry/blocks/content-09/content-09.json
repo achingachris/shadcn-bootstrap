@@ -14,14 +14,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "780px"
   },
@@ -37,18 +29,6 @@
       "type": "file",
       "framework": "react",
       "target": "app/content/carousel/page.module.css"
-    },
-    {
-      "path": "vue/pages/content/carousel/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/content/carousel/index.vue"
-    },
-    {
-      "path": "angular/app/content/carousel/carousel-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/content/carousel/carousel-page.ts"
     },
     {
       "path": "html/content-09.html",

@@ -1,0 +1,21 @@
+{% comment %}
+One form field, as in the Field component: {{ form.email.as_field_group }} renders it, and so does
+{{ form }}. The ids of the help text and the errors are the ones Django names in aria-describedby.
+{% endcomment %}{% if field.use_fieldset %}<fieldset class="field-set{% if field.css_classes %} {{ field.css_classes }}{% endif %}"{% if field.aria_describedby %} aria-describedby="{{ field.aria_describedby }}"{% endif %}>
+  {% if field.label %}<legend class="field-legend field-legend-label">{{ field.label }}</legend>{% endif %}
+  {% if field.help_text %}<div class="form-text mt-0"{% if field.auto_id %} id="{{ field.auto_id }}_helptext"{% endif %}>{{ field.help_text|safe }}</div>{% endif %}
+  {% if field.widget_type == 'radioselect' or field.widget_type == 'checkboxselectmultiple' %}{{ field }}{% else %}<div class="d-flex gap-2">{{ field }}</div>{% endif %}
+  {{ field.errors }}
+</fieldset>{% elif field.widget_type == 'checkbox' %}<div class="form-field form-field-horizontal{% if field.css_classes %} {{ field.css_classes }}{% endif %}" role="group"{% if field.errors %} data-invalid="true"{% endif %}>
+  {{ field }}
+  <div class="form-field-content">
+    <label class="form-label"{% if field.id_for_label %} for="{{ field.id_for_label }}"{% endif %}>{{ field.label }}</label>
+    {% if field.help_text %}<div class="form-text"{% if field.auto_id %} id="{{ field.auto_id }}_helptext"{% endif %}>{{ field.help_text|safe }}</div>{% endif %}
+    {{ field.errors }}
+  </div>
+</div>{% else %}<div class="form-field{% if field.css_classes %} {{ field.css_classes }}{% endif %}" role="group"{% if field.errors %} data-invalid="true"{% endif %}>
+  {% if field.label %}<label class="form-label"{% if field.id_for_label %} for="{{ field.id_for_label }}"{% endif %}>{{ field.label }}</label>{% endif %}
+  {{ field }}
+  {% if field.help_text %}<div class="form-text"{% if field.auto_id %} id="{{ field.auto_id }}_helptext"{% endif %}>{{ field.help_text|safe }}</div>{% endif %}
+  {{ field.errors }}
+</div>{% endif %}

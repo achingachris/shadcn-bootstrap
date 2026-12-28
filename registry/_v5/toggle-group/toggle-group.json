@@ -23,29 +23,6 @@
     {
       "path": "react/toggle-group.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/ToggleGroup.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/ToggleGroupItem.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/utils.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/toggle-group.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [

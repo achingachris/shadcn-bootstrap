@@ -111,34 +111,6 @@
     {
       "path": "react/chart.tsx",
       "type": "react"
-    },
-    {
-      "path": "vue/ChartContainer.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ChartTooltip.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ChartTooltipContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ChartLegend.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/ChartLegendContent.vue",
-      "type": "vue"
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue"
-    },
-    {
-      "path": "angular/chart.ts",
-      "type": "angular"
     }
   ],
   "registryDependencies": [],

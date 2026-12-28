@@ -33,10 +33,10 @@ export default function Page() {
           <Badge variant="outline">+2</Badge>
           <Badge variant="outline">-2</Badge>
           <div className="d-inline-flex border p-1 gap-1" style={{ borderRadius: "var(--radius)" }}>
-            <Button type="button" size="sm" variant={mode === "unified" ? "default" : "ghost"} onClick={() => setMode("unified")}>
+            <Button type="button" size="sm" variant={mode === "unified" ? "default" : "ghost"} aria-pressed={mode === "unified"} onClick={() => setMode("unified")}>
               Unified
             </Button>
-            <Button type="button" size="sm" variant={mode === "split" ? "default" : "ghost"} onClick={() => setMode("split")}>
+            <Button type="button" size="sm" variant={mode === "split" ? "default" : "ghost"} aria-pressed={mode === "split"} onClick={() => setMode("split")}>
               Split
             </Button>
           </div>

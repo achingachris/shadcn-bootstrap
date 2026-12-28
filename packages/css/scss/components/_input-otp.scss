@@ -21,7 +21,7 @@ $minus-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' v
     --bs-otp-font-size: 0.875rem;
     --bs-otp-gap: 0.5rem;
     --bs-otp-slot-fg: var(--foreground);
-    --bs-otp-slot-bg: light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent));
+    --bs-otp-slot-bg: #{$input-fill};
     --bs-otp-slot-border-color: var(--input);
     --bs-otp-slot-border-radius: var(--bs-radius-5);
 

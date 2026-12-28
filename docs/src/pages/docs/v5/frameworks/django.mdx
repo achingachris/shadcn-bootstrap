@@ -1,0 +1,118 @@
+---
+layout: ../../../../layouts/DocsLayout.astro
+title: Django
+description: "Use shadcn-bootstrap in a Django project: static files, templates for the common components, and forms with their errors, on Bootstrap 5.3."
+eyebrow: Frameworks
+---
+import CodeBlock from "../../../../components/CodeBlock.astro";
+import Example from "../../../../components/Example.astro";
+import Terminal from "../../../../components/Terminal.astro";
+import { DJANGO_RELEASED, DJANGO_VERSION } from "../../../../lib/build-info";
+import * as dj from "../../../../lib/django-snippets";
+import { v5Frame } from "../../../../lib/v5-frame";
+
+The [CLI](/docs/v5/cli/) copies the CSS into your static files and templates for the common components into `templates/ui/`. Forms get a mixin: with it, `{{ form }}` renders shadcn's fields, with their errors. There's no Python package to install and no Node.js on your server: `npx` runs on your computer, and you commit the files it copies.
+
+{!DJANGO_RELEASED && <blockquote><p>Django support ships in shadcn-bootstrap <strong>{DJANGO_VERSION}</strong>. Until then, write the markup from each component page's HTML in your templates.</p></blockquote>}
+
+You need Django 5.2 or later.
+
+## Set up the project
+
+Run `init` in the folder that has `manage.py`. It copies the CSS to `static/css/` and prints what to add to your base template and to `settings.py`. It never edits a template or a setting.
+
+<Terminal command="npx shadcn-bootstrap init --bootstrap 5" output={dj.djangoInit(5)} planned={DJANGO_VERSION} title="Django project" />
+
+`settings.py` has to name both folders. `STATICFILES_DIRS` is for the CSS and `DIRS` is for the templates:
+
+<CodeBlock lang="python" label="settings.py" code={dj.settings} />
+
+This is a base template with the printed tags in place. Bootstrap's CSS goes first, and your own stylesheets go after `components/index.css`:
+
+<Example code={dj.base(5)} lang="jinja-html" label="templates/base.html" title="A page that extends it" srcdoc={v5Frame(dj.pageOutput(5))} minHeight="8rem" />
+
+## Add components
+
+`add` copies each component's CSS and imports it from `components/index.css`, so the base template stays as it is. Button, Card, Dialog and Table also come with a template, and `django-forms` brings the mixin and the templates of the form fields:
+
+<Terminal command={dj.djangoAddCommand} output={dj.djangoAdd(5)} planned={DJANGO_VERSION} title="Django project" />
+
+Every other component is markup: `add` its CSS, then copy the HTML from [its page](/docs/v5/components/).
+
+## Use the templates
+
+Include them and pass what they need. A comment at the top of each file lists its parameters:
+
+<Example code={dj.page} lang="jinja-html" label="templates/invoices.html" title="Two buttons" srcdoc={v5Frame(dj.pageOutput(5))} minHeight="8rem" />
+
+End the tag with `only`. Without it, an include sees every variable of the page, and one named `value` or `class` would end up on the button, one named `action` or `footer` in the card. With `only`, a template you name in `body` sees no page variables either, so pass what it uses: `with body="invoices/_form.html" form=form csrf_token=csrf_token only`.
+
+| Template | Parameters |
+| --- | --- |
+| `ui/button.html` | `label`, `type`, `href` (makes it a link), `name`, `value`, `disabled`, `variant`, `size`, `class`, `attrs` |
+| `ui/card.html` | `title`, `description`, `heading`, `text`, `class`, and `body`, `action` and `footer`: names of templates to include there |
+| `ui/dialog.html` | `id`, `title`, `description`, `trigger`, `trigger_variant`, `body`, `submit`, `submit_variant`, `form_id`, `cancel` |
+| `ui/table.html` | `columns`, `rows`, `row` (a template for each row), `caption`, `label` (its name for screen readers without a caption), `class`, `empty` |
+
+### Table
+
+The view passes the columns and the rows. A column with a `url` gets a link that sorts, and `sort` says which way the rows are sorted now. The sorting itself is your query's:
+
+<Example code={dj.table} lang="jinja-html" label="templates/invoices.html" title="Sorted by total" srcdoc={v5Frame(dj.tableOutput)} minHeight="14rem" />
+
+<CodeBlock lang="python" label="views.py" code={dj.tableView} />
+
+For links, badges or other markup in the cells, pass `row="invoices/_row.html"`: a template with the `<tr>`, which gets each row as `item`. `rows` can then be a queryset or a page of a paginator.
+
+### Dialog
+
+`body` names a template, here one with the form that the dialog's button sends:
+
+<Example code={dj.dialog} lang="jinja-html" label="templates/invoices/detail.html" title="A dialog that asks first" srcdoc={v5Frame(dj.dialogOutput(5))} minHeight="22rem" />
+
+<CodeBlock lang="jinja-html" label="templates/invoices/_delete.html" code={dj.dialogBody} />
+
+## Forms
+
+Put `BootstrapFormMixin` before `Form` or `ModelForm`:
+
+<CodeBlock lang="python" label="forms.py" code={dj.form} />
+
+Then render the form as usual. This is the page after the form came back with errors:
+
+<Example code={dj.formTemplate} lang="jinja-html" label="templates/contact.html" title="The form with its errors" srcdoc={v5Frame(dj.formOutput(5))} minHeight="36rem" />
+
+- Text inputs, selects, textareas, checkboxes and radio buttons get their classes. A class of your own, from `attrs={{"class": "…"}}`, stays.
+- A field with an error has `aria-invalid="true"`, and its `aria-describedby` names the help text and the error, so screen readers read both.
+- Errors that belong to no field, from `clean()`, show in an [Alert](/docs/v5/components/alert/) above the fields.
+- `{{ form.email.as_field_group }}` renders one field, to lay the form out yourself.
+- It works with Django's own forms too: `class LoginForm(BootstrapFormMixin, AuthenticationForm)`.
+- Only forms with the mixin change. The admin and the forms of other apps keep their look, and there's nothing to set in `settings.py`.
+
+Two of Django's widgets keep their own markup. The "Clear" checkbox of a file field isn't styled. The three selects of `SelectDateWidget` have no labels of their own, in any Django project: `forms.DateInput(attrs={{"type": "date"}})` has one, and opens the browser's date picker.
+
+## Messages as toasts
+
+Django's messages fit [Toast](/docs/v5/components/toast/)'s markup. Run `npx shadcn-bootstrap add toast`, then put this in the base template. Here a view called `messages.success(request, "The invoice was sent.")`:
+
+<Example code={dj.messages} lang="jinja-html" label="templates/base.html" title="A message from the view" srcdoc={v5Frame(dj.messagesOutput)} minHeight="10rem" />
+
+## Dark mode
+
+Pages are light until `data-bs-theme="dark"` is set on `<html>`. [Dark mode](/docs/v5/dark-mode/#add-a-toggle) has the script for a Light, Dark and System switch. It's plain JavaScript, so it works in a template as it is.
+
+## Go live
+
+The CSS is ordinary static files, so `collectstatic` picks it up along with the admin's. `ManifestStaticFilesStorage` works too: it renames the files that `components/index.css` imports and updates the imports.
+
+<CodeBlock lang="python" label="settings.py" code={dj.production} />
+
+<Terminal command="python manage.py collectstatic --noinput" output={dj.collectstaticOutput} />
+
+If you send a Content Security Policy, allow `cdn.jsdelivr.net` in `style-src` and `script-src`, or copy Bootstrap's two files into `static/` and link those.
+
+## Update the copies
+
+Your project stays on the release it was set up with. `npx shadcn-bootstrap@latest diff` prints the command that moves it to the latest one. After that, `npx shadcn-bootstrap diff` lists the files that differ, templates included, and `add <name>` updates one. `add` stops at a file you've changed: `--overwrite` replaces it. [Update your copies](/docs/v5/cli/#update-your-copies) shows each step.
+
+Blocks need Bootstrap 6, so there are none to add here. The [Django guide for Bootstrap 6](/docs/frameworks/django/) links a complete example app.

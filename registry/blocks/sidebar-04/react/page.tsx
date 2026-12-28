@@ -18,6 +18,7 @@ export default function Page() {
     <SidebarProvider style={{ "--sb-sidebar-width": "19rem" } as React.CSSProperties}>
       <AppSidebar />
       <SidebarInset>
+        <h1 className="visually-hidden">Data Fetching</h1>
         <header className="d-flex flex-shrink-0 align-items-center gap-3 px-5" style={{ height: "4rem" }}>
           <SidebarTrigger style={{ marginInlineStart: "-0.25rem" }} />
           <Separator orientation="vertical" className="me-3 align-self-center" style={{ height: "1rem" }} />

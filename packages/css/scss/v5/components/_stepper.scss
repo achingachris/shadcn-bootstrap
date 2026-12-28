@@ -4,8 +4,7 @@
 // Responsive: .md:stepper-horizontal (sm, md, lg, xl, xxl) turns horizontal once the closest
 // .contains-inline parent reaches the breakpoint.
 @use "sass:meta";
-
-$breakpoints: (sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px);
+@use "../mixins" as *;
 
 @mixin horizontal {
   display: inline-grid;

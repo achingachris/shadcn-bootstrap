@@ -24,18 +24,6 @@
       "target": "app/shop/collections/summer/page.tsx"
     },
     {
-      "path": "vue/pages/shop/collections/summer/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/shop/collections/summer/index.vue"
-    },
-    {
-      "path": "angular/app/shop/collections/summer/summer-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/shop/collections/summer/summer-page.ts"
-    },
-    {
       "path": "html/ecommerce-04.html",
       "type": "page",
       "framework": "html",

@@ -40,7 +40,9 @@ export default function Page() {
           <p className="mb-0" style={{ color: "rgb(255 255 255 / 84%)", fontSize: "1.0625rem" }}>
             Scroll this preview. The background lags behind the words. Reduced motion keeps it fixed.
           </p>
-          <Button size="lg">Keep reading</Button>
+          <Button size="lg" asChild>
+            <a href="#">Keep reading</a>
+          </Button>
         </div>
       </section>
       <main className="d-flex flex-column gap-3 p-7" style={{ minHeight: "90vh" }}>

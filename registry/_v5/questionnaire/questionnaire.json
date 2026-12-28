@@ -50,101 +50,6 @@
       "path": "react/questionnaire.tsx",
       "type": "react",
       "shared": true
-    },
-    {
-      "path": "vue/Questionnaire.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnaireActions.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnaireChoice.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnaireChoiceDescription.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnaireChoiceLabel.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnaireChoiceShortcut.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnaireChoices.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnaireDescription.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnaireError.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnaireInput.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnaireItem.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnaireNext.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnairePrevious.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnaireProgress.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnaireSkip.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnaireSubmit.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/QuestionnaireTitle.vue",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "vue/index.ts",
-      "type": "vue",
-      "shared": true
-    },
-    {
-      "path": "angular/questionnaire.ts",
-      "type": "angular",
-      "shared": true
     }
   ],
   "registryDependencies": [
@@ -160,9 +65,9 @@
     "--muted-foreground",
     "--primary",
     "--destructive",
-    "--input",
     "--ring",
     "--background",
+    "--border",
     "--radius"
   ]
 }

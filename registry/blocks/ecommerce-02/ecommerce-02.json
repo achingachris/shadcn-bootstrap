@@ -31,18 +31,6 @@
       "target": "app/shop/cards/page.module.css"
     },
     {
-      "path": "vue/pages/shop/cards/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/shop/cards/index.vue"
-    },
-    {
-      "path": "angular/app/shop/cards/cards-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/shop/cards/cards-page.ts"
-    },
-    {
       "path": "html/ecommerce-02.html",
       "type": "page",
       "framework": "html",

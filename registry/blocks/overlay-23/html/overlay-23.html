@@ -10,53 +10,55 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.7/dist/css/shadcn-bootstrap.min.css">
   <style>
-    .thumb {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      border-radius: calc(var(--radius) + 2px);
-      background: color-mix(in oklch, var(--foreground) 6%, transparent);
-      padding: 0;
-      overflow: hidden;
-    }
-    .thumb:focus-visible {
-      outline: 2px solid var(--foreground);
-      outline-offset: 2px;
-    }
-    .stage {
-      display: grid;
-      place-items: center;
-      min-height: 16rem;
-      background: color-mix(in oklch, var(--foreground) 4%, transparent);
-      border-radius: calc(var(--radius) + 2px);
-    }
-    .stage-img {
-      max-width: 100%;
-      max-height: min(50vh, 22rem);
-      object-fit: contain;
-    }
-    .thumbs {
-      display: flex;
-      gap: 0.5rem;
-      overflow-x: auto;
-      padding-block: 0.25rem;
-    }
-    .thumb-mini {
-      width: 3.5rem;
-      height: 2.75rem;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0;
-      opacity: 0.65;
-      background: transparent;
-    }
-    .thumb-mini[aria-current="true"] {
-      opacity: 1;
-      outline: 2px solid var(--foreground);
-      outline-offset: 1px;
+    @layer custom {
+      .thumb {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border: 1px solid var(--border);
+        border-radius: calc(var(--radius) + 2px);
+        background: color-mix(in oklch, var(--foreground) 6%, transparent);
+        padding: 0;
+        overflow: hidden;
+      }
+      .thumb:focus-visible {
+        outline: 2px solid var(--foreground);
+        outline-offset: 2px;
+      }
+      .stage {
+        display: grid;
+        place-items: center;
+        min-height: 16rem;
+        background: color-mix(in oklch, var(--foreground) 4%, transparent);
+        border-radius: calc(var(--radius) + 2px);
+      }
+      .stage-img {
+        max-width: 100%;
+        max-height: min(50vh, 22rem);
+        object-fit: contain;
+      }
+      .thumbs {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding-block: 0.25rem;
+      }
+      .thumb-mini {
+        width: 3.5rem;
+        height: 2.75rem;
+        object-fit: cover;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 0;
+        opacity: 0.65;
+        background: transparent;
+      }
+      .thumb-mini[aria-current="true"] {
+        opacity: 1;
+        outline: 2px solid var(--foreground);
+        outline-offset: 1px;
+      }
     }
   </style>
 </head>
@@ -105,9 +107,9 @@
         <div class="d-flex align-items-center justify-content-between gap-2">
           <button type="button" class="btn btn-outline btn-sm" aria-label="Previous image">
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-            Prev
+            Previous
           </button>
-          <div class="thumbs" role="tablist" aria-label="Thumbnails">
+          <div class="thumbs" role="group" aria-label="Thumbnails">
             <button type="button" class="thumb-mini" aria-label="Desk · morning" aria-current="true">
               <img class="img-fluid w-100 h-100" src="https://shadcn-bootstrap.pages.dev/placeholder.svg" alt="" style="object-fit: cover">
             </button>

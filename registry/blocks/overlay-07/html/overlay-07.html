@@ -23,19 +23,17 @@
           <span class="border rounded-pill px-3 py-1 small">Q1</span>
           <button type="button" class="btn btn-outline btn-sm" popovertarget="overlay-07-label"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg> Add label</button>
           <div class="popover" role="dialog" id="overlay-07-label" popover style="width: 16rem">
-            <div class="d-grid gap-3">
-              <div class="popover-header">
-                <div class="popover-title">New label</div>
-                <p class="popover-description">Shown on the card and in filters.</p>
-              </div>
-              <form class="d-flex flex-column gap-3" onsubmit="return false">
-                <div class="form-field" role="group">
-                  <label class="form-label" for="label-name">Label name</label>
-                  <input class="form-control" id="label-name" placeholder="Priority" autocomplete="off">
-                </div>
-                <button type="submit" class="btn btn-solid theme-primary btn-sm align-self-start">Add label</button>
-              </form>
+            <div class="popover-header">
+              <div class="popover-title">New label</div>
+              <p class="popover-description">Shown on the card and in filters.</p>
             </div>
+            <form class="d-flex flex-column gap-3 mt-3" onsubmit="return false">
+              <div class="form-field" role="group">
+                <label class="form-label" for="label-name">Label name</label>
+                <input class="form-control" id="label-name" placeholder="Priority" autocomplete="off">
+              </div>
+              <button type="submit" class="btn btn-solid theme-primary btn-sm align-self-start">Add label</button>
+            </form>
           </div>
         </div>
         <p class="small mb-0 border-top pt-4">Description stays on the card. Use the popover when you only need a quick field.</p>

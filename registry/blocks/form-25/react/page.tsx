@@ -60,8 +60,14 @@ export default function Page() {
               type="number"
               min={MIN}
               max={max}
-              value={min}
-              onChange={(e) => setMin(clampMin(Number(e.target.value) || MIN))}
+              // Clamped on blur, so a number can be typed digit by digit.
+              key={min}
+              defaultValue={min}
+              onBlur={(e) => {
+                const next = clampMin(Number(e.target.value) || MIN);
+                e.target.value = String(next);
+                setMin(next);
+              }}
             />
           </Field>
         </Col>
@@ -73,8 +79,14 @@ export default function Page() {
               type="number"
               min={min}
               max={MAX}
-              value={max}
-              onChange={(e) => setMax(clampMax(Number(e.target.value) || MAX))}
+              // Clamped on blur, so a number can be typed digit by digit.
+              key={max}
+              defaultValue={max}
+              onBlur={(e) => {
+                const next = clampMax(Number(e.target.value) || MAX);
+                e.target.value = String(next);
+                setMax(next);
+              }}
             />
           </Field>
         </Col>

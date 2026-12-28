@@ -12,7 +12,7 @@
 
 // Bootstrap 5 sets its root variables again on [data-bs-theme], so the bridge has to follow.
 [data-bs-theme] {
-  // stylelint-disable-next-line scss/at-extend-no-missing-placeholder
+  // stylelint-disable-next-line scss/at-extend-no-missing-placeholder -- the selector to follow is Bootstrap's own :root
   @extend :root;
 }
 
@@ -46,8 +46,8 @@
   --bs-z-sticky: 1020;
 
   // shadcn's shadow-md and shadow-lg
-  --bs-box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
-  --bs-box-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+  --bs-box-shadow: #{$shadow-md};
+  --bs-box-shadow-lg: #{$shadow-lg};
 
   // Validation
   --bs-form-valid-color: var(--bs-success-fg);
@@ -88,8 +88,11 @@
   color-scheme: light;
 }
 
-[data-bs-theme="dark"] {
-  color-scheme: dark;
+// Not in print: see the shared bridge.
+@media not print {
+  [data-bs-theme="dark"] {
+    color-scheme: dark;
+  }
 }
 
 // A subtree in the other mode inherits the page's computed text color. :where() leaves every
@@ -126,6 +129,10 @@ caption {
   text-align: start;
 }
 
+.blockquote-footer {
+  color: var(--bs-secondary-color);
+}
+
 .icon-link {
   font-weight: 500;
   text-decoration-line: none;
@@ -136,7 +143,7 @@ caption {
   }
 }
 
-// Bootstrap 6's name for the animation Skeleton and Trace share. Bootstrap 5's own fades to a fixed 20%.
+// Bootstrap 6's name for Skeleton's animation. Bootstrap 5's own fades to a fixed 20%.
 @keyframes placeholder-pulse {
   50% {
     opacity: var(--bs-placeholder-opacity-min);
@@ -192,6 +199,14 @@ caption {
 
   .focus-ring-#{$theme} {
     --bs-focus-ring-color: var(--bs-#{$theme}-focus-ring);
+  }
+}
+
+// `.bg-danger-subtle.text-danger`: the plain color is 4.2:1 on its tint in light mode, so the text
+// takes the one Bootstrap has for it, .text-danger-emphasis.
+@each $theme in "success", "danger" {
+  .bg-#{$theme}-subtle {
+    --bs-#{$theme}-fg: var(--bs-#{$theme}-fg-emphasis);
   }
 }
 

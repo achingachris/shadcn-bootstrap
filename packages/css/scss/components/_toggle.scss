@@ -33,6 +33,8 @@
       background-color: var(--bs-btn-active-bg);
       border-color: var(--bs-btn-active-border-color);
       box-shadow: none;
+
+      @include forced-selected;
     }
 
     &.btn-check:has(input:focus-visible) {

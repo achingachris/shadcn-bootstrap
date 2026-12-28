@@ -173,6 +173,7 @@ export function ChartAreaInteractive() {
         <CardAction>
           <ToggleGroup
             type="single"
+            aria-label="Range"
             value={timeRange}
             onValueChange={setTimeRange}
             variant="outline"

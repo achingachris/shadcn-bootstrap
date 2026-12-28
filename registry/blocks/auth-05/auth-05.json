@@ -13,14 +13,6 @@
   "dependencies": [
     "lucide-react"
   ],
-  "frameworkDependencies": {
-    "vue": [
-      "@lucide/vue"
-    ],
-    "angular": [
-      "@lucide/angular"
-    ]
-  },
   "meta": {
     "iframeHeight": "640px"
   },
@@ -30,18 +22,6 @@
       "type": "page",
       "framework": "react",
       "target": "app/passkey/page.tsx"
-    },
-    {
-      "path": "vue/pages/passkey/index.vue",
-      "type": "page",
-      "framework": "vue",
-      "target": "pages/passkey/index.vue"
-    },
-    {
-      "path": "angular/app/passkey/passkey-page.ts",
-      "type": "page",
-      "framework": "angular",
-      "target": "app/passkey/passkey-page.ts"
     },
     {
       "path": "html/auth-05.html",
