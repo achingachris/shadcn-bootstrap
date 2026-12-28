@@ -100,7 +100,7 @@ export async function emitCss(file, css) {
   await write(file, prefixed.css);
   await write(`${file}.map`, prefixed.map.toString());
   const minFile = file.replace(/\.css$/, ".min.css");
-  const min = await postcss([cssnano({ preset: "default" })]).process(prefixed.css, {
+  const min = await postcss([cssnano()]).process(prefixed.css, {
     from: file,
     to: minFile,
     map: { inline: false, annotation: true, prev: prefixed.map.toString() },

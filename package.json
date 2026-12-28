@@ -102,7 +102,7 @@
     "axe-core": "4.14.1",
     "bootstrap": "6.0.0-alpha.2",
     "bootstrap5": "npm:bootstrap@5.3.9",
-    "cssnano": "9.9.0",
+    "cssnano": "10.2.0",
     "pixelmatch": "8.0.0",
     "postcss": "8.5.35",
     "sass": "1.108.2",
