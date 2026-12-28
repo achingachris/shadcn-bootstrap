@@ -59,6 +59,8 @@ describe("registryBootstrap", () => {
     ["css.href", { css: { ...good.css, href: `https://e.test/a.css"><script>` } }],
     ["css.href", { css: { ...good.css, href: "http://e.test/a.css" } }],
     ["css.href", { css: { ...good.css, href: "https://e.test/{%25 load x %}" } }],
+    ["css.href", { css: { ...good.css, href: "https://?foo" } }],
+    ["css.href", { css: { ...good.css, href: "https:///a.css" } }],
     ["css.integrity", { css: { ...good.css, integrity: `sha384-x" onload="y` } }],
     ["js.src", { js: { ...good.js, src: "javascript:alert(1)" } }],
     ["js.integrity", { js: { ...good.js, integrity: undefined } }],

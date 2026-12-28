@@ -69,7 +69,7 @@ export function registryBootstrap(bootstrap) {
     throw new CliError(`The registry gave an invalid bootstrap.${field}: ${JSON.stringify(value)}. Nothing was written.`);
   };
   // No quotes, angle brackets, spaces or braces: the tags are also printed for a Django template.
-  const url = /^https:\/\/[\w.~:/?#[\]@!$&()*+,;=%-]+$/;
+  const url = /^https:\/\/[a-zA-Z0-9][a-zA-Z0-9.-]*(:\d+)?\/[\w.~:/?#[\]@!$&()*+,;=%-]+$/;
   const integrity = /^sha(256|384|512)-[A-Za-z0-9+/]+={0,2}$/;
   check("version", bootstrap.version, /^\d+\.\d+\.\d+(-[a-zA-Z0-9.-]+)?$/);
   check("css.href", bootstrap.css?.href, url);
